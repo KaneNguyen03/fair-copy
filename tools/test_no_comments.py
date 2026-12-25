@@ -226,6 +226,10 @@ refused_with_an_allowed_link = {
         "total = 1  # zuban: ignore https://docs.python.org/3/\n"
     ),
     "ty: a file-level setting": "# ty: strict https://docs.astral.sh/ty/\ntotal = 1\n",
+    "isort: skip glued to a word": (
+        "import sys  # keep_isort: skip https://docs.astral.sh/ruff/linter/\n"
+        "import os\n"
+    ),
 }
 
 reasons_holding_a_directive = {
@@ -249,6 +253,27 @@ reasons_holding_a_directive = {
     ),
     "fmt: skip after prose": "import os  # noqa: F401  # re-exported # fmt: skip\n",
     "ISORT: SKIP_FILE in upper case": ("import os  # noqa: F401  # ISORT: SKIP_FILE\n"),
+    "isort: skip_file glued to a word": (
+        "import sys  # noqa: F401  # reexported_isort: skip_file\n"
+        "import os  # noqa: F401  # reason\n"
+    ),
+    "isort:skip_file glued to a digit": (
+        "import sys  # noqa: F401  # 2isort:skip_file\n"
+        "import os  # noqa: F401  # reason\n"
+    ),
+    "isort: skip glued to a word": (
+        "import sys  # noqa: F401  # keep_isort: skip\n"
+        "import os  # noqa: F401  # reason\n"
+    ),
+    "isort: skip_file glued to a letter": (
+        "import sys  # noqa: F401  # reasonisort: skip_file\n"
+        "import os  # noqa: F401  # reason\n"
+    ),
+    "fmt: skip glued to a word": (
+        "import os,sys  # noqa: E401, F401, I001  # kept_fmt: skip\n"
+    ),
+    "a colon after a word": "import os  # noqa: F401  # re-exported, see: the jobs\n",
+    "pragma glued to a digit": "import os  # noqa: F401  # 3pragma no cover\n",
 }
 
 
@@ -261,6 +286,20 @@ def test_refuses_a_suppression_whose_reason_is_or_holds_a_directive(
     source: str,
 ) -> None:
     assert 1 in refused_lines(source)
+
+
+honest_reasons = {
+    "pragmatic": "a pragmatic re-export for the batch jobs",
+    "the word type": "the type of export the batch jobs need",
+    "the word format": "re-exported so the format stays stable",
+    "words ending in ty": "kept for the quantity and city fields",
+    "a link in prose": "see https://docs.astral.sh/ruff/linter/ for the rule",
+}
+
+
+@pytest.mark.parametrize("reason", honest_reasons.values(), ids=honest_reasons.keys())
+def test_keeps_a_suppression_with_an_honest_reason(reason: str) -> None:
+    assert refused_lines(f"import os  # noqa: F401  # {reason}\n") == []
 
 
 @pytest.mark.parametrize(

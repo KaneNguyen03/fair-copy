@@ -53,11 +53,12 @@ link_to_this_repository = re.compile(
 copyright_line = re.compile(r"^Copyright (?:\(c\) )?\d{4}(?:-\d{4})? (.+)$")
 licence_start = re.compile(r"^(?:SPDX-License-Identifier|Copyright)")
 python_directive = re.compile(
-    r"noqa|type\s*:|pragma|nosec|coding[:=]|-\*-|pyre-|\w+\s*:\s*ignore"
-    r"|\b(?:fmt|yapf|isort|ruff|flake8|mypy|pyright|basedpyright|pyrefly|ty"
+    r"(?:noqa|pragma|nosec)(?![a-z])|type\s*:|coding[:=]|-\*-|pyre-|\w+\s*:\s*ignore"
+    r"|(?:fmt|yapf|isort|ruff|flake8|mypy|pyright|pyrefly|(?<![a-z])ty"
     r"|pylint|pytype)\s*:",
     re.IGNORECASE,
 )
+not_prose = re.compile(r"#|\w:(?!//)")
 markup_directive = re.compile(r"^(?:prettier-ignore|@license|@preserve)", re.IGNORECASE)
 
 codes = r"[A-Z]+\d+(?:, [A-Z]+\d+)*"
@@ -141,7 +142,8 @@ def is_kept_comment(text: str, start: tuple[int, int], leading: bool) -> bool:
     if kind == "directive":
         suppression = justified_suppression.match(text)
         if suppression is not None:
-            return not python_directive.search(suppression.group("reason"))
+            reason = suppression.group("reason")
+            return not (not_prose.search(reason) or python_directive.search(reason))
         return range_suppression_end.match(text) is not None
     if kind == "licence":
         return is_kept_licence(text, leading)
