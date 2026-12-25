@@ -108,7 +108,7 @@ def receipt_speed(receipts: list[dict]) -> str:
 def receipts_of(root: Path, prefix: str) -> list[dict]:
     shards = [
         json.loads(path.read_text())
-        for path in sorted(root.glob(f"{prefix}-*/cord-*.json"))
+        for path in sorted(root.glob(f"{prefix}-*/cord-*-[0-9].json"))
     ]
     return [receipt for shard in shards for receipt in shard["receipts"]]
 
@@ -214,21 +214,25 @@ def first_token_per_page(runs: list[dict]) -> str:
     return table(header, rows)
 
 
-def budget(runs: list[dict], setup_minutes: float) -> str:
-    rows = []
-    for name, key in STEPS:
-        minutes = max(step_minutes(run, key) for run in runs)
-        hours = PAGES_PER_PASS * minutes / 60 + SHARDS_PER_PASS * setup_minutes / 60
-        rows.append(
-            [
-                name,
-                f"{minutes:.2f}",
-                f"{hours:.1f}",
-                "within" if hours <= BUDGET_HOURS else "over",
-            ]
+def budget_row(name: str, minutes: float, setup: float) -> list[str]:
+    hours = PAGES_PER_PASS * minutes / 60 + SHARDS_PER_PASS * setup / 60
+    verdict = "within" if hours <= BUDGET_HOURS else "over"
+    return [name, f"{minutes:.2f}", f"{hours:.1f}", verdict]
+
+
+def budget(runs: list[dict], setup: float, receipts: list[dict]) -> str:
+    rows = [
+        budget_row(
+            f"{name}, FATURA pages", max(step_minutes(r, key) for r in runs), setup
         )
-    header = ["Step", "Min a page", "Runner-hours a pass", f"Against {BUDGET_HOURS}"]
-    return table(header, rows)
+        for name, key in STEPS
+    ]
+    if receipts:
+        for name, key in (("A, OCR", "a_seconds"), ("B: whole page", "b_seconds")):
+            minutes = mean(r[key] for r in receipts) / 60
+            rows.append(budget_row(f"{name}, CORD dev receipts", minutes, setup))
+    header = ["Step, at the speed of", "Min a page", "Runner-hours a pass"]
+    return table([*header, f"Against {BUDGET_HOURS}"], rows)
 
 
 def setup_minutes(runs: list[dict]) -> float:
@@ -251,7 +255,7 @@ def sections(root: Path) -> dict[str, str]:
         "speed": speed(runs),
         "once": once(runs),
         "first-token": first_token_per_page(runs),
-        "budget": budget(runs, setup_minutes(runs)),
+        "budget": budget(runs, setup_minutes(runs), receipts_of(root, "cord-dev")),
     }
     for prefix in ("cord-train-v1", "cord-train-v2", "cord-dev"):
         receipts = receipts_of(root, prefix)

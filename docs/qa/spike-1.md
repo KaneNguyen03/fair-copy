@@ -105,4 +105,8 @@ The runs of a public repository are public. For a CORD receipt, only its id, the
 
 ## Results
 
-Not run yet.
+### Freeze before the dev receipts
+
+Version 2 of A's rules (`batch/src/fair_copy_batch/spike/rules.py`, `RULES_VERSION = 2`) and of B's prompt and schema (`prompts.py`, `PROMPT_VERSION = 2`) are frozen by the commit that adds this section. Both were written from the 20 train receipts only: version 1 ran in run 51863937951 and version 2 in run 51865544877. No dev receipt had been fetched by any run before this commit. The dev run starts from it.
+
+The full results, the changes made after the pre-registration and the verdict follow in the next commit.
