@@ -5,7 +5,7 @@ description = "The model jobs of Fair Copy, locked apart from the root workspace
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 dependencies = [
-  "paddlepaddle==3.3.1",
+  "paddlepaddle==3.2.2",
   "paddleocr[doc-parser]==3.8.0",
   "pillow==13.0.0",
   "pyarrow==27.0.0",
