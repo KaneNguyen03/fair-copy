@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace site",
-    "lint": "eslint . && eslint --quiet --config eslint.no-comments.config.js . && prettier --check . && uv run ruff check && uv run ruff format --check && uv run python tools/no_comments.py",
+    "lint": "eslint . && eslint --quiet --config eslint.no-comments.config.js . && prettier --check . && uv run ruff check && uv run ruff format --check && uv run python tools/no_comments.py && uv run python tools/privacy_gate.py",
     "format": "prettier --write . && uv run ruff format",
     "typecheck": "tsc -b && uv run ruff check --select ANN",
     "test": "vitest run && uv run pytest"

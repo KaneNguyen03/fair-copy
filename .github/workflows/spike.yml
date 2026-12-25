@@ -1,0 +1,273 @@
+name: spike
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to run
+        required: true
+        type: choice
+        options: [lock, fatura, cord-train, cord-dev, search]
+      runs:
+        description: For search, the ids of the runs to search, separated by spaces
+        required: false
+        type: string
+        default: ""
+  push:
+    branches: [KaneNguyen03/fc-02-spike]
+    paths: [batch/models/run-request.json]
+
+permissions: {}
+
+concurrency:
+  group: spike
+  cancel-in-progress: false
+
+env:
+  UV_LOCKED: "1"
+  PYTHONPATH: batch/src
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      runs: ${{ steps.mode.outputs.runs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_RUNS: ${{ inputs.runs }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            mode="$INPUT_MODE"; runs="$INPUT_RUNS"
+          else
+            mode=$(jq -r '.mode' batch/models/run-request.json)
+            runs=$(jq -r '.runs // "" ' batch/models/run-request.json)
+          fi
+          case "$mode" in lock|fatura|cord-train|cord-dev|search) ;; *) echo "unknown mode"; exit 1 ;; esac
+          case "$runs" in *[!0-9\ ]*) echo "run ids must be digits"; exit 1 ;; esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "runs=$runs" >> "$GITHUB_OUTPUT"
+          echo "mode $mode"
+
+  lock:
+    needs: plan
+    if: needs.plan.outputs.mode == 'lock'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+          add-problem-matchers: false
+      - run: env -u UV_LOCKED uv lock --project batch/models
+      - run: sha256sum batch/models/uv.lock && wc -l batch/models/uv.lock
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: model-lock
+          path: batch/models/uv.lock
+          retention-days: 7
+
+  fatura:
+    needs: plan
+    if: needs.plan.outputs.mode == 'fatura'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - &runner
+        name: Record the runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/data" "$RUNNER_TEMP/work" "$RUNNER_TEMP/llama"
+          jq -n --arg image "$ImageVersion" --arg cpu "$(lscpu | sed -n 's/^Model name: *//p')" \
+            --argjson cores "$(nproc)" --argjson memory_mb "$(free -m | awk '/^Mem:/ {print $2}')" \
+            '{image: $image, cpu: $cpu, cores: $cores, memory_mb: $memory_mb}' > "$RUNNER_TEMP/out/runner.json"
+          cat "$RUNNER_TEMP/out/runner.json"
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+          add-problem-matchers: false
+      - &install
+        name: Install extractor A from the model lock
+        run: |
+          start=$(date +%s%3N)
+          uv sync --project batch/models --locked
+          jq -n --argjson ms "$(( $(date +%s%3N) - start ))" '{install_seconds: ($ms / 1000)}' > "$RUNNER_TEMP/out/install.json"
+          cat "$RUNNER_TEMP/out/install.json"
+      - &restore
+        id: models
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/models
+          key: models-${{ hashFiles('batch/models/models.json') }}
+      - &fetch
+        name: Fetch the pinned model files
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/models.json \
+            --group paddle --group gguf --root "$HOME/models" --report "$RUNNER_TEMP/out/models-fetch.json"
+          echo "cache hit: ${{ steps.models.outputs.cache-hit == 'true' }}"
+      - &save
+        if: steps.models.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/models
+          key: models-${{ hashFiles('batch/models/models.json') }}
+      - &llama
+        name: Fetch and unpack the llama.cpp binary
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
+            --group llama --root "$RUNNER_TEMP/data" --report "$RUNNER_TEMP/out/llama-fetch.json"
+          tar -xzf "$RUNNER_TEMP/data/llama-b13712-bin-ubuntu-x64.tar.gz" -C "$RUNNER_TEMP/llama"
+          server=$(find "$RUNNER_TEMP/llama" -type f -name llama-server | head -n 1)
+          echo "LLAMA_SERVER=$server" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$server")" >> "$GITHUB_ENV"
+          "$server" --version 2>&1 | tail -n 2
+      - name: Fetch FATURA
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
+            --group fatura --root "$RUNNER_TEMP/data" --report "$RUNNER_TEMP/out/fatura-fetch.json"
+      - name: Time A and B on 5 FATURA pages
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fatura_job --zip "$RUNNER_TEMP/data/FATURA2.zip" \
+            --work "$RUNNER_TEMP/work" --out "$RUNNER_TEMP/out/fatura.json" \
+            --paddle-models "$HOME/models/paddle" --gguf "$HOME/models/gguf" --server "$LLAMA_SERVER"
+      - name: Show the llama-server log of synthetic pages
+        if: always()
+        run: tail -n 120 "$RUNNER_TEMP/work/llama-server.log" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: fatura-run-${{ matrix.run }}
+          path: ${{ runner.temp }}/out
+          retention-days: 30
+
+  cord:
+    needs: plan
+    if: startsWith(needs.plan.outputs.mode, 'cord-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    env:
+      MODE: ${{ needs.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - *runner
+      - *uv
+      - *install
+      - *restore
+      - *fetch
+      - *save
+      - *llama
+      - name: Fetch the CORD split
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
+            --group "$MODE" --root "$RUNNER_TEMP/data" --report "$RUNNER_TEMP/out/cord-fetch.json"
+      - name: Read 10 receipts with A and B, all output kept private
+        run: |
+          split="${MODE#cord-}"
+          private="$RUNNER_TEMP/private"
+          mkdir -p "$private"
+          if ! batch/models/.venv/bin/python -m fair_copy_batch.spike.cord_job \
+            --parquet "$RUNNER_TEMP/data/$MODE.parquet" --split "$split" --private "$private" \
+            --out "$RUNNER_TEMP/out/$MODE-${{ matrix.shard }}.json" --shard ${{ matrix.shard }} --shards 2 \
+            --paddle-models "$HOME/models/paddle" --gguf "$HOME/models/gguf" --server "$LLAMA_SERVER" \
+            > "$private/job.log" 2>&1; then
+            batch/models/.venv/bin/python -m fair_copy_batch.spike.failure "$private/job.log"
+            exit 1
+          fi
+      - name: Remove the private folder
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/private" "$RUNNER_TEMP/data"
+      - name: Check that the results hold only ids, values, flags and timings
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.sanitize "$RUNNER_TEMP/out/$MODE-${{ matrix.shard }}.json"
+          cat "$RUNNER_TEMP/out/$MODE-${{ matrix.shard }}.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ needs.plan.outputs.mode }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          retention-days: 30
+
+  search:
+    needs: plan
+    if: needs.plan.outputs.mode == 'search'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    env:
+      RUNS: ${{ needs.plan.outputs.runs }}
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - *uv
+      - name: Install from the model lock
+        run: uv sync --project batch/models --locked
+      - name: Download every log and artifact of the runs, and the cache list
+        run: |
+          hay="$RUNNER_TEMP/hay"
+          mkdir -p "$hay" "$RUNNER_TEMP/out" "$RUNNER_TEMP/data"
+          for id in $RUNS; do
+            gh api "repos/$REPOSITORY/actions/runs/$id/logs" > "$hay/logs-$id.zip"
+            gh run download "$id" --repo "$REPOSITORY" --dir "$hay/artifacts-$id" || echo "run $id has no artifacts"
+          done
+          gh api --paginate "repos/$REPOSITORY/actions/caches" > "$hay/caches.json"
+          jq -r '.actions_caches[] | "\(.key) \(.ref) \(.size_in_bytes)"' "$hay/caches.json"
+          find "$hay" -type f -printf '%s %P\n' | sort -k2
+      - id: models
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/models
+          key: models-${{ hashFiles('batch/models/models.json') }}
+      - name: Check that the model cache holds only the pinned files
+        if: steps.models.outputs.cache-hit == 'true'
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/models.json \
+            --group paddle --group gguf --root "$HOME/models" --verify-only
+      - name: Search for the words of the 20 dev receipts
+        run: |
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
+            --group cord-dev --root "$RUNNER_TEMP/data"
+          batch/models/.venv/bin/python -m fair_copy_batch.spike.search --parquet "$RUNNER_TEMP/data/cord-dev.parquet" \
+            --haystack "$RUNNER_TEMP/hay" --report "$RUNNER_TEMP/out/search.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: search
+          path: ${{ runner.temp }}/out
+          retention-days: 30
