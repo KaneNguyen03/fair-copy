@@ -14,6 +14,10 @@ NOTEBOOK_MESSAGE = (
     "Notebooks are refused in this repository. AGENTS.md rule 2 lists the checked "
     "file types."
 )
+UNREADABLE_MESSAGE = (
+    "Cannot check this file: save it as UTF-8 without a byte order mark, "
+    "with valid syntax."
+)
 checked_suffixes = (".py", ".pyi", ".html", ".css", ".ipynb")
 
 documentation_hosts = frozenset(
@@ -49,8 +53,9 @@ link_to_this_repository = re.compile(
 copyright_line = re.compile(r"^Copyright (?:\(c\) )?\d{4}(?:-\d{4})? (.+)$")
 licence_start = re.compile(r"^(?:SPDX-License-Identifier|Copyright)")
 python_directive = re.compile(
-    r"noqa|type\s*:|pragma|nosec|coding[:=]|-\*-"
-    r"|\b(?:fmt|yapf|isort|ruff|flake8|mypy|pyright|pylint|pytype)\s*:|pyre-",
+    r"noqa|type\s*:|pragma|nosec|coding[:=]|-\*-|pyre-|\w+\s*:\s*ignore"
+    r"|\b(?:fmt|yapf|isort|ruff|flake8|mypy|pyright|basedpyright|pyrefly|ty"
+    r"|pylint|pytype)\s*:",
     re.IGNORECASE,
 )
 markup_directive = re.compile(r"^(?:prettier-ignore|@license|@preserve)", re.IGNORECASE)
@@ -58,7 +63,7 @@ markup_directive = re.compile(r"^(?:prettier-ignore|@license|@preserve)", re.IGN
 codes = r"[A-Z]+\d+(?:, [A-Z]+\d+)*"
 justified_suppression = re.compile(
     rf"^# (?:noqa: {codes}|ruff: (?:ignore|disable)\[{codes}\]"
-    r"|type: ignore\[[a-z-]+(?:, [a-z-]+)*\])  # \S.*$"
+    r"|type: ignore\[[a-z-]+(?:, [a-z-]+)*\])  # (?P<reason>\S.*)$"
 )
 range_suppression_end = re.compile(rf"^# ruff: enable\[{codes}\]$")
 
@@ -134,9 +139,10 @@ def comment_kind(text: str, start: tuple[int, int]) -> str:
 def is_kept_comment(text: str, start: tuple[int, int], leading: bool) -> bool:
     kind = comment_kind(text, start)
     if kind == "directive":
-        return bool(
-            justified_suppression.match(text) or range_suppression_end.match(text)
-        )
+        suppression = justified_suppression.match(text)
+        if suppression is not None:
+            return not python_directive.search(suppression.group("reason"))
+        return range_suppression_end.match(text) is not None
     if kind == "licence":
         return is_kept_licence(text, leading)
     return has_kept_link(text)
@@ -270,11 +276,11 @@ def checked_files_in_repository() -> list[Path]:
 def findings_for(path: Path) -> list[str]:
     if path.suffix == ".ipynb":
         return [f"{path}:1:1: {NOTEBOOK_MESSAGE}"]
-    source = path.read_text(encoding="utf-8")
-    return [
-        f"{path}:{line}:{column + 1}: {MESSAGE}"
-        for line, column in find_forbidden(source, str(path))
-    ]
+    try:
+        forbidden = find_forbidden(path.read_text(encoding="utf-8"), str(path))
+    except (ValueError, SyntaxError, tokenize.TokenError) as error:
+        return [f"{path}:1:1: {UNREADABLE_MESSAGE} {error}"]
+    return [f"{path}:{line}:{column + 1}: {MESSAGE}" for line, column in forbidden]
 
 
 def main(arguments: list[str]) -> int:

@@ -210,7 +210,57 @@ refused_with_an_allowed_link = {
     "RUFF: NOQA": "# RUFF: NOQA https://docs.astral.sh/ruff/linter/\n",
     "Ruff: Ignore with a code and a reason": "import os  # Ruff: Ignore[F401]  # why\n",
     "ISORT: SKIP": "import os  # ISORT: SKIP https://docs.astral.sh/ruff/linter/\n",
+    "ty: ignore": (
+        "total = 1  # ty: ignore[unused-ignore-comment] https://docs.astral.sh/ty/\n"
+    ),
+    "pyrefly: ignore": "total = 1  # pyrefly: ignore https://docs.python.org/3/\n",
+    "basedpyright: ignore": (
+        "total = 1  # basedpyright: ignore https://docs.python.org/3/\n"
+    ),
+    "Ty: Ignore": "total = 1  # Ty: Ignore https://docs.astral.sh/ty/\n",
+    "PYREFLY: IGNORE": "total = 1  # PYREFLY: IGNORE https://docs.python.org/3/\n",
+    "BasedPyright: Ignore": (
+        "total = 1  # BasedPyright: Ignore https://docs.python.org/3/\n"
+    ),
+    "any other word followed by : ignore": (
+        "total = 1  # zuban: ignore https://docs.python.org/3/\n"
+    ),
+    "ty: a file-level setting": "# ty: strict https://docs.astral.sh/ty/\ntotal = 1\n",
 }
+
+reasons_holding_a_directive = {
+    "isort: skip_file": (
+        "import sys  # noqa: F401  # isort: skip_file\n"
+        "import os  # noqa: F401  # reason\n"
+    ),
+    "fmt: skip": "import os,sys  # noqa: E401, F401, I001  # fmt: skip\n",
+    "a file-level ruff: noqa": "# noqa: E501  # ruff: noqa: F401\nimport os\n",
+    "noqa": "import os  # noqa: F401  # noqa\n",
+    "pragma: no cover": "import os  # noqa: F401  # pragma: no cover\n",
+    "nosec": "import os  # noqa: F401  # nosec\n",
+    "noqa after a type ignore": (
+        "total: int = 'one'  # type: ignore[assignment]  # noqa: E501\n"
+    ),
+    "type: ignore after a noqa": (
+        "total: int = 'one'  # noqa: E501  # type: ignore[assignment]\n"
+    ),
+    "ty: ignore after a ruff ignore": (
+        "import os  # ruff: ignore[F401]  # ty: ignore[unresolved-import]\n"
+    ),
+    "fmt: skip after prose": "import os  # noqa: F401  # re-exported # fmt: skip\n",
+    "ISORT: SKIP_FILE in upper case": ("import os  # noqa: F401  # ISORT: SKIP_FILE\n"),
+}
+
+
+@pytest.mark.parametrize(
+    "source",
+    reasons_holding_a_directive.values(),
+    ids=reasons_holding_a_directive.keys(),
+)
+def test_refuses_a_suppression_whose_reason_is_or_holds_a_directive(
+    source: str,
+) -> None:
+    assert 1 in refused_lines(source)
 
 
 @pytest.mark.parametrize(
@@ -453,6 +503,21 @@ def test_reports_each_planted_comment_and_fails(
     assert capsys.readouterr().out.startswith(f"{planted}:2:1: Remove this comment")
 
 
+@pytest.mark.parametrize(
+    "content",
+    ["\ufefftotal = 1\n".encode(), b"name = 'caf\xe9'\n", b"total = (\n"],
+    ids=["a byte order mark", "Latin-1", "a syntax error"],
+)
+def test_names_a_file_it_cannot_check(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], content: bytes
+) -> None:
+    odd = tmp_path / "odd.py"
+    odd.write_bytes(content)
+
+    assert main([str(odd)]) == 1
+    assert capsys.readouterr().out.startswith(f"{odd}:1:1: Cannot check this file")
+
+
 def test_passes_a_clean_file(tmp_path: Path) -> None:
     clean = tmp_path / "clean.py"
     clean.write_text("total = 1\n", encoding="utf-8")
@@ -517,9 +582,34 @@ def test_checks_stubs_markup_and_refuses_notebooks_in_the_repository(
     assert reported == {"stub.pyi", "page.html", "style.css", "notes.ipynb"}
 
 
+def git_files(*arguments: str) -> list[str]:
+    listing = run("git", "ls-files", "-z", *arguments)
+    assert listing.returncode == 0, listing.stderr
+    return [name for name in listing.stdout.split("\0") if name]
+
+
 def git_python_files(*options: str) -> list[str]:
-    listing = run("git", "ls-files", "-z", *options, "--", "*.py", "*.pyi").stdout
-    return [name for name in listing.split("\0") if name]
+    return git_files(*options, "--", "*.py", "*.pyi")
+
+
+def is_python_that_no_check_reads(name: str) -> bool:
+    path = repository / name
+    if path.suffix in (".py", ".pyi"):
+        return False
+    if path.suffix.lower() in (".py", ".pyi", ".pyw"):
+        return True
+    if path.is_symlink() or not path.is_file():
+        return False
+    with path.open("rb") as file:
+        first_line = file.readline(256)
+    return first_line.startswith(b"#!") and b"python" in first_line
+
+
+def test_finds_no_python_file_that_no_check_reads() -> None:
+    files = git_files("--cached", "--others", "--exclude-standard")
+
+    assert "tools/no_comments.py" in files
+    assert [name for name in files if is_python_that_no_check_reads(name)] == []
 
 
 def test_ruff_checks_every_python_file_that_git_tracks_or_would_add() -> None:
