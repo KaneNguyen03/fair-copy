@@ -16,7 +16,7 @@ Every fact about a tool, price, limit, licence or model links to a source read o
 3. **Compute moved.** Models run on the public repository's free x86 runners and on Kane's graphics card. The shared two-core ARM build machine runs only TypeScript. PaddlePaddle has no Linux aarch64 wheel ([PyPI][pypi-paddle]). Each step now carries a minutes-per-page figure and its source (section 3).
 4. **The spike is entry 2.** It is cut to three questions, and every exit is real.
 5. **No real image is committed before Kane's privacy sign-off.** Mock-ups use generated and FATURA documents only. Images of real documents are fetched by hash at build time. Raw OCR text of real documents is never committed.
-6. **Defaults instead of decisions:** MIT licence, public from the first commit, merged by the coordinator bot after an independent review, `main` requires green CI and a `qa-review` status, Cloudflare hosting. Decisions D2, D4, D7, D8 and D9 are gone.
+6. **Defaults instead of decisions:** MIT licence, public from the first commit, merged by the coordinator bot after an independent review, `main` requires green CI and a `qa-review` status, Cloudflare hosting. The first draft's decisions D2, D4, D7, D8 and D9 are gone; section 8 numbers the remaining decisions afresh, so its D2 and D4 are other decisions.
 7. **Splits by base document, supplier and template.** One template family is test-only. 30 documents are sealed for the final claim, and every look at the test set is logged.
 8. **New metrics:** a document-level silent-error rate, a trade-off curve between straight-through rate and silent errors, and a documents-opened curve. Reconciliation is scored on extracted values, with at least 10 test documents per case.
 9. **New name.** "Spike File" can read as a spiked or rejected file. The new name is "Fair Copy", searched the same way as before (section 8).
@@ -262,16 +262,18 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
    - B is right on fewer than 12 of 20: the case study says "OCR + rules + calibration + reconciliation". B stays only if entry 15 shows its agreement signal improves the calibration curve.
    - Both are right on fewer than 12 of 20: stop and report to Kane before entry 3.
 
+   It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list in `docs/qa/privacy-signoff.md`, unless entry 8 added it first. The lock for the model jobs must not break `uv sync --locked` on the ARM build machine.
+
    Verifiable: `docs/qa/spike-1.md` gives minutes per page per step and the pass or fail lines; no real image or real OCR text is in the diff. Depends on: 1.
 
 *Phase 2: data, with no real images committed*
 
 3. **Design brief and mock-ups** with generated and FATURA documents only; screenshots sent to Kane (review is **non-blocking**). Verifiable: eight screenshots in `docs/design/`, and no CORD image. Depends on: 1.
-4. **Schema, normalisers and validators.** Verifiable: tests pass for "1.234.567 ₫" and "1,234.56", plus property tests. Depends on: 1.
-5. **Generator, part 1.** One English invoice template, its truth JSON, the rasteriser choice with its licence, and a determinism test. Verifiable: the same seed gives byte-identical output twice, and the PDF text layer contains every truth value. Depends on: 4.
+4. **Schema, normalisers and validators.** It also adds the lint that keeps `core/` from importing other workspaces, React, Vite or a computed `import()`. Verifiable: tests pass for "1.234.567 ₫" and "1,234.56", plus property tests. Depends on: 1.
+5. **Generator, part 1.** Kane chooses a Python type checker before this entry starts. One English invoice template, its truth JSON, the rasteriser choice with its licence, and a determinism test. Verifiable: the same seed gives byte-identical output twice, and the PDF text layer contains every truth value. Depends on: 4.
 6. **Generator, part 2.** The other templates (English receipt, purchase form, two Vietnamese VAT layouts, multi-page table), font licences, the partitioned supplier list, the test-only family and 6 hidden-instruction variants. Verifiable: every template passes entry 5's tests. Depends on: 5.
 7. **Degradation pipeline** in a pinned container: nine slices, three levels each, parameters recorded per image. Verifiable: hashes reproduce inside the container. Depends on: 6.
-8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
+8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list, unless entry 2 added it first. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
 9. **FCC real-invoice slice.** 40 documents from the CC0 labels, PDFs fetched from their public URLs and frozen by hash, never committed. **Exit**: if fewer than 40 can be retrieved, drop the slice and its clause from the visitor sentence. Verifiable: a manifest of URLs and hashes, and a retrieval log. Depends on: 8.
 10. **Golden set.** Splits by base document, supplier and template; the sealed 30; `db/seed.sql` with at least 10 test documents for each reconciliation case. Verifiable: `npm run golden` reproduces committed files, and a test proves no base document, supplier or held-out template crosses splits. Depends on: 7, 8, 9.
 

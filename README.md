@@ -8,7 +8,7 @@ Nothing is built or measured yet. This repository holds the scaffold only: npm w
 
 ## Run the checks
 
-Needs Node 26 with npm, and uv 0.13. From the repository root:
+Needs Node 26 with npm, and uv 0.13.13 or a later 0.13 release. From the repository root:
 
 ```sh
 npm ci

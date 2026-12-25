@@ -37,12 +37,12 @@ From PyPI, in the uv dependency group `dev`, locked in `uv.lock`:
 
 ## The gates, green
 
-| Command             | Exit | Result                                                                                                                                                  |
-| ------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run lint`      | 0    | Both ESLint passes clean; `All matched files use Prettier code style!`; Ruff `All checks passed!`; `9 files already formatted`; the twin prints nothing |
-| `npm run typecheck` | 0    | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`                                                                                         |
-| `npm test`          | 0    | Vitest `Test Files 4 passed (4)`, `Tests 107 passed (107)`; pytest `134 passed`                                                                         |
-| `npm run build`     | 0    | `dist/index.html 0.31 kB`, `dist/assets/index-….js 218.62 kB`                                                                                           |
+| Command             | Exit | Result                                                                                                                                                   |
+| ------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`      | 0    | Both ESLint passes clean; `All matched files use Prettier code style!`; Ruff `All checks passed!`; `10 files already formatted`; the twin prints nothing |
+| `npm run typecheck` | 0    | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`                                                                                          |
+| `npm test`          | 0    | Vitest `Test Files 4 passed (4)`, `Tests 107 passed (107)`; pytest `134 passed` (`157 passed` after the review round)                                    |
+| `npm run build`     | 0    | `dist/index.html 0.31 kB`, `dist/assets/index-….js 218.62 kB`                                                                                            |
 
 `core/` rejects the browser and Node: a planted `document.title`, `process.argv` and `import { readFileSync } from "node:fs"` in `core/src/` fail `tsc -b` with `TS2584 Cannot find name 'document'` and `TS2591 Cannot find name 'process'` and `'node:fs'`.
 
@@ -187,6 +187,60 @@ The first row is the route the brief names: a file under a path ESLint ignores h
 - In HTML and CSS, `/*! … */`, `prettier-ignore`, `@license` and `@preserve` comments are refused even with a link.
 
 **Between the two rules**, by language: the directive words; the suppression syntax (` -- <reason>` against `  # <reason>`); no clause about naming `local/no-comments` in Python, since no comment can reach the twin; docstrings on public top-level functions and classes against doc comments before `export`; an f-string counts as a literal even when it names a variable, while a template with `${…}` does not; the twin also checks HTML and CSS and refuses notebooks; and each coverage test asks its own linter which files it skips.
+
+## Review round 1
+
+The independent review of `14aa5e4` ([review](https://github.com/KaneNguyen03/fair-copy/pull/1#pullrequestreview-6510436153)) passed with conditions: two Should-fix items in the Python twin and twelve notes. This round fixes S1, S2 and notes 1, 2, 6, 7, 10 and 12, and writes notes 4, 5, 8 and 10 into `docs/plan.md`. Notes 3, 9 and 11 need no change. Every probe with an odd file ran under `ulimit -v 4000000` and `timeout`.
+
+**S1: a directive in a suppression's reason.** Each row was the whole of a new `batch/src/fair_copy_batch/probe.py`, run through the twin and the full `npm run lint`, first on `14aa5e4`, then with the fix. A control replaces the reason with prose.
+
+| Probe                                                                                    | `14aa5e4`: twin / `lint` | Fixed: twin / `lint` | What Ruff did on `14aa5e4`                          |
+| ---------------------------------------------------------------------------------------- | ------------------------ | -------------------- | --------------------------------------------------- |
+| `import sys  # noqa: F401  # isort: skip_file`, then `import os  # noqa: F401  # reason` | 0 / 0                    | 1 / 1                | obeyed `isort: skip_file`: no `I001`                |
+| control: `# the reason`                                                                  | 0 / 1                    | 0 / 1                | `I001 Import block is un-sorted or un-formatted`    |
+| `import os,sys  # noqa: E401, F401, I001  # fmt: skip`                                   | 0 / 0                    | 1 / 1                | obeyed `fmt: skip`: `ruff format --check` 0         |
+| control: `# the reason`                                                                  | 0 / 1                    | 0 / 1                | `1 file would be reformatted`                       |
+| `# noqa: E501  # ruff: noqa: F401`, then `import os`                                     | 0 / 1                    | 1 / 1                | obeyed `ruff: noqa: F401`: only `RUF100`, no `F401` |
+| control: `# the reason`                                                                  | 0 / 1                    | 0 / 1                | `RUF100` and `F401 'os' imported but unused`        |
+| `import os  # noqa: F401  # noqa`                                                        | 0 / 0                    | 1 / 1                | nothing to report                                   |
+| `import os  # noqa: F401  # pragma: no cover`                                            | 0 / 0                    | 1 / 1                | nothing to report                                   |
+| `import os  # noqa: F401  # nosec`                                                       | 0 / 0                    | 1 / 1                | nothing to report                                   |
+| `total: int = 'one'  # type: ignore[assignment]  # noqa: E501`                           | 0 / 1                    | 1 / 1                | `RUF100`                                            |
+| `total: int = 'one'  # noqa: E501  # type: ignore[assignment]`                           | 0 / 1                    | 1 / 1                | `RUF100`                                            |
+
+The twin now refuses a justified suppression whose reason matches a directive word. Its tests add these lines and three more: a directive after prose in the reason, the reason in upper case, and `# ty: ignore[…]` as the reason of a `# ruff: ignore[…]`.
+
+**S2: newer type-checker ignores.** The directive words now include `basedpyright`, `pyrefly` and `ty` followed by `:`, and any word followed by `: ignore`, in any letter case. Each line below, with its link, after `total = 1`:
+
+| Comment                                                     | `14aa5e4`: twin | Fixed: twin / `lint` |
+| ----------------------------------------------------------- | --------------- | -------------------- |
+| `# ty: ignore[unused-ignore-comment] <docs.astral.sh link>` | 0               | 1 / 1                |
+| `# pyrefly: ignore <docs.python.org link>`                  | 0               | 1 / 1                |
+| `# basedpyright: ignore <docs.python.org link>`             | 0               | 1 / 1                |
+| `# Ty: Ignore <docs.astral.sh link>`                        | 0               | 1 / 1                |
+| `# zuban: ignore <docs.python.org link>`                    | 0               | 1 / 1                |
+
+**Failing first.** The new `tools/test_no_comments.py` run against the twin of `14aa5e4`: `22 failed, 134 passed`. The 22 are the eleven reason lines, eight S2 forms (the five above, `PYREFLY: IGNORE`, `BasedPyright: Ignore` and a file-level `# ty: strict`) and three unreadable files. With the fix: `157 passed`.
+
+**Note 1: Python that no check reads.** A new test fails when git tracks or would add a file with a `.pyw` suffix, another letter case of `.py` or `.pyi`, or no such suffix and a Python shebang on its first line. It reads at most 256 bytes of a regular file and skips symlinks. Each plant held `total = 1  # narration` and was not added to git:
+
+| Plant                                                | Twin | `ruff check` | pytest                                                                         |
+| ---------------------------------------------------- | ---- | ------------ | ------------------------------------------------------------------------------ |
+| `batch/src/fair_copy_batch/gui.pyw`                  | 0    | 0            | `FAILED test_finds_no_python_file_that_no_check_reads`; `1 failed, 155 passed` |
+| `batch/src/fair_copy_batch/LOUD.PY`                  | 0    | 0            | the same                                                                       |
+| `batch/run-job`, first line `#!/usr/bin/env python3` | 0    | 0            | the same                                                                       |
+
+`AGENTS.md` rule 2 now names these, and `.htm`, `.svg` and `.scss`, as not checked.
+
+**Note 2: git's exit code.** The Python coverage tests assert that `git ls-files` exits 0. With `GIT_DIR` set to a missing folder, `test_finds_no_tracked_python_file_under_a_path_that_git_ignores` passed on `14aa5e4` (`1 passed`) and now fails: `AssertionError: fatal: not a git repository`, `returncode=128`.
+
+**Note 7: files the twin cannot read.** A file with a byte order mark, a Latin-1 file and a syntax error each give `<file>:1:1: Cannot check this file: save it as UTF-8 without a byte order mark, with valid syntax.` and exit 1, instead of a traceback. Three tests cover them.
+
+**Notes 6, 10 and 12, documents.** `AGENTS.md` names the Python string forms that pass both checks. `AGENTS.md` and `README.md` say what the uv pin does: 0.13.13 or a later 0.13 release. `docs/plan.md` explains that the first draft's decision numbers differ from section 8's. The pull request body describes the changes to the rule's tests. The count in this log's green table is corrected.
+
+**Notes 4, 5, 8 and 10, plan.** One sentence each in `docs/plan.md`: entry 4 adds the lint that keeps `core/` from importing other workspaces, React, Vite or a computed `import()`; entries 2 and 8 add a gate that refuses an image, a PDF or OCR text outside the signed-off list; Kane chooses a Python type checker before entry 5; and entry 2's lock for the model jobs must not break `uv sync --locked` on the ARM build machine.
+
+**Gates after the round.** `npm run lint` 0, `npm run typecheck` 0, `npm run build` 0. Vitest `Tests 107 passed (107)`, and pytest `157 passed` under `ulimit -v 4000000`. `npm test` as a whole cannot run under that limit: Rolldown panics while it loads `vitest.config.ts` (`The global thread pool has not been initialized`, `Resource temporarily unavailable`). So Vitest, which reads no odd file, ran without it.
 
 ## Not verified
 
