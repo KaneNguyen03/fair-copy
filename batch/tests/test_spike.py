@@ -112,6 +112,47 @@ def test_rules_take_the_amount_below_a_keyword_without_one() -> None:
     assert readings["total"].rule == "row-below"
 
 
+def test_rules_read_a_keyword_through_ocr_confusions() -> None:
+    readings = read_receipt([line("T0TA1", 0), line("55.000", 0, 300)])
+    assert readings["total"].amount == 5_500_000
+
+
+def test_rules_take_the_amount_nearest_the_keyword_line() -> None:
+    lines = [
+        line("SUBTOTAL", 0),
+        line("20.000", 2, 300),
+        line("TAX", 9),
+        line("2.000", 10, 300),
+    ]
+    rows = read_receipt(lines)
+    assert rows["tax"].amount == 200_000
+
+
+def test_rules_fall_back_to_the_largest_amount_off_payment_rows() -> None:
+    readings = read_receipt(
+        [
+            line("ITEM", 0),
+            line("30.000", 0, 300),
+            line("CASH", 40),
+            line("50.000", 40, 300),
+        ]
+    )
+    assert readings["total"].amount == 3_000_000
+    assert readings["total"].rule == "largest-amount"
+
+
+def test_rules_take_the_largest_of_several_total_rows() -> None:
+    readings = read_receipt(
+        [
+            line("TOTAL", 0),
+            line("80.000", 0, 300),
+            line("TOTAL", 40),
+            line("88.000", 40, 300),
+        ]
+    )
+    assert readings["total"].amount == 8_800_000
+
+
 def test_scores_absent_fields_and_lists() -> None:
     assert is_right(None, None)
     assert not is_right(None, 100)
@@ -180,6 +221,25 @@ def test_finds_the_lowest_value_token_probability() -> None:
     assert math.isclose(probabilities["total"] or 0, 0.6)
     assert math.isclose(probabilities["tax"] or 0, 0.7)
     assert probabilities["service"] is None
+
+
+def test_finds_probabilities_when_an_end_token_follows_the_reply() -> None:
+    tokens = [
+        ('{"tax": ', 0.0),
+        ("1.000", math.log(0.5)),
+        ("}", 0.0),
+        ("<|im_end|>", 0.0),
+    ]
+    content = '{"tax": 1.000}'
+    assert min_probs(content, tokens, ("tax",)) == {"tax": None}
+    quoted = [
+        ('{"tax": "', 0.0),
+        ("1.000", math.log(0.5)),
+        ('"}', 0.0),
+        ("<|im_end|>", 0.0),
+    ]
+    probability = min_probs('{"tax": "1.000"}', quoted, ("tax",))["tax"]
+    assert math.isclose(probability or 0, 0.5)
 
 
 def test_gives_no_probability_when_tokens_do_not_rebuild_the_reply() -> None:

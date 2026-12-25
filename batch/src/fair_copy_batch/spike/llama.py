@@ -30,6 +30,8 @@ class Reply:
     content: str
     values: dict[str, object] | None
     min_probs: dict[str, float | None]
+    token_count: int
+    tail: list[str]
     wall_seconds: float
     prompt_tokens: int | None
     prompt_ms: float | None
@@ -128,10 +130,12 @@ def min_probs(
     for text, logprob in tokens:
         offsets.append((position, position + len(text), logprob))
         position += len(text)
-    if "".join(text for text, _ in tokens) != content:
-        return dict.fromkeys(fields)
+    shift = "".join(text for text, _ in tokens).find(content) if content else -1
     found: dict[str, float | None] = dict.fromkeys(fields)
-    for field, (start, end) in value_spans(content, fields).items():
+    if shift < 0:
+        return found
+    for field, (value_start, value_end) in value_spans(content, fields).items():
+        start, end = value_start + shift, value_end + shift
         if start == end:
             continue
         overlapping = [
@@ -159,6 +163,7 @@ def ask(
         },
         "logprobs": True,
         "top_logprobs": 1,
+        "n_probs": 1,
         "cache_prompt": False,
     }
     started = time.monotonic()
@@ -180,6 +185,8 @@ def ask(
         content=content,
         values=values,
         min_probs=min_probs(content, tokens, fields),
+        token_count=len(tokens),
+        tail=[text for text, _ in tokens[-3:]],
         wall_seconds=wall,
         prompt_tokens=timings.get("prompt_n"),
         prompt_ms=timings.get("prompt_ms"),

@@ -28,6 +28,8 @@ def reply_record(reply: llama.Reply) -> dict[str, object]:
         "predicted_ms": reply.predicted_ms,
         "valid_json": reply.values is not None,
         "min_probs": reply.min_probs,
+        "token_count": reply.token_count,
+        "tail": reply.tail,
     }
 
 

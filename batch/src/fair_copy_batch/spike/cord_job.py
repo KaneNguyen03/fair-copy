@@ -139,6 +139,7 @@ def main(arguments: list[str]) -> int:
                 "b_predicted_tokens": reply.predicted_tokens,
                 "b_predicted_ms": reply.predicted_ms,
                 "b_valid_json": reply.values is not None,
+                "b_tokens": reply.token_count,
                 "label_adds_up": adds_up,
                 "fields": fields,
             }

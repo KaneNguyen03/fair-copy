@@ -1,7 +1,7 @@
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 
 AMOUNT = {
-    "anyOf": [{"type": "string", "pattern": "^[0-9][0-9.,]{0,14}$"}, {"type": "null"}]
+    "anyOf": [{"type": "string", "pattern": "^[1-9][0-9.,]{2,14}$"}, {"type": "null"}]
 }
 SHORT_TEXT = {"anyOf": [{"type": "string", "maxLength": 60}, {"type": "null"}]}
 
@@ -14,13 +14,16 @@ RECEIPT_SCHEMA = {
 }
 RECEIPT_PROMPT = (
     "This image is a shop receipt from Indonesia. Read four amounts printed on it "
-    "and answer in JSON. total: the final amount the customer has to pay, often "
-    "labelled TOTAL or GRAND TOTAL; never the cash handed over and never the change. "
-    "subtotal: the amount before tax and service, often labelled SUBTOTAL. tax: the "
-    "tax amount, often labelled TAX, PAJAK, PPN or PB1. service: the service charge, "
-    "often labelled SERVICE or SVC. Copy each amount's digits and separators exactly "
-    "as printed, without the currency. Use null for an amount the receipt does not "
-    "print."
+    "and answer in JSON. Take each amount only from the line whose label names it, "
+    "and copy its digits and separators exactly as printed, without the currency. "
+    "total: the final amount to pay, on the line labelled TOTAL or GRAND TOTAL; "
+    "never the cash handed over, the change (KEMBALI) or an item price. "
+    "subtotal: only from a line labelled SUBTOTAL or SUB TOTAL; if no such line is "
+    "printed, null, even when it would equal the total. "
+    "tax: only from a line labelled TAX, PAJAK, PPN or PB1. "
+    "service: only from a line labelled SERVICE, SERVICE CHARGE or SVC; never the "
+    "change. "
+    "When the receipt prints no such line, answer null for that field; never 0."
 )
 
 INVOICE_FIELDS = (
