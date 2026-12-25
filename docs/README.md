@@ -1,0 +1,13 @@
+# Documentation
+
+Every document in this repository is listed here. Add a row when you add a document.
+
+| Document                     | What it holds                                                                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [plan.md](plan.md)           | The approved build plan: the demo, architecture, free limits, evaluation, privacy, design, the entries and the owner's decisions. |
+| [qa/](qa/README.md)          | Test logs, one per entry.                                                                                                         |
+| [../AGENTS.md](../AGENTS.md) | The layout, the commands and the rules every pull request follows.                                                                |
+| [../README.md](../README.md) | What the project is, its status and how to run the checks.                                                                        |
+| [../LICENSE](../LICENSE)     | The MIT licence of the code.                                                                                                      |
+
+`plan.md` is left out of Prettier (`.prettierignore`) so that it stays as Kane approved it.

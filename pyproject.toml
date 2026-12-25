@@ -1,0 +1,19 @@
+[tool.uv]
+required-version = ">=0.13.13,<0.14"
+
+[tool.uv.workspace]
+members = ["batch"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PGH", "RUF"]
+
+[tool.pytest]
+testpaths = ["batch", "tools"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
+pythonpath = ["batch/src", "tools"]
