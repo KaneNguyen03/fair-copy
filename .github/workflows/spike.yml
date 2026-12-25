@@ -7,7 +7,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [lock, fatura, cord-train, cord-dev, search]
+        options: [lock, fatura, cord-train, cord-dev, search, fatura+cord-train]
       runs:
         description: For search, the ids of the runs to search, separated by spaces
         required: false
@@ -36,6 +36,7 @@ jobs:
       contents: read
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
+      cord: ${{ steps.mode.outputs.cord }}
       runs: ${{ steps.mode.outputs.runs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -53,9 +54,11 @@ jobs:
             mode=$(jq -r '.mode' batch/models/run-request.json)
             runs=$(jq -r '.runs // "" ' batch/models/run-request.json)
           fi
-          case "$mode" in lock|fatura|cord-train|cord-dev|search) ;; *) echo "unknown mode"; exit 1 ;; esac
+          case "$mode" in lock|fatura|cord-train|cord-dev|search|fatura+cord-train) ;; *) echo "unknown mode"; exit 1 ;; esac
           case "$runs" in *[!0-9\ ]*) echo "run ids must be digits"; exit 1 ;; esac
+          case "$mode" in *cord-train*) cord=train ;; *cord-dev*) cord=dev ;; *) cord="" ;; esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "cord=$cord" >> "$GITHUB_OUTPUT"
           echo "runs=$runs" >> "$GITHUB_OUTPUT"
           echo "mode $mode"
 
@@ -85,7 +88,7 @@ jobs:
 
   fatura:
     needs: plan
-    if: needs.plan.outputs.mode == 'fatura'
+    if: contains(needs.plan.outputs.mode, 'fatura')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
@@ -152,6 +155,8 @@ jobs:
           batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
             --group fatura --root "$RUNNER_TEMP/data" --report "$RUNNER_TEMP/out/fatura-fetch.json"
       - name: Time A and B on 5 FATURA pages
+        env:
+          HF_HUB_OFFLINE: "1"
         run: |
           batch/models/.venv/bin/python -m fair_copy_batch.spike.fatura_job --zip "$RUNNER_TEMP/data/FATURA2.zip" \
             --work "$RUNNER_TEMP/work" --out "$RUNNER_TEMP/out/fatura.json" \
@@ -159,6 +164,12 @@ jobs:
       - name: Show the llama-server log of synthetic pages
         if: always()
         run: tail -n 120 "$RUNNER_TEMP/work/llama-server.log" || true
+      - &selffetched
+        name: List models that Paddle fetched by itself
+        if: always()
+        run: |
+          find "$HOME/.paddlex" "$HOME/.cache/huggingface" "$HOME/.cache/modelscope" \
+            -maxdepth 3 -type d 2>/dev/null || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
@@ -168,7 +179,7 @@ jobs:
 
   cord:
     needs: plan
-    if: startsWith(needs.plan.outputs.mode, 'cord-')
+    if: needs.plan.outputs.cord != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
@@ -178,7 +189,7 @@ jobs:
       matrix:
         shard: [0, 1]
     env:
-      MODE: ${{ needs.plan.outputs.mode }}
+      MODE: cord-${{ needs.plan.outputs.cord }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -195,6 +206,8 @@ jobs:
           batch/models/.venv/bin/python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
             --group "$MODE" --root "$RUNNER_TEMP/data" --report "$RUNNER_TEMP/out/cord-fetch.json"
       - name: Read 10 receipts with A and B, all output kept private
+        env:
+          HF_HUB_OFFLINE: "1"
         run: |
           split="${MODE#cord-}"
           private="$RUNNER_TEMP/private"
@@ -207,6 +220,7 @@ jobs:
             batch/models/.venv/bin/python -m fair_copy_batch.spike.failure "$private/job.log"
             exit 1
           fi
+      - *selffetched
       - name: Remove the private folder
         if: always()
         run: rm -rf "$RUNNER_TEMP/private" "$RUNNER_TEMP/data"
@@ -216,7 +230,7 @@ jobs:
           cat "$RUNNER_TEMP/out/$MODE-${{ matrix.shard }}.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ${{ needs.plan.outputs.mode }}-${{ matrix.shard }}
+          name: cord-${{ needs.plan.outputs.cord }}-${{ matrix.shard }}
           path: ${{ runner.temp }}/out
           retention-days: 30
 

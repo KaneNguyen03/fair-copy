@@ -54,11 +54,21 @@ def load_ocr(models: Path) -> tuple[object, float]:
     return pipeline, time.monotonic() - started
 
 
+def table_config() -> dict[str, object]:
+    from paddlex.inference import load_pipeline_config
+
+    config = load_pipeline_config("PP-StructureV3")
+    table_ocr = config["SubPipelines"]["TableRecognition"]["SubPipelines"]["GeneralOCR"]
+    table_ocr["use_textline_orientation"] = False
+    return config
+
+
 def load_tables(models: Path) -> tuple[object, float]:
     started = time.monotonic()
     from paddleocr import PPStructureV3
 
     pipeline = PPStructureV3(
+        paddlex_config=table_config(),
         use_doc_orientation_classify=False,
         use_doc_unwarping=False,
         use_seal_recognition=False,
