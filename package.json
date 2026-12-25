@@ -1,0 +1,28 @@
+{
+  "name": "fair-copy",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "core",
+    "evals",
+    "site"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace site",
+    "lint": "eslint . && eslint --quiet --config eslint.no-comments.config.js . && prettier --check . && uv run ruff check && uv run ruff format --check && uv run python tools/no_comments.py",
+    "format": "prettier --write . && uv run ruff format",
+    "typecheck": "tsc -b && uv run ruff check --select ANN",
+    "test": "vitest run && uv run pytest"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

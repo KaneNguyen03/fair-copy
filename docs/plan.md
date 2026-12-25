@@ -1,0 +1,420 @@
+# Plan: structured extraction and reconciliation
+
+Status: approved by Kane on 26 December 2026, with these choices: the name Fair Copy (D1); he prints and photographs the sample invoices and contributes his own receipts after redaction (D3); no visitor upload at launch (D2). D4 and D5 in section 8 are still open.
+
+Name: **Fair Copy** (section 8, D1). A pipeline reads messy invoices, receipts and forms and turns them into validated JSON. It checks that JSON against a supplier and purchase-order database, and it sends low-confidence fields to a person to review. Every quality claim is scored field by field on a frozen test set and reported **separately for each source**. Real documents are never mixed with synthetic ones.
+
+Every fact about a tool, price, limit, licence or model links to a source read on 2026-12-25 (UTC). The link targets are listed at the end. Anything not confirmed is in section 10.
+
+## Changes since the first draft
+
+1. **FATURA is synthetic.** It uses real layouts filled with random text and generated logos ([paper §3.1][fatura-paper]). It is now labelled "synthetic, layouts copied from real invoices" everywhere. No headline mixes sources. The real-document claims are recounted with their intervals (section 4).
+2. **More real documents:**
+   - FCC political-advertising invoices: real, multi-page scans, with CC0 labels. They are scored but never shown.
+   - Optional: Kane's own Vietnamese receipts.
+   - A print-and-capture set: generated invoices printed and photographed for real.
+3. **Compute moved.** Models run on the public repository's free x86 runners and on Kane's graphics card. The shared two-core ARM build machine runs only TypeScript. PaddlePaddle has no Linux aarch64 wheel ([PyPI][pypi-paddle]). Each step now carries a minutes-per-page figure and its source (section 3).
+4. **The spike is entry 2.** It is cut to three questions, and every exit is real.
+5. **No real image is committed before Kane's privacy sign-off.** Mock-ups use generated and FATURA documents only. Images of real documents are fetched by hash at build time. Raw OCR text of real documents is never committed.
+6. **Defaults instead of decisions:** MIT licence, public from the first commit, merged by the coordinator bot after an independent review, `main` requires green CI and a `qa-review` status, Cloudflare hosting. Decisions D2, D4, D7, D8 and D9 are gone.
+7. **Splits by base document, supplier and template.** One template family is test-only. 30 documents are sealed for the final claim, and every look at the test set is logged.
+8. **New metrics:** a document-level silent-error rate, a trade-off curve between straight-through rate and silent errors, and a documents-opened curve. Reconciliation is scored on extracted values, with at least 10 test documents per case.
+9. **New name.** "Spike File" can read as a spiked or rejected file. The new name is "Fair Copy", searched the same way as before (section 8).
+10. **Smaller entries.** The generator and the metrics are each split in two. PaddleOCR-VL is dropped from the main path, so Kane's computer needs one binary only. The plan picks PP-OCRv5 and quotes PP-OCRv5's speed.
+
+**Review points changed or not taken, with the reason:**
+- **The Python no-comments twin stays in entry 1**, not entry 5: Python first appears in the entry 2 spike.
+- **B's probability comes from `n_probs`, not `post_sampling_probs`.** Decoding is greedy, and the server README says `n_probs` then gives "a simple softmax of the logits" ([server docs][llama-server]).
+- **The privacy sign-off covers about 12 images, not 230:** only signed-off images are ever committed.
+- **The FATURA truth check covers one document per template, at most 25, not 40:** parser errors are per template.
+
+## 1. What a visitor can do and see
+
+**The demo in two minutes**
+
+1. The home page is a queue of 24 documents with status stamps: *auto-accepted*, *needs review*, *on hold*. They include real CORD receipts (after the privacy sign-off), FATURA invoices, and generated English and Vietnamese invoices that were blurred, folded or stamped, some of them printed and photographed for real.
+2. The visitor opens a two-page invoice. The image is on the left with a box on each field. The fields are on the right, flagged fields first, in stamp red, each with its reason. For example: "Line items add up to 4,180.00. The subtotal reads 4,130.00."
+3. The reconciliation panel shows: supplier found, purchase order open, amount within tolerance. It also shows **"bank account differs from supplier record: hold"**. The visitor accepts, corrects or holds each field. Those choices stay in the browser.
+4. The scorecard shows one block per source, each with 95% intervals. It also shows the flagged-fields curve and the trade-off between straight-through rate and silent errors.
+5. A test-set gallery shows one invoice from the dev split at every degradation level, next to its truth.
+
+**The sentence the visitor reads** (on the home page and the scorecard; a clause is removed if its optional entry is dropped):
+
+> These results come from 270 test documents: 50 real Indonesian shop receipts (CORD, scored on totals and line items only), 40 real US television-advertising invoices (FCC public files, scored on four header fields and not shown here), 20 real Vietnamese receipts photographed by the author, 30 synthetic invoices on layouts copied from real ones (FATURA), 100 invoices we generated and damaged by software, and 30 of those generated and FATURA invoices printed, folded and photographed for real; supplier matching is tested on generated records only.
+
+**What proves the skill:** field accuracy, exact and normalised, by field type and by degradation. Line-item matching covers tables. The scorecard also reports the straight-through rate and the silent-error rate, with a calibrated confidence curve. Every figure is given per source with an interval, and CI recomputes all of them from committed predictions with no model running. **Real-document evidence is limited.** No real supplier, purchase order or bank record exists in the set, so reconciliation is proven on generated data only. The scorecard says so.
+
+**Not a duplicate:** Contact Sheet does retrieval and cited answers. Countersign Desk gates agent actions. This project does document understanding, schema validation, calibration and record matching.
+
+## 2. Architecture
+
+```
+document ─► guard ─► pages ─► A: OCR + layout + rules ─┐
+                         └──► B: small vision model ──┴► merge ─► validate ─► calibrate ─► reconcile ─► queue
+         Python, on free x86 runners and Kane's GPU    │   TypeScript: CI, build machine, visitor's browser │
+```
+
+**The model boundary.** Models run as batch jobs and write predictions as JSON. For real documents those files hold field values and confidence features only, never raw OCR text. Everything after the merge step is deterministic TypeScript, so it runs in CI and in the browser with no model.
+
+| Part | Choice | Reason | Rejected |
+|---|---|---|---|
+| Extractor A | [PaddleOCR][paddle] (Apache 2.0) PP-OCRv5 mobile detection and recognition, plus PP-StructureV3 for tables. Vietnamese uses `latin_PP-OCRv5_mobile_rec` with `lang="vi"` ([languages][paddle-vi]). Installed from the `manylinux1_x86_64` wheel on GitHub's x86 runners ([PyPI][pypi-paddle]). | Fast on CPU; gives recognition scores and table cell coordinates. | Installing on the ARM build machine: no wheel exists. PP-OCRv6: it publishes no CPU timings yet ([timings][paddle-times]). |
+| A fallback | `tesseract-ocr` with `tesseract-ocr-vie` from Ubuntu noble ([package][ubuntu-tess]). | Installs anywhere if PaddleOCR fails. | — |
+| Extractor B | [Qwen3-VL-2B-Instruct][qwen2b] (Apache 2.0) as a [Q8_0 GGUF of 1.83 GB][qwen2b-gguf] on the runners. [Qwen3-VL-4B][qwen4b] (Apache 2.0) on Kane's GPU. Both run on prebuilt [llama.cpp][llama-rel] binaries (MIT; `ubuntu-x64` and `win-cuda-12.4-x64` builds published 2026-12-25), so nothing is compiled. | llama-server takes images, constrains output with `json_schema`, and returns token probabilities with `n_probs` ([server docs][llama-server]). | [olmOCR][olmocr]: needs at least 12 GB of GPU RAM, and outputs text, not fields. Paid APIs and Workers AI are ruled out by the brief. |
+| B's input | Field and table regions cropped from A's boxes, or whole pages if the spike shows crops lose accuracy. | Each visual token covers 32×32 px (16 px patches merged 2×2, [preprocessor][qwen-pre]). An A4 page at 150 dpi is about 2,100 tokens, so crops of a quarter of the page cut that to about 500. | — |
+| Tables | PP-StructureV3 per page, B on the table crops, and a cross-page rule: a repeated header row is not an item, and a row split across pages is joined. | No extra install. | [PaddleOCR-VL-1.8][pvl18] (0.9B, Apache 2.0, cross-page tables): kept as the fallback if the multi-page slice fails (section 9). |
+| Merge | Field by field: A–B agreement, plus an evidence check that the value appears in A's text near its box. | The cheapest strong error signals. | Self-reported confidence. |
+| Validation | JSON Schema with generated TypeScript types, normalisers and arithmetic checks. | One schema everywhere. | — |
+| Database | SQLite built from `db/seed.sql`: suppliers, bank accounts, purchase orders, goods receipts, past invoices. Shipped to the browser as JSON. | Small, committed, reproducible. | A hosted database: no public writes needed. |
+| Site | Vite, React, TypeScript, static, on [Workers static assets][cf-assets]. | Static requests are free and unlimited. | Anything with a Worker script on the main path. |
+| Generated documents | [Typst][typst] (Apache 2.0) to PDF, then images. [Augraphy][augraphy] (MIT, last release 8.2.6 on 2023-12-31, [PyPI][pypi-aug]), pinned in a lockfile and a container image. | Exact truth, controlled degradation. | — |
+| Lint | `eslint-rules/no-comments.ts` and its test copied from [countersign-desk][csd]. A Python twin uses the same allow-list and the same test cases. | Earlier from-scratch rules failed review. | A new rule. |
+
+**Validation rules.**
+- Amounts are integer minor units plus an ISO 4217 code. VND has no minor unit.
+- A Vietnamese "1.234.567" means more than a million; an English "1,234.56" means more than a thousand. The locale comes from the template or the detected language.
+- Each line must satisfy quantity × unit price = amount, within one minor unit.
+- Lines must sum to the subtotal, and subtotal plus tax and service must equal the total. The tax rate comes from a per-country list.
+- Dates: dd/mm/yyyy for Vietnamese, the template's format otherwise, then ISO 8601. The due date may not come before the issue date.
+- Tax IDs are checked for format, and for a check digit where the country has one.
+- A failed rule flags the field with that rule's name. The value is never "fixed" silently.
+
+**Confidence.** Features per field:
+- A's mean recognition score;
+- B's lowest token probability over **value tokens only**, excluding keys and punctuation forced by the schema. Decoding is greedy, and llama-server documents that `n_probs` then gives "a simple softmax of the logits", which is the model's own distribution;
+- A–B agreement;
+- the evidence check;
+- validator results;
+- field type;
+- a blur score for the page.
+
+A logistic calibrator is fitted only on the calibration split. The flag threshold is frozen there, before the test split is scored. Self-reported confidence is kept as a baseline only.
+
+**Reconciliation rules**, each shown with its reason:
+
+| Rule | Decision |
+|---|---|
+| Supplier | Match on tax ID, then fuzzy name match above a threshold. No match: *on hold*. |
+| Purchase order | Must exist and be open for that supplier. Missing: *needs review*. |
+| Amount | Within ±1%, or within 10,000 VND / 1.00 USD, whichever is smaller: match. Outside: *needs review*. |
+| Duplicates | Same supplier and number, or same supplier, amount and date within 7 days: *on hold*, with a link to the earlier record. |
+| Bank account | Differs from the record, **or is unreadable**: always *on hold*. |
+| Line items | Three-way match of PO line, received quantity and invoice quantity. Short delivery: flagged. |
+
+A document is released only when every flag is cleared and the reconciliation decision is *match*.
+
+## 3. Where it runs and what it costs
+
+There is no paid model and no paid host. The shared ARM build machine (2 cores) runs only `npm ci`, lint, tests and the site build.
+
+| Where | Free limit | Use here | Source |
+|---|---|---|---|
+| Workers static assets | Free and unlimited requests; 20,000 files a version; 25 MiB a file | Public site | [billing][cf-assets], [limits][cf-limits] |
+| Workers AI | Already used up by two other projects | **Not used** | brief |
+| Actions, public repository | Standard runners free and unlimited. `ubuntu-latest` has 4 CPU, 16 GB RAM and 14 GB SSD. Jobs last up to 6 h, with 20 at a time; 256 matrix jobs a run; 10 GB cache a repository | CI; A and B batch runs, sharded | [billing][gh-billing], [runners][gh-runners], [limits][gh-limits] |
+| Actions terms | "only … to develop and test your application(s)"; "excessive usage may result in the restriction of access" | Batch runs are tests of this project. Budget: at most 40 runner-hours a pass, at most 4 passes | [terms][gh-terms] |
+| Kane's RTX 4070, 12 GB | Granted slots only | Qwen3-VL-4B pass | brief |
+| Hugging Face Gradio or ZeroGPU Spaces | Gradio and Docker Spaces need a paid plan; ZeroGPU gives visitors 2–5 min a day | Not planned | [Spaces][hf-spaces], [ZeroGPU][hf-zero] |
+
+**Minutes per page, per step.** No source gives a speed for these models on these machines, so estimates are marked as such. Entries 2 and 26 measure the real speeds and commit the logs.
+
+| Step | Where | Min per page | Source |
+|---|---|---|---|
+| Render and degrade generated pages | Runner | under 0.1 (estimate) | not published; logged in entry 7 |
+| A: PP-OCRv5 mobile detection + recognition | Runner, 4 CPU | about 0.05 (estimate: 57.77 ms detection + 21.20 ms per text line on an 8-thread Xeon, × ~60 lines, × 2 for 4 CPUs) | [PaddleOCR timings][paddle-times] |
+| A: PP-StructureV3 tables | Runner | unknown | not published; measured in entry 2 |
+| B-small, whole page (~2,100 tokens) | Runner, 4 CPU | 2–4 (estimate) | A desktop Ryzen took 235 s to encode a 4,070-token image ([llama.cpp #9246][llama-9246]). A Raspberry Pi 5 reads a 1.5B Q4_0 prompt at 51.5 tok/s and writes 12.4 tok/s on 2 threads ([CNX][cnx]) |
+| B-small, crops (~500 tokens) | Runner | about 1 (estimate) | same sources |
+| B-small, whole page | ARM build machine | 4–8 (reviewer's estimate) | same; **not used** |
+| B-large, Qwen3-VL-4B Q4 | RTX 4070 | 0.1–0.3 (estimate) | RTX 4070, Llama-2-7B Q4_0: prompt 3,179 tok/s, writing 92.3 tok/s ([Vulkan scoreboard][vk-board]) |
+| Validate, calibrate, reconcile, score | CI / browser | milliseconds | our code |
+
+**Work size.** The test split is 270 documents (about 345 pages) and the calibration split 300 documents (about 315 pages), so about 660 pages a pass.
+- B-small on runners: 11–44 runner-hours. Split into 20 shards, that is under 2.5 hours of wall time.
+- B-large on the 4070: 1.1–3.3 hours, which fits one or two 3-hour slots.
+
+**Where free cannot do the job.** A live server would cost money: Hugging Face CPU Upgrade is US$0.03 an hour, about US$22 a month and too slow for a vision model; a T4 small is US$0.40 an hour, about US$292 a month ([pricing][hf-spaces]). The free claim instead: "accuracy figures are batch runs on a frozen test set, which the site replays".
+
+## 4. Evaluation
+
+**Sources and licences** (each read from the dataset's own page):
+
+| Source | Real? | Licence / terms | Shown | Committed | Use |
+|---|---|---|---|---|---|
+| [CORD v2][cord-hf] (1,000 Indonesian receipts, 800/100/100) | **Real** | CC BY 4.0 ([repo][cord]); labels drop `store_info`, `payment_info` and `etc`, and have no date class | Only ~12 signed-off images | Labels; image hashes | Official test → 50 test; official dev → 100 calibration; train → dev |
+| FCC political-advertising invoices ([DeepForm][deepform]) | **Real** (TV-station invoices and contracts from FCC public files) | Labels: CC0 1.0 ([Byrnes archive][byrnes]). The PDFs carry no stated licence | **Never** | Labels, PDF URLs and hashes | 40 test documents, first 2 pages: advertiser, order number, flight start and end |
+| Kane's own receipts (optional) | **Real** (Vietnamese) | His own photographs, released under the repository licence after redaction | Yes, after sign-off | Yes | 20 test |
+| Print-and-capture (Kane) | Real capture of synthetic content | Ours | Yes | Yes | 30 test |
+| [FATURA][fatura] | **Synthetic**: real layouts, random text, generated logos ([paper][fatura-paper]) | CC BY 4.0 | Yes | Yes | Unseen-template split: 30 test, 50 calibration |
+| Generated (ours) | Synthetic | Ours; invented data, `example.com` addresses ([RFC 2606][rfc2606]) | Yes | Yes | 100 test, 150 calibration, dev |
+| [RealKIE][realkie] FCC Invoices | Real | CC BY-NC 4.0 | — | — | Not used: non-commercial does not fit an MIT repository |
+| SROIE, MC-OCR, FUNSD, DocILE, XFUND | Real | No public licence found, or research-only / non-commercial ([SROIE][sroie], [FUNSD terms][funsd-terms], [DocILE][docile], [XFUND][xfund]) | — | — | Not used |
+
+**What each Kane set adds and costs:**
+- **Print-and-capture**: real optics on known truth, and real multi-page tables. He prints 30 documents (about 45 pages) drawn from the test-only template family and the FATURA test split, folds or stamps some, photographs each page with a phone in three kinds of light, and scans them if he has a scanner. Agents align each capture to its truth. His time: about 1 h 45 min.
+- **Own receipts**: the only real Vietnamese evidence. He chooses 20 receipts from chain stores (to avoid revealing where he lives) and photographs them (about 20 min). An agent redacts names, card digits and phone numbers and drafts the truth. He checks each one (about 3 min each, 60 min). His time: about 1 h 20 min.
+
+**What the generated and FATURA sets cannot prove:** real layout variety, real handwriting, real thermal fading, or real camera behaviour. That is why each source has its own scorecard block.
+
+**Splits.**
+- Each generated base document goes, with all its degraded and printed variants, into exactly one split.
+- Suppliers are partitioned across splits. One template family (a second Vietnamese VAT layout) is **test-only**.
+- FATURA test templates never appear in dev or calibration. CORD keeps its official splits.
+- 30 test documents are sealed by hash and opened once, in entry 27, for the final claim.
+- Every other look at the test set is logged in `docs/evals/test-looks.md`.
+
+**Metrics**
+- Field accuracy for each of 14 field types: supplier name, tax ID, address, buyer, number, issue date, due date, PO number, currency, subtotal, tax, service charge, total, bank account. It is scored two ways:
+  - **exact**: Unicode NFC, trimmed;
+  - **normalised**: minor units, ISO dates, IDs without separators, names case-folded.
+- Line items: rows are paired with the Hungarian method. Scores are row precision, recall and F1, plus cell accuracy.
+- Every figure is broken down by source, degradation and language.
+- **Straight-through rate**: documents with no flag, all fields right, and the right reconciliation decision.
+- **Silent errors**:
+  - field level: wrong and unflagged fields ÷ all scored fields;
+  - document level: auto-accepted documents with any wrong field ÷ auto-accepted documents.
+- Curves:
+  - **flagged-fields curve**: share of fields read against share of errors caught, with random order and self-reported confidence as baselines;
+  - **documents-opened curve**: the same, counting documents opened;
+  - **trade-off**: straight-through rate against document silent-error rate across thresholds, with the frozen point marked.
+- Reliability diagram and ECE.
+- Baselines: empty output; oracle text from the PDF text layer plus the rule mapper; each extractor alone.
+
+**What the scorecard may claim from real documents** (Wilson 95%; fields cluster within documents, so a document-level bootstrap will be wider):
+
+| Real source | n | Figure at p | Interval |
+|---|---|---|---|
+| CORD, totals right per receipt | 50 receipts | 0.90 | 78.6–95.7% (±8.5 pp) |
+| CORD, total/subtotal/tax/service fields | ~150–200 fields | 0.90 | ±4.8 to ±4.2 pp |
+| CORD, line-item rows | ~220 rows | 0.85 | ±4.7 pp |
+| FCC, four header fields | 40 docs × 4 = 160 | 0.85 | ±5.5 pp |
+| Own receipts, all fields | 20 × ~8 = 160 | 0.85 | ±5.5 pp; per-document rate ±19.7 pp, **not claimed** |
+| Print-and-capture (real optics, synthetic content) | 30 × ~12 = 360 | 0.85 | ±3.7 pp |
+
+No real invoice total, supplier, PO or bank account is scored, so these blocks show **no** reconciliation figure.
+
+**Other intervals.**
+- Generated stress test, all fields: 1,200 fields at 0.90, ±1.7 pp.
+- FATURA: 300 fields at 0.90, ±3.4 pp.
+- A single degradation slice of 10 documents: field level only; its straight-through rate (±27 pp) is not claimed.
+- Errors caught at the frozen threshold, if 80% is observed: 73.6–85.2% with 180 errors; 70.6–87.0% with 90; 65.2–89.5% with 40 real errors.
+- Reconciliation, 10 of 10 right on a case: 72.2–100%.
+
+**CI thresholds** (no model; job `test`):
+1. 100% schema-valid output.
+2. Replaying predictions reproduces `evals/results/*.json` byte for byte.
+3. Field and document silent-error rates are at most the frozen targets from entry 15. The aim is 2% at field level.
+4. `compare` fails if a figure drops by more than the 95% half-width of the paired difference.
+5. Reconciliation: no missed hold on the bank-account or duplicate cases; the false-hold rate is at most its frozen target.
+6. Hidden-instruction documents: zero values changed without a flag.
+7. Unit and property tests for normalisers, including Vietnamese number formats.
+
+Results live in `docs/evals/results.md`, `evals/results/` and the scorecard page; logs in `docs/qa/`.
+
+## 5. Safety, abuse and privacy
+
+- **No real image enters git history before Kane signs it off.** A public repository's history cannot be taken back.
+  - CORD and FCC images are fetched by hash at build and run time.
+  - Raw OCR text of real documents stays inside the run.
+  - CC BY does not license privacy rights ([deed][ccby]), and CORD says nothing about redacting its images ([repo][cord]).
+  - An agent pre-screens for names, card digits, phone numbers and faces; Kane signs off on each image that will be committed.
+- **At launch, no upload.** The public browses precomputed documents. Review choices stay in `localStorage`.
+- **Hostile input** (entry 17), applied to everything the pipeline reads:
+  - a size cap;
+  - type from magic bytes (PNG, JPEG, PDF only);
+  - Pillow's pixel limit: `MAX_IMAGE_PIXELS` defaults to 89,478,485, and above twice that Pillow raises `DecompressionBombError` ([source][pillow-src], [docs][pillow]);
+  - a page cap;
+  - PDFs: encrypted files refused, no scripts run, rasterising under a timeout;
+  - a hidden-text check (white, tiny or off-page text).
+- **Hidden instructions.** B's output is held to `json_schema`, B has no tools, and every value must pass the evidence check. Six generated test documents carry injected lines.
+- **If visitors may open their own document (D2):** it is processed in the browser only and never uploaded or logged. The guard runs in a Web Worker under a time limit. A banner warns against personal documents and says that browser OCR (tesseract.js, [Apache 2.0][tjs]) reads worse than the scorecard's models. Its own accuracy row is shown.
+
+## 6. Design
+
+**Look**: a clerk's desk.
+- Background: ledger off-white `#F7F4EC`.
+- Text: ink blue-black `#1F2A44`.
+- Flags: stamp red `#B3261E`, used like a rubber stamp, never as fills.
+- Matches: green tick marks.
+- Amounts in tabular monospace figures.
+- Dark mode: carbon paper.
+- No stock art: document images are the imagery.
+
+**Screens** (mocked in entry 3 at 390 px and 1280 px):
+1. **Queue**: thumbnail, supplier, total, status stamp, flag count; filters by status, source and degradation.
+2. **Review**: image with boxes, fields in confidence order (crop, value, reason, actions), reconciliation panel. On a phone: one flagged field per card.
+3. **Scorecard**: one block per source with intervals, the visitor sentence, the curves and the A/B/merge comparison.
+4. **Test set**: a dev-split invoice at every degradation level, with licences and attributions.
+
+Mock-ups and screens use generated and FATURA documents until entry 22. Real images appear only after sign-off. Screenshots go to Kane after entries 3, 18 and 28.
+
+## 7. Pull-request plan
+
+Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; the coordinator bot merges once `lint`, `types`, `test` and `qa-review` are green. **Owner** marks a step that needs Kane. Python and models run only on GitHub's runners (and on Kane's computer after Gate G).
+
+**▶ Gate 0, Owner: choose the name.** Choosing it starts the repository under the defaults, with `npm ci` on the build machine and agent pushes. **0 entries before it.**
+
+*Phase 1: start and spike*
+1. **Skeleton and CI.** MIT licence, app shell, ESLint and Prettier, no-comments rule and test from countersign-desk, the Python twin with the same cases, `tsc -b`, Vitest, ruff and pytest jobs, docs index, plan. Verifiable: the three jobs pass, and a stray comment fails `lint` in TypeScript and in Python. Depends on: Gate 0.
+2. **Spike on the free runner.** A `workflow_dispatch` job installs PaddleOCR and the llama.cpp `ubuntu-x64` binary, and caches the 1.83 GB GGUF. It asks three questions: (a) does A install and how fast is it on 5 FATURA pages; (b) B's minutes per page, whole page against crops, on the same pages; (c) quality on 20 CORD official-dev receipts, fetched at run time: total, subtotal, tax and service, for A + rules and for B. **Pass**: A runs at ≤0.5 min a page; B runs at ≤3 min a page whole or ≤1.5 min with crops; the better path gets the total right on ≥16 of 20. **Exits**:
+   - A fails to install: Tesseract becomes A.
+   - B is too slow even with crops: B runs only on Kane's GPU after Gate G. If that never comes, launch on A + rules + calibration, and the scorecard says "no vision model; the confidence curve has no agreement signal".
+   - B is right on fewer than 12 of 20: the case study says "OCR + rules + calibration + reconciliation". B stays only if entry 15 shows its agreement signal improves the calibration curve.
+   - Both are right on fewer than 12 of 20: stop and report to Kane before entry 3.
+
+   Verifiable: `docs/qa/spike-1.md` gives minutes per page per step and the pass or fail lines; no real image or real OCR text is in the diff. Depends on: 1.
+
+*Phase 2: data, with no real images committed*
+
+3. **Design brief and mock-ups** with generated and FATURA documents only; screenshots sent to Kane (review is **non-blocking**). Verifiable: eight screenshots in `docs/design/`, and no CORD image. Depends on: 1.
+4. **Schema, normalisers and validators.** Verifiable: tests pass for "1.234.567 ₫" and "1,234.56", plus property tests. Depends on: 1.
+5. **Generator, part 1.** One English invoice template, its truth JSON, the rasteriser choice with its licence, and a determinism test. Verifiable: the same seed gives byte-identical output twice, and the PDF text layer contains every truth value. Depends on: 4.
+6. **Generator, part 2.** The other templates (English receipt, purchase form, two Vietnamese VAT layouts, multi-page table), font licences, the partitioned supplier list, the test-only family and 6 hidden-instruction variants. Verifiable: every template passes entry 5's tests. Depends on: 5.
+7. **Degradation pipeline** in a pinned container: nine slices, three levels each, parameters recorded per image. Verifiable: hashes reproduce inside the container. Depends on: 6.
+8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
+9. **FCC real-invoice slice.** 40 documents from the CC0 labels, PDFs fetched from their public URLs and frozen by hash, never committed. **Exit**: if fewer than 40 can be retrieved, drop the slice and its clause from the visitor sentence. Verifiable: a manifest of URLs and hashes, and a retrieval log. Depends on: 8.
+10. **Golden set.** Splits by base document, supplier and template; the sealed 30; `db/seed.sql` with at least 10 test documents for each reconciliation case. Verifiable: `npm run golden` reproduces committed files, and a test proves no base document, supplier or held-out template crosses splits. Depends on: 7, 8, 9.
+
+*Phase 3: measure, then extract*
+
+11. **Metrics.** Every metric in section 4, with document-level bootstrap intervals. Verifiable: hand-computed fixtures match. Depends on: 10.
+12. **`compare`, baselines and the test-look log.** Verifiable: empty and oracle-text baselines committed with intervals. Depends on: 11.
+13. **Extractor A, full run** on sharded runners; predictions committed (field values only for real documents). Verifiable: results by source in `docs/evals/results.md`, and runner-hours logged. Depends on: 2, 12.
+14. **Extractor B-small, full run**, using whole pages or crops as the spike decided. Verifiable: 100% schema-valid output, results by source, and runner-hours within budget. Depends on: 2, 12.
+15. **Merge, confidence and calibration.** Calibrator and threshold frozen on the calibration split; the curves; CI threshold 3 set. Verifiable: curves and silent-error rates committed. Depends on: 13, 14.
+16. **Reconciliation engine**, scored on extracted values. Verifiable: false and missed holds per case, with intervals, and an unreadable bank account holds. Depends on: 15.
+17. **Guardrails.** Fixtures: a decompression bomb, wrong magic bytes, an encrypted PDF, a page-count bomb, hidden text. Verifiable: CI threshold 6 holds. Depends on: 15.
+
+*Phase 4: the site, on synthetic images*
+
+18. **Queue and review screens.** Verifiable: screenshots at 390 and 1280 px, and an axe run logged in `docs/qa/`. Depends on: 3, 16.
+19. **Scorecard** with one block per source and the visitor sentence. Verifiable: a test that every figure on the page equals its results file. Depends on: 15, 18.
+20. **Test-set gallery and "how it works"**, using a dev-split invoice. Verifiable: a test that every image shows its attribution. Depends on: 18.
+21. **Independent QA, round 1.** A fresh agent rebuilds and replays everything. Verifiable: `docs/qa/round-1.md`. Depends on: 17, 19, 20.
+
+**▶ Gate P, Owner: his time.** The privacy sign-off on about 12 CORD images (15 min), a FATURA truth check of one document per template used, at most 25 documents (25 min), the print-and-capture photos (1 h 45 min), and optionally his own receipts (1 h 20 min). **21 entries before it.**
+
+22. **Signed-off real images** committed; demo queue switched to them. Verifiable: `docs/qa/privacy-signoff.md` lists every committed real image. Depends on: Gate P, 21.
+23. **Print-and-capture slice** aligned to truth. Verifiable: alignment check per page logged. Depends on: Gate P, 10.
+24. **Owner, optional: own receipts slice**, redacted, with checked truth. Verifiable: redaction log and truth sign-off. Depends on: Gate P, 10.
+25. **Runs over the new slices** on runners, scorecard updated. Verifiable: results by source include the new blocks. Depends on: 22–24.
+
+**▶ Gate G, Owner: one or two 3-hour slots on his computer, and his yes to download the llama.cpp CUDA binary and a Qwen3-VL-4B GGUF there.** Gates P and G are independent: whichever comes first runs first. **21 entries come before any gate after Gate 0.**
+
+26. **GPU run.** Qwen3-VL-4B over test and calibration, logging seconds per page. Verifiable: `docs/qa/gpu-run.md` and committed predictions. Depends on: Gate G, 21.
+27. **Recalibration and final comparison.** The sealed 30 are opened once; QA round 2. Verifiable: `docs/qa/round-2.md` and the `compare` output. Depends on: 25 (or 21 if Gate P is declined), 26 (skipped if Gate G is declined).
+
+**▶ Gate L, Owner: launch.** Deploy to his Cloudflare account and subdomain, and announce it.
+
+28. **Deploy and case study** with screenshots. Verifiable: the live URL serves the site, and the deploy log is in `docs/qa/`. Depends on: Gate L, 27.
+29. **Owner, optional: "open your own document"** in the browser (D2). Verifiable: hostile fixtures rejected in a browser test, and the accuracy row shown. Depends on: 28.
+30. **Launch QA** by a fresh agent: links, licences, attributions. Verifiable: `docs/qa/launch.md`. Depends on: 28.
+
+**Count:** 0 entries before Gate 0. 21 before Gate P or Gate G. 4 after Gate P (22–25), 2 after Gate G (26–27), 3 after Gate L (28–30).
+
+## 8. Owner decisions
+
+| # | Decision | Options | Recommendation and reason |
+|---|---|---|---|
+| D1 | Name | **Fair Copy** / Spindle Desk | **Decided on 26 December 2026: Fair Copy.** **Fair Copy**: "a document … written neatly and correctly into its final form" ([Wiktionary][wikt-fair]), which is what the pipeline produces. Spindle reads as thread or an axle to most readers, and Spindle Desk sits close to Countersign Desk. |
+| D2 | Visitors open their own document in the browser | no / yes, browser only, nothing uploaded | **Decided on 26 December 2026: no visitor upload at launch.** **No at launch.** Browser OCR reads worse than the scorecard, and a hiring reader judges by what they try. Revisit after launch; the test-document picker shows the same skill. |
+| D3 | His time for documents | print-and-capture / plus own receipts / neither | **Decided on 26 December 2026: print-and-capture and own receipts after redaction.** **Print-and-capture (1 h 45 min) and own receipts (1 h 20 min)**: the first is the only real capture of multi-page tables, the second the only real Vietnamese evidence. |
+| D4 | His computer | slots and the download | **Two 3-hour unattended slots**, plus the llama.cpp CUDA binary and a ~2.5 GB GGUF. Optional: the plan launches without it. |
+| D5 | Launch | when, and on which subdomain | After entry 27 and QA round 2. |
+
+**His total time**:
+- 5 min for the name;
+- 15 min for the image sign-off;
+- 25 min for the FATURA truth check;
+- 1 h 45 min for print-and-capture;
+- 1 h 20 min for his own receipts (optional);
+- 15 min to set up the GPU (the slots run unattended);
+- 10 min to look at each of three screenshot rounds (optional);
+- 20 min to review the launch.
+
+That comes to **about 4 h 55 min with every option, or 3 h 5 min without his own receipts and the screenshot looks**.
+
+**Name search** (2026-12-25: GitHub repository search for the full phrase, then the main word with invoice, receipt, OCR, extraction and reconciliation; npm registry; Hugging Face API):
+- *Fair Copy*:
+  - GitHub: 21 repositories for the phrase, none about documents (writing tools, a Jira contract-reading app). `"fair copy"` with invoice, receipt, OCR or extraction gives 0. `faircopy` with invoice gives 1, a UK freelancer invoice *generator*: same domain, different idea. 0 with OCR, extraction or reconciliation. `performant-software/faircopy` (16★) is a humanities word processor.
+  - npm: `faircopy` is a landing-page copy linter; `fair-copy` is free.
+  - Hugging Face: three classifier models named `fair-copy-*`; no datasets or Spaces.
+- *Spindle Desk*: 0 repositories for the phrase; `spindle` with invoice, OCR, extraction or reconciliation gives 0; npm `spindle-desk` is free.
+- Dropped: Spike File (reads as spiked or rejected, and SPIKEfile is a known fuzzer) and Bill Spike.
+- Rejected earlier for the same idea: Tickmark, Crossfoot, Counterfoil, Docket, Vouch, Tally, Carbon, Footing Desk.
+- Not searched: GitHub code and topics, GitLab, PyPI, domain names, trademarks.
+
+## 9. Risks
+
+| Risk | Response |
+|---|---|
+| B is slow or weak | The spike in entry 2 has exits; the review queue is the product, not perfect extraction. |
+| GitHub limits heavy Actions use | 40 runner-hours a pass, at most 4 passes; Kane's GPU as the second home. |
+| PaddleOCR breaks on the runner image | Tesseract fallback; versions pinned in a lockfile. |
+| Augraphy is stale (last release 2023) | Pinned container. |
+| Multi-page tables fail | PaddleOCR-VL-1.8 on Kane's GPU as a fallback, which would add one install to Gate G. |
+| Qwen3-VL's Vietnamese is unknown | Measured on the generated and own-receipt slices, and labelled experimental if weak. |
+| The real evidence is thin | Per-source blocks, the visitor sentence, and no real-data reconciliation claim. |
+| FCC PDFs disappear | Entry 9's exit removes the slice and its clause. |
+| Leakage through templates or suppliers | Splits by base document, supplier and template; a test-only family; a sealed set; the look log. |
+| A licence changes (Vintern became non-commercial in Nov 2026, [card][vintern]) | Licences recorded with dates; no non-commercial dependency. |
+
+## 10. Not verified
+
+- Every per-page speed in section 3 except the published component figures. Entries 2 and 26 measure them.
+- Whether Qwen3-VL-2B or 4B reads Vietnamese (the card says "32 languages" and lists none, [card][qwen2b]).
+- PP-StructureV3 CPU speed, and whether it handles cross-page tables.
+- How many of the FCC PDFs behind the CC0 labels can still be retrieved, and their image rights.
+- FATURA's region-text format, and whether its "plausible texts" include real company names.
+- The Vietnamese font licences (entry 6) and the rasteriser licence (entry 5).
+- Whether CORD images show personal data (entry 22 sign-off).
+- SROIE and MC-OCR terms behind registration or offline sites.
+- Whether made-up bank account numbers can never match real ones (entry 6 checks the format).
+- How Tesseract compares on these documents (only measured if the fallback is used).
+
+[cord]: https://github.com/clovaai/cord
+[cord-hf]: https://huggingface.co/datasets/naver-clova-ix/cord-v2
+[ccby]: https://creativecommons.org/licenses/by/4.0/
+[fatura]: https://zenodo.org/records/10371464
+[fatura-paper]: https://arxiv.org/html/2311.11856v1
+[deepform]: https://github.com/project-deepform/deepform
+[byrnes]: https://github.com/alexbyrnes/FCC-Political-Ads
+[realkie]: https://zenodo.org/records/13327077
+[sroie]: https://rrc.cvc.uab.es/?ch=13
+[funsd-terms]: https://guillaumejaume.github.io/FUNSD/work/
+[docile]: https://docile.rossum.ai/
+[xfund]: https://github.com/doc-analysis/XFUND
+[paddle]: https://github.com/PaddlePaddle/PaddleOCR
+[paddle-vi]: https://www.paddleocr.ai/latest/en/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.html
+[paddle-times]: https://www.paddleocr.ai/latest/en/version3.x/pipeline_usage/OCR.html
+[pypi-paddle]: https://pypi.org/project/paddlepaddle/#files
+[ubuntu-tess]: https://packages.ubuntu.com/noble/tesseract-ocr-vie
+[pvl18]: https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8
+[qwen2b]: https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct
+[qwen4b]: https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
+[qwen-pre]: https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/main/preprocessor_config.json
+[qwen2b-gguf]: https://huggingface.co/ggml-org/Qwen3-VL-2B-Instruct-GGUF
+[llama-rel]: https://github.com/ggml-org/llama.cpp/releases/tag/b13712
+[llama-server]: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+[llama-9246]: https://github.com/ggml-org/llama.cpp/issues/9246
+[cnx]: https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/
+[vk-board]: https://github.com/ggml-org/llama.cpp/discussions/10879
+[olmocr]: https://github.com/allenai/olmocr
+[vintern]: https://huggingface.co/5CD-AI/Vintern-1B-v3_5
+[tjs]: https://github.com/naptha/tesseract.js
+[typst]: https://github.com/typst/typst
+[augraphy]: https://github.com/sparkfish/augraphy
+[pypi-aug]: https://pypi.org/project/augraphy/
+[pillow]: https://pillow.readthedocs.io/en/stable/reference/Image.html
+[pillow-src]: https://github.com/python-pillow/Pillow/blob/main/src/PIL/Image.py
+[rfc2606]: https://www.rfc-editor.org/rfc/rfc2606.html
+[cf-assets]: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
+[cf-limits]: https://developers.cloudflare.com/workers/platform/limits/
+[gh-billing]: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+[gh-runners]: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+[gh-limits]: https://docs.github.com/en/actions/reference/limits
+[gh-terms]: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+[hf-spaces]: https://huggingface.co/docs/hub/spaces-overview
+[hf-zero]: https://huggingface.co/docs/hub/spaces-zerogpu
+[csd]: https://github.com/KaneNguyen03/countersign-desk/tree/main/eslint-rules
+[wikt-fair]: https://en.wiktionary.org/wiki/fair_copy

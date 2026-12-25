@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./core" },
+    { "path": "./evals" },
+    { "path": "./site" },
+    { "path": "./tsconfig.tools.json" }
+  ]
+}
