@@ -78,20 +78,30 @@ def main(arguments: list[str]) -> int:
         print(f"A ocr {page['name']}: {seconds:.2f} s, {len(lines)} lines")
     del ocr
 
-    tables, tables_load = paddle.load_tables(options.paddle_models)
+    tables_load = None
+    tables_error = None
     for page in pages:
-        result, seconds = paddle.predict(tables, page["path"])
-        regions = paddle.layout_regions(result)
-        page["a_table_seconds"] = seconds
-        page["a_tables"] = paddle.table_count(result)
-        page["a_regions"] = [region.label for region in regions]
-        page["crop_boxes"] = crop_boxes(
-            [(region.label, region.box) for region in regions],
-            page["width"],
-            page["height"],
-        )
-        print(f"A tables {page['name']}: {seconds:.2f} s, {page['a_tables']} tables")
-    del tables
+        page["crop_boxes"] = []
+    try:
+        tables, tables_load = paddle.load_tables(options.paddle_models)
+        for page in pages:
+            result, seconds = paddle.predict(tables, page["path"])
+            regions = paddle.layout_regions(result)
+            page["a_table_seconds"] = seconds
+            page["a_tables"] = paddle.table_count(result)
+            page["a_regions"] = [region.label for region in regions]
+            page["crop_boxes"] = crop_boxes(
+                [(region.label, region.box) for region in regions],
+                page["width"],
+                page["height"],
+            )
+            print(
+                f"A tables {page['name']}: {seconds:.2f} s, {page['a_tables']} tables"
+            )
+        del tables
+    except Exception as error:
+        tables_error = f"{type(error).__name__}: {error}"
+        print(f"A tables failed, B goes on with whole pages: {tables_error}")
 
     socket_path = work / "llama.sock"
     process, b_load = llama.start_server(
@@ -159,13 +169,14 @@ def main(arguments: list[str]) -> int:
         "kind": "fatura",
         "a_ocr_load_seconds": ocr_load,
         "a_tables_load_seconds": tables_load,
+        "a_tables_error": tables_error,
         "b_load_seconds": b_load,
         "b_first_token_seconds": first_token,
         "b_schema_check_valid": smoke.values is not None,
         "pages": pages,
     }
     options.out.write_text(json.dumps(output, indent=2) + "\n")
-    return 0
+    return 1 if tables_error else 0
 
 
 if __name__ == "__main__":
