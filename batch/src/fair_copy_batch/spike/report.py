@@ -19,10 +19,6 @@ WORDS = {
 }
 
 
-def load(root: Path, pattern: str) -> list[dict]:
-    return [json.loads(path.read_text()) for path in sorted(root.glob(pattern))]
-
-
 def rupiah(minor: int | None) -> str:
     return "none" if minor is None else f"{minor // 100:,}"
 
@@ -278,12 +274,12 @@ def sections(root: Path) -> dict[str, str]:
         "first-token": first_token_per_page(runs),
         "budget": budget(runs, setup_minutes(runs), receipts_of(root, "cord-dev")),
     }
-    for prefix in ("cord-train-v1", "cord-train-v2", "cord-dev"):
-        receipts = receipts_of(root, prefix)
-        if receipts:
-            found[f"{prefix}-quality"] = quality(receipts)
-            found[f"{prefix}-misses"] = misses(receipts)
-            found[f"{prefix}-speed"] = receipt_speed(receipts)
+    for prefix in ("cord-train-v1", "cord-train-v2"):
+        found[f"{prefix}-quality"] = quality(receipts_of(root, prefix))
+    dev = receipts_of(root, "cord-dev")
+    found["cord-dev-quality"] = quality(dev)
+    found["cord-dev-speed"] = receipt_speed(dev)
+    found["cord-dev-misses"] = misses(dev)
     return found
 
 

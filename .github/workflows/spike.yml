@@ -13,9 +13,6 @@ on:
         required: false
         type: string
         default: ""
-  push:
-    branches: [KaneNguyen03/fc-02-spike]
-    paths: [batch/models/run-request.json]
 
 permissions: {}
 
@@ -32,28 +29,19 @@ jobs:
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions:
-      contents: read
+    permissions: {}
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
       cord: ${{ steps.mode.outputs.cord }}
       runs: ${{ steps.mode.outputs.runs }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
       - id: mode
         env:
-          EVENT: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_RUNS: ${{ inputs.runs }}
         run: |
-          if [ "$EVENT" = workflow_dispatch ]; then
-            mode="$INPUT_MODE"; runs="$INPUT_RUNS"
-          else
-            mode=$(jq -r '.mode' batch/models/run-request.json)
-            runs=$(jq -r '.runs // "" ' batch/models/run-request.json)
-          fi
+          mode="$INPUT_MODE"
+          runs="$INPUT_RUNS"
           case "$mode" in lock|fatura|cord-train|cord-dev|search|fatura+cord-train) ;; *) echo "unknown mode"; exit 1 ;; esac
           case "$runs" in *[!0-9\ ]*) echo "run ids must be digits"; exit 1 ;; esac
           case "$mode" in *cord-train*) cord=train ;; *cord-dev*) cord=dev ;; *) cord="" ;; esac

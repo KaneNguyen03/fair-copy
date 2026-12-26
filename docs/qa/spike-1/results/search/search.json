@@ -1,0 +1,460 @@
+{
+  "receipt_words": 79,
+  "files": 347,
+  "bytes": 2548417,
+  "hits": [
+    {
+      "file": "artifacts-51861777635/fatura-run-1/fatura.json",
+      "words": ["5be28ea2f9a93ecf", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51861777635/fatura-run-2/fatura.json",
+      "words": ["5be28ea2f9a93ecf", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51863937951/cord-train-0/cord-train-0.json",
+      "words": [
+        "3d89ae027c346fff",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "artifacts-51863937951/cord-train-1/cord-train-1.json",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51863937951/fatura-run-1/fatura.json",
+      "words": ["5be28ea2f9a93ecf", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51863937951/fatura-run-2/fatura.json",
+      "words": ["5be28ea2f9a93ecf", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51865544877/cord-train-0/cord-train-0.json",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51865544877/cord-train-1/cord-train-1.json",
+      "words": [
+        "12750056567e8501",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "artifacts-51865544877/fatura-run-1/fatura.json",
+      "words": ["5be28ea2f9a93ecf", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51865544877/fatura-run-2/fatura.json",
+      "words": ["5be28ea2f9a93ecf", "ab2882c86465b1da"]
+    },
+    {
+      "file": "artifacts-51866754408/cord-dev-0/cord-dev-0.json",
+      "words": [
+        "12750056567e8501",
+        "3d89ae027c346fff",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "artifacts-51866754408/cord-dev-1/cord-dev-1.json",
+      "words": [
+        "12750056567e8501",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "caches.json",
+      "words": ["ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51859491609.zip!3_lock.txt",
+      "words": ["7886016c640975f8", "d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51859491609.zip!4_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51859607022.zip!1_fatura (1).txt",
+      "words": ["7886016c640975f8", "d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51859607022.zip!2_fatura (2).txt",
+      "words": ["7886016c640975f8", "d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51859607022.zip!5_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51860540254.zip!1_lock.txt",
+      "words": ["7886016c640975f8", "d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51860540254.zip!4_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51861777635.zip!2_fatura (2).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "b6f00f283e24783b",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (2)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (2)/11_Time A and B on 5 FATURA pages.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (2)/12_Show the llama-server log of synthetic pages.txt",
+      "words": ["ab2882c86465b1da", "b6f00f283e24783b"]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (2)/13_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51861777635.zip!3_fatura (1).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "b6f00f283e24783b",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (1)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (1)/11_Time A and B on 5 FATURA pages.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (1)/12_Show the llama-server log of synthetic pages.txt",
+      "words": ["ab2882c86465b1da", "b6f00f283e24783b"]
+    },
+    {
+      "file": "logs-51861777635.zip!fatura (1)/13_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51861777635.zip!5_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51861777635.zip!plan/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51863937951.zip!1_fatura (1).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "b6f00f283e24783b",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (1)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (1)/11_Time A and B on 5 FATURA pages.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (1)/12_Show the llama-server log of synthetic pages.txt",
+      "words": ["ab2882c86465b1da", "b6f00f283e24783b"]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (1)/14_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51863937951.zip!2_cord (1).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51863937951.zip!cord (1)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51863937951.zip!cord (1)/14_Check that the results hold only ids, values, flags and timings.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51863937951.zip!cord (1)/15_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51863937951.zip!3_cord (0).txt",
+      "words": [
+        "3d89ae027c346fff",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51863937951.zip!cord (0)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51863937951.zip!cord (0)/14_Check that the results hold only ids, values, flags and timings.txt",
+      "words": [
+        "3d89ae027c346fff",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "logs-51863937951.zip!cord (0)/15_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51863937951.zip!4_fatura (2).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "b6f00f283e24783b",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (2)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (2)/11_Time A and B on 5 FATURA pages.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (2)/12_Show the llama-server log of synthetic pages.txt",
+      "words": ["ab2882c86465b1da", "b6f00f283e24783b"]
+    },
+    {
+      "file": "logs-51863937951.zip!fatura (2)/14_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51863937951.zip!6_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51863937951.zip!plan/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51865544877.zip!0_cord (0).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51865544877.zip!cord (0)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51865544877.zip!cord (0)/14_Check that the results hold only ids, values, flags and timings.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51865544877.zip!cord (0)/15_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51865544877.zip!1_fatura (1).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "b6f00f283e24783b",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (1)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (1)/11_Time A and B on 5 FATURA pages.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (1)/12_Show the llama-server log of synthetic pages.txt",
+      "words": ["ab2882c86465b1da", "b6f00f283e24783b"]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (1)/14_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51865544877.zip!2_cord (1).txt",
+      "words": [
+        "12750056567e8501",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51865544877.zip!cord (1)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51865544877.zip!cord (1)/14_Check that the results hold only ids, values, flags and timings.txt",
+      "words": [
+        "12750056567e8501",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "logs-51865544877.zip!cord (1)/15_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51865544877.zip!3_fatura (2).txt",
+      "words": [
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "b6f00f283e24783b",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (2)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (2)/11_Time A and B on 5 FATURA pages.txt",
+      "words": ["5be28ea2f9a93ecf", "6f3c603b812d364f", "ab2882c86465b1da"]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (2)/12_Show the llama-server log of synthetic pages.txt",
+      "words": ["ab2882c86465b1da", "b6f00f283e24783b"]
+    },
+    {
+      "file": "logs-51865544877.zip!fatura (2)/14_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51865544877.zip!6_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51865544877.zip!plan/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51866754408.zip!2_cord (1).txt",
+      "words": [
+        "12750056567e8501",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51866754408.zip!cord (1)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51866754408.zip!cord (1)/14_Check that the results hold only ids, values, flags and timings.txt",
+      "words": [
+        "12750056567e8501",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "logs-51866754408.zip!cord (1)/15_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51866754408.zip!3_cord (0).txt",
+      "words": [
+        "12750056567e8501",
+        "3d89ae027c346fff",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "7886016c640975f8",
+        "ab2882c86465b1da",
+        "d81674b2bdd5e604"
+      ]
+    },
+    {
+      "file": "logs-51866754408.zip!cord (0)/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51866754408.zip!cord (0)/14_Check that the results hold only ids, values, flags and timings.txt",
+      "words": [
+        "12750056567e8501",
+        "3d89ae027c346fff",
+        "5be28ea2f9a93ecf",
+        "6f3c603b812d364f",
+        "ab2882c86465b1da"
+      ]
+    },
+    {
+      "file": "logs-51866754408.zip!cord (0)/15_Run actions_upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9.txt",
+      "words": ["d81674b2bdd5e604"]
+    },
+    {
+      "file": "logs-51866754408.zip!5_plan.txt",
+      "words": ["7886016c640975f8"]
+    },
+    {
+      "file": "logs-51866754408.zip!plan/2_Run actions_checkout@3d3c42e5aac5ba805825da76410c181273ba90b1.txt",
+      "words": ["7886016c640975f8"]
+    }
+  ]
+}
