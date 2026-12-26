@@ -1,0 +1,1511 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-000032",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Penwick & Dale Printing Ltd",
+      "value": "penwick & dale printing ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.109524,
+            0.063973,
+            0.424492,
+            0.079885
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GB 524 7261 53",
+      "value": {
+        "country": "GB",
+        "id": "524726153"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.82283,
+            0.125802,
+            0.914286,
+            0.134657
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "18 Ropewalk Penwick QP2 4RT",
+      "value": "18 ropewalk penwick qp2 4rt",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.09991,
+            0.200699,
+            0.12437
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Thistledown Veterinary Group Ltd",
+      "value": "thistledown veterinary group ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.241487,
+            0.316861,
+            0.251246
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "GB 201 6929 82",
+      "value": {
+        "country": "GB",
+        "id": "201692982"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.136878,
+            0.28882,
+            0.239486,
+            0.298755
+          ]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "The Paddocks, Ferry Lane Thistledown QT6 7BN",
+      "value": "the paddocks, ferry lane thistledown qt6 7bn",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.257803,
+            0.2488,
+            0.282263
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "B82817",
+      "value": "B82817",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.86534,
+            0.224607,
+            0.914286,
+            0.234542
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "20 Mar 2026",
+      "value": "2026-03-20",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.834445,
+            0.23993,
+            0.914286,
+            0.249865
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "19 Apr 2026",
+      "value": "2026-04-19",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.837011,
+            0.255252,
+            0.914286,
+            0.265188
+          ]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "PO337803",
+      "value": "PO337803",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.848164,
+            0.270575,
+            0.914286,
+            0.28051
+          ]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.884221,
+            0.30122,
+            0.914286,
+            0.311155
+          ]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£2,534.34",
+      "value": {
+        "minor": 253434,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.842942,
+            0.613013,
+            0.904762,
+            0.622949
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "read",
+      "text": "-£126.72",
+      "value": {
+        "minor": 12672,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.849386,
+            0.629009,
+            0.904762,
+            0.638945
+          ]
+        }
+      ]
+    },
+    "taxRate": {
+      "status": "absent"
+    },
+    "tax": {
+      "status": "read",
+      "text": "£249.15",
+      "value": {
+        "minor": 24915,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.854533,
+            0.645005,
+            0.904762,
+            0.654941
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£2,656.77",
+      "value": {
+        "minor": 265677,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.842942,
+            0.664031,
+            0.904762,
+            0.673791
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "read",
+      "text": "£2,656.77",
+      "value": {
+        "minor": 265677,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.842942,
+            0.679851,
+            0.904762,
+            0.689611
+          ]
+        }
+      ]
+    },
+    "bankAccount": {
+      "status": "read",
+      "text": "GB84 EXMP 4137 5301 2424 86",
+      "value": {
+        "scheme": "iban",
+        "country": "GB",
+        "number": "GB84EXMP41375301242486",
+        "bankCode": null,
+        "bankName": null
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.131649,
+            0.642398,
+            0.338443,
+            0.652333
+          ]
+        }
+      ]
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Posters, A2, gloss, 50 copies",
+          "value": "posters, a2, gloss, 50 copies",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.364845,
+                0.271688,
+                0.37478
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.364845,
+                0.590476,
+                0.37478
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "105.38",
+          "value": {
+            "micro": 105380000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.667023,
+                0.364845,
+                0.709524,
+                0.37478
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.364845,
+                0.77619,
+                0.37478
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "210.76",
+          "value": {
+            "minor": 21076,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.364845,
+                0.904762,
+                0.37478
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.364845,
+              0.904762,
+              0.37478
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Paperback books, 120 pages, 100 copies",
+          "value": "paperback books, 120 pages, 100 copies",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.386228,
+                0.344609,
+                0.396163
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.386228,
+                0.590476,
+                0.396163
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "1,045.47",
+          "value": {
+            "micro": 1045470000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.655431,
+                0.386228,
+                0.709524,
+                0.396163
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.755589,
+                0.386228,
+                0.77619,
+                0.396163
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "1,045.47",
+          "value": {
+            "minor": 104547,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.850669,
+                0.386228,
+                0.904762,
+                0.396163
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.386228,
+              0.904762,
+              0.396163
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Business cards, 400 gsm, box of 250",
+          "value": "business cards, 400 gsm, box of 250",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.407611,
+                0.321902,
+                0.417546
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.407611,
+                0.590476,
+                0.417546
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "45.49",
+          "value": {
+            "micro": 45490000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.67475,
+                0.407611,
+                0.709524,
+                0.417546
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.407611,
+                0.77619,
+                0.417546
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "136.47",
+          "value": {
+            "minor": 13647,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.407611,
+                0.904762,
+                0.417546
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.407611,
+              0.904762,
+              0.417546
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Tri-fold leaflets, A4, 1,000 copies",
+          "value": "tri-fold leaflets, a4, 1,000 copies",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.428994,
+                0.303715,
+                0.43893
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.428994,
+                0.590476,
+                0.43893
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "177.53",
+          "value": {
+            "micro": 177530000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.667023,
+                0.428994,
+                0.709524,
+                0.43893
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.755589,
+                0.428994,
+                0.77619,
+                0.43893
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "177.53",
+          "value": {
+            "minor": 17753,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.428994,
+                0.904762,
+                0.43893
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.428994,
+              0.904762,
+              0.43893
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Roller banner with carry case",
+          "value": "roller banner with carry case",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.450377,
+                0.277182,
+                0.460313
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.450377,
+                0.590476,
+                0.460313
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "142.32",
+          "value": {
+            "micro": 142320000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.667023,
+                0.450377,
+                0.709524,
+                0.460313
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.450377,
+                0.77619,
+                0.460313
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "426.96",
+          "value": {
+            "minor": 42696,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.450377,
+                0.904762,
+                0.460313
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.450377,
+              0.904762,
+              0.460313
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Printed envelopes, DL, 1,000",
+          "value": "printed envelopes, dl, 1,000",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.471761,
+                0.276374,
+                0.481696
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.471761,
+                0.590476,
+                0.481696
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "101.57",
+          "value": {
+            "micro": 101570000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.667023,
+                0.471761,
+                0.709524,
+                0.481696
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.471761,
+                0.77619,
+                0.481696
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "101.57",
+          "value": {
+            "minor": 10157,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.471761,
+                0.904762,
+                0.481696
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.471761,
+              0.904762,
+              0.481696
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Roll labels, printed, 1,000",
+          "value": "roll labels, printed, 1,000",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.493144,
+                0.25578,
+                0.503079
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.493144,
+                0.590476,
+                0.503079
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "56.27",
+          "value": {
+            "micro": 56270000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.67475,
+                0.493144,
+                0.709524,
+                0.503079
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.493144,
+                0.77619,
+                0.503079
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "56.27",
+          "value": {
+            "minor": 5627,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.869988,
+                0.493144,
+                0.904762,
+                0.503079
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.493144,
+              0.904762,
+              0.503079
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Vinyl stickers, die-cut, 500",
+          "value": "vinyl stickers, die-cut, 500",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.514527,
+                0.262134,
+                0.524462
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.514527,
+                0.590476,
+                0.524462
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "92.37",
+          "value": {
+            "micro": 92370000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.67475,
+                0.514527,
+                0.709524,
+                0.524462
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.514527,
+                0.77619,
+                0.524462
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "92.37",
+          "value": {
+            "minor": 9237,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.869988,
+                0.514527,
+                0.904762,
+                0.524462
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.514527,
+              0.904762,
+              0.524462
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Window poster, A1",
+          "value": "window poster, a1",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.53591,
+                0.214622,
+                0.545845
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.53591,
+                0.590476,
+                0.545845
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "22.72",
+          "value": {
+            "micro": 22720000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.67475,
+                0.53591,
+                0.709524,
+                0.545845
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.53591,
+                0.77619,
+                0.545845
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "22.72",
+          "value": {
+            "minor": 2272,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.869988,
+                0.53591,
+                0.904762,
+                0.545845
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.53591,
+              0.904762,
+              0.545845
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Compliment slips, 1,000",
+          "value": "compliment slips, 1,000",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.557293,
+                0.247223,
+                0.567228
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.582749,
+                0.557293,
+                0.590476,
+                0.567228
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "57.16",
+          "value": {
+            "micro": 57160000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.67475,
+                0.557293,
+                0.709524,
+                0.567228
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.557293,
+                0.77619,
+                0.567228
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "114.32",
+          "value": {
+            "minor": 11432,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862834,
+                0.557293,
+                0.904762,
+                0.567228
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.557293,
+              0.904762,
+              0.567228
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Duplicate pads, A5, 50 sets",
+          "value": "duplicate pads, a5, 50 sets",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.578676,
+                0.2635,
+                0.588612
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "10",
+          "value": {
+            "milli": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.575021,
+                0.578676,
+                0.590476,
+                0.588612
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "14.99",
+          "value": {
+            "micro": 14990000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.67475,
+                0.578676,
+                0.709524,
+                0.588612
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.747861,
+                0.578676,
+                0.77619,
+                0.588612
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "149.90",
+          "value": {
+            "minor": 14990,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.578676,
+                0.904762,
+                0.588612
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.578676,
+              0.904762,
+              0.588612
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.095238,
+          0.364845,
+          0.904762,
+          0.588612
+        ]
+      }
+    ]
+  }
+}

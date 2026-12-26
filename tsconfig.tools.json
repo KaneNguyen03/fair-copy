@@ -4,13 +4,17 @@
     "composite": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tools.tsbuildinfo",
     "module": "nodenext",
-    "moduleResolution": "nodenext"
+    "moduleResolution": "nodenext",
+    "resolveJsonModule": true
   },
   "include": [
     "eslint-rules",
     "vitest.config.ts",
     "site/vite.config.ts",
     "site/build.test.ts",
-    "tools/*.ts"
-  ]
+    "tools/*.ts",
+    "core/src/*.ts",
+    "core/src/*.json"
+  ],
+  "exclude": ["core/src/*.test.ts"]
 }

@@ -1,6 +1,7 @@
 import re
 
 MINOR_DIGITS = 2
+MINOR_UNIT: int = 10**MINOR_DIGITS
 
 trailing_dash = re.compile(r"[.,]\s*-\s*$")
 not_amount_character = re.compile(r"[^\d.,]")
@@ -15,7 +16,7 @@ def parse_amount(text: str) -> int | None:
     match = decimal_tail.match(kept)
     whole, fraction = (match["whole"], match["fraction"]) if match else (kept, "")
     whole_digits = re.sub(r"\D", "", whole) or "0"
-    return int(whole_digits) * 10**MINOR_DIGITS + int(fraction.ljust(MINOR_DIGITS, "0"))
+    return int(whole_digits) * MINOR_UNIT + int(fraction.ljust(MINOR_DIGITS, "0"))
 
 
 def amounts_in(text: str) -> list[int]:

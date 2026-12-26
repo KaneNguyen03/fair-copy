@@ -5,6 +5,7 @@ Every document in this repository is listed here. Add a row when you add a docum
 | Document                     | What it holds                                                                                                                     |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [schema.md](schema.md)       | The document schema, the three kinds of missing, the ambiguity rule, the validators, and what a later entry may not assume.       |
+| [generator.md](generator.md) | The generator of entry 5: how a seed becomes an invoice and its truth, what varies, the fonts and packages, and its limits.       |
 | [plan.md](plan.md)           | The approved build plan: the demo, architecture, free limits, evaluation, privacy, design, the entries and the owner's decisions. |
 | [design.md](design.md)       | The design brief: the visitor, the clerk's desk, type, colour, spacing, motion, the four states and the directions considered.    |
 | [design/](design/README.md)  | The tokens' contrast table, the five mock-ups, their twelve screenshots and how to take them again.                               |

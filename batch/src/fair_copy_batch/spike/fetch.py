@@ -11,12 +11,10 @@ HASHES = ("sha256", "md5", "git_blob_sha1")
 
 
 def digest_of(path: Path, kind: str) -> str:
-    if kind == "git_blob_sha1":
-        hasher = hashlib.sha1(
-            f"blob {path.stat().st_size}\0".encode(), usedforsecurity=False
-        )
-    else:
-        hasher = hashlib.new(kind, usedforsecurity=False)
+    blob = kind == "git_blob_sha1"
+    hasher = hashlib.new("sha1" if blob else kind, usedforsecurity=False)
+    if blob:
+        hasher.update(f"blob {path.stat().st_size}\0".encode())
     with path.open("rb") as source:
         while chunk := source.read(CHUNK):
             hasher.update(chunk)

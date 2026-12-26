@@ -4,4 +4,7 @@ version = "0.0.0"
 description = "Batch jobs of Fair Copy that run the models and write predictions as JSON."
 requires-python = ">=3.12,<3.13"
 license = "MIT"
-dependencies = []
+dependencies = [
+    "pypdfium2==5.16.0",
+    "typst==0.15.2",
+]

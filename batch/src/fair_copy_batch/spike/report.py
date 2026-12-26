@@ -1,7 +1,9 @@
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from statistics import mean
+from typing import Any
 
 from fair_copy_batch.spike.cord import FIELDS
 from fair_copy_batch.spike.scoring import wilson
@@ -10,6 +12,7 @@ RESULTS = Path("docs/qa/spike-1/results")
 PAGES_PER_PASS = 660
 SHARDS_PER_PASS = 20
 BUDGET_HOURS = 40
+Record = dict[str, Any]
 WORDS = {
     "reader": "the true amount is nowhere in A's OCR",
     "rule": "A's OCR read the true amount, the rules chose another or none",
@@ -39,7 +42,7 @@ def table(header: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
-def quality(receipts: list[dict]) -> str:
+def quality(receipts: list[Record]) -> str:
     rows = []
     for field in FIELDS:
         row = [field]
@@ -69,7 +72,7 @@ def quality(receipts: list[dict]) -> str:
     return table(header, rows)
 
 
-def misses(receipts: list[dict]) -> str:
+def misses(receipts: list[Record]) -> str:
     rows = []
     for receipt in sorted(receipts, key=lambda r: r["id"]):
         for field in FIELDS:
@@ -97,7 +100,7 @@ def misses(receipts: list[dict]) -> str:
     return table(["Receipt", "Field", "By", "Label", "Read", "Tests that hold"], rows)
 
 
-def receipt_speed(receipts: list[dict]) -> str:
+def receipt_speed(receipts: list[Record]) -> str:
     rows = []
     for name, key in (("A, OCR", "a_seconds"), ("B, whole receipt", "b_seconds")):
         values = [r[key] for r in receipts]
@@ -111,7 +114,7 @@ def receipt_speed(receipts: list[dict]) -> str:
     return table(["Step", "Mean min a receipt", "Range"], rows)
 
 
-def receipts_of(root: Path, prefix: str) -> list[dict]:
+def receipts_of(root: Path, prefix: str) -> list[Record]:
     shards = [
         json.loads(path.read_text())
         for path in sorted(root.glob(f"{prefix}-*/cord-*-[0-9].json"))
@@ -119,7 +122,7 @@ def receipts_of(root: Path, prefix: str) -> list[dict]:
     return [receipt for shard in shards for receipt in shard["receipts"]]
 
 
-def fatura_runs(root: Path) -> list[dict]:
+def fatura_runs(root: Path) -> list[Record]:
     runs = []
     for folder in sorted(root.glob("*fatura-run-*")):
         run = json.loads((folder / "fatura.json").read_text())
@@ -138,16 +141,16 @@ STEPS = (
 )
 
 
-def page_minutes(page: dict, key: str) -> float:
+def page_minutes(page: Record, key: str) -> float:
     value = page[key]["seconds"] if key == "b_whole" else page[key]
     return float(value) / 60
 
 
-def step_minutes(run: dict, key: str) -> float:
+def step_minutes(run: Record, key: str) -> float:
     return mean(page_minutes(page, key) for page in run["pages"])
 
 
-def speed(runs: list[dict]) -> str:
+def speed(runs: list[Record]) -> str:
     rows = []
     for name, key in STEPS:
         row = [name]
@@ -160,8 +163,8 @@ def speed(runs: list[dict]) -> str:
     return table([*header, "Slowest"], rows)
 
 
-def once(runs: list[dict]) -> str:
-    items = (
+def once(runs: list[Record]) -> str:
+    items: tuple[tuple[str, Callable[[Record], object]], ...] = (
         (
             "Install A from the lock, no package cache",
             lambda r: r["install"]["install_seconds"],
@@ -183,7 +186,8 @@ def once(runs: list[dict]) -> str:
         ),
     )
     rows = [
-        [name, *(f"{float(read(run)):.1f}" for run in runs)] for name, read in items
+        [name, *(f"{float(str(read(run))):.1f}" for run in runs)]
+        for name, read in items
     ]
     cached = ["Model files from the Actions cache"] + [
         "yes" if run["models-fetch"]["fetched"] == 0 else "no, downloaded"
@@ -193,8 +197,9 @@ def once(runs: list[dict]) -> str:
     return table(header, [*rows, cached])
 
 
-def read_json(path: Path) -> dict:
-    return json.loads(path.read_text())
+def read_json(path: Path) -> Record:
+    loaded: Record = json.loads(path.read_text())
+    return loaded
 
 
 def cold_fetch(root: Path) -> str:
@@ -211,7 +216,7 @@ def cold_fetch(root: Path) -> str:
     return table(header, rows)
 
 
-def first_token_per_page(runs: list[dict]) -> str:
+def first_token_per_page(runs: list[Record]) -> str:
     rows = []
     for number, run in enumerate(runs, 1):
         waits = [
@@ -245,7 +250,7 @@ def budget_row(name: str, minutes: float, setup: float) -> list[str]:
     return [name, f"{minutes:.2f}", f"{hours:.1f}", verdict]
 
 
-def budget(runs: list[dict], setup: float, receipts: list[dict]) -> str:
+def budget(runs: list[Record], setup: float, receipts: list[Record]) -> str:
     rows = [
         budget_row(
             f"{name}, FATURA pages", max(step_minutes(r, key) for r in runs), setup
@@ -260,17 +265,19 @@ def budget(runs: list[dict], setup: float, receipts: list[dict]) -> str:
     return table([*header, f"Against {BUDGET_HOURS}"], rows)
 
 
-def setup_minutes(runs: list[dict]) -> float:
-    return max(
-        (
-            run["install"]["install_seconds"]
-            + run["models-fetch"]["seconds"]
-            + run["a_ocr_load_seconds"]
-            + (run["a_tables_load_seconds"] or 0)
-            + run["b_load_seconds"]
+def setup_minutes(runs: list[Record]) -> float:
+    return float(
+        max(
+            (
+                run["install"]["install_seconds"]
+                + run["models-fetch"]["seconds"]
+                + run["a_ocr_load_seconds"]
+                + (run["a_tables_load_seconds"] or 0)
+                + run["b_load_seconds"]
+            )
+            / 60
+            for run in runs
         )
-        / 60
-        for run in runs
     )
 
 
