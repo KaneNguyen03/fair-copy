@@ -359,7 +359,19 @@ describe("the document's own amounts decide the separator when all of them agree
     });
   });
 
-  it("gives no evidence when the amounts disagree or only group", () => {
+  it("counts one mark before three digits as a group, except in a unit price in pounds, dollars or euros", () => {
+    expect(documentSeparators(["40,000", "50,000"])).toEqual({
+      group: ",",
+      decimal: ".",
+    });
+    expect(documentSeparators(["£3,750"], ["£1.459"])).toEqual({
+      group: ",",
+      decimal: ".",
+    });
+    expect(documentSeparators(["£3,750", "£1,250"], ["£12,50"])).toBeNull();
+  });
+
+  it("gives no evidence when the amounts disagree", () => {
     expect(documentSeparators(["1.250.000", "1,250,000"])).toBeNull();
     expect(documentSeparators(["40,000", "50.000"])).toBeNull();
     expect(documentSeparators([])).toBeNull();

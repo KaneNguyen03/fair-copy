@@ -731,6 +731,88 @@ const papers: Row[] = [
     "1999-05-31",
   ],
   ["written from knowledge", "date", "en-GB, GBP", "29/02/2028", "2028-02-29"],
+  ["papers-c1", "unit price", "vi-VN, VND", "3.275,000", "3275"],
+  [
+    "papers-c2",
+    "bank account",
+    "vi-VN, VND",
+    "MB 0123456789",
+    "domestic VN 0123456789",
+  ],
+  ["papers-c4", "unit price", "vi-VN, VND", "1.105.000.000", "1105000000"],
+  ["readers-c2", "unit price", "vi-VN, VND", "1.250.000.000", "1250000000"],
+  ["papers-c4", "unit price", "id-ID, IDR", "Rp 1.250.000.000", "1250000000"],
+  ["papers-c4", "unit price", "vi-VN, VND", "9.007.199.254", "9007199254"],
+  [
+    "readers-c1",
+    "bank account",
+    "en-GB, GBP",
+    "Sort code: 12-34-56 Account number: 12345678 Reference: INV-0087",
+    "domestic GB 12345678 code 123456",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "en-GB, GBP",
+    "Account number: 12345678 Sort code: 12-34-56",
+    "domestic GB 12345678 code 123456",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "en-GB, GBP",
+    "Account No. 12345678, Sort Code 40-40-06, Example Bank",
+    "domestic GB 12345678 code 404006 at example bank",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "en-GB, GBP",
+    "Acc: 87654321 S/C: 20-11-43",
+    "domestic GB 87654321 code 201143",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "en-GB, GBP",
+    "IBAN GB82 WEST 1234 5698 7654 32 Reference 114",
+    "iban GB GB82WEST12345698765432",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "id-ID, IDR",
+    "BCA 1234567890 a.n. PT Contoh Jaya",
+    "domestic ID 1234567890",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "id-ID, IDR",
+    "Mandiri 1370012345678 a/n CV Contoh",
+    "domestic ID 1370012345678",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "vi-VN, VND",
+    "0071001234567 (VND) tại Ngân hàng ABC",
+    "domestic VN 0071001234567 at ngân hàng abc",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "vi-VN, VND",
+    "0123456789 VND tại Ngân hàng Mẫu",
+    "domestic VN 0123456789 at ngân hàng mẫu",
+  ],
+  [
+    "readers-c1",
+    "bank account",
+    "vi-VN, VND",
+    "0071001234567 tại Vietcombank, 19035555666677 tại Techcombank",
+    "ambiguous: domestic VN 0071001234567 at vietcombank or domestic VN 19035555666677 at techcombank",
+  ],
 ];
 
 const refused: [from: string, kind: Kind, place: Place, text: string][] = [
@@ -749,6 +831,37 @@ const refused: [from: string, kind: Kind, place: Place, text: string][] = [
   ["papers-11", "amount", "vi-VN, VND", "0,00"],
   ["papers-16", "quantity", "vi-VN, VND", "12 m2"],
   ["papers-16", "quantity", "vi-VN, VND", "12 m²"],
+  ["papers-c1", "unit price", "vi-VN, VND", "2 480.000"],
+  ["papers-c1", "unit price", "vi-VN, VND", "3,480.000"],
+  ["papers-c1", "unit price", "vi-VN, VND", "3 275.000"],
+  ["papers-c1", "unit price", "vi-VN, VND", "12 650.000"],
+  ["papers-c1", "unit price", "vi-VN, VND", "3 275,000"],
+  ["papers-c1", "unit price", "id-ID, IDR", "Rp 3,480.000"],
+  ["papers-c1", "unit price", "id-ID, IDR", "10 125.000"],
+  ["papers-c2", "bank account", "en-GB, GBP", "GB82 WEST 1234 5698 7654 3"],
+  ["papers-c2", "bank account", "en-GB, GBP", "DE89 3704 0044 0532 0130 0"],
+  ["papers-c2", "bank account", "en-GB, GBP", "CH93 0076 2011 6238 5295 7"],
+  ["papers-c2", "bank account", "en-GB, GBP", "AT61 1904 3002 3457 3201"],
+  ["papers-c2", "bank account", "en-GB, GBP", "6B32 EXMP 4040 0612 3456 78"],
+  ["papers-c2", "bank account", "vi-VN, VND", "MB1234567890"],
+  ["papers-c4", "unit price", "vi-VN, VND", "9.007.199.255"],
+  [
+    "papers-c5",
+    "date",
+    "en-GB, GBP",
+    "Invoice date: 26/11/2026 Due: 26/12/2026",
+  ],
+  ["papers-c5", "date", "en-GB, GBP", "26/11/2026 Due date: 26/12/2026"],
+  [
+    "papers-c5",
+    "date",
+    "vi-VN, VND",
+    "Từ ngày: 01/11/2026 đến ngày: 30/11/2026",
+  ],
+  ["papers-c5", "date", "vi-VN, VND", "26/11/2026 14:30 Ngày in: 27/11/2026"],
+  ["papers-c5", "date", "en-GB, GBP", "26/11/2026 (26/12/2026)"],
+  ["papers-c5", "tax number", "vi-VN, VND", "0107654326 ĐT: 0909123456"],
+  ["papers-c5", "tax number", "vi-VN, VND", "0107654326, 0100233488"],
 ];
 
 describe("texts as they stand on Vietnamese, Indonesian, British and American papers, each with the source of its form", () => {
@@ -767,7 +880,7 @@ describe("texts as they stand on Vietnamese, Indonesian, British and American pa
   );
 
   it.each(refused)(
-    "%s, a limit docs/schema.md names: the %s in %s, %j, is refused",
+    "%s: the %s in %s, %j, is refused",
     (_, kind, place, text) => {
       expect(outcome(readers[kind](text, places[place]))).toBe("invalid");
     },

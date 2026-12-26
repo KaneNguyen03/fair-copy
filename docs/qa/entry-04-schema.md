@@ -139,3 +139,41 @@ Built first, then removed, and written down in `docs/schema.md` as limits with t
 
 - The reviewers' web sources (decrees, tax-office examples, CORD and FATURA mirrors) were not reopened; their texts are used as forms only.
 - A Vietnamese unit price below one dong with three decimals is refused, because three digits group in VND; no paper was found to print one.
+
+## Review round 2
+
+The closing re-review of the content at `3f40077` left eight points to fix, and the engineering re-review passed with four limits to write down. Run on 26 December 2026 (UTC), each command under `nice -n 10`, on the same shared machine.
+
+### Each finding reproduced on `3f40077` first
+
+A script outside the repository read the reviewers' texts and documents with the head's code:
+
+| Point      | On `3f40077`                                                                                                                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| papers-c1  | unit prices "2 480.000", "3,480.000", "3 275.000", "12 650.000", "3 275,000", "Rp 3,480.000" and "10 125.000" read as 2,480 to 12,650, ok                                          |
+| papers-c2  | the example's IBAN with one character removed: 22 of 22 read as domestic accounts; "DE89 …", "CH93 …", "AT61 …" and "6B32 …" too                                                   |
+| papers-c3  | the comma-grouping basket (total "387,500") gives two `line-arithmetic` flags; `documentSeparators(["40,000", "50,000"])` is `null`                                                |
+| papers-c4  | "1.105.000.000", "1.250.000.000" and "Rp 1.250.000.000" are invalid unit prices; the car invoice gives `value-invalid`                                                             |
+| papers-c5  | five two-date texts read as one of the dates; "0107654326 ĐT: 0909123456" reads as the telephone number                                                                            |
+| readers-c1 | `bankName` holds "reference: inv-0087", "sort code:", "a.n. pt contoh jaya", "(vnd) tại ngân hàng abc"; both candidates of two banks carry "techcombank"                           |
+| honest-c1  | four honest invoices with one rate on every line and a foot discount, service or line discount, and one with mixed rates, give `tax-rate`; lines at 20% with "5%" at the foot pass |
+| honest-c2  | four misread totals equal to the bare sum of the lines pass                                                                                                                        |
+| honest-c3  | three honest tax-included receipts without a subtotal, and two with tax and service not looked for or unreadable, give `lines-sum`                                                 |
+
+### Each new row failing on `3f40077`
+
+The three changed sources (`normalise.ts`, `rules.ts`, `document.schema.json`) were replaced by their `3f40077` versions, the new `papers`, `rules` and `normalise` tests were run, and the sources were restored: `76 failed | 397 passed (473)`. The 76 are every new row: 14 papers' readings, 20 refused texts, 18 honest documents with their faults, the comma receipt with its total now "50,000", the 22 one-character removals of the example's IBAN and the separators test. Four guards pass on both trees, as they should: "3.275,000" and "MB 0123456789" still read, "9.007.199.255" is still refused, and the example still carries the IBAN.
+
+### Written down, no code
+
+papers-c6, c7 and c8, honest-c4 to c9 and readers-c3 to c6 are lines in `docs/schema.md` with their entries, and the four sentences readers-c5 found false are corrected. The engineering limits (JSON input only, 18; what `schemaFormProblems` lets through, 5; the display symbols and `homeLocale` in code, 5; telephone- and account-shaped numbers in the tests, 6) are lines there too.
+
+### The gates
+
+| Command                | Exit | Result                                                                          |
+| ---------------------- | ---- | ------------------------------------------------------------------------------- |
+| `npm run lint`         | 0    | both ESLint passes, Prettier, Ruff, the comment twin and the privacy gate clean |
+| `npm run typecheck`    | 0    | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`                 |
+| `npm test`             | 0    | Vitest `Test Files 9 passed (9)`, `Tests 633 passed (633)`; pytest `279 passed` |
+| `npm run build`        | 0    | the placeholder site builds                                                     |
+| `npm run schema:types` | 0    | rewrites `core/src/document.generated.ts` with no change                        |

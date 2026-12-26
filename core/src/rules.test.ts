@@ -35,6 +35,7 @@ import {
   currencies,
   type KnownLocale,
   locales,
+  ownValue,
   taxRates,
 } from "./reference.ts";
 import { contextOf, readField, rules, validate } from "./rules.ts";
@@ -593,7 +594,12 @@ type Setting = {
 type RowName = Exclude<keyof LineItem, "at">;
 type Texts = Partial<Record<keyof Fields, string>>;
 type RowTexts = Partial<Record<RowName, string>>;
-type Paper = { setting: Setting; fields: Texts; rows: RowTexts[] };
+type Paper = {
+  setting: Setting;
+  fields: Texts;
+  rows: RowTexts[];
+  missing?: Partial<Record<keyof Fields, "not-looked-for" | "unreadable">>;
+};
 
 const fieldNames = Object.keys(generated.fields) as (keyof Fields)[];
 const rowNames: readonly RowName[] = [
@@ -606,8 +612,18 @@ const rowNames: readonly RowName[] = [
 ];
 
 const assemble = (paper: Paper, context: Context): Document => {
-  const cell = (name: string, text: string | undefined) =>
-    text === undefined ? absent : readField(name, text, context, [nowhere]);
+  const cell = (name: string, text: string | undefined) => {
+    const missing = ownValue(paper.missing ?? {}, name);
+    if (missing === "unreadable") {
+      return { status: missing, at: [nowhere] };
+    }
+    if (missing) {
+      return { status: missing };
+    }
+    return text === undefined
+      ? absent
+      : readField(name, text, context, [nowhere]);
+  };
   return {
     schemaVersion: 1,
     id: "honest-paper",
@@ -666,6 +682,7 @@ const british: Setting = {
   country: "GB",
   kind: "invoice",
 };
+const britishReceipt: Setting = { ...british, kind: "receipt" };
 const american: Setting = {
   locale: "en-US",
   currency: "USD",
@@ -1032,7 +1049,7 @@ const honest: Honest[] = [
     name: "a Vietnamese receipt that groups with commas, with a weight of 1.250 kg",
     paper: {
       setting: vietnameseReceipt,
-      fields: { total: "50,000.00" },
+      fields: { total: "50,000" },
       rows: [
         {
           description: "Thịt bò",
@@ -1068,6 +1085,451 @@ const honest: Honest[] = [
     },
     fault: { fields: { total: "12,570" }, rules: ["total-arithmetic"] },
   },
+  {
+    name: "a Vietnamese receipt grouping with commas, every amount under a million (papers-c3)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { total: "387,500" },
+      rows: [
+        {
+          description: "Thịt bò",
+          quantity: "1.250",
+          unitPrice: "40,000",
+          amount: "50,000",
+        },
+        {
+          description: "Cá hồi",
+          quantity: "1.500",
+          unitPrice: "175,000",
+          amount: "262,500",
+        },
+        {
+          description: "Rau",
+          quantity: "2",
+          unitPrice: "37,500",
+          amount: "75,000",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Thịt bò",
+          quantity: "1.350",
+          unitPrice: "40,000",
+          amount: "50,000",
+        },
+        {
+          description: "Cá hồi",
+          quantity: "1.500",
+          unitPrice: "175,000",
+          amount: "262,500",
+        },
+        {
+          description: "Rau",
+          quantity: "2",
+          unitPrice: "37,500",
+          amount: "75,000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "a Vietnamese invoice for a car at 1.105.000.000 dong (papers-c4)",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "1.105.000.000",
+        taxRate: "10%",
+        tax: "110.500.000",
+        total: "1.215.500.000",
+      },
+      rows: [
+        {
+          description: "Xe ô tô",
+          quantity: "1",
+          unitPrice: "1.105.000.000",
+          amount: "1.105.000.000",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Xe ô tô",
+          quantity: "1",
+          unitPrice: "1.150.000.000",
+          amount: "1.105.000.000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "a Vietnamese receipt whose quantity joins the price cell (papers-c1)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { total: "960.000" },
+      rows: [
+        {
+          description: "Áo",
+          quantity: "2",
+          unitPrice: "480.000",
+          amount: "960.000",
+        },
+      ],
+    },
+    fault: {
+      rows: [{ description: "Áo", unitPrice: "2 480.000", amount: "960.000" }],
+      rules: ["value-invalid"],
+    },
+  },
+  {
+    name: "a Vietnamese receipt whose price carries a misread comma (papers-c1)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { total: "3.480.000" },
+      rows: [
+        {
+          description: "Máy",
+          quantity: "1",
+          unitPrice: "3.480.000",
+          amount: "3.480.000",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        { description: "Máy", unitPrice: "3,480.000", amount: "3.480.000" },
+      ],
+      rules: ["value-invalid"],
+    },
+  },
+  {
+    name: "a Vietnamese invoice at 10% on every line with a discount at the foot (honest-c1)",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "20.000.000",
+        discount: "1.000.000",
+        taxRate: "10%",
+        tax: "1.900.000",
+        total: "20.900.000",
+      },
+      rows: [
+        {
+          description: "Bàn",
+          quantity: "10",
+          unitPrice: "1.500.000",
+          amount: "15.000.000",
+          taxRate: "10%",
+        },
+        {
+          description: "Ghế",
+          quantity: "5",
+          unitPrice: "1.000.000",
+          amount: "5.000.000",
+          taxRate: "10%",
+        },
+      ],
+    },
+    fault: {
+      fields: { tax: "1.950.000", total: "20.950.000" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a Vietnamese hotel bill at 8% on its line with a taxed service charge (honest-c1)",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "3.000.000",
+        serviceCharge: "150.000",
+        tax: "252.000",
+        total: "3.402.000",
+      },
+      rows: [
+        {
+          description: "Phòng",
+          quantity: "2",
+          unitPrice: "1.500.000",
+          amount: "3.000.000",
+          taxRate: "8%",
+        },
+      ],
+    },
+    fault: {
+      fields: { tax: "262.000", total: "3.412.000" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a British invoice at 20% on its line less a discount at the foot (honest-c1)",
+    paper: {
+      setting: british,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "£400.00",
+        discount: "-£40.00",
+        tax: "£72.00",
+        total: "£432.00",
+      },
+      rows: [
+        {
+          description: "Chairs",
+          quantity: "4",
+          unitPrice: "£100.00",
+          amount: "£400.00",
+          taxRate: "20%",
+        },
+      ],
+    },
+    fault: { fields: { taxRate: "5%" }, rules: ["tax-rate"] },
+  },
+  {
+    name: "a Vietnamese invoice whose line prints its amount before its own discount (honest-c1)",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "17.100.000",
+        tax: "1.368.000",
+        total: "18.468.000",
+      },
+      rows: [
+        {
+          description: "Giấy",
+          quantity: "20",
+          unitPrice: "900.000",
+          amount: "18.000.000",
+          discount: "900.000",
+          taxRate: "8%",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Giấy",
+          quantity: "20",
+          unitPrice: "900.000",
+          amount: "18.000.000",
+          discount: "90.000",
+          taxRate: "8%",
+        },
+      ],
+      rules: ["lines-sum"],
+    },
+  },
+  {
+    name: "a Vietnamese invoice at 8% less a line discount and 10% (honest-c1)",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "5.600.000",
+        tax: "488.000",
+        total: "6.088.000",
+      },
+      rows: [
+        {
+          description: "Mực",
+          quantity: "4",
+          unitPrice: "1.000.000",
+          amount: "4.000.000",
+          discount: "400.000",
+          taxRate: "8%",
+        },
+        {
+          description: "Lắp đặt",
+          quantity: "2",
+          unitPrice: "1.000.000",
+          amount: "2.000.000",
+          taxRate: "10%",
+        },
+      ],
+    },
+    fault: {
+      fields: { tax: "500.000", total: "6.100.000" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a Vietnamese receipt without subtotal, tax on top (honest-c2)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { tax: "100.000", total: "1.100.000" },
+      rows: [
+        {
+          description: "Áo",
+          quantity: "2",
+          unitPrice: "500.000",
+          amount: "1.000.000",
+        },
+      ],
+    },
+    fault: { fields: { total: "1.000.000" }, rules: ["lines-sum"] },
+  },
+  {
+    name: "a British receipt without subtotal, VAT on top (honest-c2)",
+    paper: {
+      setting: britishReceipt,
+      fields: { tax: "£10.00", total: "£60.00" },
+      rows: [
+        {
+          description: "Lamp",
+          quantity: "1",
+          unitPrice: "£50.00",
+          amount: "£50.00",
+        },
+      ],
+    },
+    fault: { fields: { total: "£50.00" }, rules: ["lines-sum"] },
+  },
+  {
+    name: "a Vietnamese receipt without subtotal, less a discount (honest-c2)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { discount: "100.000", total: "1.100.000" },
+      rows: [
+        {
+          description: "Giày",
+          quantity: "1",
+          unitPrice: "1.200.000",
+          amount: "1.200.000",
+        },
+      ],
+    },
+    fault: { fields: { total: "1.200.000" }, rules: ["lines-sum"] },
+  },
+  {
+    name: "a Vietnamese receipt without subtotal, with a service charge (honest-c2)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { serviceCharge: "5.000", total: "105.000" },
+      rows: [
+        {
+          description: "Phở",
+          quantity: "2",
+          unitPrice: "50.000",
+          amount: "100.000",
+        },
+      ],
+    },
+    fault: { fields: { total: "100.000" }, rules: ["lines-sum"] },
+  },
+  {
+    name: "a Vietnamese receipt without subtotal, tax inside, less a discount (honest-c3)",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { discount: "-54.000", tax: "20.000", total: "270.000" },
+      rows: [
+        {
+          description: "Bánh",
+          quantity: "3",
+          unitPrice: "108.000",
+          amount: "324.000",
+        },
+      ],
+    },
+    fault: { fields: { total: "324.000" }, rules: ["lines-sum", "tax-rate"] },
+  },
+  {
+    name: "a British till without subtotal, VAT inside, less a promotion (honest-c3)",
+    paper: {
+      setting: britishReceipt,
+      fields: { discount: "-£3.00", tax: "£3.50", total: "£21.00" },
+      rows: [
+        {
+          description: "Shirt",
+          quantity: "1",
+          unitPrice: "£15.00",
+          amount: "£15.00",
+        },
+        {
+          description: "Socks",
+          quantity: "1",
+          unitPrice: "£9.00",
+          amount: "£9.00",
+        },
+      ],
+    },
+    fault: { fields: { total: "£24.00" }, rules: ["lines-sum", "tax-rate"] },
+  },
+  {
+    name: "an Indonesian receipt without subtotal, tax inside, with service (honest-c3)",
+    paper: {
+      setting: indonesian,
+      fields: { serviceCharge: "3.300", tax: "6.300", total: "69.300" },
+      rows: [
+        {
+          description: "Nasi Goreng",
+          quantity: "1",
+          unitPrice: "66.000",
+          amount: "66.000",
+        },
+      ],
+    },
+    fault: { fields: { total: "66.000" }, rules: ["lines-sum", "tax-rate"] },
+  },
+  {
+    name: "a CORD receipt without subtotal whose tax and service are merged (honest-c3)",
+    paper: {
+      setting: indonesian,
+      fields: { total: "115.500" },
+      rows: [
+        {
+          description: "Ayam",
+          quantity: "1",
+          unitPrice: "100.000",
+          amount: "100.000",
+        },
+      ],
+      missing: { tax: "not-looked-for", serviceCharge: "not-looked-for" },
+    },
+    fault: {
+      rows: [
+        {
+          description: "Ayam",
+          quantity: "1",
+          unitPrice: "100.000",
+          amount: "110.000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "an Indonesian receipt without subtotal whose tax cannot be read (honest-c3)",
+    paper: {
+      setting: indonesian,
+      fields: { total: "115.500" },
+      rows: [
+        {
+          description: "Ayam",
+          quantity: "1",
+          unitPrice: "100.000",
+          amount: "100.000",
+        },
+      ],
+      missing: { tax: "unreadable" },
+    },
+    fault: {
+      rows: [
+        {
+          description: "Ayam",
+          quantity: "1",
+          unitPrice: "100.000",
+          amount: "110.000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
 ];
 
 describe("honest documents pass, and one planted fault beside each is flagged", () => {
@@ -1088,6 +1550,33 @@ describe("honest documents pass, and one planted fault beside each is flagged", 
 
   it("cover every kind the review asked for", () => {
     expect(honest.length).toBeGreaterThanOrEqual(11);
+  });
+});
+
+const exampleIban = "GB32 EXMP 4040 0612 3456 78";
+
+describe("the example's IBAN with one character removed is refused, never read as a domestic account", () => {
+  const invoice = printCapture as Document;
+  const places = [...exampleIban].flatMap((character, index) =>
+    character === " " ? [] : [index],
+  );
+
+  it("is the IBAN the example carries", () => {
+    expect(invoice.fields.bankAccount).toMatchObject({ text: exampleIban });
+    expect(places).toHaveLength(22);
+  });
+
+  it.each(places)("without the character at %i", (index) => {
+    const text = exampleIban.slice(0, index) + exampleIban.slice(index + 1);
+    const bankAccount = readField("bankAccount", text, contextOf(invoice), [
+      nowhere,
+    ]) as Fields["bankAccount"];
+    expect(
+      validate({
+        ...invoice,
+        fields: { ...invoice.fields, bankAccount },
+      }).map((flag) => flag.rule),
+    ).toEqual(["value-invalid"]);
   });
 });
 

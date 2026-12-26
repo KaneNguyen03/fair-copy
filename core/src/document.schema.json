@@ -358,8 +358,8 @@
       "properties": {
         "micro": {
           "type": "integer",
-          "minimum": -999999999999999,
-          "maximum": 999999999999999
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
         },
         "currency": {
           "$ref": "#/$defs/CurrencyCode"

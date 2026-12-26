@@ -195,16 +195,17 @@ const scaled = (
   reading: Decimal,
   digits: number,
   negative: boolean,
+  limit = 999_999_999_999_999,
 ): number | null => {
   const written =
     `${reading.whole}${reading.fraction.padEnd(digits, "0")}`.replace(
       /^0+(?=\d)/,
       "",
     );
-  if (written.length > 15) {
+  const value = Number(written);
+  if (value > limit) {
     return null;
   }
-  const value = Number(written);
   return negative && value !== 0 ? -value : value;
 };
 
@@ -371,8 +372,23 @@ export const parseUnitPrice = (
     return invalid(read.reason.replace("an amount", "a unit price"));
   }
   const { core, currency } = read;
+  const { threeDigitsGroup } = currencies[currency];
+  const marks = core.digits.match(/[., ]/gu) ?? [];
+  const [first] = marks;
+  const last = marks[marks.length - 1];
+  const chosen = separatorsOf(context);
+  if (
+    threeDigitsGroup &&
+    first !== last &&
+    /[.,]\d{3}$/u.test(core.digits) &&
+    !(first === chosen?.group && last === chosen?.decimal)
+  ) {
+    return invalid(
+      "ends in three digits after a mark that is not this document's decimal mark",
+    );
+  }
   const readings = decided(
-    decimalReadings(core.digits, 6, currencies[currency].threeDigitsGroup),
+    decimalReadings(core.digits, 6, threeDigitsGroup),
     core.digits,
     context,
   );
@@ -380,7 +396,7 @@ export const parseUnitPrice = (
     readings.flatMap((reading) => {
       const micro = leadingZero(reading)
         ? null
-        : scaled(reading, 6, core.negative);
+        : scaled(reading, 6, core.negative, Number.MAX_SAFE_INTEGER);
       return micro === null ? [] : [{ micro, currency }];
     }),
     `is not a unit price in ${currency} with at most six decimals`,
@@ -484,14 +500,22 @@ const fullYear = (written: string): number =>
 const weekday =
   /^(?:thứ\s*(?:[2-7]|hai|ba|tư|năm|sáu|bảy)|chủ\s*nhật|cn|monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun|senin|selasa|rabu|kamis|jumat|jum'at|sabtu|minggu)\.?,?\s+/u;
 
+const dateShape = /\d{4}|\d\s*[-/.]\s*\d/u;
+
 const dateCore = (text: string): string => {
   let date = folded(text).replace(/\s+/gu, " ").trim();
+  if (date.match(/\([^()]{0,40}\)/gu)?.some((part) => dateShape.test(part))) {
+    return "";
+  }
   date = date.replace(/\([^()]{0,40}\)/gu, " ");
   date = date.replace(/(\d)t(?=\d{1,2}:)/gu, "$1 ");
   date = date.replace(
     /(?<!\d)\d{1,2}[:h]\d{2}(?::\d{2})?(?:\s*(?:am|pm|a\.m\.|p\.m\.|sa|ch))?(?![\d\p{L}])/gu,
     " ",
   );
+  if (dateShape.test(date.slice(0, date.lastIndexOf(":") + 1))) {
+    return "";
+  }
   date = date.slice(date.lastIndexOf(":") + 1);
   date = date.replace(/\s+/gu, " ").trim().replace(/[.,]$/u, "").trim();
   date = date.replace(weekday, "");
@@ -595,14 +619,15 @@ export const parseTaxId = (text: string, context: Context): Reading<TaxId> => {
       "has a hyphen, and a Vietnamese tax number with one is ten digits, a hyphen and three",
     );
   }
+  const runs = [
+    ...upper.matchAll(/(?:GB\s?)?(?:GD|HA)?\d[\d\s./-]*\d|(?:GD|HA)\d{3}|\d/gu),
+  ].map((run) => run[0].replace(/[\s./-]/gu, ""));
+  if (new Set(runs.filter((run) => /\d{9}/u.test(run))).size > 1) {
+    return invalid("holds two numbers");
+  }
   let id: string;
   if (context.country) {
-    const runs = [
-      ...upper.matchAll(
-        /(?:GB\s?)?(?:GD|HA)?\d[\d\s./-]*\d|(?:GD|HA)\d{3}|\d/gu,
-      ),
-    ];
-    id = (runs[runs.length - 1]?.[0] ?? "").replace(/[\s./-]/gu, "");
+    id = runs[runs.length - 1] ?? "";
   } else {
     id = upper
       .slice(Math.max(upper.lastIndexOf(":"), upper.lastIndexOf("#")) + 1)
@@ -618,23 +643,29 @@ export const parseTaxId = (text: string, context: Context): Reading<TaxId> => {
     : invalid("is not a tax number");
 };
 
-const bankLabel = /^[\s,;:.|-]*(?:(?:tại|at|di|bank)(?!\p{L}))?\s*[:.]?\s*/iu;
-const swift =
-  /(?<![\p{L}\d])(?:bic|swift)(?:\s*code)?\s*[:.]?\s*[a-z0-9]{8,11}(?![\p{L}\d])/giu;
+const otherCaption =
+  /(?<!\p{L})(?:ref(?:erence)?|iban|bic|swift|sort\s*code|s\/c|acc(?:oun)?t?|a\/c|payment|a\.?\s?\/?n\.?|atas\s+nama|chủ\s+(?:tk|tài\s+khoản))(?!\p{L}).*$/isu;
+const bankNamed =
+  /^[\s,;:.|-]*(?:\([^()]*\)|vnd|idr)?[\s,;:.|-]*(?:(?:tại|at|di)(?!\p{L})\s*[:.]?\s*(?=\p{L})|bank\s*:\s*|(?=.*(?:bank|ngân\s+hàng|(?<!\p{L})nh(?!\p{L}))))/iu;
 
 const bankNameAfter = (rest: string): string | null => {
-  const name = tidy(
-    rest.replace(swift, " ").replace(bankLabel, ""),
-  ).toLowerCase();
+  const text = tidy(rest.replace(otherCaption, ""));
+  const name = bankNamed.test(text)
+    ? text
+        .replace(bankNamed, "")
+        .replace(/[\s,;:.|(-]+$/u, "")
+        .toLowerCase()
+    : "";
   return /\p{L}/u.test(name) ? name : null;
 };
 
-type Run = { number: string; end: number };
+type Run = { number: string; start: number; end: number };
 
 const digitRuns = (text: string): Run[] =>
   [...text.matchAll(/\d[\d .-]{4,}\d/gu)]
     .map((match) => ({
       number: match[0].replace(/[ .-]/gu, ""),
+      start: match.index,
       end: match.index + match[0].length,
     }))
     .filter((run) => run.number.length >= 6 && run.number.length <= 20);
@@ -688,8 +719,17 @@ export const parseBankAccount = (
   if (/(?<![A-Za-z])iban(?![A-Za-z])/iu.test(clean)) {
     return invalid("names an IBAN that does not have its country's length");
   }
+  if (
+    /^\s*(?:[a-z]+\d|\d+[a-z])/iu.test(clean) ||
+    /(?<![\p{L}\d])[a-z]{2}\d{2}(?=[a-z\d]| [a-z\d]{4})/iu.test(clean)
+  ) {
+    return invalid("begins like an IBAN and is not one");
+  }
   const sortLabel = /(?:sort\s*code|s\/c)\D{0,6}(\d{6})(?!\d)/iu.exec(clean);
-  const sortShape = /(?<!\d)(\d{2})[-. ](\d{2})[-. ](\d{2})(?!\d)/u.exec(clean);
+  const sortShape =
+    /(?:(?:sort\s*code|s\/c)\D{0,6})?(?<!\d)(\d{2})[-. ](\d{2})[-. ](\d{2})(?!\d)/iu.exec(
+      clean,
+    );
   const sortAllowed =
     context.country === "GB" ||
     context.country === null ||
@@ -716,14 +756,13 @@ export const parseBankAccount = (
     );
   const left = routing ? clean.replace(routing[0], " ") : clean;
   const runs = digitRuns(left);
-  const last = runs[runs.length - 1];
   return fromCandidates(
-    runs.map((run) => ({
+    runs.map((run, index) => ({
       scheme: "domestic" as const,
       country: context.country,
       number: run.number,
       bankCode: routing?.[1] ?? null,
-      bankName: last ? bankNameAfter(left.slice(last.end)) : null,
+      bankName: bankNameAfter(left.slice(run.end, runs[index + 1]?.start)),
     })),
     "holds no account number",
   );
@@ -752,9 +791,12 @@ export const printedDecimals = (
     : 0;
 };
 
-export const documentSeparators = (texts: string[]): Separators | null => {
+export const documentSeparators = (
+  texts: string[],
+  textsWithThreeDecimals: string[] = [],
+): Separators | null => {
   const styles = new Set<string>();
-  for (const text of texts) {
+  for (const [index, text] of [...texts, ...textsWithThreeDecimals].entries()) {
     const core = tooLong(text)
       ? null
       : numberCore(takeCurrency(folded(text)).rest);
@@ -767,7 +809,10 @@ export const documentSeparators = (texts: string[]): Separators | null => {
     const fraction = digits.slice(digits.lastIndexOf(last) + 1);
     if (marks.some((mark) => mark !== last)) {
       styles.add(last);
-    } else if (marks.length > 1) {
+    } else if (
+      marks.length > 1 ||
+      (fraction.length === 3 && index < texts.length)
+    ) {
       styles.add(last === "." ? "," : ".");
     } else if (fraction.length !== 3) {
       styles.add(last);

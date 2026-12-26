@@ -112,16 +112,23 @@ const textOf = (field: AnyField): string =>
 
 export const contextOf = (document: Document): Context => {
   const printed = valueOf(document.fields.currency);
-  const amountTexts = placedFields(document)
-    .filter(({ field }) => money(field) || unitPriceOf(field))
-    .map(({ field }) => textOf(field));
+  const amounts = placedFields(document)
+    .map(({ field }) => field)
+    .filter((field) => money(field) ?? unitPriceOf(field));
+  const mayHoldThreeDecimals = (field: AnyField) => {
+    const price = unitPriceOf(field);
+    return price !== undefined && !currencies[price.currency].threeDigitsGroup;
+  };
   return {
     locale: document.locale,
     currency:
       document.currency ??
       (typeof printed === "string" ? (printed as CurrencyCode) : null),
     country: document.country,
-    separators: documentSeparators(amountTexts),
+    separators: documentSeparators(
+      amounts.filter((field) => !mayHoldThreeDecimals(field)).map(textOf),
+      amounts.filter(mayHoldThreeDecimals).map(textOf),
+    ),
   };
 };
 
@@ -260,6 +267,9 @@ const lineAmounts = (document: Document): Money[] | undefined => {
     ? (amounts as Money[])
     : undefined;
 };
+
+const lineDiscount = (row: LineItem | undefined): number =>
+  row ? (money(row.discount)?.minor ?? 0) : 0;
 
 const lineDiscounts = (document: Document): number =>
   rowsOf(document).reduce(
@@ -498,18 +508,18 @@ const linesSum: Rule = {
     ) {
       return [];
     }
+    if (!tax || !service || !discount || !rounding) {
+      return [];
+    }
     const unit = roundingUnit(total.currency);
-    const extras =
-      tax && service && discount && rounding
-        ? minorOf(tax) +
-          minorOf(service) -
-          minorOf(discount) +
-          minorOf(rounding)
-        : 0;
+    const beside = minorOf(service) - minorOf(discount) + minorOf(rounding);
+    const check = taxCheck(document);
+    const taxInside = check !== null && fitsAny(check, check.inclusive);
     const fits = sums.some((value) =>
-      [value, value + extras, value + (rounding ? minorOf(rounding) : 0)].some(
-        (candidate) => Math.abs(candidate - total.minor) <= unit,
-      ),
+      [
+        value + beside + minorOf(tax),
+        ...(taxInside ? [value + beside] : []),
+      ].some((candidate) => Math.abs(candidate - total.minor) <= unit),
     );
     return fits
       ? []
@@ -570,9 +580,14 @@ const taxCheck = (document: Document): TaxCheck | null => {
     parts.rounding && parts.rounding !== "zero" ? parts.rounding.minor : 0;
   const lineRates = rows.map((row) => valueOf(row.taxRate));
   const amounts = lineAmounts(document);
-  if (amounts && lineRates.every((rate) => rate !== undefined)) {
+  const oneRate = lineRates.every((rate) => sameValue(rate, lineRates[0]));
+  if (amounts && !oneRate && lineRates.every((rate) => rate !== undefined)) {
+    const lineTotal = amounts.reduce((sum, amount) => sum + amount.minor, 0);
+    const footed =
+      lineTotal === 0 ? 1 : (lineTotal + service - discount) / lineTotal;
     const rated = amounts.map((amount, index) => ({
       amount: amount.minor,
+      net: amount.minor - lineDiscount(rows[index]),
       rate: numericRate(lineRates[index]) ?? 0,
     }));
     const used = [...new Set(rated.map((line) => line.rate))];
@@ -582,6 +597,14 @@ const taxCheck = (document: Document): TaxCheck | null => {
       exclusive: [
         rated.reduce(
           (total, line) => total + (line.amount * line.rate) / 100_000,
+          0,
+        ),
+        rated.reduce(
+          (total, line) => total + (line.net * line.rate) / 100_000,
+          0,
+        ),
+        rated.reduce(
+          (total, line) => total + (footed * line.amount * line.rate) / 100_000,
           0,
         ),
       ],
@@ -596,7 +619,8 @@ const taxCheck = (document: Document): TaxCheck | null => {
       unlisted: used.filter((rate) => rate !== 0 && !listed.includes(rate)),
     };
   }
-  const written = valueOf(document.fields.taxRate);
+  const written =
+    valueOf(document.fields.taxRate) ?? (oneRate ? lineRates[0] : undefined);
   if (written === "exempt" || written === "not-declared") {
     return {
       tax,
