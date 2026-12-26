@@ -12,6 +12,7 @@
 
 .set-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-10);
 }
 
@@ -31,7 +32,7 @@
 }
 
 .clean-frame .doc {
-  --zoom: 0.58;
+  --fit-max: 0.6;
 }
 
 .truth-card {
@@ -246,10 +247,6 @@
   .set-grid {
     grid-template-columns: 26rem minmax(0, 1fr);
     align-items: start;
-  }
-
-  .clean-frame .doc {
-    --zoom: 0.6;
   }
 
   .level-frame .doc {

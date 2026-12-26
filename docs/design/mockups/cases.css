@@ -7,6 +7,7 @@
 
 .case {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   padding: var(--space-6) 0 var(--space-10);
   border-top: var(--stroke-mark) solid var(--ink);
@@ -34,7 +35,7 @@
 }
 
 .case-figure > .doc {
-  --zoom: 0.5;
+  --fit-max: 0.95;
 }
 
 .case-card {
@@ -94,7 +95,7 @@
 .dup {
   display: grid;
   gap: var(--space-5);
-  justify-items: center;
+  justify-self: stretch;
 }
 
 .dup > div {
@@ -103,12 +104,10 @@
   justify-items: center;
 }
 
-.dup-new .doc {
-  --zoom: 0.5;
-}
-
-.dup-old .doc {
-  --zoom: 0.36;
+.dup-old {
+  max-width: 24rem;
+  justify-self: center;
+  width: 100%;
 }
 
 .locale-table {
@@ -126,6 +125,10 @@
   text-transform: uppercase;
   color: var(--ink-muted);
   border-bottom: var(--stroke-hair) solid var(--ink);
+}
+
+.locale-table .figure {
+  white-space: normal;
 }
 
 .locale-table td {
@@ -169,13 +172,13 @@
     padding: 0 var(--space-8);
   }
 
-  .case-figure > .doc {
-    --zoom: 0.8;
+  .dup {
+    grid-template-columns: 4fr 3fr;
+    align-items: start;
   }
 
-  .dup {
-    grid-template-columns: auto auto;
-    align-items: start;
+  .dup-old {
+    max-width: none;
   }
 
   .state-grid {
@@ -205,24 +208,11 @@
     grid-area: card;
   }
 
-  .case-figure > .doc {
-    --zoom: 0.95;
-  }
-
-  .dup-new .doc {
-    --zoom: 0.58;
-  }
-
-  .dup-old .doc {
-    --zoom: 0.42;
-  }
-
   .state-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-.case-figure > .doc-receipt,
-.case-figure > .doc.doc-receipt {
-  --zoom: 1.15;
+.case-figure > .doc-receipt {
+  --fit-max: 1.15;
 }

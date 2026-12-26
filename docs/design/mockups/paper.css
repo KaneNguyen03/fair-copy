@@ -6,6 +6,25 @@
   zoom: var(--zoom, 1);
 }
 
+.fit {
+  container-type: inline-size;
+}
+
+.fit > .doc {
+  --zoom: min(
+    var(--fit-max, 1),
+    tan(atan2(100cqi, var(--fit-width, var(--doc-sheet-width))))
+  );
+}
+
+.doc:has(> .photo) {
+  --fit-width: calc(var(--doc-sheet-width) + 2 * var(--space-8));
+}
+
+.doc:has(> .receipt) {
+  --fit-width: var(--doc-receipt-width);
+}
+
 .sheet {
   position: relative;
   box-sizing: border-box;
@@ -429,30 +448,6 @@
   border: var(--stroke-hair) solid var(--doc-valid);
 }
 
-.seal {
-  position: absolute;
-  top: calc(-1 * var(--space-6));
-  left: 50%;
-  width: 6.5rem;
-  height: 6.5rem;
-  translate: -70% 0;
-  rotate: -12deg;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.seal circle {
-  fill: none;
-  stroke: var(--doc-seal);
-}
-
-.seal text {
-  fill: var(--doc-seal);
-  font-family: var(--doc-font-print);
-  font-size: var(--doc-size-small);
-  font-weight: 700;
-}
-
 .receipt {
   position: relative;
   box-sizing: border-box;
@@ -645,6 +640,7 @@
 .box {
   position: relative;
   margin-left: var(--space-1);
+  line-height: 1.9;
   outline: var(--stroke-mark) dashed var(--on-sheet-flag);
   outline-offset: var(--space-px);
 }

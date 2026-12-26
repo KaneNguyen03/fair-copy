@@ -106,7 +106,7 @@
 }
 
 .viewer-pages .doc {
-  --zoom: 0.585;
+  --fit-max: 1.2;
   justify-items: center;
 }
 
@@ -266,10 +266,6 @@
     display: table-cell;
   }
 
-  .viewer-pages .doc {
-    --zoom: 1;
-  }
-
   .viewer-pages .sheet + .sheet {
     display: flex;
   }
@@ -298,10 +294,6 @@
 
   .recon {
     grid-area: recon;
-  }
-
-  .viewer-pages .doc {
-    --zoom: 1.12;
   }
 }
 

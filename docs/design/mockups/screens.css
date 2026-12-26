@@ -521,17 +521,6 @@ button {
   height: 0.2rem;
 }
 
-.thumb-vat::after {
-  position: absolute;
-  right: 12%;
-  bottom: 8%;
-  width: 0.8rem;
-  aspect-ratio: 1;
-  content: "";
-  border: var(--stroke-hair) solid var(--doc-seal);
-  border-radius: var(--radius-pill);
-}
-
 .thumb-receipt {
   background:
     repeating-linear-gradient(

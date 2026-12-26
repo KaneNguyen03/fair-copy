@@ -17,14 +17,15 @@ shots = (
     ("01-queue-390-light", "queue.html", 390, "light"),
     ("02-queue-1280-light", "queue.html", 1280, "light"),
     ("03-review-390-light", "review.html", 390, "light"),
-    ("04-review-1280-light", "review.html", 1280, "light"),
-    ("05-review-1280-dark", "review.html", 1280, "dark"),
-    ("06-cases-390-light", "cases.html", 390, "light"),
-    ("07-cases-1280-light", "cases.html", 1280, "light"),
-    ("08-scorecard-390-light", "scorecard.html", 390, "light"),
-    ("09-scorecard-1280-light", "scorecard.html", 1280, "light"),
-    ("10-test-set-390-light", "test-set.html", 390, "light"),
-    ("11-test-set-1280-light", "test-set.html", 1280, "light"),
+    ("04-review-1024-light", "review.html", 1024, "light"),
+    ("05-review-1280-light", "review.html", 1280, "light"),
+    ("06-review-1280-dark", "review.html", 1280, "dark"),
+    ("07-cases-390-light", "cases.html", 390, "light"),
+    ("08-cases-1280-light", "cases.html", 1280, "light"),
+    ("09-scorecard-390-light", "scorecard.html", 390, "light"),
+    ("10-scorecard-1280-light", "scorecard.html", 1280, "light"),
+    ("11-test-set-390-light", "test-set.html", 390, "light"),
+    ("12-test-set-1280-light", "test-set.html", 1280, "light"),
 )
 
 

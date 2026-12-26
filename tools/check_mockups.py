@@ -295,7 +295,9 @@ def content_problems(name: str, html: str) -> list[str]:
 
 def colour_problems(where: str, value: str) -> list[str]:
     words = set(
-        re.findall(r"[a-zA-Z]+", re.sub(r"var\([^)]*\)|url\([^)]*\)", "", value))
+        re.findall(
+            r"[a-zA-Z]+(?![a-zA-Z(])", re.sub(r"var\([^)]*\)|url\([^)]*\)", "", value)
+        )
     )
     if (
         hex_colour.search(value)

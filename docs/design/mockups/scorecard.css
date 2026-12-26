@@ -20,10 +20,6 @@
 }
 
 .notice-band {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: baseline;
   margin: var(--space-2) 0 var(--space-8);
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-sm);

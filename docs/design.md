@@ -15,7 +15,7 @@ An accounts clerk works on ledger paper with a pen, a rubber stamp and a stack o
 - **The tick.** A pen tick in green marks a match; it is a mark beside a word, never a colour field.
 - **Figures that line up.** Every amount is in a monospaced face with tabular figures, right-aligned. An amount without minor units (VND) is padded with figure spaces so its units digit sits under the units digit of a dollar amount.
 
-Where it stops: no wood texture, no handwriting font, no skeuomorphic leather. The only paper on screen is the documents themselves, drawn as invoices and receipts really look (letterheads, two-page tables, a VAT seal, a signature scribble, folds, a coffee ring, glare, a received stamp). They are the imagery; there is no stock art.
+Where it stops: no wood texture, no handwriting font, no skeuomorphic leather. The only paper on screen is the documents themselves, drawn as invoices and receipts really look (letterheads, two-page tables, an e-invoice's digital-signature box, a signature scribble, folds, a coffee ring, glare, a received stamp). They are the imagery; there is no stock art.
 
 **Dark is carbon paper**: a deep blue-black sheet, pale blue-grey ink, the stamp turned a lighter red (`#FF8F84`, because `#B3261E` reaches only 2.61:1 on carbon) and the tick a lighter green. Documents stay paper-coloured, dimmed to 90%, because they are pictures of paper.
 
@@ -53,6 +53,10 @@ Each is told apart by its outline and its word in greyscale; the colour only rep
 ## States every screen needs
 
 Loading (a skeleton sheet and a sentence), nothing matches (names the filters and offers the way back), did not load (says what still works), the visitor's own choices (kept in this browser only, with a way to clear them), and an image held until sign-off (a hatched sheet that keeps the row and its fields). They are drawn at the end of `cases.html`.
+
+## Widths every page is looked at
+
+Every page is looked at 320, 390, 768, 1,024 and 1,280 CSS pixels before it changes, and in dark at 390 and 1,280. No page may scroll sideways at 320, the width of WCAG 2.2's reflow criterion, and no document may be cut by its frame. Every drawn document sits in a frame that is a size container: its zoom is the frame's width over the paper's width (`tan(atan2(100cqi, width))`, capped), so the sheet, its boxes and their labels shrink together. The screenshots cover 390 and 1,280, the review also 1,024 and dark; the other widths are measured and logged in `docs/qa/`.
 
 ## Directions considered
 
