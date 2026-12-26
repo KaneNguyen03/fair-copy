@@ -193,6 +193,8 @@ There is no paid model and no paid host. The shared ARM build machine (2 cores) 
 
 No real invoice total, supplier, PO or bank account is scored, so these blocks show **no** reconciliation figure.
 
+**CORD may have been seen in training.** CORD has been public since 2019, the training data of Qwen3-VL and of PP-OCRv5 is not published, and Qwen3-VL's authors benchmark on CORD. The CORD block is therefore labelled "possibly seen in training" wherever it is shown, and it is never presented as accuracy on unseen documents. The claim about unseen real documents rests on Kane's own receipts and the print-and-capture set. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
+
 **Other intervals.**
 - Generated stress test, all fields: 1,200 fields at 0.90, ±1.7 pp.
 - FATURA: 300 fields at 0.90, ±3.4 pp.
@@ -276,14 +278,22 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list, unless entry 2 added it first. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
 9. **FCC real-invoice slice.** 40 documents from the CC0 labels, PDFs fetched from their public URLs and frozen by hash, never committed. **Exit**: if fewer than 40 can be retrieved, drop the slice and its clause from the visitor sentence. Verifiable: a manifest of URLs and hashes, and a retrieval log. Depends on: 8.
 10. **Golden set.** Splits by base document, supplier and template; the sealed 30; `db/seed.sql` with at least 10 test documents for each reconciliation case. Verifiable: `npm run golden` reproduces committed files, and a test proves no base document, supplier or held-out template crosses splits. Depends on: 7, 8, 9.
+    - The CORD block is labelled "possibly seen in training"; the unseen real evidence is Kane's receipts and the print-and-capture set (section 4). *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
+    - Entry 2 read 20 of the 100 receipts of CORD's official dev split, the calibration split, and published their misses (`docs/qa/spike-1.md`). This entry logs those 20 ids as a look in `docs/evals/test-looks.md` and keeps them out of the split that fits and freezes the calibrator; entry 13 does not tune its rules on their misses. *Added on 26 December 2026, after the review of entry 2.*
 
 *Phase 3: measure, then extract*
 
 11. **Metrics.** Every metric in section 4, with document-level bootstrap intervals. Verifiable: hand-computed fixtures match. Depends on: 10.
+    - Report fields the label has on their own: the spike counted a `null` reading of a field the label lacks as right, and 17 of A's 20 right services on CORD's dev receipts are such cases.
+    - Use each currency's own minor digits: the spike's `amounts.py` fixes two, right for IDR, but VND has none (section 2), so reusing it would scale VND by 100.
 12. **`compare`, baselines and the test-look log.** Verifiable: empty and oracle-text baselines committed with intervals. Depends on: 11.
+    - The rule mapper does not reuse the spike's keyword match as is: it matches substrings after mapping look-alike characters, so `SPAGHETTI` and `BOTTLE` count as total, `TAXI` as tax and `RESERVASI` as service, and the first match in reading order wins.
+    - The rule mapper bounds every amount: the spike's `largest-amount` fallback had no bound, read a non-amount number off a real receipt as a total, and a dotted date such as `15.04.2019` parses as an amount.
 13. **Extractor A, full run** on sharded runners; predictions committed (field values only for real documents). Verifiable: results by source in `docs/evals/results.md`, and runner-hours logged. Depends on: 2, 12.
 14. **Extractor B-small, full run**, using whole pages or crops as the spike decided. Verifiable: 100% schema-valid output, results by source, and runner-hours within budget. Depends on: 2, 12.
+    - B's CORD block is labelled "possibly seen in training" and never read as accuracy on unseen documents; Kane's receipts and the print-and-capture set carry that claim. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
 15. **Merge, confidence and calibration.** Calibrator and threshold frozen on the calibration split; the curves; CI threshold 3 set. Verifiable: curves and silent-error rates committed. Depends on: 13, 14.
+    - An A–B agreement signal calibrated on CORD's dev split, which either model may have seen in training, may be overconfident on unseen documents: the CORD curves are labelled "possibly seen in training", and the claim about unseen real documents rests on Kane's receipts and the print-and-capture set. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
 16. **Reconciliation engine**, scored on extracted values. Verifiable: false and missed holds per case, with intervals, and an unreadable bank account holds. Depends on: 15.
 17. **Guardrails.** Fixtures: a decompression bomb, wrong magic bytes, an encrypted PDF, a page-count bomb, hidden text. Verifiable: CI threshold 6 holds. Depends on: 15.
 

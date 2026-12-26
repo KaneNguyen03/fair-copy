@@ -3,6 +3,7 @@ required-version = ">=0.13.13,<0.14"
 
 [tool.uv.workspace]
 members = ["batch"]
+exclude = ["batch/models"]
 
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]

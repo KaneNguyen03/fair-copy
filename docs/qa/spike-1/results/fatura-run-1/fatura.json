@@ -1,0 +1,686 @@
+{
+  "kind": "fatura",
+  "a_ocr_load_seconds": 6.678519910000034,
+  "a_tables_load_seconds": 4.679426004999982,
+  "a_tables_error": null,
+  "b_load_seconds": 2.0042041160000394,
+  "b_first_token_seconds": 0.0827915600000324,
+  "b_schema_check_valid": true,
+  "pages": [
+    {
+      "name": "invoices_dataset_final/images/Template1_Instance0.jpg",
+      "jpg_sha256": "f718ffa54caca7cb658eed64f7624f546d0ed2cbbb62f0ddcf81b31317e8bdca",
+      "png_sha256": "1d7ad121f955875db8719b339a9ffe62c7fb863b8e04953c95f10c0fd121d71f",
+      "width": 595,
+      "height": 841,
+      "a_ocr_seconds": 1.2846398809999755,
+      "a_ocr_lines": 50,
+      "a_rules_fired": ["subtotal", "tax", "total"],
+      "crop_boxes": [
+        [1, 502, 568, 628],
+        [2, 0, 509, 259],
+        [0, 646, 563, 804]
+      ],
+      "a_table_seconds": 5.518217174999961,
+      "a_tables": 1,
+      "a_regions": [
+        "table",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "header",
+        "paragraph_title",
+        "paragraph_title"
+      ],
+      "b_whole": {
+        "seconds": 20.771734396,
+        "prompt_tokens": 567,
+        "prompt_ms": 12941.857,
+        "predicted_tokens": 107,
+        "predicted_ms": 7806.442,
+        "valid_json": true,
+        "min_probs": {
+          "supplier_name": null,
+          "invoice_number": null,
+          "issue_date": null,
+          "due_date": null,
+          "buyer_name": null,
+          "currency": null,
+          "subtotal": null,
+          "tax": null,
+          "total": null
+        },
+        "values": {
+          "supplier_name": "c9",
+          "invoice_number": "35",
+          "issue_date": "20-Mar-2008",
+          "due_date": "16-Oct-2016",
+          "buyer_name": "Denise Perez",
+          "currency": "EUR",
+          "subtotal": "725.30",
+          "tax": "28.18",
+          "total": "733.33"
+        }
+      },
+      "b_crops": [
+        {
+          "seconds": 7.63052529700002,
+          "prompt_tokens": 145,
+          "prompt_ms": 2174.966,
+          "predicted_tokens": 84,
+          "predicted_ms": 5416.569,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [1, 502, 568, 628]
+        },
+        {
+          "seconds": 9.479275323000024,
+          "prompt_tokens": 201,
+          "prompt_ms": 3247.304,
+          "predicted_tokens": 94,
+          "predicted_ms": 6210.631,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [2, 0, 509, 259]
+        },
+        {
+          "seconds": 8.372179891999963,
+          "prompt_tokens": 163,
+          "prompt_ms": 2424.584,
+          "predicted_tokens": 92,
+          "predicted_ms": 5924.764,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [0, 646, 563, 804]
+        }
+      ],
+      "b_crops_seconds": 25.481980512000007
+    },
+    {
+      "name": "invoices_dataset_final/images/Template11_Instance0.jpg",
+      "jpg_sha256": "00fdb2e188491f3a0775302e78969ea8ea3a25b13056a67d96adf82b7a13b877",
+      "png_sha256": "995bd7800cda74198eb5c78114ee2d75643913f67159e2eaee1d2b1b608084f7",
+      "width": 595,
+      "height": 841,
+      "a_ocr_seconds": 0.8454543479999757,
+      "a_ocr_lines": 32,
+      "a_rules_fired": ["subtotal", "tax", "total"],
+      "crop_boxes": [
+        [0, 400, 515, 509],
+        [0, 0, 395, 167],
+        [275, 521, 455, 588],
+        [0, 608, 456, 823]
+      ],
+      "a_table_seconds": 1.7802275619999932,
+      "a_tables": 1,
+      "a_regions": [
+        "text",
+        "footer",
+        "text",
+        "text",
+        "header",
+        "table",
+        "header",
+        "text",
+        "text"
+      ],
+      "b_whole": {
+        "seconds": 20.935564064999994,
+        "prompt_tokens": 567,
+        "prompt_ms": 12916.156,
+        "predicted_tokens": 110,
+        "predicted_ms": 7986.438,
+        "valid_json": true,
+        "min_probs": {
+          "supplier_name": null,
+          "invoice_number": null,
+          "issue_date": null,
+          "due_date": null,
+          "buyer_name": null,
+          "currency": null,
+          "subtotal": null,
+          "tax": null,
+          "total": null
+        },
+        "values": {
+          "supplier_name": null,
+          "invoice_number": "INV/72-06/714",
+          "issue_date": "20-Apr-2010",
+          "due_date": "25-Jul-2015",
+          "buyer_name": null,
+          "currency": "$",
+          "subtotal": "266.80",
+          "tax": "10.26",
+          "total": "264.25"
+        }
+      },
+      "b_crops": [
+        {
+          "seconds": 6.999599825000018,
+          "prompt_tokens": 121,
+          "prompt_ms": 1660.349,
+          "predicted_tokens": 82,
+          "predicted_ms": 5299.889,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [0, 400, 515, 509]
+        },
+        {
+          "seconds": 7.933930934999978,
+          "prompt_tokens": 133,
+          "prompt_ms": 1796.105,
+          "predicted_tokens": 93,
+          "predicted_ms": 6126.106,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [0, 0, 395, 167]
+        },
+        {
+          "seconds": 6.112351990000036,
+          "prompt_tokens": 85,
+          "prompt_ms": 853.668,
+          "predicted_tokens": 83,
+          "predicted_ms": 5243.618,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [275, 521, 455, 588]
+        },
+        {
+          "seconds": 7.585974093000004,
+          "prompt_tokens": 171,
+          "prompt_ms": 2729.003,
+          "predicted_tokens": 73,
+          "predicted_ms": 4823.122,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [0, 608, 456, 823]
+        }
+      ],
+      "b_crops_seconds": 28.631856843000037
+    },
+    {
+      "name": "invoices_dataset_final/images/Template21_Instance0.jpg",
+      "jpg_sha256": "f89b9ec514b0730df3635bc534464639a59a820806cb228790e3d7ea7f2c853b",
+      "png_sha256": "13358c1c2c6f67070bf38f7a71b556f94d012a1ef79e19fec9ce1fd8cfcf0f12",
+      "width": 595,
+      "height": 841,
+      "a_ocr_seconds": 0.635187631000008,
+      "a_ocr_lines": 35,
+      "a_rules_fired": ["tax", "total"],
+      "crop_boxes": [
+        [28, 506, 595, 613],
+        [27, 0, 539, 299],
+        [25, 304, 572, 336],
+        [27, 699, 542, 743]
+      ],
+      "a_table_seconds": 4.346448352999971,
+      "a_tables": 1,
+      "a_regions": [
+        "table",
+        "text",
+        "image",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "doc_title",
+        "text"
+      ],
+      "b_whole": {
+        "seconds": 21.58440112699998,
+        "prompt_tokens": 567,
+        "prompt_ms": 13015.235,
+        "predicted_tokens": 118,
+        "predicted_ms": 8521.813,
+        "valid_json": true,
+        "min_probs": {
+          "supplier_name": null,
+          "invoice_number": null,
+          "issue_date": null,
+          "due_date": null,
+          "buyer_name": null,
+          "currency": null,
+          "subtotal": null,
+          "tax": null,
+          "total": null
+        },
+        "values": {
+          "supplier_name": "Murphy-Gallegos",
+          "invoice_number": "1Y5M9d-616",
+          "issue_date": "31-May-1999",
+          "due_date": "03-Mar-2010",
+          "buyer_name": "Ashley Moody",
+          "currency": "USD",
+          "subtotal": "176.26",
+          "tax": "7.69",
+          "total": "176.26"
+        }
+      },
+      "b_crops": [
+        {
+          "seconds": 7.013061829000037,
+          "prompt_tokens": 127,
+          "prompt_ms": 1696.373,
+          "predicted_tokens": 81,
+          "predicted_ms": 5277.065,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [28, 506, 595, 613]
+        },
+        {
+          "seconds": 9.36090664400001,
+          "prompt_tokens": 217,
+          "prompt_ms": 3637.79,
+          "predicted_tokens": 85,
+          "predicted_ms": 5708.314,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [27, 0, 539, 299]
+        },
+        {
+          "seconds": 6.214335872999982,
+          "prompt_tokens": 90,
+          "prompt_ms": 938.504,
+          "predicted_tokens": 82,
+          "predicted_ms": 5256.56,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [25, 304, 572, 336]
+        },
+        {
+          "seconds": 6.17434890800007,
+          "prompt_tokens": 89,
+          "prompt_ms": 887.377,
+          "predicted_tokens": 83,
+          "predicted_ms": 5273.528,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [27, 699, 542, 743]
+        }
+      ],
+      "b_crops_seconds": 28.7626532540001
+    },
+    {
+      "name": "invoices_dataset_final/images/Template31_Instance0.jpg",
+      "jpg_sha256": "ac4e2bdc38901f7df5fadb3a0ebf7c21bf792b64eea47025855f87253ab4e07c",
+      "png_sha256": "008c2a3a584c5a104cd812b33b47fa2a78016bebd79d79350e03a0df51f93d81",
+      "width": 595,
+      "height": 841,
+      "a_ocr_seconds": 0.5910303790000171,
+      "a_ocr_lines": 29,
+      "a_rules_fired": ["subtotal", "total"],
+      "crop_boxes": [
+        [10, 410, 567, 482],
+        [9, 8, 540, 242],
+        [375, 514, 556, 567],
+        [377, 576, 512, 603]
+      ],
+      "a_table_seconds": 3.760351522999997,
+      "a_tables": 1,
+      "a_regions": [
+        "table",
+        "text",
+        "text",
+        "text",
+        "text",
+        "image",
+        "text",
+        "doc_title"
+      ],
+      "b_whole": {
+        "seconds": 20.93904112900009,
+        "prompt_tokens": 567,
+        "prompt_ms": 13101.296,
+        "predicted_tokens": 106,
+        "predicted_ms": 7812.008,
+        "valid_json": true,
+        "min_probs": {
+          "supplier_name": null,
+          "invoice_number": null,
+          "issue_date": null,
+          "due_date": null,
+          "buyer_name": null,
+          "currency": null,
+          "subtotal": null,
+          "tax": null,
+          "total": null
+        },
+        "values": {
+          "supplier_name": "MORALES",
+          "invoice_number": "INV73642396",
+          "issue_date": "26-Jun-2022",
+          "due_date": null,
+          "buyer_name": "Courtney Jones",
+          "currency": "EUR",
+          "subtotal": "250.16",
+          "tax": "9.89",
+          "total": "248.12"
+        }
+      },
+      "b_crops": [
+        {
+          "seconds": 6.715165019999972,
+          "prompt_tokens": 107,
+          "prompt_ms": 1392.707,
+          "predicted_tokens": 84,
+          "predicted_ms": 5283.496,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [10, 410, 567, 482]
+        },
+        {
+          "seconds": 9.134425104000002,
+          "prompt_tokens": 192,
+          "prompt_ms": 3097.829,
+          "predicted_tokens": 90,
+          "predicted_ms": 6023.154,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [9, 8, 540, 242]
+        },
+        {
+          "seconds": 6.086189397999988,
+          "prompt_tokens": 85,
+          "prompt_ms": 800.373,
+          "predicted_tokens": 83,
+          "predicted_ms": 5266.587,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [375, 514, 556, 567]
+        },
+        {
+          "seconds": 5.5779919939999445,
+          "prompt_tokens": 87,
+          "prompt_ms": 924.349,
+          "predicted_tokens": 73,
+          "predicted_ms": 4641.891,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [377, 576, 512, 603]
+        }
+      ],
+      "b_crops_seconds": 27.513771515999906
+    },
+    {
+      "name": "invoices_dataset_final/images/Template41_Instance0.jpg",
+      "jpg_sha256": "0a2ad7b39afc07fdde6aca007ed51a2ed9a83ed5c763c88091d94e48a877b649",
+      "png_sha256": "ce55e24ea0cc851ac7cc86f1b261116df16fce25796e4afef7a500693fb5bfee",
+      "width": 595,
+      "height": 841,
+      "a_ocr_seconds": 0.7695509480000169,
+      "a_ocr_lines": 36,
+      "a_rules_fired": ["subtotal", "total"],
+      "crop_boxes": [
+        [3, 444, 561, 535],
+        [3, 23, 451, 300],
+        [6, 555, 518, 764]
+      ],
+      "a_table_seconds": 5.425478064999993,
+      "a_tables": 1,
+      "a_regions": [
+        "table",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "text",
+        "image",
+        "header"
+      ],
+      "b_whole": {
+        "seconds": 20.774906130999966,
+        "prompt_tokens": 567,
+        "prompt_ms": 13111.514,
+        "predicted_tokens": 105,
+        "predicted_ms": 7631.347,
+        "valid_json": true,
+        "min_probs": {
+          "supplier_name": null,
+          "invoice_number": null,
+          "issue_date": null,
+          "due_date": null,
+          "buyer_name": null,
+          "currency": null,
+          "subtotal": null,
+          "tax": null,
+          "total": null
+        },
+        "values": {
+          "supplier_name": "Buchanan and Sons",
+          "invoice_number": "8020-685",
+          "issue_date": "23-Dec-1996",
+          "due_date": null,
+          "buyer_name": "Leroy McClain",
+          "currency": "USD",
+          "subtotal": "599.88",
+          "tax": null,
+          "total": "612.31"
+        }
+      },
+      "b_crops": [
+        {
+          "seconds": 7.250813008000023,
+          "prompt_tokens": 124,
+          "prompt_ms": 1701.512,
+          "predicted_tokens": 85,
+          "predicted_ms": 5509.98,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [3, 444, 561, 535]
+        },
+        {
+          "seconds": 9.212365198000043,
+          "prompt_tokens": 199,
+          "prompt_ms": 3179.596,
+          "predicted_tokens": 93,
+          "predicted_ms": 6019.643,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [3, 23, 451, 300]
+        },
+        {
+          "seconds": 8.308495370999935,
+          "prompt_tokens": 185,
+          "prompt_ms": 2988.504,
+          "predicted_tokens": 79,
+          "predicted_ms": 5299.389,
+          "valid_json": true,
+          "min_probs": {
+            "supplier_name": null,
+            "invoice_number": null,
+            "issue_date": null,
+            "due_date": null,
+            "buyer_name": null,
+            "currency": null,
+            "subtotal": null,
+            "tax": null,
+            "total": null
+          },
+          "box": [6, 555, 518, 764]
+        }
+      ],
+      "b_crops_seconds": 24.771673577
+    }
+  ]
+}

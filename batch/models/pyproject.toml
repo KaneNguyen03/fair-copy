@@ -1,0 +1,17 @@
+[project]
+name = "fair-copy-models"
+version = "0.0.0"
+description = "The model jobs of Fair Copy, locked apart from the root workspace because PaddlePaddle publishes no Linux aarch64 wheel."
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+  "paddlepaddle==3.2.2",
+  "paddleocr[doc-parser]==3.8.0",
+  "pillow==13.0.0",
+  "pyarrow==27.0.0",
+]
+
+[tool.uv]
+required-version = ">=0.13.13,<0.14"
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
