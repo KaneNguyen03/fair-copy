@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hard cases · Fair Copy mock-up</title>
+    <link rel="stylesheet" href="../../../site/src/styles/tokens.css" />
+    <link rel="stylesheet" href="document-tokens.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="screens.css" />
+    <link rel="stylesheet" href="cases.css" />
+  </head>
+  <body class="screen-cases">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="page masthead-row">
+        <a class="wordmark" href="queue.html"
+          ><span class="wordmark-mark" aria-hidden="true"></span>Fair Copy</a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="queue.html" aria-current="page">Queue</a
+          ><a href="scorecard.html">Scorecard</a
+          ><a href="test-set.html">Test set</a>
+        </nav>
+        <p class="mockup-note">Design mock-up · every document is invented</p>
+      </div>
+    </header>
+    <main id="main" class="page">
+      <header class="cases-head">
+        <p class="label">Beside the review screen</p>
+        <h1 class="title">Four hard cases, as the clerk sees them</h1>
+        <p class="lede">
+          The paper fights back: a field nobody can read, a value you corrected,
+          a copy of an invoice already paid, and Vietnamese amounts where the
+          dot and the comma swap places.
+        </p>
+      </header>
+      <section class="case" aria-labelledby="case-1">
+        <div class="case-head">
+          <p class="label">Case 1 · unreadable field</p>
+          <h2 id="case-1">A bank account nobody can read</h2>
+        </div>
+        <div class="case-figure fit">
+          <div
+            class="doc"
+            data-doc="KF-90233"
+            data-locale="en"
+            data-currency="USD"
+            data-flags=""
+          >
+            <div class="photo" style="--tilt: -2.5deg; --pitch: 9deg">
+              <article
+                class="sheet fold"
+                style="--fold-at: 74%"
+                aria-label="Invoice KF-90233 from Kestrelmoor Freight, photographed"
+              >
+                <header class="km-head">
+                  <div class="hp-brand">
+                    <span class="km-mark" aria-hidden="true"></span
+                    ><span class="km-name">KESTRELMOOR FREIGHT</span>
+                  </div>
+                  <span class="km-title">Invoice</span>
+                </header>
+                <p class="small soft">
+                  Pier 9 Annex, 400 Harbor Way, Long Beach, CA 90802 · (562)
+                  555-0177 · ar@kestrelmoor.example
+                </p>
+                <div class="parties">
+                  <div>
+                    <h3>Bill to</h3>
+                    <p>
+                      Ben Giay Trading Co., Ltd.<br />3rd floor, 88 Giay Do
+                      Street<br />Hoan Kiem, Hanoi, Vietnam
+                    </p>
+                  </div>
+                  <div>
+                    <h3>Shipment</h3>
+                    <p>
+                      Booking KM-B-55841<br />1 × 20' dry container<br />Cat Lai
+                      to Long Beach<br />Sailed 03 Dec 2026
+                    </p>
+                  </div>
+                  <dl class="facts">
+                    <dt>Invoice no.</dt>
+                    <dd>KF-90233</dd>
+                    <dt>Date</dt>
+                    <dd>15 Dec 2026</dd>
+                    <dt>Terms</dt>
+                    <dd>Net 15</dd>
+                    <dt>Due date</dt>
+                    <dd>30 Dec 2026</dd>
+                    <dt>Your PO</dt>
+                    <dd><span class="box" data-n="2">&nbsp;—&nbsp;</span></dd>
+                  </dl>
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="n">#</th>
+                      <th>Description</th>
+                      <th class="n">Qty</th>
+                      <th class="n">Unit price</th>
+                      <th class="n">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-line>
+                      <td class="n soft">1</td>
+                      <td>
+                        Ocean freight, 1 × 20&#x27; dry, Cat Lai to Long Beach
+                      </td>
+                      <td class="n" data-qty>1</td>
+                      <td class="n" data-price>1,850.00</td>
+                      <td class="n" data-amount>1,850.00</td>
+                    </tr>
+                    <tr data-line>
+                      <td class="n soft">2</td>
+                      <td>Terminal handling, origin</td>
+                      <td class="n" data-qty>1</td>
+                      <td class="n" data-price>145.00</td>
+                      <td class="n" data-amount>145.00</td>
+                    </tr>
+                    <tr data-line>
+                      <td class="n soft">3</td>
+                      <td>Bill of lading fee</td>
+                      <td class="n" data-qty>1</td>
+                      <td class="n" data-price>45.00</td>
+                      <td class="n" data-amount>45.00</td>
+                    </tr>
+                    <tr data-line>
+                      <td class="n soft">4</td>
+                      <td>Export customs filing</td>
+                      <td class="n" data-qty>1</td>
+                      <td class="n" data-price>60.00</td>
+                      <td class="n" data-amount>60.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <dl class="totals">
+                  <dt>Subtotal</dt>
+                  <dd data-subtotal>2,100.00</dd>
+                  <dt>Tax</dt>
+                  <dd data-tax>0.00</dd>
+                  <dt class="grand">Total due, USD</dt>
+                  <dd class="grand" data-total>2,100.00</dd>
+                </dl>
+                <div class="remit">
+                  <div>
+                    <h3>Pay by wire</h3>
+                    <p>
+                      Gullhaven Bank, Long Beach<br />Account name: Kestrelmoor
+                      Freight Inc.<br />Account no.:
+                      <span class="box box-current" data-n="1"
+                        ><span class="smudged washed"
+                          >6620 1187 4093</span
+                        ></span
+                      >
+                    </p>
+                  </div>
+                  <div class="signature">
+                    <svg viewBox="0 0 160 50" aria-hidden="true">
+                      <path
+                        class="pen"
+                        d="M8 34 C 18 6, 26 8, 24 30 S 34 44, 44 22 S 52 8, 56 30 C 58 40, 66 40, 70 26 C 74 14, 80 16, 82 30 C 84 40, 96 38, 104 24 S 120 18, 126 30 S 140 36, 152 18"
+                      />
+                      <path
+                        class="pen"
+                        d="M30 40 C 60 34, 100 34, 148 38"
+                      /></svg
+                    ><span>Kestrelmoor Freight, receivables</span>
+                  </div>
+                </div>
+                <div
+                  class="glare"
+                  style="
+                    --glare-top: 69%;
+                    --glare-left: 4%;
+                    --glare-size: 16rem;
+                  "
+                ></div>
+                <footer class="sheet-foot">
+                  <span
+                    >Kestrelmoor Freight Inc. · All business subject to our
+                    standard trading conditions</span
+                  ><span>Page 1 of 1</span>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="case-card">
+          <article class="field-card is-current" aria-labelledby="c1-field">
+            <header class="field-card-head">
+              <span class="field-n" aria-hidden="true">1</span>
+              <h3 id="c1-field">Bank account</h3>
+              <span class="stamp stamp-hold">On hold</span>
+            </header>
+            <dl class="readings">
+              <dt>Read</dt>
+              <dd>nothing: <em>cannot be read</em></dd>
+              <dt>Extractor A</dt>
+              <dd>no text found in the box</dd>
+              <dt>Extractor B</dt>
+              <dd>no value</dd>
+              <dt>Supplier record</dt>
+              <dd><span class="figure">6620 1187 4093</span></dd>
+            </dl>
+            <p class="reason">
+              A fold and the glare of the phone's light cross the account line,
+              and neither extractor read a digit. An account that cannot be read
+              always holds the invoice: type it from the paper, then it is
+              checked against the supplier record.
+            </p>
+            <div class="actions">
+              <button class="button button-primary" type="button">
+                Type the account <span class="key">C</span></button
+              ><button
+                class="button button-hold"
+                type="button"
+                aria-pressed="true"
+              >
+                Keep on hold <span class="key">H</span>
+              </button>
+            </div>
+            <p class="small muted also">
+              Also on this invoice, box 2: no purchase order number is printed,
+              so the invoice needs review even after the account is typed.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="case" aria-labelledby="case-2">
+        <div class="case-head">
+          <p class="label">Case 2 · corrected field</p>
+          <h2 id="case-2">A purchase order number you corrected</h2>
+        </div>
+        <div class="case-figure fit">
+          <div class="crop crop-large" aria-hidden="true">
+            <div class="crop-paper crop-facts">
+              <dl class="crop-dl">
+                <dt>Invoice no.</dt>
+                <dd>HP-24117</dd>
+                <dt>Date</dt>
+                <dd>12 Dec 2026</dd>
+                <dt>Terms</dt>
+                <dd>Net 30</dd>
+                <dt>Your PO</dt>
+                <dd>
+                  <span class="box box-done" data-n="4">PO-2026-0418</span>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="case-card">
+          <article class="field-card is-corrected" aria-labelledby="c2-field">
+            <header class="field-card-head">
+              <span class="field-n" aria-hidden="true">4</span>
+              <h3 id="c2-field">Purchase order number</h3>
+              <span class="tick corrected-mark">Corrected by you</span>
+            </header>
+            <dl class="readings">
+              <dt>Read</dt>
+              <dd><del class="figure">PO-2026-04l8</del></dd>
+              <dt>Why it was flagged</dt>
+              <dd>no purchase order PO-2026-04l8 exists for this supplier</dd>
+              <dt>You typed</dt>
+              <dd><ins class="figure">PO-2026-0418</ins></dd>
+              <dt>Changed</dt>
+              <dd>26 Dec 2026, 10:42, in this browser</dd>
+            </dl>
+            <p class="reason">
+              The fourth-last character was read as the letter l. With the
+              number you typed, purchase order PO-2026-0418 is found: open, for
+              Harrow &amp; Pike Printworks, 4,130.00 USD. The reconciliation ran
+              again and the purchase order check is now a match.
+            </p>
+            <ol class="history small">
+              <li>
+                <span class="figure">10:42</span> You corrected the purchase
+                order number.
+              </li>
+              <li>
+                <span class="figure">10:42</span> Purchase order check: match.
+              </li>
+              <li><span class="figure">10:41</span> You opened the invoice.</li>
+            </ol>
+            <div class="actions">
+              <button class="button" type="button">Undo the correction</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="case case-wide" aria-labelledby="case-3">
+        <div class="case-head">
+          <p class="label">Case 3 · duplicate on hold</p>
+          <h2 id="case-3">A copy of an invoice already paid</h2>
+        </div>
+        <div class="case-figure fit">
+          <div class="dup">
+            <div class="dup-new fit">
+              <p class="label">This copy · received 22 Dec 2026</p>
+              <div
+                class="doc"
+                data-doc="0000412-copy"
+                data-locale="vi"
+                data-currency="VND"
+                data-tax-rate="8"
+                data-flags=""
+              >
+                <div class="photo" style="--tilt: 3deg; --pitch: 6deg">
+                  <article
+                    class="sheet vat"
+                    aria-label="Hóa đơn giá trị gia tăng số 0000412"
+                  >
+                    <div class="vat-frame">
+                      <div class="vat-seller">
+                        <div>
+                          <strong>CÔNG TY TNHH IN ẤN MỰC TÍM</strong>
+                          <p>Mã số thuế: 0013772042</p>
+                          <p>
+                            Địa chỉ: 18 đường số 5, phường An Ví, TP. Hồ Chí
+                            Minh
+                          </p>
+                          <p>
+                            Số tài khoản: 0451 7788 2290 tại Ngân hàng TMCP
+                            Phương Ví
+                          </p>
+                          <p>Email: hoadon@muctim.example</p>
+                        </div>
+                        <div class="vat-serial">
+                          <p>Mẫu số: 1</p>
+                          <p>Ký hiệu: C26TMT</p>
+                          <p>
+                            Số:
+                            <b
+                              ><span class="box box-current" data-n="1"
+                                >0000412</span
+                              ></b
+                            >
+                          </p>
+                        </div>
+                      </div>
+                      <div class="vat-title">
+                        <h2>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</h2>
+                        <p>(VAT INVOICE)</p>
+                        <p>Ngày 28 tháng 11 năm 2026</p>
+                        <p class="fine">
+                          Mã của CQT: 00C4D1E8F2A6B9C3D7E1F5A0B4C8D2E6F1
+                        </p>
+                      </div>
+                      <div class="vat-buyer">
+                        <p>Họ tên người mua hàng: Phòng Mua hàng</p>
+                        <p>Tên đơn vị: CÔNG TY TNHH THƯƠNG MẠI BẾN GIẤY</p>
+                        <p>Mã số thuế: 0010562470</p>
+                        <p>
+                          Địa chỉ: Tầng 3, 88 phố Giấy Dó, phường Hoàn Kiếm, Hà
+                          Nội
+                        </p>
+                        <p>
+                          Hình thức thanh toán: Chuyển khoản · Đơn vị tiền tệ:
+                          VND
+                        </p>
+                      </div>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>STT</th>
+                            <th>Tên hàng hóa, dịch vụ</th>
+                            <th>ĐVT</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr data-line>
+                            <td class="n">1</td>
+                            <td>In danh thiếp 2 mặt, hộp 100 tờ</td>
+                            <td>Hộp</td>
+                            <td class="n" data-qty>10</td>
+                            <td class="n" data-price>85.000</td>
+                            <td class="n" data-amount>850.000</td>
+                          </tr>
+                          <tr data-line>
+                            <td class="n">2</td>
+                            <td>In tờ rơi A5, giấy C150</td>
+                            <td>Tờ</td>
+                            <td class="n" data-qty>2.000</td>
+                            <td class="n" data-price>650</td>
+                            <td class="n" data-amount>1.300.000</td>
+                          </tr>
+                          <tr data-line>
+                            <td class="n">3</td>
+                            <td>In phong bì A4 có logo</td>
+                            <td>Cái</td>
+                            <td class="n" data-qty>500</td>
+                            <td class="n" data-price>1.200</td>
+                            <td class="n" data-amount>600.000</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <dl class="totals">
+                        <dt>Cộng tiền hàng:</dt>
+                        <dd data-subtotal>2.750.000</dd>
+                        <dt>Thuế suất GTGT 8% · Tiền thuế GTGT:</dt>
+                        <dd data-tax>220.000</dd>
+                        <dt class="grand">Tổng cộng tiền thanh toán:</dt>
+                        <dd class="grand" data-total>2.970.000</dd>
+                      </dl>
+                      <p class="vat-words">
+                        Số tiền viết bằng chữ: Hai triệu chín trăm bảy mươi
+                        nghìn đồng.
+                      </p>
+                      <div class="vat-signs">
+                        <div>
+                          <b>Người mua hàng</b
+                          ><span class="fine">(Ký, ghi rõ họ tên)</span>
+                        </div>
+                        <div class="vat-signer">
+                          <b>Người bán hàng</b
+                          ><span class="fine"
+                            >(Ký, đóng dấu, ghi rõ họ tên)</span
+                          >
+                          <div class="valid">
+                            <b>Signature Valid ✓</b
+                            ><span>Ký bởi: CÔNG TY TNHH IN ẤN MỰC TÍM</span
+                            ><span>Ký ngày: 28/11/2026</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  <div
+                    class="glare"
+                    style="--glare-top: 18%; --glare-left: 52%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="dup-old fit">
+              <p class="label">Earlier record · recorded 2 Dec, paid 9 Dec</p>
+              <div
+                class="doc"
+                data-doc="0000412-record"
+                data-locale="vi"
+                data-currency="VND"
+                data-tax-rate="8"
+                data-flags=""
+              >
+                <article
+                  class="sheet vat"
+                  aria-label="Hóa đơn giá trị gia tăng số 0000412"
+                >
+                  <div class="vat-frame">
+                    <div class="vat-seller">
+                      <div>
+                        <strong>CÔNG TY TNHH IN ẤN MỰC TÍM</strong>
+                        <p>Mã số thuế: 0013772042</p>
+                        <p>
+                          Địa chỉ: 18 đường số 5, phường An Ví, TP. Hồ Chí Minh
+                        </p>
+                        <p>
+                          Số tài khoản: 0451 7788 2290 tại Ngân hàng TMCP Phương
+                          Ví
+                        </p>
+                        <p>Email: hoadon@muctim.example</p>
+                      </div>
+                      <div class="vat-serial">
+                        <p>Mẫu số: 1</p>
+                        <p>Ký hiệu: C26TMT</p>
+                        <p>Số: <b>0000412</b></p>
+                      </div>
+                    </div>
+                    <div class="vat-title">
+                      <h2>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</h2>
+                      <p>(VAT INVOICE)</p>
+                      <p>Ngày 28 tháng 11 năm 2026</p>
+                      <p class="fine">
+                        Mã của CQT: 00C4D1E8F2A6B9C3D7E1F5A0B4C8D2E6F1
+                      </p>
+                    </div>
+                    <div class="vat-buyer">
+                      <p>Họ tên người mua hàng: Phòng Mua hàng</p>
+                      <p>Tên đơn vị: CÔNG TY TNHH THƯƠNG MẠI BẾN GIẤY</p>
+                      <p>Mã số thuế: 0010562470</p>
+                      <p>
+                        Địa chỉ: Tầng 3, 88 phố Giấy Dó, phường Hoàn Kiếm, Hà
+                        Nội
+                      </p>
+                      <p>
+                        Hình thức thanh toán: Chuyển khoản · Đơn vị tiền tệ: VND
+                      </p>
+                    </div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>STT</th>
+                          <th>Tên hàng hóa, dịch vụ</th>
+                          <th>ĐVT</th>
+                          <th>Số lượng</th>
+                          <th>Đơn giá</th>
+                          <th>Thành tiền</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-line>
+                          <td class="n">1</td>
+                          <td>In danh thiếp 2 mặt, hộp 100 tờ</td>
+                          <td>Hộp</td>
+                          <td class="n" data-qty>10</td>
+                          <td class="n" data-price>85.000</td>
+                          <td class="n" data-amount>850.000</td>
+                        </tr>
+                        <tr data-line>
+                          <td class="n">2</td>
+                          <td>In tờ rơi A5, giấy C150</td>
+                          <td>Tờ</td>
+                          <td class="n" data-qty>2.000</td>
+                          <td class="n" data-price>650</td>
+                          <td class="n" data-amount>1.300.000</td>
+                        </tr>
+                        <tr data-line>
+                          <td class="n">3</td>
+                          <td>In phong bì A4 có logo</td>
+                          <td>Cái</td>
+                          <td class="n" data-qty>500</td>
+                          <td class="n" data-price>1.200</td>
+                          <td class="n" data-amount>600.000</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <dl class="totals">
+                      <dt>Cộng tiền hàng:</dt>
+                      <dd data-subtotal>2.750.000</dd>
+                      <dt>Thuế suất GTGT 8% · Tiền thuế GTGT:</dt>
+                      <dd data-tax>220.000</dd>
+                      <dt class="grand">Tổng cộng tiền thanh toán:</dt>
+                      <dd class="grand" data-total>2.970.000</dd>
+                    </dl>
+                    <p class="vat-words">
+                      Số tiền viết bằng chữ: Hai triệu chín trăm bảy mươi nghìn
+                      đồng.
+                    </p>
+                    <div class="vat-signs">
+                      <div>
+                        <b>Người mua hàng</b
+                        ><span class="fine">(Ký, ghi rõ họ tên)</span>
+                      </div>
+                      <div class="vat-signer">
+                        <b>Người bán hàng</b
+                        ><span class="fine">(Ký, đóng dấu, ghi rõ họ tên)</span>
+                        <div class="valid">
+                          <b>Signature Valid ✓</b
+                          ><span>Ký bởi: CÔNG TY TNHH IN ẤN MỰC TÍM</span
+                          ><span>Ký ngày: 28/11/2026</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="case-card">
+          <article class="field-card is-current" aria-labelledby="c3-field">
+            <header class="field-card-head">
+              <span class="field-n" aria-hidden="true">1</span>
+              <h3 id="c3-field">Duplicate invoice</h3>
+              <span class="stamp stamp-hold">On hold</span>
+            </header>
+            <dl class="readings">
+              <dt>Supplier</dt>
+              <dd>
+                Công ty TNHH In Ấn Mực Tím, tax number
+                <span class="figure">0013772042</span>
+              </dd>
+              <dt>Number</dt>
+              <dd>
+                <span class="figure">0000412</span>, serial
+                <span class="figure">C26TMT</span>
+              </dd>
+              <dt>Amount</dt>
+              <dd>
+                <span class="figure">2,970,000 VND</span>, the same as the
+                record
+              </dd>
+            </dl>
+            <p class="reason">
+              Same supplier and number as invoice 0000412, recorded on 2 Dec
+              2026 and paid on 9 Dec 2026. The date and the amount match too:
+              this is most likely a photograph of the paper already paid.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="#"
+                >Open the earlier record</a
+              ><button class="button" type="button">
+                Release as a new invoice</button
+              ><button
+                class="button button-hold"
+                type="button"
+                aria-pressed="true"
+              >
+                Keep on hold <span class="key">H</span>
+              </button>
+            </div>
+            <p class="small muted also">
+              Releasing it asks for a note, kept with the decision.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="case" aria-labelledby="case-4">
+        <div class="case-head">
+          <p class="label">Case 4 · Vietnamese receipt</p>
+          <h2 id="case-4">Vietnamese amounts: 1.234.567 ₫</h2>
+        </div>
+        <div class="case-figure fit">
+          <div
+            class="doc doc-receipt"
+            data-doc="HD-2612-0047"
+            data-locale="vi"
+            data-currency="VND"
+            data-flags=""
+          >
+            <article
+              class="receipt is-faded"
+              aria-label="Hóa đơn bán lẻ HD-2612-0047, Cửa hàng tiện lợi Mây Chiều"
+            >
+              <div class="receipt-head">
+                <strong>CỬA HÀNG TIỆN LỢI MÂY CHIỀU</strong>
+                <p>12 đường số 9, phường An Ví</p>
+                <p>TP. Hồ Chí Minh</p>
+                <p>MST: 0012893100</p>
+              </div>
+              <hr />
+              <p>HÓA ĐƠN BÁN LẺ</p>
+              <p>Số: HD-2612-0047</p>
+              <p>Ngày: 19/12/2026 08:42 · Quầy 03</p>
+              <hr />
+              <table>
+                <tbody>
+                  <tr class="item">
+                    <td colspan="2">Cà phê hạt rang xay (kg)</td>
+                  </tr>
+                  <tr class="sub" data-line>
+                    <td>
+                      <span class="box box-ok" data-qty>1,35</span> x
+                      <span data-price>245.000</span>
+                    </td>
+                    <td class="n" data-amount>330.750</td>
+                  </tr>
+                  <tr class="item">
+                    <td colspan="2">Sữa đặc có đường (lon)</td>
+                  </tr>
+                  <tr class="sub" data-line>
+                    <td>
+                      <span data-qty>12</span> x <span data-price>24.500</span>
+                    </td>
+                    <td class="n" data-amount>294.000</td>
+                  </tr>
+                  <tr class="item">
+                    <td colspan="2">Đường cát trắng (kg)</td>
+                  </tr>
+                  <tr class="sub" data-line>
+                    <td>
+                      <span data-qty>2</span> x <span data-price>28.000</span>
+                    </td>
+                    <td class="n" data-amount>56.000</td>
+                  </tr>
+                  <tr class="item">
+                    <td colspan="2">Trà túi lọc, hộp 25 gói</td>
+                  </tr>
+                  <tr class="sub" data-line>
+                    <td>
+                      <span data-qty>4</span> x <span data-price>42.000</span>
+                    </td>
+                    <td class="n" data-amount>168.000</td>
+                  </tr>
+                  <tr class="item">
+                    <td colspan="2">Chuối già (kg)</td>
+                  </tr>
+                  <tr class="sub" data-line>
+                    <td>
+                      <span data-qty>2,9</span> x <span data-price>33.730</span>
+                    </td>
+                    <td class="n" data-amount>97.817</td>
+                  </tr>
+                  <tr class="item">
+                    <td colspan="2">Nước suối 500 ml, thùng 24</td>
+                  </tr>
+                  <tr class="sub" data-line>
+                    <td>
+                      <span data-qty>3</span> x <span data-price>96.000</span>
+                    </td>
+                    <td class="n" data-amount>288.000</td>
+                  </tr>
+                </tbody>
+              </table>
+              <hr />
+              <table>
+                <tbody>
+                  <tr class="grand">
+                    <td>TỔNG CỘNG</td>
+                    <td class="n">
+                      <span class="box box-ok tag-left" data-n="1" data-total
+                        >1.234.567 ₫</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Tiền khách đưa</td>
+                    <td class="n" data-tendered>1.300.000</td>
+                  </tr>
+                  <tr>
+                    <td>Tiền thối lại</td>
+                    <td class="n" data-change>65.433</td>
+                  </tr>
+                </tbody>
+              </table>
+              <hr />
+              <p>Giá đã bao gồm thuế GTGT.</p>
+              <p class="receipt-head">Cảm ơn quý khách! Hẹn gặp lại.</p>
+            </article>
+          </div>
+        </div>
+        <div class="case-card">
+          <article class="field-card is-accepted" aria-labelledby="c4-field">
+            <header class="field-card-head">
+              <span class="field-n field-n-ok" aria-hidden="true">1</span>
+              <h3 id="c4-field">Total</h3>
+              <span class="tick status-accepted">Auto-accepted</span>
+            </header>
+            <dl class="readings">
+              <dt>Printed</dt>
+              <dd class="figure">1.234.567 ₫</dd>
+              <dt>Read as</dt>
+              <dd class="figure">1,234,567 VND</dd>
+              <dt>Stored</dt>
+              <dd class="figure">1234567</dd>
+              <dt>Confidence</dt>
+              <dd>
+                <span class="figure">0.99</span>
+                <span class="illustrative">Illustrative</span>
+              </dd>
+            </dl>
+            <p class="reason">
+              The receipt is Vietnamese, so a dot groups thousands: 1.234.567 ₫
+              is one million, two hundred and thirty-four thousand, five hundred
+              and sixty-seven đồng. The đồng has no minor unit, so the amount is
+              stored as it reads. The six lines add up to it exactly.
+            </p>
+            <table class="locale-table small">
+              <thead>
+                <tr>
+                  <th>Printed</th>
+                  <th>Language</th>
+                  <th>Read as</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="figure">1.234.567 ₫</td>
+                  <td>Vietnamese</td>
+                  <td class="figure">1,234,567 VND</td>
+                </tr>
+                <tr>
+                  <td class="figure">1,35 kg</td>
+                  <td>Vietnamese</td>
+                  <td class="figure">1.35 kg</td>
+                </tr>
+                <tr>
+                  <td class="figure">1,234.56</td>
+                  <td>English</td>
+                  <td class="figure">1,234.56 USD</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+      <section class="states" aria-labelledby="states-title">
+        <div class="section-head">
+          <h2 id="states-title">States every screen has</h2>
+          <p class="small muted">
+            Each keeps what the visitor chose and says what still works.
+          </p>
+        </div>
+        <div class="state-grid">
+          <div class="state" aria-busy="true">
+            <p class="label">Loading</p>
+            <div class="state-sheet" aria-hidden="true">
+              <span class="skeleton"></span><span class="skeleton"></span
+              ><span class="skeleton short"></span>
+            </div>
+            <p class="small">Opening the 24 documents…</p>
+          </div>
+          <div class="state">
+            <p class="label">Nothing matches</p>
+            <p class="small">
+              No document is on hold in Vietnamese with a stain.
+            </p>
+            <button class="button" type="button">Show all 3 on hold</button>
+          </div>
+          <div class="state">
+            <p class="label">Did not load</p>
+            <p class="small">
+              The scorecard file did not load. The queue and every review still
+              work.
+            </p>
+            <button class="button" type="button">Try again</button>
+          </div>
+          <div class="state">
+            <p class="label">Your choices</p>
+            <p class="small">
+              You released 2 documents and corrected 1 field. They are kept in
+              this browser only and sent nowhere.
+            </p>
+            <button class="button" type="button">Clear my choices</button>
+          </div>
+          <div class="state">
+            <p class="label">Image held</p>
+            <div class="thumb thumb-held state-thumb" aria-hidden="true">
+              <span class="thumb-held-label">CORD</span>
+            </div>
+            <p class="small">
+              A real receipt is shown only after the author signs off its image.
+              Its fields and scores are here now.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="page foot">
+      <p>
+        Fair Copy reads invoices and receipts into checked data and sends a
+        person only what is in doubt. A portfolio project by Kane Nguyen, MIT
+        licence.
+      </p>
+      <p>
+        This is a design mock-up for plan entry 3. Every supplier, person,
+        number and account in it is invented; e-mail addresses use reserved
+        example domains. A figure marked
+        <span class="illustrative">Illustrative</span> is drawn for the mock-up
+        and has not been measured.
+      </p>
+    </footer>
+  </body>
+</html>

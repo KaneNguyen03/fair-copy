@@ -300,8 +300,12 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 *Phase 4: the site, on synthetic images*
 
 18. **Queue and review screens.** Verifiable: screenshots at 390 and 1280 px, and an axe run logged in `docs/qa/`. Depends on: 3, 16.
+    - Each box on the document image is a control with a name, such as "Field 1, due date, needs review"; a value the card calls unreadable is not read aloud; the page's headings and table headers follow its outline, and the breadcrumb links are checked against WCAG 2.5.8's target size. *Added on 26 December 2026, after the review of entry 3.*
+    - Widths, heights, letter-spacing, border widths and grid tracks, still raw values in the mock-ups of entry 3, come from tokens or are added to the token check. *Added on 26 December 2026, after the review of entry 3.*
 19. **Scorecard** with one block per source and the visitor sentence. Verifiable: a test that every figure on the page equals its results file. Depends on: 15, 18.
 20. **Test-set gallery and "how it works"**, using a dev-split invoice. Verifiable: a test that every image shows its attribution. Depends on: 18.
+    - The truth panel shows the generator's truth in entry 4's schema, not the flat keys and bare minor units of the mock-up. *Added on 26 December 2026, after the review of entry 3.*
+    - The damage thumbnails fit their frames at every width, as the other documents do; in the mock-up the tilted and pitched ones are cut on the right. *Added on 26 December 2026, after the review of entry 3.*
 21. **Independent QA, round 1.** A fresh agent rebuilds and replays everything. Verifiable: `docs/qa/round-1.md`. Depends on: 17, 19, 20.
 
 **▶ Gate P, Owner: his time.** The privacy sign-off on about 12 CORD images (15 min), a FATURA truth check of one document per template used, at most 25 documents (25 min), the print-and-capture photos (1 h 45 min), and optionally his own receipts (1 h 20 min). **21 entries before it.**

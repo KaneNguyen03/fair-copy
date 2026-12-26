@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "path": "docs/design/screenshots/01-queue-390-light.png",
+    "sha256": "b66a35357933504c439dda316f761c6704bb31edf192509b46311b7fc79e4d24",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/02-queue-1280-light.png",
+    "sha256": "10f5e161ab59688652b6ee17cff2dee5e289aab991f17d3482ac962b2336af39",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/03-review-390-light.png",
+    "sha256": "49baf1671124e86decd79e36ce000caef07fd3fd7b1a201f194c2a4faab525a9",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/04-review-1024-light.png",
+    "sha256": "53c396030533a41149b535cd1d5d082a83fa69cf4073d67a665bff83c26b481e",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/05-review-1280-light.png",
+    "sha256": "cb2309f7e6f254a6b2348ac27138d7c10f17eca7f078fe8a4846193712047de3",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/06-review-1280-dark.png",
+    "sha256": "5f3f722151d6ef76674072fad465801bc19261deb68e146663ed22f5858a126a",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/07-cases-390-light.png",
+    "sha256": "fc146d89cf241b9423948bf048f657c099c459dcf21c0256612309305d8a3b92",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/08-cases-1280-light.png",
+    "sha256": "e7be83143090e662cfaa55d478c381f4186c78ab924bf5ea8e1338f05031984f",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/09-scorecard-390-light.png",
+    "sha256": "4ebc0c39512d6614ca30c94f18202929b953bbd1b84cdddfa3865884f8271ee0",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/10-scorecard-1280-light.png",
+    "sha256": "6c91d0fec68ad69e4b0d236e74411e0650c8a3357c8b401723cff99095da4a93",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/11-test-set-390-light.png",
+    "sha256": "56b16c39bedf3712e50afc950aec5ea78e3446de9f6d69d88cf1db9f99522bf9",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/12-test-set-1280-light.png",
+    "sha256": "c8dee73ad6dd7db61fbebb02956461f08681f797e8d506f110b07354a3f97913",
+    "source": "generated",
+    "licence": "MIT"
+  }
+]
