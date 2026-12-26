@@ -66,10 +66,83 @@ const typeHolds = (type: string, value: unknown): boolean => {
   }
 };
 
+const owns = (record: object, key: string): boolean =>
+  Object.hasOwn(record, key);
+
+const definition = (ref: string): SchemaNode | undefined => {
+  const name = ref.startsWith("#/$defs/") ? ref.slice("#/$defs/".length) : "";
+  return owns(documentSchema.$defs, name)
+    ? documentSchema.$defs[name]
+    : undefined;
+};
+
+const refused: SchemaNode = { enum: [] };
+
 const resolve = (node: SchemaNode): SchemaNode =>
-  node.$ref
-    ? (documentSchema.$defs[node.$ref.replace("#/$defs/", "")] ?? {})
-    : node;
+  node.$ref ? (definition(node.$ref) ?? refused) : node;
+
+const isPlainNode = (value: unknown): value is SchemaNode =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const formProblemsAt = (node: SchemaNode, path: string): string[] => {
+  const keys = Object.keys(node).filter(
+    (key) => key !== "title" && key !== "description",
+  );
+  const problems: string[] = [
+    ...keys
+      .filter((key) => !supportedKeywords.has(key))
+      .map((key) => `${path} uses the keyword ${key}`),
+    ...(node.$ref !== undefined && keys.length > 1
+      ? [`${path} has siblings beside $ref`]
+      : []),
+    ...(node.$ref !== undefined && !definition(node.$ref)
+      ? [`${path} refers to ${node.$ref}, which is not defined`]
+      : []),
+    ...(node.oneOf !== undefined && keys.length > 1
+      ? [`${path} has siblings beside oneOf`]
+      : []),
+    ...(node.type !== undefined && typeof node.type !== "string"
+      ? [`${path} gives type as a list`]
+      : []),
+    ...("const" in node && isPlainNode(node.const)
+      ? [`${path} has an object or list in const`]
+      : []),
+    ...("const" in node && Array.isArray(node.const)
+      ? [`${path} has an object or list in const`]
+      : []),
+    ...(node.enum?.some((item) => typeof item === "object" && item !== null)
+      ? [`${path} has an object or list in enum`]
+      : []),
+    ...(node.additionalProperties !== undefined &&
+    typeof node.additionalProperties !== "boolean"
+      ? [`${path} gives additionalProperties as a schema`]
+      : []),
+  ];
+  const children: [string, unknown][] = [
+    ...Object.entries(node.properties ?? {}).map(
+      ([key, child]): [string, unknown] => [`${path}.properties.${key}`, child],
+    ),
+    ...(node.oneOf ?? []).map((child, index): [string, unknown] => [
+      `${path}.oneOf[${index}]`,
+      child,
+    ]),
+    ...(node.items ? [[`${path}.items`, node.items] as [string, unknown]] : []),
+    ...Object.entries(
+      isPlainNode(node.$defs) ? (node.$defs as Record<string, unknown>) : {},
+    ).map(([key, child]): [string, unknown] => [`${path}.$defs.${key}`, child]),
+  ];
+  return [
+    ...problems,
+    ...children.flatMap(([childPath, child]) =>
+      isPlainNode(child)
+        ? formProblemsAt(child, childPath)
+        : [`${childPath} is not a schema`],
+    ),
+  ];
+};
+
+export const schemaFormProblems = (schema: SchemaNode): string[] =>
+  formProblemsAt(schema, "#");
 
 const errorsAt = (
   given: SchemaNode,
@@ -127,20 +200,22 @@ const errorsAt = (
     }
     const items = node.items;
     if (items) {
-      value.forEach((item, index) =>
-        errors.push(...errorsAt(items, item, `${path}[${index}]`)),
-      );
+      for (let index = 0; index < value.length; index += 1) {
+        errors.push(...errorsAt(items, value[index], `${path}[${index}]`));
+      }
     }
   }
   if (typeHolds("object", value) && node.properties) {
     const record = value as Record<string, unknown>;
     for (const key of node.required ?? []) {
-      if (!(key in record)) {
+      if (!owns(record, key)) {
         errors.push(`${path}.${key} is required`);
       }
     }
     for (const [key, item] of Object.entries(record)) {
-      const property = node.properties[key];
+      const property = owns(node.properties, key)
+        ? node.properties[key]
+        : undefined;
       if (property) {
         errors.push(...errorsAt(property, item, `${path}.${key}`));
       } else if (node.additionalProperties === false) {
@@ -153,3 +228,8 @@ const errorsAt = (
 
 export const schemaErrors = (value: unknown): string[] =>
   errorsAt(documentSchema, value, "$");
+
+export const errorsAgainst = (name: string, value: unknown): string[] => {
+  const node = definition(`#/$defs/${name}`);
+  return node ? errorsAt(node, value, "$") : [`${name} is not defined`];
+};

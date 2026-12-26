@@ -26,6 +26,9 @@
     "buyerAddress": {
       "status": "not-looked-for"
     },
+    "series": {
+      "status": "not-looked-for"
+    },
     "number": {
       "status": "not-looked-for"
     },
@@ -62,7 +65,7 @@
       ]
     },
     "discount": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "taxRate": {
       "status": "not-looked-for"
@@ -94,6 +97,9 @@
           "box": [0.55, 0.66, 0.9, 0.69]
         }
       ]
+    },
+    "rounding": {
+      "status": "absent"
     },
     "total": {
       "status": "read",
@@ -148,7 +154,7 @@
           "status": "read",
           "text": "25.000",
           "value": {
-            "minor": 2500000,
+            "micro": 25000000000,
             "currency": "IDR"
           },
           "at": [
@@ -157,6 +163,12 @@
               "box": [0.08, 0.3, 0.9, 0.33]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "not-looked-for"
         },
         "amount": {
           "status": "read",
@@ -206,9 +218,9 @@
         },
         "unitPrice": {
           "status": "read",
-          "text": "10.000",
+          "text": "@10.000",
           "value": {
-            "minor": 1000000,
+            "micro": 10000000000,
             "currency": "IDR"
           },
           "at": [
@@ -217,6 +229,12 @@
               "box": [0.08, 0.34, 0.9, 0.37]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "not-looked-for"
         },
         "amount": {
           "status": "read",

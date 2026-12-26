@@ -21,7 +21,7 @@
     },
     "supplierTaxId": {
       "status": "read",
-      "text": "VAT Reg. No. GB 456 7812 17",
+      "text": "GB 456 7812 17",
       "value": {
         "country": "GB",
         "id": "456781217"
@@ -69,6 +69,9 @@
         }
       ]
     },
+    "series": {
+      "status": "absent"
+    },
     "number": {
       "status": "read",
       "text": "INV-2026/0042",
@@ -104,8 +107,8 @@
     },
     "poNumber": {
       "status": "read",
-      "text": "PO 7781",
-      "value": "PO7781",
+      "text": "7781",
+      "value": "7781",
       "at": [
         {
           "page": 1,
@@ -149,9 +152,9 @@
     },
     "taxRate": {
       "status": "read",
-      "text": "VAT 20%",
+      "text": "20%",
       "value": {
-        "basisPoints": 2000
+        "milliPercent": 20000
       },
       "at": [
         {
@@ -177,6 +180,9 @@
     "serviceCharge": {
       "status": "absent"
     },
+    "rounding": {
+      "status": "absent"
+    },
     "total": {
       "status": "read",
       "text": "£1,500.00",
@@ -196,12 +202,13 @@
     },
     "bankAccount": {
       "status": "read",
-      "text": "IBAN GB32 EXMP 4040 0612 3456 78",
+      "text": "GB32 EXMP 4040 0612 3456 78",
       "value": {
         "scheme": "iban",
         "country": "GB",
         "number": "GB32EXMP40400612345678",
-        "bankCode": null
+        "bankCode": null,
+        "bankName": null
       },
       "at": [
         {
@@ -243,7 +250,7 @@
           "status": "read",
           "text": "£45.00",
           "value": {
-            "minor": 4500,
+            "micro": 45000000,
             "currency": "GBP"
           },
           "at": [
@@ -252,6 +259,12 @@
               "box": [0.06, 0.4, 0.94, 0.43]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
         },
         "amount": {
           "status": "read",
@@ -311,7 +324,7 @@
           "status": "read",
           "text": "£200.00",
           "value": {
-            "minor": 20000,
+            "micro": 200000000,
             "currency": "GBP"
           },
           "at": [
@@ -324,6 +337,12 @@
               "box": [0.06, 0.08, 0.94, 0.11]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
         },
         "amount": {
           "status": "read",

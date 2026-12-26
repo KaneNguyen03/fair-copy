@@ -6,6 +6,7 @@ import {
   vietnamCheckDigit,
 } from "./check-digits.ts";
 import type {
+  Country,
   CurrencyCode,
   Document,
   Fields,
@@ -27,14 +28,16 @@ import {
   formatQuantity,
   formatRate,
   formatTaxId,
+  formatUnitPrice,
 } from "./format.ts";
+import type { Context } from "./normalise.ts";
 import {
   currencies,
   type KnownLocale,
   locales,
   taxRates,
 } from "./reference.ts";
-import { rules, validate } from "./rules.ts";
+import { contextOf, readField, rules, validate } from "./rules.ts";
 
 const examples = [
   cordReceipt,
@@ -44,7 +47,7 @@ const examples = [
   generated,
   ownReceipt,
   printCapture,
-];
+] as Document[];
 
 const seeded = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
@@ -67,15 +70,18 @@ const read = <T>(text: string, value: T) => ({
   at: [nowhere],
 });
 
+const attempts = 1_000;
+
 const validTaxId = (country: "VN" | "ID" | "GB" | "US"): TaxId => {
   if (country === "VN") {
-    for (;;) {
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
       const nine = `0${digits(8)}`;
       const check = vietnamCheckDigit(nine);
       if (check !== null && nine.slice(2) !== "0000000") {
         return { country, id: `${nine}${check}` };
       }
     }
+    throw new Error(`no Vietnamese tax number in ${attempts} attempts`);
   }
   if (country === "ID") {
     const eight = digits(8);
@@ -139,6 +145,7 @@ const build = (): Built => {
       (1 + below(2_000)) *
       unit *
       (currency === "VND" || currency === "IDR" ? 100 : 1);
+    const micro = price * 10 ** (6 - currencies[currency].minorDigits);
     return {
       description: read(
         `Example item ${index + 1}`,
@@ -147,7 +154,12 @@ const build = (): Built => {
       quantity: read(formatQuantity({ milli: quantity * 1000 }, locale), {
         milli: quantity * 1000,
       }),
-      unitPrice: moneyField(price, false),
+      unitPrice: read(formatUnitPrice({ micro, currency }, locale), {
+        micro,
+        currency,
+      }),
+      discount: absent,
+      taxRate: absent,
       amount: moneyField(quantity * price, false),
       at: [nowhere],
     };
@@ -161,9 +173,11 @@ const build = (): Built => {
     0,
   );
   const listed = taxRates[country];
-  const rate = listed ? pick(listed.basisPoints) : 725;
+  const rate = listed ? pick(listed.milliPercent) : 7_250;
   const rounding = currencies[currency].roundingUnit;
-  const tax = Math.round((subtotal * rate) / 10_000 / rounding) * rounding;
+  const discount = below(3) === 0 ? below(subtotal / 10) : 0;
+  const taxed = subtotal - discount;
+  const tax = Math.round((taxed * rate) / 100_000 / rounding) * rounding;
   const issued = new Date(Date.UTC(2024 + below(2), below(12), 1 + below(28)))
     .toISOString()
     .slice(0, 10);
@@ -177,6 +191,7 @@ const build = (): Built => {
     buyerName: read("Demo Buyer Co", "demo buyer co"),
     buyerTaxId: absent,
     buyerAddress: absent,
+    series: absent,
     number: read("INV-0001", "INV0001"),
     issueDate: read(formatDate(issued, locale, "numeric"), issued),
     dueDate: read(formatDate(due, locale, "numeric"), due),
@@ -185,21 +200,26 @@ const build = (): Built => {
     periodEnd: absent,
     currency: read(currency, currency),
     subtotal: moneyField(subtotal),
-    discount: absent,
-    taxRate: listed
-      ? read(formatRate({ basisPoints: rate }, locale), { basisPoints: rate })
-      : absent,
+    discount:
+      discount > 0
+        ? read(`-${amountText(discount)}`, { minor: discount, currency })
+        : absent,
+    taxRate: read(formatRate({ milliPercent: rate }, locale), {
+      milliPercent: rate,
+    }),
     tax: moneyField(tax),
     serviceCharge: absent,
-    total: moneyField(subtotal + tax),
+    rounding: absent,
+    total: moneyField(taxed + tax),
     amountDue: absent,
     bankAccount:
       country === "GB"
-        ? read(`IBAN ${iban.replace(/(.{4})/g, "$1 ").trim()}`, {
+        ? read(iban.replace(/(.{4})/g, "$1 ").trim(), {
             scheme: "iban",
             country: "GB",
             number: iban,
             bankCode: null,
+            bankName: null,
           })
         : absent,
   };
@@ -229,7 +249,7 @@ const moneyOf = (field: MoneyField): Money =>
 
 type Fault = {
   rule: string;
-  applies: (built: Built) => boolean;
+  applies?: (built: Built) => boolean;
   plant: (built: Built) => Document;
 };
 
@@ -258,67 +278,56 @@ const rowsOf = (document: Document): LineItem[] =>
 
 const unitOf = (built: Built) => 10 ** currencies[built.currency].minorDigits;
 
+const withRows = (built: Built, rows: LineItem[]): Document => ({
+  ...built.document,
+  lineItems: { status: "read", rows, at: [nowhere] },
+});
+
 const faults: Fault[] = [
   {
     rule: "line-arithmetic",
-    applies: () => true,
     plant: (built) => {
       const [first, ...rest] = rowsOf(built.document);
       const row = first as LineItem;
-      return {
-        ...built.document,
-        lineItems: {
-          status: "read",
-          rows: [
-            {
-              ...row,
-              unitPrice: shifted(
-                built,
-                row.unitPrice,
-                2 * unitOf(built),
-                false,
-              ),
-            },
-            ...rest,
-          ],
-          at: [nowhere],
+      const price =
+        row.unitPrice.status === "read" && row.unitPrice.value
+          ? row.unitPrice.value
+          : { micro: 0, currency: built.currency };
+      const changed = { ...price, micro: price.micro + 2_000_000 };
+      return withRows(built, [
+        {
+          ...row,
+          unitPrice: read(formatUnitPrice(changed, built.locale), changed),
         },
-      };
+        ...rest,
+      ]);
     },
   },
   {
     rule: "lines-sum",
-    applies: () => true,
     plant: (built) => {
       const extra = 5 * unitOf(built);
-      const text = formatAmount(
-        { minor: extra, currency: built.currency },
-        built.locale,
-        false,
-      );
       const value = { minor: extra, currency: built.currency };
-      return {
-        ...built.document,
-        lineItems: {
-          status: "read",
-          rows: [
-            ...rowsOf(built.document),
-            {
-              description: read("Extra line", "extra line"),
-              quantity: read("1", { milli: 1000 }),
-              unitPrice: read(text, value),
-              amount: read(text, value),
-              at: [nowhere],
-            },
-          ],
+      const micro = extra * 10 ** (6 - currencies[built.currency].minorDigits);
+      return withRows(built, [
+        ...rowsOf(built.document),
+        {
+          description: read("Extra line", "extra line"),
+          quantity: read("1", { milli: 1000 }),
+          unitPrice: read(
+            formatUnitPrice({ micro, currency: built.currency }, built.locale),
+            { micro, currency: built.currency },
+          ),
+          discount: absent,
+          taxRate: absent,
+          amount: read(formatAmount(value, built.locale, false), value),
           at: [nowhere],
         },
-      };
+      ]);
     },
   },
   {
     rule: "total-arithmetic",
-    applies: () => true,
     plant: (built) => ({
       ...built.document,
       fields: {
@@ -345,7 +354,6 @@ const faults: Fault[] = [
   },
   {
     rule: "date-order",
-    applies: () => true,
     plant: (built) => {
       const issue = built.document.fields.issueDate;
       const issued =
@@ -386,7 +394,6 @@ const faults: Fault[] = [
   },
   {
     rule: "tax-id-format",
-    applies: () => true,
     plant: (built) => {
       const field = built.document.fields.supplierTaxId;
       const taxId =
@@ -405,7 +412,6 @@ const faults: Fault[] = [
   },
   {
     rule: "value-matches-text",
-    applies: () => true,
     plant: (built) => {
       const total = built.document.fields.total;
       const text = shifted(built, total, unitOf(built));
@@ -423,27 +429,18 @@ const faults: Fault[] = [
   },
   {
     rule: "currency-consistent",
-    applies: () => true,
     plant: (built) => {
       const [first, ...rest] = rowsOf(built.document);
       const row = first as LineItem;
       const value = { ...moneyOf(row.amount), currency: "EUR" as const };
-      return {
-        ...built.document,
-        lineItems: {
-          status: "read",
-          rows: [
-            { ...row, amount: read(formatAmount(value, "en-GB"), value) },
-            ...rest,
-          ],
-          at: [nowhere],
-        },
-      };
+      return withRows(built, [
+        { ...row, amount: read(formatAmount(value, "en-GB"), value) },
+        ...rest,
+      ]);
     },
   },
   {
     rule: "value-ambiguous",
-    applies: () => true,
     plant: (built) => ({
       ...built.document,
       fields: {
@@ -461,7 +458,6 @@ const faults: Fault[] = [
   },
   {
     rule: "value-invalid",
-    applies: () => true,
     plant: (built) => ({
       ...built.document,
       fields: {
@@ -479,7 +475,6 @@ const faults: Fault[] = [
   },
   {
     rule: "amount-bound",
-    applies: () => true,
     plant: (built) => {
       const notLooked = { status: "not-looked-for" as const };
       const fields = Object.fromEntries(
@@ -505,23 +500,36 @@ const faults: Fault[] = [
   },
   {
     rule: "bank-account-check",
-    applies: (built) => built.country === "GB",
     plant: (built) => {
       const field = built.document.fields.bankAccount;
       const account =
         field.status === "read" && field.value ? field.value : null;
-      const number = account ? account.number : "";
+      const number = account?.number ?? validIban();
       const changed = `${number.slice(0, -1)}${(Number(number.slice(-1)) + 1) % 10}`;
       return {
         ...built.document,
         fields: {
           ...built.document.fields,
-          bankAccount: read(`IBAN ${changed}`, {
+          bankAccount: read(changed, {
             scheme: "iban",
             country: "GB",
             number: changed,
             bankCode: null,
+            bankName: null,
           }),
+        },
+      };
+    },
+  },
+  {
+    rule: "location",
+    plant: (built) => {
+      const total = built.document.fields.total;
+      return {
+        ...built.document,
+        fields: {
+          ...built.document.fields,
+          total: { ...total, at: [{ page: 2, box: [0.5, 0.5, 0.9, 0.6] }] },
         },
       };
     },
@@ -547,7 +555,7 @@ describe("the validators", () => {
   it.each(examples.map((example) => [example.id, example] as const))(
     "pass the example %s",
     (_, example) => {
-      expect(validate(example as Document)).toEqual([]);
+      expect(validate(example)).toEqual([]);
     },
   );
 });
@@ -560,7 +568,9 @@ describe("property: a document that satisfies the rules passes, and one planted 
       expect(validate(built.document), JSON.stringify(built.document)).toEqual(
         [],
       );
-      for (const fault of faults.filter((one) => one.applies(built))) {
+      for (const fault of faults.filter(
+        (one) => one.applies?.(built) ?? true,
+      )) {
         const flagged = validate(fault.plant(built)).map((flag) => flag.rule);
         expect(
           [...new Set(flagged)],
@@ -569,11 +579,533 @@ describe("property: a document that satisfies the rules passes, and one planted 
         seen.add(`${fault.rule} ${built.locale}`);
       }
     }
-    expect(seen.size).toBeGreaterThanOrEqual(faults.length * 2);
+    expect(seen.size).toBe(faults.length * settings.length - 2);
   });
 });
 
-describe("the rules on cases the spike met", () => {
+type Setting = {
+  locale: KnownLocale | null;
+  currency: CurrencyCode;
+  country: Country;
+  kind: Document["kind"];
+};
+
+type RowName = Exclude<keyof LineItem, "at">;
+type Texts = Partial<Record<keyof Fields, string>>;
+type RowTexts = Partial<Record<RowName, string>>;
+type Paper = { setting: Setting; fields: Texts; rows: RowTexts[] };
+
+const fieldNames = Object.keys(generated.fields) as (keyof Fields)[];
+const rowNames: readonly RowName[] = [
+  "description",
+  "quantity",
+  "unitPrice",
+  "discount",
+  "taxRate",
+  "amount",
+];
+
+const assemble = (paper: Paper, context: Context): Document => {
+  const cell = (name: string, text: string | undefined) =>
+    text === undefined ? absent : readField(name, text, context, [nowhere]);
+  return {
+    schemaVersion: 1,
+    id: "honest-paper",
+    source: "generated",
+    kind: paper.setting.kind,
+    locale: paper.setting.locale,
+    country: paper.setting.country,
+    currency: paper.setting.currency,
+    pageCount: 1,
+    fields: Object.fromEntries(
+      fieldNames.map((name) => [name, cell(name, paper.fields[name])]),
+    ) as Fields,
+    lineItems:
+      paper.rows.length === 0
+        ? absent
+        : {
+            status: "read",
+            rows: paper.rows.map(
+              (row) =>
+                ({
+                  ...Object.fromEntries(
+                    rowNames.map((name) => [name, cell(name, row[name])]),
+                  ),
+                  at: [nowhere],
+                }) as LineItem,
+            ),
+            at: [nowhere],
+          },
+  };
+};
+
+const fromPaper = (paper: Paper): Document => {
+  const { locale, currency, country } = paper.setting;
+  return assemble(
+    paper,
+    contextOf(assemble(paper, { locale, currency, country })),
+  );
+};
+
+const vietnamese: Setting = {
+  locale: "vi-VN",
+  currency: "VND",
+  country: "VN",
+  kind: "invoice",
+};
+const vietnameseReceipt: Setting = { ...vietnamese, kind: "receipt" };
+const indonesian: Setting = {
+  locale: "id-ID",
+  currency: "IDR",
+  country: "ID",
+  kind: "receipt",
+};
+const british: Setting = {
+  locale: "en-GB",
+  currency: "GBP",
+  country: "GB",
+  kind: "invoice",
+};
+const american: Setting = {
+  locale: "en-US",
+  currency: "USD",
+  country: "US",
+  kind: "invoice",
+};
+
+type Honest = {
+  name: string;
+  paper: Paper;
+  fault: { fields?: Texts; rows?: RowTexts[]; rules: string[] };
+};
+
+const honest: Honest[] = [
+  {
+    name: "a Vietnamese invoice with two VAT rates, one on each line",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "15.000.000",
+        tax: "1.300.000",
+        total: "16.300.000",
+      },
+      rows: [
+        {
+          description: "Giấy in A4",
+          quantity: "100",
+          unitPrice: "100.000",
+          taxRate: "8%",
+          amount: "10.000.000",
+        },
+        {
+          description: "Dịch vụ lắp đặt",
+          quantity: "1",
+          unitPrice: "5.000.000",
+          taxRate: "10%",
+          amount: "5.000.000",
+        },
+      ],
+    },
+    fault: {
+      fields: { tax: "1.350.000", total: "16.350.000" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a British invoice with one line at 20% and one at 0%",
+    paper: {
+      setting: british,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "£300.00",
+        tax: "£40.00",
+        total: "£340.00",
+      },
+      rows: [
+        {
+          description: "Desk lamp",
+          quantity: "2",
+          unitPrice: "£100.00",
+          taxRate: "20%",
+          amount: "£200.00",
+        },
+        {
+          description: "Printed manual",
+          quantity: "1",
+          unitPrice: "£100.00",
+          taxRate: "0%",
+          amount: "£100.00",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Desk lamp",
+          quantity: "2",
+          unitPrice: "£100.00",
+          taxRate: "20%",
+          amount: "£200.00",
+        },
+        {
+          description: "Printed manual",
+          quantity: "1",
+          unitPrice: "£100.00",
+          taxRate: "20%",
+          amount: "£100.00",
+        },
+      ],
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a CORD receipt whose prices contain the tax",
+    paper: {
+      setting: indonesian,
+      fields: { subtotal: "121.000", tax: "11.000", total: "121.000" },
+      rows: [
+        {
+          description: "Nasi Campur",
+          quantity: "1",
+          unitPrice: "121.000",
+          amount: "121.000",
+        },
+      ],
+    },
+    fault: {
+      fields: { total: "112.000" },
+      rules: ["total-arithmetic", "tax-rate"],
+    },
+  },
+  {
+    name: "a British till receipt with the VAT inside the total",
+    paper: {
+      setting: { ...british, kind: "receipt" },
+      fields: { subtotal: "£24.00", tax: "£4.00", total: "£24.00" },
+      rows: [],
+    },
+    fault: {
+      fields: { total: "£42.00" },
+      rules: ["total-arithmetic", "tax-rate"],
+    },
+  },
+  {
+    name: "a Vietnamese invoice exempt from VAT (KCT)",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "5.000.000",
+        taxRate: "KCT",
+        tax: "0",
+        total: "5.000.000",
+      },
+      rows: [],
+    },
+    fault: {
+      fields: { tax: "500.000", total: "5.500.000" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "an Indonesian receipt with service charged before the tax",
+    paper: {
+      setting: indonesian,
+      fields: {
+        subtotal: "100.000",
+        serviceCharge: "5.000",
+        tax: "10.500",
+        total: "115.500",
+      },
+      rows: [],
+    },
+    fault: {
+      fields: { tax: "11.500", total: "116.500" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a Vietnamese receipt whose total is rounded for cash",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "185.000",
+        tax: "14.800",
+        rounding: "200",
+        total: "200.000",
+      },
+      rows: [],
+    },
+    fault: { fields: { rounding: "2.000" }, rules: ["total-arithmetic"] },
+  },
+  {
+    name: "a Vietnamese invoice with a discount on its line",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "9.000.000",
+        taxRate: "10%",
+        tax: "900.000",
+        total: "9.900.000",
+      },
+      rows: [
+        {
+          description: "Máy in",
+          quantity: "10",
+          unitPrice: "1.000.000",
+          discount: "1.000.000",
+          amount: "9.000.000",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Máy in",
+          quantity: "10",
+          unitPrice: "1.000.000",
+          discount: "100.000",
+          amount: "9.000.000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "a Vietnamese invoice with a free promotional line",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "200.000",
+        taxRate: "8%",
+        tax: "16.000",
+        total: "216.000",
+      },
+      rows: [
+        {
+          description: "Cà phê hạt",
+          quantity: "2",
+          unitPrice: "100.000",
+          amount: "200.000",
+        },
+        {
+          description: "Quà tặng khuyến mại",
+          quantity: "1",
+          unitPrice: "50.000",
+          discount: "50.000",
+          amount: "0",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Cà phê hạt",
+          quantity: "2",
+          unitPrice: "100.000",
+          amount: "200.000",
+        },
+        {
+          description: "Quà tặng khuyến mại",
+          quantity: "1",
+          unitPrice: "50.000",
+          amount: "0",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "an Indonesian receipt with lines and a total but no subtotal",
+    paper: {
+      setting: indonesian,
+      fields: { total: "108.000" },
+      rows: [
+        {
+          description: "Kopi Susu",
+          quantity: "2",
+          unitPrice: "54.000",
+          amount: "108.000",
+        },
+      ],
+    },
+    fault: { fields: { total: "708.000" }, rules: ["lines-sum"] },
+  },
+  {
+    name: "a British credit note in negative amounts",
+    paper: {
+      setting: british,
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "-£100.00",
+        taxRate: "20%",
+        tax: "-£20.00",
+        total: "-£120.00",
+      },
+      rows: [],
+    },
+    fault: {
+      fields: { tax: "-£25.00", total: "-£125.00" },
+      rules: ["tax-rate"],
+    },
+  },
+  {
+    name: "a Vietnamese invoice in US dollars at 0%",
+    paper: {
+      setting: { ...vietnamese, currency: "USD" },
+      fields: {
+        issueDate: "15/04/2026",
+        subtotal: "1.250,00 USD",
+        taxRate: "0%",
+        tax: "0,00 USD",
+        total: "1.250,00 USD",
+      },
+      rows: [],
+    },
+    fault: { fields: { total: "1.350,00 USD" }, rules: ["total-arithmetic"] },
+  },
+  {
+    name: "a Vietnamese invoice from a branch with a 13-digit tax number",
+    paper: {
+      setting: vietnamese,
+      fields: {
+        supplierTaxId: "0107654326-001",
+        issueDate: "15/04/2026",
+        subtotal: "1.000.000",
+        taxRate: "10%",
+        tax: "100.000",
+        total: "1.100.000",
+      },
+      rows: [],
+    },
+    fault: {
+      fields: { supplierTaxId: "0107654326-01" },
+      rules: ["value-invalid"],
+    },
+  },
+  {
+    name: "a New York City invoice at 8.875%",
+    paper: {
+      setting: american,
+      fields: {
+        issueDate: "04/15/2026",
+        subtotal: "$100.00",
+        taxRate: "8.875%",
+        tax: "$8.88",
+        total: "$108.88",
+      },
+      rows: [],
+    },
+    fault: { fields: { total: "$109.88" }, rules: ["total-arithmetic"] },
+  },
+  {
+    name: "a Vietnamese fuel receipt sold by the amount, litres to three decimals",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { total: "50.000" },
+      rows: [
+        {
+          description: "Xăng RON 95",
+          quantity: "2,396",
+          unitPrice: "20.870",
+          amount: "50.000",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Xăng RON 95",
+          quantity: "2,396",
+          unitPrice: "22.870",
+          amount: "50.000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "a Vietnamese receipt that groups with commas, with a weight of 1.250 kg",
+    paper: {
+      setting: vietnameseReceipt,
+      fields: { total: "50,000.00" },
+      rows: [
+        {
+          description: "Thịt bò",
+          quantity: "1.250",
+          unitPrice: "40,000",
+          amount: "50,000",
+        },
+      ],
+    },
+    fault: {
+      rows: [
+        {
+          description: "Thịt bò",
+          quantity: "1.350",
+          unitPrice: "40,000",
+          amount: "50,000",
+        },
+      ],
+      rules: ["line-arithmetic"],
+    },
+  },
+  {
+    name: "a CORD receipt with its discount printed with a minus",
+    paper: {
+      setting: indonesian,
+      fields: {
+        subtotal: "13,636",
+        discount: "-2,045",
+        tax: "1,159",
+        total: "12,750",
+      },
+      rows: [],
+    },
+    fault: { fields: { total: "12,570" }, rules: ["total-arithmetic"] },
+  },
+];
+
+describe("honest documents pass, and one planted fault beside each is flagged", () => {
+  it.each(honest.map((one) => [one.name, one] as const))(
+    "%s",
+    (_, { paper, fault }) => {
+      expect(validate(fromPaper(paper))).toEqual([]);
+      const planted = fromPaper({
+        ...paper,
+        fields: { ...paper.fields, ...fault.fields },
+        rows: fault.rows ?? paper.rows,
+      });
+      expect([...new Set(validate(planted).map((flag) => flag.rule))]).toEqual(
+        fault.rules,
+      );
+    },
+  );
+
+  it("cover every kind the review asked for", () => {
+    expect(honest.length).toBeGreaterThanOrEqual(11);
+  });
+});
+
+const sortedKeys = (value: unknown): unknown =>
+  Array.isArray(value)
+    ? value.map(sortedKeys)
+    : typeof value === "object" && value !== null
+      ? Object.fromEntries(
+          Object.keys(value)
+            .sort()
+            .map((key) => [
+              key,
+              sortedKeys((value as Record<string, unknown>)[key]),
+            ]),
+        )
+      : value;
+
+describe("the rules on cases the spike and the review met", () => {
   it("flag an eleven-digit number read as a receipt total", () => {
     const receipt = cordTotalOnly as Document;
     const total = { minor: 12_345_678_901 * 100, currency: "IDR" as const };
@@ -581,13 +1113,13 @@ describe("the rules on cases the spike met", () => {
       ...receipt,
       fields: {
         ...receipt.fields,
-        total: read(formatAmount(total, "id-ID"), total),
+        total: read(formatAmount(total, "id-ID", false), total),
       },
     });
     expect(flags.map((flag) => flag.rule)).toEqual(["amount-bound"]);
   });
 
-  it("allow Vietnam's 8% only up to the end of 2026", () => {
+  it("allow Vietnam's 8% only in its two windows", () => {
     const invoice = generated as Document;
     const flagsOn = (issued: string) =>
       validate({
@@ -601,8 +1133,48 @@ describe("the rules on cases the spike met", () => {
           ),
         },
       }).map((flag) => flag.rule);
+    expect(flagsOn("2022-02-01")).toEqual([]);
+    expect(flagsOn("2023-03-15")).toEqual(["tax-rate"]);
+    expect(flagsOn("2023-07-01")).toEqual([]);
     expect(flagsOn("2026-12-31")).toEqual([]);
     expect(flagsOn("2027-01-04")).toEqual(["tax-rate"]);
+  });
+
+  it("compare values key by key, so a document with its keys sorted passes", () => {
+    for (const example of examples) {
+      expect(validate(sortedKeys(example) as Document)).toEqual([]);
+    }
+  });
+
+  it("flag a place on a page the document lacks, or a box with no width or height", () => {
+    const receipt = ownReceipt as Document;
+    const placed = (box: number[], page = 1) =>
+      validate({
+        ...receipt,
+        fields: {
+          ...receipt.fields,
+          supplierName: {
+            ...receipt.fields.supplierName,
+            at: [{ page, box }],
+          } as Fields["supplierName"],
+        },
+      }).map((flag) => flag.rule);
+    expect(placed([0.1, 0.1, 0.2, 0.2])).toEqual([]);
+    expect(placed([0.1, 0.1, 0.2, 0.2], 9)).toEqual(["location"]);
+    expect(placed([0, 0, 0, 0])).toEqual(["location"]);
+    expect(placed([0.9, 0.9, 0.1, 0.1])).toEqual(["location"]);
+  });
+
+  it("name in a flag only the fields that were read", () => {
+    const receipt = ownReceipt as Document;
+    const total = { minor: 130_000, currency: "VND" as const };
+    const flags = validate({
+      ...receipt,
+      fields: { ...receipt.fields, total: read("130.000 ₫", total) },
+    });
+    expect(flags).toHaveLength(1);
+    expect(flags[0]?.rule).toBe("total-arithmetic");
+    expect(flags[0]?.fields).toEqual(["fields.subtotal", "fields.total"]);
   });
 
   it("never change a value: they only flag", () => {

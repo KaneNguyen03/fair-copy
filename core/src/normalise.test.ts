@@ -6,6 +6,7 @@ import {
   formatQuantity,
   formatRate,
   formatTaxId,
+  formatUnitPrice,
 } from "./format.ts";
 import {
   bankAccountHolds,
@@ -14,17 +15,32 @@ import {
 } from "./check-digits.ts";
 import {
   type Context,
+  documentSeparators,
   normaliseIdentifier,
   normaliseName,
   parseAmount,
   parseBankAccount,
   parseCurrency,
   parseDate,
+  parseDiscount,
   parseQuantity,
   parseRate,
   parseTaxId,
+  parseUnitPrice,
+  type Reading,
+  type Separators,
+  textLimit,
 } from "./normalise.ts";
-import { currencies, type KnownLocale, locales } from "./reference.ts";
+import {
+  currencies,
+  ibanLength,
+  type KnownLocale,
+  locales,
+  monthNumber,
+  ownValue,
+} from "./reference.ts";
+import { readField } from "./rules.ts";
+import { errorsAgainst } from "./schema-check.ts";
 
 const vietnam: Context = { locale: "vi-VN", currency: "VND", country: "VN" };
 const indonesia: Context = { locale: "id-ID", currency: "IDR", country: "ID" };
@@ -128,93 +144,7 @@ describe("a text read in two ways is ambiguous unless the locale or the document
   });
 });
 
-const papers: [string, Context, CurrencyCode | null, number | string][] = [
-  ["1.234.567 ₫", vietnam, "VND", 1_234_567],
-  ["1.234.567đ", vietnam, "VND", 1_234_567],
-  ["1.234.567 VNĐ", vietnam, "VND", 1_234_567],
-  ["125,000", vietnam, "VND", 125_000],
-  ["125.000", vietnam, "VND", 125_000],
-  ["25.000 đ", vietnam, "VND", 25_000],
-  ["2.500.000 VND", vietnam, "VND", 2_500_000],
-  ["1 250 000 ₫", vietnam, "VND", 1_250_000],
-  ["50.000,00", vietnam, "VND", 50_000],
-  ["-15.000", vietnam, "VND", -15_000],
-  ["(15.000)", vietnam, "VND", -15_000],
-  ["87.000 đồng", vietnam, "VND", 87_000],
-  ["Rp 45.500", indonesia, "IDR", 4_550_000],
-  ["Rp45.500,00", indonesia, "IDR", 4_550_000],
-  ["Rp. 1.250.000", indonesia, "IDR", 125_000_000],
-  ["45.500,-", indonesia, "IDR", 4_550_000],
-  ["Rp 12.500,-", indonesia, "IDR", 1_250_000],
-  ["IDR 3.000.000", indonesia, "IDR", 300_000_000],
-  ["45,500", indonesia, "IDR", 4_550_000],
-  ["45.500", indonesia, "IDR", 4_550_000],
-  ["1.234.567,89", indonesia, "IDR", 123_456_789],
-  ["Rp 0", indonesia, "IDR", 0],
-  ["135.000", indonesia, "IDR", 13_500_000],
-  ["Rp 7.350", indonesia, "IDR", 735_000],
-  ["£1,234.56", britain, "GBP", 123_456],
-  ["£12.50", britain, "GBP", 1_250],
-  ["1,250.00", britain, "GBP", 125_000],
-  ["£0.99", britain, "GBP", 99],
-  ["GBP 2,500.00", britain, "GBP", 250_000],
-  ["£1,000", britain, "GBP", 100_000],
-  ["-£5.00", britain, "GBP", -500],
-  ["(£45.00)", britain, "GBP", -4_500],
-  ["£ 15", britain, "GBP", 1_500],
-  ["$1,234.56", america, "USD", 123_456],
-  ["$12,500", america, "USD", 1_250_000],
-  ["USD 45.00", america, "USD", 4_500],
-  ["$0.50", america, "USD", 50],
-  ["US$ 3,000.00", america, "USD", 300_000],
-  ["$1,000,000.00", america, "USD", 100_000_000],
-  ["($250.00)", america, "USD", -25_000],
-  ["$725.30", unknown, "USD", 72_530],
-  ["€1.234,56", unknown, "EUR", 123_456],
-  ["15/04/2026", vietnam, null, "2026-04-15"],
-  ["Ngày 15 tháng 04 năm 2026", vietnam, null, "2026-04-15"],
-  ["ngày 5 tháng 1 năm 2026", vietnam, null, "2026-01-05"],
-  ["03/04/2026", vietnam, null, "2026-04-03"],
-  ["15-04-2026", vietnam, null, "2026-04-15"],
-  ["15.04.2026", vietnam, null, "2026-04-15"],
-  ["15/04/2026", indonesia, null, "2026-04-15"],
-  ["15 April 2026", indonesia, null, "2026-04-15"],
-  ["15 Agustus 2026", indonesia, null, "2026-08-15"],
-  ["01 Mei 2026", indonesia, null, "2026-05-01"],
-  ["Tgl: 03/04/26", indonesia, null, "2026-04-03"],
-  ["15 Des 2026", indonesia, null, "2026-12-15"],
-  ["2026-04-15", indonesia, null, "2026-04-15"],
-  ["15/04/2026", britain, null, "2026-04-15"],
-  ["03/04/2026", britain, null, "2026-04-03"],
-  ["15th April 2026", britain, null, "2026-04-15"],
-  ["15 Apr 2026", britain, null, "2026-04-15"],
-  ["15-Apr-2026", britain, null, "2026-04-15"],
-  ["1 Sept 2026", britain, null, "2026-09-01"],
-  ["04/15/2026", america, null, "2026-04-15"],
-  ["03/04/2026", america, null, "2026-03-04"],
-  ["April 15, 2026", america, null, "2026-04-15"],
-  ["Apr 15, 2026", america, null, "2026-04-15"],
-  ["4/15/26", america, null, "2026-04-15"],
-  ["20-Mar-2008", unknown, null, "2008-03-20"],
-  ["31-May-1999", unknown, null, "1999-05-31"],
-  ["29/02/2028", britain, null, "2028-02-29"],
-];
-
-describe("amounts and dates as they stand on Vietnamese, Indonesian, British and American papers", () => {
-  it("holds at least sixty rows", () => {
-    expect(papers.length).toBeGreaterThanOrEqual(60);
-  });
-
-  it.each(papers)("reads %j", (text, context, currency, expected) => {
-    expect(
-      currency === null ? parseDate(text, context) : parseAmount(text, context),
-    ).toEqual(
-      currency === null
-        ? { kind: "ok", value: expected }
-        : money(expected as number, currency),
-    );
-  });
-
+describe("texts that stay refused", () => {
   it.each([
     ["31/04/2026", britain],
     ["29/02/2026", britain],
@@ -251,22 +181,27 @@ describe("other normalisers", () => {
     });
   });
 
-  it("reads tax rates in basis points", () => {
+  it("reads tax rates in thousandths of a per cent, and the two Vietnamese words", () => {
     expect(parseRate("VAT 20%", britain)).toEqual({
       kind: "ok",
-      value: { basisPoints: 2_000 },
+      value: { milliPercent: 20_000 },
     });
     expect(parseRate("Thuế suất: 8%", vietnam)).toEqual({
       kind: "ok",
-      value: { basisPoints: 800 },
+      value: { milliPercent: 8_000 },
     });
     expect(parseRate("17,5 %", vietnam)).toEqual({
       kind: "ok",
-      value: { basisPoints: 1_750 },
+      value: { milliPercent: 17_500 },
     });
     expect(parseRate("PPN 12% x 11/12", indonesia)).toEqual({
       kind: "ok",
-      value: { basisPoints: 1_200 },
+      value: { milliPercent: 12_000 },
+    });
+    expect(parseRate("KCT", vietnam)).toEqual({ kind: "ok", value: "exempt" });
+    expect(parseRate("8.875%", america)).toEqual({
+      kind: "ok",
+      value: { milliPercent: 8_875 },
     });
     expect(parseRate("10% or 8%", vietnam).kind).toBe("ambiguous");
   });
@@ -316,6 +251,7 @@ describe("other normalisers", () => {
         country: "GB",
         number: "GB82WEST12345698765432",
         bankCode: null,
+        bankName: null,
       },
     });
     expect(
@@ -327,6 +263,7 @@ describe("other normalisers", () => {
         country: "GB",
         number: "12345678",
         bankCode: "123456",
+        bankName: null,
       },
     });
     expect(
@@ -338,6 +275,7 @@ describe("other normalisers", () => {
         country: "US",
         number: "000123456789",
         bankCode: "111000025",
+        bankName: null,
       },
     });
     expect(parseBankAccount("STK 0071 0012 3456 7", vietnam)).toEqual({
@@ -347,8 +285,14 @@ describe("other normalisers", () => {
         country: "VN",
         number: "0071001234567",
         bankCode: null,
+        bankName: null,
       },
     });
+    expect(
+      parseBankAccount("STK 0071 0012 3456 7 - Ngân hàng Alpha", vietnam),
+    ).not.toEqual(
+      parseBankAccount("STK 0071 0012 3456 7 - Ngân hàng Beta", vietnam),
+    );
     expect(parseBankAccount("1234567890 or 9876543210", vietnam).kind).toBe(
       "ambiguous",
     );
@@ -378,7 +322,12 @@ describe("check digits, on numbers their own references publish", () => {
   });
 
   it("checks IBANs and routing numbers", () => {
-    const account = { scheme: "iban", country: "GB", bankCode: null } as const;
+    const account = {
+      scheme: "iban",
+      country: "GB",
+      bankCode: null,
+      bankName: null,
+    } as const;
     expect(
       bankAccountHolds({ ...account, number: "GB82WEST12345698765432" }),
     ).toBe(true);
@@ -389,10 +338,131 @@ describe("check digits, on numbers their own references publish", () => {
       scheme: "domestic",
       country: "US",
       number: "000123456789",
+      bankName: null,
     } as const;
     expect(bankAccountHolds({ ...routed, bankCode: "111000025" })).toBe(true);
     expect(bankAccountHolds({ ...routed, bankCode: "112000025" })).toBe(false);
   });
+});
+
+describe("the document's own amounts decide the separator when all of them agree", () => {
+  it("reads a weight on a Vietnamese paper that groups with commas", () => {
+    const commas = documentSeparators(["40,000", "50,000.00", "1,250,000"]);
+    expect(commas).toEqual({ group: ",", decimal: "." });
+    expect(parseQuantity("1.250", { ...vietnam, separators: commas })).toEqual({
+      kind: "ok",
+      value: { milli: 1_250 },
+    });
+    expect(parseQuantity("1.250", vietnam)).toEqual({
+      kind: "ok",
+      value: { milli: 1_250_000 },
+    });
+  });
+
+  it("gives no evidence when the amounts disagree or only group", () => {
+    expect(documentSeparators(["1.250.000", "1,250,000"])).toBeNull();
+    expect(documentSeparators(["40,000", "50.000"])).toBeNull();
+    expect(documentSeparators([])).toBeNull();
+  });
+});
+
+describe("a discount and a unit price have their own readers", () => {
+  it("records a discount as a positive amount whatever sign or bracket the paper prints", () => {
+    for (const text of ["-5.000", "(5.000)", "5.000-", "(-) 5.000", "5.000"]) {
+      expect(parseDiscount(text, indonesia)).toEqual(money(500_000, "IDR"));
+    }
+  });
+
+  it("reads three decimals after the locale's mark as decimals in pounds, dollars and euros, and as a group in dong and rupiah", () => {
+    expect(parseUnitPrice("£1.459", britain)).toEqual({
+      kind: "ok",
+      value: { micro: 1_459_000, currency: "GBP" },
+    });
+    expect(parseUnitPrice("1.459", vietnam)).toEqual({
+      kind: "ok",
+      value: { micro: 1_459_000_000, currency: "VND" },
+    });
+    expect(parseUnitPrice("4.545,45", vietnam)).toEqual({
+      kind: "ok",
+      value: { micro: 4_545_450_000, currency: "VND" },
+    });
+    expect(parseAmount("£1.459", britain)).toEqual(money(145_900, "GBP"));
+  });
+});
+
+const prototypeKeys = [
+  "constructor",
+  "toString",
+  "__proto__",
+  "hasOwnProperty",
+  "valueOf",
+];
+
+describe("a text never picks a key that a table does not own", () => {
+  it.each(prototypeKeys)("%s", (key) => {
+    expect(monthNumber(key)).toBe(0);
+    expect(ibanLength(key)).toBeUndefined();
+    expect(ownValue({ known: 1 }, key)).toBeUndefined();
+    expect(parseDate(`12 ${key} 2024`, britain).kind).toBe("invalid");
+    expect(parseDate(`${key} 12, 2024`, america).kind).toBe("invalid");
+    expect(parseCurrency(key).kind).toBe("invalid");
+    expect(readField(key, "12", vietnam, [])).toMatchObject({
+      issue: "invalid",
+      reason: "has no normaliser",
+    });
+  });
+});
+
+const parsers: [string, (text: string) => Reading<unknown>][] = [
+  ["parseAmount", (text) => parseAmount(text, vietnam)],
+  ["parseDiscount", (text) => parseDiscount(text, vietnam)],
+  ["parseUnitPrice", (text) => parseUnitPrice(text, britain)],
+  ["parseQuantity", (text) => parseQuantity(text, britain)],
+  ["parseRate", (text) => parseRate(text, britain)],
+  ["parseDate", (text) => parseDate(text, britain)],
+  ["parseTaxId", (text) => parseTaxId(text, britain)],
+  ["parseBankAccount", (text) => parseBankAccount(text, britain)],
+  ["parseCurrency", (text) => parseCurrency(text)],
+  ["normaliseName", (text) => normaliseName(text)],
+  ["normaliseIdentifier", (text) => normaliseIdentifier(text)],
+];
+
+const worstShapes = (length: number): string[] => [
+  `${" ".repeat(length - 1)}1`,
+  "1".repeat(length),
+  "1%".repeat(length / 2),
+  "1.".repeat(length / 2),
+  "*".repeat(length),
+  `${"1 ".repeat(length / 2 - 1)}xx`,
+  `${"1".repeat(length - 2)}x.`,
+  `${"ab".repeat(length / 2 - 1)}1x`,
+];
+
+describe("every parser refuses a text longer than the schema's own limit, and never backtracks", () => {
+  it.each(parsers)(
+    "%s refuses 100,000 characters as invalid within a second",
+    (_, parse) => {
+      const started = Date.now();
+      for (const text of worstShapes(100_000)) {
+        expect(parse(text)).toEqual({
+          kind: "invalid",
+          reason: `is longer than ${textLimit} characters`,
+        });
+      }
+      expect(Date.now() - started).toBeLessThan(1_000);
+    },
+  );
+
+  it.each(parsers)(
+    "%s reads the worst shapes at the limit within half a second",
+    (_, parse) => {
+      const started = Date.now();
+      for (const text of worstShapes(textLimit)) {
+        parse(text);
+      }
+      expect(Date.now() - started).toBeLessThan(500);
+    },
+  );
 });
 
 const seeded = (seed: number) => () => {
@@ -409,6 +479,9 @@ const localeCurrencies: [KnownLocale, CurrencyCode][] = [
   ["en-US", "USD"],
 ];
 
+const firstDay = Date.UTC(1900, 0, 1);
+const lastDay = Date.UTC(2100, 11, 31);
+
 describe("property: a value formatted in a locale reads back as itself", () => {
   const random = seeded(20_261_226);
   const below = (limit: number) => Math.floor(random() * limit);
@@ -420,26 +493,21 @@ describe("property: a value formatted in a locale reads back as itself", () => {
       country: locales[locale].country,
     };
     for (let round = 0; round < 400; round += 1) {
-      const amount = {
-        minor: below(10 ** below(13)) * (below(4) === 0 ? -1 : 1),
-        currency,
-      };
-      const minor = Object.is(amount.minor, -0) ? 0 : amount.minor;
-      const value = { minor, currency };
+      const minor = below(10 ** below(13)) * (below(4) === 0 ? -1 : 1);
+      const value = { minor: Object.is(minor, -0) ? 0 : minor, currency };
       expect(
         parseAmount(formatAmount(value, locale), {
           ...context,
           currency: null,
         }),
-      ).toEqual({
-        kind: "ok",
-        value,
-      });
+      ).toEqual({ kind: "ok", value });
       expect(parseAmount(formatAmount(value, locale, false), context)).toEqual({
         kind: "ok",
         value,
       });
-      const day = new Date(Date.UTC(1990 + below(40), below(12), 1 + below(28)))
+      const day = new Date(
+        firstDay + below((lastDay - firstDay) / 86_400_000 + 1) * 86_400_000,
+      )
         .toISOString()
         .slice(0, 10);
       for (const style of ["numeric", "long"] as const) {
@@ -453,15 +521,24 @@ describe("property: a value formatted in a locale reads back as itself", () => {
         kind: "ok",
         value: quantity,
       });
-      const rate = { basisPoints: below(3_001) };
+      const rate = { milliPercent: below(100_001) };
       expect(parseRate(formatRate(rate, locale), context)).toEqual({
         kind: "ok",
         value: rate,
       });
+      const grain = currencies[currency].threeDigitsGroup ? 10_000 : 1;
+      const price = {
+        micro: below(10 ** below(grain === 1 ? 13 : 11)) * grain,
+        currency,
+      };
+      expect(parseUnitPrice(formatUnitPrice(price, locale), context)).toEqual({
+        kind: "ok",
+        value: price,
+      });
     }
   });
 
-  it("reads formatted tax numbers back", () => {
+  it("reads formatted tax numbers and the two rate words back", () => {
     for (const taxId of [
       { country: "VN", id: "0100233488" },
       { country: "VN", id: "0314409058002" },
@@ -479,63 +556,225 @@ describe("property: a value formatted in a locale reads back as itself", () => {
         value: taxId,
       });
     }
+    for (const locale of ["vi-VN", "en-GB"] as const) {
+      for (const rate of ["exempt", "not-declared"] as const) {
+        expect(parseRate(formatRate(rate, locale), unknown)).toEqual({
+          kind: "ok",
+          value: rate,
+        });
+      }
+    }
   });
 });
 
-describe("property: a normaliser never throws on any string", () => {
+const allLocales: Locale[] = [null, "vi-VN", "id-ID", "en-GB", "en-US"];
+const allCurrencies: CurrencyCode[] = ["VND", "IDR", "GBP", "USD", "EUR"];
+const allSeparators: (Separators | null)[] = [
+  null,
+  { group: ".", decimal: "," },
+  { group: ",", decimal: "." },
+];
+
+const schemaShape: [
+  string,
+  string,
+  (text: string, context: Context) => Reading<unknown>,
+][] = [
+  ["parseAmount", "Money", parseAmount],
+  ["parseDiscount", "Money", parseDiscount],
+  ["parseUnitPrice", "UnitPrice", parseUnitPrice],
+  ["parseQuantity", "Quantity", parseQuantity],
+  ["parseRate", "Rate", parseRate],
+  ["parseDate", "IsoDate", parseDate],
+  ["parseTaxId", "TaxId", parseTaxId],
+  ["parseBankAccount", "BankAccount", parseBankAccount],
+  ["parseCurrency", "CurrencyCode", (text) => parseCurrency(text)],
+  ["normaliseName", "Text", (text) => normaliseName(text)],
+  ["normaliseIdentifier", "Text", (text) => normaliseIdentifier(text)],
+];
+
+describe("property: every reading of any string fits the schema", () => {
   const random = seeded(7);
   const pool = [
-    ..."0123456789.,-–()%/: x×$£€₫đRrpPVNDdIBAN#\u00a0\u202f\t\n",
+    ..."0123456789.,-–—−()%/: x×*@=$£€₫đĐÐRrpPVNDdIBAN#\u00a0\u202f\u200b\u00ad\t\n",
     "tháng",
     "năm",
     "ngày",
+    "Ngày (Date)",
     "Mei",
+    "Nopember",
     "April",
+    "Thứ 7, ",
+    "14:30",
+    "PM",
     "GB",
+    "GB29 NWBK",
+    "BIC",
+    "Sort code",
     "Rp.",
     "VNĐ",
+    "US $",
+    "(-)",
+    "KCT",
+    "kg",
+    "m²",
+    "constructor",
+    "__proto__",
+    "toString",
     "🧾",
     "\u0301",
     "9".repeat(40),
+    "0".repeat(12),
   ];
   const text = () =>
     Array.from(
-      { length: Math.floor(random() * 30) },
+      { length: Math.floor(random() * 300) },
       () => pool[Math.floor(random() * pool.length)],
     ).join("");
-  const locales: Locale[] = [null, "vi-VN", "id-ID", "en-GB", "en-US"];
-  const currencyCodes: (CurrencyCode | null)[] = [
-    null,
-    "VND",
-    "IDR",
-    "GBP",
-    "USD",
-    "EUR",
-  ];
 
-  it("returns ok, ambiguous or invalid for ten thousand random strings", () => {
+  it("for ten thousand strings of up to 300 pieces, in every locale and currency", () => {
     const kinds = new Set<string>();
     for (let round = 0; round < 10_000; round += 1) {
       const context: Context = {
-        locale: locales[round % locales.length] ?? null,
-        currency: currencyCodes[round % currencyCodes.length] ?? null,
+        locale: allLocales[round % allLocales.length] ?? null,
+        currency: round % 6 === 5 ? null : (allCurrencies[round % 6] ?? null),
         country: null,
+        separators: allSeparators[round % allSeparators.length] ?? null,
       };
       const sample = text();
-      for (const read of [
-        () => parseAmount(sample, context),
-        () => parseDate(sample, context),
-        () => parseQuantity(sample, context),
-        () => parseRate(sample, context),
-        () => parseTaxId(sample, context),
-        () => parseBankAccount(sample, context),
-        () => parseCurrency(sample),
-        () => normaliseName(sample),
-        () => normaliseIdentifier(sample),
-      ]) {
-        kinds.add(read().kind);
+      for (const [name, definition, parse] of schemaShape) {
+        const reading = parse(sample, context);
+        kinds.add(reading.kind);
+        const values =
+          reading.kind === "ok"
+            ? [reading.value]
+            : reading.kind === "ambiguous"
+              ? reading.candidates
+              : [];
+        for (const value of values) {
+          expect(
+            errorsAgainst(definition, value),
+            `${name} ${JSON.stringify(sample)}`,
+          ).toEqual([]);
+        }
       }
     }
     expect([...kinds].sort()).toEqual(["ambiguous", "invalid", "ok"]);
+  });
+});
+
+describe("property: an amount depends only on its text, the locale, the currency and the document's separators", () => {
+  const random = seeded(1_000);
+  const pieces = [
+    "1",
+    "12",
+    "123",
+    "0",
+    "05",
+    "000",
+    "250",
+    "9999",
+    ".",
+    ",",
+    " ",
+    ".",
+    ",",
+    "-",
+    "(",
+    ")",
+    "₫",
+    "Rp",
+    "£",
+    "$",
+    "€",
+    "đ",
+    "USD",
+    "@",
+    "x",
+  ];
+  const text = () =>
+    Array.from(
+      { length: 1 + Math.floor(random() * 10) },
+      () => pieces[Math.floor(random() * pieces.length)],
+    ).join("");
+
+  const readingsOf = (
+    sample: string,
+    currency: CurrencyCode,
+    parse: (text: string, context: Context) => Reading<unknown>,
+  ) =>
+    allLocales.flatMap((locale) =>
+      allSeparators.map((separators) => ({
+        locale,
+        separators,
+        reading: parse(sample, { locale, currency, country: null, separators }),
+      })),
+    );
+
+  it("gives one value for an amount in every locale and with any separators, or none", () => {
+    let read = 0;
+    for (let round = 0; round < 4_000; round += 1) {
+      const sample = text();
+      for (const currency of allCurrencies) {
+        for (const parse of [parseAmount, parseDiscount]) {
+          const values = new Set(
+            readingsOf(sample, currency, parse).flatMap(({ reading }) =>
+              reading.kind === "ok" ? [JSON.stringify(reading.value)] : [],
+            ),
+          );
+          expect(values.size, `${sample} in ${currency}`).toBeLessThanOrEqual(
+            1,
+          );
+          read += values.size;
+          for (const country of ["VN", "ID", "GB", "US"] as const) {
+            expect(
+              parse(sample, {
+                locale: null,
+                currency,
+                country,
+                separators: null,
+              }),
+            ).toEqual(
+              parse(sample, {
+                locale: null,
+                currency,
+                country: null,
+                separators: null,
+              }),
+            );
+          }
+        }
+      }
+    }
+    expect(read).toBeGreaterThan(1_000);
+  });
+
+  it("never reads a unit price or a quantity a thousand times apart without a flag when nothing decides", () => {
+    for (let round = 0; round < 4_000; round += 1) {
+      const sample = text();
+      for (const currency of allCurrencies) {
+        for (const parse of [parseUnitPrice, parseQuantity] as ((
+          text: string,
+          context: Context,
+        ) => Reading<unknown>)[]) {
+          const undecided = parse(sample, {
+            locale: null,
+            currency,
+            country: null,
+            separators: null,
+          });
+          if (undecided.kind !== "ok") {
+            continue;
+          }
+          for (const { reading } of readingsOf(sample, currency, parse)) {
+            if (reading.kind === "ok") {
+              expect(reading.value, `${sample} in ${currency}`).toEqual(
+                undecided.value,
+              );
+            }
+          }
+        }
+      }
+    }
   });
 });

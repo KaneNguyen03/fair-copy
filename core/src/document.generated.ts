@@ -22,6 +22,7 @@ export type Fields = {
   buyerName: TextField;
   buyerTaxId: TaxIdField;
   buyerAddress: TextField;
+  series: TextField;
   number: TextField;
   issueDate: DateField;
   dueDate: DateField;
@@ -34,6 +35,7 @@ export type Fields = {
   taxRate: RateField;
   tax: MoneyField;
   serviceCharge: MoneyField;
+  rounding: MoneyField;
   total: MoneyField;
   amountDue: MoneyField;
   bankAccount: BankAccountField;
@@ -43,7 +45,9 @@ export type LineItems =
 export type LineItem = {
   description: TextField;
   quantity: QuantityField;
-  unitPrice: MoneyField;
+  unitPrice: UnitPriceField;
+  discount: MoneyField;
+  taxRate: RateField;
   amount: MoneyField;
   at: Locations;
 };
@@ -63,15 +67,17 @@ export type Text = string;
 export type Location = { page: number; box: Array<number> };
 export type Locations = Array<Location>;
 export type Money = { minor: number; currency: CurrencyCode };
+export type UnitPrice = { micro: number; currency: CurrencyCode };
 export type IsoDate = string;
 export type TaxId = { country: Country; id: string };
 export type Quantity = { milli: number };
-export type Rate = { basisPoints: number };
+export type Rate = { milliPercent: number } | "exempt" | "not-declared";
 export type BankAccount = {
   scheme: "iban" | "domestic";
   country: Country;
   number: string;
   bankCode: string | null;
+  bankName: Text | null;
 };
 export type TextField =
   | Missing
@@ -131,6 +137,18 @@ export type MoneyField =
       value: null;
       issue: "ambiguous";
       candidates: Array<Money>;
+      at: Locations;
+    };
+export type UnitPriceField =
+  | Missing
+  | Invalid
+  | { status: "read"; text: Text; value: UnitPrice; at: Locations }
+  | {
+      status: "read";
+      text: Text;
+      value: null;
+      issue: "ambiguous";
+      candidates: Array<UnitPrice>;
       at: Locations;
     };
 export type QuantityField =

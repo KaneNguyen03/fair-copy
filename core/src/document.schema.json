@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Document",
-  "description": "One invoice or receipt: what each field says as written, its normalised value, where it stands, and why it is missing when it is.",
+  "description": "One invoice or receipt: what each field says as printed, its normalised value, where it stands, and why it is missing when it is.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -87,6 +87,7 @@
         "buyerName",
         "buyerTaxId",
         "buyerAddress",
+        "series",
         "number",
         "issueDate",
         "dueDate",
@@ -99,6 +100,7 @@
         "taxRate",
         "tax",
         "serviceCharge",
+        "rounding",
         "total",
         "amountDue",
         "bankAccount"
@@ -121,6 +123,9 @@
           "$ref": "#/$defs/TaxIdField"
         },
         "buyerAddress": {
+          "$ref": "#/$defs/TextField"
+        },
+        "series": {
           "$ref": "#/$defs/TextField"
         },
         "number": {
@@ -159,6 +164,9 @@
         "serviceCharge": {
           "$ref": "#/$defs/MoneyField"
         },
+        "rounding": {
+          "$ref": "#/$defs/MoneyField"
+        },
         "total": {
           "$ref": "#/$defs/MoneyField"
         },
@@ -187,7 +195,8 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/LineItem"
-              }
+              },
+              "minItems": 1
             },
             "at": {
               "$ref": "#/$defs/Locations"
@@ -198,7 +207,15 @@
     },
     "LineItem": {
       "type": "object",
-      "required": ["description", "quantity", "unitPrice", "amount", "at"],
+      "required": [
+        "description",
+        "quantity",
+        "unitPrice",
+        "discount",
+        "taxRate",
+        "amount",
+        "at"
+      ],
       "additionalProperties": false,
       "properties": {
         "description": {
@@ -208,7 +225,13 @@
           "$ref": "#/$defs/QuantityField"
         },
         "unitPrice": {
+          "$ref": "#/$defs/UnitPriceField"
+        },
+        "discount": {
           "$ref": "#/$defs/MoneyField"
+        },
+        "taxRate": {
+          "$ref": "#/$defs/RateField"
         },
         "amount": {
           "$ref": "#/$defs/MoneyField"
@@ -328,6 +351,21 @@
         }
       }
     },
+    "UnitPrice": {
+      "type": "object",
+      "required": ["micro", "currency"],
+      "additionalProperties": false,
+      "properties": {
+        "micro": {
+          "type": "integer",
+          "minimum": -999999999999999,
+          "maximum": 999999999999999
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencyCode"
+        }
+      }
+    },
     "IsoDate": {
       "type": "string",
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
@@ -359,20 +397,27 @@
       }
     },
     "Rate": {
-      "type": "object",
-      "required": ["basisPoints"],
-      "additionalProperties": false,
-      "properties": {
-        "basisPoints": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 10000
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["milliPercent"],
+          "additionalProperties": false,
+          "properties": {
+            "milliPercent": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        },
+        {
+          "enum": ["exempt", "not-declared"]
         }
-      }
+      ]
     },
     "BankAccount": {
       "type": "object",
-      "required": ["scheme", "country", "number", "bankCode"],
+      "required": ["scheme", "country", "number", "bankCode", "bankName"],
       "additionalProperties": false,
       "properties": {
         "scheme": {
@@ -390,6 +435,16 @@
             {
               "type": "string",
               "pattern": "^[0-9A-Z]{1,11}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bankName": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Text"
             },
             {
               "type": "null"
@@ -678,6 +733,64 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/Money"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "UnitPriceField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/UnitPrice"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/UnitPrice"
               },
               "minItems": 2
             },

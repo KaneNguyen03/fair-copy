@@ -4,6 +4,7 @@ import type {
   Quantity,
   Rate,
   TaxId,
+  UnitPrice,
 } from "./document.generated.ts";
 import { currencies, type KnownLocale, locales } from "./reference.ts";
 
@@ -22,7 +23,7 @@ const decimalText = (
   units: number,
   digits: number,
   locale: KnownLocale,
-  keepZeros: boolean,
+  keptDigits: number,
 ): string => {
   const { group, decimal } = locales[locale];
   const scale = 10 ** digits;
@@ -30,8 +31,21 @@ const decimalText = (
   const whole = grouped(Math.floor(absolute / scale), group);
   const fraction =
     digits > 0 ? String(absolute % scale).padStart(digits, "0") : "";
-  const shown = keepZeros ? fraction : fraction.replace(/0+$/, "");
-  return `${units < 0 ? "-" : ""}${whole}${shown ? decimal + shown : ""}`;
+  const trimmed = fraction.replace(/0+$/, "");
+  const shown =
+    trimmed.length >= keptDigits ? trimmed : fraction.slice(0, keptDigits);
+  return `${whole}${shown ? decimal + shown : ""}`;
+};
+
+const signed = (
+  units: number,
+  text: string,
+  currency: CurrencyCode,
+  withCurrency: boolean,
+): string => {
+  const { before, after } = symbols[currency];
+  const sign = units < 0 ? "-" : "";
+  return withCurrency ? `${before}${sign}${text}${after}` : `${sign}${text}`;
 };
 
 export const formatAmount = (
@@ -40,18 +54,35 @@ export const formatAmount = (
   withCurrency = true,
 ): string => {
   const digits = currencies[money.currency].minorDigits;
-  const number = decimalText(money.minor, digits, locale, true);
-  const { before, after } = symbols[money.currency];
-  return withCurrency ? `${before}${number}${after}` : number;
+  const text = decimalText(money.minor, digits, locale, digits);
+  return signed(money.minor, text, money.currency, withCurrency);
+};
+
+export const formatUnitPrice = (
+  price: UnitPrice,
+  locale: KnownLocale,
+  withCurrency = false,
+): string => {
+  const digits = currencies[price.currency].minorDigits;
+  const text = decimalText(price.micro, 6, locale, digits);
+  return signed(price.micro, text, price.currency, withCurrency);
 };
 
 export const formatQuantity = (
   quantity: Quantity,
   locale: KnownLocale,
-): string => decimalText(quantity.milli, 3, locale, false);
+): string =>
+  `${quantity.milli < 0 ? "-" : ""}${decimalText(quantity.milli, 3, locale, 0)}`;
 
-export const formatRate = (rate: Rate, locale: KnownLocale): string =>
-  `${decimalText(rate.basisPoints, 2, locale, false)}%`;
+export const formatRate = (rate: Rate, locale: KnownLocale): string => {
+  if (rate === "exempt") {
+    return locale === "vi-VN" ? "KCT" : "exempt";
+  }
+  if (rate === "not-declared") {
+    return locale === "vi-VN" ? "KKKNT" : "not declared";
+  }
+  return `${decimalText(rate.milliPercent, 3, locale, 0)}%`;
+};
 
 const monthNames = {
   en: [

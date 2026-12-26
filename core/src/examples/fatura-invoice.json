@@ -21,7 +21,7 @@
     },
     "supplierTaxId": {
       "status": "read",
-      "text": "GST: 12AB3456C7",
+      "text": "12AB3456C7",
       "value": {
         "country": null,
         "id": "12AB3456C7"
@@ -61,6 +61,9 @@
     "buyerAddress": {
       "status": "not-looked-for"
     },
+    "series": {
+      "status": "not-looked-for"
+    },
     "number": {
       "status": "read",
       "text": "1Y5M9d-616",
@@ -95,7 +98,7 @@
       ]
     },
     "poNumber": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "periodStart": {
       "status": "not-looked-for"
@@ -104,15 +107,7 @@
       "status": "not-looked-for"
     },
     "currency": {
-      "status": "read",
-      "text": "$",
-      "value": "USD",
-      "at": [
-        {
-          "page": 1,
-          "box": [0.6, 0.7, 0.65, 0.73]
-        }
-      ]
+      "status": "not-looked-for"
     },
     "subtotal": {
       "status": "read",
@@ -129,7 +124,18 @@
       ]
     },
     "discount": {
-      "status": "absent"
+      "status": "read",
+      "text": "(-) 5.00",
+      "value": {
+        "minor": 500,
+        "currency": "USD"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.74, 0.95, 0.77]
+        }
+      ]
     },
     "taxRate": {
       "status": "not-looked-for"
@@ -144,29 +150,32 @@
       "at": [
         {
           "page": 1,
-          "box": [0.6, 0.74, 0.95, 0.77]
+          "box": [0.6, 0.78, 0.95, 0.81]
         }
       ]
     },
     "serviceCharge": {
       "status": "not-looked-for"
     },
+    "rounding": {
+      "status": "not-looked-for"
+    },
     "total": {
       "status": "read",
-      "text": "$176.26",
+      "text": "$171.26",
       "value": {
-        "minor": 17626,
+        "minor": 17126,
         "currency": "USD"
       },
       "at": [
         {
           "page": 1,
-          "box": [0.6, 0.78, 0.95, 0.81]
+          "box": [0.6, 0.82, 0.95, 0.85]
         }
       ]
     },
     "amountDue": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "bankAccount": {
       "status": "not-looked-for"

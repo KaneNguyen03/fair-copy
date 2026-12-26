@@ -21,7 +21,7 @@
     },
     "supplierTaxId": {
       "status": "read",
-      "text": "MST: 0301234562",
+      "text": "0301234562",
       "value": {
         "country": "VN",
         "id": "0301234562"
@@ -53,6 +53,9 @@
     "buyerAddress": {
       "status": "absent"
     },
+    "series": {
+      "status": "absent"
+    },
     "number": {
       "status": "read",
       "text": "HD-000123",
@@ -66,7 +69,7 @@
     },
     "issueDate": {
       "status": "read",
-      "text": "15/04/2026",
+      "text": "15/04/2026 10:35",
       "value": "2026-04-15",
       "at": [
         {
@@ -124,6 +127,9 @@
     "serviceCharge": {
       "status": "absent"
     },
+    "rounding": {
+      "status": "absent"
+    },
     "total": {
       "status": "read",
       "text": "125.000 ₫",
@@ -177,7 +183,7 @@
           "status": "read",
           "text": "25.000",
           "value": {
-            "minor": 25000,
+            "micro": 25000000000,
             "currency": "VND"
           },
           "at": [
@@ -186,6 +192,12 @@
               "box": [0.05, 0.3, 0.95, 0.33]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
         },
         "amount": {
           "status": "read",
@@ -237,7 +249,7 @@
           "status": "read",
           "text": "25.000",
           "value": {
-            "minor": 25000,
+            "micro": 25000000000,
             "currency": "VND"
           },
           "at": [
@@ -246,6 +258,12 @@
               "box": [0.05, 0.34, 0.95, 0.37]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
         },
         "amount": {
           "status": "read",

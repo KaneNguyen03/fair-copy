@@ -21,7 +21,7 @@
     },
     "supplierTaxId": {
       "status": "read",
-      "text": "Mã số thuế: 0107654326",
+      "text": "0107654326",
       "value": {
         "country": "VN",
         "id": "0107654326"
@@ -80,6 +80,17 @@
         }
       ]
     },
+    "series": {
+      "status": "read",
+      "text": "1C26TAA",
+      "value": "1C26TAA",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.7, 0.02, 0.95, 0.04]
+        }
+      ]
+    },
     "number": {
       "status": "read",
       "text": "0000123",
@@ -124,7 +135,7 @@
     },
     "currency": {
       "status": "read",
-      "text": "Đồng Việt Nam (VND)",
+      "text": "VND",
       "value": "VND",
       "at": [
         {
@@ -152,9 +163,9 @@
     },
     "taxRate": {
       "status": "read",
-      "text": "Thuế suất GTGT: 8%",
+      "text": "8%",
       "value": {
-        "basisPoints": 800
+        "milliPercent": 8000
       },
       "at": [
         {
@@ -180,6 +191,9 @@
     "serviceCharge": {
       "status": "absent"
     },
+    "rounding": {
+      "status": "absent"
+    },
     "total": {
       "status": "read",
       "text": "13.500.000",
@@ -199,12 +213,13 @@
     },
     "bankAccount": {
       "status": "read",
-      "text": "Số TK: 0071 0012 3456 7 tại Ngân hàng Mẫu",
+      "text": "0071 0012 3456 7 tại Ngân hàng Mẫu",
       "value": {
         "scheme": "domestic",
         "country": "VN",
         "number": "0071001234567",
-        "bankCode": null
+        "bankCode": null,
+        "bankName": "ngân hàng mẫu"
       },
       "at": [
         {
@@ -246,7 +261,7 @@
           "status": "read",
           "text": "150.000",
           "value": {
-            "minor": 150000,
+            "micro": 150000000000,
             "currency": "VND"
           },
           "at": [
@@ -255,6 +270,12 @@
               "box": [0.05, 0.4, 0.95, 0.43]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
         },
         "amount": {
           "status": "read",
@@ -306,7 +327,7 @@
           "status": "read",
           "text": "500.000",
           "value": {
-            "minor": 500000,
+            "micro": 500000000000,
             "currency": "VND"
           },
           "at": [
@@ -315,6 +336,12 @@
               "box": [0.05, 0.44, 0.95, 0.47]
             }
           ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
         },
         "amount": {
           "status": "read",

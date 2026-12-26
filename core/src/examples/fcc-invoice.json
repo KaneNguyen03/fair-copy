@@ -34,6 +34,9 @@
     "buyerAddress": {
       "status": "not-looked-for"
     },
+    "series": {
+      "status": "not-looked-for"
+    },
     "number": {
       "status": "not-looked-for"
     },
@@ -92,6 +95,9 @@
       "status": "not-looked-for"
     },
     "serviceCharge": {
+      "status": "not-looked-for"
+    },
+    "rounding": {
       "status": "not-looked-for"
     },
     "total": {

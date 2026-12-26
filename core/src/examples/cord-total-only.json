@@ -26,6 +26,9 @@
     "buyerAddress": {
       "status": "not-looked-for"
     },
+    "series": {
+      "status": "not-looked-for"
+    },
     "number": {
       "status": "not-looked-for"
     },
@@ -48,19 +51,22 @@
       "status": "not-looked-for"
     },
     "subtotal": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "discount": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "taxRate": {
       "status": "not-looked-for"
     },
     "tax": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "serviceCharge": {
-      "status": "not-looked-for"
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
     },
     "total": {
       "status": "read",
@@ -84,6 +90,6 @@
     }
   },
   "lineItems": {
-    "status": "not-looked-for"
+    "status": "absent"
   }
 }
