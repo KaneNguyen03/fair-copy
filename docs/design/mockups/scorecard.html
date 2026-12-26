@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scorecard · Fair Copy mock-up</title>
+    <link rel="stylesheet" href="../../../site/src/styles/tokens.css" />
+    <link rel="stylesheet" href="document-tokens.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="screens.css" />
+    <link rel="stylesheet" href="scorecard.css" />
+  </head>
+  <body class="screen-scorecard">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="page masthead-row">
+        <a class="wordmark" href="queue.html"
+          ><span class="wordmark-mark" aria-hidden="true"></span>Fair Copy</a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="queue.html">Queue</a
+          ><a href="scorecard.html" aria-current="page">Scorecard</a
+          ><a href="test-set.html">Test set</a>
+        </nav>
+        <p class="mockup-note">Design mock-up · every document is invented</p>
+      </div>
+    </header>
+    <main id="main" class="page">
+      <header class="score-head">
+        <p class="label">Scorecard · one block per source · 95% intervals</p>
+        <h1 class="title">How well it reads, source by source</h1>
+      </header>
+      <figure class="sentence">
+        <blockquote>
+          <p>
+            These results come from 270 test documents: 50 real Indonesian shop
+            receipts (CORD, scored on totals and line items only), 40 real US
+            television-advertising invoices (FCC public files, scored on four
+            header fields and not shown here), 20 real Vietnamese receipts
+            photographed by the author, 30 synthetic invoices on layouts copied
+            from real ones (FATURA), 100 invoices we generated and damaged by
+            software, and 30 of those generated and FATURA invoices printed,
+            folded and photographed for real; supplier matching is tested on
+            generated records only.
+          </p>
+        </blockquote>
+        <figcaption class="small muted">
+          The sentence every result on this site stands on. A clause is removed
+          if its source is dropped.
+        </figcaption>
+      </figure>
+      <p class="notice-band">
+        <span class="illustrative">Illustrative</span> Until entries 11 to 27
+        measure them, every figure below except the spike's is drawn to show the
+        layout: some come from the plan's planning table, the rest are invented.
+        Each card and chart says so on itself.
+      </p>
+
+      <section class="spike card" aria-labelledby="spike-title">
+        <div class="block-head">
+          <h2 id="spike-title">Measured so far: the spike</h2>
+          <span class="measured">Measured</span>
+        </div>
+        <p class="small muted">
+          Entry 2, run 51866754408: 20 receipts of CORD's dev split, total,
+          subtotal, tax and service, normalised to minor units.
+        </p>
+        <table class="spike-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Extractor</th>
+              <th>Right</th>
+              <th>
+                <span class="visually-hidden"
+                  >Interval on a scale of 0 to 100%</span
+                ><span class="scale-labels" aria-hidden="true"
+                  ><span>0%</span><span>50%</span><span>100%</span></span
+                >
+              </th>
+              <th>Wilson 95%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-right="18" data-of="20">
+              <th scope="rowgroup" rowspan="2">Total</th>
+              <td>A, OCR and rules</td>
+              <td class="figure">18 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 70%; --to: 97%; --at: 90%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">70–97%</td>
+            </tr>
+            <tr data-right="20" data-of="20">
+              <td>B, vision model</td>
+              <td class="figure">20 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 84%; --to: 100%; --at: 100%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">84–100%</td>
+            </tr>
+            <tr data-right="18" data-of="20">
+              <th scope="rowgroup" rowspan="2">Subtotal</th>
+              <td>A, OCR and rules</td>
+              <td class="figure">18 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 70%; --to: 97%; --at: 90%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">70–97%</td>
+            </tr>
+            <tr data-right="14" data-of="20">
+              <td>B, vision model</td>
+              <td class="figure">14 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 48%; --to: 85%; --at: 70%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">48–85%</td>
+            </tr>
+            <tr data-right="19" data-of="20">
+              <th scope="rowgroup" rowspan="2">Tax</th>
+              <td>A, OCR and rules</td>
+              <td class="figure">19 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 76%; --to: 99%; --at: 95%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">76–99%</td>
+            </tr>
+            <tr data-right="19" data-of="20">
+              <td>B, vision model</td>
+              <td class="figure">19 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 76%; --to: 99%; --at: 95%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">76–99%</td>
+            </tr>
+            <tr data-right="20" data-of="20">
+              <th scope="rowgroup" rowspan="2">Service</th>
+              <td>A, OCR and rules</td>
+              <td class="figure">20 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 84%; --to: 100%; --at: 100%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">84–100%</td>
+            </tr>
+            <tr data-right="17" data-of="20">
+              <td>B, vision model</td>
+              <td class="figure">17 of 20</td>
+              <td class="cell-bar">
+                <div
+                  class="interval"
+                  style="--from: 64%; --to: 95%; --at: 85%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point"></span>
+                </div>
+              </td>
+              <td class="figure">64–95%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="caveat">
+          B may have seen these receipts in training: CORD has been public since
+          2019, Qwen3-VL's training data is not published, and its authors
+          benchmark on CORD. So B's 20 of 20 is not accuracy on unseen
+          documents; A's 18 of 20 clears the plan's line of 16 alone.
+        </p>
+      </section>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <div class="section-head">
+          <h2 id="sources-title">One block per source</h2>
+          <p class="small muted">
+            Real and synthetic documents are never added together.
+          </p>
+        </div>
+        <div class="source-grid">
+          <article class="source-block source-real" aria-labelledby="src-cord">
+            <header>
+              <p class="label">Real · 50 Indonesian shop receipts</p>
+              <h3 id="src-cord">CORD</h3>
+              <p class="small muted">Scored on totals and line items</p>
+            </header>
+            <div class="block-figure">
+              <p class="block-label">Totals right, per receipt</p>
+              <p class="block-value">
+                <span class="figure">90%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 78.6%; --to: 95.7%; --at: 90%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 78.6–95.7%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <div class="block-figure">
+              <p class="block-label">Line-item rows</p>
+              <p class="block-value">
+                <span class="figure">85%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 80.3%; --to: 89.7%; --at: 85%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 80.3–89.7%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <p class="small">
+              Possibly seen in training: CORD has been public since 2019 and the
+              models' training data is not published. Never read as accuracy on
+              unseen documents.
+            </p>
+            <p class="small muted">
+              No reconciliation figure: no real supplier record exists.
+            </p>
+          </article>
+          <article class="source-block source-real" aria-labelledby="src-fcc">
+            <header>
+              <p class="label">Real · 40 US television-advertising invoices</p>
+              <h3 id="src-fcc">FCC public files</h3>
+              <p class="small muted">
+                Scored on advertiser, order number, flight start and end
+              </p>
+            </header>
+            <div class="block-figure">
+              <p class="block-label">Header fields, 160</p>
+              <p class="block-value">
+                <span class="figure">85%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 79.5%; --to: 90.5%; --at: 85%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 79.5–90.5%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <p class="small">
+              Scored, never shown: the PDFs carry no stated licence.
+            </p>
+            <p class="small muted">No reconciliation figure.</p>
+          </article>
+          <article class="source-block source-real" aria-labelledby="src-own">
+            <header>
+              <p class="label">Real · 20 Vietnamese receipts</p>
+              <h3 id="src-own">The author's receipts</h3>
+              <p class="small muted">
+                Scored on every field the receipt prints
+              </p>
+            </header>
+            <div class="block-figure">
+              <p class="block-label">Fields, about 160</p>
+              <p class="block-value">
+                <span class="figure">85%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 79.5%; --to: 90.5%; --at: 85%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 79.5–90.5%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <p class="small">
+              The only real Vietnamese evidence. A per-receipt rate is not
+              claimed: on 20 receipts its interval is ±19.7 points.
+            </p>
+            <p class="small muted">No reconciliation figure.</p>
+          </article>
+          <article class="source-block source-real" aria-labelledby="src-prin">
+            <header>
+              <p class="label">
+                Real capture · 30 generated and FATURA invoices
+              </p>
+              <h3 id="src-prin">Printed and photographed</h3>
+              <p class="small muted">Scored on every field, by page</p>
+            </header>
+            <div class="block-figure">
+              <p class="block-label">Fields, about 360</p>
+              <p class="block-value">
+                <span class="figure">85%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 81.3%; --to: 88.7%; --at: 85%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 81.3–88.7%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <p class="small">
+              Real phone optics on known truth: printed, folded and photographed
+              by the author.
+            </p>
+            <p class="small muted">No reconciliation figure.</p>
+          </article>
+          <article class="source-block" aria-labelledby="src-fatu">
+            <header>
+              <p class="label">Synthetic · 30 invoices, unseen templates</p>
+              <h3 id="src-fatu">FATURA</h3>
+              <p class="small muted">Scored on header fields and totals</p>
+            </header>
+            <div class="block-figure">
+              <p class="block-label">Fields, 300</p>
+              <p class="block-value">
+                <span class="figure">90%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 86.6%; --to: 93.4%; --at: 90%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 86.6–93.4%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <p class="small">
+              Real layouts filled with random text and generated logos.
+            </p>
+            <p class="small muted">No reconciliation figure.</p>
+          </article>
+          <article class="source-block" aria-labelledby="src-gene">
+            <header>
+              <p class="label">Synthetic · 100 invoices, damaged by software</p>
+              <h3 id="src-gene">Generated</h3>
+              <p class="small muted">
+                Scored on all 14 field types and line items
+              </p>
+            </header>
+            <div class="block-figure">
+              <p class="block-label">Fields, 1,200</p>
+              <p class="block-value">
+                <span class="figure">90%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 88.3%; --to: 91.7%; --at: 90%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 88.3–91.7%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <div class="block-figure">
+              <p class="block-label">Straight through</p>
+              <p class="block-value">
+                <span class="figure">58%</span>
+                <span class="illustrative">Illustrative</span>
+              </p>
+              <div
+                class="interval"
+                style="--from: 48.2%; --to: 67.2%; --at: 58%"
+                aria-hidden="true"
+              >
+                <span class="interval-range"></span
+                ><span class="interval-point"></span>
+              </div>
+              <p class="figure block-range">
+                <span>0%</span><span>95% interval 48.2–67.2%</span
+                ><span>100%</span>
+              </p>
+            </div>
+            <p class="small">
+              Nine kinds of damage at three levels; each level is reported on
+              its own.
+            </p>
+            <p class="small muted">
+              Reconciliation: 10 of 10 right on a case gives 72–100%. Supplier
+              matching is tested here only.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="curves" aria-labelledby="curves-title">
+        <div class="section-head">
+          <h2 id="curves-title">Where a person's time goes</h2>
+          <p class="small muted">
+            Generated set, 1,200 fields and 100 documents
+            <span class="illustrative">Illustrative</span>
+          </p>
+        </div>
+        <div class="curve-grid">
+          <figure class="chart-card card">
+            <div class="block-head">
+              <h3>Flagged-fields curve</h3>
+              <span class="illustrative">Illustrative</span>
+            </div>
+            <svg
+              class="chart"
+              viewBox="0 0 400 300"
+              role="img"
+              aria-labelledby="curve-title curve-desc"
+            >
+              <title id="curve-title">Flagged-fields curve, illustrative</title>
+              <desc id="curve-desc">
+                Illustrative curve: reading fields in Fair Copy's order catches
+                80% of errors after 14% of fields; self-reported confidence
+                catches 47%; random order catches 14%.
+              </desc>
+              <text class="watermark" x="210" y="200" text-anchor="middle">
+                ILLUSTRATIVE
+              </text>
+              <line class="grid" x1="40" x2="380" y1="195" y2="195" />
+              <line class="grid" x1="40" x2="380" y1="140" y2="140" />
+              <line class="grid" x1="40" x2="380" y1="85" y2="85" />
+              <line class="grid" x1="40" x2="380" y1="30" y2="30" />
+              <line class="axis" x1="40" x2="380" y1="250" y2="250" />
+              <line class="axis" x1="40" x2="40" y1="30" y2="250" />
+              <text class="tick" x="40" y="268" text-anchor="middle">0%</text>
+              <text class="tick" x="125" y="268" text-anchor="middle">25%</text>
+              <text class="tick" x="210" y="268" text-anchor="middle">50%</text>
+              <text class="tick" x="295" y="268" text-anchor="middle">75%</text>
+              <text class="tick" x="380" y="268" text-anchor="middle">
+                100%
+              </text>
+              <text class="tick" x="32" y="254" text-anchor="end">0%</text>
+              <text class="tick" x="32" y="199" text-anchor="end">25%</text>
+              <text class="tick" x="32" y="144" text-anchor="end">50%</text>
+              <text class="tick" x="32" y="89" text-anchor="end">75%</text>
+              <text class="tick" x="32" y="34" text-anchor="end">100%</text>
+              <polyline class="series-random" points="40,250 380,30" />
+              <polyline
+                class="series-self"
+                points="40.0,250.0 57.0,203.8 74.0,170.8 108.0,129.0 142.0,100.4 210.0,65.2 295.0,41.0 380.0,30.0"
+              />
+              <polyline
+                class="series-cal"
+                points="40.0,250.0 53.6,148.8 67.2,104.8 80.8,80.6 87.6,74.0 108.0,58.6 142.0,45.4 210.0,35.5 295.0,31.3 380.0,30.0"
+              />
+              <line class="frozen" x1="87.6" x2="87.6" y1="250" y2="74.0" />
+              <circle class="frozen-point" cx="87.6" cy="74.0" r="5" />
+              <text class="note" x="96.6" y="78.0">
+                frozen: 14% read, 80% caught
+              </text>
+              <text class="axis-title" x="210" y="292" text-anchor="middle">
+                share of fields a person reads
+              </text>
+              <text
+                class="axis-title"
+                x="12"
+                y="140"
+                text-anchor="middle"
+                transform="rotate(-90 12 140)"
+              >
+                share of errors caught
+              </text>
+            </svg>
+            <ul class="chart-legend small" aria-hidden="true">
+              <li>
+                <span class="swatch swatch-cal"></span>calibrated confidence
+              </li>
+              <li>
+                <span class="swatch swatch-self"></span>self-reported confidence
+              </li>
+              <li><span class="swatch swatch-random"></span>random order</li>
+            </ul>
+            <figcaption class="small muted">
+              Read the fields in the order Fair Copy flags them, and this is the
+              share of all errors you have caught. Self-reported confidence and
+              random order are the baselines.
+            </figcaption>
+          </figure>
+          <figure class="chart-card card">
+            <div class="block-head">
+              <h3>Straight through against silent errors</h3>
+              <span class="illustrative">Illustrative</span>
+            </div>
+            <svg
+              class="chart"
+              viewBox="0 0 400 300"
+              role="img"
+              aria-labelledby="trade-title trade-desc"
+            >
+              <title id="trade-title">
+                Straight-through rate against silent errors, illustrative
+              </title>
+              <desc id="trade-desc">
+                Illustrative curve: at the frozen threshold, 58% of documents go
+                straight through and 2% of those carry a wrong field nobody
+                flagged.
+              </desc>
+              <text class="watermark" x="210" y="200" text-anchor="middle">
+                ILLUSTRATIVE
+              </text>
+              <line class="grid" x1="40" x2="380" y1="195" y2="195" />
+              <line class="grid" x1="40" x2="380" y1="140" y2="140" />
+              <line class="grid" x1="40" x2="380" y1="85" y2="85" />
+              <line class="grid" x1="40" x2="380" y1="30" y2="30" />
+              <line class="axis" x1="40" x2="380" y1="250" y2="250" />
+              <line class="axis" x1="40" x2="40" y1="30" y2="250" />
+              <text class="tick" x="40" y="268" text-anchor="middle">0%</text>
+              <text class="tick" x="153" y="268" text-anchor="middle">2%</text>
+              <text class="tick" x="267" y="268" text-anchor="middle">4%</text>
+              <text class="tick" x="380" y="268" text-anchor="middle">6%</text>
+              <text class="tick" x="32" y="254" text-anchor="end">0%</text>
+              <text class="tick" x="32" y="199" text-anchor="end">25%</text>
+              <text class="tick" x="32" y="144" text-anchor="end">50%</text>
+              <text class="tick" x="32" y="89" text-anchor="end">75%</text>
+              <text class="tick" x="32" y="34" text-anchor="end">100%</text>
+              <polyline
+                class="series-cal"
+                points="62.7,210.4 85.4,175.2 108.0,151.0 130.7,135.6 153.4,122.4 210.1,102.6 266.8,89.4 323.5,80.6 380.2,74.0"
+              />
+              <line class="frozen" x1="153.4" x2="153.4" y1="250" y2="122.4" />
+              <circle class="frozen-point" cx="153.4" cy="122.4" r="5" />
+              <text class="note" x="163.4" y="146.4">
+                frozen: 58% straight through,
+              </text>
+              <text class="note" x="163.4" y="160.4">
+                2% of those silently wrong
+              </text>
+              <text class="axis-title" x="210" y="292" text-anchor="middle">
+                auto-accepted documents with a wrong field
+              </text>
+              <text
+                class="axis-title"
+                x="12"
+                y="140"
+                text-anchor="middle"
+                transform="rotate(-90 12 140)"
+              >
+                documents straight through
+              </text>
+            </svg>
+            <figcaption class="small muted">
+              Each threshold trades documents nobody opens against wrong fields
+              nobody sees. The point marked was frozen on the calibration split
+              before the test split was scored.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="abm card" aria-labelledby="abm-title">
+        <div class="block-head">
+          <h2 id="abm-title">A, B and the merge</h2>
+          <span class="illustrative">Illustrative</span>
+        </div>
+        <p class="small muted">
+          Fields right, by field type, generated set.
+          <span class="mk mk-a" aria-hidden="true"></span> A: OCR, layout and
+          rules. <span class="mk mk-b" aria-hidden="true"></span> B: the small
+          vision model. <span class="mk mk-m" aria-hidden="true"></span> Merge:
+          field by field, with the evidence check. Scale 50 to 100%.
+        </p>
+        <div class="abm-list">
+          <div class="abm-row">
+            <p class="abm-field">Total</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 75%; --to: 88%; --at: 82%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">91%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 81%; --to: 94%; --at: 88%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">94%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 85%; --to: 98%; --at: 92%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">96%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Subtotal</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 69%; --to: 82%; --at: 76%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">88%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 65%; --to: 78%; --at: 72%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">86%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 79%; --to: 92%; --at: 86%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">93%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Tax</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 73%; --to: 86%; --at: 80%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">90%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 71%; --to: 84%; --at: 78%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">89%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 81%; --to: 94%; --at: 88%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">94%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Issue date</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 61%; --to: 74%; --at: 68%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">84%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 77%; --to: 90%; --at: 84%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">92%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 81%; --to: 94%; --at: 88%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">94%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Supplier name</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 51%; --to: 64%; --at: 58%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">79%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 79%; --to: 92%; --at: 86%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">93%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 81%; --to: 94%; --at: 88%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">94%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Invoice number</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 77%; --to: 90%; --at: 84%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">92%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 73%; --to: 86%; --at: 80%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">90%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 83%; --to: 96%; --at: 90%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">95%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Bank account</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 69%; --to: 82%; --at: 76%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">88%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 55%; --to: 68%; --at: 62%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">81%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 73%; --to: 86%; --at: 80%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">90%</span>
+              </div>
+            </div>
+          </div>
+          <div class="abm-row">
+            <p class="abm-field">Line-item rows, F1</p>
+            <div class="abm-bars">
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-a" aria-hidden="true"></span>A</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 57%; --to: 70%; --at: 64%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-a"></span>
+                </div>
+                <span class="figure abm-value">82%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-b" aria-hidden="true"></span>B</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 47%; --to: 60%; --at: 54%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-b"></span>
+                </div>
+                <span class="figure abm-value">77%</span>
+              </div>
+              <div class="abm-series">
+                <span class="abm-name"
+                  ><span class="mk mk-m" aria-hidden="true"></span>Merge</span
+                >
+                <div
+                  class="interval"
+                  style="--from: 65%; --to: 78%; --at: 72%"
+                  aria-hidden="true"
+                >
+                  <span class="interval-range"></span
+                  ><span class="interval-point mk-m"></span>
+                </div>
+                <span class="figure abm-value">86%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="limits" aria-labelledby="limits-title">
+        <div class="section-head">
+          <h2 id="limits-title">What this page cannot show</h2>
+        </div>
+        <ul class="limit-list">
+          <li>
+            Reconciliation on real documents: no real supplier, purchase order
+            or bank record exists in the set, so it is proven on generated
+            records only.
+          </li>
+          <li>
+            Accuracy on unseen real receipts from CORD: the models may have seen
+            them. That claim rests on the author's own receipts and the
+            printed-and-photographed set.
+          </li>
+          <li>
+            A straight-through rate for one damage slice of 10 documents: its
+            interval would be ±27 points.
+          </li>
+          <li>
+            Today only the spike's figures are recomputed in CI, from its
+            committed results. From entry 11, every figure here will be
+            recomputed in CI from committed predictions, with no model running.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="page foot">
+      <p>
+        Fair Copy reads invoices and receipts into checked data and sends a
+        person only what is in doubt. A portfolio project by Kane Nguyen, MIT
+        licence.
+      </p>
+      <p>
+        This is a design mock-up for plan entry 3. Every supplier, person,
+        number and account in it is invented; e-mail addresses use reserved
+        example domains. A figure marked
+        <span class="illustrative">Illustrative</span> is drawn for the mock-up
+        and has not been measured.
+      </p>
+    </footer>
+  </body>
+</html>
