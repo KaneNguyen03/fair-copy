@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "example-own-receipt",
+  "source": "own-receipt",
+  "kind": "receipt",
+  "locale": "vi-VN",
+  "country": "VN",
+  "currency": "VND",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Cửa hàng Ví Dụ",
+      "value": "cửa hàng ví dụ",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.2, 0.04, 0.8, 0.08]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "MST: 0301234562",
+      "value": {
+        "country": "VN",
+        "id": "0301234562"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.2, 0.09, 0.8, 0.11]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "12 Đường Mẫu, Quận Một",
+      "value": "12 đường mẫu, quận một",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.15, 0.12, 0.85, 0.15]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "absent"
+    },
+    "buyerTaxId": {
+      "status": "absent"
+    },
+    "buyerAddress": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "HD-000123",
+      "value": "HD000123",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.1, 0.18, 0.5, 0.2]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "15/04/2026",
+      "value": "2026-04-15",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.18, 0.9, 0.2]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "absent"
+    },
+    "poNumber": {
+      "status": "absent"
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "VNĐ",
+      "value": "VND",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.8, 0.7, 0.9, 0.73]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "125.000",
+      "value": {
+        "minor": 125000,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.66, 0.9, 0.69]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "absent"
+    },
+    "tax": {
+      "status": "absent"
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "125.000 ₫",
+      "value": {
+        "minor": 125000,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.7, 0.9, 0.74]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "absent"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Cà phê sữa",
+          "value": "cà phê sữa",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.3, 0.95, 0.33]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.3, 0.95, 0.33]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "25.000",
+          "value": {
+            "minor": 25000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.3, 0.95, 0.33]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "50.000",
+          "value": {
+            "minor": 50000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.3, 0.95, 0.33]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.05, 0.3, 0.95, 0.33]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Bánh mì",
+          "value": "bánh mì",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.34, 0.95, 0.37]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.34, 0.95, 0.37]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "25.000",
+          "value": {
+            "minor": 25000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.34, 0.95, 0.37]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "75.000",
+          "value": {
+            "minor": 75000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.34, 0.95, 0.37]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.05, 0.34, 0.95, 0.37]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [0.05, 0.3, 0.95, 0.37]
+      }
+    ]
+  }
+}

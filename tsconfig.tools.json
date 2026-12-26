@@ -10,6 +10,7 @@
     "eslint-rules",
     "vitest.config.ts",
     "site/vite.config.ts",
-    "site/build.test.ts"
+    "site/build.test.ts",
+    "tools/*.ts"
   ]
 }

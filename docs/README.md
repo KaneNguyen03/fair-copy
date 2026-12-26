@@ -4,6 +4,7 @@ Every document in this repository is listed here. Add a row when you add a docum
 
 | Document                     | What it holds                                                                                                                     |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [schema.md](schema.md)       | The document schema, the three kinds of missing, the ambiguity rule, the validators, and what a later entry may not assume.       |
 | [plan.md](plan.md)           | The approved build plan: the demo, architecture, free limits, evaluation, privacy, design, the entries and the owner's decisions. |
 | [qa/](qa/README.md)          | Test logs, one per entry.                                                                                                         |
 | [../AGENTS.md](../AGENTS.md) | The layout, the commands and the rules every pull request follows.                                                                |

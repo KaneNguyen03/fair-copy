@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "id": "example-generated-invoice",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "vi-VN",
+  "country": "VN",
+  "currency": "VND",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Công ty TNHH Mẫu",
+      "value": "công ty tnhh mẫu",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.05, 0.6, 0.08]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "Mã số thuế: 0107654326",
+      "value": {
+        "country": "VN",
+        "id": "0107654326"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.09, 0.6, 0.11]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Số 1 Phố Ví Dụ, Hà Nội",
+      "value": "số 1 phố ví dụ, hà nội",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.12, 0.6, 0.15]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Công ty Cổ phần Thử Nghiệm",
+      "value": "công ty cổ phần thử nghiệm",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.2, 0.6, 0.23]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "0312345673",
+      "value": {
+        "country": "VN",
+        "id": "0312345673"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.24, 0.6, 0.26]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "Số 2 Đường Mẫu, TP. Hồ Chí Minh",
+      "value": "số 2 đường mẫu, tp. hồ chí minh",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.27, 0.6, 0.3]
+        }
+      ]
+    },
+    "number": {
+      "status": "read",
+      "text": "0000123",
+      "value": "0000123",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.7, 0.05, 0.95, 0.08]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "Ngày 15 tháng 04 năm 2026",
+      "value": "2026-04-15",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.3, 0.1, 0.7, 0.12]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "15/05/2026",
+      "value": "2026-05-15",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.7, 0.12, 0.95, 0.14]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "absent"
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "Đồng Việt Nam (VND)",
+      "value": "VND",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.7, 0.16, 0.95, 0.18]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "12.500.000",
+      "value": {
+        "minor": 12500000,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.65, 0.7, 0.95, 0.73]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "Thuế suất GTGT: 8%",
+      "value": {
+        "basisPoints": 800
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.74, 0.4, 0.77]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "1.000.000",
+      "value": {
+        "minor": 1000000,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.65, 0.74, 0.95, 0.77]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "13.500.000",
+      "value": {
+        "minor": 13500000,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.65, 0.78, 0.95, 0.81]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "read",
+      "text": "Số TK: 0071 0012 3456 7 tại Ngân hàng Mẫu",
+      "value": {
+        "scheme": "domestic",
+        "country": "VN",
+        "number": "0071001234567",
+        "bankCode": null
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.85, 0.7, 0.88]
+        }
+      ]
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Giấy in A4",
+          "value": "giấy in a4",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.4, 0.95, 0.43]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "50",
+          "value": {
+            "milli": 50000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.4, 0.95, 0.43]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "150.000",
+          "value": {
+            "minor": 150000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.4, 0.95, 0.43]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "7.500.000",
+          "value": {
+            "minor": 7500000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.4, 0.95, 0.43]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.05, 0.4, 0.95, 0.43]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Mực in đen",
+          "value": "mực in đen",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.44, 0.95, 0.47]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "10",
+          "value": {
+            "milli": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.44, 0.95, 0.47]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "500.000",
+          "value": {
+            "minor": 500000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.44, 0.95, 0.47]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "5.000.000",
+          "value": {
+            "minor": 5000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.05, 0.44, 0.95, 0.47]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.05, 0.44, 0.95, 0.47]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [0.05, 0.4, 0.95, 0.47]
+      }
+    ]
+  }
+}

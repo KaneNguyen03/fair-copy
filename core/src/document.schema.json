@@ -1,0 +1,866 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document",
+  "description": "One invoice or receipt: what each field says as written, its normalised value, where it stands, and why it is missing when it is.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "source",
+    "kind",
+    "locale",
+    "country",
+    "currency",
+    "pageCount",
+    "fields",
+    "lineItems"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,80}$"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "kind": {
+      "enum": ["invoice", "receipt"]
+    },
+    "locale": {
+      "$ref": "#/$defs/Locale"
+    },
+    "country": {
+      "$ref": "#/$defs/Country"
+    },
+    "currency": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CurrencyCode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pageCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "fields": {
+      "$ref": "#/$defs/Fields"
+    },
+    "lineItems": {
+      "$ref": "#/$defs/LineItems"
+    }
+  },
+  "$defs": {
+    "Source": {
+      "enum": [
+        "cord",
+        "fcc",
+        "own-receipt",
+        "print-capture",
+        "fatura",
+        "generated"
+      ]
+    },
+    "Locale": {
+      "enum": ["vi-VN", "id-ID", "en-GB", "en-US", null]
+    },
+    "Country": {
+      "enum": ["VN", "ID", "GB", "US", null]
+    },
+    "CurrencyCode": {
+      "enum": ["VND", "IDR", "GBP", "USD", "EUR"]
+    },
+    "Fields": {
+      "type": "object",
+      "required": [
+        "supplierName",
+        "supplierTaxId",
+        "supplierAddress",
+        "buyerName",
+        "buyerTaxId",
+        "buyerAddress",
+        "number",
+        "issueDate",
+        "dueDate",
+        "poNumber",
+        "periodStart",
+        "periodEnd",
+        "currency",
+        "subtotal",
+        "discount",
+        "taxRate",
+        "tax",
+        "serviceCharge",
+        "total",
+        "amountDue",
+        "bankAccount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "supplierName": {
+          "$ref": "#/$defs/TextField"
+        },
+        "supplierTaxId": {
+          "$ref": "#/$defs/TaxIdField"
+        },
+        "supplierAddress": {
+          "$ref": "#/$defs/TextField"
+        },
+        "buyerName": {
+          "$ref": "#/$defs/TextField"
+        },
+        "buyerTaxId": {
+          "$ref": "#/$defs/TaxIdField"
+        },
+        "buyerAddress": {
+          "$ref": "#/$defs/TextField"
+        },
+        "number": {
+          "$ref": "#/$defs/TextField"
+        },
+        "issueDate": {
+          "$ref": "#/$defs/DateField"
+        },
+        "dueDate": {
+          "$ref": "#/$defs/DateField"
+        },
+        "poNumber": {
+          "$ref": "#/$defs/TextField"
+        },
+        "periodStart": {
+          "$ref": "#/$defs/DateField"
+        },
+        "periodEnd": {
+          "$ref": "#/$defs/DateField"
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencyField"
+        },
+        "subtotal": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "discount": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "taxRate": {
+          "$ref": "#/$defs/RateField"
+        },
+        "tax": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "serviceCharge": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "total": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "amountDue": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "bankAccount": {
+          "$ref": "#/$defs/BankAccountField"
+        }
+      }
+    },
+    "LineItems": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "type": "object",
+          "required": ["status", "rows", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/LineItem"
+              }
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "LineItem": {
+      "type": "object",
+      "required": ["description", "quantity", "unitPrice", "amount", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/TextField"
+        },
+        "quantity": {
+          "$ref": "#/$defs/QuantityField"
+        },
+        "unitPrice": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "amount": {
+          "$ref": "#/$defs/MoneyField"
+        },
+        "at": {
+          "$ref": "#/$defs/Locations"
+        }
+      }
+    },
+    "Missing": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "absent"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "unreadable"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "not-looked-for"
+            }
+          }
+        }
+      ]
+    },
+    "Invalid": {
+      "type": "object",
+      "required": ["status", "text", "value", "issue", "reason", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "read"
+        },
+        "text": {
+          "$ref": "#/$defs/Text"
+        },
+        "value": {
+          "type": "null"
+        },
+        "issue": {
+          "const": "invalid"
+        },
+        "reason": {
+          "$ref": "#/$defs/Text"
+        },
+        "at": {
+          "$ref": "#/$defs/Locations"
+        }
+      }
+    },
+    "Text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "Location": {
+      "type": "object",
+      "required": ["page", "box"],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "box": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "Locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Location"
+      }
+    },
+    "Money": {
+      "type": "object",
+      "required": ["minor", "currency"],
+      "additionalProperties": false,
+      "properties": {
+        "minor": {
+          "type": "integer",
+          "minimum": -999999999999999,
+          "maximum": 999999999999999
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencyCode"
+        }
+      }
+    },
+    "IsoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "TaxId": {
+      "type": "object",
+      "required": ["country", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "$ref": "#/$defs/Country"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9A-Z]{1,20}$"
+        }
+      }
+    },
+    "Quantity": {
+      "type": "object",
+      "required": ["milli"],
+      "additionalProperties": false,
+      "properties": {
+        "milli": {
+          "type": "integer",
+          "minimum": -999999999999,
+          "maximum": 999999999999
+        }
+      }
+    },
+    "Rate": {
+      "type": "object",
+      "required": ["basisPoints"],
+      "additionalProperties": false,
+      "properties": {
+        "basisPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    },
+    "BankAccount": {
+      "type": "object",
+      "required": ["scheme", "country", "number", "bankCode"],
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {
+          "enum": ["iban", "domestic"]
+        },
+        "country": {
+          "$ref": "#/$defs/Country"
+        },
+        "number": {
+          "type": "string",
+          "pattern": "^[0-9A-Z]{4,34}$"
+        },
+        "bankCode": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9A-Z]{1,11}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "TextField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/Text"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Text"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "TaxIdField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/TaxId"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TaxId"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "DateField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/IsoDate"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/IsoDate"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "CurrencyField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/CurrencyCode"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CurrencyCode"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "MoneyField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/Money"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Money"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "QuantityField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Quantity"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "RateField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/Rate"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Rate"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    },
+    "BankAccountField": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Missing"
+        },
+        {
+          "$ref": "#/$defs/Invalid"
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "$ref": "#/$defs/BankAccount"
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["status", "text", "value", "issue", "candidates", "at"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "read"
+            },
+            "text": {
+              "$ref": "#/$defs/Text"
+            },
+            "value": {
+              "type": "null"
+            },
+            "issue": {
+              "const": "ambiguous"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/BankAccount"
+              },
+              "minItems": 2
+            },
+            "at": {
+              "$ref": "#/$defs/Locations"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

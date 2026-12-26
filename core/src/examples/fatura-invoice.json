@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "example-fatura-invoice",
+  "source": "fatura",
+  "kind": "invoice",
+  "locale": null,
+  "country": null,
+  "currency": "USD",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Example-Gallegos",
+      "value": "example-gallegos",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.05, 0.4, 0.08]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GST: 12AB3456C7",
+      "value": {
+        "country": null,
+        "id": "12AB3456C7"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.09, 0.4, 0.11]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "100 Placeholder Avenue, Sampletown",
+      "value": "100 placeholder avenue, sampletown",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.05, 0.12, 0.4, 0.15]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Ashley Example",
+      "value": "ashley example",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.2, 0.95, 0.23]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "not-looked-for"
+    },
+    "buyerAddress": {
+      "status": "not-looked-for"
+    },
+    "number": {
+      "status": "read",
+      "text": "1Y5M9d-616",
+      "value": "1Y5M9D616",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.05, 0.95, 0.08]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "31-May-1999",
+      "value": "1999-05-31",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.09, 0.95, 0.11]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "03-Mar-2010",
+      "value": "2010-03-03",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.12, 0.95, 0.14]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "not-looked-for"
+    },
+    "periodStart": {
+      "status": "not-looked-for"
+    },
+    "periodEnd": {
+      "status": "not-looked-for"
+    },
+    "currency": {
+      "status": "read",
+      "text": "$",
+      "value": "USD",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.7, 0.65, 0.73]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "$168.57",
+      "value": {
+        "minor": 16857,
+        "currency": "USD"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.7, 0.95, 0.73]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "not-looked-for"
+    },
+    "tax": {
+      "status": "read",
+      "text": "$7.69",
+      "value": {
+        "minor": 769,
+        "currency": "USD"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.74, 0.95, 0.77]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "not-looked-for"
+    },
+    "total": {
+      "status": "read",
+      "text": "$176.26",
+      "value": {
+        "minor": 17626,
+        "currency": "USD"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.78, 0.95, 0.81]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "not-looked-for"
+    },
+    "bankAccount": {
+      "status": "not-looked-for"
+    }
+  },
+  "lineItems": {
+    "status": "not-looked-for"
+  }
+}

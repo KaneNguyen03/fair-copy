@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "example-cord-receipt",
+  "source": "cord",
+  "kind": "receipt",
+  "locale": "id-ID",
+  "country": "ID",
+  "currency": "IDR",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "not-looked-for"
+    },
+    "supplierTaxId": {
+      "status": "not-looked-for"
+    },
+    "supplierAddress": {
+      "status": "not-looked-for"
+    },
+    "buyerName": {
+      "status": "not-looked-for"
+    },
+    "buyerTaxId": {
+      "status": "not-looked-for"
+    },
+    "buyerAddress": {
+      "status": "not-looked-for"
+    },
+    "number": {
+      "status": "not-looked-for"
+    },
+    "issueDate": {
+      "status": "not-looked-for"
+    },
+    "dueDate": {
+      "status": "not-looked-for"
+    },
+    "poNumber": {
+      "status": "not-looked-for"
+    },
+    "periodStart": {
+      "status": "not-looked-for"
+    },
+    "periodEnd": {
+      "status": "not-looked-for"
+    },
+    "currency": {
+      "status": "not-looked-for"
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "70.000",
+      "value": {
+        "minor": 7000000,
+        "currency": "IDR"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.62, 0.9, 0.65]
+        }
+      ]
+    },
+    "discount": {
+      "status": "not-looked-for"
+    },
+    "taxRate": {
+      "status": "not-looked-for"
+    },
+    "tax": {
+      "status": "read",
+      "text": "7.350",
+      "value": {
+        "minor": 735000,
+        "currency": "IDR"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.7, 0.9, 0.73]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "read",
+      "text": "3.500",
+      "value": {
+        "minor": 350000,
+        "currency": "IDR"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.66, 0.9, 0.69]
+        }
+      ]
+    },
+    "total": {
+      "status": "read",
+      "text": "80.850",
+      "value": {
+        "minor": 8085000,
+        "currency": "IDR"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.75, 0.9, 0.79]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "not-looked-for"
+    },
+    "bankAccount": {
+      "status": "not-looked-for"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Nasi Goreng Contoh",
+          "value": "nasi goreng contoh",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.3, 0.9, 0.33]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.3, 0.9, 0.33]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "25.000",
+          "value": {
+            "minor": 2500000,
+            "currency": "IDR"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.3, 0.9, 0.33]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "50.000",
+          "value": {
+            "minor": 5000000,
+            "currency": "IDR"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.3, 0.9, 0.33]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.08, 0.3, 0.9, 0.33]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Es Teh Contoh",
+          "value": "es teh contoh",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.34, 0.9, 0.37]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "x2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.34, 0.9, 0.37]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "10.000",
+          "value": {
+            "minor": 1000000,
+            "currency": "IDR"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.34, 0.9, 0.37]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "20.000",
+          "value": {
+            "minor": 2000000,
+            "currency": "IDR"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.08, 0.34, 0.9, 0.37]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.08, 0.34, 0.9, 0.37]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [0.08, 0.3, 0.9, 0.37]
+      }
+    ]
+  }
+}
