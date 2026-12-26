@@ -26,4 +26,5 @@ def crop_png(png: bytes, box: tuple[int, int, int, int]) -> bytes:
 
 def size_of(png: bytes) -> tuple[int, int]:
     with Image.open(io.BytesIO(png)) as image:
-        return image.size
+        width, height = image.size
+    return int(width), int(height)

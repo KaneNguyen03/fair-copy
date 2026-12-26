@@ -8,3 +8,5 @@ __pycache__/
 data/fetched/
 data/unreviewed/
 batch/runs/
+.mypy_cache/
+data/generated/

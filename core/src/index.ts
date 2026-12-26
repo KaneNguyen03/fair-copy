@@ -5,3 +5,4 @@ export * from "./normalise.ts";
 export * from "./reference.ts";
 export * from "./rules.ts";
 export * from "./schema-check.ts";
+export * from "./fill.ts";
