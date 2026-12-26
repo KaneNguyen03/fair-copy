@@ -115,8 +115,9 @@ def receipts_of(root: Path, prefix: str) -> list[dict]:
 
 def fatura_runs(root: Path) -> list[dict]:
     runs = []
-    for folder in sorted(root.glob("fatura-run-*")):
+    for folder in sorted(root.glob("*fatura-run-*")):
         run = json.loads((folder / "fatura.json").read_text())
+        run["label"] = folder.name
         for name in ("runner", "install", "models-fetch", "fatura-fetch"):
             run[name] = json.loads((folder / f"{name}.json").read_text())
         runs.append(run)
@@ -149,8 +150,8 @@ def speed(runs: list[dict]) -> str:
             row.append(f"{mean(pages):.2f} ({min(pages):.2f} to {max(pages):.2f})")
         row.append(f"{max(step_minutes(run, key) for run in runs):.2f}")
         rows.append(row)
-    header = ["Step", *(f"Run {n}: mean (pages)" for n in range(1, len(runs) + 1))]
-    return table([*header, "Slower run"], rows)
+    header = ["Step", *(f"`{run['label']}`: mean (pages)" for run in runs)]
+    return table([*header, "Slowest"], rows)
 
 
 def once(runs: list[dict]) -> str:
@@ -184,6 +185,24 @@ def once(runs: list[dict]) -> str:
     ]
     header = ["Seconds", *(f"Run {n}" for n in range(1, len(runs) + 1))]
     return table(header, [*rows, cached])
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def cold_fetch(root: Path) -> str:
+    rows = [
+        [
+            f"`{folder.name}`",
+            read_json(folder / "runner.json")["cpu"],
+            f"{read_json(folder / 'models-fetch.json')['seconds']:.1f}",
+            f"{read_json(folder / 'install.json')['install_seconds']:.1f}",
+        ]
+        for folder in sorted((root / "cold-fetch").glob("*"))
+    ]
+    header = ["Run, empty cache", "CPU", "Fetch 38 model files, s", "Install A, s"]
+    return table(header, rows)
 
 
 def first_token_per_page(runs: list[dict]) -> str:
@@ -254,6 +273,8 @@ def sections(root: Path) -> dict[str, str]:
     found = {
         "speed": speed(runs),
         "once": once(runs),
+        "speed-extra": speed(fatura_runs(root / "extra")),
+        "cold-fetch": cold_fetch(root),
         "first-token": first_token_per_page(runs),
         "budget": budget(runs, setup_minutes(runs), receipts_of(root, "cord-dev")),
     }
