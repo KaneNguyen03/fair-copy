@@ -64,7 +64,16 @@ The property tests found one real fault while they were written: `formatAmount` 
 
 Four reviews of `de91136` (engineering, the papers' texts, honest documents, the next entries' readers), and the coordinator's correction that moved some Notes to written limits. Run on 26 December 2026 (UTC) under the same tools, each command under `nice -n 10`, on a machine shared with other jobs.
 
-GATES
+| Command                | Exit | Result                                                                                        |
+| ---------------------- | ---- | --------------------------------------------------------------------------------------------- |
+| `npm run lint`         | 0    | both ESLint passes, Prettier, Ruff, the comment twin and the privacy gate clean               |
+| `npm run typecheck`    | 0    | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`                               |
+| `npm test`             | 0    | Vitest `Test Files 9 passed (9)`, `Tests 554 passed (554)`; pytest `279 passed`               |
+| `npm run build`        | 0    | the placeholder site builds                                                                   |
+| `npm run schema:types` | 0    | rewrites `core/src/document.generated.ts` with no change                                      |
+| examples               | 0    | rebuilt with `readField` by a script outside the repository: no schema error and no flag each |
+
+These ran after `main` (`4dc2d0d`, the design) was merged in. A clean run of `core/src/normalise.test.ts` alone took 67 s on the loaded machine, 12 s of it on the processor.
 
 The new tests: `core/src/papers.test.ts` (273 texts as papers print them, each with its locale, currency, the reading a clerk expects and the source of its form, mostly the reviewers' own texts, and 15 refused forms that `docs/schema.md` names as limits); in `core/src/rules.test.ts` 17 honest documents, each passing and each beside one planted fault that is flagged, a key-sorted copy of every example, the `location` rule and a flag that names only read fields; in `core/src/normalise.test.ts` the document's separators, the discount and unit-price readers, prototype keys, 100,000-character texts within a second for each parser, and properties that every reading of 10,000 strings of up to 300 pieces fits its schema definition and that an amount reads the same in every locale and with any separators; in `core/src/schema.test.ts` the forms the checker does not read, prototype keys, an inherited required key, a hole in a list, the per-source not-looked-for lists and captions in the examples' texts; `batch/tests/test_reference.py` reads the shared table from Python.
 
@@ -72,45 +81,45 @@ The new tests: `core/src/papers.test.ts` (273 texts as papers print them, each w
 
 Each fault was planted by a script outside the repository, the named test files were run, and the file was restored; `git status` showed only the intended changes afterwards.
 
-| Point | Planted fault | Result |
-| --- | --- | --- |
-| papers-1 | a discount keeps its printed sign | papers.test.ts: 16 failed, 275 passed (291) · rules.test.ts: 2 failed, 32 passed (34) |
-| papers-2 | three zeros after a second separator read as decimals | papers.test.ts: 8 failed, 283 passed (291) |
-| papers-3 | a first group starting with 0 read as a thousands group | papers.test.ts: 13 failed, 278 passed (291) |
-| papers-4 | a unit price groups three digits in every currency | papers.test.ts: 7 failed, 284 passed (291) · normalise.test.ts: 3 failed, 68 passed (71) |
-| papers-5 | a text saying IBAN with none fitting falls through to digit runs | papers.test.ts: 2 failed, 289 passed (291) |
-| papers-6 | no clock time removed from a date | papers.test.ts: 8 failed, 283 passed (291) |
-| papers-7 | a tax number taken after the last colon only | papers.test.ts: 3 failed, 288 passed (291) |
-| papers-8 | the document's separators ignored | normalise.test.ts: 3 failed, 68 passed (71) · rules.test.ts: 1 failed, 33 passed (34) |
-| papers-9 | a currency sign between two numbers joins them | papers.test.ts: 4 failed, 285 passed (289) |
-| papers-10 | no leading `@`, `=` or `*` removed | papers.test.ts: 6 failed, 283 passed (289) |
-| papers-12 | a rate with at most two decimals | papers.test.ts: 7 failed, 282 passed (289) |
-| papers-14 | a sort code looked for in every country | papers.test.ts: 3 failed, 286 passed (289) |
-| papers-15 | Ð not read as Đ | papers.test.ts: 4 failed, 285 passed (289) |
-| honest-6 | KCT and exempt not read | papers.test.ts: 2 failed, 287 passed (289) · rules.test.ts: 1 failed, 33 passed (34) |
-| honest-13 | a Vietnamese number with a misplaced hyphen accepted | papers.test.ts: 4 failed, 285 passed (289) · rules.test.ts: 1 failed, 33 passed (34) |
-| readers-3 | values compared as JSON text | rules.test.ts: 1 failed, 33 passed (34) |
-| readers-15 | the `location` rule finds nothing | rules.test.ts: 2 failed, 32 passed (34) |
-| honest-4 | no tax-included identity in `total-arithmetic` | rules.test.ts: 2 failed, 32 passed (34) |
-| honest-5 | line rates ignored | rules.test.ts: 2 failed, 32 passed (34) |
-| honest-8 | `rounding` left out of the total | rules.test.ts: 1 failed, 33 passed (34) |
-| honest-9 | a line's discount ignored | rules.test.ts: 2 failed, 32 passed (34) |
-| honest-7 | `lines-sum` silent without a subtotal | rules.test.ts: 1 failed, 33 passed (34) |
-| honest-10 | no allowance for a quantity's printed decimals | rules.test.ts: 1 failed, 33 passed (34) |
-| honest-15 | Vietnam's 8% allowed on any date | rules.test.ts: 1 failed, 33 passed (34) |
-| honest-17 | absent fields named in a flag | rules.test.ts: 1 failed, 33 passed (34) |
-| E-S1 | `key in record` in the checker | schema.test.ts: 7 failed, 28 passed (35) |
-| E-S2 | `record[key]` in `ownValue` | normalise.test.ts: 6 failed, 65 passed (71) |
-| E-S3 | no length limit | normalise.test.ts: 12 failed, 59 passed (71) |
-| E-N1 | `schemaFormProblems` finds nothing | schema.test.ts: 8 failed, 27 passed (35) |
-| E-N1 | holes in a list skipped | schema.test.ts: 1 failed, 34 passed (35) |
-| E-N3 | a quantity of half a thousandth | normalise.test.ts: 8 failed, 63 passed (71) |
-| E-N3 | amounts allowed one decimal more than their currency | normalise.test.ts: 5 failed, 66 passed (71) |
-| E-N3 | the first reading taken when nothing decides | normalise.test.ts: 2 failed, 69 passed (71) |
-| E-N3 | no Vietnamese check digit ever found | rules.test.ts: 8 failed, 26 passed (34) |
-| readers-1 | CORD's table marked not-looked-for again | schema.test.ts: 2 failed, 33 passed (35) |
-| readers-8 | "MST: " put back in front of a tax number | schema.test.ts: 1 failed, 34 passed (35) |
-| E-N5 | the start of Vietnam's second window moved | pytest: 1 failed, 2 passed in 0.04s · rules.test.ts: 1 failed, 33 passed (34) |
+| Point      | Planted fault                                                    | Result                                                                                   |
+| ---------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| papers-1   | a discount keeps its printed sign                                | papers.test.ts: 16 failed, 275 passed (291) · rules.test.ts: 2 failed, 32 passed (34)    |
+| papers-2   | three zeros after a second separator read as decimals            | papers.test.ts: 8 failed, 283 passed (291)                                               |
+| papers-3   | a first group starting with 0 read as a thousands group          | papers.test.ts: 13 failed, 278 passed (291)                                              |
+| papers-4   | a unit price groups three digits in every currency               | papers.test.ts: 7 failed, 284 passed (291) · normalise.test.ts: 3 failed, 68 passed (71) |
+| papers-5   | a text saying IBAN with none fitting falls through to digit runs | papers.test.ts: 2 failed, 289 passed (291)                                               |
+| papers-6   | no clock time removed from a date                                | papers.test.ts: 8 failed, 283 passed (291)                                               |
+| papers-7   | a tax number taken after the last colon only                     | papers.test.ts: 3 failed, 288 passed (291)                                               |
+| papers-8   | the document's separators ignored                                | normalise.test.ts: 3 failed, 68 passed (71) · rules.test.ts: 1 failed, 33 passed (34)    |
+| papers-9   | a currency sign between two numbers joins them                   | papers.test.ts: 4 failed, 285 passed (289)                                               |
+| papers-10  | no leading `@`, `=` or `*` removed                               | papers.test.ts: 6 failed, 283 passed (289)                                               |
+| papers-12  | a rate with at most two decimals                                 | papers.test.ts: 7 failed, 282 passed (289)                                               |
+| papers-14  | a sort code looked for in every country                          | papers.test.ts: 3 failed, 286 passed (289)                                               |
+| papers-15  | Ð not read as Đ                                                  | papers.test.ts: 4 failed, 285 passed (289)                                               |
+| honest-6   | KCT and exempt not read                                          | papers.test.ts: 2 failed, 287 passed (289) · rules.test.ts: 1 failed, 33 passed (34)     |
+| honest-13  | a Vietnamese number with a misplaced hyphen accepted             | papers.test.ts: 4 failed, 285 passed (289) · rules.test.ts: 1 failed, 33 passed (34)     |
+| readers-3  | values compared as JSON text                                     | rules.test.ts: 1 failed, 33 passed (34)                                                  |
+| readers-15 | the `location` rule finds nothing                                | rules.test.ts: 2 failed, 32 passed (34)                                                  |
+| honest-4   | no tax-included identity in `total-arithmetic`                   | rules.test.ts: 2 failed, 32 passed (34)                                                  |
+| honest-5   | line rates ignored                                               | rules.test.ts: 2 failed, 32 passed (34)                                                  |
+| honest-8   | `rounding` left out of the total                                 | rules.test.ts: 1 failed, 33 passed (34)                                                  |
+| honest-9   | a line's discount ignored                                        | rules.test.ts: 2 failed, 32 passed (34)                                                  |
+| honest-7   | `lines-sum` silent without a subtotal                            | rules.test.ts: 1 failed, 33 passed (34)                                                  |
+| honest-10  | no allowance for a quantity's printed decimals                   | rules.test.ts: 1 failed, 33 passed (34)                                                  |
+| honest-15  | Vietnam's 8% allowed on any date                                 | rules.test.ts: 1 failed, 33 passed (34)                                                  |
+| honest-17  | absent fields named in a flag                                    | rules.test.ts: 1 failed, 33 passed (34)                                                  |
+| E-S1       | `key in record` in the checker                                   | schema.test.ts: 7 failed, 28 passed (35)                                                 |
+| E-S2       | `record[key]` in `ownValue`                                      | normalise.test.ts: 6 failed, 65 passed (71)                                              |
+| E-S3       | no length limit                                                  | normalise.test.ts: 12 failed, 59 passed (71)                                             |
+| E-N1       | `schemaFormProblems` finds nothing                               | schema.test.ts: 8 failed, 27 passed (35)                                                 |
+| E-N1       | holes in a list skipped                                          | schema.test.ts: 1 failed, 34 passed (35)                                                 |
+| E-N3       | a quantity of half a thousandth                                  | normalise.test.ts: 8 failed, 63 passed (71)                                              |
+| E-N3       | amounts allowed one decimal more than their currency             | normalise.test.ts: 5 failed, 66 passed (71)                                              |
+| E-N3       | the first reading taken when nothing decides                     | normalise.test.ts: 2 failed, 69 passed (71)                                              |
+| E-N3       | no Vietnamese check digit ever found                             | rules.test.ts: 8 failed, 26 passed (34)                                                  |
+| readers-1  | CORD's table marked not-looked-for again                         | schema.test.ts: 2 failed, 33 passed (35)                                                 |
+| readers-8  | "MST: " put back in front of a tax number                        | schema.test.ts: 1 failed, 34 passed (35)                                                 |
+| E-N5       | the start of Vietnam's second window moved                       | pytest: 1 failed, 2 passed in 0.04s · rules.test.ts: 1 failed, 33 passed (34)            |
 
 The first seven ran before the correction moved rows out of the papers table, hence 291 tests there. The bounded loop now fails in seconds instead of running until CI's job timeout.
 
