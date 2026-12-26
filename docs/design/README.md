@@ -1,6 +1,6 @@
 # Design
 
-Plan entry 3: the design brief, the tokens, five static mock-ups on six invented documents, and their screenshots. Kane looks at the screenshots and approves or redirects before entries 18 to 20 build any screen.
+Plan entry 3: the design brief, the tokens, five static mock-ups on six invented documents, and their screenshots. Kane looks at the screenshots and approves or redirects before entries 18 to 20 build any screen. He approved the look on 26 December 2026, in his words “Duyệt, gộp khi review đạt” (approved; merge once the review passes).
 
 | File                                                               | What it holds                                                                                                                                                                  |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

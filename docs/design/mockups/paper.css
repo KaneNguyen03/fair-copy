@@ -512,15 +512,16 @@
 }
 
 .receipt .item td {
-  padding-top: var(--space-1);
+  padding-top: var(--space-2);
 }
 
 .receipt .sub td {
+  padding-top: var(--space-0-5);
   color: var(--doc-ink-soft);
 }
 
 .receipt .grand td {
-  padding-top: var(--space-1);
+  padding-block: var(--space-1);
   font-size: var(--doc-size-body);
   font-weight: 700;
 }
@@ -643,8 +644,9 @@
 
 .box {
   position: relative;
+  margin-left: var(--space-1);
   outline: var(--stroke-mark) dashed var(--on-sheet-flag);
-  outline-offset: var(--space-0-5);
+  outline-offset: var(--space-px);
 }
 
 .box[data-n]::before {
@@ -652,13 +654,13 @@
   top: 50%;
   left: calc(100% + var(--space-1-5));
   translate: 0 -50%;
-  padding: 0 var(--space-1);
+  padding: 0 var(--space-0-5);
   content: attr(data-n);
   font-family: var(--font-figures);
-  font-size: var(--text-2xs);
+  font-size: var(--doc-size-label);
   font-weight: var(--weight-figure-strong);
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.1;
   color: var(--on-sheet-flag);
   background: var(--doc-paper);
   border: var(--stroke-hair) solid var(--on-sheet-flag);
@@ -684,7 +686,6 @@
 
 .box-current {
   outline-style: solid;
-  outline-width: var(--stroke-stamp);
 }
 
 .box-current[data-n]::before {

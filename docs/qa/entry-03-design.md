@@ -103,6 +103,19 @@ Taken with `uv run python tools/design_screenshots.py --browser <path>`: Playwri
 
 Size added: fonts 495,338 bytes, mock-ups 443,337 bytes, screenshots 10,985,069 bytes (phone shots at twice the density, full page).
 
+## Review round 1: Kane's approval and two faults in case 4
+
+Kane approved the look on 26 December 2026, in his words "Duyệt, gộp khi review đạt" (approved; merge once the review passes); `docs/design/README.md` records it. The coordinator then named two faults in the Vietnamese receipt of `cases.html`, case 4, both seen in the screenshots before fixing:
+
+1. **The total was accepted, yet boxed as a field in doubt.** The card said Auto-accepted in green; the box on the receipt was the solid red box of the current field in doubt, with an ink label. It is now the thin green box of a field read without doubt, with a green label, as the card and the queue row say.
+2. **The label "2" covered the unit price** of the first line, so "1,35 x 245.000" could not be read. The quantity box keeps its thin green outline and loses its label: no card on the page carries a number 2 for it, and boxes read without doubt carry no number elsewhere either.
+
+Every box, card and stamp of one field was then compared on every page. One more contradiction: case 3's card is field 1, but no box on its document carried a 1. The invoice number of the photographed copy is now boxed as the current field in doubt, labelled 1.
+
+A throwaway geometry probe, run in the same headless Chromium on `review.html` and `cases.html` at 390 and 1,280 px, measured every box's outline and label against every printed word of the drawn documents (with photo tilt and pitch switched off while measuring). Before the fix it found, besides the label over the unit price: the labels of the freight invoice's account number and of the duplicate's number covering the line above, and box outlines touching "Account no.:", "Số:" and the receipt lines next to their boxes. The fix is in `paper.css` and `document-tokens.css`: a label is sized to its document's text (`--doc-size-label`, 0.85 em, line height 1.1) instead of a fixed interface size; outlines sit 1 px off the text instead of 2; the current field's outline is 2 px instead of 3; a box keeps 4 px from the word before it; the receipt keeps 2 px between an item's name and its figures and 4 px around the total. After the fix the probe finds nothing on either page at either width: 11 boxes on the review, 6 on the hard cases.
+
+Renewed by their scripts: `check_mockups.py` (36 drawn documents, 275 lines, 24 queue totals, no problem); `contrast.py` (the 25 pairs unchanged, so `docs/design/contrast.md` stands); all eleven screenshots and `tools/allowed_media.json` by `design_screenshots.py`. The scorecard and test-set screenshots came out byte for byte the same; the seven others changed and were each looked at again, with close-ups of the receipt at both widths and of the duplicate's number.
+
 ## Departures from the brief and the plan
 
 - **Eleven screenshots, not the plan's eight.** The brief asks for each mock-up at 390 and 1,280 px plus the review in dark; the hard cases got a fifth mock-up "beside" the review, so 5 × 2 + 1.
