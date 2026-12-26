@@ -148,3 +148,19 @@ Eleven pages, at full size or four to a sheet: seeds 1, 9, 15, 31 and 45 (one li
 | `npm test`, three times in a row | 0, 0, 0 | Vitest 670 passed and pytest 417 passed each time; 123 s, 129 s and 87 s at load averages of 12.7, 12.2 and 11.1                                                                                                               |
 
 CI rebuilds the three new samples on GitHub's x86-64 runner; the run is named in the pull request.
+
+## Round 3: the timing guards of entry 4
+
+The two timing tests of the length guard in `core/src/normalise.test.ts` measured the wall clock, which a load near 17 on this two-core machine stretched past one second. Both now measure the processor time of the test's process (`process.cpuUsage`, user and system) around the parser calls, with the same bounds: 1,000 ms for the 100,000-character texts and 500 ms for the worst shapes at the limit. `core` has no Node types, so the test declares the one call it uses.
+
+| Measured outside Vitest, at a load average near 11.5                                   | Processor time | Wall clock  |
+| -------------------------------------------------------------------------------------- | -------------- | ----------- |
+| Every parser, the ten shapes of 100,000 characters                                     | 9 to 28 ms     | 20 to 43 ms |
+| Every parser, the ten shapes at the limit                                              | 0.3 to 10.6 ms | 0 to 18 ms  |
+| The slowest guarded text, "1234567 " and 1,992 commas, with today's `parseBankAccount` | 4.8 ms         |             |
+| The same text with `b1c9f43`'s `bankNamed`                                             | 5,075 ms       |             |
+| `parseBankAccount`'s ten shapes at the limit with `b1c9f43`'s `bankNamed`              | 10,128 ms      | 39,740 ms   |
+
+With `b1c9f43`'s `bankNamed` planted back in `core/src/normalise.ts`, the row at the limit fails: `expected 10287.196 to be less than 500`, after 48,805 ms on the wall clock; the file was restored. The 100,000-character rows stay green under that plant, because the length is refused before any pattern runs.
+
+`npm test` three times in a row, all exit 0 with Vitest 670 passed and pytest 417 passed: 113 s at a load average of 11.8, 158 s with the load rising from 11.7 to 19.6, and 106 s with the load falling from 19.6 to 10.9.

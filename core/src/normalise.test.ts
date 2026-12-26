@@ -452,29 +452,36 @@ const worstShapes = (length: number): string[] => [
   `1234567 ${", ".repeat(length / 2 - 4)}`,
 ];
 
+declare const process: { cpuUsage: () => { user: number; system: number } };
+
+const processorMilliseconds = (): number => {
+  const { user, system } = process.cpuUsage();
+  return (user + system) / 1_000;
+};
+
 describe("every parser refuses a text longer than the schema's own limit, and never backtracks", () => {
   it.each(parsers)(
-    "%s refuses 100,000 characters as invalid within a second",
+    "%s refuses 100,000 characters as invalid within a second of processor time",
     (_, parse) => {
-      const started = Date.now();
+      const started = processorMilliseconds();
       for (const text of worstShapes(100_000)) {
         expect(parse(text)).toEqual({
           kind: "invalid",
           reason: `is longer than ${textLimit} characters`,
         });
       }
-      expect(Date.now() - started).toBeLessThan(1_000);
+      expect(processorMilliseconds() - started).toBeLessThan(1_000);
     },
   );
 
   it.each(parsers)(
-    "%s reads the worst shapes at the limit within half a second",
+    "%s reads the worst shapes at the limit within half a second of processor time",
     (_, parse) => {
-      const started = Date.now();
+      const started = processorMilliseconds();
       for (const text of worstShapes(textLimit)) {
         parse(text);
       }
-      expect(Date.now() - started).toBeLessThan(500);
+      expect(processorMilliseconds() - started).toBeLessThan(500);
     },
   );
 });
