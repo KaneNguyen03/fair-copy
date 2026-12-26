@@ -5,6 +5,7 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-01-scaffold.md](entry-01-scaffold.md): plan entry 1, the scaffold and CI.
 - [entry-02-spike.md](entry-02-spike.md): plan entry 2, the commands, gates and privacy checks of the spike.
 - [entry-03-design.md](entry-03-design.md): plan entry 3, the design brief and mock-ups: the checks, the planted faults and every screenshot looked at.
+- [entry-04-schema.md](entry-04-schema.md): plan entry 4, the schema, the normalisers and the validators.
 - [spike-1.md](spike-1.md): plan entry 2, the spike's pass lines, rules, results and verdict; its tables come from `spike-1/results/`.
 
 `privacy-signoff.md` does not exist yet. Kane creates it at Gate P, listing each real-document image he signs off (`AGENTS.md` rule 6). `tools/privacy_gate.py` reads it: each signed-off file is one table row holding the file's path in backticks and its SHA-256 in lower-case hex, so a file whose bytes change after the sign-off is refused again.

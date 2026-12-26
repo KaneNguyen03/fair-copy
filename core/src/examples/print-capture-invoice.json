@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "example-print-capture-invoice",
+  "source": "print-capture",
+  "kind": "invoice",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 2,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Example Stationers Ltd",
+      "value": "example stationers ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.06, 0.05, 0.5, 0.08]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GB 456 7812 17",
+      "value": {
+        "country": "GB",
+        "id": "456781217"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.06, 0.09, 0.5, 0.11]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "1 Sample Street, Exampleton EX1 2AB",
+      "value": "1 sample street, exampleton ex1 2ab",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.06, 0.12, 0.5, 0.15]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Demo Trading Co.",
+      "value": "demo trading co.",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.2, 0.94, 0.23]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "absent"
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "2 Model Road, Testbury TB3 4CD",
+      "value": "2 model road, testbury tb3 4cd",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.55, 0.24, 0.94, 0.27]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "INV-2026/0042",
+      "value": "INV20260042",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.05, 0.94, 0.08]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "15/04/2026",
+      "value": "2026-04-15",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.09, 0.94, 0.11]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "15 May 2026",
+      "value": "2026-05-15",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.12, 0.94, 0.14]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "7781",
+      "value": "7781",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.6, 0.15, 0.94, 0.17]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 2,
+          "box": [0.7, 0.5, 0.8, 0.52]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£1,250.00",
+      "value": {
+        "minor": 125000,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 2,
+          "box": [0.6, 0.5, 0.94, 0.53]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "value": {
+        "milliPercent": 20000
+      },
+      "at": [
+        {
+          "page": 2,
+          "box": [0.4, 0.54, 0.58, 0.57]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "£250.00",
+      "value": {
+        "minor": 25000,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 2,
+          "box": [0.6, 0.54, 0.94, 0.57]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£1,500.00",
+      "value": {
+        "minor": 150000,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 2,
+          "box": [0.6, 0.58, 0.94, 0.61]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "read",
+      "text": "GB32 EXMP 4040 0612 3456 78",
+      "value": {
+        "scheme": "iban",
+        "country": "GB",
+        "number": "GB32EXMP40400612345678",
+        "bankCode": null,
+        "bankName": null
+      },
+      "at": [
+        {
+          "page": 2,
+          "box": [0.06, 0.8, 0.6, 0.83]
+        }
+      ]
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "A4 paper, 80 gsm, box of 5 reams",
+          "value": "a4 paper, 80 gsm, box of 5 reams",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.4, 0.94, 0.43]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "10",
+          "value": {
+            "milli": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.4, 0.94, 0.43]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£45.00",
+          "value": {
+            "micro": 45000000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.4, 0.94, 0.43]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£450.00",
+          "value": {
+            "minor": 45000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.4, 0.94, 0.43]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.06, 0.4, 0.94, 0.43]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Archive boxes, pack of 20",
+          "value": "archive boxes, pack of 20",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.92, 0.94, 0.96]
+            },
+            {
+              "page": 2,
+              "box": [0.06, 0.08, 0.94, 0.11]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.92, 0.94, 0.96]
+            },
+            {
+              "page": 2,
+              "box": [0.06, 0.08, 0.94, 0.11]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£200.00",
+          "value": {
+            "micro": 200000000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.92, 0.94, 0.96]
+            },
+            {
+              "page": 2,
+              "box": [0.06, 0.08, 0.94, 0.11]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£800.00",
+          "value": {
+            "minor": 80000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.06, 0.92, 0.94, 0.96]
+            },
+            {
+              "page": 2,
+              "box": [0.06, 0.08, 0.94, 0.11]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.06, 0.92, 0.94, 0.96]
+          },
+          {
+            "page": 2,
+            "box": [0.06, 0.08, 0.94, 0.11]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [0.06, 0.4, 0.94, 0.96]
+      },
+      {
+        "page": 2,
+        "box": [0.06, 0.08, 0.94, 0.11]
+      }
+    ]
+  }
+}

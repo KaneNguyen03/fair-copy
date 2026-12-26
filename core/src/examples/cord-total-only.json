@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "example-cord-total-only",
+  "source": "cord",
+  "kind": "receipt",
+  "locale": "id-ID",
+  "country": "ID",
+  "currency": "IDR",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "not-looked-for"
+    },
+    "supplierTaxId": {
+      "status": "not-looked-for"
+    },
+    "supplierAddress": {
+      "status": "not-looked-for"
+    },
+    "buyerName": {
+      "status": "not-looked-for"
+    },
+    "buyerTaxId": {
+      "status": "not-looked-for"
+    },
+    "buyerAddress": {
+      "status": "not-looked-for"
+    },
+    "series": {
+      "status": "not-looked-for"
+    },
+    "number": {
+      "status": "not-looked-for"
+    },
+    "issueDate": {
+      "status": "not-looked-for"
+    },
+    "dueDate": {
+      "status": "not-looked-for"
+    },
+    "poNumber": {
+      "status": "not-looked-for"
+    },
+    "periodStart": {
+      "status": "not-looked-for"
+    },
+    "periodEnd": {
+      "status": "not-looked-for"
+    },
+    "currency": {
+      "status": "not-looked-for"
+    },
+    "subtotal": {
+      "status": "absent"
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "not-looked-for"
+    },
+    "tax": {
+      "status": "absent"
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "Rp 45.500",
+      "value": {
+        "minor": 4550000,
+        "currency": "IDR"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.5, 0.7, 0.92, 0.74]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "not-looked-for"
+    },
+    "bankAccount": {
+      "status": "not-looked-for"
+    }
+  },
+  "lineItems": {
+    "status": "absent"
+  }
+}
