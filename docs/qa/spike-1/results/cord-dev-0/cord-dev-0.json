@@ -553,7 +553,7 @@
       "fields": {
         "total": {
           "truth": [6200000],
-          "a": 1200000950600,
+          "a": null,
           "b": 6200000,
           "a_right": false,
           "b_right": true,
@@ -561,7 +561,8 @@
           "b_min_prob": 0.9985030888966471,
           "a_rule": "largest-amount",
           "a_tests": ["rule"],
-          "b_tests": []
+          "b_tests": [],
+          "withheld": ["a"]
         },
         "subtotal": {
           "truth": [5636400],

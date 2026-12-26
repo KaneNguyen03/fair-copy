@@ -47,7 +47,12 @@ def quality(receipts: list[dict]) -> str:
             right = sum(r["fields"][field][f"{extractor}_right"] for r in receipts)
             low, high = wilson(right, len(receipts))
             row += [f"{right} of {len(receipts)}", f"{low:.0%} to {high:.0%}"]
-        labelled = [r for r in receipts if r["fields"][field]["truth"] is not None]
+        labelled = [
+            r
+            for r in receipts
+            if r["fields"][field]["truth"] is not None
+            or "truth" in r["fields"][field].get("withheld", [])
+        ]
         for extractor in ("a", "b"):
             right = sum(r["fields"][field][f"{extractor}_right"] for r in labelled)
             row.append(f"{right} of {len(labelled)}")
@@ -73,13 +78,18 @@ def misses(receipts: list[dict]) -> str:
                 if entry[f"{extractor}_right"]:
                     continue
                 tests = entry[f"{extractor}_tests"]
+                withheld = entry.get("withheld", [])
                 rows.append(
                     [
                         f"`{receipt['id']}`",
                         field,
                         extractor.upper(),
-                        truth_text(entry["truth"]),
-                        rupiah(entry[extractor]),
+                        "withheld"
+                        if "truth" in withheld
+                        else truth_text(entry["truth"]),
+                        "withheld"
+                        if extractor in withheld
+                        else rupiah(entry[extractor]),
                         "; ".join(described(test) for test in tests)
                         or "none of the tests",
                     ]

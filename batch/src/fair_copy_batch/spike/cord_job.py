@@ -17,7 +17,7 @@ from fair_copy_batch.spike.rules import (
     keyword_amounts,
     read_receipt,
 )
-from fair_copy_batch.spike.sanitize import refusals
+from fair_copy_batch.spike.sanitize import refusals, withhold
 from fair_copy_batch.spike.scoring import is_right, miss_tests
 from fair_copy_batch.spike.selection import RECEIPTS, first_by_hash
 
@@ -126,6 +126,7 @@ def main(arguments: list[str]) -> int:
                     field, "b", truth[field], predictions, read, near, label, adds_up
                 ),
             }
+            withhold(fields[field])
         records.append(
             {
                 "id": receipt_id,

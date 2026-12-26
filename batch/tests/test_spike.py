@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 
 import pytest
+from fair_copy_batch.spike import sanitize
 from fair_copy_batch.spike.amounts import amounts_in, parse_amount
 from fair_copy_batch.spike.cord import label_adds_up, labelled_amounts, truth_of
 from fair_copy_batch.spike.crops import crop_boxes
@@ -257,6 +258,33 @@ def test_sanitizer_refuses_free_text_and_unknown_keys() -> None:
     assert refusals(
         {"a_tests": ["wrong-row:total.cashprice", "wrong-row:menu.nm"]}
     ) == ["$.a_tests[1]: free text"]
+
+
+def test_sanitizer_refuses_an_amount_of_100_million_rupiah_or_more() -> None:
+    limit = 100_000_000 * 100
+    assert refusals({"fields": {"total": {"a": limit - 1, "truth": [1]}}}) == []
+    assert refusals({"fields": {"total": {"a": limit}}}) == [
+        "$.fields.total.a: implausible amount"
+    ]
+    assert refusals({"b": limit * 1000}) == ["$.b: implausible amount"]
+    assert refusals({"truth": [100, limit]}) == ["$.truth: implausible amount"]
+
+
+def test_the_job_withholds_an_implausible_amount_and_keeps_it_wrong() -> None:
+    entry = {"truth": [5_500_000], "a": 10**12, "b": 5_500_000, "a_right": False}
+    sanitize.withhold(entry)
+    assert entry == {
+        "truth": [5_500_000],
+        "a": None,
+        "b": 5_500_000,
+        "a_right": False,
+        "withheld": ["a"],
+    }
+    assert refusals(entry) == []
+    truth_only = {"truth": [10**10], "a": None, "b": None}
+    sanitize.withhold(truth_only)
+    assert truth_only["truth"] is None
+    assert truth_only["withheld"] == ["truth"]
 
 
 def test_failure_summary_withholds_messages_it_does_not_own() -> None:

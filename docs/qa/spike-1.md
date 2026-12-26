@@ -107,13 +107,13 @@ The runs of a public repository are public. For a CORD receipt, only its id, the
 
 ### Freeze before the dev receipts
 
-Version 2 of A's rules (`batch/src/fair_copy_batch/spike/rules.py`, `RULES_VERSION = 2`) and of B's prompt and schema (`prompts.py`, `PROMPT_VERSION = 2`) are frozen by the commit that adds this section. Both were written from the 20 train receipts only: version 1 ran in run 51863937951 and version 2 in run 51865544877. No dev receipt had been fetched by any run before this commit. The dev run starts from it.
+Version 2 of A's rules (`batch/src/fair_copy_batch/spike/rules.py`, `RULES_VERSION = 2`) and of B's prompt and schema (`prompts.py`, `PROMPT_VERSION = 2`) are frozen by commit [`19fbd8d`](https://github.com/KaneNguyen03/fair-copy/pull/2/commits/19fbd8d900faf5f8b95907532fa60988695a8d9e), which adds this section. Both were written from the 20 train receipts only: version 1 ran in run 51863937951 and version 2 in run 51865544877. No dev receipt had been fetched by any run before this commit. The dev run starts from it. The pre-registration above was committed alone in [`ef49379`](https://github.com/KaneNguyen03/fair-copy/pull/2/commits/ef49379750111966b94dfb23f37288cfdb7c0b9b), before any spike code or run. Both commits are linked through pull request #2, because the pull request is squashed at the merge and its own commits do not reach `main`.
 
-Every table below is printed by `uv run python -m fair_copy_batch.spike.report` (with `PYTHONPATH=batch/src`) from the files in `docs/qa/spike-1/results/`, with no model, and `batch/tests/test_spike_report.py` fails when a table here differs from what it prints. Minutes are minutes of wall time.
+Every table below is printed by `uv run python -m fair_copy_batch.spike.report` (with `PYTHONPATH=batch/src`) from the files in `docs/qa/spike-1/results/`, with no model, and `batch/tests/test_spike_report.py` fails when one of them differs from what it prints. Two tables are the exception: the verdict table and the runs table are written by hand, from the same files and from the Actions API, and the test does not check them. Minutes are minutes of wall time.
 
 ### Verdict
 
-Both extractors work on GitHub's free runner and pass every line of the plan. A installs from the lock in 3 to 4 seconds, once PaddlePaddle is pinned to 3.2.2 (3.3 crashes in its CPU fast path), and needs at most 0.02 minutes a page for OCR and 0.09 for tables, against a line of 0.5. B loads in 2 seconds and needs 0.35 to 0.55 minutes for a FATURA page and 0.69 minutes for a CORD receipt on average, 1.33 at most, against a line of 3; crops are not faster on pages this small. On the 20 dev receipts B gets the total right on 20 (Wilson 95%: 84% to 100%) and A on 18 (70% to 97%), so the better path clears the line of 16, and no exit of the plan applies. B's misses are a subtotal it copies from the total when the receipt prints none, a tax and a service row it swaps, and an item price or a discount taken as service; A's are keyword lines its rules do not find, one digit the OCR dropped, and a fallback that took a long number for the total. For the budget: at the slowest receipt measured, a full pass of B over 660 pages takes about 15 runner-hours and a pass of A about 1, both well inside the plan's 40. The plan goes on to entry 3 with both extractors, and with whole pages for B.
+Both extractors work on GitHub's free runner and pass every line of the plan. A installs from the lock in 3 to 4 seconds, once PaddlePaddle is pinned to 3.2.2 (3.3 crashes in its CPU fast path), and needs at most 0.02 minutes a page for OCR and 0.09 for tables, against a line of 0.5. B loads in 2 seconds and needs 0.35 to 0.55 minutes for a FATURA page and 0.69 minutes for a CORD receipt on average, 1.33 at most, against a line of 3; crops are not faster on pages this small. On the 20 dev receipts B gets the total right on 20 (Wilson 95%: 84% to 100%) and A on 18 (70% to 97%), so the better path clears the line of 16, and no exit of the plan applies. CORD has been public since 2019, Qwen3-VL's training data is not published and its authors benchmark on CORD, so B may have seen these receipts; A's 18 of 20 clears the line alone. B's misses are a subtotal it copies from the total when the receipt prints none, a tax and a service row it swaps, and an item price or a discount taken as service; A's are keyword lines its rules do not find, one digit the OCR dropped, and a fallback that took a long number for the total. For the budget: at the slowest receipt measured, a full pass of B over 660 pages takes about 15 runner-hours and a pass of A about 1, both well inside the plan's 40. The plan goes on to entry 3 with both extractors, and with whole pages for B.
 
 | Line           | Measured                                                                                     | Result |
 | -------------- | -------------------------------------------------------------------------------------------- | ------ |
@@ -195,29 +195,33 @@ A value counts as right as pre-registered: both sides normalised to integer mino
 | tax      | 19 of 20 | 76% to 99%    | 19 of 20 | 76% to 99%    | 7 of 8           | 7 of 8           |
 | service  | 20 of 20 | 84% to 100%   | 17 of 20 | 64% to 95%    | 3 of 3           | 2 of 3           |
 
-Every miss, with the tests that hold for it (values in rupiah, the receipt's text never left the job):
+CORD has been public since 2019, Qwen3-VL's training data is not published and its authors benchmark on CORD, so B may have seen these receipts, and its 20 of 20 is not accuracy on unseen documents; A's 18 of 20 clears the line of 16 alone.
 
-| Receipt        | Field    | By  | Label   | Read           | Tests that hold                                                                                              |
-| -------------- | -------- | --- | ------- | -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `07310d0365e5` | subtotal | A   | 194,726 | none           | A's OCR read the true amount, the rules chose another or none                                                |
-| `0aa907c8d6ff` | total    | A   | 174,983 | 74,983         | the true amount is nowhere in A's OCR                                                                        |
-| `0aa907c8d6ff` | tax      | A   | 15,908  | 107            | A's OCR read the true amount, the rules chose another or none                                                |
-| `0f93c704921f` | subtotal | A   | 561,800 | none           | A's OCR read the true amount, the rules chose another or none                                                |
-| `0f93c704921f` | tax      | B   | 60,394  | 42,135         | equals the label's `sub_total.service_price`                                                                 |
-| `0f93c704921f` | service  | B   | 42,135  | 60,394         | equals the label's `sub_total.tax_price`                                                                     |
-| `10639cb8a73f` | subtotal | B   | none    | 25,000         | equals the label's `total.total_price`                                                                       |
-| `15623e743798` | subtotal | B   | none    | 50,000         | equals the label's `total.total_etc`                                                                         |
-| `15c42233c76b` | subtotal | B   | none    | 60,000         | equals the label's `total.cashprice`; equals the label's `total.total_price`                                 |
-| `18079de94573` | subtotal | B   | none    | 21,000         | equals the label's `total.total_price`                                                                       |
-| `20691a67d8ff` | subtotal | B   | none    | 40,000         | equals the label's `menu.price`; equals the label's `menu.unitprice`; equals the label's `total.total_price` |
-| `20a241dd0430` | service  | B   | none    | 24,000         | equals the label's `menu.price`                                                                              |
-| `225878d8720e` | total    | A   | 62,000  | 12,000,009,506 | A's OCR read the true amount, the rules chose another or none                                                |
-| `2423ea6be07e` | subtotal | B   | none    | 45,500         | equals the label's `total.total_price`                                                                       |
-| `2768e5767552` | service  | B   | none    | 2,045          | equals the label's `menu.discountprice`; equals the label's `sub_total.discount_price`                       |
+These 20 receipts belong to CORD's official dev split, which plan section 4 makes the calibration split. Twenty of its 100 receipts have now been read and their misses published below. Entry 10 logs these 20 ids as a look in `docs/evals/test-looks.md` and keeps them out of the split that fits and freezes the calibrator, and entry 13 does not tune its rules on these misses.
+
+Every miss, with the tests that hold for it (values in rupiah, the receipt's text never left the job; "withheld" is explained under "Privacy check"):
+
+| Receipt        | Field    | By  | Label   | Read     | Tests that hold                                                                                              |
+| -------------- | -------- | --- | ------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `07310d0365e5` | subtotal | A   | 194,726 | none     | A's OCR read the true amount, the rules chose another or none                                                |
+| `0aa907c8d6ff` | total    | A   | 174,983 | 74,983   | the true amount is nowhere in A's OCR                                                                        |
+| `0aa907c8d6ff` | tax      | A   | 15,908  | 107      | A's OCR read the true amount, the rules chose another or none                                                |
+| `0f93c704921f` | subtotal | A   | 561,800 | none     | A's OCR read the true amount, the rules chose another or none                                                |
+| `0f93c704921f` | tax      | B   | 60,394  | 42,135   | equals the label's `sub_total.service_price`                                                                 |
+| `0f93c704921f` | service  | B   | 42,135  | 60,394   | equals the label's `sub_total.tax_price`                                                                     |
+| `10639cb8a73f` | subtotal | B   | none    | 25,000   | equals the label's `total.total_price`                                                                       |
+| `15623e743798` | subtotal | B   | none    | 50,000   | equals the label's `total.total_etc`                                                                         |
+| `15c42233c76b` | subtotal | B   | none    | 60,000   | equals the label's `total.cashprice`; equals the label's `total.total_price`                                 |
+| `18079de94573` | subtotal | B   | none    | 21,000   | equals the label's `total.total_price`                                                                       |
+| `20691a67d8ff` | subtotal | B   | none    | 40,000   | equals the label's `menu.price`; equals the label's `menu.unitprice`; equals the label's `total.total_price` |
+| `20a241dd0430` | service  | B   | none    | 24,000   | equals the label's `menu.price`                                                                              |
+| `225878d8720e` | total    | A   | 62,000  | withheld | A's OCR read the true amount, the rules chose another or none                                                |
+| `2423ea6be07e` | subtotal | B   | none    | 45,500   | equals the label's `total.total_price`                                                                       |
+| `2768e5767552` | service  | B   | none    | 2,045    | equals the label's `menu.discountprice`; equals the label's `sub_total.discount_price`                       |
 
 In words, each miss is the reader's, the rule's or the label's:
 
-- **A, 5 misses.** Reader, once: the OCR dropped the leading digit of a total. Rule, four times: twice the subtotal line's keyword was not found though its amount was read; once a short stray number on the tax line was taken for the tax; once no total keyword was read and the fallback of version 2 took a twelve-digit number, most likely a phone or receipt number, as the largest amount.
+- **A, 5 misses.** Reader, once: the OCR dropped the leading digit of a total. Rule, four times: twice the subtotal line's keyword was not found though its amount was read; once a short stray number on the tax line was taken for the tax; once no total keyword was read and the fallback of version 2 took a number of eleven integer digits, most likely a phone or receipt number, as the largest amount; that value is withheld.
 - **B, 10 misses.** Six times the label has no subtotal, A's OCR found no subtotal keyword on the receipt, and B copied the total (once the cash, once the label's `total_etc`) into the subtotal, despite version 2 of the prompt asking for `null`: B's error, not the label's. Once B swapped the tax and the service rows. Twice B took an amount from another row for the service: an item price, and the discount.
 - **Label.** No miss meets the label tests: no field the label lacks was read alike by A and B on a keyword line, and every dev label adds up where it has a total and a subtotal.
 
@@ -243,7 +247,7 @@ Version 2 on the same receipts, run 51865544877:
 | tax      | 17 of 20 | 64% to 95%    | 17 of 20 | 64% to 95%    | 7 of 10          | 9 of 10          |
 | service  | 19 of 20 | 76% to 99%    | 15 of 20 | 53% to 89%    | 3 of 4           | 4 of 4           |
 
-A's version 2 reads keywords through OCR confusions such as `0` for `O`, takes the amount nearest the keyword line, the largest of several total lines, and, when no total keyword is read, the largest amount off the payment lines. It lost one tax on train, where it took a smaller number on the tax line. B's version 2 takes each amount only from its labelled line and answers `null`, never `0`; its schema asks for at least three characters an amount, as A's rules do. The dev results are better than train for both, which 20 receipts cannot tell from chance: the intervals overlap.
+A's version 2 reads keywords through OCR confusions such as `0` for `O`, takes the amount nearest the keyword line, the largest of several total lines, and, when no total keyword is read, the largest amount off the payment lines. It lost one tax on train, where it took a smaller number on the tax line. B's version 2 takes each amount only from its labelled line and answers `null`, never `0`; its schema asks for at least three characters an amount, as A's rules do. The dev results are better than train for both. Twenty receipts cannot tell that from chance, as the intervals overlap, nor, for B, from having seen CORD in training.
 
 ### The budget for entries 13 and 14
 
@@ -271,6 +275,13 @@ Each is named with its result before and after.
 7. **B's second speed point.** The pre-registered B speed is FATURA's, and FATURA's pages turned out to be 72 dpi. The receipt speed is added to the speed and budget tables, and the verdict uses both.
 8. **More FATURA runs than two.** Six runners in three runs timed FATURA. The pre-registered pair is the first after changes 1 and 2; the other four are reported for the spread.
 
+The independent review of pull request #2 found four more departures, each accepted there and listed here:
+
+9. **A `push` trigger while the branch was open.** All eight spike runs were `push` events on this branch, limited to a change of `batch/models/run-request.json`, because `workflow_dispatch` works only for a workflow on `main`. The final workflow has `workflow_dispatch` only (`entry-02-spike.md`, "How the workflow ran before it reached `main`").
+10. **FATURA pages logged, not pinned.** "Pinned inputs" promises to pin each chosen page's SHA-256 after the first run. The hashes are logged in each `fatura.json` and are the same on all six runners, but `data.json` does not pin them.
+11. **27 of the 38 model files pinned by Git blob SHA-1, not SHA-256.** The small files of the nine PaddleOCR repositories (`config.json`, `inference.json`, `inference.yml`) carry no LFS SHA-256 in the Hugging Face API; their URLs are pinned to a revision, so they cannot change.
+12. **The budget's setup time.** "The budget for entries 13 and 14" pre-registered install and model restore; the budget table also adds the model loads, 0.4 minutes a job. The review measured about 54 seconds of overhead a CORD shard beyond its receipts' own reading, so 20 shards add about 0.3 runner-hours, not 0.13: immaterial against 40.
+
 ### What this spike did not measure
 
 - Tesseract, as A installed.
@@ -285,17 +296,17 @@ Each is named with its result before and after.
 
 Runner-hours are the sum of each run's job times from the Actions API, skipped jobs left out.
 
-| Run                                                                               | What it did                                                                              | Runner-hours | Result                                          |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------- |
-| [51859491609](https://github.com/KaneNguyen03/fair-copy/actions/runs/51859491609) | Locked the model jobs, PaddlePaddle 3.3.1                                                | 0.00         | lock made                                       |
-| [51859607022](https://github.com/KaneNguyen03/fair-copy/actions/runs/51859607022) | First FATURA timing, two runners; model files fetched into an empty cache                | 0.20         | failed: PaddlePaddle 3.3.1 in oneDNN (change 1) |
-| [51860540254](https://github.com/KaneNguyen03/fair-copy/actions/runs/51860540254) | Locked again with PaddlePaddle 3.2.2                                                     | 0.00         | lock made                                       |
-| [51861777635](https://github.com/KaneNguyen03/fair-copy/actions/runs/51861777635) | FATURA timing, two runners; its log checked for printed text before any receipt was read | 0.45         | timed; one unpinned model fetched (change 2)    |
-| [51863937951](https://github.com/KaneNguyen03/fair-copy/actions/runs/51863937951) | FATURA timing, the pre-registered pair; 20 train receipts, version 1                     | 0.59         | timed; train version 1                          |
-| [51865544877](https://github.com/KaneNguyen03/fair-copy/actions/runs/51865544877) | FATURA timing, two more runners; 20 train receipts, version 2                            | 0.68         | timed; train version 2                          |
-| [51866754408](https://github.com/KaneNguyen03/fair-copy/actions/runs/51866754408) | The 20 dev receipts, version 2 frozen                                                    | 0.26         | dev results                                     |
-| [51868080232](https://github.com/KaneNguyen03/fair-copy/actions/runs/51868080232) | Privacy search of every run above, and the cache check                                   | 0.01         | no receipt text found                           |
-| Total                                                                             |                                                                                          | 2.19         | under the 6 runner-hours allowed                |
+| Run                                                                               | What it did                                                                              | Runner-hours | Result                                                     |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------- |
+| [51859491609](https://github.com/KaneNguyen03/fair-copy/actions/runs/51859491609) | Locked the model jobs, PaddlePaddle 3.3.1                                                | 0.00         | lock made                                                  |
+| [51859607022](https://github.com/KaneNguyen03/fair-copy/actions/runs/51859607022) | First FATURA timing, two runners; model files fetched into an empty cache                | 0.20         | failed: PaddlePaddle 3.3.1 in oneDNN (change 1)            |
+| [51860540254](https://github.com/KaneNguyen03/fair-copy/actions/runs/51860540254) | Locked again with PaddlePaddle 3.2.2                                                     | 0.00         | lock made                                                  |
+| [51861777635](https://github.com/KaneNguyen03/fair-copy/actions/runs/51861777635) | FATURA timing, two runners; its log checked for printed text before any receipt was read | 0.45         | timed; one unpinned model fetched (change 2)               |
+| [51863937951](https://github.com/KaneNguyen03/fair-copy/actions/runs/51863937951) | FATURA timing, the pre-registered pair; 20 train receipts, version 1                     | 0.59         | timed; train version 1                                     |
+| [51865544877](https://github.com/KaneNguyen03/fair-copy/actions/runs/51865544877) | FATURA timing, two more runners; 20 train receipts, version 2                            | 0.68         | timed; train version 2                                     |
+| [51866754408](https://github.com/KaneNguyen03/fair-copy/actions/runs/51866754408) | The 20 dev receipts, version 2 frozen                                                    | 0.26         | dev results                                                |
+| [51868080232](https://github.com/KaneNguyen03/fair-copy/actions/runs/51868080232) | Privacy search of every run above, and the cache check                                   | 0.01         | no receipt words found; see "Privacy check" for its limits |
+| Total                                                                             |                                                                                          | 2.19         | under the 6 runner-hours allowed                           |
 
 ### Privacy check
 
@@ -305,4 +316,11 @@ It found 8 different words, in 82 files. Hashing every word of the same logs and
 
 The cache list holds one cache of these runs, `models-64b7…02be` (2.8 GB, this branch), and the CI caches of `npm` and uv from entry 1. The search run restored the model cache and checked it with `fair_copy_batch.spike.fetch --verify-only`: 38 files, each matching its pinned size and hash, and no other file. No dataset, image or log was ever cached.
 
-Limits of the search: words of 4 characters or fewer, and numbers of fewer than 8 digits, were not searched, as they match too much ordinary text. Every value that leaves the job is a field value, and an extractor's wrong value can still be some other number printed on the receipt: on dev receipt `225878d8720e`, A's fallback returned 12,000,009,506 as the total, most likely a phone or transaction number of the shop, and on train receipt `11d82665a4ab` the same fallback returned 901,800,109. They are allowed as field values, and they are the only values above 10 million rupiah in the results. Entry 13 can refuse such amounts at the validator.
+Limits of the search: words of 4 characters or fewer, and numbers of fewer than 8 digits, were not searched, as they match too much ordinary text. It cannot see field values either: they leave the job in minor units, a hundred times the printed number, so no stored value equals a word of the receipt.
+
+**Two values withheld after the review.** An extractor's wrong value can be some other number printed on the receipt. On dev receipt `225878d8720e` A's `largest-amount` fallback returned a number of eleven integer digits as the total, and on train receipt `11d82665a4ab` a number of nine integer digits; neither can be an amount on a shop receipt, and both are most likely a phone or transaction number of the shop. CORD's authors removed `store_info`, `payment_info` and `etc` from the published labels, so the text of those regions is what they chose not to publish, and CC BY 4.0 on the images does not cover republishing it. Both values are therefore replaced by `null` with `"withheld": ["a"]` in `cord-dev-0/cord-dev-0.json` and `cord-train-v2-1/cord-train-1.json`, and by "withheld" in the table above. They stay counted as wrong, and no count changes. `fair_copy_batch.spike.sanitize` now refuses any amount of 100 million rupiah or more in `truth`, `a` or `b`, and the job writes `null` and the `withheld` flag in its place before that check, so a later run can neither publish such a number nor fail for it. Pull request #2 is squashed at the merge, so `main` never holds the two values.
+
+## Sources and licences
+
+- **CORD v2.** Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee (NAVER Clova), "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing", Document Intelligence Workshop at NeurIPS 2019; [github.com/clovaai/cord](https://github.com/clovaai/cord), read from [naver-clova-ix/cord-v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: labels normalised to minor units; only the total, subtotal, tax and service values, ids made from image hashes and flags derived in the job are published, and no image or text.
+- **FATURA.** Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini, "FATURA: A Multi-Layout Invoice Image Dataset for Document Analysis and Understanding", 2023; [Zenodo record 10371464](https://zenodo.org/records/10371464). Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: model readings of its images (B's field values on five pages), with timings and page hashes, and no image.

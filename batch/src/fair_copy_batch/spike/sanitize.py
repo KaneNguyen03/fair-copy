@@ -42,6 +42,7 @@ KEYS = frozenset(
         "a_rule",
         "a_tests",
         "b_tests",
+        "withheld",
         *FIELDS,
     }
 )
@@ -52,6 +53,7 @@ WORDS = frozenset(
         "dev",
         "a",
         "b",
+        "truth",
         "same-row",
         "row-below",
         "no-keyword",
@@ -67,6 +69,26 @@ WORDS = frozenset(
     }
 )
 receipt_id = re.compile(r"^[0-9a-f]{12}$")
+AMOUNT_SLOTS = ("truth", "a", "b")
+AMOUNT_LIMIT = 100_000_000 * 100
+
+
+def implausible(value: object) -> bool:
+    amounts = value if isinstance(value, list) else [value]
+    return any(
+        isinstance(amount, int)
+        and not isinstance(amount, bool)
+        and amount >= AMOUNT_LIMIT
+        for amount in amounts
+    )
+
+
+def withhold(entry: dict[str, object]) -> None:
+    withheld = [slot for slot in AMOUNT_SLOTS if implausible(entry.get(slot))]
+    for slot in withheld:
+        entry[slot] = None
+    if withheld:
+        entry["withheld"] = withheld
 
 
 def refusals(value: object, where: str = "$") -> list[str]:
@@ -87,6 +109,8 @@ def refusals(value: object, where: str = "$") -> list[str]:
         for key, item in value.items():
             if key not in KEYS:
                 found.append(f"{where}: unknown key")
+            elif key in AMOUNT_SLOTS and implausible(item):
+                found.append(f"{where}.{key}: implausible amount")
             else:
                 found.extend(refusals(item, f"{where}.{key}"))
         return found
