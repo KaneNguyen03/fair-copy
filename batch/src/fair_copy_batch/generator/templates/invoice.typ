@@ -151,9 +151,10 @@
 
 #v(3mm)
 
-#let total-row(caption, key, value, strong: false) = {
+#let total-row(caption, key, value, strong: false, above: 0mm) = {
   let body = if strong { text(weight: "bold", value) } else { value }
-  (if strong { text(weight: "bold", caption) } else { caption }, align(right, mark(key, body)))
+  let shown = if strong { text(weight: "bold", caption) } else { caption }
+  (pad(top: above, shown), pad(top: above, align(right, mark(key, body))))
 }
 
 #grid(
@@ -170,7 +171,7 @@
     columns: (1fr, auto),
     row-gutter: 0.6mm,
     column-gutter: 4mm,
-    inset: (y: 0.6mm),
+    inset: (y: 0.6mm, right: 2mm),
     ..total-row([Subtotal], "subtotal", data.totals.subtotal),
     ..if data.totals.discount != none { total-row([Discount], "discount", data.totals.discount) },
     ..if data.totals.rate != none {
@@ -179,7 +180,7 @@
       total-row([VAT], "tax", data.totals.tax)
     },
     grid.hline(stroke: rule),
-    ..total-row([Total], "total", data.totals.total, strong: true),
+    ..total-row([Total], "total", data.totals.total, strong: true, above: 0.9mm),
     ..total-row([Amount due], "amountDue", data.totals.due, strong: true),
   ),
 )

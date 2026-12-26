@@ -125,7 +125,7 @@ Reference data behind the rules (`reference.json`, `core/src/check-digits.ts`):
 - **FCC**: only advertiser, order number and flight dates are labelled; the order number is taken as `poNumber` and the flight as the period. The labels are volunteers' answers, not the printed strings, so entry 9 reports only the normalised match, writes `at` as `[]`, and leaves out documents that are not invoices or extends `kind`.
 - **Kane's receipts**: payment method, cashier and change.
 - **FATURA**: its TABLE is one region with no rows, so `lineItems` is not looked for. TOTAL WORDS, NOTE, CONDITIONS, LOGO, TITLE, the seller's e-mail and site, SEND TO and PAYMENT DETAILS have no field, and it has no service, rate, rounding or currency class. BUYER holds name, address, telephone and e-mail in one block: its first line is `buyerName`, and `buyerAddress` is not-looked-for. Its labels include captions ("TOTAL 828.69 EUR"), which entry 8 strips before reading. Its dates and totals are random, so `date-order` flags about half of the documents with both dates; entry 8 publishes the flags on its truth by rule, and entry 15 leaves `date-order` out for this source.
-- **Generated and print-and-capture**: stamps, handwriting and folds are degradations, not fields.
+- **Generated and print-and-capture**: stamps, handwriting and folds are degradations, not fields. An invoice also prints the supplier's telephone, e-mail and website, the payment terms and a payment reference that repeats the invoice number; the bank's name stands before the IBAN, so `bankName` is null.
 
 ## How the schema changes
 

@@ -1,37 +1,37 @@
 [
   {
-    "path": "docs/generator/samples/generated-000002.pdf",
-    "sha256": "c1595289d84de375d7d12f125e07e63c10a8baa7362cd69fa49b850c2e446583",
+    "path": "docs/generator/samples/generated-000015.pdf",
+    "sha256": "b703eff4f707fb287b1dfd845a04ac4219eef352b9cccb70016f8cead987ad8f",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-000002.png",
-    "sha256": "bf838f78195f6c247b7db215ec8f8950c98ffb1e8a7ef376573dadf375b54c3f",
+    "path": "docs/generator/samples/generated-000015.png",
+    "sha256": "f48faada7a00f6c939bea0309757d711e773fe522e2b10d9c148d8d5fd1cfad2",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-000171.pdf",
-    "sha256": "94591e2f91ed6b071a3ec86d34d3af2c14baf00114ce6c21fa99f8dd64da1436",
+    "path": "docs/generator/samples/generated-000032.pdf",
+    "sha256": "85e35a124a27806c3d7d9a55fed4a0300abdd44734b6b4b00e7997b98a45d949",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-000171.png",
-    "sha256": "ff06ac91f158335bccb5e88429bd392428b9e94e2ce0a9709c95399a5909ac67",
+    "path": "docs/generator/samples/generated-000032.png",
+    "sha256": "4372c340947c5571244f13c79d1eefd006dc84601ab1565190f39227a8fed0ed",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-000175.pdf",
-    "sha256": "2f06ff910882d0e3e345289edacd4aa8276dfc0a85a031859208c983c5bd247b",
+    "path": "docs/generator/samples/generated-000333.pdf",
+    "sha256": "1866784fc214baba3878c4c7ab8d35834b795d26a5cc25e0a1ef45c8340348be",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-000175.png",
-    "sha256": "1b07e8fe6a69b96021b52db9a03204ef9dd51d76ff61cc9789a15ff7481e3a86",
+    "path": "docs/generator/samples/generated-000333.png",
+    "sha256": "f2cf836bc139b6d4ceb029af6fb716ba4ae526a0f126e9b58bbc90a2951ad9e7",
     "source": "generated",
     "licence": "MIT"
   },

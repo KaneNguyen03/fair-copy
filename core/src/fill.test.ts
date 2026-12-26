@@ -37,6 +37,16 @@ describe("the Node step fills a draft with the project's own readers", () => {
     });
   });
 
+  it("reports the schema errors of a draft that breaks the schema", () => {
+    const draft = {
+      ...draftOf(ownReceipt as Document),
+      schemaVersion: 2,
+    } as unknown as Draft;
+    const { errors, flags } = fillTruth(draft);
+    expect(errors).not.toEqual([]);
+    expect(flags).toEqual([]);
+  });
+
   it("reports the flag of a text that disagrees with the rest of the paper", () => {
     const draft = draftOf(ownReceipt as Document);
     draft.fields.total = {

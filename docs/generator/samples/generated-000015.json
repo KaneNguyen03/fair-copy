@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-000015",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Ashgrove Facilities Management and Cleaning Services Ltd",
+      "value": "ashgrove facilities management and cleaning services ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.050505,
+            0.48489,
+            0.089812
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GB 743 3453 40",
+      "value": {
+        "country": "GB",
+        "id": "743345340"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.13764,
+            0.160012,
+            0.229095,
+            0.168867
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "2 Coopers Yard Ashgrove Wick QG7 1WJ",
+      "value": "2 coopers yard ashgrove wick qg7 1wj",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.099736,
+            0.248347,
+            0.124196
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Merriwell Housing Association",
+      "value": "merriwell housing association",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.225796,
+            0.289195,
+            0.235556
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "GB 870 8468 88",
+      "value": {
+        "country": "GB",
+        "id": "870846888"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.136878,
+            0.273129,
+            0.239486,
+            0.283065
+          ]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "Lantern House, 40 Abbey Row Merriwell QR3 7UZ",
+      "value": "lantern house, 40 abbey row merriwell qr3 7uz",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.242112,
+            0.277582,
+            0.266573
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "INV-2026-6018",
+      "value": "INV20266018",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.816122,
+            0.208917,
+            0.914286,
+            0.218852
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "28/09/2026",
+      "value": "2026-09-28",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.843878,
+            0.224239,
+            0.914286,
+            0.234175
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "12/10/2026",
+      "value": "2026-10-12",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.843878,
+            0.239562,
+            0.914286,
+            0.249497
+          ]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "PO-25352",
+      "value": "PO25352",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.850745,
+            0.254884,
+            0.914286,
+            0.26482
+          ]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.884221,
+            0.285529,
+            0.914286,
+            0.295465
+          ]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£69.50",
+      "value": {
+        "minor": 6950,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.862261,
+            0.383492,
+            0.904762,
+            0.393427
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "value": {
+        "milliPercent": 20000
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.618088,
+            0.399487,
+            0.646417,
+            0.409423
+          ]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "£13.90",
+      "value": {
+        "minor": 1390,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.862261,
+            0.399487,
+            0.904762,
+            0.409423
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£83.40",
+      "value": {
+        "minor": 8340,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.862261,
+            0.418514,
+            0.904762,
+            0.428273
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "read",
+      "text": "£83.40",
+      "value": {
+        "minor": 8340,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.862261,
+            0.434334,
+            0.904762,
+            0.444093
+          ]
+        }
+      ]
+    },
+    "bankAccount": {
+      "status": "read",
+      "text": "GB83 EXMP 4311 5901 2583 24",
+      "value": {
+        "scheme": "iban",
+        "country": "GB",
+        "number": "GB83EXMP43115901258324",
+        "bankCode": null,
+        "bankName": null
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.131649,
+            0.412876,
+            0.33787,
+            0.422811
+          ]
+        }
+      ]
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Pest control inspection",
+          "value": "pest control inspection",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.349154,
+                0.236031,
+                0.35909
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.630368,
+                0.349154,
+                0.638095,
+                0.35909
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£69.50",
+          "value": {
+            "micro": 69500000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.724165,
+                0.349154,
+                0.766667,
+                0.35909
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£69.50",
+          "value": {
+            "minor": 6950,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.349154,
+                0.904762,
+                0.35909
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.349154,
+              0.904762,
+              0.35909
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.095238,
+          0.349154,
+          0.904762,
+          0.35909
+        ]
+      }
+    ]
+  }
+}

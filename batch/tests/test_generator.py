@@ -4,21 +4,33 @@ import os
 import re
 import subprocess
 import sys
+from dataclasses import replace
 from functools import cache
 from pathlib import Path
 
 import pypdfium2
 import pytest
-from fair_copy_batch.generator.draw import draw_invoice
-from fair_copy_batch.generator.generate import Built, build, written
-from fair_copy_batch.generator.name_check import KEPT, REJECTED
+from fair_copy_batch.generator.draw import draw_invoice, printed
+from fair_copy_batch.generator.generate import (
+    Built,
+    build,
+    document_id,
+    generate,
+    written,
+)
+from fair_copy_batch.generator.name_check import KEPT, REJECTED, VAT_NOT_FOUND
 from fair_copy_batch.generator.pools import BUYERS, SUPPLIERS
 from fair_copy_batch.generator.truth import ROOT, Filled, fill
 
 SEEDS = tuple(range(1, 21))
 SAMPLES = ROOT / "docs" / "generator" / "samples"
-SAMPLE_SEEDS = (2, 171, 175)
+SAMPLE_SEEDS = (15, 32, 333)
+DRAWN = tuple(range(1, 201))
 OFCOM_DRAMA_RANGES = (*(f"011{area} 496 0" for area in range(3, 9)), "01632 960")
+VAT_PRINTED = re.compile(r"GB ?(\d{3}) ?(\d{4}) ?(\d{2})")
+SEASON_OR_YEAR = re.compile(
+    r"\b(19|20)\d{2}\b|winter|summer|spring|autumn|christmas|easter", re.IGNORECASE
+)
 
 
 @cache
@@ -29,6 +41,21 @@ def built(seed: int) -> Built:
 @cache
 def filled() -> dict[int, Filled]:
     return dict(zip(SEEDS, fill([built(seed).draft for seed in SEEDS]), strict=True))
+
+
+@cache
+def drawn() -> dict[int, dict[str, object]]:
+    return {seed: printed(draw_invoice(seed)) for seed in DRAWN}
+
+
+def strings_in(value: object) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in strings_in(item)]
+    if isinstance(value, list):
+        return [text for item in value for text in strings_in(item)]
+    return []
 
 
 def normalized(text: str) -> str:
@@ -264,11 +291,83 @@ def test_some_names_wrap_onto_a_second_line() -> None:
     assert max(heights) > 2 * min(heights)
 
 
-def test_a_truth_written_by_hand_wrong_is_refused() -> None:
+def test_a_truth_written_by_hand_wrong_is_flagged_and_not_written() -> None:
     one = built(5)
     wrong = json.loads(json.dumps(one.draft))
     wrong["fields"]["total"]["text"] = "£1.00"
-    assert fill([wrong])[0].flags != ()
+    result = fill([wrong])[0]
+    assert result.flags != ()
+    assert result.errors == ()
+    assert not written(one, result)
+
+
+def test_a_draft_that_breaks_the_schema_is_not_written() -> None:
+    one = built(5)
+    broken = json.loads(json.dumps(one.draft))
+    broken["schemaVersion"] = 2
+    result = fill([broken])[0]
+    assert result.errors != ()
+    assert result.flags == ()
+    assert not written(one, result)
+
+
+def test_a_second_page_is_not_written() -> None:
+    one = built(5)
+    assert written(one, filled()[5])
+    two_pages = replace(one, rendered=replace(one.rendered, page_count=2))
+    assert not written(two_pages, filled()[5])
+
+
+def test_the_truth_of_another_document_is_not_written() -> None:
+    assert written(built(6), filled()[6])
+    assert not written(built(5), filled()[6])
+
+
+def test_generate_passes_over_a_refused_seed_and_draws_the_next(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    refused_id = document_id(12)
+
+    def refusing(one: Built, result: Filled) -> bool:
+        return one.id != refused_id and written(one, result)
+
+    monkeypatch.setattr("fair_copy_batch.generator.generate.written", refusing)
+    kept, refused = generate(11, 2, tmp_path)
+    assert kept == [document_id(11), document_id(13)]
+    assert [line.split(":")[0] for line in refused] == [refused_id]
+    assert sorted(path.name for path in tmp_path.iterdir()) == [
+        f"{document_id(seed)}.{suffix}"
+        for seed in (11, 13)
+        for suffix in ("json", "pdf", "png")
+    ]
+
+
+def test_no_invoice_prints_a_description_twice() -> None:
+    repeated = []
+    for seed, data in drawn().items():
+        lines = data["lines"]
+        assert isinstance(lines, list)
+        descriptions = [line["description"] for line in lines]
+        if len(set(descriptions)) != len(descriptions):
+            repeated.append(seed)
+    assert repeated == []
+
+
+def test_no_item_names_a_season_or_a_year() -> None:
+    names = [item.description for supplier in SUPPLIERS for item in supplier.items]
+    assert [name for name in names if SEASON_OR_YEAR.search(name)] == []
+
+
+def test_no_page_prints_a_vat_number_that_was_not_looked_up() -> None:
+    pooled = [supplier.vat for supplier in SUPPLIERS] + [buyer.vat for buyer in BUYERS]
+    assert sorted(pooled) == sorted(VAT_NOT_FOUND)
+    assert len(set(VAT_NOT_FOUND)) == len(VAT_NOT_FOUND) == 20
+    texts = [text for data in drawn().values() for text in strings_in(data)]
+    texts += [page_text(built(seed).rendered.pdf) for seed in SEEDS]
+    printed_numbers = {
+        "".join(match) for text in texts for match in VAT_PRINTED.findall(text)
+    }
+    assert printed_numbers == set(VAT_NOT_FOUND)
 
 
 def test_the_template_holds_no_comment() -> None:

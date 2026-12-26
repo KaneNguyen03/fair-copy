@@ -1,4 +1,5 @@
 SEARCHED_ON = "2026-12-26"
+VAT_LOOKED_UP_ON = "2026-12-26"
 
 KEPT = (
     "Harrowmere Office Supplies Ltd",
@@ -28,4 +29,27 @@ REJECTED = (
     "Oakhurst Dental Practice Ltd",
     "Calderbrook Engineering Ltd",
     "Forgeway Precision Engineering Ltd",
+)
+
+VAT_NOT_FOUND = (
+    "502636866",
+    "524726153",
+    "983535093",
+    "743345340",
+    "400919478",
+    "778371386",
+    "364002196",
+    "253615370",
+    "992727766",
+    "571315555",
+    "870846888",
+    "604633659",
+    "351422585",
+    "201692982",
+    "121539984",
+    "150951573",
+    "911636637",
+    "139633648",
+    "451322190",
+    "208277365",
 )

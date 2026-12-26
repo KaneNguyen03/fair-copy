@@ -103,14 +103,7 @@ def written_date(day: date, style: int) -> str:
     return f"{day.day} {month[:3]} {day.year}"
 
 
-def vat_number(rng: random.Random, spaced: bool) -> str:
-    seven = str(rng.randint(1, 9)) + "".join(str(rng.randint(0, 9)) for _ in range(6))
-    weighted = sum(
-        int(digit) * weight
-        for digit, weight in zip(seven, range(8, 1, -1), strict=True)
-    )
-    check = (97 - weighted % 97) % 97
-    digits = f"{seven}{check:02d}"
+def vat_number(digits: str, spaced: bool) -> str:
     return f"GB {digits[:3]} {digits[3:7]} {digits[7:]}" if spaced else f"GB{digits}"
 
 
@@ -175,10 +168,7 @@ def line_count(rng: random.Random) -> int:
 
 
 def draw_line(rng: random.Random, item: Item) -> Line:
-    if item.hourly:
-        milli = rng.randint(1, 24) * 500
-    else:
-        milli = rng.choice((1, 1, 1, 2, 2, 3, 4, 5, 6, 10, 12, 20, 25, 30)) * 1000
+    milli = rng.choice(item.quantities)
     pence = rng.randint(item.low_pence, item.high_pence)
     if milli % 1000:
         pence += pence % 2
@@ -207,16 +197,14 @@ def draw_invoice(seed: int) -> Invoice:
     supplier_index = rng.randrange(len(SUPPLIERS))
     buyer_index = rng.randrange(len(BUYERS))
     supplier = SUPPLIERS[supplier_index]
+    buyer = BUYERS[buyer_index]
     look = look_of(supplier_index)
     issue = FIRST_ISSUE + timedelta(days=rng.randrange(ISSUE_DAYS))
     terms = rng.choice(TERMS)
-    lines = tuple(
-        draw_line(rng, rng.choice(supplier.items)) for _ in range(line_count(rng))
-    )
+    items = rng.sample(supplier.items, line_count(rng))
+    lines = tuple(draw_line(rng, item) for item in items)
     subtotal = sum(line.amount_pence for line in lines)
     discount = discount_of(rng, subtotal)
-    vat_rng = random.Random(f"vat-{supplier_index}")
-    buyer_vat_rng = random.Random(f"buyer-vat-{buyer_index}")
     sort_code = "".join(
         f"{value % 100:02d}"
         for value in (40 + supplier_index, supplier_index * 37, supplier_index * 53)
@@ -226,11 +214,11 @@ def draw_invoice(seed: int) -> Invoice:
         seed=seed,
         supplier=supplier,
         supplier_index=supplier_index,
-        buyer=BUYERS[buyer_index],
+        buyer=buyer,
         buyer_index=buyer_index,
         look=look,
-        supplier_vat=vat_number(vat_rng, look.spaced_vat),
-        buyer_vat=vat_number(buyer_vat_rng, True) if rng.random() < 0.4 else None,
+        supplier_vat=vat_number(supplier.vat, look.spaced_vat),
+        buyer_vat=vat_number(buyer.vat, True) if rng.random() < 0.4 else None,
         number=invoice_number(rng, supplier_index, issue),
         issue=issue,
         due=issue + timedelta(days=terms),

@@ -76,6 +76,75 @@ The first full run failed twice, and both were fixed: Prettier had reformatted t
 
 ## Not verified
 
-- Whether a VAT number, a town or a company name matches a real one the search did not show.
+- Whether a town or a company name matches a real one the search did not show, and whether a VAT number not registered on 26 December 2026 is issued later.
 - Whether `EXMP` is free as a bank code in the BIC directory, which was not read.
 - How the page looks in PDF viewers other than Typst's own renderer and pdfium.
+
+## Round 2: the review of the pages and the engineering review
+
+Run on 26 December 2026 (UTC) on the same machine, each command under `nice -n 10`. The changes are listed in the pull request; what they rest on is here.
+
+**The VAT numbers.** The twenty numbers in `name_check.py` were each looked up once on HMRC's public page on 26 December 2026 and answered "not found". One supplier's number was replaced before that look-up.
+
+**The rates.** Each catalogue follows the notice named for it in `docs/generator.md`: 701/10 for books and printed matter, 709/1 (2.2.2) for food from a caterer, 701/30 (1.2) for courses from a trainer that is not an eligible body, 708 (2.1, 7.1.1) for work to an existing building, 700/24 (4.1) and 744B (4.1) for deliveries, and 700 (3.2, 3.3) for the rest. Three items whose rate depends on facts the page cannot show were left out: insurance arranged by a courier, e-learning licences and proofs charged apart from the printing.
+
+**The town.** "Corvenhurst" was searched as an exact phrase on 26 December 2026: one hit, an invented plant-hire firm in an example on a marketing site; no place.
+
+### The attack again, over 200 seeds
+
+Seeds 1 to 200 were built, filled and validated again by a script outside the repository (`build`, `fill`, `written`), and the text layer of every page was read.
+
+| Question               | Answer                                                                                                                                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Written                | 200 of 200; no schema error, no flag, no second page                                                                                                                                                             |
+| Closest rule to a flag | `tax-rate`: the printed tax differs from its exact value by at most 0.49p (seed 2) against a tolerance of 1p; the largest total is £19,479.55 (seed 182); the shortest gap between issue and due date is 14 days |
+| What wrapped           | the supplier name on 46 documents (the two longest names); no buyer name, address or line description wrapped                                                                                                    |
+| Smallest box           | the quantity "1" of seed 3, 4.6 by 8.4 points                                                                                                                                                                    |
+| Overflow               | none: every document is one page, and the lowest box (the amount due of seed 124) ends 736 points down a page of 842, above the footer                                                                           |
+| Line counts            | every count from 1 (35 documents) to 20 (6 documents)                                                                                                                                                            |
+| Repeated items         | none: no invoice prints a description twice; the 1,542 rows use all 215 items                                                                                                                                    |
+| VAT numbers            | the text layers of the 200 pages print 20 different numbers, all of them on the looked-up list                                                                                                                   |
+
+### The four faults of the brief, on the new samples
+
+Planted by hand one at a time on the new pools and samples; each run took the whole of `test_generator.py` (138 tests).
+
+| Fault                                               | Tests that turn red                                                                                                                                                                                                                |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The template prints the subtotal in the total's row | `test_every_box_holds_its_own_text` (20 seeds) and the samples test (3); 23 failed                                                                                                                                                 |
+| The truth's total takes the subtotal's text         | `test_truth_fits_the_schema_and_raises_no_flag` (`total-arithmetic`), `test_every_box_holds_its_own_text`, the samples test, the two-process test, and the four new refusal tests, whose first step needs a clean truth; 48 failed |
+| The total's box moved down by its own height        | `test_every_box_holds_its_own_text` and the samples test; 23 failed                                                                                                                                                                |
+| "Ref 4417" added to the footer                      | `test_the_page_holds_no_number_the_truth_does_not_know` and the samples test; 23 failed                                                                                                                                            |
+
+As in the first round, the text-layer test stays green under the first fault, because "Amount due" still prints the total's text on the page.
+
+### Each new test failing once
+
+| Planted fault                                 | Result                                                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Items drawn with replacement (`rng.choices`)  | `test_no_invoice_prints_a_description_twice` red                                                   |
+| A supplier's printed number reversed          | `test_no_page_prints_a_vat_number_that_was_not_looked_up` red                                      |
+| An item renamed "Winter car park sweeping"    | `test_no_item_names_a_season_or_a_year` red                                                        |
+| `fill.ts` returns `errors: []`                | `core/src/fill.test.ts`: "reports the schema errors of a draft that breaks the schema" red         |
+| `written()` without `not filled.errors`       | `test_a_draft_that_breaks_the_schema_is_not_written` red                                           |
+| `written()` without `not filled.flags`        | `test_a_truth_written_by_hand_wrong_is_flagged_and_not_written` red                                |
+| `written()` without the page count            | `test_a_second_page_is_not_written` red                                                            |
+| `written()` without the id                    | `test_the_truth_of_another_document_is_not_written` red                                            |
+| `generate` without `continue` after a refusal | `test_generate_passes_over_a_refused_seed_and_draws_the_next` red: the refused seed 12 was written |
+
+### Pages looked at
+
+Eleven pages, at full size or four to a sheet: seeds 1, 9, 15, 31 and 45 (one line each), 24, 137, 175, 333 and 395 (twenty lines each) and 32 (eleven lines, two rates and a discount). The totals' figures stand under the Amount column on every one, with air between the rule and Total; no text runs over another, no description wraps, and the twenty-line pages end above the footer.
+
+### The gates
+
+| Command                          | Exit    | Result                                                                                                                                                                                                                         |
+| -------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run lint`                   | 0       | both ESLint passes, Prettier, Ruff, the comment twin and the privacy gate clean                                                                                                                                                |
+| `npm run typecheck`              | 0       | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`; mypy: `Success: no issues found in 42 source files`                                                                                                           |
+| `npm run build`                  | 0       | the placeholder site builds                                                                                                                                                                                                    |
+| `npm run schema:types`           | 0       | no change to `core/src/document.generated.ts`                                                                                                                                                                                  |
+| `npm test`, first try            | 1       | Vitest 2 failed, 668 passed, so pytest did not run: two timing tests of entry 4 in `core/src/normalise.test.ts` ("refuses 100,000 characters as invalid within a second") took 1,294 ms and 1,082 ms at a load average near 17 |
+| `npm test`, three times in a row | 0, 0, 0 | Vitest 670 passed and pytest 417 passed each time; 123 s, 129 s and 87 s at load averages of 12.7, 12.2 and 11.1                                                                                                               |
+
+CI rebuilds the three new samples on GitHub's x86-64 runner; the run is named in the pull request.
