@@ -85,7 +85,7 @@ pypdfium2 ships no type marker, so `batch/stubs/pypdfium2/__init__.pyi` types th
 
 ## Determinism
 
-The same seed gives the same bytes for the PDF, the PNG and the truth: twice in one process, and in two processes under `C.UTF-8` and `en_US.UTF-8`, the time zones `Pacific/Kiritimati` and `America/Adak` and the hash seeds 0 and 4242. The PDF holds no date and no random identifier; it does not depend on where the template file lies. Whether an x86 runner gives the same bytes as the ARM build machine is recorded in `docs/qa/entry-05-generator.md`.
+The same seed gives the same bytes for the PDF, the PNG and the truth: twice in one process, and in two processes under `C.UTF-8` and `en_US.UTF-8`, the time zones `Pacific/Kiritimati` and `America/Adak` and the hash seeds 0 and 4242. The PDF holds no date and no random identifier; it does not depend on where the template file lies. The three samples, written on the ARM build machine, are rebuilt on GitHub's x86-64 runner in CI and come out as the same bytes, PNG included.
 
 ## Samples
 

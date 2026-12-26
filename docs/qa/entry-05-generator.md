@@ -64,7 +64,7 @@ Each fault was planted by a script outside the repository, the tests it targets 
 
 The first full run failed twice, and both were fixed: Prettier had reformatted the samples' truth files, so they no longer matched what the seed gives (`docs/generator/samples/` is now left out of Prettier), and `tools/allowed_media.json` must list other files before the design screenshots, as `tools/design_screenshots.py` writes it.
 
-Whether an x86 runner gives the same bytes: pending the first CI run on this branch.
+**The same bytes on both kinds of machine.** The three samples were written on the ARM build machine (aarch64). CI run 51921547962 rebuilt them on GitHub's `ubuntu-latest` x86-64 runner, and `test_the_committed_samples_are_what_the_seed_gives` passed for all three: the PDF, the PNG and the truth are the same bytes on both. Entries 7 and 10 can therefore hash the pages as they are; nothing has to allow for a difference between the two.
 
 ## Departures from the brief or the plan
 
@@ -76,7 +76,6 @@ Whether an x86 runner gives the same bytes: pending the first CI run on this bra
 
 ## Not verified
 
-- Whether an x86 runner gives the same bytes: CI decides it (see the gates below).
 - Whether a VAT number, a town or a company name matches a real one the search did not show.
 - Whether `EXMP` is free as a bank code in the BIC directory, which was not read.
 - How the page looks in PDF viewers other than Typst's own renderer and pdfium.
