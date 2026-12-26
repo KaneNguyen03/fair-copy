@@ -1,0 +1,121 @@
+# Entry 3: design brief and mock-ups
+
+Plan entry 3 (`docs/plan.md`, section 7). The brief is [`docs/design.md`](../design.md); the mock-ups, screenshots and contrast table are indexed in [`docs/design/README.md`](../design/README.md). Run on 26 December 2026 (UTC) on the shared ARM build machine, with Node 26.13.1, npm 11.20.0, uv 0.13.13 and CPython 3.12.16, each command under `nice -n 10`. No package, browser or model was installed or downloaded; the only files fetched are the two font families below, from GitHub.
+
+## What was built
+
+| Part                                                                                                                  | Where                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| The brief, two pages                                                                                                  | `docs/design.md`                                                                      |
+| The tokens the site will import as they are: colour for light and dark, type, spacing, radius, stroke, shadow, motion | `site/src/styles/tokens.css`                                                          |
+| Two OFL font families with their licences                                                                             | `site/src/styles/fonts/source-serif-4/`, `site/src/styles/fonts/jetbrains-mono/`      |
+| Five mock-ups on shared stylesheets, and the colours of the drawn paper in a token file of their own                  | `docs/design/mockups/`                                                                |
+| Eleven screenshots, listed in the privacy gate's file by a script                                                     | `docs/design/screenshots/`, `tools/allowed_media.json`, `tools/design_screenshots.py` |
+| The arithmetic, token and content check of the mock-ups, in `npm test`                                                | `tools/check_mockups.py`, `tools/test_check_mockups.py`                               |
+| The contrast measure of every pair the mock-ups use, in `npm test`                                                    | `tools/contrast.py`, `tools/test_contrast.py`, `docs/design/contrast.md`              |
+| The screenshot list's tests                                                                                           | `tools/test_design_screenshots.py`                                                    |
+
+The HTML of the mock-ups was assembled by a throwaway script outside the repository, so that the same invented invoice reads the same on every page, and then formatted by Prettier. The committed HTML is the source; a later change edits it directly.
+
+## Fonts and their source
+
+Fetched once from GitHub over HTTPS, at pinned commits, as WOFF2:
+
+| Family                                 | Source                                                                          | File                          | SHA-256                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------ |
+| Source Serif 4, release 4.005, OFL 1.1 | `adobe-fonts/source-serif`, branch `release`, commit `80d3f88`, `WOFF2/OTF/`    | `SourceSerif4-Regular.woff2`  | `42aa010dbb82d90764a28f6cc7d809a9395999b7390eb3b212028c6975e97402` |
+|                                        |                                                                                 | `SourceSerif4-Semibold.woff2` | `7eff2d2fde32c42992e723eb24dcc6dc5b640ef0da97ce373cd38e0604202e30` |
+|                                        |                                                                                 | `SourceSerif4-It.woff2`       | `e65464583be3cb56b9fee2bff0f2f7d11706aba31435144f87f393e62ed316c8` |
+| JetBrains Mono 2.304, OFL 1.1          | `JetBrains/JetBrainsMono`, branch `master`, commit `1937130`, `fonts/webfonts/` | `JetBrainsMono-Regular.woff2` | `f1a7a03672cdd494ce0d5543fac6e4360fe22403c6de297fdc2e55a815f7baff` |
+|                                        |                                                                                 | `JetBrainsMono-Bold.woff2`    | `08863c7964612257a90bd821e3127dc5ccb0b5046f881673a1ade5809eb21d0f` |
+
+Each folder holds the family's licence text as `LICENSE` (the gate refuses a `.txt` file as possible OCR text). Both draw Vietnamese and `₫`: the screenshots of the receipt, the VAT invoices and the hard cases show the stacked marks and the đồng sign in both faces, with no fallback face.
+
+## Commands and results
+
+| Command                                | Result                                                                                                                                  |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `df -h /`                              | 8.5 GB free at the start, 12 GB at the end                                                                                              |
+| `npm ci`, `uv sync --locked`           | installed from the locks, nothing new                                                                                                   |
+| `npm run lint`                         | exit 0: ESLint twice, Prettier, Ruff, `no_comments.py` and `privacy_gate.py` all pass, with the eleven screenshots listed               |
+| `npm run typecheck`                    | exit 0: `tsc -b`, and `ruff check --select ANN` on the new tools                                                                        |
+| `npm test`                             | exit 0: Vitest 107 passed; pytest 276 passed                                                                                            |
+| `uv run python tools/check_mockups.py` | `36 drawn documents, 275 lines, 24 queue totals checked`, no problem                                                                    |
+| `uv run python tools/contrast.py`      | exit 0; every text pair at least 5.39:1, every border, mark and focus pair at least 3.36:1, in both schemes (`docs/design/contrast.md`) |
+
+## The checks, and each failing once on a planted fault
+
+`tools/check_mockups.py` parses every mock-up and stylesheet. For every element with `data-doc` it checks that each line is quantity times price within one minor unit (VND has none, USD two), that the lines add up to the subtotal (or to the total on a receipt), that subtotal, tax and service add up to the total, that a printed tax rate gives the tax, and that cash given less the total is the change; it parses each document in its own locale, so `1.234.567` is over a million and `1,35` is one and a third. The disagreements it finds must equal the flags the document names: the only one is Harrow & Pike's subtotal (lines 4,180.00, subtotal 4,130.00). It checks every queue total against the drawn paper of the same number, every status, source and language count against the rows, every adding-machine tape, and that the visitor sentence's parts add up to 270. It refuses a raw colour (hex, colour function or named colour), a font size or font shorthand without a token, and padding, margin, gap or radius without a token, outside `document-tokens.css`; an e-mail domain other than the reserved example domains; a US phone number outside 555-01xx; and any digit string shaped like a Vietnamese phone number.
+
+Each fault below was planted in a copy of the mock-ups, and the check reported it (`uv run pytest tools/test_check_mockups.py tools/test_contrast.py tools/test_design_screenshots.py -v`, all passed):
+
+- a line that is not quantity times price; a flag the sums no longer need; a queue total that differs from its paper; a status count that differs from the rows; a Vietnamese quantity read the English way;
+- a raw colour; a named colour; a pixel font size; a raw gap; a raw radius;
+- an e-mail domain that could be real; a phone number that could ring; the same number wrapped across two lines by Prettier; a visitor sentence that does not add up to 270;
+- muted text too pale for 4.5:1; a dark scheme whose two copies drift apart;
+- a screenshot whose bytes change after it was listed: the privacy gate refuses it until the script lists it again.
+
+## Searches
+
+No raw colour or pixel font size in the mock-ups outside the token files:
+
+```
+$ grep -rnP '(?<![&\w])#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|hwb|oklch|oklab|lab|lch|color)\(' docs/design/mockups --include=*.css --include=*.html | grep -v document-tokens.css | wc -l
+0
+$ grep -rnE 'font-size:\s*[0-9.]+(px|rem|em|pt|%)' docs/design/mockups site/src/styles | wc -l
+0
+```
+
+The `(?<![&\w])` keeps out `&#8199;`, the figure space that lines VND amounts up. Every e-mail address, phone number and tax number the mock-ups print:
+
+```
+$ grep -rhoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]+' docs/design/mockups | sort | uniq -c
+      1 ar@kestrelmoor.example
+      3 billing@harrow-pike.example
+      2 hoadon@muctim.example
+      1 ketoan@senmay.example
+     28 orders@brindlewick.example
+$ cat docs/design/mockups/*.html | tr -s " \n" " " | grep -oE "\([0-9]{3}\) [0-9]{3}-[0-9]{4}" | sort -u
+(503) 555-0142
+(562) 555-0177
+(802) 555-0119
+```
+
+Tax numbers: `0010562470` (the buyer), `0012457834`, `0012893100`, `0013772042`, all invented with the prefix `00`. No person is named anywhere: signatures are scribbles, and the clerk is "you".
+
+## Screenshots, each looked at, and what changed after the first version
+
+Taken with `uv run python tools/design_screenshots.py --browser <path>`: Playwright's `chromium_headless_shell-1255` for linux-arm64, already in the home directory's Playwright cache from another project, run read-only by its exact path, headless over `--remote-debugging-pipe`, one page at a time, with a fresh profile in a temporary directory that is deleted afterwards. It needs `--no-sandbox` on this host, which has no usable sandbox for unprivileged users; it only ever opens this repository's own local HTML. Each screenshot was read as an image after every change.
+
+| Screenshot                | What changed after the first version                                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `01-queue-390-light`      | Thumbnails were invisible (inline spans cannot take a width) and the desk's caption sat over the Queue heading; the thumbnails became blocks and the caption moved into the flow.      |
+| `02-queue-1280-light`     | The hold stamp's pause bars read as "II ON HOLD", so the double rule alone now marks a hold; "none" in the flags column became a dash.                                                 |
+| `03-review-390-light`     | The field cards ran 22 px past the screen; the grid tracks are now bounded and the list of clean fields wraps.                                                                         |
+| `04-review-1280-light`    | Box numbers covered the row above, so they sit beside their boxes; the H&P monogram stacked; reconciliation moved under the document to balance the columns; page 1's tab count fixed. |
+| `05-review-1280-dark`     | The fold read as a white bar through a table row; it is now a thin crease with a soft shadow below, on every page.                                                                     |
+| `06-cases-390-light`      | The receipt's box number was cut by the torn edge; it moved to the left of its box.                                                                                                    |
+| `07-cases-1280-light`     | The "unreadable" account number could be read; it is now washed out under the glare, with the fold over it.                                                                            |
+| `08-scorecard-390-light`  | The spike table ran 80 px past the screen; each row now folds into two lines.                                                                                                          |
+| `09-scorecard-1280-light` | Chart labels collided with the curves and moved into a legend; source blocks moved to the spike's 0 to 100% scale, as a 48% lower bound fell off a 50 to 100% scale.                   |
+| `10-test-set-390-light`   | The truth was cut off on the right; it wraps, and its line keys are shorter.                                                                                                           |
+| `11-test-set-1280-light`  | Medium and heavy noise were solid static and were thinned; the invoice gained four lines so it reads as a real order; the "over the total" stamp moved onto the total.                 |
+
+Size added: fonts 495,338 bytes, mock-ups 443,337 bytes, screenshots 10,985,069 bytes (phone shots at twice the density, full page).
+
+## Departures from the brief and the plan
+
+- **Eleven screenshots, not the plan's eight.** The brief asks for each mock-up at 390 and 1,280 px plus the review in dark; the hard cases got a fifth mock-up "beside" the review, so 5 × 2 + 1.
+- **The brief is `docs/design.md`**, as this entry's brief names it; the plan says `docs/design/`, which holds everything else.
+- **The tokens live at `site/src/styles/tokens.css`**, the path proposed for entry 18 to import as it is. Media queries cannot read custom properties, so the breakpoints are recorded as tokens and repeated in the stylesheets.
+- **A second token file for drawn paper** (`docs/design/mockups/document-tokens.css`): the letterhead inks, seal, stain and desk colours are mock-up only; the site's documents are images.
+- **A third, system typeface on the drawn documents only.** The invoices use the system's Arial-metric sans, as office printers do; the interface uses only the two OFL families.
+- **FATURA and CORD rows in the queue** have drawn stand-in thumbnails (a CORD image is held until sign-off), and their totals, like every status and flag in the queue, are marked illustrative.
+- **The browser runs with `--no-sandbox`** and a profile from Python's `tempfile` rather than `mktemp -d`; it is still a fresh directory, removed afterwards.
+
+## Not verified
+
+- Other browsers: only this Chromium build rendered the mock-ups. Windows and macOS font rendering was not seen.
+- That no invented company, tax number or bank account matches a real one: no company or tax register was reachable from this run. Tax numbers start with `00`, which we believe is not issued; banks are fictional names.
+- Keyboard and screen-reader behaviour: the mock-ups are static; an axe run belongs to entry 18.
+- The `prefers-reduced-motion` tokens: the mock-ups have no motion to stop.

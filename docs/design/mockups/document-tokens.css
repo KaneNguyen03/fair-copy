@@ -1,0 +1,48 @@
+:root {
+  --doc-font-print: "Liberation Sans", Arial, "DejaVu Sans", sans-serif;
+  --doc-font-letter: var(--font-text);
+  --doc-font-till: var(--font-figures);
+
+  --doc-size-fine: 0.5rem;
+  --doc-size-small: 0.5625rem;
+  --doc-size-body: 0.6875rem;
+  --doc-size-lead: 0.8125rem;
+  --doc-size-head: 1.125rem;
+  --doc-size-title: 1.625rem;
+  --doc-size-mark: 2.25rem;
+
+  --doc-sheet-width: 36rem;
+  --doc-receipt-width: 17rem;
+
+  --doc-paper: #fffdf8;
+  --doc-paper-laser: #fcfcfa;
+  --doc-paper-thermal: #f4f2ec;
+  --doc-ink: #232220;
+  --doc-ink-soft: #57534c;
+  --doc-ink-faded: #8d8982;
+  --doc-rule: #bdb8ae;
+  --doc-rule-soft: #dedad2;
+  --doc-hp: #1f4a3a;
+  --doc-km: #1c2f52;
+  --doc-km-ink: #f4f1e8;
+  --doc-tm: #6a2c3e;
+  --doc-bw: #276468;
+  --doc-vat-red: #b8322a;
+  --doc-vat-blue: #1d3f8f;
+  --doc-vat-tint: #f2f5fb;
+  --doc-valid: #2f7d3b;
+  --doc-seal: rgb(204 36 36 / 0.72);
+  --doc-pen: #233d8f;
+  --doc-stain: rgb(139 90 43 / 0.16);
+  --doc-stain-edge: rgb(112 66 24 / 0.38);
+  --doc-crease-dark: rgb(60 50 40 / 0.2);
+  --doc-crease-light: rgb(255 255 255 / 0.45);
+  --doc-panel-shade: rgb(60 50 40 / 0.05);
+  --doc-shadow: rgb(25 20 12 / 0.45);
+  --doc-desk: #7d6c58;
+  --doc-desk-dark: #4c4135;
+  --doc-light-falloff: rgb(30 22 12 / 0.28);
+  --doc-glare: rgb(255 255 250 / 0.92);
+  --doc-hatch: rgb(31 42 68 / 0.12);
+  --doc-received: rgb(72 52 150 / 0.78);
+}

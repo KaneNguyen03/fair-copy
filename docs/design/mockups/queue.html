@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Queue · Fair Copy mock-up</title>
+    <link rel="stylesheet" href="../../../site/src/styles/tokens.css" />
+    <link rel="stylesheet" href="document-tokens.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="screens.css" />
+    <link rel="stylesheet" href="queue.css" />
+  </head>
+  <body class="screen-queue">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="page masthead-row">
+        <a class="wordmark" href="queue.html"
+          ><span class="wordmark-mark" aria-hidden="true"></span>Fair Copy</a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="queue.html" aria-current="page">Queue</a
+          ><a href="scorecard.html">Scorecard</a
+          ><a href="test-set.html">Test set</a>
+        </nav>
+        <p class="mockup-note">Design mock-up · every document is invented</p>
+      </div>
+    </header>
+    <main id="main" class="page">
+      <section class="queue-hero" aria-labelledby="queue-title">
+        <div class="queue-intro">
+          <p class="label">
+            Accounts payable · 24 documents · 12 to 22 December 2026
+          </p>
+          <h1 class="title" id="queue-title">
+            Twenty-four papers came in.
+            <span class="title-doubt">Nine need a person.</span>
+          </h1>
+          <p class="lede">
+            Fair Copy reads each invoice and receipt into fields, checks the
+            sums, the purchase order and the supplier's record, and stamps only
+            what is in doubt. The rest goes straight through.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="review.html"
+              >Open the invoice on hold</a
+            >
+            <a class="button" href="scorecard.html">How well it reads</a>
+          </div>
+          <p class="hero-hint small muted">
+            Choices you make here stay in this browser.
+          </p>
+        </div>
+        <figure class="desk" aria-labelledby="desk-caption">
+          <div class="desk-stage">
+            <div class="desk-a">
+              <div
+                class="doc"
+                data-doc="00000318"
+                data-locale="vi"
+                data-currency="VND"
+                data-tax-rate="8"
+                data-flags=""
+              >
+                <article
+                  class="sheet vat"
+                  aria-label="Hóa đơn giá trị gia tăng số 00000318"
+                >
+                  <div class="vat-frame">
+                    <div class="vat-seller">
+                      <div>
+                        <strong>CÔNG TY TNHH BAO BÌ SEN MÂY</strong>
+                        <p>Mã số thuế: 0012457834</p>
+                        <p>
+                          Địa chỉ: Lô B4, đường N3, Khu công nghiệp An Ví, TP.
+                          Hồ Chí Minh
+                        </p>
+                        <p>
+                          Số tài khoản: 1902 3344 5566 tại Ngân hàng TMCP Phương
+                          Ví
+                        </p>
+                        <p>Email: ketoan@senmay.example</p>
+                      </div>
+                      <div class="vat-serial">
+                        <p>Mẫu số: 1</p>
+                        <p>Ký hiệu: 1C26TSM</p>
+                        <p>Số: <b>00000318</b></p>
+                      </div>
+                    </div>
+                    <div class="vat-title">
+                      <h2>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</h2>
+                      <p>(VAT INVOICE)</p>
+                      <p>Ngày 05 tháng 12 năm 2026</p>
+                      <p class="fine">
+                        Mã của CQT: 00B7E5A6C3D24F1E9A8B0C7D6E5F4A3B2C
+                      </p>
+                    </div>
+                    <div class="vat-buyer">
+                      <p>Họ tên người mua hàng: Phòng Mua hàng</p>
+                      <p>Tên đơn vị: CÔNG TY TNHH THƯƠNG MẠI BẾN GIẤY</p>
+                      <p>
+                        Mã số thuế:
+                        <span class="received-host"
+                          >0010562470<span class="received"
+                            >ĐÃ NHẬN<br />21/12/2026</span
+                          ></span
+                        >
+                      </p>
+                      <p>
+                        Địa chỉ: Tầng 3, 88 phố Giấy Dó, phường Hoàn Kiếm, Hà
+                        Nội
+                      </p>
+                      <p>
+                        Hình thức thanh toán: Chuyển khoản · Đơn vị tiền tệ: VND
+                      </p>
+                    </div>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>STT</th>
+                          <th>Tên hàng hóa, dịch vụ</th>
+                          <th>ĐVT</th>
+                          <th>Số lượng</th>
+                          <th>Đơn giá</th>
+                          <th>Thành tiền</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-line>
+                          <td class="n">1</td>
+                          <td>Thùng carton 3 lớp 40 × 30 × 30 cm</td>
+                          <td>Cái</td>
+                          <td class="n" data-qty>500</td>
+                          <td class="n" data-price>8.400</td>
+                          <td class="n" data-amount>4.200.000</td>
+                        </tr>
+                        <tr data-line>
+                          <td class="n">2</td>
+                          <td>Thùng carton 5 lớp 60 × 40 × 40 cm</td>
+                          <td>Cái</td>
+                          <td class="n" data-qty>200</td>
+                          <td class="n" data-price>19.500</td>
+                          <td class="n" data-amount>3.900.000</td>
+                        </tr>
+                        <tr data-line>
+                          <td class="n">3</td>
+                          <td>Băng keo trong 48 mm × 100 yard</td>
+                          <td>Cuộn</td>
+                          <td class="n" data-qty>120</td>
+                          <td class="n" data-price>21.000</td>
+                          <td class="n" data-amount>2.520.000</td>
+                        </tr>
+                        <tr data-line>
+                          <td class="n">4</td>
+                          <td>Màng PE quấn pallet khổ 50 cm</td>
+                          <td>Cuộn</td>
+                          <td class="n" data-qty>30</td>
+                          <td class="n" data-price>145.000</td>
+                          <td class="n" data-amount>4.350.000</td>
+                        </tr>
+                        <tr data-line>
+                          <td class="n">5</td>
+                          <td>Xốp hơi khổ 1 m × 100 m</td>
+                          <td>Cuộn</td>
+                          <td class="n" data-qty>15</td>
+                          <td class="n" data-price>265.000</td>
+                          <td class="n" data-amount>3.975.000</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <dl class="totals">
+                      <dt>Cộng tiền hàng:</dt>
+                      <dd data-subtotal>18.945.000</dd>
+                      <dt>Thuế suất GTGT 8% · Tiền thuế GTGT:</dt>
+                      <dd data-tax>1.515.600</dd>
+                      <dt class="grand">Tổng cộng tiền thanh toán:</dt>
+                      <dd class="grand" data-total>20.460.600</dd>
+                    </dl>
+                    <p class="vat-words">
+                      Số tiền viết bằng chữ: Hai mươi triệu bốn trăm sáu mươi
+                      nghìn sáu trăm đồng.
+                    </p>
+                    <div class="vat-signs">
+                      <div>
+                        <b>Người mua hàng</b
+                        ><span class="fine">(Ký, ghi rõ họ tên)</span>
+                      </div>
+                      <div class="vat-signer">
+                        <b>Người bán hàng</b
+                        ><span class="fine">(Ký, đóng dấu, ghi rõ họ tên)</span>
+                        <svg
+                          class="seal"
+                          viewBox="0 0 100 100"
+                          aria-hidden="true"
+                        >
+                          <circle cx="50" cy="50" r="46" stroke-width="3" />
+                          <circle cx="50" cy="50" r="41" stroke-width="1" />
+                          <circle cx="50" cy="50" r="22" stroke-width="1.5" />
+                          <path
+                            id="seal-arc-1"
+                            d="M 50 50 m -33 0 a 33 33 0 1 1 66 0 a 33 33 0 1 1 -66 0"
+                            fill="none"
+                          />
+                          <text>
+                            <textPath href="#seal-arc-1">
+                              BAO BÌ SEN MÂY ★ TP. HỒ CHÍ MINH ★
+                            </textPath>
+                          </text>
+                          <text x="50" y="47" text-anchor="middle">
+                            CÔNG TY
+                          </text>
+                          <text x="50" y="58" text-anchor="middle">TNHH</text>
+                        </svg>
+                        <div class="valid">
+                          <b>Signature Valid ✓</b
+                          ><span>Ký bởi: CÔNG TY TNHH BAO BÌ SEN MÂY</span
+                          ><span>Ký ngày: 05/12/2026</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <span class="stamp stamp-large desk-stamp-a">Needs review</span>
+            </div>
+            <div class="desk-b">
+              <div
+                class="doc"
+                data-doc="HD-2612-0047"
+                data-locale="vi"
+                data-currency="VND"
+                data-flags=""
+              >
+                <article
+                  class="receipt is-faded"
+                  aria-label="Hóa đơn bán lẻ HD-2612-0047, Cửa hàng tiện lợi Mây Chiều"
+                >
+                  <div class="receipt-head">
+                    <strong>CỬA HÀNG TIỆN LỢI MÂY CHIỀU</strong>
+                    <p>12 đường số 9, phường An Ví</p>
+                    <p>TP. Hồ Chí Minh</p>
+                    <p>MST: 0012893100</p>
+                  </div>
+                  <hr />
+                  <p>HÓA ĐƠN BÁN LẺ</p>
+                  <p>Số: HD-2612-0047</p>
+                  <p>Ngày: 19/12/2026 08:42 · Quầy 03</p>
+                  <hr />
+                  <table>
+                    <tbody>
+                      <tr class="item">
+                        <td colspan="2">Cà phê hạt rang xay (kg)</td>
+                      </tr>
+                      <tr class="sub" data-line>
+                        <td>
+                          <span data-qty>1,35</span> x
+                          <span data-price>245.000</span>
+                        </td>
+                        <td class="n" data-amount>330.750</td>
+                      </tr>
+                      <tr class="item">
+                        <td colspan="2">Sữa đặc có đường (lon)</td>
+                      </tr>
+                      <tr class="sub" data-line>
+                        <td>
+                          <span data-qty>12</span> x
+                          <span data-price>24.500</span>
+                        </td>
+                        <td class="n" data-amount>294.000</td>
+                      </tr>
+                      <tr class="item">
+                        <td colspan="2">Đường cát trắng (kg)</td>
+                      </tr>
+                      <tr class="sub" data-line>
+                        <td>
+                          <span data-qty>2</span> x
+                          <span data-price>28.000</span>
+                        </td>
+                        <td class="n" data-amount>56.000</td>
+                      </tr>
+                      <tr class="item">
+                        <td colspan="2">Trà túi lọc, hộp 25 gói</td>
+                      </tr>
+                      <tr class="sub" data-line>
+                        <td>
+                          <span data-qty>4</span> x
+                          <span data-price>42.000</span>
+                        </td>
+                        <td class="n" data-amount>168.000</td>
+                      </tr>
+                      <tr class="item">
+                        <td colspan="2">Chuối già (kg)</td>
+                      </tr>
+                      <tr class="sub" data-line>
+                        <td>
+                          <span data-qty>2,9</span> x
+                          <span data-price>33.730</span>
+                        </td>
+                        <td class="n" data-amount>97.817</td>
+                      </tr>
+                      <tr class="item">
+                        <td colspan="2">Nước suối 500 ml, thùng 24</td>
+                      </tr>
+                      <tr class="sub" data-line>
+                        <td>
+                          <span data-qty>3</span> x
+                          <span data-price>96.000</span>
+                        </td>
+                        <td class="n" data-amount>288.000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <hr />
+                  <table>
+                    <tbody>
+                      <tr class="grand">
+                        <td>TỔNG CỘNG</td>
+                        <td class="n"><span data-total>1.234.567</span></td>
+                      </tr>
+                      <tr>
+                        <td>Tiền khách đưa</td>
+                        <td class="n" data-tendered>1.300.000</td>
+                      </tr>
+                      <tr>
+                        <td>Tiền thối lại</td>
+                        <td class="n" data-change>65.433</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <hr />
+                  <p>Giá đã bao gồm thuế GTGT.</p>
+                  <p class="receipt-head">Cảm ơn quý khách! Hẹn gặp lại.</p>
+                </article>
+              </div>
+              <span class="tick desk-tick">Auto-accepted</span>
+            </div>
+            <div class="desk-c">
+              <div
+                class="doc"
+                data-doc="HP-24117"
+                data-locale="en"
+                data-currency="USD"
+                data-flags=""
+              >
+                <article
+                  class="sheet fold"
+                  style="--fold-at: 36%"
+                  aria-label="Invoice HP-24117, page 1 of 2"
+                >
+                  <header class="hp-head">
+                    <div class="hp-brand">
+                      <span class="hp-mark" aria-hidden="true"
+                        >H<i>&amp;</i>P</span
+                      >
+                      <div>
+                        <p class="hp-name">Harrow <i>&amp;</i> Pike</p>
+                        <p class="hp-trade">Printworks · Packaging</p>
+                      </div>
+                    </div>
+                    <p class="hp-title">Invoice</p>
+                  </header>
+                  <p class="hp-address">
+                    1180 NW Foundry Row, Portland, OR 97209 · (503) 555-0142 ·
+                    billing@harrow-pike.example
+                  </p>
+                  <div class="parties">
+                    <div>
+                      <h3>Bill to</h3>
+                      <p>
+                        Ben Giay Trading Co., Ltd.<br />3rd floor, 88 Giay Do
+                        Street<br />Hoan Kiem, Hanoi, Vietnam
+                      </p>
+                    </div>
+                    <div>
+                      <h3>Ship to</h3>
+                      <p>
+                        Ben Giay Trading Co., Ltd.<br />Warehouse 2, Lot C7<br />An
+                        Vi Industrial Park<br />Ho Chi Minh City, Vietnam
+                      </p>
+                    </div>
+                    <dl class="facts">
+                      <dt>Invoice no.</dt>
+                      <dd>HP-24117</dd>
+                      <dt>Date</dt>
+                      <dd>12 Dec 2026</dd>
+                      <dt>Terms</dt>
+                      <dd>Net 30</dd>
+                      <dt>Due date</dt>
+                      <dd><span class="smudged">11 Jan 2027</span></dd>
+                      <dt>Your PO</dt>
+                      <dd>PO-2026-0418</dd>
+                    </dl>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th class="n">#</th>
+                        <th>Description</th>
+                        <th class="n">Qty</th>
+                        <th class="n">Unit price</th>
+                        <th class="n">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr data-line>
+                        <td class="n soft">1</td>
+                        <td>Kraft mailer boxes, 30 × 22 × 8 cm</td>
+                        <td class="n" data-qty>400</td>
+                        <td class="n" data-price>1.85</td>
+                        <td class="n" data-amount>740.00</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">2</td>
+                        <td>Tissue paper, 50 × 70 cm, ream of 480</td>
+                        <td class="n" data-qty>6</td>
+                        <td class="n" data-price>38.50</td>
+                        <td class="n" data-amount>231.00</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">3</td>
+                        <td>Thermal labels 100 × 150 mm, roll of 500</td>
+                        <td class="n" data-qty>24</td>
+                        <td class="n" data-price>14.20</td>
+                        <td class="n" data-amount>340.80</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">4</td>
+                        <td>Packing tape, 48 mm × 66 m</td>
+                        <td class="n" data-qty>72</td>
+                        <td class="n" data-price>2.35</td>
+                        <td class="n" data-amount>169.20</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">5</td>
+                        <td>Recycled shredded fill, 10 kg bale</td>
+                        <td class="n" data-qty>8</td>
+                        <td class="n" data-price>21.90</td>
+                        <td class="n" data-amount>175.20</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">6</td>
+                        <td>Poly mailers 25 × 35 cm, pack of 100</td>
+                        <td class="n" data-qty>15</td>
+                        <td class="n" data-price>12.40</td>
+                        <td class="n" data-amount>186.00</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">7</td>
+                        <td>Printed belly bands, 2-colour</td>
+                        <td class="n" data-qty>1,000</td>
+                        <td class="n" data-price>0.42</td>
+                        <td class="n" data-amount>420.00</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">8</td>
+                        <td>Kraft paper roll, 76 cm × 300 m</td>
+                        <td class="n" data-qty>4</td>
+                        <td class="n" data-price>64.75</td>
+                        <td class="n" data-amount>259.00</td>
+                      </tr>
+                      <tr data-line>
+                        <td class="n soft">9</td>
+                        <td>Corner protectors, box of 250</td>
+                        <td class="n" data-qty>6</td>
+                        <td class="n" data-price>18.60</td>
+                        <td class="n" data-amount>111.60</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="continued">Continued on page 2</p>
+                  <div
+                    class="stain"
+                    style="
+                      --stain-top: 21%;
+                      --stain-left: 72%;
+                      --stain-size: 8.5rem;
+                    "
+                  ></div>
+                  <footer class="sheet-foot">
+                    <span
+                      >Harrow &amp; Pike Printworks LLC · Ships worldwide since
+                      1987</span
+                    ><span>Page 1 of 2</span>
+                  </footer>
+                </article>
+              </div>
+              <span class="stamp stamp-hold stamp-large desk-stamp-c"
+                >On hold</span
+              >
+            </div>
+          </div>
+          <figcaption id="desk-caption" class="desk-caption small muted">
+            Three papers from this queue: a Vietnamese VAT invoice with a
+            received stamp over the buyer's tax number, a faded till receipt,
+            and page 1 of a printer's invoice with coffee on the due date.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="queue-list" aria-labelledby="list-title">
+        <div class="section-head">
+          <h2 id="list-title">Queue</h2>
+          <p class="small muted">
+            In doubt first, then newest.
+            <span class="illustrative">Illustrative</span> statuses and flags:
+            no document has been read yet.
+          </p>
+        </div>
+        <div class="tally" role="group" aria-label="Filter by status">
+          <button
+            class="tally-cell tally-all"
+            type="button"
+            aria-pressed="true"
+          >
+            <span class="tally-mark label">All</span
+            ><span class="tally-count figure">24</span
+            ><span class="tally-note">9 need a person</span>
+          </button>
+          <button
+            class="tally-cell"
+            type="button"
+            aria-pressed="false"
+            data-count-status="hold"
+          >
+            <span class="tally-mark"
+              ><span class="stamp stamp-hold">On hold</span></span
+            ><span class="tally-count figure">3</span
+            ><span class="tally-note">bank account, duplicate, unreadable</span>
+          </button>
+          <button
+            class="tally-cell"
+            type="button"
+            aria-pressed="false"
+            data-count-status="review"
+          >
+            <span class="tally-mark"
+              ><span class="stamp">Needs review</span></span
+            ><span class="tally-count figure">6</span
+            ><span class="tally-note">sums, dates, purchase orders</span>
+          </button>
+          <button
+            class="tally-cell"
+            type="button"
+            aria-pressed="false"
+            data-count-status="released"
+          >
+            <span class="tally-mark"
+              ><span class="stamp stamp-released">Released</span></span
+            ><span class="tally-count figure">2</span
+            ><span class="tally-note">cleared by you, in this browser</span>
+          </button>
+          <button
+            class="tally-cell"
+            type="button"
+            aria-pressed="false"
+            data-count-status="accepted"
+          >
+            <span class="tally-mark"
+              ><span class="tick status-accepted">Auto-accepted</span></span
+            ><span class="tally-count figure">13</span
+            ><span class="tally-note">no flag, every check a match</span>
+          </button>
+        </div>
+        <div class="filters">
+          <div class="filter" role="group" aria-labelledby="f-source">
+            <span class="label" id="f-source">Source</span>
+            <div class="chips">
+              <button class="chip" type="button" aria-pressed="true">All</button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-source="generated"
+              >
+                Generated <span class="figure">14</span></button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-source="photographed"
+              >
+                Printed &amp; photographed <span class="figure">4</span></button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-source="fatura"
+              >
+                FATURA <span class="figure">3</span></button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-source="cord"
+              >
+                CORD <span class="figure">3</span>
+              </button>
+            </div>
+          </div>
+          <div class="filter" role="group" aria-labelledby="f-damage">
+            <span class="label" id="f-damage">Damage</span>
+            <div class="chips">
+              <button class="chip" type="button" aria-pressed="true">Any</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Clean</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Blur</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Tilt</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Fold</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Stain</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Stamp</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Fade</button
+              ><button class="chip" type="button" aria-pressed="false">
+                Glare
+              </button>
+            </div>
+          </div>
+          <div class="filter" role="group" aria-labelledby="f-lang">
+            <span class="label" id="f-lang">Language</span>
+            <div class="chips">
+              <button class="chip" type="button" aria-pressed="true">Any</button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-lang="en"
+              >
+                English <span class="figure">13</span></button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-lang="vi"
+              >
+                Vietnamese <span class="figure">8</span></button
+              ><button
+                class="chip"
+                type="button"
+                aria-pressed="false"
+                data-count-lang="id"
+              >
+                Indonesian <span class="figure">3</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <table class="ledger queue-table">
+          <caption class="visually-hidden">
+            The 24 documents in the queue, in doubt first
+          </caption>
+          <thead>
+            <tr>
+              <th><span class="visually-hidden">Image</span></th>
+              <th>Document</th>
+              <th>Received</th>
+              <th class="num">Total</th>
+              <th class="num">Flags</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              data-status="hold"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="HP-24117"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-hp d-stain d-fold"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="review.html"
+                  >Harrow &amp; Pike Printworks</a
+                ><span class="row-meta"
+                  ><span class="figure">HP-24117</span> · English · Generated ·
+                  stain, fold<span class="row-received">
+                    · received 22 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">22 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>4,130.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="3"
+                  >3 flags</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp stamp-hold">On hold</span>
+              </td>
+            </tr>
+            <tr
+              data-status="hold"
+              data-source="photographed"
+              data-lang="en"
+              data-queue-doc="KF-90233"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-km thumb-photo"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Kestrelmoor Freight</a
+                ><span class="row-meta"
+                  ><span class="figure">KF-90233</span> · English · Printed
+                  &amp; photographed · fold, glare<span class="row-received">
+                    · received 22 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">22 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>2,100.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="2"
+                  >2 flags</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp stamp-hold">On hold</span>
+              </td>
+            </tr>
+            <tr
+              data-status="hold"
+              data-source="photographed"
+              data-lang="vi"
+              data-queue-doc="0000412"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-vat thumb-photo d-tilt"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Công ty TNHH In Ấn Mực Tím</a
+                ><span class="row-meta"
+                  ><span class="figure">0000412</span> · Vietnamese · Printed
+                  &amp; photographed · tilt<span class="row-received">
+                    · received 22 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">22 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >2,970,000&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp stamp-hold">On hold</span>
+              </td>
+            </tr>
+            <tr
+              data-status="review"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="TC-1187"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-tm d-blur" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Tallowmere Catering</a
+                ><span class="row-meta"
+                  ><span class="figure">TC-1187</span> · English · Generated ·
+                  blur<span class="row-received"> · received 21 Dec</span></span
+                >
+              </td>
+              <td class="cell-received figure">21 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>663.16 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp">Needs review</span>
+              </td>
+            </tr>
+            <tr
+              data-status="review"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="00000318"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-vat d-stamp" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Công ty TNHH Bao Bì Sen Mây</a
+                ><span class="row-meta"
+                  ><span class="figure">00000318</span> · Vietnamese · Generated
+                  · stamp<span class="row-received">
+                    · received 21 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">21 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >20,460,600&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp">Needs review</span>
+              </td>
+            </tr>
+            <tr
+              data-status="review"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="PM-3310"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb d-tilt" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Pellmont Cold Chain</a
+                ><span class="row-meta"
+                  ><span class="figure">PM-3310</span> · English · Generated ·
+                  tilt<span class="row-received"> · received 20 Dec</span></span
+                >
+              </td>
+              <td class="cell-received figure">20 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>1,872.40 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp">Needs review</span>
+              </td>
+            </tr>
+            <tr
+              data-status="review"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="00001907"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-vat d-fade" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Công ty CP Vận Tải Cánh Cò</a
+                ><span class="row-meta"
+                  ><span class="figure">00001907</span> · Vietnamese · Generated
+                  · fade<span class="row-received">
+                    · received 20 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">20 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >7,560,000&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp">Needs review</span>
+              </td>
+            </tr>
+            <tr
+              data-status="review"
+              data-source="fatura"
+              data-lang="en"
+              data-queue-doc="FATURA-21"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-bw" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">FATURA invoice, template 21</a
+                ><span class="row-meta"
+                  >English · FATURA, synthetic · CC BY 4.0<span
+                    class="row-received"
+                  >
+                    · received 19 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">19 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>948.50 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp">Needs review</span>
+              </td>
+            </tr>
+            <tr
+              data-status="review"
+              data-source="cord"
+              data-lang="id"
+              data-queue-doc="CORD-T1"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-held" aria-hidden="true"
+                  ><span class="thumb-held-label">CORD</span></span
+                >
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">CORD receipt</a
+                ><span class="row-meta"
+                  >Indonesian · CORD, real · image after sign-off<span
+                    class="row-received"
+                  >
+                    · received 18 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">18 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>62,000.00 IDR</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure has-flags" data-flags-count="1"
+                  >1 flag</span
+                >
+              </td>
+              <td class="cell-status">
+                <span class="stamp">Needs review</span>
+              </td>
+            </tr>
+            <tr
+              data-status="released"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="QO-7731"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-bw" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Quillon Office Interiors</a
+                ><span class="row-meta"
+                  ><span class="figure">QO-7731</span> · English · Generated ·
+                  clean<span class="row-received">
+                    · received 18 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">18 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>3,415.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">cleared</span>
+              </td>
+              <td class="cell-status">
+                <span class="stamp stamp-released">Released</span>
+              </td>
+            </tr>
+            <tr
+              data-status="released"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="00000226"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-vat d-fold" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Công ty TNHH Điện Lạnh Gió Bấc</a
+                ><span class="row-meta"
+                  ><span class="figure">00000226</span> · Vietnamese · Generated
+                  · fold<span class="row-received">
+                    · received 17 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">17 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >12,096,000&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">cleared</span>
+              </td>
+              <td class="cell-status">
+                <span class="stamp stamp-released">Released</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="HD-2612-0047"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-receipt d-fade"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Cửa hàng tiện lợi Mây Chiều</a
+                ><span class="row-meta"
+                  ><span class="figure">HD-2612-0047</span> · Vietnamese ·
+                  Generated · fade<span class="row-received">
+                    · received 19 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">19 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >1,234,567&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="SS-0459"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Saltmarsh Signage</a
+                ><span class="row-meta"
+                  ><span class="figure">SS-0459</span> · English · Generated ·
+                  clean<span class="row-received">
+                    · received 19 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">19 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>1,250.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="FR-55102"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-receipt d-blur"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Ferrowind Hardware</a
+                ><span class="row-meta"
+                  ><span class="figure">FR-55102</span> · English · Generated ·
+                  blur<span class="row-received"> · received 18 Dec</span></span
+                >
+              </td>
+              <td class="cell-received figure">18 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>86.43 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="0000873"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-vat" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#"
+                  >Công ty TNHH Văn Phòng Phẩm Gió Nam</a
+                ><span class="row-meta"
+                  ><span class="figure">0000873</span> · Vietnamese · Generated
+                  · clean<span class="row-received">
+                    · received 18 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">18 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >3,348,000&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="fatura"
+              data-lang="en"
+              data-queue-doc="FATURA-31"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-tm" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">FATURA invoice, template 31</a
+                ><span class="row-meta"
+                  >English · FATURA, synthetic · CC BY 4.0<span
+                    class="row-received"
+                  >
+                    · received 17 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">17 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>1,206.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="cord"
+              data-lang="id"
+              data-queue-doc="CORD-T2"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-held" aria-hidden="true"
+                  ><span class="thumb-held-label">CORD</span></span
+                >
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">CORD receipt</a
+                ><span class="row-meta"
+                  >Indonesian · CORD, real · image after sign-off<span
+                    class="row-received"
+                  >
+                    · received 17 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">17 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>47,500.00 IDR</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="en"
+              data-queue-doc="BC-20918"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-km d-stamp" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Bluecap Water Co.</a
+                ><span class="row-meta"
+                  ><span class="figure">BC-20918</span> · English · Generated ·
+                  stamp<span class="row-received">
+                    · received 16 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">16 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>214.80 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="photographed"
+              data-lang="en"
+              data-queue-doc="OC-6604"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-tm thumb-photo"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Ostrander Courier</a
+                ><span class="row-meta"
+                  ><span class="figure">OC-6604</span> · English · Printed &amp;
+                  photographed · shadow<span class="row-received">
+                    · received 16 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">16 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>392.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="HD-1512-0112"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-receipt d-tilt"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Nhà sách Lá Bàng</a
+                ><span class="row-meta"
+                  ><span class="figure">HD-1512-0112</span> · Vietnamese ·
+                  Generated · tilt<span class="row-received">
+                    · received 15 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">15 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >486,000&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="fatura"
+              data-lang="en"
+              data-queue-doc="FATURA-41"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb" aria-hidden="true"></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">FATURA invoice, template 41</a
+                ><span class="row-meta"
+                  >English · FATURA, synthetic · CC BY 4.0<span
+                    class="row-received"
+                  >
+                    · received 15 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">15 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>2,730.25 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="cord"
+              data-lang="id"
+              data-queue-doc="CORD-T3"
+            >
+              <td class="cell-thumb">
+                <span class="thumb thumb-held" aria-hidden="true"
+                  ><span class="thumb-held-label">CORD</span></span
+                >
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">CORD receipt</a
+                ><span class="row-meta"
+                  >Indonesian · CORD, real · image after sign-off<span
+                    class="row-received"
+                  >
+                    · received 14 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">14 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>118,000.00 IDR</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="generated"
+              data-lang="vi"
+              data-queue-doc="0002210"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-receipt d-stain"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Bếp Cơm Nhà Mây</a
+                ><span class="row-meta"
+                  ><span class="figure">0002210</span> · Vietnamese · Generated
+                  · stain<span class="row-received">
+                    · received 14 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">14 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total
+                  >1,650,000&#8199;&#8199;&#8199; VND</span
+                >
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+            <tr
+              data-status="accepted"
+              data-source="photographed"
+              data-lang="en"
+              data-queue-doc="KF-90198"
+            >
+              <td class="cell-thumb">
+                <span
+                  class="thumb thumb-km thumb-photo d-fold"
+                  aria-hidden="true"
+                ></span>
+              </td>
+              <td class="cell-doc">
+                <a class="doc-link" href="#">Kestrelmoor Freight</a
+                ><span class="row-meta"
+                  ><span class="figure">KF-90198</span> · English · Printed
+                  &amp; photographed · fold<span class="row-received">
+                    · received 12 Dec</span
+                  ></span
+                >
+              </td>
+              <td class="cell-received figure">12 Dec</td>
+              <td class="cell-total num">
+                <span class="figure" data-total>1,980.00 USD</span>
+              </td>
+              <td class="cell-flags num">
+                <span class="figure" data-flags-count="0">—</span>
+              </td>
+              <td class="cell-status">
+                <span class="tick status-accepted">Auto-accepted</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="sentence-note" aria-labelledby="sentence-title">
+        <h2 class="label" id="sentence-title">
+          Where the figures will come from
+        </h2>
+        <p>
+          These results come from 270 test documents: 50 real Indonesian shop
+          receipts (CORD, scored on totals and line items only), 40 real US
+          television-advertising invoices (FCC public files, scored on four
+          header fields and not shown here), 20 real Vietnamese receipts
+          photographed by the author, 30 synthetic invoices on layouts copied
+          from real ones (FATURA), 100 invoices we generated and damaged by
+          software, and 30 of those generated and FATURA invoices printed,
+          folded and photographed for real; supplier matching is tested on
+          generated records only.
+        </p>
+        <p class="small">
+          <a href="scorecard.html">Read the scorecard</a> · CORD images appear
+          only after the author signs off each one; FATURA pages are shown under
+          CC BY 4.0.
+        </p>
+      </aside>
+    </main>
+    <footer class="page foot">
+      <p>
+        Fair Copy reads invoices and receipts into checked data and sends a
+        person only what is in doubt. A portfolio project by Kane Nguyen, MIT
+        licence.
+      </p>
+      <p>
+        This is a design mock-up for plan entry 3. Every supplier, person,
+        number and account in it is invented; e-mail addresses use reserved
+        example domains. A figure marked
+        <span class="illustrative">Illustrative</span> is drawn for the mock-up
+        and has not been measured.
+      </p>
+    </footer>
+  </body>
+</html>
