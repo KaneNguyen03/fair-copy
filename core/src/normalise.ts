@@ -650,11 +650,14 @@ const bankIntroduced = /^(?:(?:tại|at|di)(?!\p{L})[\s:.]*(?=\p{L})|bank\s*:)/i
 const bankWord = /bank|ngân\s+hàng|(?<!\p{L})nh(?!\p{L})/iu;
 
 const bankNameAfter = (rest: string): string | null => {
-  const text = tidy(rest.replace(otherCaption, ""))
-    .replace(leadingMarks, "")
+  const whole = tidy(rest.replace(otherCaption, "")).replace(leadingMarks, "");
+  const bare = whole
     .replace(/^(?:\([^()]*\)|vnd|idr)/iu, "")
     .replace(leadingMarks, "");
-  if (!bankIntroduced.test(text) && !bankWord.test(text)) {
+  const text = [bare, whole].find(
+    (part) => bankIntroduced.test(part) || bankWord.test(part),
+  );
+  if (text === undefined) {
     return null;
   }
   const name = text
@@ -727,7 +730,7 @@ export const parseBankAccount = (
   }
   if (
     /^\s*(?:[a-z]+\d|\d+[a-z])/iu.test(clean) ||
-    /(?<![\p{L}\d])[a-z]{2}\d{2}(?=[a-z\d]{10}| [a-z\d]{4}(?![a-z\d]))/iu.test(
+    /(?<![\p{L}\d])[a-z]{2}\d{2}(?=[a-z\d]{10}| [a-z\d]{4}(?![a-z\d])| \d{4}|[a-z]{4} \d{4})/iu.test(
       clean,
     )
   ) {

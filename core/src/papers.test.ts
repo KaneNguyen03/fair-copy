@@ -932,6 +932,41 @@ const papers: Row[] = [
     "0123456789 tại Vietcombank, nội dung HD00123",
     "domestic VN 0123456789 at vietcombank",
   ],
+  [
+    "round 4",
+    "bank account",
+    "vi-VN, VND",
+    "0071001234567 (Vietcombank - CN Tân Bình)",
+    "domestic VN 0071001234567 at (vietcombank - cn tân bình)",
+  ],
+  [
+    "round 4",
+    "bank account",
+    "id-ID, IDR",
+    "1234567890 (Bank Mandiri)",
+    "domestic ID 1234567890 at (bank mandiri)",
+  ],
+  [
+    "round 4",
+    "bank account",
+    "en-GB, GBP",
+    "Account 87654321 (Lloyds Bank)",
+    "domestic GB 87654321 at (lloyds bank)",
+  ],
+  [
+    "round 4",
+    "bank account",
+    "vi-VN, VND",
+    "0071001234567 (VND) tại Vietcombank",
+    "domestic VN 0071001234567 at vietcombank",
+  ],
+  [
+    "round 4",
+    "bank account",
+    "vi-VN, VND",
+    "0071001234567 (VND)",
+    "domestic VN 0071001234567",
+  ],
 ];
 
 const refused: [from: string, kind: Kind, place: Place, text: string][] = [
@@ -987,6 +1022,14 @@ const refused: [from: string, kind: Kind, place: Place, text: string][] = [
     "en-US, USD",
     "PO12345 Routing 021000021 Account 123456789",
   ],
+  ["round 4", "bank account", "en-GB, GBP", "Barclays GB29NWBK 601613 3192681"],
+  [
+    "round 4",
+    "bank account",
+    "en-GB, GBP",
+    "Commerzbank DE89 37040044 053201300",
+  ],
+  ["round 4", "bank account", "en-GB, GBP", "UBS CH93 00762 011623852957"],
 ];
 
 describe("texts as they stand on Vietnamese, Indonesian, British and American papers, each with the source of its form", () => {

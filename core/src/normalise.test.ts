@@ -607,6 +607,8 @@ const schemaShape: [
   ["normaliseIdentifier", "Text", (text) => normaliseIdentifier(text)],
 ];
 
+const propertyTimeLimit = 180_000;
+
 describe("property: every reading of any string fits the schema", () => {
   const random = seeded(7);
   const pool = [
@@ -646,35 +648,39 @@ describe("property: every reading of any string fits the schema", () => {
       () => pool[Math.floor(random() * pool.length)],
     ).join("");
 
-  it("for ten thousand strings of up to 300 pieces, in every locale and currency", () => {
-    const kinds = new Set<string>();
-    for (let round = 0; round < 10_000; round += 1) {
-      const context: Context = {
-        locale: allLocales[round % allLocales.length] ?? null,
-        currency: round % 6 === 5 ? null : (allCurrencies[round % 6] ?? null),
-        country: null,
-        separators: allSeparators[round % allSeparators.length] ?? null,
-      };
-      const sample = text();
-      for (const [name, definition, parse] of schemaShape) {
-        const reading = parse(sample, context);
-        kinds.add(reading.kind);
-        const values =
-          reading.kind === "ok"
-            ? [reading.value]
-            : reading.kind === "ambiguous"
-              ? reading.candidates
-              : [];
-        for (const value of values) {
-          expect(
-            errorsAgainst(definition, value),
-            `${name} ${JSON.stringify(sample)}`,
-          ).toEqual([]);
+  it(
+    "for ten thousand strings of up to 300 pieces, in every locale and currency",
+    () => {
+      const kinds = new Set<string>();
+      for (let round = 0; round < 10_000; round += 1) {
+        const context: Context = {
+          locale: allLocales[round % allLocales.length] ?? null,
+          currency: round % 6 === 5 ? null : (allCurrencies[round % 6] ?? null),
+          country: null,
+          separators: allSeparators[round % allSeparators.length] ?? null,
+        };
+        const sample = text();
+        for (const [name, definition, parse] of schemaShape) {
+          const reading = parse(sample, context);
+          kinds.add(reading.kind);
+          const values =
+            reading.kind === "ok"
+              ? [reading.value]
+              : reading.kind === "ambiguous"
+                ? reading.candidates
+                : [];
+          for (const value of values) {
+            expect(
+              errorsAgainst(definition, value),
+              `${name} ${JSON.stringify(sample)}`,
+            ).toEqual([]);
+          }
         }
       }
-    }
-    expect([...kinds].sort()).toEqual(["ambiguous", "invalid", "ok"]);
-  });
+      expect([...kinds].sort()).toEqual(["ambiguous", "invalid", "ok"]);
+    },
+    propertyTimeLimit,
+  );
 });
 
 describe("property: an amount depends only on its text, the locale, the currency and the document's separators", () => {
@@ -725,43 +731,47 @@ describe("property: an amount depends only on its text, the locale, the currency
       })),
     );
 
-  it("gives one value for an amount in every locale and with any separators, or none", () => {
-    let read = 0;
-    for (let round = 0; round < 4_000; round += 1) {
-      const sample = text();
-      for (const currency of allCurrencies) {
-        for (const parse of [parseAmount, parseDiscount]) {
-          const values = new Set(
-            readingsOf(sample, currency, parse).flatMap(({ reading }) =>
-              reading.kind === "ok" ? [JSON.stringify(reading.value)] : [],
-            ),
-          );
-          expect(values.size, `${sample} in ${currency}`).toBeLessThanOrEqual(
-            1,
-          );
-          read += values.size;
-          for (const country of ["VN", "ID", "GB", "US"] as const) {
-            expect(
-              parse(sample, {
-                locale: null,
-                currency,
-                country,
-                separators: null,
-              }),
-            ).toEqual(
-              parse(sample, {
-                locale: null,
-                currency,
-                country: null,
-                separators: null,
-              }),
+  it(
+    "gives one value for an amount in every locale and with any separators, or none",
+    () => {
+      let read = 0;
+      for (let round = 0; round < 4_000; round += 1) {
+        const sample = text();
+        for (const currency of allCurrencies) {
+          for (const parse of [parseAmount, parseDiscount]) {
+            const values = new Set(
+              readingsOf(sample, currency, parse).flatMap(({ reading }) =>
+                reading.kind === "ok" ? [JSON.stringify(reading.value)] : [],
+              ),
             );
+            expect(values.size, `${sample} in ${currency}`).toBeLessThanOrEqual(
+              1,
+            );
+            read += values.size;
+            for (const country of ["VN", "ID", "GB", "US"] as const) {
+              expect(
+                parse(sample, {
+                  locale: null,
+                  currency,
+                  country,
+                  separators: null,
+                }),
+              ).toEqual(
+                parse(sample, {
+                  locale: null,
+                  currency,
+                  country: null,
+                  separators: null,
+                }),
+              );
+            }
           }
         }
       }
-    }
-    expect(read).toBeGreaterThan(1_000);
-  });
+      expect(read).toBeGreaterThan(1_000);
+    },
+    propertyTimeLimit,
+  );
 
   it("never reads a unit price or a quantity a thousand times apart without a flag when nothing decides", () => {
     for (let round = 0; round < 4_000; round += 1) {

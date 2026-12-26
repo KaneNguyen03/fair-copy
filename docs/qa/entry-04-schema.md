@@ -209,3 +209,17 @@ texts-d3 to d7, documents-f2 and f3, the two forms flagged in both trees, and th
 | `npm run schema:types` | 0    | rewrites `core/src/document.generated.ts` with no change                        |
 
 The first `npm test` of this round ran at a load average of 27 and two property tests of `normalise.test.ts` passed Vitest's 60 s timeout (99 s and 90 s). Run alone, those tests take the same processor time on this tree and on `b1c9f43` (10.9 s and 10.8 s), so the change is not slower; the rerun passed.
+
+## Review round 4
+
+A reader compared `24625a2` with the two heads before it and found two losses; the engineering re-review added one Note. Run on 26 December 2026 (UTC), each command under `nice -n 10`.
+
+On `24625a2`: "0071001234567 (Vietcombank - CN Tân Bình)", "1234567890 (Bank Mandiri)" and "Account 87654321 (Lloyds Bank)" gave `bankName: null`, where `b1c9f43` gave the bracketed bank; "Barclays GB29NWBK 601613 3192681", "Commerzbank DE89 37040044 053201300" and "UBS CH93 00762 011623852957" read as domestic accounts. The coordinator's two-edit patch is applied unchanged: `bankNameAfter` keeps the bracket when the rest names no bank, and the IBAN-shaped test also takes two letters and two digits before a space and four digits, or before four letters, a space and four digits. With `normalise.ts` put back to `24625a2`, `papers.test.ts` gives `6 failed | 346 passed (352)`: the six texts. "(VND) tại Vietcombank", "(VND)" and the reference, VAT and "nội dung" blocks are green on both trees. The two normaliser property tests have a limit of 180 s of their own; their number of cases is unchanged. The four limits the coordinator named are lines in `docs/schema.md`.
+
+| Command                | Exit | Result                                                                          |
+| ---------------------- | ---- | ------------------------------------------------------------------------------- |
+| `npm run lint`         | 0    | both ESLint passes, Prettier, Ruff, the comment twin and the privacy gate clean |
+| `npm run typecheck`    | 0    | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`                 |
+| `npm test`             | 0    | Vitest `Test Files 9 passed (9)`, `Tests 665 passed (665)`; pytest `279 passed` |
+| `npm run build`        | 0    | the placeholder site builds                                                     |
+| `npm run schema:types` | 0    | rewrites `core/src/document.generated.ts` with no change                        |
