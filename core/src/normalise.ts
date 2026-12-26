@@ -644,18 +644,24 @@ export const parseTaxId = (text: string, context: Context): Reading<TaxId> => {
 };
 
 const otherCaption =
-  /(?<!\p{L})(?:ref(?:erence)?|iban|bic|swift|sort\s*code|s\/c|acc(?:oun)?t?|a\/c|payment|a\.?\s?\/?n\.?|atas\s+nama|chủ\s+(?:tk|tài\s+khoản))(?!\p{L}).*$/isu;
-const bankNamed =
-  /^[\s,;:.|-]*(?:\([^()]*\)|vnd|idr)?[\s,;:.|-]*(?:(?:tại|at|di)(?!\p{L})\s*[:.]?\s*(?=\p{L})|bank\s*:\s*|(?=.*(?:bank|ngân\s+hàng|(?<!\p{L})nh(?!\p{L}))))/iu;
+  /(?<!\p{L})(?:ref(?:erence)?|iban|bic|swift|sort\s*code|s\/c|acc(?:oun)?t?|a\/c|payment|nội\s+dung|a(?:\.\s?\/?|\s?\/\s?)n\.?|an\.?(?=\s+(?:pt|cv)(?!\p{L}))|atas\s+nama|chủ\s+(?:tk|tài\s+khoản))(?!\p{L}).*$/isu;
+const leadingMarks = /^[\s,;:.|-]+/u;
+const bankIntroduced = /^(?:(?:tại|at|di)(?!\p{L})[\s:.]*(?=\p{L})|bank\s*:)/iu;
+const bankWord = /bank|ngân\s+hàng|(?<!\p{L})nh(?!\p{L})/iu;
 
 const bankNameAfter = (rest: string): string | null => {
-  const text = tidy(rest.replace(otherCaption, ""));
-  const name = bankNamed.test(text)
-    ? text
-        .replace(bankNamed, "")
-        .replace(/[\s,;:.|(-]+$/u, "")
-        .toLowerCase()
-    : "";
+  const text = tidy(rest.replace(otherCaption, ""))
+    .replace(leadingMarks, "")
+    .replace(/^(?:\([^()]*\)|vnd|idr)/iu, "")
+    .replace(leadingMarks, "");
+  if (!bankIntroduced.test(text) && !bankWord.test(text)) {
+    return null;
+  }
+  const name = text
+    .replace(bankIntroduced, "")
+    .replace(/[\s,;:.|(-]+$/u, "")
+    .trim()
+    .toLowerCase();
   return /\p{L}/u.test(name) ? name : null;
 };
 
@@ -721,7 +727,9 @@ export const parseBankAccount = (
   }
   if (
     /^\s*(?:[a-z]+\d|\d+[a-z])/iu.test(clean) ||
-    /(?<![\p{L}\d])[a-z]{2}\d{2}(?=[a-z\d]| [a-z\d]{4})/iu.test(clean)
+    /(?<![\p{L}\d])[a-z]{2}\d{2}(?=[a-z\d]{10}| [a-z\d]{4}(?![a-z\d]))/iu.test(
+      clean,
+    )
   ) {
     return invalid("begins like an IBAN and is not one");
   }
@@ -796,6 +804,8 @@ export const documentSeparators = (
   textsWithThreeDecimals: string[] = [],
 ): Separators | null => {
   const styles = new Set<string>();
+  const single = new Set<string>();
+  let severalMarks = false;
   for (const [index, text] of [...texts, ...textsWithThreeDecimals].entries()) {
     const core = tooLong(text)
       ? null
@@ -808,15 +818,19 @@ export const documentSeparators = (
     }
     const fraction = digits.slice(digits.lastIndexOf(last) + 1);
     if (marks.some((mark) => mark !== last)) {
+      severalMarks = true;
       styles.add(last);
-    } else if (
-      marks.length > 1 ||
-      (fraction.length === 3 && index < texts.length)
-    ) {
+    } else if (marks.length > 1) {
+      severalMarks = true;
       styles.add(last === "." ? "," : ".");
+    } else if (fraction.length === 3 && index < texts.length) {
+      single.add(last === "." ? "," : ".");
     } else if (fraction.length !== 3) {
       styles.add(last);
     }
+  }
+  if (!severalMarks) {
+    single.forEach((style) => styles.add(style));
   }
   const [decimal] = styles;
   if (styles.size !== 1 || !decimal) {

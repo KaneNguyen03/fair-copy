@@ -177,3 +177,35 @@ papers-c6, c7 and c8, honest-c4 to c9 and readers-c3 to c6 are lines in `docs/sc
 | `npm test`             | 0    | Vitest `Test Files 9 passed (9)`, `Tests 633 passed (633)`; pytest `279 passed` |
 | `npm run build`        | 0    | the placeholder site builds                                                     |
 | `npm run schema:types` | 0    | rewrites `core/src/document.generated.ts` with no change                        |
+
+## Review round 3
+
+The last look at `b1c9f43` found three places where that commit made something worse. Run on 26 December 2026 (UTC), each command under `nice -n 10`.
+
+### Reproduced on `b1c9f43` first
+
+| Point        | On `b1c9f43`                                                                                                                                                                                        |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| texts-d1     | ten bank and branch names with "An" are cut: "ngân hàng tmcp", "vietcombank cn long", "bidv", "agribank chi nhánh hội", "mb bank pgd"                                                               |
+| texts-d2     | four British reference or VAT blocks and "0123456789 tại Vietcombank, nội dung HD00123" are refused as "begins like an IBAN and is not one"                                                         |
+| documents-f1 | vi-VN and id-ID: one misread "800.000" or "852.000" or "300.000" makes the separators `null`, and 1.250 and 1.375 read as 1,250 and 1,375 (silent without a unit price, `line-arithmetic` with one) |
+
+### Fixed, and each new row failing on `b1c9f43`
+
+`otherCaption` asks for a dot or a slash in "a.n." and "a/n", or "an" before PT or CV, and takes "nội dung"; the second IBAN pattern needs ten more letters or digits, or a group of four; one mark before three digits counts only when no amount carries two marks or more. With `normalise.ts` put back to `b1c9f43`, the `papers` and `rules` tests give `21 failed | 404 passed (425)`: the ten names, the five blocks and the six receipts. Three guards pass on both trees, as they should: "di Bank Mandiri an PT Contoh Jaya" keeps only the bank, "BCA 1234567890 an PT Contoh Jaya" gives no bank, and "PO12345 Routing …" stays refused. The 22 one-character removals of the example's IBAN stay refused.
+
+The engineering re-review of `b1c9f43` added one Should-fix: `bankNamed` backtracked, so `parseBankAccount` on "1234567 " followed by 1,992 commas took tens of seconds. The leading marks, the bracket and `vnd` or `idr` now come off in steps of their own, and the bank words are a separate test; the same reproduction script gives the same results as before the change. The length test has two such rows; with `b1c9f43`'s `normalise.ts` the parser's row at the limit took `54835` ms against its bound of 500 and failed.
+
+texts-d3 to d7, documents-f2 and f3, the two forms flagged in both trees, and the fields `lines-sum` reads beyond its row are lines in `docs/schema.md`.
+
+### The gates
+
+| Command                | Exit | Result                                                                          |
+| ---------------------- | ---- | ------------------------------------------------------------------------------- |
+| `npm run lint`         | 0    | both ESLint passes, Prettier, Ruff, the comment twin and the privacy gate clean |
+| `npm run typecheck`    | 0    | `tsc -b` clean; `ruff check --select ANN`: `All checks passed!`                 |
+| `npm test`             | 0    | Vitest `Test Files 9 passed (9)`, `Tests 657 passed (657)`; pytest `279 passed` |
+| `npm run build`        | 0    | the placeholder site builds                                                     |
+| `npm run schema:types` | 0    | rewrites `core/src/document.generated.ts` with no change                        |
+
+The first `npm test` of this round ran at a load average of 27 and two property tests of `normalise.test.ts` passed Vitest's 60 s timeout (99 s and 90 s). Run alone, those tests take the same processor time on this tree and on `b1c9f43` (10.9 s and 10.8 s), so the change is not slower; the rerun passed.

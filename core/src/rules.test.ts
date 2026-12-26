@@ -1553,6 +1553,61 @@ describe("honest documents pass, and one planted fault beside each is flagged", 
   });
 });
 
+const misreadMark: [string, Setting, Texts, RowTexts[], number][] = [
+  ...([vietnameseReceipt, indonesian] as const).flatMap(
+    (setting): [string, Setting, Texts, RowTexts[], number][] => [
+      [
+        `${setting.locale}: 1.250 = 300,000 and 2 = 800.000, total 1,100,000`,
+        setting,
+        { total: "1,100,000" },
+        [
+          { description: "Thịt bò", quantity: "1.250", amount: "300,000" },
+          { description: "Cá", quantity: "2", amount: "800.000" },
+        ],
+        1_250,
+      ],
+      [
+        `${setting.locale}: 1.375 = 412,500 and 3 = 852.000, total 1,264,500`,
+        setting,
+        { total: "1,264,500" },
+        [
+          { description: "Thịt bò", quantity: "1.375", amount: "412,500" },
+          { description: "Cá", quantity: "3", amount: "852.000" },
+        ],
+        1_375,
+      ],
+      [
+        `${setting.locale}: 1.250 x 240,000 = 300.000 and 2 x 400,000 = 800,000, total 1,100,000`,
+        setting,
+        { total: "1,100,000" },
+        [
+          {
+            description: "Thịt bò",
+            quantity: "1.250",
+            unitPrice: "240,000",
+            amount: "300.000",
+          },
+          {
+            description: "Cá",
+            quantity: "2",
+            unitPrice: "400,000",
+            amount: "800,000",
+          },
+        ],
+        1_250,
+      ],
+    ],
+  ),
+];
+
+describe("one misread mark does not turn the separators of a comma-grouped paper round", () => {
+  it.each(misreadMark)("%s", (_, setting, fields, rows, milli) => {
+    const document = fromPaper({ setting, fields, rows });
+    expect(rowsOf(document)[0]?.quantity).toMatchObject({ value: { milli } });
+    expect(validate(document)).toEqual([]);
+  });
+});
+
 const exampleIban = "GB32 EXMP 4040 0612 3456 78";
 
 describe("the example's IBAN with one character removed is refused, never read as a domestic account", () => {

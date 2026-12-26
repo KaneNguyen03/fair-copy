@@ -448,6 +448,8 @@ const worstShapes = (length: number): string[] => [
   `${"1 ".repeat(length / 2 - 1)}xx`,
   `${"1".repeat(length - 2)}x.`,
   `${"ab".repeat(length / 2 - 1)}1x`,
+  `1234567 ${",".repeat(length - 8)}`,
+  `1234567 ${", ".repeat(length / 2 - 4)}`,
 ];
 
 describe("every parser refuses a text longer than the schema's own limit, and never backtracks", () => {
