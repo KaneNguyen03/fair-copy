@@ -12,6 +12,8 @@ TEMPLATES = {
     "long": TEMPLATE,
     "receipt": PACKAGE / "templates" / "receipt.typ",
     "order": PACKAGE / "templates" / "order.typ",
+    "vn1": PACKAGE / "templates" / "vn1.typ",
+    "vn2": PACKAGE / "templates" / "vn2.typ",
 }
 FONTS = PACKAGE / "fonts"
 PPI = 150.0

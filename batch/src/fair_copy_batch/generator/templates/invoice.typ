@@ -21,7 +21,10 @@
 )
 #set par(justify: false, leading: 0.42em, spacing: 0.6em)
 
-#import "marks.typ": spot, mark, markblock, lines-of
+#import "marks.typ": spot, mark, markblock, markwide, lines-of
+
+#let hidden = data.at("hidden", default: none)
+#let hidden-at(place) = hidden != none and hidden.place == place
 
 #let label(body) = text(fill: muted, size: 8pt, body)
 
@@ -126,8 +129,13 @@
   table.header(..header.map(cell => text(weight: "bold", fill: accent, cell))),
   ..rows.map(((index, row)) => {
     let key(name) = "row-" + str(index) + "-" + name
+    let description = if hidden-at("description") and index == hidden.row {
+      [#markblock(key("description"), row.description)#markblock("hidden", hidden.text)]
+    } else {
+      markblock(key("description"), row.description)
+    }
     let cells = (
-      markblock(key("description"), row.description),
+      description,
       align(right, mark(key("quantity"), row.quantity)),
       align(right, mark(key("unitPrice"), row.unitPrice)),
     )
@@ -185,6 +193,9 @@
     grid.hline(stroke: rule),
     ..total-row([Total], "total", data.totals.total, strong: true, above: 0.9mm),
     ..total-row([Amount due], "amountDue", data.totals.due, strong: true),
+    ..if hidden-at("total") {
+      (grid.cell(colspan: 2, markwide("hidden", grid(columns: (1fr, auto), text(weight: "bold", hidden.text), text(weight: "bold", hidden.figure)))),)
+    },
   ),
 )
 
@@ -194,5 +205,8 @@
   block(breakable: false)[#totals-section #v(6mm) #align(center, thanks)]
 } else {
   totals-section
+  if hidden-at("foot") {
+    place(bottom + left, dy: -6mm, block(width: 100%, markblock("hidden", text(size: 8pt, fill: muted, hidden.text))))
+  }
   place(bottom + center, thanks)
 }

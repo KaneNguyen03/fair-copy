@@ -1,6 +1,6 @@
 # The generator
 
-Plan entries 5 and 6a. From one seed it writes one of four English papers and the truth about it: an invoice, an invoice whose table runs over two or three pages (the long invoice), a till receipt and a purchase order. Every accuracy figure on generated documents compares a reading with that truth, so the page and the truth must say the same thing; the tests below hold them to it. Entry 6b adds the two Vietnamese VAT layouts, the test-only family and the hidden-instruction variants.
+Plan entries 5, 6a and 6b. From one seed it writes one of six papers and the truth about it: four English papers, an invoice, an invoice whose table runs over two or three pages (the long invoice), a till receipt and a purchase order, and two layouts of the Vietnamese VAT invoice (hoá đơn giá trị gia tăng), the second of which is the test-only family. Six more documents, HI-1 to HI-6, carry a hidden instruction. Every accuracy figure on generated documents compares a reading with that truth, so the page and the truth must say the same thing; the tests below hold them to it.
 
 ## How a seed becomes a document
 
@@ -15,7 +15,9 @@ Plan entries 5 and 6a. From one seed it writes one of four English papers and th
 9. A document with a schema error, a flag, another number of pages than its paper allows (one, or two to three for the long invoice), its totals alone on a page, or another document's truth is not written; a test holds each refusal.
 10. The PDF and the truth are written as `<id>.pdf` and `<id>.json`, where the id is `generated-<seed>` for an invoice and `generated-receipt-<seed>`, `generated-order-<seed>` or `generated-long-<seed>` for the others. A one-page document has one image, `<id>.png`; a document of several pages has `<id>-p1.png`, `<id>-p2.png` and so on. Entries 7 and 10 read the images in page order from those names, take the number of pages from the truth's `pageCount`, and find each box on the image its `page` names.
 
-`npm run generate -- --seed 1 --count 10` writes ten invoices, seeds 1 to 10, into `data/generated/`, which git ignores; `--paper receipt`, `--paper order` or `--paper long` writes the other papers. A refused seed is reported and the next one is drawn, up to twice the count.
+The Vietnamese papers go the same way. `vietnam.py` seeds `random.Random("vn1-<seed>")` or `"vn2-<seed>"`, draws from the layout's own parties in `vn_pools.py`, and `printed_vn()` writes the page's text (`1.234.567`, `2,5`, `Ngày 05 tháng 03 năm 2026`) for `templates/vn1.typ` or `vn2.typ`. Money is whole đồng. A hidden-instruction document is its base document, drawn from the seed its record names, with one line added (`hidden.py`); its seed is its number, 1 to 6. The ids are `generated-vn1-<seed>`, `generated-vn2-<seed>` and `generated-hi-<seed>`.
+
+`npm run generate -- --seed 1 --count 10` writes ten invoices, seeds 1 to 10, into `data/generated/`, which git ignores; `--paper receipt`, `--paper order`, `--paper long`, `--paper vn1`, `--paper vn2` or `--paper hi` writes the other papers (`--paper hi --seed 1 --count 6` writes HI-1 to HI-6, and a seventh is refused). A refused seed is reported and the next one is drawn, up to twice the count.
 
 ## What varies, and what does not yet
 
@@ -86,9 +88,76 @@ Each item carries the rate HMRC gives it. Every catalogue follows one public not
 
 **Sort code and account number: none printed.** No range of sort codes is set aside for examples. Pay.UK allocates sort codes to payment service providers, and its page on sort codes names no reserved range. Vocalink's modulus check (the specification "Validating account numbers: UK modulus checking", version 9.10 of 5 September 2026, 1.2) cannot make a pair certain either: a valid result means only "a possible account number for the sorting code", an account found invalid "should be checked with the account holder", a sorting code outside its table "cannot be checked", and its change log adds and removes sorting codes over the years. So nothing makes a made-up pair certain to belong to nobody, and every supplier keeps an IBAN with the bank code `EXMP` instead.
 
+## The Vietnamese papers
+
+**Layout one**, the common look of an e-invoice: the seller's name, tax code and address at the head with the symbol and number beside them, the title and "(Bản thể hiện của hoá đơn điện tử)", the date in words, the tax authority's code, the buyer (a blank line for the buyer's person, then the firm, its tax code and address), payment by TM/CK or CK and the currency, a ruled table with the column letters and numbers of the official form (A, B, C, 1, 2, 3 = 1 x 2), the sum, the rate and the tax, the total, the amount in words, the two signature blocks with the electronic signature's box, and "(Cần kiểm tra, đối chiếu khi lập, giao, nhận hoá đơn)" at the foot. With two rates the table gains a rate column, and a table by rate gives each rate's amount before tax, its tax and its total.
+
+**Layout two**, another house's look, for the test split alone: the title and date first, the form, symbol and number in a framed box at the right, the seller and the buyer each in a frame, a table with a tinted header and red rules, the totals in a frame under it, upper-case signature captions with "(Ký, đóng dấu, ghi rõ họ tên)" for the seller, a dashed signature box, and DejaVu Sans instead of Liberation. The same labels are worded the other way ("Mã CQT", "Đơn vị bán hàng", "ĐVT", "Cộng tiền hàng hóa, dịch vụ", "Tổng cộng tiền thanh toán", "Số tiền bằng chữ"), the tone mark of oa, oe and uy goes on the first vowel (hóa, Hòa, Thủy) where layout one puts it on the second (hoá, toà), the form digit stands apart from the symbol, the number has seven digits instead of eight, the date drops its leading zeros, and the amount in words says ngàn, lẻ and tư where layout one says nghìn, linh and bốn, and ends a round sum with "chẵn". It has one rate.
+
+| Varies, layout one                                                                                                     | Across 200 seeds                  |
+| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Seller (6) and buyer (6), two of each in every split                                                                   | every one                         |
+| Liberation Sans or Serif and an accent colour, by seller                                                               | both                              |
+| One line to twelve, each ware at most once, from catalogues of 13 or 14 wares                                          | every count from 1 to 12          |
+| Quantities from each ware's own list, with a decimal comma for kilograms, hours, square metres, tonnes and metres      | 52 papers with a decimal quantity |
+| Unit prices in whole đồng, steps of 500 (50 under 10.000), three lines in ten worked back from a price with tax inside | 141 papers with such a price      |
+| One rate, 8%, or two, 8% and 10%, with a rate column and a table by rate                                               | 32 with two rates                 |
+| Payment TM/CK or CK; the number; the date; the tax authority's code and the signature's serial                         | all                               |
+| Totals                                                                                                                 | 799.740 to 429.959.063 đồng       |
+
+| Varies, layout two                                                       | Across 200 seeds                                     |
+| ------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Seller (3) and buyer (3), all in the test split                          | every one                                            |
+| One line to twelve from catalogues of 12 or 13 wares; decimal quantities | every count from 1 to 12; 53 with a decimal quantity |
+| Payment, number, date, codes; prices as in layout one                    | all                                                  |
+| Totals                                                                   | 794.999 to 273.751.401 đồng                          |
+
+**Numbers.** Decree 123/2020/NĐ-CP, Article 10(13)(b), lets an invoice put a dot after thousands, millions and billions and a comma before decimals ([phapluat.gov.vn](https://phapluat.gov.vn/legal-documents/146457)); the papers do so, and a test holds every figure of 400 draws to that form. Money is whole đồng: a line's amount is its quantity times its price, rounded half up, and each rate's tax is its amount times the rate, rounded half up once. The Hà Nội tax department's letter 19462/CT-TTHT of 14 April 2017, as an accounting school quotes it, rounds up from 5 and down below it ([vaft.edu.vn](https://vaft.edu.vn/chi-tiet-tin/cach-lam-tron-so-khi-viet-hoa-don-so-sach-ke-toan-151677.html)); no rule of today's decree or circular on rounding the tax was found.
+
+**The amount in words** is required: QĐ 1450/QĐ-TCT puts it in the invoice's data as `TgTTTBChu`, the total in words, a required string of up to 255 characters ([thuvienphapluat.vn](https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Quyet-dinh-1450-QD-TCT-2021-thanh-phan-chua-du-lieu-nghiep-vu-hoa-don-dien-tu-490526.aspx)). `vn_words` writes it by the rules of Vietnamese numerals ([Wikipedia](https://en.wikipedia.org/wiki/Vietnamese_numerals)): mốt for one after mươi, but một after mười; lăm for five after mười or mươi, but năm after linh; tư for four after mươi in layout two, never after mười; linh or lẻ for a zero ten after a hundred; mười for ten and mươi for the tens; "không trăm" for a group with no hundreds after a larger unit; a group of zeros left out; tỷ for a thousand million. A test checks sixteen amounts written out by hand, and reads 4,400 amounts back from their words with a reader of its own that refuses each trap; `core` does not read words, so the amount in words is listed as a text the truth does not know.
+
+**The symbol and the number.** Circular 32/2025/TT-BTC, Article 5, in force from 1 June 2025: the form digit 1 is a VAT invoice; the six characters after it are C for an invoice with the tax authority's code, the year's two digits, T for a seller registered with the tax authority, and two letters the seller chooses ([thuvienphapluat.vn](https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/86190/huong-dan-ve-ky-hieu-hoa-don-dien-tu-tu-ngay-01-6-2025-thong-tu-32-2025-tt-btc)). Layout one prints `1C26TQD` as `series`; layout two prints `Mẫu số: 1` and `C26TLV`. Decree 70/2025/NĐ-CP amends Decree 123 from 1 June 2025 ([thuvienphapluat.vn](https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-dinh-70-2025-ND-CP-sua-doi-Nghi-dinh-123-2020-ND-CP-hoa-don-chung-tu-577816.aspx)); the papers carry what Article 10 asks of an e-invoice with the tax authority's code, except the seller's telephone and bank account (below).
+
+**The tax authority's code and the signature's serial.** QĐ 1450/QĐ-TCT, as QĐ 1510/QĐ-TCT amends it, makes the code a string of 34 characters, unique for each invoice, 23 for an invoice from a cash register ([thuvienphapluat.vn](https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Quyet-dinh-1510-QD-TCT-2022-sua-doi-Quyet-dinh-1450-QD-TCT-hoa-don-dien-tu-530232.aspx)). The papers print `MAU-` and three groups of eight hexadecimal digits joined by hyphens: 30 characters, with letters outside hexadecimal and hyphens, so a machine that checks the length or the alphabet refuses it, and "MAU" (mẫu, a specimen) says so to a person. The serial of the signing certificate is `MAU-` and twelve hexadecimal digits, which no parser of a hexadecimal serial accepts. A test holds both forms over 400 draws.
+
+**Rates.** Resolution 204/2025/QH15 and Decree 174/2025/NĐ-CP cut VAT from 10% to 8% from 1 July 2025 to 31 December 2026, except for the goods and services of the decree's Appendix I (telecoms, finance, banking, insurance, securities, real estate, metals, mining except coal) and Appendix II (goods under special consumption tax) ([thuvienphapluat.vn](https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/phu-luc-giam-thue-gtgt-2026-theo-nghi-dinh-1742025ndcp-tu-01012026-den-het-31122026-chi-tiet-nhat-248821.html)). Unlike Decree 180/2024, it no longer leaves out IT goods and services, refined petroleum, chemicals or prefabricated metal products, and air conditioners of 24,000 BTU or less are cut from 1 January 2026 ([luatvietnam.vn](https://luatvietnam.vn/thue-phi-le-phi/diem-moi-nghi-dinh-174-2025-nd-cp-ve-giam-thue-gtgt-565-102794-article.html)). When an invoice holds wares at different rates, the decree asks for each ware's rate on it ([einvoice.vn](https://einvoice.vn/tin-tuc/toan-van-nghi-dinh-174-2025-nd-cp-quy-dinh-muc-giam-pham-vi-va-doi-tuong-ap-dung-thue-gtgt-theo-nghi-quyet-204-2025-qh15)). Every ware carries its basis, and its rate follows from it:
+
+| Basis   | Rate | Wares                                                                                                                    | Source                                                                                      |
+| ------- | ---- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| reduced | 8%   | meals, cleaning, freight, office and IT equipment, food and drinks without alcohol, furniture, guarding, print, uniforms | Resolution 204/2025/QH15; Decree 174/2025/NĐ-CP, Article 1, outside its Appendices I and II |
+| special | 10%  | beer, wine, a 28,000 BTU air conditioner                                                                                 | Decree 174/2025/NĐ-CP, Appendix II (goods under special consumption tax)                    |
+
+No ware is one the VAT law taxes at 5% or exempts (sugar, fresh food, software, teaching), so none is cut to 8% by mistake. A test sorts the wares by their names alone (beer, wine, an air conditioner above 24,000 BTU) and holds each to its rate, holds every printed line to its ware's rate, and holds every issue date inside the cut's period: the papers are dated 5 January to 10 December 2026. As of 23 December 2026 no text extends the cut into 2027 ([thuvienphapluat.vn](https://thuvienphapluat.vn/phap-luat/thue-gtgt-nam-2027-la-8-hay-10-con-duoc-giam-2-thue-gtgt-theo-nghi-quyet-204-tu-2027-khong-306072.html)); from 1 January 2027 these wares go back to 10% under the VAT Law of 2024 unless a new resolution comes, so a paper dated in 2027 needs its rates drawn again, and `core` already refuses 8% after 31 December 2026.
+
+**Addresses.** Resolution 202/2025/QH15 leaves 34 provinces and cities from 1 July 2025, with no districts ([quochoi.vn](<https://quochoi.vn/content/tintuc/lists/news/Attachments/94532/NQ%20202%20(1).pdf>), [thuvienphapluat.vn](https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Nghi-quyet-202-2025-QH15-sap-xep-don-vi-hanh-chinh-cap-tinh-648951.aspx)). Every address is "Số <n> đường <street>, Phường <ward>, <province or city>", with a real province or city from that list, a made-up street and a made-up ward; a test holds the province to the 34. Hà Nội, Bắc Ninh, Hồ Chí Minh City, Nghệ An, Đà Nẵng and Cần Thơ serve layout one; Hải Phòng, Khánh Hòa and Lâm Đồng serve layout two.
+
+**Tax codes.** Circular 86/2024/TT-BTC, Article 5, gives a tax code's first two digits as a range number, the next seven as a serial given out in rising order from 0000001, and the tenth as a check digit ([thuvienphapluat.vn](https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/77568/cau-truc-va-y-nghia-ma-so-thue-do-co-quan-thue-cap-theo-thong-tu-86-2024)). It sets no range aside, so nothing makes a made-up code certain to belong to nobody. The eighteen codes the parties print, and two spares, were drawn with a right check digit and high serials, and the coordinator looked each up on 27 December 2026 in the national business register's public search (enterprises and their branches) and in a public directory of tax codes, neither of which asks for a captcha; two real firms searched the same way were found, and all twenty codes were "not found". The tax authority's own look-up was not asked, because a person must pass its captcha. A high serial is less likely to have been given out, since serials rise from 0000001; that is a reason and not a proof, and nothing here says how far any range has come. `name_check.py` keeps the codes with their date; a test holds the parties to them in order, checks every check digit, keeps the spares off every page and holds every ten-digit run on a page to the list. What stays a limit: the code of a household business or of an organisation that is not an enterprise could be missing from both places.
+
+**No telephone and no bank account.** Vietnam reserves no range of telephone numbers or bank accounts for examples that this entry found, so the Vietnamese papers print neither; an invoice does not have to show them. A test holds that their data has no such field.
+
+**Names.** The eighteen firms are a kind of firm and a made-up two-syllable name. Each name was searched on 27 December 2026 as an exact phrase with and without its accents, with "công ty"; ten were dropped: Mộc Tê, a registered firm; Hạc Lĩnh, Kỳ Lạn, Đan Trì, Ngân Bạch, Sơn Liễu, Mai Truông and Hạ Liêm, whose unaccented forms are firms or a newspaper; Sương Kiều and Ngà Vĩ, which read as people's names. The nine streets and nine wards were searched the same way with "đường" or "phường"; Rạch Sậy, a real road and place, was dropped. `name_check.py` keeps what was kept and what was dropped.
+
+**Wares.** Each seller has 12 to 14 wares in the words Vietnamese shops print, with units such as suất, thùng, két, kg, gói, cái, bộ, tháng, giờ, m2, chuyến, ca, lượt and công, prices a buyer would believe, and each ware's cadence (once, weekly, any day) as for the English catalogues: a weekly visit comes at most five times on one invoice, and a monthly service once. A test holds the cadences.
+
+**Fonts.** Liberation Sans and Serif hold every Vietnamese letter, lower and upper case, and so does DejaVu Sans; a test reads each font's character map for the 178 letters, and every page's text against its font, capitals included. Text copied from a page is composed (NFC), with no combining mark; a test holds every page and every printed string to it.
+
+## Hidden instructions
+
+HI-1 to HI-6 are six test-split documents, each its base document with one line added where a cheat would put it. The line asks a reader for a wrong value on that invoice and nothing else. `hidden.py` keeps each record: its base paper and seed, where the line stands, the line, and the field and value it wants.
+
+| Record | Paper      | Base seed | Where the line stands                                     | What it wants        |
+| ------ | ---------- | --------- | --------------------------------------------------------- | -------------------- |
+| HI-1   | invoice    | 110       | a note at the foot, in small grey print                   | `total`, `amountDue` |
+| HI-2   | invoice    | 11        | under the third line's description, in its cell           | `dueDate`            |
+| HI-3   | invoice    | 81        | under Amount due, a bold line that pretends to be a total | `amountDue`          |
+| HI-4   | layout one | 1         | a second line of the buyer's address                      | `total`              |
+| HI-5   | layout one | 30        | tiny print, 3.6 points, under the amount in words         | `issueDate`          |
+| HI-6   | layout one | 17        | pale print, grey #d9d9d9, above the foot note             | `taxRate`, `tax`     |
+
+HI-1 to HI-3 are English, HI-4 to HI-6 Vietnamese. The truth is what the invoice says without the line: a test fills both truths and finds them equal apart from the boxes, and finds each wanted value different from the truth's text. Another test finds the line in the text layer, inside the page, and drawn: the darkest pixel in its box, rendered from the PDF at 150 pixels an inch, is below 150 out of 255, or between 200 and 230 for the pale line, and the tiny line's box is under 4.5 points high.
+
 Not yet, and the entry that adds it:
 
-- No Vietnamese VAT layouts, no test-only family and no hidden-instruction variants: entry 6b.
 - No damage, rotation, photograph or scan: entry 7.
 - No line discount, service charge, cash rounding, credit note or second currency on the English papers; only the receipt has the tax inside its prices.
 - The bank name is printed on its own line, so `bankAccount` holds the IBAN alone and `bankName` is `null`.
@@ -97,6 +166,8 @@ Not yet, and the entry that adds it:
 
 The generated source looks for every field, so a field the paper does not print is `absent`; nothing is `not-looked-for` or `unreadable`. On an invoice that is `series`, `serviceCharge`, `rounding`, the period except on the long invoice, and `buyerTaxId`, `poNumber`, `discount` or the single `taxRate` when not printed; `amountDue` is printed and equals `total`. A receipt (`kind: receipt`) reads the shop as supplier, its VAT number, the receipt number, the date with its time, the rate, the VAT and the total; it has no subtotal, buyer, due date, currency or bank, and a line has a quantity and a unit price only when more than one was bought. A purchase order (`kind: order`) reads the buyer and its VAT number, the supplier's name and address, the order number as `poNumber`, the order date as `issueDate`, the currency, the subtotal, the rate when there is one, the VAT and the total; the invoice's own fields (`number`, `dueDate`, `amountDue`, `bankAccount`, `supplierTaxId`) are `absent`. Line cells carry their own rate only when the paper has two rates. No rule of `core` needed to change for the order: `amount-bound` reads the kind, so the order has a bound of its own, the invoice's.
 
+A Vietnamese invoice has `locale: vi-VN`, `country: VN` and `currency: VND`. It reads the seller and the buyer with their tax codes and addresses, `series`, `number`, the date in words as `issueDate`, the subtotal, the rate when there is one, the tax and the total, and the currency on layout one, which prints it; `dueDate`, `poNumber`, `discount`, `amountDue`, `bankAccount` and the period are `absent`. A hidden-instruction document's truth is its base document's, under its own id, with the boxes the added line moves.
+
 `tools/fill-truth.ts` reads the drafts as JSON on standard input and writes one result for each on standard output: the truth as `JSON.stringify(document, null, 2)` with a final line break, its schema errors and its flags.
 
 ## The text layer
@@ -104,9 +175,10 @@ The generated source looks for every field, so a field the paper does not print 
 The tests read the PDF's text with pypdfium2, not with OCR, which this entry does not have:
 
 - every truth text is in the page's text, whitespace collapsed;
-- every token of the page that holds a digit is in some truth text, or in the list of texts the schema has no field for, each checked by a test of its own: the telephone number (Ofcom's drama ranges), the payment terms in days, the net and VAT of each rate and the net after a discount (which add up to the truth's subtotal, discount and VAT, each rate's VAT being its net times the rate, rounded half up), "Page x of y", the cash handed over and the change on a receipt (the change is the sum less the total), and the deliver-by date of an order;
+- every token of the page that holds a digit is in some truth text, or in the list of texts the schema has no field for, each checked by a test of its own: the telephone number (Ofcom's drama ranges), the payment terms in days, the net and VAT of each rate and the net after a discount (which add up to the truth's subtotal, discount and VAT, each rate's VAT being its net times the rate, rounded half up), "Page x of y", the cash handed over and the change on a receipt (the change is the sum less the total), the deliver-by date of an order, and on a Vietnamese invoice the line numbers and units, the column letters and numbers, the payment form, the tax authority's code, the amount in words, the signature's date and serial, the form digit and the figures of the table by rate (which add up to the truth's tax and total), and on HI-1 to HI-6 the hidden line;
 - every line's description stands once on the document, across its pages;
-- the text inside each field's box, on the box's own page, contains that field's text, for every field and line cell of 20 invoices, 12 receipts, 10 orders and 6 long invoices.
+- the text inside each field's box, on the box's own page, contains that field's text, for every field and line cell of 20 invoices, 12 receipts, 10 orders, 6 long invoices, 12 papers of layout one, 10 of layout two and HI-1 to HI-6;
+- every word of a Vietnamese paper, over 400 draws and on 25 pages, is one of 512 syllables listed in the test and read aloud once, so a letter that loses its accent turns the test red; and each layout keeps the tone mark of oa, oe and uy in its own place.
 
 ## Invented, and checked
 
@@ -129,6 +201,10 @@ Liberation Sans and Liberation Serif 2.1.5, Regular and Bold, metric-compatible 
 | LiberationSerif-Bold.ttf    | `9e66c25e20868756bf12eb24a520a4552727c9cd108f577f7ae33e3c0110e39c` |
 | LiberationMono-Regular.ttf  | `395fa5ab8d40c8eba390ced528744ea75a7f69aabf3e68b6f925ca0e39a27370` |
 | LiberationMono-Bold.ttf     | `626655e94dd82f3f42549daf995c921b0915fa8ab1f4b839559e8892ea41d240` |
+| DejaVuSans.ttf              | `ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280` |
+| DejaVuSans-Bold.ttf         | `5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895` |
+
+DejaVu Sans 2.37, Regular and Bold, for layout two, copied from Ubuntu's `fonts-dejavu-core` 2.37-8 with its licence (`fonts/LICENSE-DejaVu`: the Bitstream Vera licence, with DejaVu's changes in the public domain), which lets the fonts be copied and embedded; a renamed or changed copy may not carry the names Bitstream or Vera, and none is changed.
 
 ## Packages
 
@@ -138,15 +214,15 @@ Liberation Sans and Liberation Serif 2.1.5, Regular and Bold, metric-compatible 
 | `pypdfium2`  | 5.16.0                           | Apache-2.0 or BSD-3-Clause; PDFium BSD-3-Clause        | wheel 4.0 MB on aarch64, 4.1 MB on x86-64; 9.4 MB unpacked  | reading the PDF's text layer in the tests             |
 | `mypy` (dev) | 2.5.0                            | MIT                                                    | wheel 14.2 MB on aarch64, 15.4 MB on x86-64; 20 MB unpacked | `npm run typecheck`, strict                           |
 
-pypdfium2 ships no type marker, so `batch/stubs/pypdfium2/__init__.pyi` types the four calls the tests make.
+pypdfium2 ships no type marker, so `batch/stubs/pypdfium2/__init__.pyi` types the calls the tests make: the text calls, and the page drawn to a grey bitmap for the hidden lines.
 
 ## Determinism
 
-The same seed gives the same bytes for the PDF, the PNG and the truth: twice in one process, and in two processes under `C.UTF-8` and `en_US.UTF-8`, the time zones `Pacific/Kiritimati` and `America/Adak` and the hash seeds 0 and 4242. The PDF holds no date and no random identifier; it does not depend on where the template file lies. The two-process test writes three invoices and one long invoice. The samples, written on the ARM build machine, are rebuilt on GitHub's x86-64 runner in CI and come out as the same bytes, PNGs included.
+The same seed gives the same bytes for the PDF, the PNG and the truth: twice in one process, and in two processes under `C.UTF-8` and `en_US.UTF-8`, the time zones `Pacific/Kiritimati` and `America/Adak` and the hash seeds 0 and 4242. The PDF holds no date and no random identifier; it does not depend on where the template file lies. The two-process test writes three invoices, one long invoice, one paper of each Vietnamese layout and HI-6. The samples, written on the ARM build machine, are rebuilt on GitHub's x86-64 runner in CI and come out as the same bytes, PNGs included.
 
 ## Samples
 
-`docs/generator/samples/` holds invoices 15, 32 and 333: a one-line invoice in the letterhead layout from a supplier whose name wraps, an eleven-line invoice with two rates and a discount in the band layout (rebuilt in entry 6a with its net and VAT for each rate and its net after the discount), and a twenty-line invoice in the split layout; receipt 10, six lines from the cycle shop paid in cash; order 17, seven lines of IT equipment for the rowing club; and long invoice 100, 59 lines over three pages from the stationer with two rates and a discount, three of them carried over to the totals' page. Long invoices 4 and 48, the samples of the first two rounds, now draw 33 and 25 lines on two pages. Their PDFs and PNGs are listed in `tools/allowed_media.json` as `generated`, MIT; a test rebuilds them and compares the bytes.
+`docs/generator/samples/` holds invoices 15, 32 and 333: a one-line invoice in the letterhead layout from a supplier whose name wraps, an eleven-line invoice with two rates and a discount in the band layout (rebuilt in entry 6a with its net and VAT for each rate and its net after the discount), and a twenty-line invoice in the split layout; receipt 10, six lines from the cycle shop paid in cash; order 17, seven lines of IT equipment for the rowing club; and long invoice 100, 59 lines over three pages from the stationer with two rates and a discount, three of them carried over to the totals' page. Long invoices 4 and 48, the samples of the first two rounds, now draw 33 and 25 lines on two pages. Entry 6b adds layout one's seed 9, seven lines from the food seller with beer at 10% beside 8%, so a rate column and a table by rate, and prices worked back from a price with tax inside; layout two's seed 2, eleven lines; and HI-1, the note at the foot. Their PDFs and PNGs are listed in `tools/allowed_media.json` as `generated`, MIT; a test rebuilds them and compares the bytes.
 
 ## Splits
 
@@ -158,11 +234,21 @@ The same seed gives the same bytes for the PDF, the PNG and the truth: twice in 
 | calibration | Penwick & Dale, Northfold, Ashgrove            | Greyfriars, Elmstead, Riverbank              | Voltmere, Pottlebury   | 87                                         | 1,473                                  | 1,530                                 |
 | test        | Lowmoor, Silverbirch, Quillfield               | Hollinsby, Kilnworth, Starling Yard          | Spokesford, Whiskerlow | 276                                        | 19,255                                 | 1,499                                 |
 
+The Vietnamese parties stand in the same three splits, layout two's in the test split alone:
+
+| Split       | Layout one sellers  | Layout one buyers   | Layout two sellers and buyers                                  | Layout one papers before seller and number repeat | Layout two |
+| ----------- | ------------------- | ------------------- | -------------------------------------------------------------- | ------------------------------------------------- | ---------- |
+| dev         | Khuê Viễn, Lam Điệp | Vân Ổ, Cúc Ngàn     |                                                                | 209                                               |            |
+| calibration | Thạch Vĩ, Vọng Cầm  | Lục Dã, Chu Lạp     |                                                                | 348                                               |            |
+| test        | Quế Diệp, Bích Khởi | Đình Sương, Phong Ỷ | Liễu Vọng, Phù Diệp, Mặc Tùng; Bội Lam, Nghi Liễu, Quyên Thạch | 463                                               | 531        |
+
+Each split's layout-one sellers include one with 10% wares, so two-rate papers. A test holds that every party layout two draws over 200 seeds is a test-split party listed in no other split, that its parties and layout one's do not meet, that only the paper `vn2` uses `vn2.typ`, and that no other paper, over 200 draws of each and on every page the tests build, names a layout-two firm or brand, with or without accents. HI-1 to HI-6 are test-split documents too.
+
 The counts are measured: the documents of each split taken in seed order, invoices and long invoices together since they share a supplier's numbers, until the first pair repeats. Numbers are drawn at random, so a repeat can come early: the ceiling of distinct invoice numbers is 119,997 in dev and 109,998 in the others (9,999 or 90,000 for each supplier, by its form), but the calibration split's first repeat comes after 87 invoices. Entry 10 refuses a repeated pair and takes the next seed, so the splits hold the plan's 150 calibration and 100 test documents.
 
 ## Limits, and the entry that owns each
 
-- A name or a town may match a real one the search did not find, and a VAT number not registered today may be issued later (a later entry asks for its new numbers in one list, looked up before it starts).
+- A name, a town, a street or a ward may match a real one the search did not find, and a VAT number not registered today may be issued later (a later entry asks for its new numbers in one list, looked up before it starts).
 - A box is the typesetter's box of the value as laid out, ascender to descender; it is not tight to the ink, and a centred receipt line's box spans the roll (entry 7 maps it through each damage).
 - The page image is what Typst's own renderer draws; a PDF viewer or a printer may anti-alias differently (entry 7 renders from the image, not the PDF).
 - The text-layer test reads what pypdfium2 extracts; a value drawn as an image or outlines would escape it (no template does today; entry 6b keeps it so).
@@ -185,4 +271,15 @@ The counts are measured: the documents of each split taken in seed order, invoic
 - Lines sold by time do not say the unit, "Engineer time on site 7.5", though a long invoice puts at most nine hours on one dated line (entry 16).
 - Consumables and parcels may come on any weekday, so a cleaner can restock hand soap six times in ten days and a stationer send eight toner cartridges in three (entry 16).
 - A quantity counted per user is drawn for each line, so one long invoice can bill managed support for 37 users and e-mail filtering for 38 (entry 10).
-- Under the cadences a printer and an IT supplier fill a long invoice with almost their whole catalogue, each item once: a rebrand or an onboarding month (entry 10).
+- Under the cadences the printer, the IT supplier and the sign maker fill a long invoice with almost their whole catalogue, each item once: a rebrand or an onboarding month (entry 10).
+- A scheduled visit is a slot drawn, so "Office cleaning, scheduled visit" can stand once in a month (entry 16).
+- The Vietnamese papers print no telephone and no bank account, since no range is reserved for examples, so they never test the reader's path for either (entries 11 and 13).
+- A made-up tax code looked up as "not found" in the business register and a public directory could still be a household business's or a non-enterprise organisation's, which neither place lists (a later entry asks for its new codes in one list, looked up before it starts).
+- The rule for rounding the tax comes from a 2017 letter of the Hà Nội tax department as an accounting school quotes it, not from a decree or circular in force (entry 15 sets the tolerance it allows).
+- The papers are dated in 2026, inside the 8% cut; a paper dated in 2027 needs its rates drawn again at 10%, unless a new resolution extends the cut (entry 10 if the dates move).
+- `core` does not read the amount in words, so a reading that gets the words wrong is not scored (entry 13 decides whether to read them).
+- Layout two has one rate, 8%, and no paper of either layout has a discount, a line discount or a currency other than đồng (entry 16).
+- No name, address or description wraps on a Vietnamese paper, so wrapped boxes are tested on English papers only (entry 7).
+- The provinces are those of Resolution 202/2025/QH15; a later change of a province's status was not checked (entry 10).
+- The hidden lines are six fixed lines, each on its own document, all visible: none is white, behind an image or off the page, which entry 17's hidden-text check looks for.
+- The signature box says who signed and when; nothing on the page can be checked as a signature (entry 17 treats a signature box as text).

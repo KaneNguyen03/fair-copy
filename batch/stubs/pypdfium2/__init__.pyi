@@ -11,9 +11,16 @@ class PdfTextPage:
         errors: str = ...,
     ) -> str: ...
 
+class PdfBitmap:
+    buffer: memoryview
+    width: int
+    height: int
+    stride: int
+
 class PdfPage:
     def get_size(self) -> tuple[float, float]: ...
     def get_textpage(self) -> PdfTextPage: ...
+    def render(self, scale: float = ..., grayscale: bool = ...) -> PdfBitmap: ...
 
 class PdfDocument:
     def __init__(

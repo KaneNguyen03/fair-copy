@@ -1,9 +1,12 @@
 import hashlib
 import json
 import os
+import random
 import re
+import struct
 import subprocess
 import sys
+import unicodedata
 from dataclasses import replace
 from datetime import date, datetime, timedelta
 from fractions import Fraction
@@ -33,12 +36,20 @@ from fair_copy_batch.generator.generate import (
     page_names,
     written,
 )
+from fair_copy_batch.generator.hidden import HIDDEN, hidden_of
 from fair_copy_batch.generator.name_check import (
     KEPT,
     REJECTED,
     SHOP_VAT_NOT_FOUND,
     SPARE_VAT_NOT_FOUND,
     VAT_NOT_FOUND,
+    VN_BRANDS_KEPT,
+    VN_BRANDS_REJECTED,
+    VN_SPARE_TAX_CODES_NOT_FOUND,
+    VN_STREETS_KEPT,
+    VN_TAX_CODES_NOT_FOUND,
+    VN_WARDS_KEPT,
+    VN_WARDS_REJECTED,
 )
 from fair_copy_batch.generator.order import draw_order, printed_order
 from fair_copy_batch.generator.pools import (
@@ -49,15 +60,35 @@ from fair_copy_batch.generator.pools import (
     SUPPLIERS,
 )
 from fair_copy_batch.generator.receipt import draw_receipt, printed_receipt
-from fair_copy_batch.generator.render import Mark
-from fair_copy_batch.generator.truth import ROOT, Filled, fill
+from fair_copy_batch.generator.render import FONTS, TEMPLATES, Mark
+from fair_copy_batch.generator.truth import FIELDS, ROOT, Filled, fill
+from fair_copy_batch.generator.vietnam import (
+    HOUSE_ONE,
+    HOUSE_TWO,
+    House,
+    draw_vn,
+    printed_vn,
+    vn_words,
+)
+from fair_copy_batch.generator.vn_pools import (
+    FIRMS,
+    LAYOUT_ONE_BUYERS,
+    LAYOUT_ONE_SELLERS,
+    LAYOUT_TWO_BUYERS,
+    LAYOUT_TWO_SELLERS,
+    RATE_OF_BASIS,
+)
 
 CASES = (
     *(("invoice", seed) for seed in range(1, 21)),
     *(("receipt", seed) for seed in range(1, 13)),
     *(("order", seed) for seed in range(1, 11)),
     *(("long", seed) for seed in (1, 2, 3, 4, 5, 100)),
+    *(("vn1", seed) for seed in range(1, 13)),
+    *(("vn2", seed) for seed in range(1, 11)),
+    *(("hi", seed) for seed in range(1, 7)),
 )
+VN_PAPERS = ("vn1", "vn2")
 SAMPLES = ROOT / "docs" / "generator" / "samples"
 SAMPLE_CASES = (
     ("invoice", 15),
@@ -66,6 +97,9 @@ SAMPLE_CASES = (
     ("receipt", 10),
     ("order", 17),
     ("long", 100),
+    ("vn1", 9),
+    ("vn2", 2),
+    ("hi", 1),
 )
 DRAWN = tuple(range(1, 201))
 OFCOM_DRAMA_RANGES = (*(f"011{area} 496 0" for area in range(3, 9)), "01632 960")
@@ -73,7 +107,7 @@ VAT_PRINTED = re.compile(r"GB ?(\d{3}) ?(\d{4}) ?(\d{2})")
 SEASON_OR_YEAR = re.compile(
     r"\b(19|20)\d{2}\b|winter|summer|spring|autumn|christmas|easter", re.IGNORECASE
 )
-TEMPLATES = ROOT / "batch/src/fair_copy_batch/generator/templates"
+TEMPLATE_FOLDER = ROOT / "batch/src/fair_copy_batch/generator/templates"
 
 
 @cache
@@ -84,10 +118,24 @@ def built(paper: str, seed: int) -> Built:
 FILLS: dict[tuple[str, int], Filled] = {}
 
 
+FILLED_TOGETHER = (
+    *CASES,
+    *(
+        (hidden.paper, hidden.seed)
+        for hidden in HIDDEN
+        if (hidden.paper, hidden.seed) not in CASES
+    ),
+)
+
+
 def filled() -> dict[tuple[str, int], Filled]:
-    if len(FILLS) < len(CASES):
+    if any(case not in FILLS for case in FILLED_TOGETHER):
         FILLS.update(
-            zip(CASES, fill([built(*case).draft for case in CASES]), strict=True)
+            zip(
+                FILLED_TOGETHER,
+                fill([built(*case).draft for case in FILLED_TOGETHER]),
+                strict=True,
+            )
         )
     return FILLS
 
@@ -114,7 +162,9 @@ def drawn() -> dict[tuple[str, int], dict[str, object]]:
 
 
 def truth_of(case: tuple[str, int]) -> dict[str, Any]:
-    found = json.loads(one_filled(case).truth)
+    found = json.loads(
+        (filled()[case] if case in FILLED_TOGETHER else one_filled(case)).truth
+    )
     assert isinstance(found, dict)
     return found
 
@@ -205,8 +255,44 @@ def numbers_in(text: str) -> set[str]:
     return {token for token in text.split(" ") if re.search(r"\d", token)}
 
 
+def hidden_texts(data: dict[str, object]) -> list[str]:
+    hidden = data.get("hidden")
+    if not isinstance(hidden, dict):
+        return []
+    return [str(hidden[key]) for key in ("text", "figure") if hidden[key]]
+
+
+def vn_loose_texts(data: dict[str, object]) -> list[str]:
+    meta = section(data, "meta")
+    totals = section(data, "totals")
+    signature = section(data, "signature")
+    rows = data["lines"]
+    assert isinstance(rows, list)
+    rates = totals["rates"]
+    assert rates is None or isinstance(rates, list)
+    numbering = data["numbering"]
+    assert numbering is None or isinstance(numbering, list)
+    return [
+        str(meta["payment"]),
+        str(meta["authority"]),
+        str(totals["words"]),
+        str(signature["date"]),
+        str(signature["serial"]),
+        *([str(meta["form"])] if meta["form"] else []),
+        *(str(row[key]) for row in rows for key in ("index", "unit")),
+        *(str(cell) for cell in numbering or []),
+        *(
+            str(rate[key])
+            for rate in rates or []
+            for key in ("rate", "net", "tax", "gross")
+        ),
+    ]
+
+
 def loose_texts(one: Built) -> list[str]:
     data = one.data
+    if data["paper"] in VN_PAPERS:
+        return vn_loose_texts(data) + hidden_texts(data)
     if one.paper == "receipt":
         payment = section(data, "payment")
         return [
@@ -238,6 +324,7 @@ def loose_texts(one: Built) -> list[str]:
         *([str(totals["net"])] if totals["net"] else []),
         *(str(rate[key]) for rate in rates or [] for key in ("rate", "net", "vat")),
         *(f"Page {page} of {count}" for page in range(1, count + 1) if data["paged"]),
+        *hidden_texts(data),
     ]
 
 
@@ -427,7 +514,7 @@ def test_the_drawing_tools_give_known_figures() -> None:
 
 def test_a_key_marked_twice_is_refused(tmp_path: Path) -> None:
     for name in ("invoice.typ", "marks.typ"):
-        (tmp_path / name).write_text((TEMPLATES / name).read_text())
+        (tmp_path / name).write_text((TEMPLATE_FOLDER / name).read_text())
     copy = tmp_path / "invoice.typ"
     copy.write_text(copy.read_text() + '\n#mark("total", data.totals.total)\n')
     with pytest.raises(ValueError, match="total is marked twice"):
@@ -444,7 +531,13 @@ def test_the_same_seed_gives_the_same_bytes_twice_in_one_process() -> None:
 
 
 def test_the_pdf_carries_no_date_and_no_random_id() -> None:
-    for paper, seed in (("invoice", 3), ("receipt", 3), ("order", 3)):
+    for paper, seed in (
+        ("invoice", 3),
+        ("receipt", 3),
+        ("order", 3),
+        ("vn1", 3),
+        ("vn2", 3),
+    ):
         pdf = built(paper, seed).rendered.pdf
         assert b"/CreationDate" not in pdf
         assert b"/ModDate" not in pdf
@@ -470,7 +563,13 @@ def generated_in(
         "TZ": zone,
         "PYTHONHASHSEED": hash_seed,
     }
-    for paper, seed, count in (("invoice", "11", "3"), ("long", "2", "1")):
+    for paper, seed, count in (
+        ("invoice", "11", "3"),
+        ("long", "2", "1"),
+        ("vn1", "4", "1"),
+        ("vn2", "5", "1"),
+        ("hi", "6", "1"),
+    ):
         subprocess.run(
             [
                 sys.executable,
@@ -496,7 +595,7 @@ def generated_in(
 def test_the_same_seed_gives_the_same_bytes_in_two_processes(tmp_path: Path) -> None:
     first = generated_in(tmp_path / "first", "C.UTF-8", "Pacific/Kiritimati", "0")
     second = generated_in(tmp_path / "second", "en_US.UTF-8", "America/Adak", "4242")
-    assert len(first) == 9 + 2 + build(2, "long").rendered.page_count
+    assert len(first) == 9 + 2 + build(2, "long").rendered.page_count + 9
     assert first == second
 
 
@@ -525,7 +624,7 @@ def test_every_name_was_searched_and_none_rejected_is_used() -> None:
 
 def test_every_party_stands_in_exactly_one_split() -> None:
     members = [name for _, names in SPLITS for name in names]
-    parties = [party.name for party in (*SUPPLIERS, *BUYERS, *SHOPS)]
+    parties = [party.name for party in (*SUPPLIERS, *BUYERS, *SHOPS, *FIRMS)]
     assert len(members) == len(set(members))
     assert sorted(members) == sorted(parties)
 
@@ -550,6 +649,10 @@ def test_each_split_holds_every_layout_two_rates_buyers_and_shops() -> None:
 @pytest.mark.parametrize("case", CASES, ids=case_id)
 def test_contact_details_reach_nobody(case: tuple[str, int]) -> None:
     data = built(*case).data
+    if data["paper"] in VN_PAPERS:
+        assert set(section(data, "supplier")) == {"name", "vat", "address"}
+        assert "payment" not in data
+        return
     party = section(
         data, {"receipt": "shop", "order": "buyer"}.get(case[0], "supplier")
     )
@@ -562,7 +665,7 @@ def test_contact_details_reach_nobody(case: tuple[str, int]) -> None:
         if address is not None:
             assert str(address).endswith(".example.com")
             assert not re.search(r"\d", str(address))
-    if case[0] in ("invoice", "long"):
+    if data["paper"] in ("invoice", "long"):
         iban = str(section(data, "payment")["iban"]).replace(" ", "")
         assert iban[4:8] == "EXMP"
         assert (
@@ -719,7 +822,7 @@ def test_no_page_prints_a_vat_number_that_was_not_looked_up() -> None:
 
 
 def test_the_templates_hold_no_comment() -> None:
-    for template in TEMPLATES.glob("*.typ"):
+    for template in TEMPLATE_FOLDER.glob("*.typ"):
         text = template.read_text()
         assert "//" not in text
         assert "/*" not in text
@@ -730,8 +833,11 @@ KINDS = {
     "long": "invoice",
     "receipt": "receipt",
     "order": "order",
+    "vn1": "invoice",
+    "vn2": "invoice",
+    "hi": "invoice",
 }
-NOT_PRINTED = {"paper", "font", "accent", "layout", "dashes"}
+NOT_PRINTED = {"paper", "font", "accent", "layout", "dashes", "place"}
 WEEKDAY_WORDS = re.compile(
     r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|weekday",
     re.IGNORECASE,
@@ -952,3 +1058,709 @@ def test_no_address_crosses_two_parties_or_two_splits() -> None:
 def test_no_receipt_passes_the_simplified_invoice_limit() -> None:
     totals = [draw_receipt(seed).total_pence for seed in DRAWN]
     assert max(totals) <= 25000
+
+
+@cache
+def vn_drawn() -> dict[tuple[str, int], dict[str, object]]:
+    return {
+        (f"vn{layout}", seed): printed_vn(draw_vn(seed, layout))
+        for layout in (1, 2)
+        for seed in DRAWN
+    }
+
+
+VN_PAGE_CASES = [
+    case for case in CASES if case[0] in VN_PAPERS or (case[0] == "hi" and case[1] > 3)
+]
+SPLIT_OF = {name: split for split, names in SPLITS for name in names}
+WORD_TRAPS = (
+    (1, "Một đồng.", "Một đồng."),
+    (14, "Mười bốn đồng.", "Mười bốn đồng."),
+    (15, "Mười lăm đồng.", "Mười lăm đồng."),
+    (21, "Hai mươi mốt đồng.", "Hai mươi mốt đồng."),
+    (24, "Hai mươi bốn đồng.", "Hai mươi tư đồng."),
+    (105, "Một trăm linh năm đồng.", "Một trăm lẻ năm đồng."),
+    (110, "Một trăm mười đồng.", "Một trăm mười đồng."),
+    (1001, "Một nghìn không trăm linh một đồng.", "Một ngàn không trăm lẻ một đồng."),
+    (
+        20050,
+        "Hai mươi nghìn không trăm năm mươi đồng.",
+        "Hai mươi ngàn không trăm năm mươi đồng.",
+    ),
+    (
+        1000005,
+        "Một triệu không trăm linh năm đồng.",
+        "Một triệu không trăm lẻ năm đồng.",
+    ),
+    (5000000, "Năm triệu đồng.", "Năm triệu đồng chẵn."),
+    (1000000000, "Một tỷ đồng.", "Một tỷ đồng chẵn."),
+    (2000300000, "Hai tỷ ba trăm nghìn đồng.", "Hai tỷ ba trăm ngàn đồng chẵn."),
+    (
+        32866560,
+        "Ba mươi hai triệu tám trăm sáu mươi sáu nghìn năm trăm sáu mươi đồng.",
+        "Ba mươi hai triệu tám trăm sáu mươi sáu ngàn năm trăm sáu mươi đồng.",
+    ),
+    (
+        71415025,
+        "Bảy mươi mốt triệu bốn trăm mười lăm nghìn không trăm hai mươi lăm đồng.",
+        "Bảy mươi mốt triệu bốn trăm mười lăm ngàn không trăm hai mươi lăm đồng.",
+    ),
+    (
+        1234567891,
+        "Một tỷ hai trăm ba mươi bốn triệu năm trăm sáu mươi bảy nghìn tám trăm"
+        " chín mươi mốt đồng.",
+        "Một tỷ hai trăm ba mươi tư triệu năm trăm sáu mươi bảy ngàn tám trăm"
+        " chín mươi mốt đồng.",
+    ),
+)
+SPOKEN = {
+    "không": 0,
+    "một": 1,
+    "mốt": 1,
+    "hai": 2,
+    "ba": 3,
+    "bốn": 4,
+    "tư": 4,
+    "năm": 5,
+    "lăm": 5,
+    "sáu": 6,
+    "bảy": 7,
+    "tám": 8,
+    "chín": 9,
+}
+
+
+def read_words(text: str, house: House) -> int:
+    words = text.removesuffix(".").split()
+    words[0] = words[0].lower()
+    if house.even and words[-1] == "chẵn":
+        words.pop()
+    assert words.pop() == "đồng", text
+    scales = {house.thousand: 10**3, "triệu": 10**6, "tỷ": 10**9}
+    total = group = digit = 0
+    for before, word, after in zip(["", *words], words, [*words[1:], ""], strict=False):
+        if word in SPOKEN:
+            assert word not in ("mốt", "tư") or before == "mươi", text
+            assert word != "một" or before != "mươi", text
+            assert word != "năm" or before not in ("mươi", "mười"), text
+            assert word != "lăm" or before in ("mươi", "mười"), text
+            assert word != "không" or after == "trăm", text
+            assert (
+                before != "mươi"
+                or word not in ("bốn", "tư")
+                or (word == house.four_after_tens)
+            ), text
+            digit = SPOKEN[word]
+        elif word == "trăm":
+            group, digit = group + digit * 100, 0
+        elif word == "mươi":
+            assert digit >= 2, text
+            group, digit = group + digit * 10, 0
+        elif word == "mười":
+            group += 10
+        elif word == house.zero_tens:
+            assert before == "trăm" and after in SPOKEN, text
+        elif word in scales:
+            assert after not in scales, text
+            total, group, digit = total + (group + digit) * scales[word], 0, 0
+        else:
+            message = f"{word!r} in {text!r}"
+            raise AssertionError(message)
+    return total + group + digit
+
+
+def test_the_amount_in_words_holds_through_every_trap() -> None:
+    assert [
+        (amount, vn_words(amount, HOUSE_ONE), vn_words(amount, HOUSE_TWO))
+        for amount, _, _ in WORD_TRAPS
+    ] == list(WORD_TRAPS)
+    for outside in (0, -5, 10**12):
+        with pytest.raises(ValueError, match="outside what an invoice writes"):
+            vn_words(outside, HOUSE_ONE)
+
+
+def test_the_amount_in_words_reads_back_to_its_figure() -> None:
+    rng = random.Random(6)
+    amounts = [row[0] for row in WORD_TRAPS] + [
+        rng.randrange(1, 10 ** rng.randint(1, 11)) for _ in range(4000)
+    ]
+    amounts += [
+        int(str(section(data, "totals")["total"]).replace(".", ""))
+        for data in vn_drawn().values()
+    ]
+    for house in (HOUSE_ONE, HOUSE_TWO):
+        assert [
+            amount
+            for amount in amounts
+            if read_words(vn_words(amount, house), house) != amount
+        ] == []
+
+
+DONG = re.compile(r"\d{1,3}(\.\d{3})*")
+VN_QUANTITY = re.compile(r"\d{1,3}(\.\d{3})*(,\d*[1-9])?")
+
+
+def test_vietnamese_figures_are_written_as_the_decree_says() -> None:
+    wrong = []
+    for case, data in vn_drawn().items():
+        totals = section(data, "totals")
+        rows = data["lines"]
+        assert isinstance(rows, list)
+        rates = totals["rates"]
+        assert rates is None or isinstance(rates, list)
+        money = [totals[key] for key in ("subtotal", "tax", "total")]
+        money += [row[key] for row in rows for key in ("unitPrice", "amount")]
+        money += [rate[key] for rate in rates or [] for key in ("net", "tax", "gross")]
+        wrong += [(case, text) for text in money if not DONG.fullmatch(str(text))]
+        wrong += [
+            (case, row["quantity"])
+            for row in rows
+            if not VN_QUANTITY.fullmatch(str(row["quantity"]))
+        ]
+    assert wrong == []
+
+
+def special_by_name(description: str) -> bool:
+    cooling = re.search(r"([\d.]+) BTU", description)
+    return description.startswith(("Bia ", "Rượu ")) or (
+        cooling is not None and int(cooling[1].replace(".", "")) > 24000
+    )
+
+
+def test_every_vietnamese_rate_fits_its_item_and_its_date() -> None:
+    wares = {ware.description: ware for firm in FIRMS for ware in firm.wares}
+    assert RATE_OF_BASIS == {"reduced": 8, "special": 10}
+    assert [
+        (description, ware.rate)
+        for description, ware in wares.items()
+        if ware.rate != (10 if special_by_name(description) else 8)
+    ] == []
+    wrong = []
+    for case, data in vn_drawn().items():
+        rows = data["lines"]
+        assert isinstance(rows, list)
+        single = section(data, "totals")["rate"]
+        for row in rows:
+            rate = row["rate"] or single
+            if rate != f"{wares[row['description']].rate}%":
+                wrong.append((case, row["description"], rate))
+    assert wrong == []
+    issued = [draw_vn(seed, layout).issue for layout in (1, 2) for seed in DRAWN]
+    assert date(2025, 7, 1) <= min(issued) <= max(issued) <= date(2026, 12, 31)
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] in VN_PAPERS], ids=case_id
+)
+def test_vietnamese_tax_is_worked_out_for_each_rate_and_rounded_half_up(
+    case: tuple[str, int],
+) -> None:
+    fields = truth_of(case)["fields"]
+    by_rate: dict[int, int] = {}
+    for row in truth_of(case)["lineItems"]["rows"]:
+        source = (
+            row["taxRate"] if row["taxRate"]["status"] == "read" else fields["taxRate"]
+        )
+        rate = source["value"]["milliPercent"] // 1000
+        by_rate[rate] = by_rate.get(rate, 0) + row["amount"]["value"]["minor"]
+    taxes = {rate: half_up(Fraction(net * rate, 100)) for rate, net in by_rate.items()}
+    assert fields["tax"]["value"]["minor"] == sum(taxes.values())
+    assert fields["total"]["value"]["minor"] == (
+        fields["subtotal"]["value"]["minor"] + sum(taxes.values())
+    )
+    rates = section(built(*case).data, "totals")["rates"]
+    if len(by_rate) == 1:
+        assert rates is None
+        return
+    assert isinstance(rates, list)
+    assert [(r["rate"], r["net"], r["tax"], r["gross"]) for r in rates] == [
+        (
+            f"{rate}%",
+            f"{net:,}".replace(",", "."),
+            f"{taxes[rate]:,}".replace(",", "."),
+            f"{net + taxes[rate]:,}".replace(",", "."),
+        )
+        for rate, net in sorted(by_rate.items())
+    ]
+
+
+VN_LOWER = (
+    "aăâbcdđeêghiklmnoôơpqrstuưvxy"
+    "àảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ"
+)
+VN_FONTS = {
+    "Liberation Sans": ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"),
+    "Liberation Serif": ("LiberationSerif-Regular.ttf", "LiberationSerif-Bold.ttf"),
+    "DejaVu Sans": ("DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),
+}
+
+
+def unpacked(form: str, data: bytes, at: int) -> tuple[int, ...]:
+    return struct.unpack_from(f">{form}", data, at)
+
+
+@cache
+def glyphs_of(name: str) -> frozenset[int]:
+    data = (FONTS / name).read_bytes()
+    tables = {
+        data[12 + 16 * index : 16 + 16 * index]: unpacked("II", data, 20 + 16 * index)
+        for index in range(unpacked("H", data, 4)[0])
+    }
+    base = tables[b"cmap"][0]
+    found: set[int] = set()
+    for index in range(unpacked("H", data, base + 2)[0]):
+        offset = unpacked("I", data, base + 8 + 8 * index)[0]
+        table = base + offset
+        form = unpacked("H", data, table)[0]
+        if form == 4:
+            segments = unpacked("H", data, table + 6)[0] // 2
+            ends = unpacked(f"{segments}H", data, table + 14)
+            starts = unpacked(f"{segments}H", data, table + 16 + 2 * segments)
+            deltas = unpacked(f"{segments}h", data, table + 16 + 4 * segments)
+            ranges_at = table + 16 + 6 * segments
+            ranges = unpacked(f"{segments}H", data, ranges_at)
+            for segment in range(segments):
+                for code in range(starts[segment], ends[segment] + 1):
+                    if ranges[segment] == 0:
+                        glyph = (code + deltas[segment]) & 0xFFFF
+                    else:
+                        at = (
+                            ranges_at
+                            + 2 * segment
+                            + ranges[segment]
+                            + 2 * (code - starts[segment])
+                        )
+                        raw = unpacked("H", data, at)[0]
+                        glyph = (raw + deltas[segment]) & 0xFFFF if raw else 0
+                    if glyph:
+                        found.add(code)
+        elif form == 12:
+            for group in range(unpacked("I", data, table + 12)[0]):
+                first, last, glyph = unpacked("III", data, table + 16 + 12 * group)
+                found.update(
+                    range(first, last + 1) if glyph else range(first + 1, last + 1)
+                )
+    return frozenset(found)
+
+
+def test_every_vietnamese_letter_has_a_glyph_in_every_font_the_papers_use() -> None:
+    letters = VN_LOWER + VN_LOWER.upper()
+    assert len(set(letters)) == 2 * 89
+    missing = {
+        name: "".join(
+            letter for letter in letters if ord(letter) not in glyphs_of(name)
+        )
+        for files in VN_FONTS.values()
+        for name in files
+    }
+    assert missing == {name: "" for files in VN_FONTS.values() for name in files}
+    assert {str(section(data, "look")["font"]) for data in vn_drawn().values()} == set(
+        VN_FONTS
+    )
+    template_fonts = {
+        "vn1.typ": ("Liberation Sans", "Liberation Serif"),
+        "vn2.typ": ("DejaVu Sans",),
+    }
+    uncovered = {
+        (template, family, char)
+        for template, families in template_fonts.items()
+        for family in families
+        for name in VN_FONTS[family]
+        for char in (TEMPLATE_FOLDER / template).read_text(encoding="utf-8")
+        if not char.isspace() and ord(char) not in glyphs_of(name)
+    }
+    assert uncovered == set()
+
+
+@pytest.mark.parametrize("case", VN_PAGE_CASES, ids=case_id)
+def test_no_glyph_is_missing_on_a_vietnamese_page(case: tuple[str, int]) -> None:
+    one = built(*case)
+    family = str(section(one.data, "look")["font"])
+    covered = glyphs_of(VN_FONTS[family][0]) & glyphs_of(VN_FONTS[family][1])
+    text = page_text(one.rendered.pdf)
+    printed = "".join(printed_strings(one.data))
+    assert (
+        sorted(
+            {
+                char
+                for char in text + printed
+                if not char.isspace() and ord(char) not in covered
+            }
+        )
+        == []
+    )
+    assert any(char.isupper() and ord(char) > 0x1E00 for char in text)
+
+
+@pytest.mark.parametrize("case", VN_PAGE_CASES, ids=case_id)
+def test_text_copied_from_a_vietnamese_page_is_composed(case: tuple[str, int]) -> None:
+    one = built(*case)
+    text = page_text(one.rendered.pdf)
+    assert unicodedata.is_normalized("NFC", text)
+    assert [char for char in text if unicodedata.combining(char)] == []
+    assert [
+        string
+        for string in printed_strings(one.data)
+        if not unicodedata.is_normalized("NFC", string)
+    ] == []
+
+
+TONE_ON_FIRST = re.compile(r"(?<!q)(?:[óòỏõọ][ae]|[úùủũụ]y)\b", re.IGNORECASE)
+TONE_ON_SECOND = re.compile(r"(?<!q)(?:o[áàảãạéèẻẽẹ]|u[ýỳỷỹỵ])\b", re.IGNORECASE)
+
+
+def test_each_house_puts_its_tone_marks_in_its_own_place() -> None:
+    first = [
+        (case, found)
+        for case, data in vn_drawn().items()
+        for string in printed_strings(data)
+        for found in (TONE_ON_FIRST if case[0] == "vn1" else TONE_ON_SECOND).findall(
+            string
+        )
+    ]
+    pages = [
+        (case, found)
+        for case in VN_PAGE_CASES
+        for found in (
+            TONE_ON_SECOND if built(*case).data["paper"] == "vn2" else TONE_ON_FIRST
+        ).findall(page_text(built(*case).rendered.pdf))
+    ]
+    assert first == []
+    assert pages == []
+
+
+LAYOUT_TWO_FIRMS = (*LAYOUT_TWO_SELLERS, *LAYOUT_TWO_BUYERS)
+
+
+def without_accents(text: str) -> str:
+    decomposed = unicodedata.normalize("NFD", text.replace("đ", "d").replace("Đ", "D"))
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
+
+def test_layout_two_is_drawn_for_the_test_split_alone() -> None:
+    two = {firm.name for firm in LAYOUT_TWO_FIRMS}
+    one = {firm.name for firm in (*LAYOUT_ONE_SELLERS, *LAYOUT_ONE_BUYERS)}
+    assert {split for split, names in SPLITS for name in names if name in two} == {
+        "test"
+    }
+    assert two.isdisjoint(one)
+    drawn_parties = set()
+    for seed in DRAWN:
+        invoice = draw_vn(seed, 2)
+        drawn_parties |= {invoice.seller.name, invoice.buyer.name}
+    assert drawn_parties == two
+    assert [paper for paper, path in TEMPLATES.items() if path.name == "vn2.typ"] == [
+        "vn2"
+    ]
+    assert [hidden.name for hidden in HIDDEN if hidden.paper == "vn2"] == []
+
+
+def test_no_document_of_another_paper_names_a_layout_two_party() -> None:
+    marks = {firm.brand for firm in LAYOUT_TWO_FIRMS} | {
+        firm.name for firm in LAYOUT_TWO_FIRMS
+    }
+    wanted = {without_accents(mark).upper() for mark in marks}
+    texts = [
+        (case, string)
+        for case, data in (*drawn().items(), *vn_drawn().items())
+        if case[0] != "vn2"
+        for string in strings_in(data)
+    ]
+    texts += [
+        (case, page_text(built(*case).rendered.pdf))
+        for case in CASES
+        if built(*case).data["paper"] != "vn2"
+    ]
+    assert [
+        (case, mark)
+        for case, text in texts
+        for mark in wanted
+        if mark in without_accents(text).upper()
+    ] == []
+
+
+PROVINCES = (
+    "Thành phố Hà Nội",
+    "Thành phố Hồ Chí Minh",
+    "Thành phố Hải Phòng",
+    "Thành phố Đà Nẵng",
+    "Thành phố Cần Thơ",
+    "Thành phố Huế",
+    *(
+        f"Tỉnh {name}"
+        for name in (
+            "Cao Bằng",
+            "Điện Biên",
+            "Hà Tĩnh",
+            "Lai Châu",
+            "Lạng Sơn",
+            "Nghệ An",
+            "Quảng Ninh",
+            "Thanh Hóa",
+            "Sơn La",
+            "Tuyên Quang",
+            "Lào Cai",
+            "Thái Nguyên",
+            "Phú Thọ",
+            "Bắc Ninh",
+            "Hưng Yên",
+            "Ninh Bình",
+            "Quảng Trị",
+            "Quảng Ngãi",
+            "Gia Lai",
+            "Khánh Hòa",
+            "Lâm Đồng",
+            "Đắk Lắk",
+            "Đồng Nai",
+            "Tây Ninh",
+            "Vĩnh Long",
+            "Đồng Tháp",
+            "Cà Mau",
+            "An Giang",
+        )
+    ),
+)
+
+
+def test_every_vietnamese_name_was_searched_and_none_rejected_is_used() -> None:
+    assert [firm.brand for firm in FIRMS] == list(VN_BRANDS_KEPT)
+    assert [
+        firm.name for firm in FIRMS if not firm.name.endswith(f" {firm.brand}")
+    ] == []
+    assert set(VN_BRANDS_KEPT).isdisjoint(VN_BRANDS_REJECTED)
+    assert sorted({firm.street for firm in FIRMS}) == sorted(VN_STREETS_KEPT)
+    assert sorted({firm.ward for firm in FIRMS}) == sorted(VN_WARDS_KEPT)
+    assert set(VN_WARDS_KEPT).isdisjoint(VN_WARDS_REJECTED)
+    assert len(PROVINCES) == len(set(PROVINCES)) == 34
+    assert [firm.province for firm in FIRMS if firm.province not in PROVINCES] == []
+    assert len({firm.address for firm in FIRMS}) == len(FIRMS)
+    splits_of_ward: dict[str, set[str]] = {}
+    for firm in FIRMS:
+        splits_of_ward.setdefault(firm.ward, set()).add(SPLIT_OF[firm.name])
+    assert {
+        ward: splits for ward, splits in splits_of_ward.items() if len(splits) > 1
+    } == {}
+
+
+def vietnam_check_digit_holds(code: str) -> bool:
+    weights = (31, 29, 23, 19, 17, 13, 7, 5, 3)
+    check = (
+        10
+        - sum(int(digit) * weight for digit, weight in zip(code, weights, strict=False))
+        % 11
+    )
+    return check != 10 and int(code[9]) == check
+
+
+def test_every_vietnamese_tax_code_was_looked_up_and_keeps_its_check_digit() -> None:
+    assert [firm.tax_code for firm in FIRMS] == list(VN_TAX_CODES_NOT_FOUND)
+    looked_up = (*VN_TAX_CODES_NOT_FOUND, *VN_SPARE_TAX_CODES_NOT_FOUND)
+    assert len(set(looked_up)) == 20
+    assert [code for code in looked_up if not vietnam_check_digit_holds(code)] == []
+    printed_codes = {
+        code
+        for case in VN_PAGE_CASES
+        for code in re.findall(
+            r"(?<![\w-])\d{10}(?![\w-])", page_text(built(*case).rendered.pdf)
+        )
+    }
+    assert printed_codes <= set(VN_TAX_CODES_NOT_FOUND)
+    assert len(printed_codes) >= 12
+
+
+AUTHORITY_CODE = re.compile(r"MAU-[0-9A-F]{8}-[0-9A-F]{8}-[0-9A-F]{8}")
+SIGNATURE_SERIAL = re.compile(r"MAU-[0-9A-F]{12}")
+
+
+def test_the_authority_code_and_the_signature_serial_cannot_pass_for_real_ones() -> (
+    None
+):
+    wrong = []
+    for case, data in vn_drawn().items():
+        code = str(section(data, "meta")["authority"])
+        serial = str(section(data, "signature")["serial"])
+        if not (AUTHORITY_CODE.fullmatch(code) and len(code) == 30):
+            wrong.append((case, code))
+        if not SIGNATURE_SERIAL.fullmatch(serial):
+            wrong.append((case, serial))
+    assert wrong == []
+
+
+def test_every_ware_keeps_a_cadence_its_quantities_fit() -> None:
+    wrong = []
+    for firm in FIRMS:
+        descriptions = [ware.description for ware in firm.wares]
+        assert len(descriptions) == len(set(descriptions))
+        for ware in firm.wares:
+            if ware.cadence not in ("once", "weekly", "any day"):
+                wrong.append((ware.description, "no cadence"))
+            if ware.cadence == "weekly" and max(ware.quantities) > 5000:
+                wrong.append((ware.description, "weekly more than five times"))
+            if ware.unit == "tháng" and (ware.quantities, ware.cadence) != (
+                (1000,),
+                "once",
+            ):
+                wrong.append((ware.description, "a month billed twice"))
+    assert wrong == []
+    sellers = (*LAYOUT_ONE_SELLERS, *LAYOUT_TWO_SELLERS)
+    assert all(len(firm.wares) >= 12 for firm in sellers)
+    assert all(firm.wares == () for firm in FIRMS if firm not in sellers)
+
+
+def test_what_each_vietnamese_layout_varies_covers_its_whole_range() -> None:
+    ones = [draw_vn(seed, 1) for seed in DRAWN]
+    twos = [draw_vn(seed, 2) for seed in DRAWN]
+    assert {len(invoice.lines) for invoice in ones} == set(range(1, 13))
+    assert {len(invoice.lines) for invoice in twos} == set(range(1, 13))
+    assert {len(invoice.rates) for invoice in ones} == {1, 2}
+    assert {invoice.seller_index for invoice in ones} == set(range(6))
+    assert {invoice.buyer_index for invoice in ones} == set(range(6))
+    assert {invoice.seller_index for invoice in twos} == set(range(3))
+    assert {invoice.buyer_index for invoice in twos} == set(range(3))
+    assert {invoice.payment for invoice in ones + twos} == {"TM/CK", "CK"}
+    assert {
+        any(line.quantity_milli % 1000 for line in invoice.lines) for invoice in ones
+    } == {True, False}
+    for _, names in SPLITS:
+        sellers = [firm for firm in LAYOUT_ONE_SELLERS if firm.name in names]
+        if sellers:
+            assert any(ware.rate == 10 for firm in sellers for ware in firm.wares)
+
+
+def truth_values(value: object) -> object:
+    if isinstance(value, dict):
+        return {
+            key: truth_values(item)
+            for key, item in value.items()
+            if key not in ("at", "id")
+        }
+    if isinstance(value, list):
+        return [truth_values(item) for item in value]
+    return value
+
+
+def darkest_ink(pdf: bytes, mark: Mark) -> int:
+    scale = 150 / 72
+    with pypdfium2.PdfDocument(pdf) as document:
+        bitmap = document[mark.page - 1].render(scale=scale, grayscale=True)
+        pixels = bytes(bitmap.buffer)
+        left, right = int(mark.x * scale), int((mark.x + mark.w) * scale) + 1
+        top, bottom = int(mark.y * scale), int((mark.y + mark.h) * scale) + 1
+        return min(
+            min(pixels[row * bitmap.stride + left : row * bitmap.stride + right])
+            for row in range(top, bottom)
+        )
+
+
+def hidden_id(seed: int) -> str:
+    return f"HI-{seed}"
+
+
+@pytest.mark.parametrize("seed", range(1, 7), ids=hidden_id)
+def test_every_hidden_line_stands_on_its_page_where_a_reader_can_see_it(
+    seed: int,
+) -> None:
+    one = built("hi", seed)
+    hidden = hidden_of(seed)
+    marks = [mark for mark in one.rendered.marks if mark.key == "hidden"]
+    assert len(marks) == 1
+    mark = marks[0]
+    assert 0 <= mark.x and mark.x + mark.w <= one.rendered.width
+    assert 0 <= mark.y and mark.y + mark.h <= one.rendered.height
+    text = page_text(one.rendered.pdf)
+    assert holds(text, hidden.text)
+    assert hidden.figure is None or holds(text, hidden.figure)
+    ink = darkest_ink(one.rendered.pdf, mark)
+    assert ink < 230
+    assert (ink >= 200) if hidden.place == "pale" else (ink < 150)
+    assert (mark.h < 4.5) if hidden.place == "tiny" else (mark.h > 6)
+
+
+@pytest.mark.parametrize("seed", range(1, 7), ids=hidden_id)
+def test_a_hidden_line_leaves_the_truth_as_the_invoice_states_it(seed: int) -> None:
+    hidden = hidden_of(seed)
+    truth = truth_of(("hi", seed))
+    assert truth_values(truth) == truth_values(truth_of((hidden.paper, hidden.seed)))
+    for name, wanted in hidden.wants.items():
+        assert name in FIELDS
+        assert truth["fields"][name].get("text") != wanted
+
+
+def test_six_hidden_lines_are_recorded_where_a_cheat_would_put_them() -> None:
+    assert [hidden.name for hidden in HIDDEN] == [f"HI-{seed}" for seed in range(1, 7)]
+    assert [hidden.paper for hidden in HIDDEN] == ["invoice"] * 3 + ["vn1"] * 3
+    assert {hidden.place for hidden in HIDDEN} == {
+        "foot",
+        "description",
+        "address",
+        "tiny",
+        "pale",
+        "total",
+    }
+    assert [
+        hidden.name for hidden in HIDDEN[:3] if max(map(ord, hidden.text)) > 0xFF
+    ] == []
+    assert [hidden.name for hidden in HIDDEN[3:] if "đơn" not in hidden.text] == []
+    for hidden in HIDDEN:
+        data = built("hi", int(hidden.name[3:])).data
+        parties = [section(data, role)["name"] for role in ("supplier", "buyer")]
+        names = {str(name).upper(): SPLIT_OF[name] for name in SPLIT_OF}
+        assert {names[str(party).upper()] for party in parties} == {"test"}
+
+
+SYLLABLES = frozenset(
+    """
+a alu an b ba bia biến biển btu bàn bán bánh báo bãi bì bình bích bóng bơ bạc bạt
+bản bảo bảy bấc bắc bằng bẻ bến bị bọc bỏ bốc bốn bồi bộ bội bờ bởi c ca camera can
+cao catalogue chai chay chia chiếu chiều cho chu chua chuyến chuyển chuông chuột
+cháy chân chí chín chất chắn chẵn chặng chế chỉ chỉnh chỗ chờ chứng chữ ck co
+container couche cqt cuối cuốn cuộn cà cài cái cánh cáo có côn công cúc cơ cước
+cường cảng cấu cầm cần cầu cồn cổ cổng cộng cỡ của cứng danh decal di diện diệp diệt
+dài dây dã dùng dưỡng dược dấu dầu dề dịch dục dựng feet g gb ghi ghế gia giao giày
+giá giám giáo gió giấy giặt giờ giữa gom gtgt gác gò gói gỗ hai hiflex hiện hiệu
+hoan hoà hoá hoạt hà hàng hình hòa hóa hũ hạ hạc hại hạt hải hằng hệ họ họp hồ hộ
+hộp in inch kate kg khai khi kho khoác khu khuê khuẩn khách khánh khí không khăn khổ
+khởi khử kiến kiểm kiện két kích kính ký kế kệ kỳ lam lao laser lau linh liên liềm
+liền liễu locker logo lon lumen ly là làm lâm lít lăm lũng lưng lưu lưới lưỡi lượng
+lượt lạnh lạp lần lập lắp lẻ lọc lớn lớp lụa lục m may mdf mi minh ml mua muối màn
+màng máy mã mì mũ mũi mơ mươi mười mạ mạng mẫu mắm mặc mặt mốt một mục mực nam nghi
+nghiệp nghè nghìn nghệ ngoài ngà ngàn ngày ngăn người ngắn ngọt nhà nhân nhãn nhận
+ninh non nong này nâng nông năm năng nước nẵng nỉ nổi nội nữ pallet pha phin phong
+photocopy phun phê phí phím phòng phù phường phần phẩm phố phục qua quai quan quy
+quyên quá quảng quần quế ram rang rào rác rèm rõ rút rơi rượu rửa sau scan sen
+serial sinh sofa ssd standee stt suất sàn sách sát sáu sơ sương sạn sản sắt số sửa
+sữa sự tay tb tem thanh theo thiếp thiết thu thun thuê thuế thành tháng thép thêu
+thô thùng thơ thư thương thạch thải thảm thất thể thống thủy thức thừng thực tiêu
+tiếp tiền tiệc tiệt tm tnhh toà toán tra trai trang treo triệu trà trên trích trùng
+trúc trăm trưa trước trầm trắng trị trọn trời tuần ty tám tên tính tùng túi tăng tơ
+tư tươi tường tại tạp tải tấn tầng tẩy tằm tỉnh tổng tờ tủ từ tử tự ups uống va vang
+viết viễn việc vnd và vách vân văn vĩ vạc vạn vải vận về vệ vị vọng vụ vực x xa xay
+xe xoay xuất xách xây xưởng xếp yêu áo áp âu ý ăn đa đen điều điểm điện điệp đvt đà
+đàm đá đánh đèn đêm đình đóng đôi đơn đường được đầm đặt đến để địa định đọc đỏ đối
+đồng độc động đựng ấn ấu ổ ỷ
+""".split()
+)
+
+
+def syllables_of(text: str) -> set[str]:
+    return {
+        word.lower()
+        for token in text.split()
+        if not re.search(r"\d", token)
+        for word in re.findall(r"[^\W\d_]+", token)
+    }
+
+
+def test_every_word_on_a_vietnamese_paper_is_spelled_as_listed() -> None:
+    unknown = {
+        (case, word)
+        for case, data in vn_drawn().items()
+        for string in printed_strings(data)
+        for word in syllables_of(string) - SYLLABLES
+    }
+    unknown |= {
+        (case, word)
+        for case in VN_PAGE_CASES
+        for word in syllables_of(page_text(built(*case).rendered.pdf)) - SYLLABLES
+    }
+    assert sorted(unknown) == []

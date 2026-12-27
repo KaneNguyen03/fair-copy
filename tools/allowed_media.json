@@ -84,6 +84,42 @@
     "licence": "MIT"
   },
   {
+    "path": "docs/generator/samples/generated-vn1-000009.pdf",
+    "sha256": "756f0e4c1c83aaf45a87b1587514a91d4e12d5de69bcadc8b4e2155c69db4395",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-vn1-000009.png",
+    "sha256": "640c909616b013e84df11c8aee2b2ad1b757d4a4efbfebe7a9ec32e42f7f9ea0",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-vn2-000002.pdf",
+    "sha256": "d95f28d87ddda08dfaa6045acc1aba424c151ea2b91172eddf94295b07355b99",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-vn2-000002.png",
+    "sha256": "6c4f58dcd7196e09bf01ff15b48d747bb69fd6f9c510ee739f12f98b5d1284f7",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-hi-000001.pdf",
+    "sha256": "fdd177b6641154f97d516951d527e943d027ac7b1618461b27225bc31d21ee98",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-hi-000001.png",
+    "sha256": "41a84d70ba79ed75fe9efa1dbcc11b99e3f285b6096c26d285e017afea07a11c",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
     "path": "docs/design/screenshots/01-queue-390-light.png",
     "sha256": "b66a35357933504c439dda316f761c6704bb31edf192509b46311b7fc79e4d24",
     "source": "generated",

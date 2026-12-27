@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-vn2-000002",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "vi-VN",
+  "country": "VN",
+  "currency": "VND",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "CÔNG TY TNHH MAY ĐỒNG PHỤC MẶC TÙNG",
+      "value": "công ty tnhh may đồng phục mặc tùng",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.274286,
+            0.129062,
+            0.624121,
+            0.13904
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "3799958135",
+      "value": {
+        "country": "VN",
+        "id": "3799958135"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.274286,
+            0.144427,
+            0.364065,
+            0.154405
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Số 17 đường Dây Mơ, Phường Gò Ấu, Tỉnh Lâm Đồng",
+      "value": "số 17 đường dây mơ, phường gò ấu, tỉnh lâm đồng",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.274286,
+            0.159792,
+            0.646012,
+            0.16977
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Công ty TNHH Nông sản Quyên Thạch",
+      "value": "công ty tnhh nông sản quyên thạch",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.274286,
+            0.20756,
+            0.542838,
+            0.217538
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "2345053535",
+      "value": {
+        "country": "VN",
+        "id": "2345053535"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.274286,
+            0.222925,
+            0.364065,
+            0.232903
+          ]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "Số 210 đường Dây Mơ, Phường Gò Ấu, Tỉnh Lâm Đồng",
+      "value": "số 210 đường dây mơ, phường gò ấu, tỉnh lâm đồng",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.274286,
+            0.23829,
+            0.654989,
+            0.248267
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "read",
+      "text": "C26TMT",
+      "value": "C26TMT",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.77345,
+            0.061156,
+            0.830673,
+            0.071134
+          ]
+        }
+      ]
+    },
+    "number": {
+      "status": "read",
+      "text": "0003126",
+      "value": "0003126",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.77345,
+            0.076521,
+            0.863453,
+            0.089587
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "Ngày 14 tháng 8 năm 2026",
+      "value": "2026-08-14",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.264832,
+            0.075862,
+            0.458977,
+            0.08584
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "absent"
+    },
+    "poNumber": {
+      "status": "absent"
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "absent"
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "220.092.000",
+      "value": {
+        "minor": 220092000,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.840704,
+            0.574691,
+            0.930476,
+            0.584669
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "8%",
+      "value": {
+        "milliPercent": 8000
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.226537,
+            0.59073,
+            0.248924,
+            0.600707
+          ]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "17.607.360",
+      "value": {
+        "minor": 17607360,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.849682,
+            0.59073,
+            0.930476,
+            0.600707
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "237.699.360",
+      "value": {
+        "minor": 237699360,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.831388,
+            0.606768,
+            0.930476,
+            0.616745
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "absent"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Phí thiết kế mẫu đồng phục",
+          "value": "phí thiết kế mẫu đồng phục",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.330589,
+                0.308029,
+                0.340567
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.668165,
+                0.330589,
+                0.677143,
+                0.340567
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "642.500",
+          "value": {
+            "micro": 642500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.330589,
+                0.791429,
+                0.340567
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "642.500",
+          "value": {
+            "minor": 642500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.875933,
+                0.330589,
+                0.934286,
+                0.340567
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.330589,
+              0.934286,
+              0.340567
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Bộ quần áo bảo hộ lao động",
+          "value": "bộ quần áo bảo hộ lao động",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.352015,
+                0.31184,
+                0.361992
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "115",
+          "value": {
+            "milli": 115000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.352015,
+                0.677143,
+                0.361992
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "210.500",
+          "value": {
+            "micro": 210500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.352015,
+                0.791429,
+                0.361992
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "24.207.500",
+          "value": {
+            "minor": 24207500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.853491,
+                0.352015,
+                0.934286,
+                0.361992
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.352015,
+              0.934286,
+              0.361992
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Áo sơ mi nam dài tay vải kate",
+          "value": "áo sơ mi nam dài tay vải kate",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.37344,
+                0.323519,
+                0.383418
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "150",
+          "value": {
+            "milli": 150000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.37344,
+                0.677143,
+                0.383418
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "239.000",
+          "value": {
+            "micro": 239000000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.37344,
+                0.791429,
+                0.383418
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "35.850.000",
+          "value": {
+            "minor": 35850000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.853491,
+                0.37344,
+                0.934286,
+                0.383418
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.37344,
+              0.934286,
+              0.383418
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Quần âu nam",
+          "value": "quần âu nam",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.394866,
+                0.208873,
+                0.404843
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "145",
+          "value": {
+            "milli": 145000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.394866,
+                0.677143,
+                0.404843
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "228.500",
+          "value": {
+            "micro": 228500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.394866,
+                0.791429,
+                0.404843
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "33.132.500",
+          "value": {
+            "minor": 33132500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.853491,
+                0.394866,
+                0.934286,
+                0.404843
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.394866,
+              0.934286,
+              0.404843
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Áo thun cổ bẻ thêu logo",
+          "value": "áo thun cổ bẻ thêu logo",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.416291,
+                0.282439,
+                0.426268
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "190",
+          "value": {
+            "milli": 190000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.416291,
+                0.677143,
+                0.426268
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "156.500",
+          "value": {
+            "micro": 156500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.416291,
+                0.791429,
+                0.426268
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "29.735.000",
+          "value": {
+            "minor": 29735000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.853491,
+                0.416291,
+                0.934286,
+                0.426268
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.416291,
+              0.934286,
+              0.426268
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Chỉnh sửa kích cỡ",
+          "value": "chỉnh sửa kích cỡ",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.437716,
+                0.237522,
+                0.447694
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "50",
+          "value": {
+            "milli": 50000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.659187,
+                0.437716,
+                0.677143,
+                0.447694
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "29.630",
+          "value": {
+            "micro": 29630000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.742053,
+                0.437716,
+                0.791429,
+                0.447694
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "1.481.500",
+          "value": {
+            "minor": 1481500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862469,
+                0.437716,
+                0.934286,
+                0.447694
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.437716,
+              0.934286,
+              0.447694
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Giày bảo hộ mũi thép",
+          "value": "giày bảo hộ mũi thép",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.459142,
+                0.265669,
+                0.469119
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "18",
+          "value": {
+            "milli": 18000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.659187,
+                0.459142,
+                0.677143,
+                0.469119
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "364.500",
+          "value": {
+            "micro": 364500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.459142,
+                0.791429,
+                0.469119
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "6.561.000",
+          "value": {
+            "minor": 6561000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862469,
+                0.459142,
+                0.934286,
+                0.469119
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.459142,
+              0.934286,
+              0.469119
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Tạp dề vải",
+          "value": "tạp dề vải",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.480567,
+                0.187086,
+                0.490545
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "55",
+          "value": {
+            "milli": 55000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.659187,
+                0.480567,
+                0.677143,
+                0.490545
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "60.500",
+          "value": {
+            "micro": 60500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.742053,
+                0.480567,
+                0.791429,
+                0.490545
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "3.327.500",
+          "value": {
+            "minor": 3327500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862469,
+                0.480567,
+                0.934286,
+                0.490545
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.480567,
+              0.934286,
+              0.490545
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Áo khoác gió hai lớp",
+          "value": "áo khoác gió hai lớp",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.501992,
+                0.256002,
+                0.51197
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "160",
+          "value": {
+            "milli": 160000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.501992,
+                0.677143,
+                0.51197
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "281.000",
+          "value": {
+            "micro": 281000000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.501992,
+                0.791429,
+                0.51197
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "44.960.000",
+          "value": {
+            "minor": 44960000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.853491,
+                0.501992,
+                0.934286,
+                0.51197
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.501992,
+              0.934286,
+              0.51197
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Thêu logo trên áo",
+          "value": "thêu logo trên áo",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.523418,
+                0.238053,
+                0.533395
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "440",
+          "value": {
+            "milli": 440000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.523418,
+                0.677143,
+                0.533395
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "9.800",
+          "value": {
+            "micro": 9800000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.751031,
+                0.523418,
+                0.791429,
+                0.533395
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "4.312.000",
+          "value": {
+            "minor": 4312000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862469,
+                0.523418,
+                0.934286,
+                0.533395
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.523418,
+              0.934286,
+              0.533395
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Áo sơ mi nữ ngắn tay",
+          "value": "áo sơ mi nữ ngắn tay",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.113333,
+                0.544843,
+                0.26336,
+                0.554821
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "155",
+          "value": {
+            "milli": 155000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.650209,
+                0.544843,
+                0.677143,
+                0.554821
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "231.500",
+          "value": {
+            "micro": 231500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.733076,
+                0.544843,
+                0.791429,
+                0.554821
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "35.882.500",
+          "value": {
+            "minor": 35882500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.853491,
+                0.544843,
+                0.934286,
+                0.554821
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.113333,
+              0.544843,
+              0.934286,
+              0.554821
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.113333,
+          0.330589,
+          0.934286,
+          0.554821
+        ]
+      }
+    ]
+  }
+}

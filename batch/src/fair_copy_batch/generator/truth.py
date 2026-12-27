@@ -39,7 +39,14 @@ KINDS = {
     "long": "invoice",
     "receipt": "receipt",
     "order": "order",
+    "vn1": "invoice",
+    "vn2": "invoice",
 }
+SETTINGS = {
+    "vn1": ("vi-VN", "VN", "VND"),
+    "vn2": ("vi-VN", "VN", "VND"),
+}
+BRITISH = ("en-GB", "GB", "GBP")
 
 Box = tuple[float, float, float, float]
 
@@ -59,6 +66,8 @@ def field_texts(data: dict[str, object]) -> dict[str, str]:
         if paper == "receipt"
         else order_texts(data)
         if paper == "order"
+        else vn_texts(data)
+        if paper in SETTINGS
         else invoice_texts(data)
     )
     return {name: value for name, value in found.items() if isinstance(value, str)}
@@ -92,6 +101,29 @@ def order_texts(data: dict[str, object]) -> dict[str, object]:
         "buyerTaxId": buyer["vat"],
         "buyerAddress": " ".join(text_list(buyer["address"])),
         "poNumber": meta["number"],
+        "issueDate": meta["date"],
+        "currency": meta["currency"],
+        "subtotal": totals["subtotal"],
+        "taxRate": totals["rate"],
+        "tax": totals["tax"],
+        "total": totals["total"],
+    }
+
+
+def vn_texts(data: dict[str, object]) -> dict[str, object]:
+    supplier = section(data, "supplier")
+    buyer = section(data, "buyer")
+    meta = section(data, "meta")
+    totals = section(data, "totals")
+    return {
+        "supplierName": supplier["name"],
+        "supplierTaxId": supplier["vat"],
+        "supplierAddress": " ".join(text_list(supplier["address"])),
+        "buyerName": buyer["name"],
+        "buyerTaxId": buyer["vat"],
+        "buyerAddress": " ".join(text_list(buyer["address"])),
+        "series": meta["series"],
+        "number": meta["number"],
         "issueDate": meta["date"],
         "currency": meta["currency"],
         "subtotal": totals["subtotal"],
@@ -212,6 +244,8 @@ def draft(
 ) -> dict[str, object]:
     places = placed(rendered)
     texts = field_texts(data)
+    paper = str(data.get("paper", "invoice"))
+    locale, country, currency = SETTINGS.get(paper, BRITISH)
     fields: dict[str, object] = {
         name: (
             {"status": "read", "text": texts[name], "at": located(places[name])}
@@ -243,10 +277,10 @@ def draft(
         "schemaVersion": 1,
         "id": document_id,
         "source": "generated",
-        "kind": KINDS[str(data.get("paper", "invoice"))],
-        "locale": "en-GB",
-        "country": "GB",
-        "currency": "GBP",
+        "kind": KINDS[paper],
+        "locale": locale,
+        "country": country,
+        "currency": currency,
         "pageCount": rendered.page_count,
         "fields": fields,
         "lineItems": {"status": "read", "rows": rows, "at": located(*every_cell)},
