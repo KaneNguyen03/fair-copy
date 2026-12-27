@@ -1,18 +1,26 @@
 import math
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from fair_copy_batch.damage.geometry import Image, Map, Rect, sample, through
+from fair_copy_batch.damage.geometry import Image, Map, Rect, mapped, sample, through
 
 INK = 16
 PAD = 2
 CONTRAST = 10
 LIKENESS = 0.6
 MARKED = 0.78
+FLOOR = 7.0
+BANDS = {
+    "blur": (0.5, 1.0),
+    "noise": (1.0, 1.45),
+    "camera": (0.85, 1.0),
+    "fold": (1.0, 1.2),
+}
+BAND = (0.95, 1.1)
 
 
 @dataclass(frozen=True)
@@ -23,6 +31,7 @@ class Seen:
     contrast: int
     likeness: float
     score: float
+    height: float = 0.0
 
 
 def grey(image: Image) -> NDArray[np.int32]:
@@ -174,7 +183,43 @@ def judged(
     rect: Rect,
     marked: bool,
 ) -> Seen:
-    return verdict(features(clean, blank, damaged, page_map, rect), marked)
+    seen = verdict(features(clean, blank, damaged, page_map, rect), marked)
+    height = letter_height(clean, blank, rect) * scale_at(page_map, rect)
+    return replace(seen, height=round(height, 2))
+
+
+def letter_height(clean: Image, blank: Image, rect: Rect) -> float:
+    height, width = clean.shape[:2]
+    x0, y0, x1, y1 = bounds(rect, width, height)
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    ink = np.abs(grey(blank[y0:y1, x0:x1]) - grey(clean[y0:y1, x0:x1])) >= INK
+    tall = sorted(
+        int(rows[-1] - rows[0] + 1)
+        for rows in (np.flatnonzero(glyph.any(axis=1)) for glyph, _ in characters(ink))
+    )
+    return float(tall[len(tall) // 2]) if tall else 0.0
+
+
+def scale_at(page_map: Map, rect: Rect) -> float:
+    cx, cy = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
+    part = next(
+        (
+            part
+            for part in page_map.parts
+            if part.rect[0] <= cx <= part.rect[2] and part.rect[1] <= cy <= part.rect[3]
+        ),
+        page_map.parts[0],
+    )
+    x0, y0 = mapped(part.matrix, cx, cy)
+    x1, y1 = mapped(part.matrix, cx + 1.0, cy)
+    x2, y2 = mapped(part.matrix, cx, cy + 1.0)
+    return math.sqrt(abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)))
+
+
+def doubtful(kind: str, seen: Seen) -> bool:
+    low, high = BANDS.get(kind, BAND)
+    return low <= seen.score < high or (seen.readable and seen.height < FLOOR)
 
 
 def marked(text: str) -> bool:

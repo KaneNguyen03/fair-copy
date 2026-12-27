@@ -1,6 +1,8 @@
 name: damage
 
 on:
+  push:
+    branches: [KaneNguyen03/fc-07-damage]
   workflow_dispatch:
 
 permissions:

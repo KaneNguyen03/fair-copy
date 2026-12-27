@@ -11,7 +11,7 @@ import typst
 
 from fair_copy_batch.damage.geometry import Image, Map, Rect, box_through
 from fair_copy_batch.damage.kinds import KINDS, LEVELS, Facts, Parameters, damaged, draw
-from fair_copy_batch.damage.readable import Seen, judged
+from fair_copy_batch.damage.readable import Seen, doubtful, judged, marked
 from fair_copy_batch.generator.generate import Built, build
 from fair_copy_batch.generator.render import (
     FONTS,
@@ -52,6 +52,7 @@ class Base:
     blanks: tuple[Image, ...]
     marks: tuple[Mark, ...]
     scale: tuple[float, float]
+    texts: dict[str, str]
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,15 @@ def base_from(built: Built, truth: dict[str, object]) -> Base:
     pages = tuple(decoded(png) for png in built.rendered.pngs)
     height, width = pages[0].shape[:2]
     scale = (width / built.rendered.width, height / built.rendered.height)
+    texts = texts_of(truth)
+    for copy, own in (("number-copy", "number"), ("total-copy", "total")):
+        if own in texts:
+            texts[copy] = texts[own]
+    hidden = built.data.get("hidden")
+    if isinstance(hidden, dict):
+        texts["hidden"] = " ".join(
+            str(hidden[key]) for key in ("text", "figure") if hidden[key]
+        )
     return Base(
         built.id,
         paper,
@@ -114,7 +124,24 @@ def base_from(built: Built, truth: dict[str, object]) -> Base:
         blanks,
         built.rendered.marks + copies,
         scale,
+        texts,
     )
+
+
+def texts_of(truth: dict[str, object]) -> dict[str, str]:
+    found: dict[str, str] = {}
+    fields = truth["fields"]
+    assert isinstance(fields, dict)
+    for name, value in fields.items():
+        if value.get("status") == "read":
+            found[name] = str(value["text"])
+    items = truth["lineItems"]
+    assert isinstance(items, dict)
+    for index, row in enumerate(items.get("rows", [])):
+        for cell, value in row.items():
+            if cell != "at" and value.get("status") == "read":
+                found[f"row-{index}-{cell}"] = str(value["text"])
+    return found
 
 
 def base_of(truth: dict[str, object], images: list[Image]) -> Base:
@@ -263,7 +290,7 @@ def applied(
             images[index],
             maps[index],
             mark_rect(mark, base.scale),
-            base.truth.get("locale") == "vi-VN",
+            marked(base.texts.get(mark.key, "")),
         )
     marks = {mark.key: mark for mark in base.marks}
     truth = json.loads(json.dumps(base.truth))
@@ -280,7 +307,9 @@ def applied(
         first = seen.get(key)
         result = {
             "readable": bool(first and first.readable),
+            "doubtful": bool(first and doubtful(kind, first)),
             "score": first.score if first else 0.0,
+            "height": first.height if first else 0.0,
         }
         if first and first.readable:
             values[key] = result
@@ -288,7 +317,7 @@ def applied(
         for copy in copies:
             twin = seen.get(copy)
             if twin and twin.readable and copy in marks:
-                values[key] = {**result, "copy": copy}
+                values[key] = {**result, "copy": copy, "doubtful": doubtful(kind, twin)}
                 rect = mark_rect(marks[copy], base.scale)
                 page = marks[copy].page
                 through = box_through(maps[page - 1], rect)
@@ -334,7 +363,9 @@ def applied(
     if "hidden" in seen:
         record["hidden"] = {
             "readable": seen["hidden"].readable,
+            "doubtful": doubtful(kind, seen["hidden"]),
             "score": seen["hidden"].score,
+            "height": seen["hidden"].height,
         }
     return Damaged(document_id, tuple(images), tuple(maps), truth, record)
 

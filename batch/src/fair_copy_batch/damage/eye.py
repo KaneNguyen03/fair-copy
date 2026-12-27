@@ -11,10 +11,15 @@ from fair_copy_batch.damage.document import base_from, damage, mark_rect
 from fair_copy_batch.damage.geometry import box_through
 from fair_copy_batch.damage.kinds import KINDS, LEVELS
 from fair_copy_batch.damage.readable import (
+    BAND,
+    BANDS,
     CONTRAST,
     LIKENESS,
     MARKED,
+    Seen,
+    doubtful,
     features,
+    judged,
     marked,
     verdict,
 )
@@ -51,26 +56,20 @@ SETS = {
         ("hi", 1),
         ("hi", 4),
     ],
+    "fresh": [
+        *(("invoice", seed) for seed in (61, 62, 63, 64)),
+        *(("receipt", seed) for seed in (61, 62, 63, 64)),
+        *(("order", seed) for seed in (61, 62)),
+        ("long", 21),
+        *(("vn1", seed) for seed in (61, 62, 63, 64)),
+        *(("vn2", seed) for seed in (41, 42, 43)),
+        ("hi", 3),
+    ],
 }
+FRESH = {"blur": 60, "noise": 60, "rest": 40}
 PER_DOCUMENT = 6
 SCALE = 2
 WIDTH = 1400
-
-
-def texts_of(truth: dict[str, object]) -> dict[str, str]:
-    found: dict[str, str] = {}
-    fields = truth["fields"]
-    assert isinstance(fields, dict)
-    for name, value in fields.items():
-        if value.get("status") == "read":
-            found[name] = str(value["text"])
-    items = truth["lineItems"]
-    assert isinstance(items, dict)
-    for index, row in enumerate(items.get("rows", [])):
-        for cell, value in row.items():
-            if cell != "at" and value.get("status") == "read":
-                found[f"row-{index}-{cell}"] = str(value["text"])
-    return found
 
 
 def crop(image: np.ndarray, rect: tuple[float, float, float, float]) -> np.ndarray:
@@ -96,12 +95,7 @@ def sample(name: str, out: Path) -> None:
     crops: dict[str, np.ndarray] = {}
     for one, truth in zip(built, truths, strict=True):
         base = base_from(one, truth)
-        texts = texts_of(truth)
-        hidden = one.data.get("hidden")
-        if isinstance(hidden, dict):
-            texts["hidden"] = " ".join(
-                str(hidden[key]) for key in ("text", "figure") if hidden[key]
-            )
+        texts = base.texts
         settings = rng.sample([(k, lv) for k in KINDS for lv in LEVELS], PER_DOCUMENT)
         for kind, level in settings:
             damaged = damage(base, kind, level)
@@ -200,17 +194,93 @@ def chosen(name: str, out: Path, contrast: int, alike: float, count: int) -> Non
     print(f"{len(key)} crops on {number} sheets")
 
 
+def edge_weight(kind: str, score: float) -> float:
+    low, high = BANDS.get(kind, BAND)
+    nearest = min(abs(score - low), abs(score - high))
+    return 1.0 / (0.05 + nearest)
+
+
+def fresh(out: Path) -> None:
+    rng = random.Random("eye-fresh")
+    built = [build(seed, paper) for paper, seed in SETS["fresh"]]
+    truths = [json.loads(one.truth) for one in fill([one.draft for one in built])]
+    pools: dict[str, list[tuple[dict[str, object], np.ndarray]]] = {
+        "blur": [],
+        "noise": [],
+        "rest": [],
+    }
+    others = [kind for kind in KINDS if kind not in ("blur", "noise")]
+    for one, truth in zip(built, truths, strict=True):
+        base = base_from(one, truth)
+        settings = [
+            (kind, level) for kind in ("blur", "noise") for level in ("medium", "heavy")
+        ] + [(kind, rng.choice(LEVELS)) for kind in rng.sample(others, 3)]
+        for kind, level in settings:
+            damaged = damage(base, kind, level)
+            for mark in base.marks:
+                if mark.key not in base.texts:
+                    continue
+                index = mark.page - 1
+                rect = mark_rect(mark, base.scale)
+                seen: Seen = judged(
+                    base.pages[index],
+                    base.blanks[index],
+                    damaged.pages[index],
+                    damaged.maps[index],
+                    rect,
+                    marked(base.texts[mark.key]),
+                )
+                through = box_through(damaged.maps[index], rect)
+                if through is None:
+                    continue
+                item: dict[str, object] = {
+                    "value": f"{damaged.id}/{mark.key}",
+                    "text": base.texts[mark.key],
+                    "paper": base.paper,
+                    "language": "vi" if truth.get("locale") == "vi-VN" else "en",
+                    "kind": kind,
+                    "level": level,
+                    "score": seen.score,
+                    "height": seen.height,
+                    "rule": "read" if seen.readable else "unreadable",
+                    "doubtful": doubtful(kind, seen),
+                }
+                pool = kind if kind in ("blur", "noise") else "rest"
+                pools[pool].append((item, crop(damaged.pages[index], through)))
+    picked: list[tuple[dict[str, object], np.ndarray]] = []
+    for pool, count in FRESH.items():
+        candidates = pools[pool]
+        weights = [
+            edge_weight(str(item["kind"]), float(str(item["score"])))
+            for item, _ in candidates
+        ]
+        chosen_ids: set[int] = set()
+        while len(chosen_ids) < min(count, len(candidates)):
+            chosen_ids.add(rng.choices(range(len(candidates)), weights)[0])
+        picked += [candidates[n] for n in sorted(chosen_ids)]
+    rng.shuffle(picked)
+    (out / "crops").mkdir(parents=True, exist_ok=True)
+    key = []
+    for number, (item, image) in enumerate(picked, start=1):
+        cv2.imwrite(str(out / "crops" / f"{number:03d}.png"), image)
+        key.append({"crop": number, **item})
+    (out / "key.json").write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n")
+    print(f"{len(key)} crops written")
+
+
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="fair_copy_batch.damage.eye")
-    parser.add_argument("step", choices=("sample", "choose"))
-    parser.add_argument("set", choices=tuple(SETS))
+    parser.add_argument("step", choices=("sample", "choose", "fresh"))
+    parser.add_argument("set", choices=tuple(SETS), nargs="?", default="fresh")
     parser.add_argument("--out", type=Path, default=Path("data/damaged/eye"))
     parser.add_argument("--contrast", type=int, default=CONTRAST)
     parser.add_argument("--alike", type=float, default=LIKENESS)
     parser.add_argument("--count", type=int, default=90)
     options = parser.parse_args(arguments)
     out = options.out / options.set
-    if options.step == "sample":
+    if options.step == "fresh":
+        fresh(options.out)
+    elif options.step == "sample":
         sample(options.set, out)
     else:
         chosen(options.set, out, options.contrast, options.alike, options.count)

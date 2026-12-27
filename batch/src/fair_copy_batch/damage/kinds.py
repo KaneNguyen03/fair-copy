@@ -49,8 +49,8 @@ Ranges = dict[str, tuple[int, int]]
 SETTINGS: dict[str, dict[str, Ranges]] = {
     "blur": {
         "light": {"sigma": (70, 90)},
-        "medium": {"sigma": (130, 160)},
-        "heavy": {"sigma": (230, 270)},
+        "medium": {"sigma": (110, 130)},
+        "heavy": {"sigma": (155, 175)},
     },
     "tilt": {
         "light": {"angle": (100, 200)},
@@ -63,9 +63,9 @@ SETTINGS: dict[str, dict[str, Ranges]] = {
         "heavy": {"pitch": (330, 370), "roll": (200, 400), "fill": (80, 84)},
     },
     "fold": {
-        "light": {"turn": (0, 25), "slide": (0, 2), "crease": (10, 16)},
-        "medium": {"turn": (10, 45), "slide": (1, 3), "crease": (16, 24)},
-        "heavy": {"turn": (25, 80), "slide": (2, 5), "crease": (24, 34)},
+        "light": {"slope": (10, 25), "crease": (8, 14), "wear": (10, 20)},
+        "medium": {"slope": (20, 45), "crease": (14, 22), "wear": (20, 35)},
+        "heavy": {"slope": (40, 80), "crease": (22, 32), "wear": (35, 55)},
     },
     "stain": {
         "light": {"rings": (1, 1), "radius": (70, 95), "darkness": (25, 40)},
@@ -89,8 +89,8 @@ SETTINGS: dict[str, dict[str, Ranges]] = {
     },
     "noise": {
         "light": {"grain": (4, 6), "specks": (200, 400), "size": (1, 2)},
-        "medium": {"grain": (18, 24), "specks": (4500, 6500), "size": (2, 3)},
-        "heavy": {"grain": (34, 40), "specks": (20000, 26000), "size": (3, 3)},
+        "medium": {"grain": (18, 24), "specks": (4500, 6500), "size": (2, 2)},
+        "heavy": {"grain": (28, 32), "specks": (12000, 15000), "size": (3, 3)},
     },
 }
 Parameters = dict[str, object]
@@ -155,11 +155,25 @@ def draw(kind: str, level: str, seed: int, pages: list[Facts]) -> list[Parameter
     return found
 
 
+ROLL = 800
+DISTANCE = 3000.0
+LIGHT = (-0.36, -0.6, 0.71)
+
+
 def fold_pages(
     rng: np.random.Generator, drawn: dict[str, int], level: str, pages: list[Facts]
 ) -> list[Parameters]:
     first = pages[0]
-    if level == "light":
+    if first.width < ROLL:
+        lines = (
+            [["h", first.height * pick(rng, 40, 60) // 100]]
+            if level == "light"
+            else [
+                ["h", first.height * pick(rng, 30, 36) // 100],
+                ["h", first.height * pick(rng, 64, 70) // 100],
+            ]
+        )
+    elif level == "light":
         lines = [["h", first.height * pick(rng, 31, 36) // 100]]
     elif level == "medium":
         lines = [
@@ -172,34 +186,29 @@ def fold_pages(
             ["v", first.width * pick(rng, 47, 53) // 100],
         ]
     ranges = SETTINGS["fold"][level]
+    across = sum(axis == "v" for axis, _ in lines) + 1
+    down = sum(axis == "h" for axis, _ in lines) + 1
     found: list[Parameters] = []
-    for facts in pages:
-        panels = 2 ** len(lines)
+    for _ in pages:
         found.append(
             {
                 "lines": lines,
+                "across": slopes(rng, ranges["slope"], across),
+                "down": slopes(rng, ranges["slope"], down),
                 "crease": pick(rng, *ranges["crease"]),
-                "panels": [
-                    {
-                        "turn": pick(rng, *ranges["turn"]) * side(rng),
-                        "dx": pick(rng, -ranges["slide"][1], ranges["slide"][1]),
-                        "dy": pick(rng, -ranges["slide"][1], ranges["slide"][1]),
-                        "light": pick(rng, 90, 100),
-                    }
-                    for _ in range(panels)
-                ],
-                "creases": [
-                    crease(rng, facts)
-                    for _ in range(pick(rng, 8, 14) if level == "heavy" else 0)
-                ],
+                "wear": pick(rng, *ranges["wear"]),
             }
         )
     return found
 
 
-def crease(rng: np.random.Generator, facts: Facts) -> list[int]:
-    x, y = pick(rng, 0, facts.width), pick(rng, 0, facts.height)
-    return [x, y, x + pick(rng, -260, 260), y + pick(rng, -260, 260)]
+def slopes(rng: np.random.Generator, size: tuple[int, int], count: int) -> list[int]:
+    sign = side(rng)
+    found = []
+    for _ in range(count):
+        found.append(sign * pick(rng, *size) if count > 1 else 0)
+        sign = -sign
+    return found
 
 
 def stain(
@@ -388,11 +397,16 @@ def stained(page: Image, p: Parameters) -> Image:
         strength = np.maximum(strength, np.maximum(rim, inside))
     spill = p["spill"]
     if isinstance(spill, dict):
+        grain = field(number(p, "seed") + 1, height, width, 12).astype(np.float64)
         distance = np.sqrt((us - spill["x"]) ** 2 + (vs - spill["y"]) ** 2)
         reach = spill["radius"] * (0.55 + wobble / 255 * 0.7)
-        body = smooth_step((reach - distance) / 12.0)
-        edge = np.clip(1.0 - ((distance - reach) / 6.0) ** 2, 0.0, 1.0)
-        strength = np.maximum(strength, np.maximum(body * 0.7, edge))
+        within = smooth_step((reach - distance) / 3.0)
+        share = np.clip(distance / reach, 0.0, 1.0)
+        body = within * (0.22 + 0.16 * share * share) * (0.8 + 0.4 * grain / 255)
+        t = (distance - reach) / 2.5
+        rim = np.clip(1.0 - t * t, 0.0, 1.0) * (0.5 + 0.5 * grain / 255)
+        soak = smooth_step(1.0 - (distance - reach) / 22.0) * (1.0 - within) * 0.16
+        strength = np.maximum(strength, np.maximum(np.maximum(body, rim), soak))
     darkness = number(p, "darkness") / 100
     keep = np.rint(256 * (1.0 - darkness * strength)).astype(np.int32)
     return darkened(page, keep, (256, 200, 130))
@@ -496,30 +510,46 @@ def camera_map(page: Image, p: Parameters) -> Map:
     return Map(width, height, (Part((0.0, 0.0, float(width), float(height)), fitted),))
 
 
+def segments(edges: list[float], slope: list[int]) -> list[tuple[float, float]]:
+    found = []
+    level = 0.0
+    for (start, end), rise in zip(pairwise(edges), slope, strict=True):
+        gradient = rise / 1000
+        offset = level - gradient * start
+        found.append((gradient, offset))
+        level = gradient * end + offset
+    return found
+
+
 def fold_map(page: Image, p: Parameters) -> Map:
     height, width = page.shape[:2]
     lines = p["lines"]
-    panels = p["panels"]
-    assert isinstance(lines, list) and isinstance(panels, list)
-    xs = [0.0, float(width)]
-    ys = [0.0, float(height)]
-    for axis, at in lines:
-        (ys if axis == "h" else xs).append(float(at))
-    xs.sort()
-    ys.sort()
+    across = p["across"]
+    down = p["down"]
+    assert isinstance(lines, list) and isinstance(across, list)
+    assert isinstance(down, list)
+    xs = sorted([0.0, float(width), *(float(at) for axis, at in lines if axis == "v")])
+    ys = sorted([0.0, float(height), *(float(at) for axis, at in lines if axis == "h")])
+    columns = segments(xs, across)
+    rows = segments(ys, down)
+    cx, cy = width / 2, height / 2
     margin = 8
     parts = []
-    index = 0
-    for top, bottom in pairwise(ys):
-        for left, right in pairwise(xs):
-            panel = panels[index % len(panels)]
-            index += 1
-            cx, cy = (left + right) / 2, (top + bottom) / 2
-            moved = product(
-                shift(cx + panel["dx"], cy + panel["dy"]),
-                product(turn(panel["turn"]), shift(-cx, -cy)),
+    for (top, bottom), (gy, by) in zip(pairwise(ys), rows, strict=True):
+        for (left, right), (fx, bx) in zip(pairwise(xs), columns, strict=True):
+            rest = DISTANCE - bx - by
+            parts.append(
+                Part(
+                    (left, top, right, bottom),
+                    matrix(
+                        [
+                            [DISTANCE - cx * fx, -cx * gy, -DISTANCE * cx + cx * rest],
+                            [-cy * fx, DISTANCE - cy * gy, -DISTANCE * cy + cy * rest],
+                            [-fx, -gy, rest],
+                        ]
+                    ),
+                )
             )
-            parts.append(Part((left, top, right, bottom), moved))
     reach = [rect_through(part.matrix, part.rect) for part in parts]
     left = min(r[0] for r in reach) - margin
     top = min(r[1] for r in reach) - margin
@@ -543,46 +573,59 @@ def table(width: int, height: int, p: Parameters) -> Image:
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def panel_slopes(page: Image, p: Parameters) -> list[tuple[float, float]]:
+    height, width = page.shape[:2]
+    lines = p["lines"]
+    across = p["across"]
+    down = p["down"]
+    assert isinstance(lines, list) and isinstance(across, list)
+    assert isinstance(down, list)
+    xs = sorted([0.0, float(width), *(float(at) for axis, at in lines if axis == "v")])
+    ys = sorted([0.0, float(height), *(float(at) for axis, at in lines if axis == "h")])
+    return [(fx, gy) for gy, _ in segments(ys, down) for fx, _ in segments(xs, across)]
+
+
 def creased(image: Image, page_map: Map, p: Parameters) -> Image:
     height, width = image.shape[:2]
     us, vs = grid(width, height)
     keep = np.full((height, width), 256.0)
+    worn = np.ones((height, width))
     depth = number(p, "crease") / 100
-    lines = p["lines"]
-    assert isinstance(lines, list)
-    segments: list[tuple[float, float, float, float, float]] = []
-    middle = page_map.parts[0].matrix
-    for axis, at in lines:
-        if axis == "h":
-            a = mapped(middle, 0.0, float(at))
-            b = mapped(middle, float(width), float(at))
-        else:
-            a = mapped(middle, float(at), 0.0)
-            b = mapped(middle, float(at), float(height))
-        segments.append((a[0], a[1], b[0], b[1], depth))
-    creases = p["creases"]
-    assert isinstance(creases, list)
-    for x0, y0, x1, y1 in creases:
-        segments.append((float(x0), float(y0), float(x1), float(y1), depth / 3))
-    for x0, y0, x1, y1, strength in segments:
-        dx, dy = x1 - x0, y1 - y0
-        length = math.hypot(dx, dy) or 1.0
-        along = np.clip(((us - x0) * dx + (vs - y0) * dy) / (length * length), 0.0, 1.0)
-        across = np.sqrt((us - x0 - along * dx) ** 2 + (vs - y0 - along * dy) ** 2)
-        across = np.where((us - x0) * dy - (vs - y0) * dx < 0, -across, across)
-        t = across / 7.0
-        dark = np.clip(1.0 - t * t, 0.0, 1.0)
-        light = np.clip(1.0 - (t - 1.6) ** 2, 0.0, 1.0)
-        keep = keep * (1.0 - strength * dark) * (1.0 + strength * 0.25 * light)
-    return darkened(image, np.clip(np.rint(keep), 0, 300).astype(np.int32))
+    wear = number(p, "wear") / 100
+    for part in page_map.parts:
+        left, top, right, bottom = part.rect
+        edges = []
+        if top > 0:
+            edges.append(((left, top), (right, top)))
+        if left > 0:
+            edges.append(((left, top), (left, bottom)))
+        for start, end in edges:
+            x0, y0 = mapped(part.matrix, *start)
+            x1, y1 = mapped(part.matrix, *end)
+            dx, dy = x1 - x0, y1 - y0
+            length = math.hypot(dx, dy) or 1.0
+            along = np.clip(
+                ((us - x0) * dx + (vs - y0) * dy) / (length * length), 0.0, 1.0
+            )
+            across = np.sqrt((us - x0 - along * dx) ** 2 + (vs - y0 - along * dy) ** 2)
+            across = np.where((us - x0) * dy - (vs - y0) * dx < 0, -across, across)
+            t = across / 6.0
+            dark = np.clip(1.0 - t * t, 0.0, 1.0)
+            light = np.clip(1.0 - (t - 1.6) ** 2, 0.0, 1.0)
+            keep = keep * (1.0 - depth * dark) * (1.0 + depth * 0.25 * light)
+            worn = worn * (1.0 - wear * dark)
+    ink = 255 - image.astype(np.int32)
+    lighter = 255 - np.rint(ink * worn[..., None]).astype(np.int32)
+    out = np.asarray(np.clip(lighter, 0, 255), dtype=np.uint8)
+    return darkened(out, np.clip(np.rint(keep), 0, 300).astype(np.int32))
 
 
-def panel_light(image: Image, page_map: Map, p: Parameters) -> Image:
-    panels = p["panels"]
-    assert isinstance(panels, list)
+def panel_light(image: Image, page: Image, page_map: Map, p: Parameters) -> Image:
     out = image.copy()
     height, width = image.shape[:2]
-    for part, panel in zip(page_map.parts, panels, strict=False):
+    lx, ly, lz = LIGHT
+    for part, (fx, gy) in zip(page_map.parts, panel_slopes(page, p), strict=True):
+        facing = (-fx * lx - gy * ly + lz) / math.sqrt(fx * fx + gy * gy + 1) / lz
         outline = [
             mapped(part.matrix, x, y)
             for x, y in [
@@ -600,8 +643,8 @@ def panel_light(image: Image, page_map: Map, p: Parameters) -> Image:
             cv2.LINE_8,
             4,
         )
-        keep = np.where(mask > 0, panel["light"] * 256 // 100, 256).astype(np.int32)
-        out = darkened(out, keep)
+        shade = round(256 * (1.0 + 1.2 * (kept(facing) - 1.0)))
+        out = darkened(out, np.where(mask > 0, shade, 256).astype(np.int32))
     return out
 
 
@@ -632,4 +675,4 @@ def damaged(kind: str, page: Image, p: Parameters) -> tuple[Image, Map]:
     image, cover = warped(page, page_map)
     bed = np.full_like(image, BED)
     out = laid(image, cover, bed)
-    return creased(panel_light(out, page_map, p), page_map, p), page_map
+    return creased(panel_light(out, page, page_map, p), page_map, p), page_map

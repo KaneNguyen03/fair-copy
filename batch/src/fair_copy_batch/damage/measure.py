@@ -24,7 +24,7 @@ def main(arguments: list[str]) -> int:
         lost_by_level: dict[str, list[int]] = {}
         for level in LEVELS:
             start = time.perf_counter()
-            values = images = 0
+            values = images = doubt = plain = 0
             lost_by_level[level] = []
             by_paper: dict[str, list[int]] = {}
             for base in bases:
@@ -33,6 +33,11 @@ def main(arguments: list[str]) -> int:
                 seen = one.record["values"]
                 assert isinstance(seen, dict)
                 gone = sum(not value["readable"] for value in seen.values())
+                doubt += sum(bool(value["doubtful"]) for value in seen.values())
+                plain += sum(
+                    value["readable"] and not value["doubtful"]
+                    for value in seen.values()
+                )
                 values += len(seen)
                 lost_by_level[level].append(gone)
                 share = by_paper.setdefault(base.paper, [0, 0])
@@ -46,6 +51,8 @@ def main(arguments: list[str]) -> int:
                 "values": values,
                 "unreadable": lost,
                 "share": round(lost / values, 4),
+                "doubtful": round(doubt / values, 4),
+                "plainly readable": round(plain / values, 4),
                 "by paper": by_paper,
                 "seconds per image": round(seconds / images, 3),
             }

@@ -156,6 +156,10 @@ def through(
     ) / w
 
 
+def grown(rect: Rect) -> Rect:
+    return (rect[0] - 1.0, rect[1] - 1.0, rect[2] + 1.0, rect[3] + 1.0)
+
+
 def warped(page: Image, page_map: Map) -> tuple[Image, Image]:
     height, width = page.shape[:2]
     us, vs = np.meshgrid(
@@ -166,7 +170,8 @@ def warped(page: Image, page_map: Map) -> tuple[Image, Image]:
     ys = np.full(us.shape, -1000.0)
     for part in page_map.parts:
         outline = np.array(
-            [mapped(part.matrix, x, y) for x, y in corners(part.rect)], dtype=np.float64
+            [mapped(part.matrix, x, y) for x, y in corners(grown(part.rect))],
+            dtype=np.float64,
         )
         mask = np.zeros(us.shape, dtype=np.uint8)
         cv2.fillPoly(

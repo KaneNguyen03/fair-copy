@@ -1,18 +1,18 @@
 {
   "generated-000015-blur-medium": [
-    "835ba5342a69aa5810d3b14378a46b77b3c5093aca6a89b30d658d418c36f371"
+    "67dbd8ff8193301a6ff0c1419a807e41b2940267dc84f9c7cfc5e68eb6f5ee5c"
   ],
   "generated-000015-camera-medium": [
-    "58398de5c57f78382d145cd151aba3b30cbb7b3d97f5a18b497801c4d00f4ad5"
+    "5100062e8c063da75556b062dffd88dc547ed85f9c6d70ff21b9a354d5d750cc"
   ],
   "generated-000015-fade-medium": [
     "7ef5e6b0c3c8f38f3900ee7d9d9442b87ee6af6d1198bdcc773dc0f5a2e4d96c"
   ],
   "generated-000015-fold-medium": [
-    "893e68409bf0ed341144d5724f92fb742916d12fc33bbc80f470a27970b81d57"
+    "7668ea9c17a4ba2982b1f67c399da91ac19d610b97c2703f63e3da7b7e9da718"
   ],
   "generated-000015-noise-medium": [
-    "848f3587a1085ed9177a801596415685eb40f0986e6765c9414e1c5f9b59f520"
+    "77b131316a8576d01b60ea54222b45b3f31124ab9d00244a640bc089cc6d939b"
   ],
   "generated-000015-shadow-medium": [
     "f63268d4d6bc1140d6e0358d02136c91a2b181860bc78a1919be4d114262b102"
@@ -24,25 +24,25 @@
     "aa0d6e9130f9769aae784464e21d1709b52953b18b616ca1300d92770d9c701b"
   ],
   "generated-000015-tilt-medium": [
-    "55c40c75e5efbbfd537c40f6d296728fd6624227d8e126c3fb406a3f35ac7f14"
+    "c934679c78321e963169a21f0f7d93e53916ce58414f87ec4459de2cc31d5488"
   ],
   "generated-receipt-000010-blur-heavy": [
-    "a76da5d1115b27b5798a12d15783f42441647b97b8bdedd2876c3880cb262e8c"
+    "738489a09596233d3aaf4d2f36e80787777675e6eb148900a8576f7778364c12"
   ],
   "generated-receipt-000010-blur-light": [
     "0f6a7552400fa466ce8929a04410ff16fb36086c393b5c986e3fcc61c9bb09c8"
   ],
   "generated-receipt-000010-blur-medium": [
-    "c5e3a15ea4e9431d547f5d955dc35c3d96e5ccfa96b76a9f0c93d795ea5ad87c"
+    "ceccb4b39f557b3af2682277144fefbcf9b7549bf53ab4e3b45dc6f615b18c78"
   ],
   "generated-receipt-000010-camera-heavy": [
-    "062f69e49f56a6197e372454d270022f5e5645f422848b24bec96547e0aff994"
+    "eb3c3bb02b1cb61a3d23053a4398b750a954aaa3f07ddb526d17a2be3cb953cb"
   ],
   "generated-receipt-000010-camera-light": [
-    "03af348aac1fd028a81daedeb977cc8038a8d88bce6556c30e66c5fe299468bf"
+    "fb04002f4d3217f748c8d68109fdc73e0f7748fab34092df5a6682b1be12c009"
   ],
   "generated-receipt-000010-camera-medium": [
-    "f4f045be4b8a3aa278ee5bc091e27b377fa774b169d7517d7806f8da0494c584"
+    "b96b027c75ec22c8d9162461944eca22af8463f91ec016e54d1e90c21dbdc8c6"
   ],
   "generated-receipt-000010-fade-heavy": [
     "376e451a9418b2a4d2181c53e36a76380c0a1e0d39cb902e3d327d6791389420"
@@ -54,22 +54,22 @@
     "94a8a86479095c4d2710baefc92e62a6d93960b473b4dae1c685fb818d58fe12"
   ],
   "generated-receipt-000010-fold-heavy": [
-    "874caa89c1915cbd51b587fb43edbdac02688d4c3c66942d1ade382991531905"
+    "2d1c6fc0ab760dae96aec0b46627130c465ce0c51553d8b9e01ec79d18d8fb16"
   ],
   "generated-receipt-000010-fold-light": [
-    "81698bfe324d8b5ddd898d1870e1d7f65dd7e7fca1e7dbacd14bcc658e630b99"
+    "12eb62fc181ecd6fd4c3e45b4ad55dd8968d64bb2578df6c26cc7a7337cf0af6"
   ],
   "generated-receipt-000010-fold-medium": [
-    "0517e5d092463de18d46a8982685ec3e56dfe8423dbcf49618603c4f80d4b9dc"
+    "e8725a34a84ee658c89c7a0858b18c34d21d703efdb5966ddd2001aee25a8c02"
   ],
   "generated-receipt-000010-noise-heavy": [
-    "7ef434a7d4fa56ff32f9c70fe4644d2388088c7076e5ed97198c27d6df4cd3ff"
+    "a7a33f047f76ff58fe1aa7d396ef3aae0a30beee6e25af91bae6c1d1e5e422a8"
   ],
   "generated-receipt-000010-noise-light": [
     "a4917e845664ac406091c9602d8fd440a99f9e61db00a04cccb99871e8f1d652"
   ],
   "generated-receipt-000010-noise-medium": [
-    "79a5c4e5605c7d9156f8d8eab1031624228d0499595838338b3d65b6284cd817"
+    "c9c2b1ce457de2e2f85a14b0964eb68d7c614c1099ead7dd15a6de3b4cf60958"
   ],
   "generated-receipt-000010-shadow-heavy": [
     "d37be5038c80b9d6cf5d0392c829fa0ebc4efa93a1ff13a70567955c7da8080a"
@@ -81,7 +81,7 @@
     "cb01668da46bf61b8f0f41ad1d1aa73b3de7a9d8ed833b200b8f545436016a3c"
   ],
   "generated-receipt-000010-stain-heavy": [
-    "7812ed8aba71c2133d542202086b364497551e4f2a4ca61d68123767314a34e5"
+    "4c259f42dc04a4fffb7cdbf3a0044c3c924da283977a2639ccf7f8342962aec2"
   ],
   "generated-receipt-000010-stain-light": [
     "c87722f2987165fc1edf79408199bd1510dfc2ad8237694357b10700277b2e14"
@@ -99,39 +99,39 @@
     "cdac22aa0bb99eb6211426b8c6fc6883ac89eb592611cbcd48eef85b8d1eeb0c"
   ],
   "generated-receipt-000010-tilt-heavy": [
-    "2ed7690ffcdd4c64b05a057de5e32ddb0c92eb3fd303a3b74e7cd99fdc036f3b"
+    "c1d562a5476e2f016314ec3a8229e66cb8ab83c8353e5a02d41581fe6d338528"
   ],
   "generated-receipt-000010-tilt-light": [
-    "7d6e217bc6fc936f84f38a48d2bedc480d1619b09d1425bc29092eb3539bca95"
+    "0f9796461f88ae24a9a6b25d4627a37b5f74d92ce164648348738a865a96956e"
   ],
   "generated-receipt-000010-tilt-medium": [
-    "a988c763602055d44df2df02ff33a4124410b990043ce3098a9475ac1651b98f"
+    "4f7e727ca9e272a68d08b605a521a1d16c39c3d694c5a5c5e0483c5f94cf5600"
   ],
   "generated-vn1-000009-blur-heavy": [
-    "1e69ad9d48a9cf73ee53d0a1b71461bee413d532ae09062bcbdc2eb5666bc9ae"
+    "7450cb47a81e5765ad476629aa7dba5636053c04f5eb99d31dcd194c5aa0b42f"
   ],
   "generated-vn1-000009-camera-heavy": [
-    "8223bcdb5e1ce800a4dcfc9203087aff52eb19e2a276986488498389ae61ab02"
+    "1b48d4950d5dbb242dcbabaeaf376d8047c9e6ddcc5ec53fff41df9c11e5c79c"
   ],
   "generated-vn1-000009-fade-heavy": [
     "37a1dd8132c994d010c02efbc335bb637397b3af67e182c5ab6ebf9734d6457b"
   ],
   "generated-vn1-000009-fold-heavy": [
-    "b4b25fd1c2cbfb971e416b4dade731abde41c30f71f52ab7eaa4c2156dd85453"
+    "015692a29373a88c6f3ae3c19049d3084e6707e64dd85f47020e2f8f8d822470"
   ],
   "generated-vn1-000009-noise-heavy": [
-    "0f2a2404917d3552d050ffc729757208d684dcc0e562b5cd432c84b0106c0d7c"
+    "e7447575c6870322a600b6ea7aefebc090133d29088aed5e645fbbc7d4a9c8b1"
   ],
   "generated-vn1-000009-shadow-heavy": [
     "982588b76a7205b7882e3413147f3c8eb3881fbdd96618dcf8942c8cba4feacf"
   ],
   "generated-vn1-000009-stain-heavy": [
-    "43c2e4054fc6ad4fbf0cf5f76eb0ec0f4947bc689ac81e45548c4d346a8b56ee"
+    "29f1ae20492f4da86ea83390ed93f50dc0c500104f943090cbf4970290fbc6d9"
   ],
   "generated-vn1-000009-stamp-heavy": [
     "30730b92f5f029692693f913674ce3a16b00f8b955ae3e7794d562a79a6b9b86"
   ],
   "generated-vn1-000009-tilt-heavy": [
-    "d9000515d788d043077192568919368d20bd88fac9e95641191fbf1fedd21987"
+    "340d253e65e57217bfffd6a1596a843fc5774e2e55b745df7a245c0b65758593"
   ]
 }

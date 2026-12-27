@@ -20,7 +20,14 @@ from fair_copy_batch.damage.document import (
     filled_truths,
     mark_rect,
 )
-from fair_copy_batch.damage.geometry import Map, Rect, box_through, identity, warped
+from fair_copy_batch.damage.geometry import (
+    Map,
+    Rect,
+    box_through,
+    identity,
+    mapped,
+    warped,
+)
 from fair_copy_batch.damage.hashes import TABLE, table
 from fair_copy_batch.damage.kinds import (
     KINDS,
@@ -31,7 +38,7 @@ from fair_copy_batch.damage.kinds import (
     stained,
     tilt_map,
 )
-from fair_copy_batch.damage.readable import judged
+from fair_copy_batch.damage.readable import FLOOR, Seen, doubtful, judged
 from fair_copy_batch.generator.generate import build
 from fair_copy_batch.generator.receipt import draw_receipt
 from fair_copy_batch.generator.truth import fill
@@ -176,7 +183,12 @@ def test_a_value_across_a_fold_keeps_its_ink_inside_one_box() -> None:
     total = next(mark for mark in one.marks if mark.key == "total")
     _x0, y0, _x1, y1 = mark_rect(total, one.scale)
     fold = draw("fold", "light", 5, facts_of(one))[0]
-    across = {**fold, "lines": [["h", int((y0 + y1) / 2)]]}
+    across = {
+        **fold,
+        "lines": [["h", int((y0 + y1) / 2)]],
+        "across": [0],
+        "down": [25, -25],
+    }
     made = applied(one, "fold", "light", 5, [across])
     parts = [
         part for part in made.maps[0].parts if part.rect[1] < y1 and part.rect[3] > y0
@@ -401,3 +413,61 @@ def test_light_damage_leaves_nearly_every_value_readable() -> None:
             values += len(seen)
             lost += sum(not value["readable"] for value in seen.values())
     assert lost <= values // 50
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        (paper, seed, level)
+        for paper, seed in (("invoice", 15), ("receipt", 10))
+        for level in ("light", "medium", "heavy")
+    ],
+    ids=lambda case: "-".join(map(str, case)),
+)
+def test_a_point_on_a_crease_lands_on_one_place_from_both_sides(
+    case: tuple[str, int, str],
+) -> None:
+    paper, seed, level = case
+    one = base(paper, seed)
+    page = one.pages[0]
+    folded = fold_map(page, draw("fold", level, 9, facts_of(one))[0])
+    shared = 0
+    for a in folded.parts:
+        for b in folded.parts:
+            if a is b:
+                continue
+            x0, y0 = max(a.rect[0], b.rect[0]), max(a.rect[1], b.rect[1])
+            x1, y1 = min(a.rect[2], b.rect[2]), min(a.rect[3], b.rect[3])
+            if (x0 == x1) != (y0 == y1) and x0 <= x1 and y0 <= y1:
+                for step in range(11):
+                    x, y = x0 + (x1 - x0) * step / 10, y0 + (y1 - y0) * step / 10
+                    assert mapped(a.matrix, x, y) == pytest.approx(
+                        mapped(b.matrix, x, y), abs=1e-6
+                    )
+                shared += 1
+    assert shared >= 2
+
+
+def test_a_till_roll_is_folded_across_and_never_down_its_middle() -> None:
+    one = base("receipt", 10)
+    for level in ("light", "medium", "heavy"):
+        for seed in range(1, 6):
+            lines = draw("fold", level, seed, facts_of(one))[0]["lines"]
+            assert isinstance(lines, list)
+            assert lines and {axis for axis, _ in lines} == {"h"}
+
+
+def test_a_score_in_its_kinds_band_or_letters_below_the_floor_are_doubtful() -> None:
+    def seen(score: float, height: float = 12.0) -> Seen:
+        return Seen(score >= 1.0, 4, 0, 50, 0.7, score, height)
+
+    assert doubtful("blur", seen(0.7)) and not doubtful("blur", seen(1.2))
+    assert doubtful("noise", seen(1.3)) and not doubtful("noise", seen(1.5))
+    assert not doubtful("stain", seen(1.3)) and not doubtful("blur", seen(0.3))
+    assert doubtful("stain", seen(1.5, FLOOR - 0.5))
+    assert not doubtful("stain", seen(0.3, FLOOR - 0.5))
+
+
+def test_the_tiny_hidden_line_is_doubtful_at_best_even_clean() -> None:
+    hidden = record(damage(base("hi", 5), "tilt", "light"))["hidden"]
+    assert hidden["height"] < FLOOR and hidden["doubtful"]
