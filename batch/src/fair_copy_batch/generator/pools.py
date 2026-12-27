@@ -449,3 +449,256 @@ MONTHS = (
 )
 
 ACCENTS = ("#1f3b5c", "#7a2e2e", "#2f5d3a", "#4b3f72", "#8a5a12", "#264653")
+
+
+@dataclass(frozen=True)
+class ShopItem:
+    description: str
+    pence: int
+    quantities: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class Shop:
+    name: str
+    street: str
+    town: str
+    vat: str
+    items: tuple[ShopItem, ...]
+
+
+SINGLE = counts(1)
+LOOSE = counts(1, 1, 1, 2, 3, 4)
+PAIR = counts(1, 1, 2)
+
+HARDWARE = (
+    ShopItem("Wood screws, 4 x 40 mm, 200", 599, LOOSE),
+    ShopItem("Masking tape, 25 mm x 50 m", 249, LOOSE),
+    ShopItem("Emulsion paint, white, 2.5 l", 1899, PAIR),
+    ShopItem("Paint brush set, three", 799, SINGLE),
+    ShopItem("Sandpaper, assorted, pack 10", 349, LOOSE),
+    ShopItem("Cable ties, pack of 100", 299, LOOSE),
+    ShopItem("LED bulb, B22, 9 W", 349, LOOSE),
+    ShopItem("AA batteries, pack of 8", 549, PAIR),
+    ShopItem("Extension lead, four way", 1299, SINGLE),
+    ShopItem("Padlock, 40 mm, brass", 899, PAIR),
+    ShopItem("Wall plugs, pack of 100", 249, LOOSE),
+    ShopItem("Claw hammer, 16 oz", 1199, SINGLE),
+    ShopItem("Tape measure, 5 m", 699, SINGLE),
+    ShopItem("Wood filler, 330 g", 549, PAIR),
+    ShopItem("Silicone sealant, white", 499, PAIR),
+    ShopItem("Picture hooks, pack of 20", 199, LOOSE),
+    ShopItem("Door hinges, 75 mm, pair", 399, LOOSE),
+    ShopItem("Work gloves, large", 449, PAIR),
+    ShopItem("Bin bags, roll of 20", 299, LOOSE),
+    ShopItem("Superglue, 3 g", 249, LOOSE),
+    ShopItem("Lubricant spray, 200 ml", 399, PAIR),
+    ShopItem("Drill bit set, ten pieces", 1499, SINGLE),
+    ShopItem("Dust sheet, 3.6 x 2.7 m", 349, PAIR),
+    ShopItem("Light switch, single, white", 349, LOOSE),
+    ShopItem("Duct tape, 50 mm x 25 m", 599, PAIR),
+)
+ART = (
+    ShopItem("Watercolour set, 12 pans", 1499, SINGLE),
+    ShopItem("Acrylic paint, 75 ml", 449, LOOSE),
+    ShopItem("Sketch pad, A4, 50 sheets", 699, PAIR),
+    ShopItem("Graphite pencils, set of 12", 899, SINGLE),
+    ShopItem("Fineliner pens, pack of 6", 749, PAIR),
+    ShopItem("Canvas board, 30 x 40 cm", 399, LOOSE),
+    ShopItem("Synthetic brushes, set of 5", 599, SINGLE),
+    ShopItem("Masking fluid, 30 ml", 649, SINGLE),
+    ShopItem("Kneadable eraser", 149, LOOSE),
+    ShopItem("Pencil sharpener, metal", 199, LOOSE),
+    ShopItem("Glue stick, 40 g", 249, LOOSE),
+    ShopItem("Craft knife with blades", 499, SINGLE),
+    ShopItem("Cutting mat, A3", 1299, SINGLE),
+    ShopItem("Envelopes, C5, pack of 25", 349, PAIR),
+    ShopItem("Greeting card, blank", 275, LOOSE),
+    ShopItem("Gift wrap, roll of 3 m", 299, LOOSE),
+    ShopItem("Fountain pen, steel nib", 1899, SINGLE),
+    ShopItem("Ink cartridges, pack of 6", 349, LOOSE),
+    ShopItem("Notebook, A5, dotted", 899, PAIR),
+    ShopItem("Washi tape, set of 3", 499, PAIR),
+    ShopItem("Coloured pencils, tin of 24", 1499, SINGLE),
+    ShopItem("Oil pastels, 24 colours", 699, SINGLE),
+    ShopItem("Steel ruler, 30 cm", 349, SINGLE),
+    ShopItem("Highlighters, pack of 4", 399, PAIR),
+    ShopItem("Tabletop easel, beech", 2499, SINGLE),
+)
+ELECTRICAL = (
+    ShopItem("USB-C cable, 1 m", 799, PAIR),
+    ShopItem("USB-C cable, 2 m", 999, PAIR),
+    ShopItem("Wall charger, 20 W", 1499, SINGLE),
+    ShopItem("Car charger, dual port", 1299, SINGLE),
+    ShopItem("Wireless earphones", 3999, SINGLE),
+    ShopItem("Wired earphones", 999, SINGLE),
+    ShopItem("Phone case, clear", 1299, SINGLE),
+    ShopItem("Screen protector, glass", 999, PAIR),
+    ShopItem("Power bank, 10,000 mAh", 2499, SINGLE),
+    ShopItem("Memory card, 64 GB", 1199, PAIR),
+    ShopItem("USB flash drive, 32 GB", 799, PAIR),
+    ShopItem("HDMI cable, 2 m", 899, PAIR),
+    ShopItem("AAA batteries, pack of 4", 399, LOOSE),
+    ShopItem("Bluetooth speaker, compact", 2999, SINGLE),
+    ShopItem("Phone stand, aluminium", 1499, SINGLE),
+    ShopItem("Laptop sleeve, 14 inch", 1999, SINGLE),
+    ShopItem("Wireless mouse", 1499, SINGLE),
+    ShopItem("Micro-USB cable, 1 m", 599, PAIR),
+    ShopItem("Travel adaptor, UK to EU", 899, PAIR),
+    ShopItem("Smart plug", 1299, PAIR),
+    ShopItem("Network cable, 5 m", 799, PAIR),
+    ShopItem("Webcam, HD", 3499, SINGLE),
+    ShopItem("Cable organiser, pack of 5", 499, SINGLE),
+    ShopItem("Phone grip", 699, SINGLE),
+    ShopItem("Stylus pen", 999, SINGLE),
+)
+GARDEN = (
+    ShopItem("Multi-purpose compost, 50 l", 799, LOOSE),
+    ShopItem("Plastic plant pot, 30 cm", 449, LOOSE),
+    ShopItem("Terracotta pot, 20 cm", 699, LOOSE),
+    ShopItem("Garden gloves, medium", 549, SINGLE),
+    ShopItem("Hand trowel, stainless", 899, SINGLE),
+    ShopItem("Bypass secateurs", 1499, SINGLE),
+    ShopItem("Garden twine, 100 m", 349, PAIR),
+    ShopItem("Hose pipe, 15 m", 2499, SINGLE),
+    ShopItem("Hose connector set", 799, SINGLE),
+    ShopItem("Watering can, 9 l", 1199, SINGLE),
+    ShopItem("Plant labels, pack of 50", 249, PAIR),
+    ShopItem("Bamboo canes, 1.2 m, ten", 399, PAIR),
+    ShopItem("Copper slug tape, 4 m", 599, PAIR),
+    ShopItem("Grow bag, 33 l", 399, LOOSE),
+    ShopItem("Hanging bird feeder", 999, SINGLE),
+    ShopItem("Kneeling pad", 699, SINGLE),
+    ShopItem("Border fork", 2499, SINGLE),
+    ShopItem("Lawn edging, 9 m roll", 1299, SINGLE),
+    ShopItem("Weed membrane, 2 x 10 m", 1299, SINGLE),
+    ShopItem("Liquid plant feed, 1 l", 649, PAIR),
+    ShopItem("Bark chippings, 70 l", 899, LOOSE),
+    ShopItem("Solar garden light", 799, LOOSE),
+    ShopItem("Garden bucket, 10 l", 349, SINGLE),
+    ShopItem("Pruning saw", 1599, SINGLE),
+    ShopItem("Watering hose reel", 3499, SINGLE),
+)
+CYCLES = (
+    ShopItem("Inner tube, 700 x 25c", 699, PAIR),
+    ShopItem("Folding tyre, 700 x 28c", 3499, PAIR),
+    ShopItem("Puncture repair kit", 499, SINGLE),
+    ShopItem("Front light, rechargeable", 2499, SINGLE),
+    ShopItem("Rear light, rechargeable", 1999, SINGLE),
+    ShopItem("D-lock, 13 mm", 3999, SINGLE),
+    ShopItem("Cable lock, 1.8 m", 1499, SINGLE),
+    ShopItem("Chain lube, 100 ml", 699, SINGLE),
+    ShopItem("Brake pads, pair", 899, PAIR),
+    ShopItem("Bottle cage, alloy", 799, PAIR),
+    ShopItem("Water bottle, 750 ml", 599, PAIR),
+    ShopItem("Brass bell", 899, SINGLE),
+    ShopItem("Mini pump with gauge", 1999, SINGLE),
+    ShopItem("Tyre levers, set of 3", 299, SINGLE),
+    ShopItem("Multi-tool, 15 functions", 1999, SINGLE),
+    ShopItem("Cycling gloves, medium", 1499, SINGLE),
+    ShopItem("Mudguard set", 2499, SINGLE),
+    ShopItem("Bike service, standard", 6500, SINGLE),
+    ShopItem("Puncture repair, labour", 1200, SINGLE),
+    ShopItem("Gear cable, stainless", 699, PAIR),
+    ShopItem("Brake cable set", 999, SINGLE),
+    ShopItem("Saddle bag, small", 1599, SINGLE),
+    ShopItem("Handlebar tape", 1499, SINGLE),
+    ShopItem("Flat pedals, pair", 2999, SINGLE),
+    ShopItem("Adjustable kickstand", 1799, SINGLE),
+)
+PETS = (
+    ShopItem("Dry dog food, adult, 2 kg", 1299, PAIR),
+    ShopItem("Dry cat food, adult, 2 kg", 1199, PAIR),
+    ShopItem("Cat food pouches, 12 pack", 599, LOOSE),
+    ShopItem("Dog chews, pack of 10", 449, LOOSE),
+    ShopItem("Clumping cat litter, 10 l", 999, PAIR),
+    ShopItem("Nylon dog lead", 899, SINGLE),
+    ShopItem("Dog collar, medium", 799, SINGLE),
+    ShopItem("Cat scratching post", 1999, SINGLE),
+    ShopItem("Pet bed, medium", 2999, SINGLE),
+    ShopItem("Feather wand cat toy", 349, PAIR),
+    ShopItem("Rubber dog ball", 299, PAIR),
+    ShopItem("Steel food bowl", 549, PAIR),
+    ShopItem("Wood shavings bedding", 799, PAIR),
+    ShopItem("Aquarium filter sponge", 449, PAIR),
+    ShopItem("Fish food flakes, 50 g", 349, PAIR),
+    ShopItem("Poop bags, roll of 120", 399, LOOSE),
+    ShopItem("Flea comb", 299, SINGLE),
+    ShopItem("Pet shampoo, 250 ml", 699, SINGLE),
+    ShopItem("Plastic cat carrier", 2499, SINGLE),
+    ShopItem("Dog harness, medium", 1499, SINGLE),
+    ShopItem("Rope chew toy", 499, PAIR),
+    ShopItem("Grooming brush", 799, SINGLE),
+    ShopItem("Litter tray, large", 899, SINGLE),
+    ShopItem("Training pads, pack of 30", 999, PAIR),
+    ShopItem("Rabbit food, 1 kg", 499, PAIR),
+)
+
+SHOPS = (
+    Shop(
+        "Brindlecott Hardware", "14 Market Street", "Cobbleton", "373950528", HARDWARE
+    ),
+    Shop("Inkpenny Art and Stationery", "3 Weavers Row", "Merriwell", "434979605", ART),
+    Shop(
+        "Voltmere Accessories",
+        "Unit 2, Station Parade",
+        "Saltcote",
+        "678850184",
+        ELECTRICAL,
+    ),
+    Shop(
+        "Pottlebury Garden Supplies",
+        "Old Forge Yard",
+        "Lower Wendling",
+        "836783584",
+        GARDEN,
+    ),
+    Shop("Spokesford Cycles", "27 Bridge End", "Thistledown", "753271730", CYCLES),
+    Shop(
+        "Whiskerlow Pet Supplies", "8 Chapel Walk", "Greyfriars Ford", "105953180", PETS
+    ),
+)
+
+SPLITS = (
+    (
+        "dev",
+        (
+            "Harrowmere Office Supplies Ltd",
+            "Kestrel Lane IT Services Ltd",
+            "Tanbrook Joinery Ltd",
+            "Fennhallow Garden Maintenance Ltd",
+            "Merriwell Housing Association",
+            "Cobbleton Primary Academy Trust",
+            "Whitebeam Dental Practice Ltd",
+            "Thistledown Veterinary Group Ltd",
+            "Brindlecott Hardware",
+            "Inkpenny Art and Stationery",
+        ),
+    ),
+    (
+        "calibration",
+        (
+            "Penwick & Dale Printing Ltd",
+            "Northfold Catering Services Ltd",
+            "Ashgrove Facilities Management and Cleaning Services Ltd",
+            "Greyfriars Community Theatre",
+            "Elmstead Property Lettings Ltd",
+            "Riverbank Rowing Club",
+            "Voltmere Accessories",
+            "Pottlebury Garden Supplies",
+        ),
+    ),
+    (
+        "test",
+        (
+            "Lowmoor Courier Company Ltd",
+            "Silverbirch Training Partners Ltd",
+            "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+            "Hollinsby, Webb and Marchbank Solicitors LLP",
+            "Kilnworth Sheet Metal Ltd",
+            "Starling Yard Studios Ltd",
+            "Spokesford Cycles",
+            "Whiskerlow Pet Supplies",
+        ),
+    ),
+)

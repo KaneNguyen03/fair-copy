@@ -1,0 +1,6733 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-long-000004",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 3,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Harrowmere Office Supplies Ltd",
+      "value": "harrowmere office supplies ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.050505,
+            0.469375,
+            0.067226
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GB 502 6368 66",
+      "value": {
+        "country": "GB",
+        "id": "502636866"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.139301,
+            0.138637,
+            0.239635,
+            0.147778
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Unit 4, Tanyard Court Harrowmere QE4 1NX",
+      "value": "unit 4, tanyard court harrowmere qe4 1nx",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.07715,
+            0.24031,
+            0.10225
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Starling Yard Studios Ltd",
+      "value": "starling yard studios ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.204985,
+            0.27005,
+            0.215241
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "absent"
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "Starling Yard, Weaver Street Saltcote QY3 7TP",
+      "value": "starling yard, weaver street saltcote qy3 7tp",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.221797,
+            0.280713,
+            0.246898
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "INV-2026-6092",
+      "value": "INV20266092",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.810319,
+            0.187827,
+            0.914286,
+            0.198083
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "02/04/2026",
+      "value": "2026-04-02",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836935,
+            0.20347,
+            0.914286,
+            0.213725
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "02/05/2026",
+      "value": "2026-05-02",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836935,
+            0.219113,
+            0.914286,
+            0.229368
+          ]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "PO-99085",
+      "value": "PO99085",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.843833,
+            0.250398,
+            0.914286,
+            0.260653
+          ]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "read",
+      "text": "01/03/2026",
+      "value": "2026-03-01",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.738107,
+            0.234755,
+            0.815458,
+            0.245011
+          ]
+        }
+      ]
+    },
+    "periodEnd": {
+      "status": "read",
+      "text": "31/03/2026",
+      "value": "2026-03-31",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836935,
+            0.234755,
+            0.914286,
+            0.245011
+          ]
+        }
+      ]
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.881648,
+            0.281683,
+            0.914286,
+            0.291939
+          ]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£3,285.48",
+      "value": {
+        "minor": 328548,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 3,
+          "box": [
+            0.836007,
+            0.155996,
+            0.904762,
+            0.166252
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "read",
+      "text": "-£50.00",
+      "value": {
+        "minor": 5000,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 3,
+          "box": [
+            0.852345,
+            0.172312,
+            0.904762,
+            0.182568
+          ]
+        }
+      ]
+    },
+    "taxRate": {
+      "status": "absent"
+    },
+    "tax": {
+      "status": "read",
+      "text": "£602.40",
+      "value": {
+        "minor": 60240,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 3,
+          "box": [
+            0.848896,
+            0.237577,
+            0.904762,
+            0.247832
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£3,837.88",
+      "value": {
+        "minor": 383788,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 3,
+          "box": [
+            0.836007,
+            0.256923,
+            0.904762,
+            0.267178
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "read",
+      "text": "£3,837.88",
+      "value": {
+        "minor": 383788,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 3,
+          "box": [
+            0.836007,
+            0.273239,
+            0.904762,
+            0.283495
+          ]
+        }
+      ]
+    },
+    "bankAccount": {
+      "status": "read",
+      "text": "GB63 EXMP 4000 0001 2345 67",
+      "value": {
+        "scheme": "iban",
+        "country": "GB",
+        "number": "GB63EXMP40000001234567",
+        "bankCode": null,
+        "bankName": null
+      },
+      "at": [
+        {
+          "page": 3,
+          "box": [
+            0.130374,
+            0.185979,
+            0.355219,
+            0.196235
+          ]
+        }
+      ]
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Reference book: Office Procedures Handbook (2 Mar)",
+          "value": "reference book: office procedures handbook (2 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.346125,
+                0.4652,
+                0.35638
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.346125,
+                0.590476,
+                0.35638
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "micro": 21830000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.346125,
+                0.709524,
+                0.35638
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.753853,
+                0.346125,
+                0.77619,
+                0.35638
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£43.66",
+          "value": {
+            "minor": 4366,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.346125,
+                0.904762,
+                0.35638
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.346125,
+              0.904762,
+              0.35638
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Desk diary, week to view (3 Mar)",
+          "value": "desk diary, week to view (3 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.367828,
+                0.318249,
+                0.378083
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.367828,
+                0.590476,
+                0.378083
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£12.51",
+          "value": {
+            "micro": 12510000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.367828,
+                0.709524,
+                0.378083
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.367828,
+                0.77619,
+                0.378083
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£25.02",
+          "value": {
+            "minor": 2502,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.367828,
+                0.904762,
+                0.378083
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.367828,
+              0.904762,
+              0.378083
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Sticky notes, 76 x 76 mm, pack of 12 (3 Mar)",
+          "value": "sticky notes, 76 x 76 mm, pack of 12 (3 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.389531,
+                0.401879,
+                0.399787
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.389531,
+                0.590476,
+                0.399787
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£9.56",
+          "value": {
+            "micro": 9560000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.670849,
+                0.389531,
+                0.709524,
+                0.399787
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.389531,
+                0.77619,
+                0.399787
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£28.68",
+          "value": {
+            "minor": 2868,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.389531,
+                0.904762,
+                0.399787
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.389531,
+              0.904762,
+              0.399787
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Highlighter pens, assorted, pack of 10 (3 Mar)",
+          "value": "highlighter pens, assorted, pack of 10 (3 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.411235,
+                0.408783,
+                0.42149
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.411235,
+                0.590476,
+                0.42149
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.15",
+          "value": {
+            "micro": 4150000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.670849,
+                0.411235,
+                0.709524,
+                0.42149
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.411235,
+                0.77619,
+                0.42149
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£4.15",
+          "value": {
+            "minor": 415,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.866087,
+                0.411235,
+                0.904762,
+                0.42149
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.411235,
+              0.904762,
+              0.42149
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Staples, standard, box of 5,000 (3 Mar)",
+          "value": "staples, standard, box of 5,000 (3 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.432938,
+                0.363271,
+                0.443193
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "5",
+          "value": {
+            "milli": 5000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.432938,
+                0.590476,
+                0.443193
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1.48",
+          "value": {
+            "micro": 1480000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.670849,
+                0.432938,
+                0.709524,
+                0.443193
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.432938,
+                0.77619,
+                0.443193
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£7.40",
+          "value": {
+            "minor": 740,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.866087,
+                0.432938,
+                0.904762,
+                0.443193
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.432938,
+              0.904762,
+              0.443193
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Pocket dictionary, English, paperback (3 Mar)",
+          "value": "pocket dictionary, english, paperback (3 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.454641,
+                0.405908,
+                0.464897
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.454641,
+                0.590476,
+                0.464897
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£10.66",
+          "value": {
+            "micro": 10660000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.454641,
+                0.709524,
+                0.464897
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.753853,
+                0.454641,
+                0.77619,
+                0.464897
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£42.64",
+          "value": {
+            "minor": 4264,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.454641,
+                0.904762,
+                0.464897
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.454641,
+              0.904762,
+              0.464897
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Desk diary, week to view (4 Mar)",
+          "value": "desk diary, week to view (4 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.476344,
+                0.318249,
+                0.4866
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.476344,
+                0.590476,
+                0.4866
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£12.51",
+          "value": {
+            "micro": 12510000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.476344,
+                0.709524,
+                0.4866
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.476344,
+                0.77619,
+                0.4866
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£50.04",
+          "value": {
+            "minor": 5004,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.476344,
+                0.904762,
+                0.4866
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.476344,
+              0.904762,
+              0.4866
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Reference book: Office Procedures Handbook (4 Mar)",
+          "value": "reference book: office procedures handbook (4 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.498048,
+                0.4652,
+                0.508303
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.498048,
+                0.590476,
+                0.508303
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "micro": 21830000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.498048,
+                0.709524,
+                0.508303
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.753853,
+                0.498048,
+                0.77619,
+                0.508303
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "minor": 2183,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.498048,
+                0.904762,
+                0.508303
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.498048,
+              0.904762,
+              0.508303
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Printed wall planner, laminated (4 Mar)",
+          "value": "printed wall planner, laminated (4 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.519751,
+                0.359815,
+                0.530006
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.519751,
+                0.590476,
+                0.530006
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.75",
+          "value": {
+            "micro": 13750000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.519751,
+                0.709524,
+                0.530006
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.519751,
+                0.77619,
+                0.530006
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£41.25",
+          "value": {
+            "minor": 4125,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.519751,
+                0.904762,
+                0.530006
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.519751,
+              0.904762,
+              0.530006
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Desk diary, week to view (5 Mar)",
+          "value": "desk diary, week to view (5 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.541454,
+                0.318249,
+                0.55171
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "6",
+          "value": {
+            "milli": 6000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.541454,
+                0.590476,
+                0.55171
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£12.51",
+          "value": {
+            "micro": 12510000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.541454,
+                0.709524,
+                0.55171
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.541454,
+                0.77619,
+                0.55171
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£75.06",
+          "value": {
+            "minor": 7506,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.541454,
+                0.904762,
+                0.55171
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.541454,
+              0.904762,
+              0.55171
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Whiteboard markers, pack of 4 (5 Mar)",
+          "value": "whiteboard markers, pack of 4 (5 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.563158,
+                0.359777,
+                0.573413
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.563158,
+                0.590476,
+                0.573413
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.11",
+          "value": {
+            "micro": 4110000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.671996,
+                0.563158,
+                0.709524,
+                0.573413
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.563158,
+                0.77619,
+                0.573413
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£8.22",
+          "value": {
+            "minor": 822,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.866087,
+                0.563158,
+                0.904762,
+                0.573413
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.563158,
+              0.904762,
+              0.573413
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Correction tape, pack of 10 (5 Mar)",
+          "value": "correction tape, pack of 10 (5 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.584861,
+                0.334897,
+                0.595116
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.584861,
+                0.590476,
+                0.595116
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.53",
+          "value": {
+            "micro": 13530000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.584861,
+                0.709524,
+                0.595116
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.584861,
+                0.77619,
+                0.595116
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£27.06",
+          "value": {
+            "minor": 2706,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.584861,
+                0.904762,
+                0.595116
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.584861,
+              0.904762,
+              0.595116
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Toner cartridge, black, high yield (6 Mar)",
+          "value": "toner cartridge, black, high yield (6 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.606564,
+                0.370968,
+                0.61682
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.606564,
+                0.590476,
+                0.61682
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£118.72",
+          "value": {
+            "micro": 118720000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.654805,
+                0.606564,
+                0.709524,
+                0.61682
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.606564,
+                0.77619,
+                0.61682
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£237.44",
+          "value": {
+            "minor": 23744,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.606564,
+                0.904762,
+                0.61682
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.606564,
+              0.904762,
+              0.61682
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Printed wall planner, laminated (6 Mar)",
+          "value": "printed wall planner, laminated (6 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.628267,
+                0.359815,
+                0.638523
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.628267,
+                0.590476,
+                0.638523
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.75",
+          "value": {
+            "micro": 13750000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.628267,
+                0.709524,
+                0.638523
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.628267,
+                0.77619,
+                0.638523
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£27.50",
+          "value": {
+            "minor": 2750,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.628267,
+                0.904762,
+                0.638523
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.628267,
+              0.904762,
+              0.638523
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "A4 copier paper, 80 gsm, box of 5 reams (9 Mar)",
+          "value": "a4 copier paper, 80 gsm, box of 5 reams (9 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.649971,
+                0.427672,
+                0.660226
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "5",
+          "value": {
+            "milli": 5000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.649971,
+                0.590476,
+                0.660226
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£23.13",
+          "value": {
+            "micro": 23130000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.649971,
+                0.709524,
+                0.660226
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.649971,
+                0.77619,
+                0.660226
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£115.65",
+          "value": {
+            "minor": 11565,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.850043,
+                0.649971,
+                0.904762,
+                0.660226
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.649971,
+              0.904762,
+              0.660226
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Toner cartridge, black, high yield (9 Mar)",
+          "value": "toner cartridge, black, high yield (9 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.671674,
+                0.370968,
+                0.68193
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.671674,
+                0.590476,
+                0.68193
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£118.72",
+          "value": {
+            "micro": 118720000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.654805,
+                0.671674,
+                0.709524,
+                0.68193
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.671674,
+                0.77619,
+                0.68193
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£474.88",
+          "value": {
+            "minor": 47488,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.671674,
+                0.904762,
+                0.68193
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.671674,
+              0.904762,
+              0.68193
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Staples, standard, box of 5,000 (9 Mar)",
+          "value": "staples, standard, box of 5,000 (9 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.693377,
+                0.363271,
+                0.703633
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "10",
+          "value": {
+            "milli": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.573286,
+                0.693377,
+                0.590476,
+                0.703633
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1.48",
+          "value": {
+            "micro": 1480000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.670849,
+                0.693377,
+                0.709524,
+                0.703633
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.693377,
+                0.77619,
+                0.703633
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£14.80",
+          "value": {
+            "minor": 1480,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.693377,
+                0.904762,
+                0.703633
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.693377,
+              0.904762,
+              0.703633
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Desk organiser, mesh (9 Mar)",
+          "value": "desk organiser, mesh (9 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.715081,
+                0.298795,
+                0.725336
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "6",
+          "value": {
+            "milli": 6000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.715081,
+                0.590476,
+                0.725336
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£10.29",
+          "value": {
+            "micro": 10290000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.715081,
+                0.709524,
+                0.725336
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.715081,
+                0.77619,
+                0.725336
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£61.74",
+          "value": {
+            "minor": 6174,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.715081,
+                0.904762,
+                0.725336
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.715081,
+              0.904762,
+              0.725336
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "A4 copier paper, 80 gsm, box of 5 reams (10 Mar)",
+          "value": "a4 copier paper, 80 gsm, box of 5 reams (10 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.736784,
+                0.436267,
+                0.747039
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "8",
+          "value": {
+            "milli": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.736784,
+                0.590476,
+                0.747039
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£23.13",
+          "value": {
+            "micro": 23130000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.736784,
+                0.709524,
+                0.747039
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.736784,
+                0.77619,
+                0.747039
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£185.04",
+          "value": {
+            "minor": 18504,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.736784,
+                0.904762,
+                0.747039
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.736784,
+              0.904762,
+              0.747039
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Reference book: Office Procedures Handbook (10 Mar)",
+          "value": "reference book: office procedures handbook (10 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.758487,
+                0.473796,
+                0.768743
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.758487,
+                0.590476,
+                0.768743
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "micro": 21830000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.758487,
+                0.709524,
+                0.768743
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.753853,
+                0.758487,
+                0.77619,
+                0.768743
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "minor": 2183,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.758487,
+                0.904762,
+                0.768743
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.758487,
+              0.904762,
+              0.768743
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Notebooks, A5, hardback, ruled, pack of 5 (10 Mar)",
+          "value": "notebooks, a5, hardback, ruled, pack of 5 (10 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.780191,
+                0.444878,
+                0.790446
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.780191,
+                0.590476,
+                0.790446
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£11.87",
+          "value": {
+            "micro": 11870000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6634,
+                0.780191,
+                0.709524,
+                0.790446
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.780191,
+                0.77619,
+                0.790446
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£23.74",
+          "value": {
+            "minor": 2374,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.780191,
+                0.904762,
+                0.790446
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.780191,
+              0.904762,
+              0.790446
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Correction tape, pack of 10 (10 Mar)",
+          "value": "correction tape, pack of 10 (10 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.801894,
+                0.343492,
+                0.812149
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.801894,
+                0.590476,
+                0.812149
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.53",
+          "value": {
+            "micro": 13530000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.801894,
+                0.709524,
+                0.812149
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.801894,
+                0.77619,
+                0.812149
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£54.12",
+          "value": {
+            "minor": 5412,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.801894,
+                0.904762,
+                0.812149
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.801894,
+              0.904762,
+              0.812149
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Ballpoint pens, blue, pack of 50 (11 Mar)",
+          "value": "ballpoint pens, blue, pack of 50 (11 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.823597,
+                0.37158,
+                0.833853
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.823597,
+                0.590476,
+                0.833853
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£10.07",
+          "value": {
+            "micro": 10070000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.823597,
+                0.709524,
+                0.833853
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.823597,
+                0.77619,
+                0.833853
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£20.14",
+          "value": {
+            "minor": 2014,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.823597,
+                0.904762,
+                0.833853
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.823597,
+              0.904762,
+              0.833853
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Reference book: Office Procedures Handbook (11 Mar)",
+          "value": "reference book: office procedures handbook (11 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.8453,
+                0.472649,
+                0.855556
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.8453,
+                0.590476,
+                0.855556
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "micro": 21830000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.8453,
+                0.709524,
+                0.855556
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.753853,
+                0.8453,
+                0.77619,
+                0.855556
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "minor": 2183,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.8453,
+                0.904762,
+                0.855556
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.8453,
+              0.904762,
+              0.855556
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Printed wall planner, laminated (11 Mar)",
+          "value": "printed wall planner, laminated (11 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.867004,
+                0.367263,
+                0.877259
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.867004,
+                0.590476,
+                0.877259
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.75",
+          "value": {
+            "micro": 13750000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.662253,
+                0.867004,
+                0.709524,
+                0.877259
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.867004,
+                0.77619,
+                0.877259
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£41.25",
+          "value": {
+            "minor": 4125,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.867004,
+                0.904762,
+                0.877259
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.867004,
+              0.904762,
+              0.877259
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Whiteboard markers, pack of 4 (11 Mar)",
+          "value": "whiteboard markers, pack of 4 (11 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.888707,
+                0.367225,
+                0.898962
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "10",
+          "value": {
+            "milli": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.573286,
+                0.888707,
+                0.590476,
+                0.898962
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.11",
+          "value": {
+            "micro": 4110000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.671996,
+                0.888707,
+                0.709524,
+                0.898962
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.888707,
+                0.77619,
+                0.898962
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£41.10",
+          "value": {
+            "minor": 4110,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.888707,
+                0.904762,
+                0.898962
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.888707,
+              0.904762,
+              0.898962
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Staples, standard, box of 5,000 (11 Mar)",
+          "value": "staples, standard, box of 5,000 (11 mar)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.91041,
+                0.370719,
+                0.920666
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.581881,
+                0.91041,
+                0.590476,
+                0.920666
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1.48",
+          "value": {
+            "micro": 1480000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.670849,
+                0.91041,
+                0.709524,
+                0.920666
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.745258,
+                0.91041,
+                0.77619,
+                0.920666
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£5.92",
+          "value": {
+            "minor": 592,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.866087,
+                0.91041,
+                0.904762,
+                0.920666
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.91041,
+              0.904762,
+              0.920666
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Stapler, full strip, metal (12 Mar)",
+          "value": "stapler, full strip, metal (12 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.077932,
+                0.314257,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.077932,
+                0.590476,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£14.22",
+          "value": {
+            "micro": 14220000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.077932,
+                0.709524,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.077932,
+                0.77619,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£42.66",
+          "value": {
+            "minor": 4266,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.077932,
+                0.904762,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.077932,
+              0.904762,
+              0.088188
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Envelopes, DL, white, box of 500 (13 Mar)",
+          "value": "envelopes, dl, white, box of 500 (13 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.099636,
+                0.38388,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "5",
+          "value": {
+            "milli": 5000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.099636,
+                0.590476,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£16.12",
+          "value": {
+            "micro": 16120000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.099636,
+                0.709524,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.099636,
+                0.77619,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£80.60",
+          "value": {
+            "minor": 8060,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.099636,
+                0.904762,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.099636,
+              0.904762,
+              0.109891
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Lever arch files, assorted colours, pack of 10 (16 Mar)",
+          "value": "lever arch files, assorted colours, pack of 10 (16 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.121339,
+                0.464604,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.121339,
+                0.590476,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£25.62",
+          "value": {
+            "micro": 25620000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.121339,
+                0.709524,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.121339,
+                0.77619,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£25.62",
+          "value": {
+            "minor": 2562,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.121339,
+                0.904762,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.121339,
+              0.904762,
+              0.131594
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Archive storage boxes, pack of 10 (16 Mar)",
+          "value": "archive storage boxes, pack of 10 (16 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.143042,
+                0.39074,
+                0.153298
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "6",
+          "value": {
+            "milli": 6000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.143042,
+                0.590476,
+                0.153298
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£18.76",
+          "value": {
+            "micro": 18760000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.143042,
+                0.709524,
+                0.153298
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.143042,
+                0.77619,
+                0.153298
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£112.56",
+          "value": {
+            "minor": 11256,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.850043,
+                0.143042,
+                0.904762,
+                0.153298
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.143042,
+              0.904762,
+              0.153298
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Ballpoint pens, blue, pack of 50 (17 Mar)",
+          "value": "ballpoint pens, blue, pack of 50 (17 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.164745,
+                0.372727,
+                0.175001
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.164745,
+                0.590476,
+                0.175001
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£10.07",
+          "value": {
+            "micro": 10070000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.164745,
+                0.709524,
+                0.175001
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.164745,
+                0.77619,
+                0.175001
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£10.07",
+          "value": {
+            "minor": 1007,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.164745,
+                0.904762,
+                0.175001
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.164745,
+              0.904762,
+              0.175001
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Whiteboard markers, pack of 4 (17 Mar)",
+          "value": "whiteboard markers, pack of 4 (17 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.186449,
+                0.368372,
+                0.196704
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.186449,
+                0.590476,
+                0.196704
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.11",
+          "value": {
+            "micro": 4110000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.671996,
+                0.186449,
+                0.709524,
+                0.196704
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.186449,
+                0.77619,
+                0.196704
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£16.44",
+          "value": {
+            "minor": 1644,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.186449,
+                0.904762,
+                0.196704
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.186449,
+              0.904762,
+              0.196704
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Hole punch, two hole, heavy duty (18 Mar)",
+          "value": "hole punch, two hole, heavy duty (18 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.208152,
+                0.385601,
+                0.218407
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.208152,
+                0.590476,
+                0.218407
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£18.99",
+          "value": {
+            "micro": 18990000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.208152,
+                0.709524,
+                0.218407
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.208152,
+                0.77619,
+                0.218407
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£18.99",
+          "value": {
+            "minor": 1899,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.208152,
+                0.904762,
+                0.218407
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.208152,
+              0.904762,
+              0.218407
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Lever arch files, assorted colours, pack of 10 (19 Mar)",
+          "value": "lever arch files, assorted colours, pack of 10 (19 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.229855,
+                0.464604,
+                0.240111
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "5",
+          "value": {
+            "milli": 5000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.229855,
+                0.590476,
+                0.240111
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£25.62",
+          "value": {
+            "micro": 25620000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.229855,
+                0.709524,
+                0.240111
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.229855,
+                0.77619,
+                0.240111
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£128.10",
+          "value": {
+            "minor": 12810,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.848896,
+                0.229855,
+                0.904762,
+                0.240111
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.229855,
+              0.904762,
+              0.240111
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Stapler, full strip, metal (19 Mar)",
+          "value": "stapler, full strip, metal (19 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.251559,
+                0.314257,
+                0.261814
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.251559,
+                0.590476,
+                0.261814
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£14.22",
+          "value": {
+            "micro": 14220000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.251559,
+                0.709524,
+                0.261814
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.251559,
+                0.77619,
+                0.261814
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£14.22",
+          "value": {
+            "minor": 1422,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.251559,
+                0.904762,
+                0.261814
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.251559,
+              0.904762,
+              0.261814
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Staples, standard, box of 5,000 (19 Mar)",
+          "value": "staples, standard, box of 5,000 (19 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.273262,
+                0.371866,
+                0.283517
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "6",
+          "value": {
+            "milli": 6000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.273262,
+                0.590476,
+                0.283517
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1.48",
+          "value": {
+            "micro": 1480000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.670849,
+                0.273262,
+                0.709524,
+                0.283517
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.273262,
+                0.77619,
+                0.283517
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£8.88",
+          "value": {
+            "minor": 888,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.866087,
+                0.273262,
+                0.904762,
+                0.283517
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.273262,
+              0.904762,
+              0.283517
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Hole punch, two hole, heavy duty (19 Mar)",
+          "value": "hole punch, two hole, heavy duty (19 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.294965,
+                0.385601,
+                0.305221
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.294965,
+                0.590476,
+                0.305221
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£18.99",
+          "value": {
+            "micro": 18990000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.294965,
+                0.709524,
+                0.305221
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.294965,
+                0.77619,
+                0.305221
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£37.98",
+          "value": {
+            "minor": 3798,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.294965,
+                0.904762,
+                0.305221
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.294965,
+              0.904762,
+              0.305221
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "A4 copier paper, 80 gsm, box of 5 reams (20 Mar)",
+          "value": "a4 copier paper, 80 gsm, box of 5 reams (20 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.316668,
+                0.436267,
+                0.326924
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.316668,
+                0.590476,
+                0.326924
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£23.13",
+          "value": {
+            "micro": 23130000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.316668,
+                0.709524,
+                0.326924
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.316668,
+                0.77619,
+                0.326924
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£23.13",
+          "value": {
+            "minor": 2313,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.316668,
+                0.904762,
+                0.326924
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.316668,
+              0.904762,
+              0.326924
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Lever arch files, assorted colours, pack of 10 (20 Mar)",
+          "value": "lever arch files, assorted colours, pack of 10 (20 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.338372,
+                0.464604,
+                0.348627
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.338372,
+                0.590476,
+                0.348627
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£25.62",
+          "value": {
+            "micro": 25620000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.338372,
+                0.709524,
+                0.348627
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.338372,
+                0.77619,
+                0.348627
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£25.62",
+          "value": {
+            "minor": 2562,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.338372,
+                0.904762,
+                0.348627
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.338372,
+              0.904762,
+              0.348627
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Reference book: Office Procedures Handbook (20 Mar)",
+          "value": "reference book: office procedures handbook (20 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.360075,
+                0.473796,
+                0.370331
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.360075,
+                0.590476,
+                0.370331
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "micro": 21830000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.360075,
+                0.709524,
+                0.370331
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.753853,
+                0.360075,
+                0.77619,
+                0.370331
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£21.83",
+          "value": {
+            "minor": 2183,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.360075,
+                0.904762,
+                0.370331
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.360075,
+              0.904762,
+              0.370331
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Laser labels, A4, 21 per sheet, 100 sheets (20 Mar)",
+          "value": "laser labels, a4, 21 per sheet, 100 sheets (20 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.381778,
+                0.446614,
+                0.392034
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.381778,
+                0.590476,
+                0.392034
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£12.56",
+          "value": {
+            "micro": 12560000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.381778,
+                0.709524,
+                0.392034
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.381778,
+                0.77619,
+                0.392034
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£12.56",
+          "value": {
+            "minor": 1256,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.381778,
+                0.904762,
+                0.392034
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.381778,
+              0.904762,
+              0.392034
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Desk diary, week to view (23 Mar)",
+          "value": "desk diary, week to view (23 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.403482,
+                0.326845,
+                0.413737
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.403482,
+                0.590476,
+                0.413737
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£12.51",
+          "value": {
+            "micro": 12510000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.403482,
+                0.709524,
+                0.413737
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.403482,
+                0.77619,
+                0.413737
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£12.51",
+          "value": {
+            "minor": 1251,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.403482,
+                0.904762,
+                0.413737
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.403482,
+              0.904762,
+              0.413737
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Highlighter pens, assorted, pack of 10 (23 Mar)",
+          "value": "highlighter pens, assorted, pack of 10 (23 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.425185,
+                0.417379,
+                0.43544
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.425185,
+                0.590476,
+                0.43544
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.15",
+          "value": {
+            "micro": 4150000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.670849,
+                0.425185,
+                0.709524,
+                0.43544
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.425185,
+                0.77619,
+                0.43544
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£8.30",
+          "value": {
+            "minor": 830,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.866087,
+                0.425185,
+                0.904762,
+                0.43544
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.425185,
+              0.904762,
+              0.43544
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Correction tape, pack of 10 (23 Mar)",
+          "value": "correction tape, pack of 10 (23 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.446888,
+                0.343492,
+                0.457144
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.446888,
+                0.590476,
+                0.457144
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.53",
+          "value": {
+            "micro": 13530000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.446888,
+                0.709524,
+                0.457144
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.446888,
+                0.77619,
+                0.457144
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£40.59",
+          "value": {
+            "minor": 4059,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.446888,
+                0.904762,
+                0.457144
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.446888,
+              0.904762,
+              0.457144
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Archive storage boxes, pack of 10 (24 Mar)",
+          "value": "archive storage boxes, pack of 10 (24 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.468592,
+                0.39074,
+                0.478847
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.468592,
+                0.590476,
+                0.478847
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£18.76",
+          "value": {
+            "micro": 18760000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.468592,
+                0.709524,
+                0.478847
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.468592,
+                0.77619,
+                0.478847
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£75.04",
+          "value": {
+            "minor": 7504,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.468592,
+                0.904762,
+                0.478847
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.468592,
+              0.904762,
+              0.478847
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Shredder bags, pack of 50 (25 Mar)",
+          "value": "shredder bags, pack of 50 (25 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.490295,
+                0.339213,
+                0.50055
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.490295,
+                0.590476,
+                0.50055
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£31.08",
+          "value": {
+            "micro": 31080000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.490295,
+                0.709524,
+                0.50055
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.490295,
+                0.77619,
+                0.50055
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£93.24",
+          "value": {
+            "minor": 9324,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.490295,
+                0.904762,
+                0.50055
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.490295,
+              0.904762,
+              0.50055
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Notebooks, A5, hardback, ruled, pack of 5 (25 Mar)",
+          "value": "notebooks, a5, hardback, ruled, pack of 5 (25 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.511998,
+                0.444878,
+                0.522254
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.511998,
+                0.590476,
+                0.522254
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£11.87",
+          "value": {
+            "micro": 11870000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.6634,
+                0.511998,
+                0.709524,
+                0.522254
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.511998,
+                0.77619,
+                0.522254
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£23.74",
+          "value": {
+            "minor": 2374,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.511998,
+                0.904762,
+                0.522254
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.511998,
+              0.904762,
+              0.522254
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Whiteboard markers, pack of 4 (26 Mar)",
+          "value": "whiteboard markers, pack of 4 (26 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.533701,
+                0.368372,
+                0.543957
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.533701,
+                0.590476,
+                0.543957
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.11",
+          "value": {
+            "micro": 4110000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.671996,
+                0.533701,
+                0.709524,
+                0.543957
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.533701,
+                0.77619,
+                0.543957
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£8.22",
+          "value": {
+            "minor": 822,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.866087,
+                0.533701,
+                0.904762,
+                0.543957
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.533701,
+              0.904762,
+              0.543957
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Stapler, full strip, metal (26 Mar)",
+          "value": "stapler, full strip, metal (26 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.555405,
+                0.314257,
+                0.56566
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.555405,
+                0.590476,
+                0.56566
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£14.22",
+          "value": {
+            "micro": 14220000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.555405,
+                0.709524,
+                0.56566
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.555405,
+                0.77619,
+                0.56566
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£28.44",
+          "value": {
+            "minor": 2844,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.555405,
+                0.904762,
+                0.56566
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.555405,
+              0.904762,
+              0.56566
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Pocket dictionary, English, paperback (26 Mar)",
+          "value": "pocket dictionary, english, paperback (26 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.577108,
+                0.414504,
+                0.587363
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.577108,
+                0.590476,
+                0.587363
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£10.66",
+          "value": {
+            "micro": 10660000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.577108,
+                0.709524,
+                0.587363
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.753853,
+                0.577108,
+                0.77619,
+                0.587363
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£31.98",
+          "value": {
+            "minor": 3198,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.577108,
+                0.904762,
+                0.587363
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.577108,
+              0.904762,
+              0.587363
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Notebooks, A5, hardback, ruled, pack of 5 (26 Mar)",
+          "value": "notebooks, a5, hardback, ruled, pack of 5 (26 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.598811,
+                0.444878,
+                0.609067
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "6",
+          "value": {
+            "milli": 6000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.598811,
+                0.590476,
+                0.609067
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£11.87",
+          "value": {
+            "micro": 11870000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.6634,
+                0.598811,
+                0.709524,
+                0.609067
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.598811,
+                0.77619,
+                0.609067
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£71.22",
+          "value": {
+            "minor": 7122,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.598811,
+                0.904762,
+                0.609067
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.598811,
+              0.904762,
+              0.609067
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Desk diary, week to view (30 Mar)",
+          "value": "desk diary, week to view (30 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.620515,
+                0.326845,
+                0.63077
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "8",
+          "value": {
+            "milli": 8000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.620515,
+                0.590476,
+                0.63077
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£12.51",
+          "value": {
+            "micro": 12510000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.620515,
+                0.709524,
+                0.63077
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.620515,
+                0.77619,
+                0.63077
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£100.08",
+          "value": {
+            "minor": 10008,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.848896,
+                0.620515,
+                0.904762,
+                0.63077
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.620515,
+              0.904762,
+              0.63077
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Whiteboard markers, pack of 4 (30 Mar)",
+          "value": "whiteboard markers, pack of 4 (30 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.642218,
+                0.368372,
+                0.652473
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.642218,
+                0.590476,
+                0.652473
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.11",
+          "value": {
+            "micro": 4110000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.671996,
+                0.642218,
+                0.709524,
+                0.652473
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.642218,
+                0.77619,
+                0.652473
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£16.44",
+          "value": {
+            "minor": 1644,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.642218,
+                0.904762,
+                0.652473
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.642218,
+              0.904762,
+              0.652473
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Staples, standard, box of 5,000 (30 Mar)",
+          "value": "staples, standard, box of 5,000 (30 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.663921,
+                0.371866,
+                0.674177
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.663921,
+                0.590476,
+                0.674177
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1.48",
+          "value": {
+            "micro": 1480000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.670849,
+                0.663921,
+                0.709524,
+                0.674177
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.663921,
+                0.77619,
+                0.674177
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£4.44",
+          "value": {
+            "minor": 444,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.866087,
+                0.663921,
+                0.904762,
+                0.674177
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.663921,
+              0.904762,
+              0.674177
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Shredder bags, pack of 50 (30 Mar)",
+          "value": "shredder bags, pack of 50 (30 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.685624,
+                0.339213,
+                0.69588
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.685624,
+                0.590476,
+                0.69588
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£31.08",
+          "value": {
+            "micro": 31080000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.685624,
+                0.709524,
+                0.69588
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.745258,
+                0.685624,
+                0.77619,
+                0.69588
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£62.16",
+          "value": {
+            "minor": 6216,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.685624,
+                0.904762,
+                0.69588
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.685624,
+              0.904762,
+              0.69588
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Pocket dictionary, English, paperback (30 Mar)",
+          "value": "pocket dictionary, english, paperback (30 mar)",
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.095238,
+                0.707328,
+                0.414504,
+                0.717583
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.581881,
+                0.707328,
+                0.590476,
+                0.717583
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£10.66",
+          "value": {
+            "micro": 10660000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.662253,
+                0.707328,
+                0.709524,
+                0.717583
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "0%",
+          "value": {
+            "milliPercent": 0
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.753853,
+                0.707328,
+                0.77619,
+                0.717583
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£21.32",
+          "value": {
+            "minor": 2132,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 2,
+              "box": [
+                0.857491,
+                0.707328,
+                0.904762,
+                0.717583
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 2,
+            "box": [
+              0.095238,
+              0.707328,
+              0.904762,
+              0.717583
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Toner cartridge, black, high yield (31 Mar)",
+          "value": "toner cartridge, black, high yield (31 mar)",
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.095238,
+                0.077932,
+                0.379564,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.581881,
+                0.077932,
+                0.590476,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£118.72",
+          "value": {
+            "micro": 118720000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.654805,
+                0.077932,
+                0.709524,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.745258,
+                0.077932,
+                0.77619,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£356.16",
+          "value": {
+            "minor": 35616,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.848896,
+                0.077932,
+                0.904762,
+                0.088188
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 3,
+            "box": [
+              0.095238,
+              0.077932,
+              0.904762,
+              0.088188
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Printed wall planner, laminated (31 Mar)",
+          "value": "printed wall planner, laminated (31 mar)",
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.095238,
+                0.099636,
+                0.36841,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.581881,
+                0.099636,
+                0.590476,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£13.75",
+          "value": {
+            "micro": 13750000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.662253,
+                0.099636,
+                0.709524,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.745258,
+                0.099636,
+                0.77619,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£13.75",
+          "value": {
+            "minor": 1375,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.857491,
+                0.099636,
+                0.904762,
+                0.109891
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 3,
+            "box": [
+              0.095238,
+              0.099636,
+              0.904762,
+              0.109891
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Highlighter pens, assorted, pack of 10 (31 Mar)",
+          "value": "highlighter pens, assorted, pack of 10 (31 mar)",
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.095238,
+                0.121339,
+                0.417379,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.581881,
+                0.121339,
+                0.590476,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.15",
+          "value": {
+            "micro": 4150000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.670849,
+                0.121339,
+                0.709524,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "20%",
+          "value": {
+            "milliPercent": 20000
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.745258,
+                0.121339,
+                0.77619,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "£16.60",
+          "value": {
+            "minor": 1660,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 3,
+              "box": [
+                0.857491,
+                0.121339,
+                0.904762,
+                0.131594
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 3,
+            "box": [
+              0.095238,
+              0.121339,
+              0.904762,
+              0.131594
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.095238,
+          0.346125,
+          0.904762,
+          0.920666
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          0.095238,
+          0.077932,
+          0.904762,
+          0.717583
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          0.095238,
+          0.077932,
+          0.904762,
+          0.131594
+        ]
+      }
+    ]
+  }
+}

@@ -13,13 +13,13 @@
   },
   {
     "path": "docs/generator/samples/generated-000032.pdf",
-    "sha256": "85e35a124a27806c3d7d9a55fed4a0300abdd44734b6b4b00e7997b98a45d949",
+    "sha256": "d21501344b5dd08712e3467cc925dc9df099171890b026ebbecc6c0e6ebe81a4",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/generator/samples/generated-000032.png",
-    "sha256": "4372c340947c5571244f13c79d1eefd006dc84601ab1565190f39227a8fed0ed",
+    "sha256": "076f8bf9fbbd8ed6a1c78bc7e40567465f4e9854f7fa04c88f3e2768b2faa9b9",
     "source": "generated",
     "licence": "MIT"
   },
@@ -32,6 +32,54 @@
   {
     "path": "docs/generator/samples/generated-000333.png",
     "sha256": "f2cf836bc139b6d4ceb029af6fb716ba4ae526a0f126e9b58bbc90a2951ad9e7",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-long-000004-p1.png",
+    "sha256": "e60fcbedf34df420e5854f8199132647431279917994e6b1b548b49aad8c8e21",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-long-000004-p2.png",
+    "sha256": "afed60ee891a44aedf3181c2eee52eaf295d052167ed4637dbc59471f38478c6",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-long-000004-p3.png",
+    "sha256": "8963ed068ef8004dfe36dee8d2ab0087927589c2674b5b6e443cdc8e52045f72",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-long-000004.pdf",
+    "sha256": "22292bf666e992accaa860d73bddee5a454be98c5bb93cdd86feab8c54815856",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-order-000017.pdf",
+    "sha256": "5799318ffb79061a079622d42d8960e9008bcab98cd4ad3353a1db56af212ee3",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-order-000017.png",
+    "sha256": "485e08d14e0bb5087809fb2596006209013a21260e4b277a8c2a16909b936ee9",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-receipt-000010.pdf",
+    "sha256": "d114bd2f5de83cbda8230147b86c60e1ec115d49262f7ab653db102138007470",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/generator/samples/generated-receipt-000010.png",
+    "sha256": "350878b92d57847e1f4b7b1d39634b3e78ce49a0b645b8f548cb0ae44447532e",
     "source": "generated",
     "licence": "MIT"
   },

@@ -28,7 +28,7 @@
       "$ref": "#/$defs/Source"
     },
     "kind": {
-      "enum": ["invoice", "receipt"]
+      "enum": ["invoice", "receipt", "order"]
     },
     "locale": {
       "$ref": "#/$defs/Locale"

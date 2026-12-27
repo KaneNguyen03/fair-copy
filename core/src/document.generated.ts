@@ -2,7 +2,7 @@ export type Document = {
   schemaVersion: 1;
   id: string;
   source: Source;
-  kind: "invoice" | "receipt";
+  kind: "invoice" | "receipt" | "order";
   locale: Locale;
   country: Country;
   currency: CurrencyCode | null;

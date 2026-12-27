@@ -34,6 +34,12 @@ FIELDS = (
 )
 ROW_CELLS = ("description", "quantity", "unitPrice", "discount", "taxRate", "amount")
 ABSENT = {"status": "absent"}
+KINDS = {
+    "invoice": "invoice",
+    "long": "invoice",
+    "receipt": "receipt",
+    "order": "order",
+}
 
 Box = tuple[float, float, float, float]
 
@@ -47,6 +53,55 @@ class Filled:
 
 
 def field_texts(data: dict[str, object]) -> dict[str, str]:
+    paper = data.get("paper", "invoice")
+    found = (
+        receipt_texts(data)
+        if paper == "receipt"
+        else order_texts(data)
+        if paper == "order"
+        else invoice_texts(data)
+    )
+    return {name: value for name, value in found.items() if isinstance(value, str)}
+
+
+def receipt_texts(data: dict[str, object]) -> dict[str, object]:
+    shop = section(data, "shop")
+    meta = section(data, "meta")
+    totals = section(data, "totals")
+    return {
+        "supplierName": shop["name"],
+        "supplierTaxId": shop["vat"],
+        "supplierAddress": " ".join(text_list(shop["address"])),
+        "number": meta["number"],
+        "issueDate": meta["date"],
+        "taxRate": totals["rate"],
+        "tax": totals["tax"],
+        "total": totals["total"],
+    }
+
+
+def order_texts(data: dict[str, object]) -> dict[str, object]:
+    buyer = section(data, "buyer")
+    supplier = section(data, "supplier")
+    meta = section(data, "meta")
+    totals = section(data, "totals")
+    return {
+        "supplierName": supplier["name"],
+        "supplierAddress": " ".join(text_list(supplier["address"])),
+        "buyerName": buyer["name"],
+        "buyerTaxId": buyer["vat"],
+        "buyerAddress": " ".join(text_list(buyer["address"])),
+        "poNumber": meta["number"],
+        "issueDate": meta["date"],
+        "currency": meta["currency"],
+        "subtotal": totals["subtotal"],
+        "taxRate": totals["rate"],
+        "tax": totals["tax"],
+        "total": totals["total"],
+    }
+
+
+def invoice_texts(data: dict[str, object]) -> dict[str, object]:
     supplier = section(data, "supplier")
     buyer = section(data, "buyer")
     meta = section(data, "meta")
@@ -72,7 +127,10 @@ def field_texts(data: dict[str, object]) -> dict[str, str]:
         "amountDue": totals["due"],
         "bankAccount": payment["iban"],
     }
-    return {name: value for name, value in found.items() if isinstance(value, str)}
+    period = meta.get("period")
+    if isinstance(period, list):
+        found["periodStart"], found["periodEnd"] = period
+    return found
 
 
 def row_texts(data: dict[str, object]) -> list[dict[str, str]]:
@@ -129,51 +187,69 @@ def union(boxes: list[Box]) -> Box:
     )
 
 
-def located(box: Box) -> list[dict[str, object]]:
-    return [{"page": 1, "box": list(box)}]
+Placed = tuple[int, Box]
+
+
+def located(*places: Placed) -> list[dict[str, object]]:
+    return [
+        {"page": page, "box": list(union([box for at, box in places if at == page]))}
+        for page in sorted({page for page, _ in places})
+    ]
+
+
+def placed(rendered: Rendered) -> dict[str, Placed]:
+    found: dict[str, Placed] = {}
+    for mark in rendered.marks:
+        if mark.key in found:
+            message = f"{mark.key} is marked twice"
+            raise ValueError(message)
+        found[mark.key] = (mark.page, box_of(mark, rendered))
+    return found
 
 
 def draft(
     document_id: str, data: dict[str, object], rendered: Rendered
 ) -> dict[str, object]:
-    boxes = {mark.key: box_of(mark, rendered) for mark in rendered.marks}
+    places = placed(rendered)
     texts = field_texts(data)
     fields: dict[str, object] = {
         name: (
-            {"status": "read", "text": texts[name], "at": located(boxes[name])}
+            {"status": "read", "text": texts[name], "at": located(places[name])}
             if name in texts
             else ABSENT
         )
         for name in FIELDS
     }
     rows = []
+    every_cell: list[Placed] = []
     for index, cells in enumerate(row_texts(data)):
-        cell_boxes = {name: boxes[f"row-{index}-{name}"] for name in cells}
+        cell_places = {name: places[f"row-{index}-{name}"] for name in cells}
         row: dict[str, object] = {
             name: (
-                {"status": "read", "text": cells[name], "at": located(cell_boxes[name])}
+                {
+                    "status": "read",
+                    "text": cells[name],
+                    "at": located(cell_places[name]),
+                }
                 if name in cells
                 else ABSENT
             )
             for name in ROW_CELLS
         }
-        row["at"] = located(union(list(cell_boxes.values())))
-        rows.append((row, union(list(cell_boxes.values()))))
+        row["at"] = located(*cell_places.values())
+        rows.append(row)
+        every_cell.extend(cell_places.values())
     return {
         "schemaVersion": 1,
         "id": document_id,
         "source": "generated",
-        "kind": "invoice",
+        "kind": KINDS[str(data.get("paper", "invoice"))],
         "locale": "en-GB",
         "country": "GB",
         "currency": "GBP",
         "pageCount": rendered.page_count,
         "fields": fields,
-        "lineItems": {
-            "status": "read",
-            "rows": [row for row, _ in rows],
-            "at": located(union([box for _, box in rows])),
-        },
+        "lineItems": {"status": "read", "rows": rows, "at": located(*every_cell)},
     }
 
 

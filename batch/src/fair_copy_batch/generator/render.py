@@ -7,6 +7,12 @@ import typst
 
 PACKAGE = Path(__file__).parent
 TEMPLATE = PACKAGE / "templates" / "invoice.typ"
+TEMPLATES = {
+    "invoice": TEMPLATE,
+    "long": TEMPLATE,
+    "receipt": PACKAGE / "templates" / "receipt.typ",
+    "order": PACKAGE / "templates" / "order.typ",
+}
 FONTS = PACKAGE / "fonts"
 PPI = 150.0
 
@@ -24,7 +30,7 @@ class Mark:
 @dataclass(frozen=True)
 class Rendered:
     pdf: bytes
-    png: bytes
+    pngs: tuple[bytes, ...]
     marks: tuple[Mark, ...]
     page_count: int
     width: float
@@ -76,8 +82,7 @@ def render(data: dict[str, object], template: Path = TEMPLATE) -> Rendered:
         ignore_system_fonts=True,
         sys_inputs=inputs,
     )
-    png = pages if isinstance(pages, bytes) else pages[0]
-    page_count = 1 if isinstance(pages, bytes) else len(pages)
+    pngs = (pages,) if isinstance(pages, bytes) else tuple(pages)
     with pypdfium2.PdfDocument(pdf) as document:
         width, height = document[0].get_size()
-    return Rendered(pdf, png, marks_of(template, inputs), page_count, width, height)
+    return Rendered(pdf, pngs, marks_of(template, inputs), len(pngs), width, height)

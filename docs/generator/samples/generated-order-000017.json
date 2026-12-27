@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-order-000017",
+  "source": "generated",
+  "kind": "order",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Kestrel Lane IT Services Ltd",
+      "value": "kestrel lane it services ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.095238,
+            0.237415,
+            0.286124,
+            0.247174
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "absent"
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Suite 7, Lanthorn House Kestrelton QS5 4YF",
+      "value": "suite 7, lanthorn house kestrelton qs5 4yf",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.095238,
+            0.253731,
+            0.246332,
+            0.278191
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Riverbank Rowing Club",
+      "value": "riverbank rowing club",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.050505,
+            0.331407,
+            0.065356
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "GB 911 6366 37",
+      "value": {
+        "country": "GB",
+        "id": "911636637"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.13764,
+            0.12261,
+            0.228584,
+            0.131465
+          ]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "Boathouse, Towpath End Lower Wendling QW9 7JA",
+      "value": "boathouse, towpath end lower wendling qw9 7ja",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.07528,
+            0.255448,
+            0.09974
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "absent"
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "24 Sep 2026",
+      "value": "2026-09-24",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.302381,
+            0.177647,
+            0.379656,
+            0.187583
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "absent"
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "4578142793",
+      "value": "4578142793",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.095238,
+            0.177647,
+            0.172513,
+            0.187583
+          ]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.716667,
+            0.177647,
+            0.746732,
+            0.187583
+          ]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£3,072.81",
+      "value": {
+        "minor": 307281,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.842942,
+            0.507985,
+            0.904762,
+            0.51792
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "value": {
+        "milliPercent": 20000
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.627612,
+            0.528695,
+            0.655941,
+            0.53863
+          ]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "£614.56",
+      "value": {
+        "minor": 61456,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.854533,
+            0.528695,
+            0.904762,
+            0.53863
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£3,687.37",
+      "value": {
+        "minor": 368737,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.842942,
+            0.549404,
+            0.904762,
+            0.559164
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "absent"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Engineer time on site",
+          "value": "engineer time on site",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.338615,
+                0.226998,
+                0.34855
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "7.5",
+          "value": {
+            "milli": 7500
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.618776,
+                0.338615,
+                0.638095,
+                0.34855
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£93.08",
+          "value": {
+            "micro": 93080000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.724165,
+                0.338615,
+                0.766667,
+                0.34855
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£698.10",
+          "value": {
+            "minor": 69810,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.854533,
+                0.338615,
+                0.904762,
+                0.34855
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.338615,
+              0.904762,
+              0.34855
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Laptop set-up and data transfer",
+          "value": "laptop set-up and data transfer",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.359998,
+                0.28749,
+                0.369933
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.630368,
+                0.359998,
+                0.638095,
+                0.369933
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£57.76",
+          "value": {
+            "micro": 57760000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.724165,
+                0.359998,
+                0.766667,
+                0.369933
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£173.28",
+          "value": {
+            "minor": 17328,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.854533,
+                0.359998,
+                0.904762,
+                0.369933
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.359998,
+              0.904762,
+              0.369933
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Hosted telephone line, monthly fee",
+          "value": "hosted telephone line, monthly fee",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.381381,
+                0.311978,
+                0.391316
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "19",
+          "value": {
+            "milli": 19000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.62264,
+                0.381381,
+                0.638095,
+                0.391316
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£20.30",
+          "value": {
+            "micro": 20300000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.724165,
+                0.381381,
+                0.766667,
+                0.391316
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£385.70",
+          "value": {
+            "minor": 38570,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.854533,
+                0.381381,
+                0.904762,
+                0.391316
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.381381,
+              0.904762,
+              0.391316
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Firewall subscription, annual",
+          "value": "firewall subscription, annual",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.402764,
+                0.275084,
+                0.4127
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.630368,
+                0.402764,
+                0.638095,
+                0.4127
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£794.99",
+          "value": {
+            "micro": 794990000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.716438,
+                0.402764,
+                0.766667,
+                0.4127
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£794.99",
+          "value": {
+            "minor": 79499,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.854533,
+                0.402764,
+                0.904762,
+                0.4127
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.402764,
+              0.904762,
+              0.4127
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Uninterruptible power supply, 1500 VA",
+          "value": "uninterruptible power supply, 1500 va",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.424147,
+                0.339636,
+                0.434083
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.630368,
+                0.424147,
+                0.638095,
+                0.434083
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£397.63",
+          "value": {
+            "micro": 397630000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.716438,
+                0.424147,
+                0.766667,
+                0.434083
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£397.63",
+          "value": {
+            "minor": 39763,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.854533,
+                0.424147,
+                0.904762,
+                0.434083
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.424147,
+              0.904762,
+              0.434083
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Domain name renewal, two years",
+          "value": "domain name renewal, two years",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.445531,
+                0.302515,
+                0.455466
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.630368,
+                0.445531,
+                0.638095,
+                0.455466
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£35.61",
+          "value": {
+            "micro": 35610000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.724165,
+                0.445531,
+                0.766667,
+                0.455466
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£35.61",
+          "value": {
+            "minor": 3561,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.862261,
+                0.445531,
+                0.904762,
+                0.455466
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.445531,
+              0.904762,
+              0.455466
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Keyboard and mouse set, wireless",
+          "value": "keyboard and mouse set, wireless",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.466914,
+                0.305971,
+                0.476849
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "10",
+          "value": {
+            "milli": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.62264,
+                0.466914,
+                0.638095,
+                0.476849
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£58.75",
+          "value": {
+            "micro": 58750000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.724165,
+                0.466914,
+                0.766667,
+                0.476849
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£587.50",
+          "value": {
+            "minor": 58750,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.854533,
+                0.466914,
+                0.904762,
+                0.476849
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.466914,
+              0.904762,
+              0.476849
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.095238,
+          0.338615,
+          0.904762,
+          0.476849
+        ]
+      }
+    ]
+  }
+}

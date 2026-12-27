@@ -274,6 +274,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 4. **Schema, normalisers and validators.** It also adds the lint that keeps `core/` from importing other workspaces, React, Vite or a computed `import()`. Verifiable: tests pass for "1.234.567 ₫" and "1,234.56", plus property tests. Depends on: 1.
 5. **Generator, part 1.** **Owner: choose a Python type checker** before this entry starts. *Decided on 26 December 2026: mypy 2.5.0 (MIT), strict, in `npm run typecheck`.* One English invoice template, its truth JSON, the rasteriser choice with its licence, and a determinism test. Verifiable: the same seed gives byte-identical output twice, and the PDF text layer contains every truth value. Depends on: 4.
 6. **Generator, part 2.** The other templates (English receipt, purchase form, two Vietnamese VAT layouts, multi-page table), font licences, the partitioned supplier list, the test-only family and 6 hidden-instruction variants. Verifiable: every template passes entry 5's tests. Depends on: 5.
+    - *Split on 27 December 2026 by the planner, into two pull requests.* **6a, the other English papers**: the till receipt, the purchase order form (a new `kind`, `order`), the invoice whose table runs over two or three pages, net and VAT for each rate and the net after a discount, the answer on sort codes, the supplier splits, and tests of the drawing tools. **6b**, after it: the two Vietnamese VAT layouts with their fonts and tax codes, the test-only family and the six hidden-instruction variants.
 7. **Degradation pipeline** in a pinned container: nine slices, three levels each, parameters recorded per image. Verifiable: hashes reproduce inside the container. Depends on: 6.
 8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list, unless entry 2 added it first. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
 9. **FCC real-invoice slice.** 40 documents from the CC0 labels, PDFs fetched from their public URLs and frozen by hash, never committed. **Exit**: if fewer than 40 can be retrieved, drop the slice and its clause from the visitor sentence. Verifiable: a manifest of URLs and hashes, and a retrieval log. Depends on: 8.
@@ -385,7 +386,7 @@ That comes to **about 4 h 55 min with every option, or 3 h 5 min without his own
 - The Vietnamese font licences (entry 6). *The rasteriser licence of entry 5 is settled: Typst's own PNG export, Apache 2.0.*
 - Whether CORD images show personal data (entry 22 sign-off).
 - SROIE and MC-OCR terms behind registration or offline sites.
-- Whether made-up bank account numbers can never match real ones (entry 6 checks the format).
+- Whether made-up bank account numbers can never match real ones (entry 6 checks the format). *Answered on 27 December 2026 in entry 6a: nothing makes a made-up British sort code and account number certain to belong to nobody, so the generator prints none; IBANs keep the bank code `EXMP` (`docs/generator.md`).*
 - How Tesseract compares on these documents (only measured if the fallback is used).
 
 [cord]: https://github.com/clovaai/cord

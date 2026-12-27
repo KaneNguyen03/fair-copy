@@ -7,6 +7,7 @@
 
 #set document(date: none)
 #set page(paper: "a4", margin: (x: 18mm, top: 15mm, bottom: 16mm))
+#set page(footer: context align(center, text(size: 8pt, fill: muted)[Page #counter(page).get().first() of #counter(page).final().first()])) if data.paged
 #set text(
   font: look.font,
   size: 9.2pt,
@@ -20,22 +21,8 @@
 )
 #set par(justify: false, leading: 0.42em, spacing: 0.6em)
 
-#let spot(key, body, width: auto) = context {
-  let p = here().position()
-  let s = if width == auto { measure(body) } else { measure(body, width: width) }
-  [#metadata((
-    key: key,
-    page: p.page,
-    x: p.x / 1pt,
-    y: p.y / 1pt,
-    w: s.width / 1pt,
-    h: s.height / 1pt,
-  )) <fc>]
-}
+#import "marks.typ": spot, mark, markblock, lines-of
 
-#let mark(key, body) = box[#spot(key, body)#body]
-#let markblock(key, body) = layout(size => block(width: size.width)[#spot(key, body, width: size.width)#body])
-#let lines-of(items) = items.join(linebreak())
 #let label(body) = text(fill: muted, size: 8pt, body)
 
 #let contact = [
@@ -114,6 +101,9 @@
     ..meta-row([Invoice number], "number", data.meta.number),
     ..meta-row([Invoice date], "issueDate", data.meta.date),
     ..meta-row([Due date], "dueDate", data.meta.due),
+    ..if data.meta.period != none {
+      (label[Period], align(right)[#mark("periodStart", data.meta.period.at(0)) to #mark("periodEnd", data.meta.period.at(1))])
+    },
     ..if data.meta.po != none { meta-row([Your order], "poNumber", data.meta.po) },
     label[Terms], align(right, data.meta.terms),
     ..meta-row([Currency], "currency", data.meta.currency),
@@ -129,12 +119,12 @@
   ([Description], align(right)[Qty], align(right)[Unit price], align(right)[Amount])
 }
 
-#table(
+#let items-table(rows) = table(
   columns: columns,
   stroke: (x, y) => if y == 0 { (bottom: rule) } else { (bottom: 0.3pt + rgb("#cfcfcf")) },
   inset: (x: 2mm, y: 1.7mm),
   table.header(..header.map(cell => text(weight: "bold", fill: accent, cell))),
-  ..data.lines.enumerate().map(((index, row)) => {
+  ..rows.map(((index, row)) => {
     let key(name) = "row-" + str(index) + "-" + name
     let cells = (
       markblock(key("description"), row.description),
@@ -149,6 +139,15 @@
   }).flatten(),
 )
 
+#let rows = data.lines.enumerate()
+#if data.breakBefore == none {
+  items-table(rows)
+} else {
+  items-table(rows.slice(0, data.breakBefore))
+  pagebreak(weak: true)
+  items-table(rows.slice(data.breakBefore))
+}
+
 #v(3mm)
 
 #let total-row(caption, key, value, strong: false, above: 0mm) = {
@@ -157,7 +156,7 @@
   (pad(top: above, shown), pad(top: above, align(right, mark(key, body))))
 }
 
-#grid(
+#let totals-section = grid(
   columns: (1fr, 72mm),
   column-gutter: 10mm,
   [
@@ -174,10 +173,14 @@
     inset: (y: 0.6mm, right: 2mm),
     ..total-row([Subtotal], "subtotal", data.totals.subtotal),
     ..if data.totals.discount != none { total-row([Discount], "discount", data.totals.discount) },
+    ..if data.totals.net != none { ([Net after discount], align(right, data.totals.net)) },
+    ..if data.totals.rates != none {
+      data.totals.rates.map(r => ([VAT at #r.rate on #r.net], align(right, r.vat))).flatten()
+    },
     ..if data.totals.rate != none {
       ([VAT at #mark("taxRate", data.totals.rate)], align(right, mark("tax", data.totals.tax)))
     } else {
-      total-row([VAT], "tax", data.totals.tax)
+      total-row([Total VAT], "tax", data.totals.tax)
     },
     grid.hline(stroke: rule),
     ..total-row([Total], "total", data.totals.total, strong: true, above: 0.9mm),
@@ -185,4 +188,11 @@
   ),
 )
 
-#place(bottom + center, text(size: 8pt, fill: muted)[Thank you for your business. Please quote the reference with your payment.])
+#let thanks = text(size: 8pt, fill: muted)[Thank you for your business. Please quote the reference with your payment.]
+
+#if data.paged {
+  block(breakable: false)[#totals-section #v(6mm) #align(center, thanks)]
+} else {
+  totals-section
+  place(bottom + center, thanks)
+}

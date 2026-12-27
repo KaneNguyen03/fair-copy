@@ -65,6 +65,7 @@ class Invoice:
     bank: str
     iban: str
     phone: str
+    period: tuple[date, date] | None = None
 
     @property
     def subtotal_pence(self) -> int:
@@ -175,12 +176,30 @@ def draw_line(rng: random.Random, item: Item) -> Line:
     return Line(item.description, milli, pence, item.rate, milli * pence // 1000)
 
 
-def tax_of(lines: tuple[Line, ...], discount: int) -> int:
+def rates_of(
+    lines: tuple[Line, ...], discount: int
+) -> tuple[tuple[int, int, int], ...]:
     lines_total = sum(line.amount_pence for line in lines)
-    rated = sum(Fraction(line.amount_pence * line.rate, 100) for line in lines)
-    if lines_total == 0:
-        return 0
-    return half_up(rated * Fraction(lines_total - discount, lines_total))
+    by_rate = {
+        rate: sum(line.amount_pence for line in lines if line.rate == rate)
+        for rate in sorted({line.rate for line in lines}, reverse=True)
+    }
+    left = discount
+    found = []
+    for index, (rate, amount) in enumerate(by_rate.items()):
+        share = (
+            left
+            if index == len(by_rate) - 1
+            else half_up(Fraction(discount * amount, lines_total))
+        )
+        left -= share
+        net = amount - share
+        found.append((rate, net, half_up(Fraction(net * rate, 100))))
+    return tuple(found)
+
+
+def tax_of(lines: tuple[Line, ...], discount: int) -> int:
+    return sum(vat for _, _, vat in rates_of(lines, discount))
 
 
 def discount_of(rng: random.Random, subtotal: int) -> int:
@@ -233,6 +252,86 @@ def draw_invoice(seed: int) -> Invoice:
     )
 
 
+def working_days(first: date) -> list[date]:
+    days = []
+    day = first
+    while day.month == first.month:
+        if day.weekday() < 5:
+            days.append(day)
+        day += timedelta(days=1)
+    return days
+
+
+def price_of(rng: random.Random, item: Item) -> int:
+    pence = rng.randint(item.low_pence, item.high_pence)
+    if any(milli % 1000 for milli in item.quantities):
+        pence += pence % 2
+    return pence
+
+
+def draw_long_invoice(seed: int) -> Invoice:
+    rng = random.Random(f"long-{seed}")
+    supplier_index = rng.randrange(len(SUPPLIERS))
+    buyer_index = rng.randrange(len(BUYERS))
+    supplier = SUPPLIERS[supplier_index]
+    buyer = BUYERS[buyer_index]
+    look = look_of(supplier_index)
+    first = date(2026, rng.randint(1, 11), 1)
+    days = working_days(first)
+    last = date(first.year, first.month + 1, 1) - timedelta(days=1)
+    issue = last + timedelta(days=rng.randint(1, 5))
+    terms = rng.choice(TERMS)
+    items = supplier.items
+    prices = [price_of(rng, item) for item in items]
+    chosen = sorted(
+        rng.sample(range(len(items) * len(days)), rng.randint(25, 60)),
+        key=lambda pair: (pair % len(days), pair // len(days)),
+    )
+    lines = []
+    for pair in chosen:
+        item, day = items[pair // len(days)], days[pair % len(days)]
+        milli = rng.choice(item.quantities)
+        pence = prices[pair // len(days)]
+        lines.append(
+            Line(
+                f"{item.description} ({day.day} {MONTHS[day.month - 1][:3]})",
+                milli,
+                pence,
+                item.rate,
+                milli * pence // 1000,
+            )
+        )
+    subtotal = sum(line.amount_pence for line in lines)
+    discount = discount_of(rng, subtotal)
+    sort_code = "".join(
+        f"{value % 100:02d}"
+        for value in (40 + supplier_index, supplier_index * 37, supplier_index * 53)
+    )
+    account = f"{(supplier_index * 7919 + 1234567) % 100000000:08d}"
+    return Invoice(
+        seed=seed,
+        supplier=supplier,
+        supplier_index=supplier_index,
+        buyer=buyer,
+        buyer_index=buyer_index,
+        look=look,
+        supplier_vat=vat_number(supplier.vat, look.spaced_vat),
+        buyer_vat=vat_number(buyer.vat, True) if rng.random() < 0.4 else None,
+        number=invoice_number(rng, supplier_index, issue),
+        issue=issue,
+        due=issue + timedelta(days=terms),
+        terms_days=terms,
+        po=purchase_order(rng),
+        lines=tuple(lines),
+        discount_pence=discount,
+        tax_pence=tax_of(tuple(lines), discount),
+        bank=BANKS[supplier_index % len(BANKS)],
+        iban=iban(sort_code, account),
+        phone=telephone(supplier_index),
+        period=(first, last),
+    )
+
+
 def supplier_address(invoice: Invoice) -> tuple[str, ...]:
     supplier = invoice.supplier
     return (supplier.street, f"{supplier.town} {postcode(invoice.supplier_index, 3)}")
@@ -248,7 +347,12 @@ def printed(invoice: Invoice) -> dict[str, object]:
     two_rates = len(invoice.rates) > 1
     cell = look.symbol_in_cells
     slug = invoice.supplier.slug
+    rates = rates_of(invoice.lines, invoice.discount_pence)
+    period = invoice.period
     return {
+        "paper": "invoice" if period is None else "long",
+        "paged": period is not None,
+        "breakBefore": None,
         "look": {
             "font": look.font,
             "accent": look.accent,
@@ -275,6 +379,9 @@ def printed(invoice: Invoice) -> dict[str, object]:
             "po": invoice.po,
             "terms": f"{invoice.terms_days} days",
             "currency": "GBP",
+            "period": None
+            if period is None
+            else [written_date(day, look.date_style) for day in period],
         },
         "rateColumn": two_rates,
         "lines": [
@@ -292,7 +399,16 @@ def printed(invoice: Invoice) -> dict[str, object]:
             "discount": money(-invoice.discount_pence)
             if invoice.discount_pence
             else None,
+            "net": money(invoice.subtotal_pence - invoice.discount_pence)
+            if invoice.discount_pence
+            else None,
             "rate": None if two_rates else f"{invoice.rates[0]}%",
+            "rates": [
+                {"rate": f"{rate}%", "net": money(net), "vat": money(vat)}
+                for rate, net, vat in rates
+            ]
+            if two_rates
+            else None,
             "tax": money(invoice.tax_pence),
             "total": money(invoice.total_pence),
             "due": money(invoice.total_pence),

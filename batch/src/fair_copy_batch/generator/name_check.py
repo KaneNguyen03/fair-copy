@@ -1,5 +1,7 @@
 SEARCHED_ON = "2026-12-26"
 VAT_LOOKED_UP_ON = "2026-12-26"
+SHOPS_SEARCHED_ON = "2026-12-27"
+SHOP_VAT_LOOKED_UP_ON = "2026-12-27"
 
 KEPT = (
     "Harrowmere Office Supplies Ltd",
@@ -22,6 +24,12 @@ KEPT = (
     "Hollinsby, Webb and Marchbank Solicitors LLP",
     "Kilnworth Sheet Metal Ltd",
     "Starling Yard Studios Ltd",
+    "Brindlecott Hardware",
+    "Inkpenny Art and Stationery",
+    "Voltmere Accessories",
+    "Pottlebury Garden Supplies",
+    "Spokesford Cycles",
+    "Whiskerlow Pet Supplies",
 )
 
 REJECTED = (
@@ -52,4 +60,18 @@ VAT_NOT_FOUND = (
     "139633648",
     "451322190",
     "208277365",
+)
+
+SHOP_VAT_NOT_FOUND = (
+    "373950528",
+    "434979605",
+    "678850184",
+    "836783584",
+    "753271730",
+    "105953180",
+)
+
+SPARE_VAT_NOT_FOUND = (
+    "478833787",
+    "978585148",
 )
