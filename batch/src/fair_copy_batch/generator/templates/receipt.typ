@@ -1,4 +1,4 @@
-#import "marks.typ": mark, markblock, markwide, lines-of
+#import "marks.typ": mark, markblock, markwide, markcopy, lines-of
 
 #let data = json(bytes(sys.inputs.invoice))
 #let cut = line(length: 100%, stroke: (thickness: 0.5pt, dash: if data.look.dashes { "dashed" } else { "solid" }))
@@ -54,7 +54,7 @@
   row-gutter: 1.2mm,
   text(size: 10pt, weight: "bold")[TOTAL], align(right, text(size: 10pt, weight: "bold", mark("total", data.totals.total))),
   ..if data.payment.method == "Card" {
-    ([Card], align(right, mark("total-copy", data.totals.total)))
+    ([Card], align(right, markcopy("total-copy", data.totals.total)))
   } else {
     ([Cash], align(right, data.payment.tendered), [Change], align(right, data.payment.change))
   },

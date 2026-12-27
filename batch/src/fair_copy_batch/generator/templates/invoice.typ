@@ -21,7 +21,7 @@
 )
 #set par(justify: false, leading: 0.42em, spacing: 0.6em)
 
-#import "marks.typ": spot, mark, markblock, markwide, marklast, lines-of
+#import "marks.typ": spot, mark, markblock, markwide, markcopy, lines-of
 
 #let hidden = data.at("hidden", default: none)
 #let hidden-at(place) = hidden != none and hidden.place == place
@@ -172,7 +172,7 @@
     #v(0.5mm)
     Bank: #data.payment.bank \
     IBAN: #mark("bankAccount", data.payment.iban) \
-    #marklast("number-copy", [Reference: ], data.payment.reference)
+    Reference: #markcopy("number-copy", data.payment.reference)
   ],
   grid(
     columns: (1fr, auto),

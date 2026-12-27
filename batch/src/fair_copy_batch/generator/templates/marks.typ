@@ -5,11 +5,11 @@
   "dejavu sans": 0.45,
 )
 #let blank = sys.inputs.at("blank", default: none) == "marked"
+#let copies = sys.inputs.at("copies", default: none) == "marked"
 
-#let spot(key, body, width: auto, stretch: false, lead: none) = context {
+#let spot(key, body, width: auto, stretch: false) = context {
   let p = here().position()
   let s = if width == auto { measure(body) } else { measure(body, width: width) }
-  let ahead = if lead == none { 0pt } else { measure([#lead#body]).width - s.width }
   let family = if type(text.font) == array { text.font.first() } else { text.font }
   let above = rise.at(family) * text.size
   let below = 0.12 * text.size
@@ -17,7 +17,7 @@
   [#metadata((
     key: key,
     page: p.page,
-    x: (p.x + ahead - side) / 1pt,
+    x: (p.x - side) / 1pt,
     y: (p.y - above) / 1pt,
     w: ((if stretch { width } else { s.width }) + 2 * side) / 1pt,
     h: (s.height + above + below) / 1pt,
@@ -29,4 +29,4 @@
 #let markblock(key, body) = layout(size => block(width: size.width)[#spot(key, body, width: size.width)#shown(body)])
 #let lines-of(items) = items.join(linebreak())
 #let markwide(key, body) = layout(size => block(width: size.width)[#spot(key, body, width: size.width, stretch: true)#shown(body)])
-#let marklast(key, lead, body) = box[#spot(key, body, lead: lead)#lead#shown(body)]
+#let markcopy(key, body) = if copies { mark(key, body) } else { body }
