@@ -175,3 +175,80 @@ The review's F12, `KEPT_WITH_TOTALS = 1`, stays green on purpose: the claim is n
 | `npm test`, three times in a row        | 0, 0, 0 | Vitest 673 passed and pytest 867 passed each time; 125 s, 105 s and 104 s at load averages from 8.9 to 7.6, against 336 s, 281 s and 240 s on `e8075fa` |
 
 Locally the generator's test file runs in about three minutes, against six; CI's time on the new head is in the pull request.
+
+## Round 3: one month a business could have
+
+Run on 27 December 2026 (UTC), each command under `nice -n 10`. The review is on the pull request (S4, N9 to N13); P4 and P5 are the page readers'.
+
+**Reproduced first**, over long seeds 1 to 3,000 on `bec1735`: how often one item stands in one month, by supplier.
+
+| Supplier                                  | Long invoices      | Mean lines | The three most frequent items' share of lines | Most days for one item in a month |
+| ----------------------------------------- | ------------------ | ---------- | --------------------------------------------- | --------------------------------- |
+| Kestrel Lane                              | 308                | 42.1       | 61%                                           | 16, cable installation (seed 653) |
+| Tanbrook                                  | 299                | 42.8       | 48%                                           | 13, easing and adjusting doors    |
+| Quillfield                                | 316                | 42.7       | 48%                                           | 12, fitting time                  |
+| Harrowmere                                | 338                | 42.3       | 35%                                           | 12, shredder bags                 |
+| Ashgrove                                  | 265                | 43.1       | 33%                                           | 10, floor cleaner                 |
+| Northfold                                 | 307                | 43.1       | 30%                                           | 10, waste removal after event     |
+| Fennhallow, Lowmoor, Penwick, Silverbirch | 282, 282, 302, 301 | 41 to 43   | 30% to 33%                                    | 9 each                            |
+
+**What changed.** `CADENCE` in `pools.py` gives each of the 215 catalogue items one cadence, and replaces `BILLED_ONCE` and `ONE_PER_DAY`: once a month at most; weekly, at least five weekdays between two lines; or any day. A long invoice draws its lines from the slots the cadences give its month, up to 60, and a supplier whose month cannot hold 25 writes none. A weekly visit counts one; time on a dated line is at most nine hours (P5). Seven items now count one in every paper, because each is a single job or a single day: the trainer's day and the projector's day, a window clean, a kitchen deep clean, a floor scrub, a hedge cut and a weed control.
+
+| Supplier       | Once | Weekly | Any day | The smallest month holds |
+| -------------- | ---- | ------ | ------- | ------------------------ |
+| Harrowmere     | 7    | 0      | 15      | 307                      |
+| Penwick & Dale | 21   | 1      | 0       | 25                       |
+| Northfold      | 1    | 0      | 20      | 401                      |
+| Ashgrove       | 10   | 4      | 7       | 166                      |
+| Kestrel Lane   | 19   | 2      | 0       | 27                       |
+| Tanbrook       | 19   | 1      | 1       | 43                       |
+| Lowmoor        | 1    | 0      | 20      | 401                      |
+| Silverbirch    | 17   | 5      | 0       | 37                       |
+| Quillfield     | 20   | 2      | 0       | 28                       |
+| Fennhallow     | 14   | 8      | 0       | 46                       |
+
+Every supplier still writes long invoices, at least one in each split. Over the same 3,000 seeds after the change the three most frequent items fill 35% of Kestrel Lane's lines and no item of it stands on more than five days; printing, signs, grounds and training stay at five days at most, the caterer and the courier at eight, the stationer at twelve (consumables) and the cleaner at fourteen (caretaker time). Joiner time keeps any day and stands on up to 23 days: a month on site, beside each fitting once.
+
+On the first layout the table made, time on site was any day everywhere, and it filled the months of single-trade suppliers: sign fitting and joiner time on 23 days, gardener time on 22, one-to-one coaching on 17. Looked at as pages, a sign team or a gardener every weekday for a dental practice is no month a business has; sign fitting, gardener time and the trainer's travel, coaching, day rate, projector and course design are weekly, and delegate refreshments once, with their delegate count.
+
+| Fault planted                                                 | Result                                                                                                          |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| An item billed once allowed on every day                      | `test_two_hundred_long_invoices_keep_every_item_to_its_cadence` red: a tri-fold leaflet run "once billed again" |
+| A weekly item two weekdays apart                              | the same test red: design time "weekly within five weekdays"                                                    |
+| An item given a fourth cadence, "fortnightly"                 | red at import: `KeyError: 'fortnightly'` while the long suppliers are counted                                   |
+| Time on one dated line up to sixteen hours (P5)               | the same cadence test red: gardener time "more than nine hours"                                                 |
+| A weekly visit counted several times on its day               | the same test red: washroom restock "a visit counted twice"                                                     |
+| A supplier whose month holds 25 lines left out of the draw    | `test_only_a_supplier_whose_month_holds_25_lines_writes_long_invoices` red                                      |
+| A line dated the day after its weekday, the review's G4 (N10) | `test_every_line_of_a_long_invoice_is_dated_on_a_weekday_in_its_period[long-1]` red: a Saturday                 |
+| One line carried instead of three (N11)                       | `test_carried_lines_stand_three_with_the_totals[long-100]` red: `1 == 3`                                        |
+
+**The attack again, 200 seeds of each paper.** All 800 written, no schema error, no flag. The closest rule is `tax-rate`: 0.49p (invoice), 0.46p (long invoice), 0.50p (receipt), 0.40p (order). Long invoices: 25 to 60 lines, a mean of 34.4 against 42.5 on `bec1735`; the same ten suppliers in the same numbers (Ashgrove 19, Fennhallow 22, Harrowmere 24, Kestrel Lane 13, Lowmoor 21, Northfold 22, Penwick & Dale 24, Quillfield 18, Silverbirch 18, Tanbrook 19); 199 on two pages and 1 on three; 80 with three lines carried over, no total alone.
+
+After the change, over the same 3,000 seeds:
+
+| Supplier       | Mean lines | The three most frequent items' share | Most days for one item in a month |
+| -------------- | ---------- | ------------------------------------ | --------------------------------- |
+| Kestrel Lane   | 26.2       | 35%                                  | 5, engineer time                  |
+| Penwick & Dale | 25.2       | 25%                                  | 5, design time                    |
+| Quillfield     | 26.7       | 34%                                  | 5, fitting time                   |
+| Silverbirch    | 31.6       | 38%                                  | 5, the trainer's day              |
+| Fennhallow     | 37.2       | 33%                                  | 5, litter picking                 |
+| Lowmoor        | 42.0       | 30%                                  | 8                                 |
+| Northfold      | 42.8       | 31%                                  | 8                                 |
+| Harrowmere     | 42.3       | 35%                                  | 12, shredder bags                 |
+| Ashgrove       | 42.3       | 48%                                  | 14, caretaker time                |
+| Tanbrook       | 34.4       | 61%                                  | 23, joiner time                   |
+
+**Pages looked at, with a bookkeeper's eye**, one long invoice of each supplier, both pages, and the new sample, long invoice 100, three pages:
+
+- Kestrel Lane (seed 5): an onboarding month. Every device once, the monthly fees once, remote support and the engineer weekly. The per-user counts disagree: 37 users for managed support, 38 for e-mail filtering, 9 hosted lines (named as a limit).
+- Tanbrook (seed 23): a refit. Joiner time on most weekdays, each fitting once, offcuts removed weekly.
+- Penwick & Dale (seed 3): a rebrand. Every print job once and design time weekly; the breadth is unusual for one buyer in a month (named as a limit).
+- Fennhallow (seed 9): mowing, borders, verges and litter picking weekly, and each one-off job once.
+- Silverbirch (seed 25): courses once, the trainer's day, travel, projector and coaching weekly. Before refreshments became once, the weekly rule printed "Delegate refreshments, per delegate … 1".
+- Quillfield (seed 27): fitting and design weekly, each sign once.
+- Ashgrove (seed 7): caretaker and cleaner time and consumables on many days, hand soap six times in ten days (named as a limit).
+- Harrowmere (seeds 4 and 100): consumables most days, eight toner cartridges in three days on seed 4 (named as a limit).
+- Northfold (seed 1) and Lowmoor (seed 2): events and parcels most days, as a caterer's and a courier's months are.
+
+**The gates.** `npm run lint` 0, `npm run typecheck` 0 (mypy: `Success: no issues found in 44 source files`), `npm run build` 0, `npm run schema:types` with no change. `npm test` three times in a row, alone: exit 0, 0, 0, Vitest 673 passed and pytest 881 passed each time, in 93 s, 84 s and 124 s at load averages from 12.0 to 7.9. A first set of three runs also ended 0, 0, 0 with the same counts (250 s, 273 s, 259 s), but a loop of mine started by mistake ran a second copy of the suite beside its first two runs, so they are not counted as runs alone.

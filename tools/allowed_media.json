@@ -36,26 +36,26 @@
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-long-000048-p1.png",
-    "sha256": "a8e74d626e995ebf212e81e2c147a91da2c2a592d0b8c6399ee5a466f136e4ab",
+    "path": "docs/generator/samples/generated-long-000100-p1.png",
+    "sha256": "62ba1a877730ada04cfc2d1e6b73ecc6b390579ebe3047837820265dff8263d2",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-long-000048-p2.png",
-    "sha256": "39652ade77f7404e6cde51de28702b80ace2b7babd1f6ae7cb914b5a2f1f1570",
+    "path": "docs/generator/samples/generated-long-000100-p2.png",
+    "sha256": "86572356cfec06ebe90345d4d98b27ffcbde85c9eacc7162e68d720744508df4",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-long-000048-p3.png",
-    "sha256": "773110968f6f5d9287e2b726bdb2950b4ebb5e9ac2881b06696627e5e67f9d34",
+    "path": "docs/generator/samples/generated-long-000100-p3.png",
+    "sha256": "2ac4ff1174b68ce5fd20e3aebe9d540c40cff0470d2ab415fdafe7f68e7fdf8b",
     "source": "generated",
     "licence": "MIT"
   },
   {
-    "path": "docs/generator/samples/generated-long-000048.pdf",
-    "sha256": "1a06ad80fedebdb076bd87d82cc6fc65563b53fc5271672137cc24eeb921bbf0",
+    "path": "docs/generator/samples/generated-long-000100.pdf",
+    "sha256": "eeb1be2e1a355e3a175e44469599a1c2578d1f6175c9f1aaf838f89e1ef8fe69",
     "source": "generated",
     "licence": "MIT"
   },

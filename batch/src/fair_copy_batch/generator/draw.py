@@ -5,13 +5,15 @@ from fractions import Fraction
 
 from fair_copy_batch.generator.pools import (
     ACCENTS,
+    ANY_DAY,
     BANKS,
-    BILLED_ONCE,
     BUYERS,
+    CADENCE,
     DRAMA_PREFIXES,
     MONTHS,
-    ONE_PER_DAY,
+    ONCE,
     SUPPLIERS,
+    WEEKLY,
     Buyer,
     Item,
     Supplier,
@@ -271,9 +273,45 @@ def price_of(rng: random.Random, item: Item) -> int:
     return pence
 
 
+FEWEST_LINES = 25
+MOST_LINES = 60
+WEEK = 5
+FEWEST_WEEKDAYS = 20
+LONGEST_DAY = 9000
+
+
+def month_holds(supplier: Supplier, days: int = FEWEST_WEEKDAYS) -> int:
+    slots = {ONCE: 1, WEEKLY: days // WEEK, ANY_DAY: days}
+    return sum(slots[CADENCE[item.description]] for item in supplier.items)
+
+
+LONG_SUPPLIERS = tuple(
+    index
+    for index, supplier in enumerate(SUPPLIERS)
+    if month_holds(supplier) >= FEWEST_LINES
+)
+
+
+def slots_of(rng: random.Random, item: Item, days: int) -> range | list[int]:
+    cadence = CADENCE[item.description]
+    if cadence == ONCE:
+        return [rng.randrange(days)]
+    if cadence == WEEKLY:
+        return range(rng.randrange(WEEK), days, WEEK)
+    return range(days)
+
+
+def dated_quantity(rng: random.Random, item: Item) -> int:
+    if any(milli % 1000 for milli in item.quantities):
+        return rng.choice([milli for milli in item.quantities if milli <= LONGEST_DAY])
+    if CADENCE[item.description] == WEEKLY:
+        return 1000
+    return rng.choice(item.quantities)
+
+
 def draw_long_invoice(seed: int) -> Invoice:
     rng = random.Random(f"long-{seed}")
-    supplier_index = rng.randrange(len(SUPPLIERS))
+    supplier_index = rng.choice(LONG_SUPPLIERS)
     buyer_index = rng.randrange(len(BUYERS))
     supplier = SUPPLIERS[supplier_index]
     buyer = BUYERS[buyer_index]
@@ -288,19 +326,14 @@ def draw_long_invoice(seed: int) -> Invoice:
     pairs = [
         (index, day)
         for index, item in enumerate(items)
-        for day in (
-            [rng.randrange(len(days))]
-            if item.description in BILLED_ONCE
-            else range(len(days))
-        )
+        for day in slots_of(rng, item, len(days))
     ]
-    chosen = sorted(
-        rng.sample(pairs, rng.randint(25, 60)), key=lambda pair: (pair[1], pair[0])
-    )
+    count = rng.randint(FEWEST_LINES, min(MOST_LINES, len(pairs)))
+    chosen = sorted(rng.sample(pairs, count), key=lambda pair: (pair[1], pair[0]))
     lines = []
     for index, day_index in chosen:
         item, day = items[index], days[day_index]
-        milli = 1000 if item.description in ONE_PER_DAY else rng.choice(item.quantities)
+        milli = dated_quantity(rng, item)
         pence = prices[index]
         lines.append(
             Line(

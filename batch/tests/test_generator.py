@@ -8,6 +8,7 @@ from dataclasses import replace
 from datetime import date, datetime, timedelta
 from fractions import Fraction
 from functools import cache
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -41,9 +42,8 @@ from fair_copy_batch.generator.name_check import (
 )
 from fair_copy_batch.generator.order import draw_order, printed_order
 from fair_copy_batch.generator.pools import (
-    BILLED_ONCE,
     BUYERS,
-    ONE_PER_DAY,
+    CADENCE,
     SHOPS,
     SPLITS,
     SUPPLIERS,
@@ -56,7 +56,7 @@ CASES = (
     *(("invoice", seed) for seed in range(1, 21)),
     *(("receipt", seed) for seed in range(1, 13)),
     *(("order", seed) for seed in range(1, 11)),
-    *(("long", seed) for seed in (1, 2, 3, 4, 5, 48)),
+    *(("long", seed) for seed in (1, 2, 3, 4, 5, 100)),
 )
 SAMPLES = ROOT / "docs" / "generator" / "samples"
 SAMPLE_CASES = (
@@ -65,7 +65,7 @@ SAMPLE_CASES = (
     ("invoice", 333),
     ("receipt", 10),
     ("order", 17),
-    ("long", 48),
+    ("long", 100),
 )
 DRAWN = tuple(range(1, 201))
 OFCOM_DRAMA_RANGES = (*(f"011{area} 496 0" for area in range(3, 9)), "01632 960")
@@ -829,23 +829,106 @@ def test_no_item_names_a_day_of_the_week() -> None:
     assert [name for name in names if WEEKDAY_WORDS.search(name)] == []
 
 
-def test_a_long_invoice_bills_a_once_item_once_and_a_visit_one_a_day() -> None:
-    catalogue = {item.description for supplier in SUPPLIERS for item in supplier.items}
-    assert BILLED_ONCE <= catalogue
-    assert ONE_PER_DAY <= catalogue
-    repeated, crowded = [], []
+def printed_day(description: str, period: tuple[date, date]) -> date:
+    day, month = description.rsplit(" (", 1)[1].rstrip(")").split(" ")
+    found = datetime.strptime(f"{day} {month} {period[0].year}", "%d %b %Y").date()
+    assert found.month in (period[0].month, period[1].month)
+    return found
+
+
+def weekday_number(day: date) -> int:
+    first = day.replace(day=1)
+    return sum(
+        (first + timedelta(days=offset)).weekday() < 5
+        for offset in range((day - first).days)
+    )
+
+
+def test_every_item_has_exactly_one_cadence() -> None:
+    catalogue = [item.description for supplier in SUPPLIERS for item in supplier.items]
+    assert sorted(CADENCE) == sorted(catalogue)
+    assert set(CADENCE.values()) == {"once", "weekly", "any day"}
+
+
+def test_two_hundred_long_invoices_keep_every_item_to_its_cadence() -> None:
+    timed_items = {
+        item.description
+        for supplier in SUPPLIERS
+        for item in supplier.items
+        if any(milli % 1000 for milli in item.quantities)
+    }
+    broken = []
     for seed in DRAWN:
         invoice = draw_long_invoice(seed)
-        items = [line.description.rsplit(" (", 1)[0] for line in invoice.lines]
-        if any(items.count(item) > 1 for item in set(items) & BILLED_ONCE):
-            repeated.append(seed)
-        if any(
-            item in ONE_PER_DAY and line.quantity_milli != 1000
-            for item, line in zip(items, invoice.lines, strict=True)
-        ):
-            crowded.append(seed)
-    assert repeated == []
-    assert crowded == []
+        assert invoice.period is not None
+        days: dict[str, list[int]] = {}
+        for line in invoice.lines:
+            item = line.description.rsplit(" (", 1)[0]
+            days.setdefault(item, []).append(
+                weekday_number(printed_day(line.description, invoice.period))
+            )
+            timed = item in timed_items
+            if timed and line.quantity_milli > 9000:
+                broken.append((seed, item, "more than nine hours"))
+            if CADENCE[item] == "weekly" and not timed and line.quantity_milli != 1000:
+                broken.append((seed, item, "a visit counted twice"))
+        for item, numbers in days.items():
+            numbers.sort()
+            if CADENCE[item] == "once" and len(numbers) > 1:
+                broken.append((seed, item, "once billed again"))
+            gaps = [later - earlier for earlier, later in pairwise(numbers)]
+            if CADENCE[item] == "weekly" and any(gap < 5 for gap in gaps):
+                broken.append((seed, item, "weekly within five weekdays"))
+    assert broken == []
+
+
+def test_only_a_supplier_whose_month_holds_25_lines_writes_long_invoices() -> None:
+    holds = {
+        supplier.name: sum(
+            {"once": 1, "weekly": 4, "any day": 20}[CADENCE[item.description]]
+            for item in supplier.items
+        )
+        for supplier in SUPPLIERS
+    }
+    writers = {draw_long_invoice(seed).supplier.name for seed in DRAWN}
+    assert writers == {name for name, lines in holds.items() if lines >= 25}
+    assert len(writers) >= 4
+    for _, names in SPLITS:
+        assert writers & set(names)
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "long"], ids=case_id
+)
+def test_every_line_of_a_long_invoice_is_dated_on_a_weekday_in_its_period(
+    case: tuple[str, int],
+) -> None:
+    truth = truth_of(case)
+    fields = truth["fields"]
+    period = (
+        date.fromisoformat(fields["periodStart"]["value"]),
+        date.fromisoformat(fields["periodEnd"]["value"]),
+    )
+    for row in truth["lineItems"]["rows"]:
+        day = printed_day(row["description"]["text"], period)
+        assert period[0] <= day <= period[1]
+        assert day.weekday() < 5
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "long"], ids=case_id
+)
+def test_carried_lines_stand_three_with_the_totals(case: tuple[str, int]) -> None:
+    one = built(*case)
+    if one.data["breakBefore"] is None:
+        return
+    total_page = next(mark.page for mark in one.rendered.marks if mark.key == "total")
+    rows = {
+        mark.key.split("-")[1]
+        for mark in one.rendered.marks
+        if mark.key.startswith("row-") and mark.page == total_page
+    }
+    assert len(rows) == 3
 
 
 def test_no_address_crosses_two_parties_or_two_splits() -> None:
