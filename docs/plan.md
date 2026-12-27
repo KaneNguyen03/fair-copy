@@ -67,7 +67,7 @@ document ─► guard ─► pages ─► A: OCR + layout + rules ─┐
 | Validation | JSON Schema with generated TypeScript types, normalisers and arithmetic checks. | One schema everywhere. | — |
 | Database | SQLite built from `db/seed.sql`: suppliers, bank accounts, purchase orders, goods receipts, past invoices. Shipped to the browser as JSON. | Small, committed, reproducible. | A hosted database: no public writes needed. |
 | Site | Vite, React, TypeScript, static, on [Workers static assets][cf-assets]. | Static requests are free and unlimited. | Anything with a Worker script on the main path. |
-| Generated documents | [Typst][typst] (Apache 2.0) to PDF, then images. [Augraphy][augraphy] (MIT, last release 8.2.6 on 2023-12-31, [PyPI][pypi-aug]), pinned in a lockfile and a container image. | Exact truth, controlled degradation. | — |
+| Generated documents | [Typst][typst] (Apache 2.0) to PDF, then images. *Entry 5: Typst through its Python package `typst` 0.15.2 (Apache 2.0), with Typst's own PNG export as the rasteriser, so no other one is added; `pypdfium2` 5.16.0 (Apache 2.0 or BSD-3-Clause) reads the text layer in the tests.* [Augraphy][augraphy] (MIT, last release 8.2.6 on 2023-12-31, [PyPI][pypi-aug]), pinned in a lockfile and a container image. | Exact truth, controlled degradation. | — |
 | Lint | `eslint-rules/no-comments.ts` and its test copied from [countersign-desk][csd]. A Python twin uses the same allow-list and the same test cases. | Earlier from-scratch rules failed review. | A new rule. |
 
 **Validation rules.**
@@ -272,7 +272,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 
 3. **Design brief and mock-ups** with generated and FATURA documents only; screenshots sent to Kane (review is **non-blocking**). Verifiable: eight screenshots in `docs/design/`, and no CORD image. Depends on: 1.
 4. **Schema, normalisers and validators.** It also adds the lint that keeps `core/` from importing other workspaces, React, Vite or a computed `import()`. Verifiable: tests pass for "1.234.567 ₫" and "1,234.56", plus property tests. Depends on: 1.
-5. **Generator, part 1.** **Owner: choose a Python type checker** before this entry starts. One English invoice template, its truth JSON, the rasteriser choice with its licence, and a determinism test. Verifiable: the same seed gives byte-identical output twice, and the PDF text layer contains every truth value. Depends on: 4.
+5. **Generator, part 1.** **Owner: choose a Python type checker** before this entry starts. *Decided on 26 December 2026: mypy 2.5.0 (MIT), strict, in `npm run typecheck`.* One English invoice template, its truth JSON, the rasteriser choice with its licence, and a determinism test. Verifiable: the same seed gives byte-identical output twice, and the PDF text layer contains every truth value. Depends on: 4.
 6. **Generator, part 2.** The other templates (English receipt, purchase form, two Vietnamese VAT layouts, multi-page table), font licences, the partitioned supplier list, the test-only family and 6 hidden-instruction variants. Verifiable: every template passes entry 5's tests. Depends on: 5.
 7. **Degradation pipeline** in a pinned container: nine slices, three levels each, parameters recorded per image. Verifiable: hashes reproduce inside the container. Depends on: 6.
 8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list, unless entry 2 added it first. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
@@ -382,7 +382,7 @@ That comes to **about 4 h 55 min with every option, or 3 h 5 min without his own
 - PP-StructureV3 CPU speed, and whether it handles cross-page tables.
 - How many of the FCC PDFs behind the CC0 labels can still be retrieved, and their image rights.
 - FATURA's region-text format, and whether its "plausible texts" include real company names.
-- The Vietnamese font licences (entry 6) and the rasteriser licence (entry 5).
+- The Vietnamese font licences (entry 6). *The rasteriser licence of entry 5 is settled: Typst's own PNG export, Apache 2.0.*
 - Whether CORD images show personal data (entry 22 sign-off).
 - SROIE and MC-OCR terms behind registration or offline sites.
 - Whether made-up bank account numbers can never match real ones (entry 6 checks the format).

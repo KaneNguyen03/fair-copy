@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
 from fair_copy_batch.spike.amounts import parse_amount
 
@@ -44,7 +44,7 @@ def strings_in(value: object) -> Iterator[str]:
             yield from strings_in(item)
 
 
-def labelled_amounts(gt_parse: dict[str, object]) -> Iterator[tuple[str, int]]:
+def labelled_amounts(gt_parse: Mapping[str, object]) -> Iterator[tuple[str, int]]:
     for group in ("total", "sub_total"):
         section = gt_parse.get(group)
         if isinstance(section, dict):
@@ -75,7 +75,7 @@ def menu_amounts(node: object, prefix: str) -> Iterator[tuple[str, int]]:
                         yield name, amount
 
 
-def truth_of(gt_parse: dict[str, object]) -> Truth:
+def truth_of(gt_parse: Mapping[str, object]) -> Truth:
     found = list(labelled_amounts(gt_parse))
     return {
         field: [amount for key, amount in found if key == TRUTH_KEYS[field]] or None

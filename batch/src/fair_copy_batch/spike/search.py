@@ -24,7 +24,7 @@ def receipt_words(texts: list[str]) -> set[str]:
 
 def label_texts(ground_truth: str) -> list[str]:
     label = json.loads(ground_truth)
-    texts = []
+    texts: list[str] = []
     for line in label.get("valid_line") or []:
         texts.extend(str(entry.get("text", "")) for entry in line.get("words") or [])
     stack: list[object] = [label.get("gt_parse")]
@@ -72,17 +72,13 @@ def main(arguments: list[str]) -> int:
     needles = set()
     for index in first_by_hash(hashes, RECEIPTS):
         needles |= receipt_words(label_texts(labels[index]))
-    report: dict[str, object] = {
-        "receipt_words": len(needles),
-        "files": 0,
-        "bytes": 0,
-        "hits": [],
-    }
+    files = 0
+    size = 0
     hits = []
     for root in options.haystack:
         for name, data in documents(root):
-            report["files"] = int(report["files"]) + 1
-            report["bytes"] = int(report["bytes"]) + len(data)
+            files += 1
+            size += len(data)
             found = needles & set(word.findall(data.decode("latin-1").upper()))
             if found:
                 hits.append(
@@ -91,7 +87,12 @@ def main(arguments: list[str]) -> int:
                         "words": sorted(fingerprint(token) for token in found),
                     }
                 )
-    report["hits"] = hits
+    report: dict[str, object] = {
+        "receipt_words": len(needles),
+        "files": files,
+        "bytes": size,
+        "hits": hits,
+    }
     options.report.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({key: value for key, value in report.items() if key != "hits"}))
     for hit in hits:

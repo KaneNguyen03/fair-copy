@@ -1,0 +1,2164 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-000333",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+      "value": "quillfield signs, displays and exhibition stands company ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.52381,
+            0.050505,
+            0.85382,
+            0.085973
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GB992727766",
+      "value": {
+        "country": "GB",
+        "id": "992727766"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.139301,
+            0.12025,
+            0.228154,
+            0.129391
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Wharf Studios, Canal Side Quillford QD6 7HR",
+      "value": "wharf studios, canal side quillford qd6 7hr",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.52381,
+            0.095897,
+            0.705067,
+            0.120998
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Elmstead Property Lettings Ltd",
+      "value": "elmstead property lettings ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.186598,
+            0.314997,
+            0.196854
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "GB 150 9515 73",
+      "value": {
+        "country": "GB",
+        "id": "150951573"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.138555,
+            0.235068,
+            0.251124,
+            0.245323
+          ]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "3 Corn Exchange Arcade Corvenhurst QL2 4GE",
+      "value": "3 corn exchange arcade corvenhurst ql2 4ge",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.085714,
+            0.203411,
+            0.257546,
+            0.228511
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "SI/26/5191",
+      "value": "SI265191",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.839524,
+            0.16944,
+            0.914286,
+            0.179696
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "4 July 2026",
+      "value": "2026-07-04",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.835237,
+            0.185083,
+            0.914286,
+            0.195339
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "read",
+      "text": "3 August 2026",
+      "value": "2026-08-03",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.815458,
+            0.200726,
+            0.914286,
+            0.210981
+          ]
+        }
+      ]
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "4598535014",
+      "value": "4598535014",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.828332,
+            0.216369,
+            0.914286,
+            0.226624
+          ]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.881648,
+            0.247654,
+            0.914286,
+            0.257909
+          ]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£7,634.46",
+      "value": {
+        "minor": 763446,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836007,
+            0.759115,
+            0.904762,
+            0.769371
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "value": {
+        "milliPercent": 20000
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.62039,
+            0.775431,
+            0.651322,
+            0.785687
+          ]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "£1,526.89",
+      "value": {
+        "minor": 152689,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836007,
+            0.775431,
+            0.904762,
+            0.785687
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£9,161.35",
+      "value": {
+        "minor": 916135,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836007,
+            0.794778,
+            0.904762,
+            0.805033
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "read",
+      "text": "£9,161.35",
+      "value": {
+        "minor": 916135,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.836007,
+            0.811094,
+            0.904762,
+            0.821349
+          ]
+        }
+      ]
+    },
+    "bankAccount": {
+      "status": "read",
+      "text": "GB75 EXMP 4896 2401 2979 19",
+      "value": {
+        "scheme": "iban",
+        "country": "GB",
+        "number": "GB75EXMP48962401297919",
+        "bankCode": null,
+        "bankName": null
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.130374,
+            0.789098,
+            0.355219,
+            0.799354
+          ]
+        }
+      ]
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Illuminated projecting sign",
+          "value": "illuminated projecting sign",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.312095,
+                0.273929,
+                0.322351
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.312095,
+                0.638095,
+                0.322351
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1,102.89",
+          "value": {
+            "micro": 1102890000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.697911,
+                0.312095,
+                0.766667,
+                0.322351
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£1,102.89",
+          "value": {
+            "minor": 110289,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.836007,
+                0.312095,
+                0.904762,
+                0.322351
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.312095,
+              0.904762,
+              0.322351
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Wall graphic, printed vinyl, per square metre",
+          "value": "wall graphic, printed vinyl, per square metre",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.333799,
+                0.397026,
+                0.344054
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "9",
+          "value": {
+            "milli": 9000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.333799,
+                0.638095,
+                0.344054
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£44.49",
+          "value": {
+            "micro": 44490000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.333799,
+                0.766667,
+                0.344054
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£400.41",
+          "value": {
+            "minor": 40041,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.333799,
+                0.904762,
+                0.344054
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.333799,
+              0.904762,
+              0.344054
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Removal of old signage",
+          "value": "removal of old signage",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.355502,
+                0.256754,
+                0.365757
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.355502,
+                0.638095,
+                0.365757
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£182.45",
+          "value": {
+            "micro": 182450000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.710801,
+                0.355502,
+                0.766667,
+                0.365757
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£182.45",
+          "value": {
+            "minor": 18245,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.355502,
+                0.904762,
+                0.365757
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.355502,
+              0.904762,
+              0.365757
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Design time, sign artwork",
+          "value": "design time, sign artwork",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.377205,
+                0.268737,
+                0.387461
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.377205,
+                0.638095,
+                0.387461
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£36.47",
+          "value": {
+            "micro": 36470000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.377205,
+                0.766667,
+                0.387461
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£72.94",
+          "value": {
+            "minor": 7294,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.377205,
+                0.904762,
+                0.387461
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.377205,
+              0.904762,
+              0.387461
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Frosted window film, per square metre",
+          "value": "frosted window film, per square metre",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.398908,
+                0.358072,
+                0.409164
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "6",
+          "value": {
+            "milli": 6000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.398908,
+                0.638095,
+                0.409164
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£45.23",
+          "value": {
+            "micro": 45230000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.398908,
+                0.766667,
+                0.409164
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£271.38",
+          "value": {
+            "minor": 27138,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.398908,
+                0.904762,
+                0.409164
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.398908,
+              0.904762,
+              0.409164
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Pop-up exhibition stand, 3 x 3 panels",
+          "value": "pop-up exhibition stand, 3 x 3 panels",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.420612,
+                0.348699,
+                0.430867
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.420612,
+                0.638095,
+                0.430867
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£982.74",
+          "value": {
+            "micro": 982740000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.710801,
+                0.420612,
+                0.766667,
+                0.430867
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£982.74",
+          "value": {
+            "minor": 98274,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.420612,
+                0.904762,
+                0.430867
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.420612,
+              0.904762,
+              0.430867
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Fire exit signs, photoluminescent, pack of 10",
+          "value": "fire exit signs, photoluminescent, pack of 10",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.442315,
+                0.400203,
+                0.452571
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.442315,
+                0.638095,
+                0.452571
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£29.35",
+          "value": {
+            "micro": 29350000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.442315,
+                0.766667,
+                0.452571
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£29.35",
+          "value": {
+            "minor": 2935,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.442315,
+                0.904762,
+                0.452571
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.442315,
+              0.904762,
+              0.452571
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Fitting time, two installers",
+          "value": "fitting time, two installers",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.464018,
+                0.26873,
+                0.474274
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.464018,
+                0.638095,
+                0.474274
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£79.25",
+          "value": {
+            "micro": 79250000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.464018,
+                0.766667,
+                0.474274
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£79.25",
+          "value": {
+            "minor": 7925,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.464018,
+                0.904762,
+                0.474274
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.464018,
+              0.904762,
+              0.474274
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Car park sign, reflective, 600 x 450 mm",
+          "value": "car park sign, reflective, 600 x 450 mm",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.485722,
+                0.364094,
+                0.495977
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.485722,
+                0.638095,
+                0.495977
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£75.70",
+          "value": {
+            "micro": 75700000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.485722,
+                0.766667,
+                0.495977
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£227.10",
+          "value": {
+            "minor": 22710,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.485722,
+                0.904762,
+                0.495977
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.485722,
+              0.904762,
+              0.495977
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Fascia sign, aluminium composite, 3 metres",
+          "value": "fascia sign, aluminium composite, 3 metres",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.507425,
+                0.395864,
+                0.51768
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.507425,
+                0.638095,
+                0.51768
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£1,050.84",
+          "value": {
+            "micro": 1050840000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.697911,
+                0.507425,
+                0.766667,
+                0.51768
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£1,050.84",
+          "value": {
+            "minor": 105084,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.836007,
+                0.507425,
+                0.904762,
+                0.51768
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.507425,
+              0.904762,
+              0.51768
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "PVC banner with eyelets, per square metre",
+          "value": "pvc banner with eyelets, per square metre",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.529128,
+                0.390748,
+                0.539384
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "7",
+          "value": {
+            "milli": 7000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.529128,
+                0.638095,
+                0.539384
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£18.00",
+          "value": {
+            "micro": 18000000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.529128,
+                0.766667,
+                0.539384
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£126.00",
+          "value": {
+            "minor": 12600,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.529128,
+                0.904762,
+                0.539384
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.529128,
+              0.904762,
+              0.539384
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Exhibition graphics, replacement panels",
+          "value": "exhibition graphics, replacement panels",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.550831,
+                0.368433,
+                0.561087
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.550831,
+                0.638095,
+                0.561087
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£429.31",
+          "value": {
+            "micro": 429310000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.710801,
+                0.550831,
+                0.766667,
+                0.561087
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£429.31",
+          "value": {
+            "minor": 42931,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.550831,
+                0.904762,
+                0.561087
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.550831,
+              0.904762,
+              0.561087
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Door plaque, brushed steel",
+          "value": "door plaque, brushed steel",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.572535,
+                0.280819,
+                0.58279
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.572535,
+                0.638095,
+                0.58279
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£49.84",
+          "value": {
+            "micro": 49840000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.572535,
+                0.766667,
+                0.58279
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£199.36",
+          "value": {
+            "minor": 19936,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.572535,
+                0.904762,
+                0.58279
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.572535,
+              0.904762,
+              0.58279
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Vinyl window lettering, per square metre",
+          "value": "vinyl window lettering, per square metre",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.594238,
+                0.369844,
+                0.604494
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "5",
+          "value": {
+            "milli": 5000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.594238,
+                0.638095,
+                0.604494
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£74.35",
+          "value": {
+            "micro": 74350000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.594238,
+                0.766667,
+                0.604494
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£371.75",
+          "value": {
+            "minor": 37175,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.594238,
+                0.904762,
+                0.604494
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.594238,
+              0.904762,
+              0.604494
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Acrylic notice board",
+          "value": "acrylic notice board",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.615941,
+                0.2301,
+                0.626197
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.615941,
+                0.638095,
+                0.626197
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£169.53",
+          "value": {
+            "micro": 169530000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.710801,
+                0.615941,
+                0.766667,
+                0.626197
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£508.59",
+          "value": {
+            "minor": 50859,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.615941,
+                0.904762,
+                0.626197
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.615941,
+              0.904762,
+              0.626197
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Aluminium sign panel, 600 x 400 mm",
+          "value": "aluminium sign panel, 600 x 400 mm",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.637645,
+                0.348654,
+                0.6479
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "4",
+          "value": {
+            "milli": 4000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.637645,
+                0.638095,
+                0.6479
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£53.51",
+          "value": {
+            "micro": 53510000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.637645,
+                0.766667,
+                0.6479
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£214.04",
+          "value": {
+            "minor": 21404,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.637645,
+                0.904762,
+                0.6479
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.637645,
+              0.904762,
+              0.6479
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Hoarding panels, printed, per panel",
+          "value": "hoarding panels, printed, per panel",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.659348,
+                0.33667,
+                0.669603
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "8",
+          "value": {
+            "milli": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.659348,
+                0.638095,
+                0.669603
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£115.13",
+          "value": {
+            "micro": 115130000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.711948,
+                0.659348,
+                0.766667,
+                0.669603
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£921.04",
+          "value": {
+            "minor": 92104,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.659348,
+                0.904762,
+                0.669603
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.659348,
+              0.904762,
+              0.669603
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Site survey and measuring",
+          "value": "site survey and measuring",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.681051,
+                0.278216,
+                0.691307
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.681051,
+                0.638095,
+                0.691307
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£80.44",
+          "value": {
+            "micro": 80440000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.681051,
+                0.766667,
+                0.691307
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£80.44",
+          "value": {
+            "minor": 8044,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.681051,
+                0.904762,
+                0.691307
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.681051,
+              0.904762,
+              0.691307
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Safety signs, pack of 20",
+          "value": "safety signs, pack of 20",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.702755,
+                0.259327,
+                0.71301
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.702755,
+                0.638095,
+                0.71301
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£27.61",
+          "value": {
+            "micro": 27610000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.719396,
+                0.702755,
+                0.766667,
+                0.71301
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£55.22",
+          "value": {
+            "minor": 5522,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.857491,
+                0.702755,
+                0.904762,
+                0.71301
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.702755,
+              0.904762,
+              0.71301
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Directional sign post, two arms",
+          "value": "directional sign post, two arms",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.095238,
+                0.724458,
+                0.305677,
+                0.734713
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "1",
+          "value": {
+            "milli": 1000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.6295,
+                0.724458,
+                0.638095,
+                0.734713
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£329.36",
+          "value": {
+            "micro": 329360000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.710801,
+                0.724458,
+                0.766667,
+                0.734713
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£329.36",
+          "value": {
+            "minor": 32936,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.848896,
+                0.724458,
+                0.904762,
+                0.734713
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.095238,
+              0.724458,
+              0.904762,
+              0.734713
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.095238,
+          0.312095,
+          0.904762,
+          0.734713
+        ]
+      }
+    ]
+  }
+}

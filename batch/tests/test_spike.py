@@ -281,7 +281,7 @@ def test_the_job_withholds_an_implausible_amount_and_keeps_it_wrong() -> None:
         "withheld": ["a"],
     }
     assert refusals(entry) == []
-    truth_only = {"truth": [10**10], "a": None, "b": None}
+    truth_only: dict[str, object] = {"truth": [10**10], "a": None, "b": None}
     sanitize.withhold(truth_only)
     assert truth_only["truth"] is None
     assert truth_only["withheld"] == ["truth"]

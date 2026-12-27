@@ -24,7 +24,7 @@ from fair_copy_batch.spike.selection import RECEIPTS, first_by_hash
 
 def load_receipts(
     parquet: Path, shard: int, shards: int
-) -> list[tuple[str, bytes, dict]]:
+) -> list[tuple[str, bytes, dict[str, object]]]:
     table = pq.read_table(parquet, columns=["image", "ground_truth"])
     images = [cell["bytes"] for cell in table.column("image").to_pylist()]
     labels = table.column("ground_truth").to_pylist()
@@ -103,7 +103,7 @@ def main(arguments: list[str]) -> int:
         truth = truth_of(gt_parse)
         adds_up = label_adds_up(gt_parse)
         values = reply.values or {}
-        fields = {}
+        fields: dict[str, dict[str, object]] = {}
         for field in FIELDS:
             predictions = {
                 "a": readings[field].amount,

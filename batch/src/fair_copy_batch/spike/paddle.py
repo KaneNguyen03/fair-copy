@@ -1,11 +1,30 @@
 import os
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, Protocol, SupportsFloat
 
 from fair_copy_batch.spike.rules import OcrLine
 
 THREADS = 4
+
+
+class Predictor(Protocol):
+    def predict(self, input: str) -> Iterable[object]: ...
+
+
+def listed(value: object) -> list[object]:
+    if isinstance(value, Iterable) and not isinstance(value, str | bytes):
+        return list(value)
+    return []
+
+
+def number(value: object) -> float:
+    if isinstance(value, SupportsFloat):
+        return float(value)
+    raise TypeError(f"PaddleOCR returned {value!r} where a number belongs")
+
 
 os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
 
@@ -41,7 +60,7 @@ def table_options(models: Path) -> dict[str, object]:
     return options
 
 
-def load_ocr(models: Path) -> tuple[object, float]:
+def load_ocr(models: Path) -> tuple[Predictor, float]:
     started = time.monotonic()
     from paddleocr import PaddleOCR
 
@@ -57,13 +76,13 @@ def load_ocr(models: Path) -> tuple[object, float]:
 def table_config() -> dict[str, object]:
     from paddlex.inference import load_pipeline_config
 
-    config = load_pipeline_config("PP-StructureV3")
+    config: dict[str, Any] = load_pipeline_config("PP-StructureV3")
     table_ocr = config["SubPipelines"]["TableRecognition"]["SubPipelines"]["GeneralOCR"]
     table_ocr["use_textline_orientation"] = False
     return config
 
 
-def load_tables(models: Path) -> tuple[object, float]:
+def load_tables(models: Path) -> tuple[Predictor, float]:
     started = time.monotonic()
     from paddleocr import PPStructureV3
 
@@ -88,26 +107,28 @@ def result_dict(result: object) -> dict[str, object]:
     if callable(data):
         data = data()
     if isinstance(data, dict) and isinstance(data.get("res"), dict):
-        return data["res"]
+        res: dict[str, object] = data["res"]
+        return res
     if isinstance(data, dict):
         return data
     raise RuntimeError("PaddleOCR returned a result without a JSON form")
 
 
-def predict(pipeline: object, image: Path) -> tuple[dict[str, object], float]:
+def predict(pipeline: Predictor, image: Path) -> tuple[dict[str, object], float]:
     started = time.monotonic()
     results = list(pipeline.predict(str(image)))
     return result_dict(results[0]), time.monotonic() - started
 
 
 def ocr_lines(result: dict[str, object]) -> list[OcrLine]:
-    texts = result.get("rec_texts") or []
-    scores = result.get("rec_scores") or []
-    boxes = result.get("rec_boxes") or []
-    return [
-        OcrLine(str(text), float(score), tuple(float(value) for value in box[:4]))
-        for text, score, box in zip(texts, scores, boxes, strict=True)
-    ]
+    texts = listed(result.get("rec_texts"))
+    scores = listed(result.get("rec_scores"))
+    boxes = listed(result.get("rec_boxes"))
+    lines = []
+    for text, score, box in zip(texts, scores, boxes, strict=True):
+        x0, y0, x1, y1 = (number(value) for value in listed(box)[:4])
+        lines.append(OcrLine(str(text), number(score), (x0, y0, x1, y1)))
+    return lines
 
 
 @dataclass(frozen=True)

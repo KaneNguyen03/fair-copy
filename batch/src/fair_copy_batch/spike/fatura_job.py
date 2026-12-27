@@ -4,6 +4,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path, PurePosixPath
+from typing import Any
 
 from fair_copy_batch.spike import llama, paddle
 from fair_copy_batch.spike.crops import crop_boxes
@@ -47,7 +48,7 @@ def main(arguments: list[str]) -> int:
         names = archive.namelist()
         print(f"zip members: {len(names)}; first: {names[:8]}")
         chosen = fatura_pages(names)
-        pages = []
+        pages: list[dict[str, Any]] = []
         for name in chosen:
             source = archive.read(name)
             png = normalised_png(source)
@@ -145,7 +146,7 @@ def main(arguments: list[str]) -> int:
             print(
                 f"B whole {page['name']}: {whole.wall_seconds:.1f} s, {whole.content}"
             )
-            crops = []
+            crops: list[dict[str, Any]] = []
             for box in page["crop_boxes"]:
                 reply = llama.ask(
                     socket_path,

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import Any
 
 MOCKUPS = Path("docs/design/mockups")
 SCREENSHOTS = Path("docs/design/screenshots")
@@ -61,7 +62,7 @@ class Browser:
             "Target.attachToTarget", targetId=target, flatten=True
         )["sessionId"]
 
-    def call(self, method: str, **params: object) -> dict:
+    def call(self, method: str, **params: object) -> dict[str, Any]:
         self.next_id += 1
         message = {"id": self.next_id, "method": method, "params": params}
         if method.split(".")[0] not in {"Target", "Browser"}:
@@ -79,7 +80,8 @@ class Browser:
                 continue
             if "error" in reply:
                 raise RuntimeError(f"{method}: {reply['error']}")
-            return reply["result"]
+            result: dict[str, Any] = reply["result"]
+            return result
 
     def evaluate(self, expression: str) -> object:
         result = self.call(
