@@ -180,6 +180,7 @@ def test_a_value_across_a_fold_keeps_its_ink_inside_one_box() -> None:
     "case",
     [
         ("invoice", 15),
+        ("invoice", 391),
         ("receipt", 10),
         ("order", 1),
         ("long", 1),
@@ -217,31 +218,36 @@ def covered(one: Base, keys: tuple[str, ...]) -> list[np.ndarray]:
     return pages
 
 
+@pytest.mark.parametrize(
+    "case",
+    [
+        ("invoice", 15, ("total",), "total", "amountDue"),
+        ("invoice", 15, ("number",), "number", "number-copy"),
+        ("receipt", 1, ("total",), "total", "total-copy"),
+        ("invoice", 15, ("total", "amountDue"), "total", None),
+    ],
+    ids=["total-at-amount-due", "number-at-reference", "total-at-card-line", "both"],
+)
 def test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable(
     monkeypatch: pytest.MonkeyPatch,
+    case: tuple[str, int, tuple[str, ...], str, str | None],
 ) -> None:
-    one = base("invoice", 15)
+    paper, seed, keys, field, second = case
+    one = base(paper, seed)
     marks = {mark.key: mark for mark in one.marks}
-    for keys, expected in (
-        (("total",), "read"),
-        (("total", "amountDue"), "unreadable"),
-    ):
-        pages = covered(one, keys)
-        monkeypatch.setattr(
-            document_module,
-            "damaged",
-            lambda kind, page, p, pages=pages: (
-                pages[0],
-                identity(page.shape[1], page.shape[0]),
-            ),
-        )
-        made = applied(one, "stain", "heavy", 1, [{}])
-        total = made.truth["fields"]["total"]
-        assert total["status"] == expected
-        place = marks["amountDue" if expected == "read" else "total"]
-        assert total["at"][0]["box"][1] == pytest.approx(
-            mark_rect(place, one.scale)[1] / pages[0].shape[0], abs=1e-5
-        )
+    pages = covered(one, keys)
+    monkeypatch.setattr(
+        document_module,
+        "damaged",
+        lambda kind, page, p: (pages[0], identity(page.shape[1], page.shape[0])),
+    )
+    made = applied(one, "stain", "heavy", 1, [{}])
+    value = made.truth["fields"][field]
+    assert value["status"] == ("unreadable" if second is None else "read")
+    place = marks[second or field]
+    assert value["at"][0]["box"][1] == pytest.approx(
+        mark_rect(place, one.scale)[1] / pages[0].shape[0], abs=1e-5
+    )
 
 
 def test_a_stain_over_one_digit_of_the_total_leaves_it_readable() -> None:

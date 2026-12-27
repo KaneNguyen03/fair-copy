@@ -13,8 +13,6 @@ PAD = 2
 CONTRAST = 10
 LIKENESS = 0.6
 MARKED = 0.78
-STRAY = 1.0
-STEP = 0.01
 
 
 @dataclass(frozen=True)
@@ -112,7 +110,7 @@ def likeness(was: NDArray[np.int32], now: NDArray[np.int32]) -> float:
     return int((a * b).sum()) / math.sqrt(spread) if spread else 0.0
 
 
-Features = list[tuple[int, list[tuple[int, float, float]]]]
+Features = list[tuple[int, list[tuple[int, float]]]]
 
 
 def features(
@@ -124,10 +122,9 @@ def features(
     if x1 <= x0 or y1 <= y0:
         return []
     before = clean[y0:y1, x0:x1]
-    ink = grey(blank[y0:y1, x0:x1]) - grey(before) >= INK
+    ink = np.abs(grey(blank[y0:y1, x0:x1]) - grey(before)) >= INK
     after = brought_back(damaged, page_map, area)
     near = cv2.dilate(ink.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
-    around = cv2.dilate(ink.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
     found: Features = []
     for glyph, parts in characters(ink):
         rows = np.flatnonzero(glyph.any(axis=1))
@@ -144,15 +141,8 @@ def features(
         for channel in range(3):
             was = before[window][..., channel].astype(np.int32)
             now = after[window][..., channel].astype(np.int32)
-            paper_now, ink_now = int(np.median(now[paper])), int(np.median(now[core]))
-            stray = (now <= (paper_now + ink_now) // 2) & ~around[window]
-            channels.append(
-                (
-                    paper_now - ink_now,
-                    round(likeness(was, now), 4),
-                    round(int(stray.sum()) / max(1, int(core.sum())), 4),
-                )
-            )
+            contrast = abs(int(np.median(now[paper])) - int(np.median(now[core])))
+            channels.append((contrast, round(likeness(was, now), 4)))
         found.append((parts, channels))
     return found
 
@@ -163,16 +153,12 @@ def verdict(
     contrast: int = CONTRAST,
     alike: float = LIKENESS,
     alike_marked: float = MARKED,
-    stray: float = STRAY,
 ) -> Seen:
     if not found:
         return Seen(False, 0, 0, 0, 0.0, 0.0)
     bar = alike_marked if marked else alike
     scores = [
-        max(
-            (min(c / contrast, a / bar, (stray + STEP) / (s + STEP)), c, a)
-            for c, a, s in channels
-        )
+        max((min(c / contrast, a / bar), c, a) for c, a in channels)
         for _, channels in found
     ]
     worst = min(scores)

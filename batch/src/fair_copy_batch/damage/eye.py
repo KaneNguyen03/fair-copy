@@ -41,6 +41,16 @@ SETS = {
         ("hi", 5),
         ("hi", 2),
     ],
+    "check": [
+        *(("invoice", seed) for seed in (41, 42, 43, 44)),
+        *(("receipt", seed) for seed in (41, 42, 43, 44)),
+        *(("order", seed) for seed in (41, 42)),
+        ("long", 11),
+        *(("vn1", seed) for seed in (41, 42, 43, 44)),
+        *(("vn2", seed) for seed in (31, 32, 33)),
+        ("hi", 1),
+        ("hi", 4),
+    ],
 }
 PER_DOCUMENT = 6
 SCALE = 2

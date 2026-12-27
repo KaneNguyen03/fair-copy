@@ -67,7 +67,7 @@ document ─► guard ─► pages ─► A: OCR + layout + rules ─┐
 | Validation | JSON Schema with generated TypeScript types, normalisers and arithmetic checks. | One schema everywhere. | — |
 | Database | SQLite built from `db/seed.sql`: suppliers, bank accounts, purchase orders, goods receipts, past invoices. Shipped to the browser as JSON. | Small, committed, reproducible. | A hosted database: no public writes needed. |
 | Site | Vite, React, TypeScript, static, on [Workers static assets][cf-assets]. | Static requests are free and unlimited. | Anything with a Worker script on the main path. |
-| Generated documents | [Typst][typst] (Apache 2.0) to PDF, then images. *Entry 5: Typst through its Python package `typst` 0.15.2 (Apache 2.0), with Typst's own PNG export as the rasteriser, so no other one is added; `pypdfium2` 5.16.0 (Apache 2.0 or BSD-3-Clause) reads the text layer in the tests.* [Augraphy][augraphy] (MIT, last release 8.2.6 on 2023-12-31, [PyPI][pypi-aug]), pinned in a lockfile and a container image. | Exact truth, controlled degradation. | — |
+| Generated documents | [Typst][typst] (Apache 2.0) to PDF, then images. *Entry 5: Typst through its Python package `typst` 0.15.2 (Apache 2.0), with Typst's own PNG export as the rasteriser, so no other one is added; `pypdfium2` 5.16.0 (Apache 2.0 or BSD-3-Clause) reads the text layer in the tests.* [Augraphy][augraphy] (MIT, last release 8.2.6 on 2023-12-31, [PyPI][pypi-aug]), pinned in a lockfile and a container image. *Changed on 27 December 2026, entry 7: Augraphy is not used. Kane allowed NumPy and OpenCV in its place; the damage runs on `numpy` 2.5.5 (BSD-3-Clause) and `opencv-python-headless` 4.14.0.94 (Apache-2.0), locked, with no container, because its 45 committed image hashes come out the same on Arm and on x86 runners of six processor types, and a test in CI makes them again (`docs/damage.md`).* | Exact truth, controlled degradation. | — |
 | Lint | `eslint-rules/no-comments.ts` and its test copied from [countersign-desk][csd]. A Python twin uses the same allow-list and the same test cases. | Earlier from-scratch rules failed review. | A new rule. |
 
 **Validation rules.**
@@ -120,7 +120,7 @@ There is no paid model and no paid host. The shared ARM build machine (2 cores) 
 
 | Step | Where | Min per page | Source |
 |---|---|---|---|
-| Render and degrade generated pages | Runner | under 0.1 (estimate) | not published; logged in entry 7 |
+| Render and degrade generated pages | Runner | about 0.008, measured: 0.25 s a page on average to damage, about 0.2 s to build and render the base (*corrected on 27 December 2026, entry 7; the estimate was under 0.1*) | `docs/damage.md` |
 | A: PP-OCRv5 mobile detection + recognition | Runner, 4 CPU | about 0.05 (estimate: 57.77 ms detection + 21.20 ms per text line on an 8-thread Xeon, × ~60 lines, × 2 for 4 CPUs) | [PaddleOCR timings][paddle-times] |
 | A: PP-StructureV3 tables | Runner | unknown | not published; measured in entry 2 |
 | B-small, whole page (~2,100 tokens) | Runner, 4 CPU | 2–4 (estimate) | A desktop Ryzen took 235 s to encode a 4,070-token image ([llama.cpp #9246][llama-9246]). A Raspberry Pi 5 reads a 1.5B Q4_0 prompt at 51.5 tok/s and writes 12.4 tok/s on 2 threads ([CNX][cnx]) |
@@ -276,6 +276,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 6. **Generator, part 2.** The other templates (English receipt, purchase form, two Vietnamese VAT layouts, multi-page table), font licences, the partitioned supplier list, the test-only family and 6 hidden-instruction variants. Verifiable: every template passes entry 5's tests. Depends on: 5.
     - *Split on 27 December 2026 by the planner, into two pull requests.* **6a, the other English papers**: the till receipt, the purchase order form (a new `kind`, `order`), the invoice whose table runs over two or three pages, net and VAT for each rate and the net after a discount, the answer on sort codes, the supplier splits, and tests of the drawing tools. **6b**, after it: the two Vietnamese VAT layouts with their fonts and tax codes, the test-only family and the six hidden-instruction variants.
 7. **Degradation pipeline** in a pinned container: nine slices, three levels each, parameters recorded per image. Verifiable: hashes reproduce inside the container. Depends on: 6.
+    - *Changed on 27 December 2026, in entry 7: no container. The hashes reproduce on Arm and x86 runners of six processor types without one, so CI makes them again on every run instead (`docs/damage.md`).*
 8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list, unless entry 2 added it first. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
 9. **FCC real-invoice slice.** 40 documents from the CC0 labels, PDFs fetched from their public URLs and frozen by hash, never committed. **Exit**: if fewer than 40 can be retrieved, drop the slice and its clause from the visitor sentence. Verifiable: a manifest of URLs and hashes, and a retrieval log. Depends on: 8.
 10. **Golden set.** Splits by base document, supplier and template; the sealed 30; `db/seed.sql` with at least 10 test documents for each reconciliation case. Verifiable: `npm run golden` reproduces committed files, and a test proves no base document, supplier or held-out template crosses splits. Depends on: 7, 8, 9.
@@ -368,7 +369,7 @@ That comes to **about 4 h 55 min with every option, or 3 h 5 min without his own
 | B is slow or weak | The spike in entry 2 has exits; the review queue is the product, not perfect extraction. |
 | GitHub limits heavy Actions use | 40 runner-hours a pass, at most 4 passes; Kane's GPU as the second home. |
 | PaddleOCR breaks on the runner image | Tesseract fallback; versions pinned in a lockfile. |
-| Augraphy is stale (last release 2023) | Pinned container. |
+| Augraphy is stale (last release 2023) | Pinned container. *Changed on 27 December 2026, entry 7: Augraphy is not used; NumPy and OpenCV are locked and CI checks the image hashes.* |
 | Multi-page tables fail | PaddleOCR-VL-1.8 on Kane's GPU as a fallback, which would add one install to Gate G. |
 | Qwen3-VL's Vietnamese is unknown | Measured on the generated and own-receipt slices, and labelled experimental if weak. |
 | The real evidence is thin | Per-source blocks, the visitor sentence, and no real-data reconciliation claim. |
