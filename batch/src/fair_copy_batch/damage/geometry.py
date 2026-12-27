@@ -183,4 +183,4 @@ def warped(page: Image, page_map: Map) -> tuple[Image, Image]:
 def laid(over: Image, cover: Image, under: Image) -> Image:
     alpha = cover.astype(np.int32)[..., None]
     mixed = over.astype(np.int32) * alpha + under.astype(np.int32) * (255 - alpha)
-    return ((mixed + 127) // 255).astype(np.uint8)
+    return np.asarray((mixed + 127) // 255, dtype=np.uint8)

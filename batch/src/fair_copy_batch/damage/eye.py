@@ -155,19 +155,19 @@ def chosen(name: str, out: Path, contrast: int, alike: float, count: int) -> Non
         cells.setdefault((item["kind"], item["level"]), []).append(item)
     for group in cells.values():
         for item in rng.sample(group, min(3, len(group))):
-            picked[item["id"]] = item
+            picked[str(item["id"])] = item
     doubtful = [
         item
         for item in items
         if 0.6 <= item["score"] <= 1.6 and item["id"] not in picked
     ]
     for item in rng.sample(doubtful, min(len(doubtful), count - len(picked))):
-        picked[item["id"]] = item
+        picked[str(item["id"])] = item
     hidden = [
         item for item in items if item["key"] == "hidden" and item["id"] not in picked
     ]
     for item in hidden[:4]:
-        picked[item["id"]] = item
+        picked[str(item["id"])] = item
     order = list(picked.values())
     rng.shuffle(order)
     key = {}

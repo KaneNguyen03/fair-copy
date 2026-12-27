@@ -38,28 +38,66 @@ Ladders of each kind on one invoice's address block (8-point grey) and totals, r
 
 ## The same bytes
 
-`python -m fair_copy_batch.damage.hashes --write` on this machine (Arm Neoverse-N1) wrote the 45 hashes of `docs/damage/hashes.json`. The workflow `damage` made them again on 15 runners, and every one gave 45 of 45:
+`python -m fair_copy_batch.damage.hashes --write` on this machine (Arm Neoverse-N1) wrote the 45 hashes of `docs/damage/hashes.json`. The workflow `damage` made them again in two runs (52155387315 and 52162582932), 30 jobs, and every one gave 45 of 45:
 
 | Runner           | Processor                 | Jobs |
 | ---------------- | ------------------------- | ---- |
-| ubuntu-24.04     | AMD EPYC 9V74             | 2    |
-| ubuntu-24.04     | AMD EPYC 7763             | 3    |
-| ubuntu-24.04     | Intel Xeon Platinum 8573C | 2    |
-| ubuntu-24.04     | Intel Xeon 6975P-C        | 5    |
-| ubuntu-24.04-arm | Arm Neoverse-N2           | 1    |
-| ubuntu-24.04-arm | Arm Neoverse-V3           | 2    |
+| ubuntu-24.04     | AMD EPYC 9V74             | 5    |
+| ubuntu-24.04     | AMD EPYC 9V45             | 4    |
+| ubuntu-24.04     | AMD EPYC 7763             | 4    |
+| ubuntu-24.04     | Intel Xeon Platinum 8573C | 3    |
+| ubuntu-24.04     | Intel Xeon Platinum 8370C | 1    |
+| ubuntu-24.04     | Intel Xeon 6975P-C        | 7    |
+| ubuntu-24.04-arm | Arm Neoverse-N2           | 2    |
+| ubuntu-24.04-arm | Arm Neoverse-V3           | 4    |
 
 No container is needed; the test `test_the_committed_table_of_hashes_comes_out_again` makes the 45 again in every CI run.
 
 ## Shares unreadable and cost, on the runner
 
-MEASURE_SECTION
+`python -m fair_copy_batch.damage.measure <kind>` in nine jobs of run 52162582932, one for each kind, over 100 documents (seeds 301 to 400, the six papers in turn) at every level: the shares are in `docs/damage.md`, and are the second run; the first (52155387315) had the floor of 10 values described above. Light damage loses 0 to 0.05% of values by kind; heavy loses 93.7% under blur, 23.3% under noise, 4.9% under camera angle, 1.95% under fold, 0.41% under stamp and almost none under tilt, stain, fade and shadow. A page lost more at medium than at heavy 13 times of 100 under fold, 7 under stamp and once under noise; light lost more than medium once under fold and once under noise.
+
+| Kind   | Seconds a page, light / medium / heavy |
+| ------ | -------------------------------------- |
+| blur   | 0.131 / 0.132 / 0.134                  |
+| tilt   | 0.179 / 0.183 / 0.195                  |
+| camera | 0.233 / 0.229 / 0.231                  |
+| fold   | 0.246 / 0.299 / 0.565                  |
+| stain  | 0.215 / 0.238 / 0.216                  |
+| stamp  | 0.165 / 0.164 / 0.164                  |
+| fade   | 0.169 / 0.169 / 0.168                  |
+| shadow | 0.148 / 0.150 / 0.149                  |
+| noise  | 0.241 / 0.247 / 0.271                  |
+
+Building, rendering with the values hidden and filling the 100 base documents took 12.4 to 20.9 s a job. A hundred images, one kind each, come to about 40 s of a 4-CPU runner.
 
 ## Each new test failing once
 
 A script outside the repository writes each fault into its file, runs the test named and restores the file.
 
-PLANTS_TABLE
+| Planted fault                                         | Exit | Red                                                                                           |
+| ----------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------- |
+| D1 the seed ignored                                   | 1    | test_one_seed_gives_the_same_image_twice_and_another_seed_another                             |
+| D2 the record's seed not the one drawn from           | 1    | test_the_record_alone_makes_the_same_image_again                                              |
+| D3 a blur one hundredth wider                         | 1    | test_the_committed_table_of_hashes_comes_out_again                                            |
+| D4 a box not moved with the pixels                    | 1    | test_every_dark_pixel_of_a_value_goes_where_its_box_goes                                      |
+| D5 a fold's image sized from the page, not its panels | 1    | test_nothing_of_the_page_leaves_the_image_at_the_steepest_angles                              |
+| D6 a box moved by its first part only                 | 1    | test_a_value_across_a_fold_keeps_its_ink_inside_one_box                                       |
+| D7 light ink on a dark band not seen                  | 1    | test_every_value_of_a_clean_page_reads[invoice-391]                                           |
+| D8 a second copy never looked at                      | 1    | test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable                      |
+| D9 a stain that paints over the ink                   | 1    | test_a_stain_over_one_digit_of_the_total_leaves_it_readable                                   |
+| D10 the content taken as the whole page               | 1    | test_a_page_of_nothing_but_a_header_takes_every_heavy_damage                                  |
+| D11 a stamp not clipped at the page's edge            | 1    | test_a_stamp_larger_than_its_margin_and_one_half_off_the_page                                 |
+| D12 an unreadable value keeping a text                | 1    | test_the_shortest_and_the_longest_receipt_take_every_heavy_damage                             |
+| D13 no record of the hidden line                      | 1    | test_every_hidden_line_is_recorded_as_read_or_not                                             |
+| D14 a contrast bar the pale line cannot pass          | 1    | test_the_pale_line_reads_clean_and_not_under_heavy_fade                                       |
+| D15 an image of another size let through              | 1    | test_an_image_of_another_size_than_the_truths_page_is_refused                                 |
+| D16 a cup on every page                               | 1    | test_each_page_of_a_long_invoice_gets_its_own_share                                           |
+| D17 English stamps on Vietnamese papers               | 1    | test_a_stamp_says_received_or_paid_in_the_papers_language_with_a_later_date                   |
+| D18 a light blur as heavy as heavy                    | 1    | test_light_damage_leaves_nearly_every_value_readable                                          |
+| D19 the second copies left unmarked by the templates  | 1    | test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable[number-at-reference] |
+
+D19 first stayed green, because the copy test covered only the total and read it at the Amount due, a field of its own; the test then gained the invoice number read at its payment reference and a card receipt's total read at its Card line, and turned red on the plant. D1's first plant text stood twice in its file and was run again on the right line.
 
 ## The attacks
 

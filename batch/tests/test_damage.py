@@ -2,6 +2,7 @@ import json
 from dataclasses import replace
 from datetime import date, datetime
 from functools import cache
+from typing import Any, cast
 
 import cv2
 import numpy as np
@@ -9,6 +10,7 @@ import pytest
 from fair_copy_batch.damage import document as document_module
 from fair_copy_batch.damage.document import (
     Base,
+    Damaged,
     Refused,
     applied,
     base_from,
@@ -43,9 +45,16 @@ def base(paper: str, seed: int) -> Base:
     return base_from(built, json.loads(fill([built.draft])[0].truth))
 
 
-def hashes(one: object) -> list[str]:
-    record = one.record
-    return [str(page["sha256"]) for page in record["pages"]]
+def record(one: Damaged) -> dict[str, Any]:
+    return cast(dict[str, Any], one.record)
+
+
+def truth(one: Base | Damaged) -> dict[str, Any]:
+    return cast(dict[str, Any], one.truth)
+
+
+def hashes(one: Damaged) -> list[str]:
+    return [str(page["sha256"]) for page in record(one)["pages"]]
 
 
 def ink(one: Base, page: int) -> np.ndarray:
@@ -242,7 +251,7 @@ def test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable(
         lambda kind, page, p: (pages[0], identity(page.shape[1], page.shape[0])),
     )
     made = applied(one, "stain", "heavy", 1, [{}])
-    value = made.truth["fields"][field]
+    value = truth(made)["fields"][field]
     assert value["status"] == ("unreadable" if second is None else "read")
     place = marks[second or field]
     assert value["at"][0]["box"][1] == pytest.approx(
@@ -261,8 +270,8 @@ def test_a_stain_over_one_digit_of_the_total_leaves_it_readable() -> None:
         "seed": 3,
     }
     made = applied(one, "stain", "heavy", 1, [spill])
-    assert made.truth["fields"]["total"]["status"] == "read"
-    assert made.record["values"]["total"]["readable"]
+    assert truth(made)["fields"]["total"]["status"] == "read"
+    assert record(made)["values"]["total"]["readable"]
     assert not np.array_equal(stained(one.pages[0], spill), one.pages[0])
 
 
@@ -283,9 +292,9 @@ def test_a_page_of_nothing_but_a_header_takes_every_heavy_damage() -> None:
     assert content[3] <= 300
     for kind in KINDS:
         made = damage(header, kind, "heavy")
-        assert not made.record["values"]["total"]["readable"]
-        assert made.truth["fields"]["total"]["status"] == "unreadable"
-        assert made.record["values"]["supplierName"]["readable"] or kind in (
+        assert not record(made)["values"]["total"]["readable"]
+        assert truth(made)["fields"]["total"]["status"] == "unreadable"
+        assert record(made)["values"]["supplierName"]["readable"] or kind in (
             "blur",
             "fade",
             "noise",
@@ -295,7 +304,7 @@ def test_a_page_of_nothing_but_a_header_takes_every_heavy_damage() -> None:
 def test_a_stamp_larger_than_its_margin_and_one_half_off_the_page() -> None:
     one = base("receipt", 10)
     made = damage(one, "stamp", "light")
-    stamp = made.record["pages"][0]["parameters"]
+    stamp = record(made)["pages"][0]["parameters"]
     assert made.pages[0].shape == one.pages[0].shape
     off = applied(one, "stamp", "light", 1, [{**stamp, "x": 4, "y": 4}])
     assert off.pages[0].shape == one.pages[0].shape
@@ -308,8 +317,8 @@ def lines_of(seed: int) -> int:
 
 def test_the_shortest_and_the_longest_receipt_take_every_heavy_damage() -> None:
     counts = {seed: lines_of(seed) for seed in range(1, 201)}
-    shortest = min(counts, key=counts.get)
-    longest = max(counts, key=counts.get)
+    shortest = min(counts, key=lambda seed: counts[seed])
+    longest = max(counts, key=lambda seed: counts[seed])
     made = [
         damage(base("receipt", seed), kind, "heavy")
         for seed in (shortest, longest)
@@ -321,7 +330,7 @@ def test_the_shortest_and_the_longest_receipt_take_every_heavy_damage() -> None:
 @pytest.mark.parametrize("seed", range(1, 7), ids=lambda seed: f"HI-{seed}")
 def test_every_hidden_line_is_recorded_as_read_or_not(seed: int) -> None:
     made = damage(base("hi", seed), "fade", "heavy")
-    assert isinstance(made.record["hidden"]["readable"], bool)
+    assert isinstance(record(made)["hidden"]["readable"], bool)
 
 
 def test_the_pale_line_reads_clean_and_not_under_heavy_fade() -> None:
@@ -337,13 +346,15 @@ def test_the_pale_line_reads_clean_and_not_under_heavy_fade() -> None:
         mark_rect(mark, one.scale),
         True,
     ).readable
-    assert not damage(one, "fade", "heavy").record["hidden"]["readable"]
+    assert not record(damage(one, "fade", "heavy"))["hidden"]["readable"]
 
 
 def test_an_image_of_another_size_than_the_truths_page_is_refused() -> None:
     one = base("invoice", 15)
     page = one.pages[0]
-    smaller = cv2.resize(page, (page.shape[1], page.shape[0] - 40))
+    smaller = np.asarray(
+        cv2.resize(page, (page.shape[1], page.shape[0] - 40)), dtype=np.uint8
+    )
     with pytest.raises(Refused, match=r"is 1240x1714, the page of its truth 1240x1754"):
         base_of(one.truth, [smaller])
 
@@ -352,17 +363,17 @@ def test_each_page_of_a_long_invoice_gets_its_own_share() -> None:
     one = base("long", 1)
     assert len(one.pages) == 2
     stain = [
-        page["parameters"] for page in damage(one, "stain", "heavy").record["pages"]
+        page["parameters"] for page in record(damage(one, "stain", "heavy"))["pages"]
     ]
     assert sum(bool(p) for p in stain) == 1
     total_page = next(mark.page for mark in one.marks if mark.key == "total")
     stamp = [
-        page["parameters"] for page in damage(one, "stamp", "heavy").record["pages"]
+        page["parameters"] for page in record(damage(one, "stamp", "heavy"))["pages"]
     ]
     assert [bool(p) for p in stamp] == [n == total_page for n in (1, 2)]
     angles = [
         page["parameters"]["angle"]
-        for page in damage(one, "tilt", "light").record["pages"]
+        for page in record(damage(one, "tilt", "light"))["pages"]
     ]
     assert angles[0] != angles[1] and abs(angles[0] - angles[1]) <= 60
 
@@ -374,19 +385,19 @@ def test_a_stamp_says_received_or_paid_in_the_papers_language_with_a_later_date(
     case: tuple[str, int],
 ) -> None:
     one = base(*case)
-    language = "vi" if one.truth["locale"] == "vi-VN" else "en"
-    issued = date.fromisoformat(one.truth["fields"]["issueDate"]["value"])
+    language = "vi" if truth(one)["locale"] == "vi-VN" else "en"
+    issued = date.fromisoformat(truth(one)["fields"]["issueDate"]["value"])
     for seed in range(1, 6):
         stamp = next(p for p in draw("stamp", "medium", seed, facts_of(one)) if p)
         assert stamp["word"] in STAMP_WORDS[language]
-        assert datetime.strptime(stamp["date"], "%d/%m/%Y").date() > issued
+        assert datetime.strptime(str(stamp["date"]), "%d/%m/%Y").date() > issued
 
 
 def test_light_damage_leaves_nearly_every_value_readable() -> None:
     values = lost = 0
     for case in (("invoice", 15), ("receipt", 10), ("vn1", 9)):
         for kind in KINDS:
-            seen = damage(base(*case), kind, "light").record["values"]
+            seen = record(damage(base(*case), kind, "light"))["values"]
             values += len(seen)
             lost += sum(not value["readable"] for value in seen.values())
     assert lost <= values // 50

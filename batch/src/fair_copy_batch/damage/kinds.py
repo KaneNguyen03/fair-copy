@@ -135,9 +135,11 @@ def draw(kind: str, level: str, seed: int, pages: list[Facts]) -> list[Parameter
         ]
     if kind == "stamp":
         return stamp_pages(rng, drawn, level, pages)
-    found = []
-    for _facts in pages:
-        own = {name: pick(rng, low, high) for name, (low, high) in ranges.items()}
+    found: list[Parameters] = []
+    for _ in pages:
+        own: dict[str, int] = {
+            name: pick(rng, low, high) for name, (low, high) in ranges.items()
+        }
         if kind == "camera":
             own |= {
                 "roll": own["roll"] * side(rng),
@@ -149,7 +151,7 @@ def draw(kind: str, level: str, seed: int, pages: list[Facts]) -> list[Parameter
             own |= {"direction": pick(rng, 0, 35999), "seed": sub_seed(rng)}
         if kind in ("fade", "noise"):
             own["seed"] = sub_seed(rng)
-        found.append(own)
+        found.append(dict(own))
     return found
 
 
@@ -321,19 +323,19 @@ def faded(page: Image, p: Parameters) -> Image:
     columns = keep - (keep * number(p, "streak") * streaks // (100 * 255))
     ink = 255 - page.astype(np.int32)
     out = 255 - ((ink * columns[None, :, None] + 128) >> 8)
-    return np.clip(out, 0, 255).astype(np.uint8)
+    return np.asarray(np.clip(out, 0, 255), dtype=np.uint8)
 
 
 def noisy(page: Image, p: Parameters) -> Image:
     height, width = page.shape[:2]
     rng = np.random.Generator(np.random.PCG64(number(p, "seed")))
     grain = number(p, "grain")
-    total = sum(
-        rng.integers(-grain, grain + 1, size=(height, width), dtype=np.int32)
-        for _ in range(3)
-    )
-    out = np.clip(page.astype(np.int32) + (total // 2)[..., None], 0, 255).astype(
-        np.uint8
+    total = np.zeros((height, width), dtype=np.int32)
+    for _ in range(3):
+        total += rng.integers(-grain, grain + 1, size=(height, width), dtype=np.int32)
+    out = np.asarray(
+        np.clip(page.astype(np.int32) + (total // 2)[..., None], 0, 255),
+        dtype=np.uint8,
     )
     count = number(p, "specks") * height * width // 2_000_000
     xs = rng.integers(0, width, size=count)
@@ -410,6 +412,7 @@ def stamp_ink(p: Parameters) -> Image:
     png = compiler.compile(format="png", ppi=150.0)
     assert isinstance(png, bytes)
     found = cv2.imdecode(np.frombuffer(png, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+    assert found is not None
     return np.asarray(found[..., 3], dtype=np.uint8)
 
 

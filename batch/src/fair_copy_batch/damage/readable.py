@@ -27,7 +27,7 @@ class Seen:
 
 def grey(image: Image) -> NDArray[np.int32]:
     b, g, r = (image[..., n].astype(np.int32) for n in range(3))
-    return (b * 29 + g * 150 + r * 77 + 128) >> 8
+    return np.asarray((b * 29 + g * 150 + r * 77 + 128) >> 8, dtype=np.int32)
 
 
 def bounds(rect: Rect, width: int, height: int) -> tuple[int, int, int, int]:

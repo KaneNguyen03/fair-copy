@@ -81,21 +81,21 @@ Over the 348 crops drawn after the bars were frozen, the rule and the eye differ
 
 ## Shares unreadable, by kind and level
 
-Measured on GitHub's runners over 100 documents (seeds 301 to 400, cycling through invoice, receipt, order, long invoice and the two Vietnamese layouts), every kind at every level, 6,405 values for each (`python -m fair_copy_batch.damage.measure`, workflow `damage`):
+Measured on GitHub's runners over 100 documents (seeds 301 to 400, cycling through invoice, receipt, order, long invoice and the two Vietnamese layouts), every kind at every level, 6,405 values for each (`python -m fair_copy_batch.damage.measure`, workflow `damage`, run 52162582932):
 
 | Kind   | Light | Medium | Heavy |
 | ------ | ----- | ------ | ----- |
-| blur   | 0.16% | 48.3%  | 93.9% |
-| tilt   | 0.16% | 0.16%  | 0.16% |
-| camera | 0.16% | 0.23%  | 5.0%  |
-| fold   | 0.20% | 1.1%   | 2.1%  |
-| stain  | 0.16% | 0.16%  | 0.16% |
-| stamp  | 0.16% | 0.34%  | 0.56% |
-| fade   | 0.16% | 0.16%  | 0.19% |
-| shadow | 0.16% | 0.16%  | 0.22% |
-| noise  | 0.19% | 2.4%   | 23.5% |
+| blur   | 0     | 48.1%  | 93.7% |
+| tilt   | 0     | 0      | 0     |
+| camera | 0     | 0.08%  | 4.9%  |
+| fold   | 0.05% | 0.91%  | 1.95% |
+| stain  | 0     | 0      | 0     |
+| stamp  | 0     | 0.19%  | 0.41% |
+| fade   | 0     | 0      | 0.03% |
+| shadow | 0     | 0      | 0.06% |
+| noise  | 0.03% | 2.25%  | 23.3% |
 
-FLOOR_SENTENCE
+A first run found 10 values unreadable under every kind, light fade included: the supplier's name on the band letterhead, white on colour, whose ink the rule looked for only where the page was darker than the render with the values hidden. The rule now measures ink and contrast by their size whatever their sign, and the table is the second run. Blur's medium and heavy shares are the rule's, which is stricter than the eye under blur (above).
 
 - Light damage of every kind leaves nearly every value readable; a test holds that for three papers.
 - A stain or a shadow never hides a value: both darken paper and ink alike, and the ink stays darkest in at least one channel. A test puts a dark spill on one digit of the total and finds the total read where it stands.
@@ -107,7 +107,7 @@ The plan asked for a pinned container because Augraphy is old. With two locked p
 
 - **What the pages say.** OpenCV's `GaussianBlur` takes an `AlgorithmHint`; `ALGO_HINT_APPROX` "allow[s] alternative approximations ... Behaviour and result depends on a platform", `ALGO_HINT_ACCURATE` uses the "generic portable implementation", and the default is "defined during OpenCV build". `warpPerspective` offers only nearest and bilinear interpolation, `remap` takes maps "encoded as ... fixed-point maps", and `INTER_LINEAR_EXACT`, "bit exact bilinear interpolation", is offered by `resize` but not by `remap`; `setUseOptimized` switches the dispatched SIMD code. The documentation site refuses scripts behind a challenge, so these were read in the headers the pages are built from, at tag 4.14.0 (`imgproc.hpp`, `utility.hpp`). NumPy's NEP 19 keeps a `Generator`'s streams only within one version ("If one needs to get the exact bit-for-bit results ... one should use the exact version of numpy") and says the same version "built on different platforms" may change a stream; its compatibility page adds that "different CPUs implement floating point arithmetic differently"; `NPY_DISABLE_CPU_FEATURES` can switch dispatched code off.
 - **What was done for it.** Every parameter is drawn by `integers` alone. Every matrix is built with basic arithmetic and rounded to twelve significant figures before use, and the inverse is the adjugate, not a library solve. Every pixel map is computed with NumPy's basic operations and handed to `remap` as fixed-point maps (32 steps a pixel), so the interpolation is whole-number. `GaussianBlur` is always called with `ALGO_HINT_ACCURATE`; smooth noise is enlarged with `INTER_LINEAR_EXACT`. Colour is mixed in whole numbers. The likeness is a correlation of whole numbers, so no summing order can change it. No `exp`, `sin` or `pow` touches an array. A record's hash is SHA-256 over the decoded pixels with their size, not over the PNG file, whose compression is not part of the image.
-- **What was measured.** `docs/damage/hashes.json` holds the hashes of 45 images made on this machine (an Arm Neoverse-N1): a receipt under all 27 settings, an invoice under every kind at medium and a Vietnamese invoice under every kind at heavy. `python -m fair_copy_batch.damage.hashes` made them again on 15 GitHub runners of 6 processor types, all 45 of 45 each time: AMD EPYC 9V74 and 7763, Intel Xeon Platinum 8573C and Xeon 6975P-C (x86-64, AVX-512), and Arm Neoverse-N2 and V3. The OpenCV wheel on Arm carries the carotene HAL; with the accurate hint and fixed-point maps it gives the same pixels as x86.
+- **What was measured.** `docs/damage/hashes.json` holds the hashes of 45 images made on this machine (an Arm Neoverse-N1): a receipt under all 27 settings, an invoice under every kind at medium and a Vietnamese invoice under every kind at heavy. `python -m fair_copy_batch.damage.hashes` made them again in 30 jobs on GitHub's runners, of 8 processor types, all 45 of 45 each time: AMD EPYC 9V74, 9V45 and 7763, Intel Xeon Platinum 8573C and 8370C and Xeon 6975P-C (x86-64), and Arm Neoverse-N2 and V3. The OpenCV wheel on Arm carries the carotene HAL; with the accurate hint and fixed-point maps it gives the same pixels as x86.
 - **What follows.** No container is needed: the two locked packages, Python 3.12.16 and the committed fonts give the same images on every machine measured. A test in `npm test` makes the 45 images again on every run of CI.
 
 ## The record
@@ -120,7 +120,7 @@ The plan asked for a pinned container because Augraphy is old. With two locked p
 
 ## Cost
 
-On GitHub's `ubuntu-24.04` runner (4 CPUs), damaging one page takes 0.14 s (stamp) to 0.77 s (heavy fold), 0.25 s on average over the 27 settings, judging every value included; building, rendering with the values hidden and filling one base document takes about 0.2 s. A hundred images, one kind each, take about 45 s, under a runner-minute: about 0.008 runner-minutes a page, against the plan's estimate of under 0.1.
+On GitHub's `ubuntu-24.04` runner (4 CPUs), damaging one page takes 0.13 s (blur) to 0.57 s (heavy fold), 0.21 s on average over the 27 settings, judging every value included; building, rendering with the values hidden and filling one base document takes 0.12 to 0.21 s. A hundred images, one kind each, take about 40 s, under a runner-minute: about 0.007 runner-minutes a page, against the plan's estimate of under 0.1.
 
 ## Packages
 
