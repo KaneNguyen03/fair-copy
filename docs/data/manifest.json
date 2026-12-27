@@ -1,0 +1,145 @@
+{
+  "cord": {
+    "dataset": "naver-clova-ix/cord-v2",
+    "files": [
+      {
+        "bytes": 851326,
+        "chunks": [
+          {
+            "length": 292174,
+            "sha256": "c0c7b9b5bfd73da4294e805f5f877d534f7c41eb0bf85df85252e3a687a01aeb",
+            "start": 489931622
+          }
+        ],
+        "fetched": "2026-12-27",
+        "lfsSha256": "da3994eee1bf9bd3c57f0d53a72c3a6812c8696c5ba26245987949ddf73483cc",
+        "path": "data/fetched/cord/train-0.json",
+        "rows": 200,
+        "sha256": "decdcc8e31cf345b1d53af97e3082e8366a076f0b51078959c6a145e5f5fc622",
+        "size": 490224630,
+        "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00000-of-00004-b4aaeceff1d90ecb.parquet"
+      },
+      {
+        "bytes": 937398,
+        "chunks": [
+          {
+            "length": 322569,
+            "sha256": "bec1a262a1d6707bfec4ae508288ba6f93de771a9c880c478fdfbe39077d849a",
+            "start": 441089785
+          }
+        ],
+        "fetched": "2026-12-27",
+        "lfsSha256": "cce4def16a0d6a6c75f80be712f7494c56c318a8829b712f5c62650155c9e58e",
+        "path": "data/fetched/cord/train-1.json",
+        "rows": 200,
+        "sha256": "b399935fca0eb721e5492a8eb606bc362c6724a2755a46b5a49de2f518c70503",
+        "size": 441418432,
+        "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00001-of-00004-7dbbe248962764c5.parquet"
+      },
+      {
+        "bytes": 843375,
+        "chunks": [
+          {
+            "length": 295590,
+            "sha256": "2768040688bb61d33e0f9293664d5df91d7a71398af038fdb7601898d34cd358",
+            "start": 443498165
+          }
+        ],
+        "fetched": "2026-12-27",
+        "lfsSha256": "591e2db8fe8b1d364b054f46e8c375b7f00e72578914ba46a573b6858162cab2",
+        "path": "data/fetched/cord/train-2.json",
+        "rows": 200,
+        "sha256": "9300387a70793d47cdf3024fc4bf810ec7ee4d77dabb7e02751a921100f425fe",
+        "size": 443802181,
+        "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00002-of-00004-688fe1305a55e5cc.parquet"
+      },
+      {
+        "bytes": 915811,
+        "chunks": [
+          {
+            "length": 315404,
+            "sha256": "226d302bdc691124d0289b43f2c7b50b3ff16e6fceb8dc8c19bfed23592d53d2",
+            "start": 455231342
+          }
+        ],
+        "fetched": "2026-12-27",
+        "lfsSha256": "1ffd9de8d6fbcee7630fd4cdfedff05b9b7fabc0fae4fc17557c5fe7cf178748",
+        "path": "data/fetched/cord/train-3.json",
+        "rows": 200,
+        "sha256": "35c38f1a220841634c36207317fd78a3f6611a2c44e863f3eefe7e40e5069d71",
+        "size": 455555434,
+        "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/train-00003-of-00004-2d0cd200555ed7fd.parquet"
+      },
+      {
+        "bytes": 400202,
+        "chunks": [
+          {
+            "length": 143436,
+            "sha256": "36532dd17efe4cb79aa1008d32c1ee184d66625bd991ae5b3ccde6cf59da4795",
+            "start": 241931348
+          }
+        ],
+        "fetched": "2026-12-27",
+        "lfsSha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+        "path": "data/fetched/cord/validation-0.json",
+        "rows": 100,
+        "sha256": "bc13d392c926af321f507b28ffa738a84f1c9463b4dc81eb6f9339f6609777bc",
+        "size": 242080800,
+        "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/validation-00000-of-00001-cc3c5779fe22e8ca.parquet"
+      },
+      {
+        "bytes": 429781,
+        "chunks": [
+          {
+            "length": 148838,
+            "sha256": "4fbd7255ad10c0a32a7cdd3015785594470066a9b15deaf573c01e15c50377d1",
+            "start": 234053123
+          }
+        ],
+        "fetched": "2026-12-27",
+        "lfsSha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7",
+        "path": "data/fetched/cord/test-0.json",
+        "rows": 100,
+        "sha256": "354dad27e424ff2f68ed4006355b392a25b65fd14454f9b238e43ae29cec9cf7",
+        "size": 234202795,
+        "url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/test-00000-of-00001-9c204eb3f4e11791.parquet"
+      }
+    ],
+    "revision": "7f0115a4b758a71d6473b8d085751692da2fef98"
+  },
+  "fatura": {
+    "directory": {
+      "offset": 683401200,
+      "sha256": "491ce72076ce05f8f23eeb950b04df44a7c28f3fed224c88d5a15ecd28eb9ebd",
+      "size": 7316436
+    },
+    "fetched": "2026-12-27",
+    "files": {
+      "count": 10000,
+      "sha256": "00b3ff20859662777d8670ca3c963a90d7a339fcf5445e8ea674237868216554"
+    },
+    "md5": "4c9404462f22c5241eb1a290a02eb2a2",
+    "size": 690717658,
+    "spans": [
+      {
+        "files": 3877,
+        "length": 3999574,
+        "offset": 340726417,
+        "sha256": "210aafa58737a329a9f735f711faa1a25f544441164aee627a73cc4d1862a58d"
+      },
+      {
+        "files": 3875,
+        "length": 3999697,
+        "offset": 344725991,
+        "sha256": "792fc7e37aa04de3c08a0b7583a4b5019d7295049ca7e78a4df06b1be6c7b3e5"
+      },
+      {
+        "files": 2248,
+        "length": 2324541,
+        "offset": 348725688,
+        "sha256": "660e17dc92057011dd68b2d551b85ca12c0cbe3d63b70ebef1506fd1ef3631c2"
+      }
+    ],
+    "url": "https://zenodo.org/api/records/10371464/files/FATURA2.zip/content"
+  }
+}

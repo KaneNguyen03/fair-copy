@@ -10,3 +10,4 @@ data/unreviewed/
 batch/runs/
 .mypy_cache/
 data/generated/
+data/imported/

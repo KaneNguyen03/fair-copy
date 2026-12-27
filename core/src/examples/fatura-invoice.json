@@ -56,7 +56,7 @@
       ]
     },
     "buyerTaxId": {
-      "status": "not-looked-for"
+      "status": "absent"
     },
     "buyerAddress": {
       "status": "not-looked-for"

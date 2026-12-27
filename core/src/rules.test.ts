@@ -1748,3 +1748,20 @@ describe("the rules on cases the spike and the review met", () => {
     expect(Object.keys(locales)).toHaveLength(4);
   });
 });
+
+describe("a part the source has no class for", () => {
+  it("counts as zero, so a FATURA invoice whose sums do not add up is flagged", () => {
+    const right = fatura as Document;
+    const wrong = JSON.parse(JSON.stringify(right)) as Document;
+    wrong.fields.total = {
+      status: "read",
+      text: "$999.99",
+      value: { minor: 99999, currency: "USD" },
+      at: [],
+    };
+    const rulesOf = (document: Document) =>
+      validate(document).map((flag) => flag.rule);
+    expect(rulesOf(right)).not.toContain("total-arithmetic");
+    expect(rulesOf(wrong)).toContain("total-arithmetic");
+  });
+});

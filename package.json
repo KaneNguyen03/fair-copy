@@ -11,7 +11,7 @@
     "build": "npm run build --workspace site",
     "schema:types": "node tools/write-schema-types.ts",
     "generate": "PYTHONPATH=batch/src uv run python -m fair_copy_batch.generator",
-    "lint": "eslint . && eslint --quiet --config eslint.no-comments.config.js . && prettier --check . && uv run ruff check && uv run ruff format --check && uv run python tools/no_comments.py && uv run python tools/privacy_gate.py",
+    "lint": "eslint . && eslint --quiet --config eslint.no-comments.config.js . && prettier --check . && uv run ruff check && uv run ruff format --check && uv run python tools/no_comments.py && uv run python tools/privacy_gate.py && uv run python tools/cord_lines.py",
     "format": "prettier --write . && uv run ruff format",
     "typecheck": "tsc -b && uv run ruff check --select ANN && uv run mypy",
     "test": "vitest run && uv run pytest"
