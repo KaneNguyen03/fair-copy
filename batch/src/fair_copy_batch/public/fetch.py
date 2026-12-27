@@ -109,18 +109,33 @@ def fetch_cord(client: Client, root: Path, manifest: dict[str, object]) -> None:
             kept = known.get(relative)
             url = CORD_FILE + name
             chunks: list[dict[str, object]] = []
+            footer: dict[str, object] = {}
             if path.is_file():
                 data = path.read_bytes()
             else:
                 end = client.get(url, PARQUET, (size - 8, size - 1, size))
                 length = footer_length(end)
                 metadata = client.get(url, PARQUET, (size - 8 - length, size - 9, size))
+                footer = {"length": length, "sha256": sha256(metadata)}
+                matches(
+                    kept and kept["metadata"],
+                    metadata,
+                    f"{relative}'s footer",
+                    "length",
+                )
+                kept_chunks = kept["chunks"] if kept else []
                 rows: list[object] = []
-                for chunk in column_chunks(metadata, CORD_COLUMN):
+                for index, chunk in enumerate(column_chunks(metadata, CORD_COLUMN)):
                     raw = client.get(
                         url,
                         PARQUET,
                         (chunk.start, chunk.start + chunk.length - 1, size),
+                    )
+                    matches(
+                        kept_chunks[index] if kept else None,
+                        raw,
+                        f"{relative}'s chunk {index}",
+                        "length",
                     )
                     chunks.append(
                         {
@@ -149,6 +164,7 @@ def fetch_cord(client: Client, root: Path, manifest: dict[str, object]) -> None:
                     "url": url,
                     "size": size,
                     "lfsSha256": lfs,
+                    "metadata": footer,
                     "chunks": chunks,
                     "rows": count,
                     "bytes": len(data),

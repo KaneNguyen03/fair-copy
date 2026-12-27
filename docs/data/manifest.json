@@ -13,6 +13,10 @@
         ],
         "fetched": "2026-12-27",
         "lfsSha256": "da3994eee1bf9bd3c57f0d53a72c3a6812c8696c5ba26245987949ddf73483cc",
+        "metadata": {
+          "length": 750,
+          "sha256": "ccd0f9e55e8b1fc9d1ad00afb06d3078830a977630ab0ec7227d9013e26f58c5"
+        },
         "path": "data/fetched/cord/train-0.json",
         "rows": 200,
         "sha256": "decdcc8e31cf345b1d53af97e3082e8366a076f0b51078959c6a145e5f5fc622",
@@ -30,6 +34,10 @@
         ],
         "fetched": "2026-12-27",
         "lfsSha256": "cce4def16a0d6a6c75f80be712f7494c56c318a8829b712f5c62650155c9e58e",
+        "metadata": {
+          "length": 3372,
+          "sha256": "b10faa31dbd3bed6db7fedc46b550f9e014b00e254f44757019d5309fd330c8a"
+        },
         "path": "data/fetched/cord/train-1.json",
         "rows": 200,
         "sha256": "b399935fca0eb721e5492a8eb606bc362c6724a2755a46b5a49de2f518c70503",
@@ -47,6 +55,10 @@
         ],
         "fetched": "2026-12-27",
         "lfsSha256": "591e2db8fe8b1d364b054f46e8c375b7f00e72578914ba46a573b6858162cab2",
+        "metadata": {
+          "length": 4546,
+          "sha256": "286001a64b74ba25754be1d88a83365dd22449ab8534f5d38258d0de736bceb9"
+        },
         "path": "data/fetched/cord/train-2.json",
         "rows": 200,
         "sha256": "9300387a70793d47cdf3024fc4bf810ec7ee4d77dabb7e02751a921100f425fe",
@@ -64,6 +76,10 @@
         ],
         "fetched": "2026-12-27",
         "lfsSha256": "1ffd9de8d6fbcee7630fd4cdfedff05b9b7fabc0fae4fc17557c5fe7cf178748",
+        "metadata": {
+          "length": 4677,
+          "sha256": "fb68bde8b4d325c61474901f4406549da10bdb8ab21879884bc6f4bb690853f0"
+        },
         "path": "data/fetched/cord/train-3.json",
         "rows": 200,
         "sha256": "35c38f1a220841634c36207317fd78a3f6611a2c44e863f3eefe7e40e5069d71",
@@ -81,6 +97,10 @@
         ],
         "fetched": "2026-12-27",
         "lfsSha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+        "metadata": {
+          "length": 3341,
+          "sha256": "410c7e3ace6d8db5b7bd2905453df353c416ccd6a10b46fdc71d840ecc0440b5"
+        },
         "path": "data/fetched/cord/validation-0.json",
         "rows": 100,
         "sha256": "bc13d392c926af321f507b28ffa738a84f1c9463b4dc81eb6f9339f6609777bc",
@@ -98,6 +118,10 @@
         ],
         "fetched": "2026-12-27",
         "lfsSha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7",
+        "metadata": {
+          "length": 750,
+          "sha256": "94f439b98eb3ceee16e4bb8cde0f760c4557bc187156b0cb19809e17cae0c7ea"
+        },
         "path": "data/fetched/cord/test-0.json",
         "rows": 100,
         "sha256": "354dad27e424ff2f68ed4006355b392a25b65fd14454f9b238e43ae29cec9cf7",

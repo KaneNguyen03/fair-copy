@@ -3,10 +3,10 @@ import json
 import struct
 import threading
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 import pytest
 from fair_copy_batch.generator.truth import ROOT
@@ -26,6 +26,7 @@ from fair_copy_batch.public.parquet import (
     hybrid,
     snappy,
     strings,
+    unpack,
 )
 from fair_copy_batch.public.web import Client, Refused
 
@@ -586,6 +587,7 @@ ALLOWED_KEYS = {
     "count",
     "cord",
     "fatura",
+    "metadata",
 }
 
 
@@ -648,3 +650,137 @@ def test_cord_comes_out_of_one_parquet_column_resumes_and_checks_the_manifest(
     entry["sha256"] = ("1" if entry["sha256"][0] != "1" else "2") + entry["sha256"][1:]
     with pytest.raises(Refused, match="differs from the manifest"):
         fetch.fetch_cord(client(), root, manifest)
+
+
+def numbered(caption_and_number: str) -> dict[str, object]:
+    document = invoice("104.50")
+    document["NUMBER"] = region(caption_and_number, 760.0)
+    return document
+
+
+def test_each_instance_loses_its_own_caption_and_keeps_its_number_whole(
+    tmp_path: Path,
+) -> None:
+    _, found = fatura_imported(
+        tmp_path,
+        {
+            "Template3_Instance0.json": numbered("Invoice number INV/24-60/713"),
+            "Template3_Instance1.json": numbered("INVOICE ID 41AB7C-2"),
+            "Template3_Instance2.json": numbered("INVOICE #: A7"),
+            "Template3_Instance3.json": numbered("Bill No. 12-345"),
+        },
+    )
+    numbers = [found[f"fatura-03-00{index}"]["fields"]["number"] for index in range(4)]
+    assert [number["text"] for number in numbers] == [
+        "INV/24-60/713",
+        "41AB7C-2",
+        "A7",
+        "12-345",
+    ]
+    caption_words = {"invoice", "number", "id", "#", "#:", "bill", "no."}
+    assert [
+        n["text"] for n in numbers if n["text"].split()[0].casefold() in caption_words
+    ] == []
+
+
+ROUNDING_TOTAL = line(
+    "total.total_price", 10, word("TOTAL", 10, 220, 1), word("32.950", 320, 220)
+)
+
+
+def test_a_rounding_line_becomes_rounding_with_the_sign_the_total_needs(
+    tmp_path: Path,
+) -> None:
+    rounding = line(
+        "sub_total.etc", 9, word("PEMBULATAN", 10, 215, 1), word("50", 320, 215)
+    )
+    counts, found = imported(
+        tmp_path, [receipt("train", 1, *MENU[:9], ROUNDING_TOTAL, rounding)]
+    )
+    fields = found["cord-train-0001"]["fields"]
+    assert fields["rounding"]["status"] == "read"
+    assert fields["rounding"]["value"] == {"minor": -5000, "currency": "IDR"}
+    assert "total-arithmetic" not in counts.flags
+
+
+def test_a_line_that_closes_the_sum_under_another_key_leaves_rounding_unlabelled(
+    tmp_path: Path,
+) -> None:
+    closing = line("sub_total.etc", 9, word("LAIN", 10, 215, 1), word("50", 320, 215))
+    other = line("sub_total.etc", 9, word("ITEM", 10, 215, 1), word("2", 320, 215))
+    counts, found = imported(
+        tmp_path,
+        [
+            receipt("train", 1, *MENU[:9], ROUNDING_TOTAL, closing),
+            receipt("train", 2, *MENU, other),
+            receipt(
+                "train",
+                3,
+                *MENU[:9],
+                ROUNDING_TOTAL,
+                line("sub_total.etc", 9, word("50", 320, 215)),
+            ),
+        ],
+    )
+    statuses = [
+        found[f"cord-train-000{n}"]["fields"]["rounding"]["status"] for n in (1, 2, 3)
+    ]
+    assert statuses == ["not-looked-for", "absent", "not-looked-for"]
+    assert "total-arithmetic" not in counts.flags
+
+
+def served_cord(server: Server, monkeypatch: pytest.MonkeyPatch, data: bytes) -> str:
+    name = "data/test-00000-of-00001-invented.parquet"
+    server.files[f"/files/{name}"] = data
+    info = {
+        "sha": fetch.CORD_REVISION,
+        "siblings": [
+            {"rfilename": name, "size": len(data), "lfs": {"sha256": "0" * 64}}
+        ],
+    }
+    server.answers["/info"] = [
+        (200, {"Content-Type": "application/json"}, json.dumps(info).encode())
+    ] * 3
+    monkeypatch.setattr(fetch, "CORD_INFO", server.url("/info"))
+    monkeypatch.setattr(fetch, "CORD_FILE", server.url("/files/"))
+    monkeypatch.setattr(fetch, "CORD_SPLITS", {"test": 3})
+    return f"/files/{name}"
+
+
+@pytest.mark.parametrize("where", ["chunk", "metadata"])
+def test_a_changed_byte_is_refused_by_its_hash_before_anything_is_decoded(
+    server: Server, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, where: str
+) -> None:
+    data = column_file([label(0), label(1), label(2)])
+    path = served_cord(server, monkeypatch, data)
+    root = tmp_path / "data" / "fetched"
+    manifest: dict[str, Any] = {}
+    fetch.fetch_cord(client(), root, manifest)
+    (root / "cord" / "test-0.json").unlink()
+    at = data.index(b"image_id") if where == "chunk" else data.rindex(b"ground_truth")
+    server.files[path] = data[:at] + bytes([data[at] ^ 1]) + data[at + 1 :]
+    decoded: list[str] = []
+
+    def spy(name: str) -> Callable[..., NoReturn]:
+        def called(*arguments: object) -> NoReturn:
+            decoded.append(name)
+            raise AssertionError(name)
+
+        return called
+
+    decoder = "strings" if where == "chunk" else "column_chunks"
+    monkeypatch.setattr(fetch, decoder, spy(decoder))
+    with pytest.raises(Refused, match="differs from the manifest"):
+        fetch.fetch_cord(client(), root, manifest)
+    assert decoded == []
+
+
+def test_an_unknown_codec_and_a_short_chunk_are_refused() -> None:
+    with pytest.raises(Refused, match="codec 7"):
+        unpack(7, b"plain")
+    data = column_file([b"{}", b"{}", b"{}"])
+    length = footer_length(data[-8:])
+    one = column_chunks(data[-8 - length : -8], "ground_truth")[0]
+    longer = Chunk(one.start, one.length, one.codec, one.rows + 1)
+    with pytest.raises(Refused, match="gave 3 rows, not 4"):
+        strings(longer, data[one.start : one.start + one.length])

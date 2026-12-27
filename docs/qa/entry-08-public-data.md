@@ -31,7 +31,8 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 - A menu line, by its `group_id`, becomes a row: `nm` is the description, with two name lines joined; `cnt` the quantity, `unitprice` the unit price, `discountprice` the line's discount, `price` the amount.
 - What CORD has no class for stays not-looked-for, never absent: the parties, the dates, the number, the currency, the rate, the bank. What it has a class for and does not label on a receipt is absent.
 - Each text is the labelled words that are not captions (`is_key` 0); its box is their quads over the image's size.
-- No field: sub-items (`menu.sub.*`), `menu.num`, `etc`, `itemsubtotal`, `vatyn`, void lines, `othersvc_price`, `sub_total.etc` and the payment and count classes of `total`. Each is counted.
+- `sub_total.etc`: a line whose own caption reads as a rounding (round, rnd, bulat) becomes `rounding`, with a minus added when the total needs one and the label prints none. A line that closes the sum under another caption (by less than Rp 1,000), or a line with no caption, leaves `rounding` not-looked-for on that receipt, because what it is cannot be told. Any other `sub_total.etc` line is counted. _Round one, S1._
+- No field: sub-items (`menu.sub.*`), `menu.num`, `etc`, `itemsubtotal`, `vatyn`, void lines, `othersvc_price` and the payment and count classes of `total`. Each is counted.
 - `tax_and_service`, never met, would leave `tax` and `serviceCharge` not-looked-for.
 - Splits as published: test to test, dev to calibration, train to dev.
 
@@ -39,34 +40,36 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 
 - SELLER_NAME, SELLER_ADDRESS, GSTIN_SELLER or GSTIN, NUMBER, DATE, DUE_DATE, PO_NUMBER, SUB_TOTAL, DISCOUNT, TAX or a GST(n%) line, TOTAL and AMOUNT_DUE become the fields of those names.
 - BUYER or BILL_TO becomes `buyerName`: its first line after the caption. GSTIN_BUYER becomes `buyerTaxId`.
-- Each caption is stripped: after the last colon when a figure follows, otherwise the caption shared by the template's 200 instances. Names and addresses drop their caption line.
+- Each caption is stripped: after the last colon when a figure follows, otherwise the caption shared by the template's 200 instances. Names and addresses drop their caption line. A number changes its caption from one instance to the next ("Invoice number", "INVOICE ID", "INVOICE #"), so the number and the order number also lose, in each instance, the caption words before them (invoice, bill, number, no, nr, id, ref, `#`), and keep letters of their own. _Round one, B1._
 - The currency is the one the amounts print (EUR, USD, `$`), or none. Boxes are the regions' points over 595 by 841.
 - TABLE, INVOICE_INFO, OTHER, LOGO, TITLE, NOTE, the seller's e-mail and site, TOTAL_WORDS, PAYMENT_DETAILS, CONDITIONS and SEND_TO have no field. `lineItems` is not looked for.
-- Templates were split once from a seed (`docs/data/fatura-templates.json`): test [2, 4, 5, 6, 9, 19, 27, 30, 36, 44], calibration [7, 8, 13, 14, 25, 26, 29, 42, 45, 48], the other 30 dev.
+- Templates were split once from a seed (`docs/data/fatura-templates.json`): test [2, 4, 5, 6, 9, 19, 27, 30, 36, 44], calibration [7, 8, 13, 14, 25, 26, 29, 42, 45, 48], the other 30 dev. Templates 25 and 29 print two taxes and are refused, so calibration holds 8 templates. The split was drawn before the refusals were known and stays as drawn, so that no template moves after its documents were seen. _Round one, N8._
 
 ## The counts, over every real file, run here
 
-**CORD**: 988 documents written (calibration 100; dev 789; test 99), 12 refused, 2543 rows.
+Counts after round one; what moved is under "Round one" below.
+
+**CORD**: 986 documents written (calibration 100; dev 787; test 99), 14 refused, 2535 rows.
 
 | Field             | read | absent | not-looked-for |
 | ----------------- | ---- | ------ | -------------- |
-| `supplierName`    | 0    | 0      | 988            |
-| `supplierTaxId`   | 0    | 0      | 988            |
-| `supplierAddress` | 0    | 0      | 988            |
-| `buyerName`       | 0    | 0      | 988            |
-| `buyerTaxId`      | 0    | 0      | 988            |
-| `number`          | 0    | 0      | 988            |
-| `issueDate`       | 0    | 0      | 988            |
-| `dueDate`         | 0    | 0      | 988            |
-| `poNumber`        | 0    | 0      | 988            |
-| `subtotal`        | 651  | 337    | 0              |
-| `discount`        | 70   | 918    | 0              |
-| `tax`             | 438  | 550    | 0              |
-| `serviceCharge`   | 123  | 865    | 0              |
-| `rounding`        | 0    | 988    | 0              |
-| `total`           | 960  | 28     | 0              |
-| `amountDue`       | 0    | 0      | 988            |
-| `lineItems`       | 988  | 0      | 0              |
+| `supplierName`    | 0    | 0      | 986            |
+| `supplierTaxId`   | 0    | 0      | 986            |
+| `supplierAddress` | 0    | 0      | 986            |
+| `buyerName`       | 0    | 0      | 986            |
+| `buyerTaxId`      | 0    | 0      | 986            |
+| `number`          | 0    | 0      | 986            |
+| `issueDate`       | 0    | 0      | 986            |
+| `dueDate`         | 0    | 0      | 986            |
+| `poNumber`        | 0    | 0      | 986            |
+| `subtotal`        | 649  | 337    | 0              |
+| `discount`        | 70   | 916    | 0              |
+| `tax`             | 436  | 550    | 0              |
+| `serviceCharge`   | 123  | 863    | 0              |
+| `rounding`        | 34   | 950    | 2              |
+| `total`           | 958  | 28     | 0              |
+| `amountDue`       | 0    | 0      | 986            |
+| `lineItems`       | 986  | 0      | 0              |
 
 **FATURA**: 9400 documents written (calibration 1600; dev 5800; test 2000), 600 refused.
 
@@ -96,14 +99,15 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 | ------ | ---------------------------------------------- | ----- | ---------------- |
 | CORD   | a line with two different discount labels      | 3     | refused          |
 | CORD   | a line with two different quantity labels      | 1     | refused          |
+| CORD   | rounding labelled twice with different texts   | 2     | refused          |
 | CORD   | subtotal labelled twice with different texts   | 2     | refused          |
 | CORD   | tax labelled twice with different texts        | 5     | refused          |
 | CORD   | total labelled twice with different texts      | 1     | refused          |
 | CORD   | flag `line-arithmetic` on the truth            | 2     | written, flagged |
 | CORD   | flag `lines-sum` on the truth                  | 45    | written, flagged |
 | CORD   | flag `tax-rate` on the truth                   | 35    | written, flagged |
-| CORD   | flag `total-arithmetic` on the truth           | 26    | written, flagged |
-| CORD   | flag `value-invalid` on the truth              | 31    | written, flagged |
+| CORD   | flag `total-arithmetic` on the truth           | 16    | written, flagged |
+| CORD   | flag `value-invalid` on the truth              | 33    | written, flagged |
 | CORD   | a label with only its caption                  | 48    | written, counted |
 | CORD   | a line without a price                         | 17    | written, counted |
 | FATURA | two regions for buyerName with different texts | 200   | refused          |
@@ -113,12 +117,12 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 | FATURA | flag `value-invalid` on the truth              | 800   | written, flagged |
 
 - **CORD, measured over the flagged receipts.**
-  - `lines-sum`: 25 of the 45 receipts carry a priced sub-item, which the schema has no row for; the other 20 were not broken down.
+  - `lines-sum`: the review counted 44 priced `menu.sub.price` lines outside the rows; they account for 25 of the 45 flags. The other 20: 8 receipts whose lines equal the total, 3 line discounts, 1 void line, 1 receipt whose lines carry the tax and 7 others (the review's count). Entry 11 decides how CORD's rows are scored when a sub-item carries a price (N6).
   - `tax-rate`, by the tax over the sub-total: 10 receipts near 0, 12 between 10% and 11% that core's tolerance does not take, 4 where the tax is a tenth of a total that holds it, and 9 between 12% and 21% or below zero. No cause is claimed beyond these numbers.
-  - `value-invalid`: labels that read as no amount (16 on discounts and taxes, 1 on a total, 5 on rows), and amounts with more decimals than IDR has (9).
-- **FATURA.** Its sums and dates are random, as its paper says. `total-arithmetic` flags 4991 of 9400 and `date-order` 2791. `value-invalid` is GSTIN numbers that are no tax number.
+  - `value-invalid`, 33: in the review's count of the first 31, 12 labels hold no amount (a dash, a rate, or a rate and an amount in one label), 8 hold a closing bracket without an opening one and 11 are groupings the id-ID reading refuses. Of the 8, two discounts lose their opening bracket because the label marks it as a caption word, which the mapping drops: that is the mapping's doing, and both are flagged, not read wrong (N5). Round one adds 2: a rounding printed with a plus sign, which `core` refuses (`docs/schema.md`), and a rounding label with no figure.
+- **FATURA.** `total-arithmetic` flags 4991 of 9400 and `date-order` 2791. Each flag is worked out from the page's own printed subtotal, tax, discount and total, or its two dates, which the truth holds as printed; the review checked every `total-arithmetic` case and found the page's own figures disagreeing in each, none caused by the mapping (for example `fatura-48-059`, whose 9% tax is right on its subtotal and whose total is neither sum). This rests on the data, not on FATURA's paper, which says its generator checks the total against the products (N4). `value-invalid` is GSTIN numbers that are no tax number.
 - **Refused FATURA templates.** Template 25 prints its tax on five rate lines and template 29 prints VAT and GST both: two taxes where the schema has one. Template 49 names two buyers.
-- Fields with no class in the schema, counted: menu.etc 9; menu.itemsubtotal 7; menu.num 109; menu.sub.cnt 191; menu.sub.nm 404; menu.sub.price 157; menu.sub.unitprice 14; menu.vatyn 3; sub_total.etc 126; sub_total.othersvc_price 2; total.cashprice 656; total.changeprice 621; total.creditcardprice 152; total.emoneyprice 51; total.menuqty_cnt 283; total.menutype_cnt 52; total.total_etc 33; void_menu.nm 1; void_menu.price 1.
+- Fields with no class in the schema, counted: menu.etc 9; menu.itemsubtotal 7; menu.num 109; menu.sub.cnt 191; menu.sub.nm 404; menu.sub.price 157; menu.sub.unitprice 14; menu.vatyn 3; sub_total.etc 84, besides 42 lines of rounding; sub_total.othersvc_price 2; total.cashprice 656; total.changeprice 621; total.creditcardprice 152; total.emoneyprice 51; total.menuqty_cnt 283; total.menutype_cnt 52; total.total_etc 33; void_menu.nm 1; void_menu.price 1.
 
 ## Two changes in `core`
 
@@ -134,43 +138,49 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 - **The first rule was too loose.** Two words and 12 characters matched "bottled water" in `pools.py` and "subtotal 5 000" in five tests of `core`. All were false positives, so the rule was tightened.
 - **How it compares.** Every run of words in every line of every tracked text file is hashed. A prefilter on the first two words of a line keeps the scan at 1.9 s.
 - **Why the hashes give nothing away.** The salt is committed, so anyone can test a guessed phrase against the list. But every phrase it confirms is one CORD itself publishes under CC BY 4.0, to anyone who downloads it. The list reveals nothing a reader cannot already fetch, and it holds no text.
-- **Limit.** A line changed by a letter, split across lines, or shorter than the rule escapes it.
+- **Limit.** The gate is a narrow backstop. The review planted 200 gated lines: it caught all of them verbatim, in upper case, inside a sentence, escaped as JSON and joined by underscores, but only 28 split over two lines, 28 without their first word and none with every other word left out. 12,068 of CORD's 13,515 label lines (89%) are too short to be gated at all. It reads tracked files and the last commit message only: not earlier commits, the pull request's text, its comments or the CI logs, which are checked by hand with `--stdin` before they are posted (N2).
 
 ## Each new test failing once
 
 A script outside the repository writes each fault into its file, runs the test named and restores the file.
 
-| Planted fault                                                                                                     | Exit | Red                                                                       |
-| ----------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------- |
-| W1 a redirect to any host                                                                                         | 1    | test_a_redirect_to_another_host_is_refused                                |
-| W2 no check of the type                                                                                           | 1    | test_a_host_that_answers_with_a_page_of_html_is_refused                   |
-| W3 a broken-off body taken                                                                                        | 1    | test_half_a_file_is_refused                                               |
-| W4 any range taken                                                                                                | 1    | test_a_part_of_another_file_is_refused                                    |
-| W5 Retry-After ignored                                                                                            | 1    | test_too_many_requests_waits_as_told_then_takes_the_answer                |
-| W6 a 429 that never ends taken as empty                                                                           | 1    | test_too_many_requests_without_end_is_refused                             |
-| F1 another revision of CORD taken                                                                                 | 1    | test_another_revision_of_cord_is_refused                                  |
-| F2 a path outside the archive taken                                                                               | 1    | test_a_path_in_the_archive_that_points_outside_is_refused                 |
-| F3 the manifest not compared                                                                                      | 1    | test_a_manifest_changed_by_one_digit_is_refused                           |
-| F4 no resume                                                                                                      | 1    | test_fatura_comes_out_of_its_archive_by_ranges_and_resumes                |
-| Q1 a Snappy copy one byte off                                                                                     | 1    | test_snappy_and_the_hybrid_levels_unpack_as_their_formats_say             |
-| Q2 missing values not read                                                                                        | 1    | test_the_parquet_reader_takes_one_column_by_its_bytes                     |
-| C1 unlabelled fields absent                                                                                       | 1    | test_what_cord_does_not_label_is_not_looked_for_and_never_absent          |
-| C2 CORD's dev to dev                                                                                              | 1    | test_cord_keeps_its_official_splits                                       |
-| C3 contradictions repaired                                                                                        | 1    | test_labels_that_contradict_each_other_are_refused_by_kind                |
-| C4 a lone surrogate let through                                                                                   | 1    | test_markup_a_lone_surrogate_fifty_digits_and_a_negative_price            |
-| C5 two receipts with one hash both taken                                                                          | 1    | test_two_receipts_with_one_hash_are_taken_once                            |
-| C6 an empty menu read as no rows                                                                                  | 1    | test_an_empty_menu_and_a_line_without_a_price                             |
-| A1 FATURA's captions kept                                                                                         | 1    | test_fatura_regions_become_fields_with_their_captions_stripped            |
-| A2 a test template moved to dev                                                                                   | 1    | test_no_test_template_of_fatura_stands_in_dev_or_calibration              |
-| A3 two regions for one field taken                                                                                | 1    | test_two_regions_for_one_field_are_refused                                |
-| A4 a classless part not counted as zero                                                                           | 1    | `core/src/rules.test.ts`                                                  |
-| A5 the same, seen from the importer                                                                               | 1    | test_a_fatura_sum_that_does_not_add_up_is_flagged                         |
-| G1 the commit message not read                                                                                    | 1    | test_a_cord_line_planted_in_the_commit_message_is_refused                 |
-| G2 two-word lines hashed                                                                                          | 1    | test_short_and_common_phrases_do_not_trip_the_gate                        |
-| G3 case kept                                                                                                      | 1    | test_a_cord_line_planted_in_a_tracked_file_is_refused[README.md]          |
-| M1 content in the manifest                                                                                        | 1    | test_the_manifest_holds_addresses_sizes_and_hashes_only                   |
-| P1 an image renamed to .txt                                                                                       | 1    | test_refuses_a_file_outside_the_signed_off_list[a                         |
-| R1 the manifest compared on the Parquet file's size instead of the fetched file's (the bug the real resume found) | 1    | test_cord_comes_out_of_one_parquet_column_resumes_and_checks_the_manifest |
+| Planted fault                                                                                                     | Exit | Red                                                                               |
+| ----------------------------------------------------------------------------------------------------------------- | ---- | --------------------------------------------------------------------------------- |
+| W1 a redirect to any host                                                                                         | 1    | test_a_redirect_to_another_host_is_refused                                        |
+| W2 no check of the type                                                                                           | 1    | test_a_host_that_answers_with_a_page_of_html_is_refused                           |
+| W3 a broken-off body taken                                                                                        | 1    | test_half_a_file_is_refused                                                       |
+| W4 any range taken                                                                                                | 1    | test_a_part_of_another_file_is_refused                                            |
+| W5 Retry-After ignored                                                                                            | 1    | test_too_many_requests_waits_as_told_then_takes_the_answer                        |
+| W6 a 429 that never ends taken as empty                                                                           | 1    | test_too_many_requests_without_end_is_refused                                     |
+| F1 another revision of CORD taken                                                                                 | 1    | test_another_revision_of_cord_is_refused                                          |
+| F2 a path outside the archive taken                                                                               | 1    | test_a_path_in_the_archive_that_points_outside_is_refused                         |
+| F3 the manifest not compared                                                                                      | 1    | test_a_manifest_changed_by_one_digit_is_refused                                   |
+| F4 no resume                                                                                                      | 1    | test_fatura_comes_out_of_its_archive_by_ranges_and_resumes                        |
+| Q1 a Snappy copy one byte off                                                                                     | 1    | test_snappy_and_the_hybrid_levels_unpack_as_their_formats_say                     |
+| Q2 missing values not read                                                                                        | 1    | test_the_parquet_reader_takes_one_column_by_its_bytes                             |
+| C1 unlabelled fields absent                                                                                       | 1    | test_what_cord_does_not_label_is_not_looked_for_and_never_absent                  |
+| C2 CORD's dev to dev                                                                                              | 1    | test_cord_keeps_its_official_splits                                               |
+| C3 contradictions repaired                                                                                        | 1    | test_labels_that_contradict_each_other_are_refused_by_kind                        |
+| C4 a lone surrogate let through                                                                                   | 1    | test_markup_a_lone_surrogate_fifty_digits_and_a_negative_price                    |
+| C5 two receipts with one hash both taken                                                                          | 1    | test_two_receipts_with_one_hash_are_taken_once                                    |
+| C6 an empty menu read as no rows                                                                                  | 1    | test_an_empty_menu_and_a_line_without_a_price                                     |
+| A1 FATURA's captions kept                                                                                         | 1    | test_fatura_regions_become_fields_with_their_captions_stripped                    |
+| A2 a test template moved to dev                                                                                   | 1    | test_no_test_template_of_fatura_stands_in_dev_or_calibration                      |
+| A3 two regions for one field taken                                                                                | 1    | test_two_regions_for_one_field_are_refused                                        |
+| A4 a classless part not counted as zero                                                                           | 1    | `core/src/rules.test.ts`                                                          |
+| A5 the same, seen from the importer                                                                               | 1    | test_a_fatura_sum_that_does_not_add_up_is_flagged                                 |
+| G1 the commit message not read                                                                                    | 1    | test_a_cord_line_planted_in_the_commit_message_is_refused                         |
+| G2 two-word lines hashed                                                                                          | 1    | test_short_and_common_phrases_do_not_trip_the_gate                                |
+| G3 case kept                                                                                                      | 1    | test_a_cord_line_planted_in_a_tracked_file_is_refused[README.md]                  |
+| M1 content in the manifest                                                                                        | 1    | test_the_manifest_holds_addresses_sizes_and_hashes_only                           |
+| P1 an image renamed to .txt                                                                                       | 1    | test_refuses_a_file_outside_the_signed_off_list[a                                 |
+| R1 the manifest compared on the Parquet file's size instead of the fetched file's (the bug the real resume found) | 1    | test_cord_comes_out_of_one_parquet_column_resumes_and_checks_the_manifest         |
+| B1 the code before round one: one caption for all 200 instances                                                   | 1    | test_each_instance_loses_its_own_caption_and_keeps_its_number_whole               |
+| S1 the code before round one: `sub_total.etc` without a field                                                     | 1    | test_a_rounding_line_becomes_rounding_with_the_sign_the_total_needs               |
+| S1 the same                                                                                                       | 1    | test_a_line_that_closes_the_sum_under_another_key_leaves_rounding_unlabelled      |
+| S2 the code before round one: every chunk decoded before its hash                                                 | 1    | test_a_changed_byte_is_refused_by_its_hash_before_anything_is_decoded, both cases |
+| N3 an unknown codec read as plain                                                                                 | 1    | test_an_unknown_codec_and_a_short_chunk_are_refused                               |
+| N3 a chunk's row count left unchecked                                                                             | 1    | test_an_unknown_codec_and_a_short_chunk_are_refused                               |
 
 ## The attacks
 
@@ -203,6 +213,50 @@ In a commit of its own:
 - `docs/generator.md` names four limits and loses a sentence that called all six hidden lines visible, and a repeated one.
 
 The generator's tests pass, and no sample changed.
+
+## Round one
+
+The review of 27 December 2026 found one Blocker, two Should-fix and eight Notes. Each finding was reproduced here before it was fixed.
+
+- **B1, fixed.** Before: all 8,200 read FATURA numbers began with "INVOICE" (5,432) or "Invoice" (2,768), in all 41 templates with a number read, because every template prints three captions with no colon and their shared prefix is empty. After: 0 of 8,200. The count of the first and the last word of every field, below, was looked at template by template: after the fix every first and last word of a field other than a name or an address holds a digit or is `$`, `EUR`, `USD` or `(-)`.
+- **S1, fixed.** Of CORD's 127 `sub_total.etc` lines, 42 have a caption that reads as a rounding, 32 of which close the sum; 4 close it under another caption; 1 has no caption. Now 34 receipts read a rounding (32 with a value, 2 flagged `value-invalid`), 2 have `rounding` not-looked-for, 950 have it absent, and 2 receipts that label a rounding twice with different amounts are refused by kind. `total-arithmetic` went from 26 to 16: 8 flags went on receipts that now read their rounding (7 whose sum now holds, 1 whose rounding reads as no amount, so the rule stands aside), and 2 went with the two receipts now refused; none came.
+- **S2, fixed.** On a fetch with a manifest, each file's footer and each column chunk are compared with the manifest's size and hash before the Thrift reader or the decoder sees them; the manifest gains each footer's length and hash. A test changes one byte of a chunk, and one of a footer, and shows that the decoder was never called. The six label files were fetched again and came out byte for byte as before; the manifest changed only by the six footers.
+- **N3, fixed.** A test holds the refusal of an unknown codec and of a chunk with fewer rows than its metadata says; the euro sign is gone, since no FATURA file holds one.
+- **N1 to N8, words.** N1 and N2 are under "Limits"; N4, N5, N6 and N8 above; N7 in `docs/data/licences.md`, which now says the classes were removed from the labels while the photographs still show them, and names all seven authors as the citation gives them.
+
+What moved when both sources were imported again; every other count of every field and cell is unchanged:
+
+| Source | Field or cell              | Before                                  | After                                                     |
+| ------ | -------------------------- | --------------------------------------- | --------------------------------------------------------- |
+| CORD   | documents                  | 988 (calibration 100, dev 789, test 99) | 986 (calibration 100, dev 787, test 99)                   |
+| CORD   | `rounding`                 | absent 988                              | read 32, read and invalid 2, not-looked-for 2, absent 950 |
+| CORD   | every other field and cell | as before                               | less the two refused receipts' fields and their 8 rows    |
+| FATURA | `number`                   | read 8,200, caption kept on all         | read 8,200, caption kept on none                          |
+| FATURA | every other field          | unchanged                               | unchanged                                                 |
+
+The first and last words of each FATURA field after the fix, with digits as `9` and letters as `a` where a word holds a digit:
+
+| Field             | First words                                                                                     | Last words                               |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `number`          | before: INVOICE 5,432, Invoice 2,768; after: a/9-9/9 2,097, 9a9a9a-9 2,045, 9-9 2,030, a9 2,028 | the same four shapes                     |
+| `issueDate`       | 9-a-9 9,200                                                                                     | 9-a-9 9,200                              |
+| `dueDate`         | 9-a-9 5,598                                                                                     | 9-a-9 5,598                              |
+| `poNumber`        | 9 1,400                                                                                         | 9 1,400                                  |
+| `subtotal`        | 9.9 6,197                                                                                       | `$` 2,082, USD 2,062, EUR 2,053          |
+| `discount`        | (-) 2,400                                                                                       | 9.9 2,400                                |
+| `tax`             | 9.9 4,400                                                                                       | EUR 1,227, USD 1,202, `$` 1,171, 9.9 800 |
+| `total`           | 9.9 7,400                                                                                       | `$` 2,488, EUR 2,476, USD 2,436          |
+| `amountDue`       | 9.9 799                                                                                         | EUR 269, USD 266, `$` 264                |
+| `supplierTaxId`   | six shapes of letters and digits, 200 to 400 each                                               | the same                                 |
+| `buyerTaxId`      | 9a9a9, 200; a9a9 200; a@a9a9 200                                                                | the same                                 |
+| `supplierName`    | the firms' first words                                                                          | LLC 600, Group 400, and family names     |
+| `supplierAddress` | 9 7,600                                                                                         | US 7,600                                 |
+| `buyerName`       | given names                                                                                     | family names                             |
+
+## Limits
+
+- **The decoders and the client trust sizes (entry 17).** The review fed them hostile bytes: a bit-packed run with a huge group count hangs, an RLE run with a huge count raises `MemoryError`, a gzip bomb of 300 MB is inflated in full, a footer length of 4,294,967,295 is returned unchecked, short Thrift values and deep nesting raise `struct.error` and `RecursionError`, and a negative zip span raises `KeyError`; none of them is `Refused`. The client reads a whole body before it checks its length and range (a ranged request answered with 200 MB was read in full before it was refused) and has no cap when `Content-Length` is missing. Since round one such bytes reach the decoders only on a first fetch, when the manifest holds no hash yet; every later fetch compares the hash first. Entry 17 caps a run at its count, inflates with `max_length`, and turns `struct.error` and deep recursion into `Refused` (N1).
+- **The CORD gate** reaches what "The gate" above says, and no further (N2).
 
 ## The gates
 

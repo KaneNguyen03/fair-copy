@@ -87,10 +87,13 @@ def draft(
     found: dict[str, Read],
     rows: list[dict[str, Read]] | None,
     merged: bool = False,
+    also_unlabelled: frozenset[str] = frozenset(),
 ) -> dict[str, object]:
     unlabelled = REFERENCE["notLookedFor"][source]
-    fields_unlabelled = set(unlabelled["fields"]) | (
-        set(unlabelled["merged"]) if merged else set()
+    fields_unlabelled = (
+        set(unlabelled["fields"])
+        | (set(unlabelled["merged"]) if merged else set())
+        | also_unlabelled
     )
     line_unlabelled = set(unlabelled["line"])
     locale, country, currency = language

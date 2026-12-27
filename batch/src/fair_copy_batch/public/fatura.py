@@ -58,8 +58,10 @@ TAX_LINE = re.compile(r"GST\(\d+%\)")
 NAMES = {"supplierName", "buyerName"}
 ADDRESSES = {"supplierAddress"}
 CURRENCY_WORD = re.compile(r"\b(EUR|USD|GBP|IDR|VND)\b")
-CURRENCY_SIGN = {"$": "USD", "€": "EUR", "£": "GBP"}
+CURRENCY_SIGN = {"$": "USD", "£": "GBP"}
 MONEY = {"subtotal", "discount", "tax", "total", "amountDue"}
+IDENTIFIERS = {"number", "poNumber"}
+CAPTION_WORDS = {"", "invoice", "bill", "number", "no", "nr", "id", "ref"}
 
 
 def template_split() -> dict[str, list[int]]:
@@ -104,10 +106,19 @@ def value_text(name: str, text: str, caption: str) -> str:
         return lines[0] if name in NAMES else " ".join(lines)
     after = text.rsplit(":", 1)[1] if ":" in text else ""
     if any(char.isdigit() for char in after):
-        return after.strip()
-    if caption and text.startswith(caption):
-        return text[len(caption) :].strip()
-    return text.removeprefix("GSTIN").strip()
+        found = after.strip()
+    elif caption and text.startswith(caption):
+        found = text[len(caption) :].strip()
+    else:
+        found = text.removeprefix("GSTIN").strip()
+    return without_caption_words(found) if name in IDENTIFIERS else found
+
+
+def without_caption_words(text: str) -> str:
+    words = text.split()
+    while len(words) > 1 and words[0].casefold().strip(".:#") in CAPTION_WORDS:
+        words.pop(0)
+    return " ".join(words)
 
 
 def region_box(region: dict[str, object]) -> Box:
