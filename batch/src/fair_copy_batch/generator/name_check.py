@@ -123,7 +123,18 @@ VN_STREETS_KEPT = (
     "Hũ Muối",
     "Vải Thô",
     "Dây Mơ",
+    "Mái Chèo",
+    "Gùi Mây",
+    "Liếp Tre",
+    "Then Cài",
+    "Vó Bè",
+    "Chum Sành",
+    "Nơm Tre",
+    "Gáo Dừa",
+    "Mõ Gỗ",
 )
+
+VN_STREETS_REJECTED = ("Rơm Vàng",)
 
 VN_WARDS_KEPT = (
     "Nghè Sen",
@@ -135,9 +146,20 @@ VN_WARDS_KEPT = (
     "Bến Thừng",
     "Lũng Ngà",
     "Gò Ấu",
+    "Cầu Mạ",
+    "Bàu Nứa",
+    "Bến Rạ",
+    "Cồn Rơm",
+    "Vạn Nứa",
+    "Nghè Mây",
+    "Bãi Rạ",
+    "Gò Sậy",
+    "Truông Nứa",
 )
 
-VN_WARDS_REJECTED = ("Rạch Sậy",)
+VN_WARDS_REJECTED = ("Rạch Sậy", "Gò Mía", "Đầm Lác", "Lũng Sậy")
+
+VN_PLACES_KEPT = ("Mỏ Rơm", "Đồi Lác", "Gành Rạ")
 
 VN_TAX_CODES_NOT_FOUND = (
     "0176304499",

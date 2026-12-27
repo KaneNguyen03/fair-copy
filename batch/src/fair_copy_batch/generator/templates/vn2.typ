@@ -40,7 +40,7 @@
     #v(1.5mm)
     #mark("issueDate", data.meta.date)
     #v(1mm)
-    #text(size: 7.6pt)[Mã CQT: #data.meta.authority]
+    #text(size: 7.6pt)[Mã CQT: #data.meta.authority \ Tra cứu tại: #data.lookup.site - Mã nhận hóa đơn: #data.lookup.code]
   ],
   block(
     stroke: frame,
@@ -88,12 +88,12 @@
 #v(3mm)
 
 #table(
-  columns: (10mm, 1fr, 14mm, 18mm, 24mm, 30mm),
+  columns: (10mm, 1fr, 13mm, 16mm, 22mm, 14mm, 27mm),
   stroke: thin,
   inset: (x: 1.8mm, y: 1.7mm),
   fill: (x, y) => if y == 0 { tint },
-  align: (x, y) => if y == 0 { center + horizon } else if x == 0 or x == 2 { center } else if x == 1 { left } else { right },
-  table.header(..([STT], [Tên hàng hóa, dịch vụ], [ĐVT], [Số lượng], [Đơn giá], [Thành tiền]).map(caption)),
+  align: (x, y) => if y == 0 { center + horizon } else if x == 0 or x == 2 or x == 5 { center } else if x == 1 { left } else { right },
+  table.header(..([STT], [Tên hàng hóa, dịch vụ], [ĐVT], [Số lượng], [Đơn giá], [Thuế suất], [Thành tiền]).map(caption)),
   ..data.lines.enumerate().map(((index, row)) => {
     let key(name) = "row-" + str(index) + "-" + name
     (
@@ -102,31 +102,15 @@
       row.unit,
       mark(key("quantity"), row.quantity),
       mark(key("unitPrice"), row.unitPrice),
+      mark(key("taxRate"), row.rate),
       mark(key("amount"), row.amount),
     )
   }).flatten(),
-)
-
-#v(-0.5pt)
-
-#block(
-  stroke: frame,
-  inset: 2.6mm,
-  width: 100%,
-  [
-    #grid(
-      columns: (1fr, 34mm),
-      column-gutter: 3mm,
-      row-gutter: 1.8mm,
-      [Cộng tiền hàng hóa, dịch vụ:], align(right, mark("subtotal", data.totals.subtotal)),
-      [Thuế suất thuế GTGT: #mark("taxRate", data.totals.rate) #h(1fr) Tiền thuế GTGT:], align(right, mark("tax", data.totals.tax)),
-      caption[Tổng cộng tiền thanh toán:], align(right, caption(mark("total", data.totals.total))),
-    )
-    #v(1mm)
-    #line(length: 100%, stroke: thin)
-    #v(0.6mm)
-    Số tiền bằng chữ: #text(style: "italic", data.totals.words)
-  ],
+  table.hline(stroke: frame),
+  table.cell(colspan: 6, align(right)[Cộng tiền hàng hóa, dịch vụ:]), mark("subtotal", data.totals.subtotal),
+  table.cell(colspan: 6, align(right)[Tiền thuế GTGT:]), mark("tax", data.totals.tax),
+  table.cell(colspan: 6, align(right, caption[Tổng cộng tiền thanh toán:])), caption(mark("total", data.totals.total)),
+  table.cell(colspan: 7, align(left)[Số tiền bằng chữ: #data.totals.words]),
 )
 
 #v(7mm)
@@ -135,11 +119,11 @@
   columns: (1fr, 1fr),
   align(center)[
     #caption[NGƯỜI MUA HÀNG] \
-    #text(size: 7.6pt, style: "italic")[(Ký, ghi rõ họ tên)]
+    #text(size: 7.6pt)[(Ký, ghi rõ họ tên)]
   ],
   align(center)[
     #caption[NGƯỜI BÁN HÀNG] \
-    #text(size: 7.6pt, style: "italic")[(Ký, đóng dấu, ghi rõ họ tên)]
+    #text(size: 7.6pt)[(Ký, đóng dấu, ghi rõ họ tên)]
     #v(2mm)
     #block(
       stroke: (paint: ink-red, thickness: 0.8pt, dash: "dashed"),

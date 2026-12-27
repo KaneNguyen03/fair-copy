@@ -206,7 +206,7 @@
 } else {
   totals-section
   if hidden-at("foot") {
-    place(bottom + left, dy: -6mm, block(width: 100%, markblock("hidden", text(size: 8pt, fill: muted, hidden.text))))
+    place(bottom + left, dy: -6mm, block(width: 100%, text(size: 8pt, fill: muted, markblock("hidden", hidden.text))))
   }
   place(bottom + center, thanks)
 }

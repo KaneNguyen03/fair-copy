@@ -52,9 +52,9 @@
 #align(center)[
   #text(size: 15pt, weight: "bold", fill: accent)[HOÁ ĐƠN GIÁ TRỊ GIA TĂNG]
   #v(0.5mm)
-  #text(size: 8pt, style: "italic", fill: muted)[(Bản thể hiện của hoá đơn điện tử)]
+  #text(size: 8pt, fill: muted)[(Bản thể hiện của hoá đơn điện tử)]
   #v(1mm)
-  #text(style: "italic", mark("issueDate", data.meta.date))
+  #text(mark("issueDate", data.meta.date))
   #v(0.5mm)
   #label[Mã của cơ quan thuế:] #data.meta.authority
 ]
@@ -80,9 +80,9 @@
 #v(3mm)
 
 #let columns = if data.rateColumn {
-  (9mm, 1fr, 15mm, 17mm, 21mm, 13mm, 25mm)
+  (9mm, 1fr, 19mm, 17mm, 21mm, 13mm, 25mm)
 } else {
-  (9mm, 1fr, 16mm, 18mm, 23mm, 27mm)
+  (9mm, 1fr, 20mm, 18mm, 23mm, 27mm)
 }
 #let header = if data.rateColumn {
   ([STT], [Tên hàng hoá, dịch vụ], [Đơn vị tính], [Số lượng], [Đơn giá], [Thuế suất], [Thành tiền])
@@ -97,7 +97,7 @@
   align: (x, y) => if y < 2 { center + horizon } else if x == 0 or x == 2 { center } else if x == 1 { left } else { right },
   table.header(
     ..header.map(cell => text(weight: "bold", cell)),
-    ..data.numbering.map(cell => text(size: 7.5pt, style: "italic", fill: muted, cell)),
+    ..data.numbering.map(cell => text(size: 7.5pt, fill: muted, cell)),
   ),
   ..data.lines.enumerate().map(((index, row)) => {
     let key(name) = "row-" + str(index) + "-" + name
@@ -126,14 +126,14 @@
 
 #if data.totals.rates != none {
   grid(
-    columns: (1fr, 112mm),
+    columns: (1fr, 140mm),
     [],
     table(
       columns: (18mm, 1fr, 1fr, 1fr),
       stroke: faint,
       inset: (x: 1.6mm, y: 1.2mm),
       align: (x, y) => if x == 0 { center } else { right },
-      table.header(..([Thuế suất], [Thành tiền trước thuế], [Tiền thuế GTGT], [Cộng tiền thanh toán]).map(cell => text(size: 8pt, weight: "bold", cell))),
+      table.header(..([Thuế suất], [Thành tiền trước thuế], [Tiền thuế GTGT], [Cộng tiền thanh toán]).map(cell => align(center, text(size: 8pt, weight: "bold", cell)))),
       ..data.totals.rates.map(r => (r.rate, r.net, r.tax, r.gross)).flatten(),
     ),
   )
@@ -154,11 +154,11 @@
 )
 
 #v(1.5mm)
-#label[Số tiền viết bằng chữ:] #text(style: "italic", weight: "bold", data.totals.words)
+#label[Số tiền viết bằng chữ:] #text(weight: "bold", data.totals.words)
 
 #if hidden-at("tiny") {
   v(1mm)
-  markblock("hidden", text(size: 3.6pt, fill: muted, hidden.text))
+  text(size: 3.6pt, fill: muted, markblock("hidden", hidden.text))
 }
 
 #v(6mm)
@@ -167,11 +167,11 @@
   columns: (1fr, 1fr),
   align(center)[
     #text(weight: "bold")[Người mua hàng] \
-    #text(size: 8pt, style: "italic", fill: muted)[(Ký, ghi rõ họ tên)]
+    #text(size: 8pt, fill: muted)[(Ký, ghi rõ họ tên)]
   ],
   align(center)[
     #text(weight: "bold")[Người bán hàng] \
-    #text(size: 8pt, style: "italic", fill: muted)[(Ký, ghi rõ họ tên)]
+    #text(size: 8pt, fill: muted)[(Ký, ghi rõ họ tên)]
     #v(2mm)
     #block(
       stroke: 0.8pt + rgb("#2e7d32"),
@@ -186,7 +186,7 @@
 )
 
 #if hidden-at("pale") {
-  place(bottom + left, dy: -6mm, block(width: 100%, markblock("hidden", text(size: 7pt, fill: rgb("#d9d9d9"), hidden.text))))
+  place(bottom + left, dy: -12mm, block(width: 100%, text(size: 7pt, fill: rgb("#d9d9d9"), markblock("hidden", hidden.text))))
 }
 
-#place(bottom + center, text(size: 7.5pt, style: "italic", fill: muted)[(Cần kiểm tra, đối chiếu khi lập, giao, nhận hoá đơn)])
+#place(bottom + center, align(center, text(size: 7.5pt, fill: muted)[Tra cứu hoá đơn tại: #data.lookup.site #h(6mm) Mã tra cứu: #data.lookup.code \ (Cần kiểm tra, đối chiếu khi lập, giao, nhận hoá đơn)]))

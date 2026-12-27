@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from fractions import Fraction
 
 from fair_copy_batch.generator.draw import FIRST_ISSUE, ISSUE_DAYS, half_up
-from fair_copy_batch.generator.pools import ACCENTS
+from fair_copy_batch.generator.pools import ACCENTS, SPLITS
 from fair_copy_batch.generator.vn_pools import (
     LAYOUT_ONE_BUYERS,
     LAYOUT_ONE_SELLERS,
@@ -22,6 +22,9 @@ LAYOUT_ONE_FONTS = ("Liberation Sans", "Liberation Serif")
 LAYOUT_TWO_FONT = "DejaVu Sans"
 LAYOUT_TWO_INK = "#8c1d18"
 PAYMENTS = ("TM/CK", "CK")
+LOOKUP_SITES = {1: "tracuu.example.com", 2: "hoadon.example.com/tra-cuu"}
+LOOKUP_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+SPLIT_OF = {name: split for split, names in SPLITS for name in names}
 PARTIES = {
     1: (LAYOUT_ONE_SELLERS, LAYOUT_ONE_BUYERS),
     2: (LAYOUT_TWO_SELLERS, LAYOUT_TWO_BUYERS),
@@ -123,7 +126,12 @@ class VnInvoice:
     payment: str
     lines: tuple[VnLine, ...]
     authority: str
-    serial: str
+    lookup: str
+
+    @property
+    def serial(self) -> str:
+        certificate = random.Random(f"certificate-{self.seller.tax_code}")
+        return f"MAU-{certificate.getrandbits(48):012X}"
 
     @property
     def subtotal(self) -> int:
@@ -164,15 +172,22 @@ def draw_vn(seed: int, layout: int) -> VnInvoice:
     rng = random.Random(f"vn{layout}-{seed}")
     sellers, buyers = PARTIES[layout]
     seller_index = rng.randrange(len(sellers))
-    buyer_index = rng.randrange(len(buyers))
     seller = sellers[seller_index]
+    buyer_index = rng.choice(
+        [
+            index
+            for index, buyer in enumerate(buyers)
+            if SPLIT_OF[buyer.name] == SPLIT_OF[seller.name]
+        ]
+    )
     issue = FIRST_ISSUE + timedelta(days=rng.randrange(ISSUE_DAYS))
     count = min(len(seller.wares), 1 + int(rng.random() ** 1.7 * MOST_LINES))
     wares = rng.sample(seller.wares, count)
     lines = tuple(draw_ware(rng, ware) for ware in wares)
     number = rng.randint(1, LAST_NUMBER)
     authority = "MAU-" + "-".join(f"{rng.getrandbits(32):08X}" for _ in range(3))
-    serial = f"MAU-{rng.getrandbits(48):012X}"
+    payment = rng.choice(PAYMENTS)
+    lookup = "MAU-" + "".join(rng.choice(LOOKUP_LETTERS) for _ in range(8))
     return VnInvoice(
         seed=seed,
         layout=layout,
@@ -182,10 +197,10 @@ def draw_vn(seed: int, layout: int) -> VnInvoice:
         buyer_index=buyer_index,
         number=number,
         issue=issue,
-        payment=rng.choice(PAYMENTS),
+        payment=payment,
         lines=lines,
         authority=authority,
-        serial=serial,
+        lookup=lookup,
     )
 
 
@@ -199,6 +214,7 @@ def printed_vn(invoice: VnInvoice) -> dict[str, object]:
     one = invoice.layout == 1
     house = HOUSES[invoice.layout]
     two_rates = len(invoice.rates) > 1
+    line_rates = two_rates or not one
     issue = invoice.issue
     return {
         "paper": f"vn{invoice.layout}",
@@ -232,7 +248,8 @@ def printed_vn(invoice: VnInvoice) -> dict[str, object]:
             "payment": invoice.payment,
             "authority": invoice.authority,
         },
-        "rateColumn": two_rates,
+        "lookup": {"site": LOOKUP_SITES[invoice.layout], "code": invoice.lookup},
+        "rateColumn": line_rates,
         "numbering": None if not one else numbering(two_rates),
         "lines": [
             {
@@ -241,14 +258,14 @@ def printed_vn(invoice: VnInvoice) -> dict[str, object]:
                 "unit": line.unit,
                 "quantity": vn_quantity(line.quantity_milli),
                 "unitPrice": dong(line.price),
-                "rate": f"{line.rate}%" if two_rates else None,
+                "rate": f"{line.rate}%" if line_rates else None,
                 "amount": dong(line.amount),
             }
             for index, line in enumerate(invoice.lines, start=1)
         ],
         "totals": {
             "subtotal": dong(invoice.subtotal),
-            "rate": None if two_rates else f"{invoice.rates[0][0]}%",
+            "rate": None if line_rates else f"{invoice.rates[0][0]}%",
             "rates": [
                 {
                     "rate": f"{rate}%",

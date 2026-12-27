@@ -74,7 +74,7 @@ CATERING = (
         ANY_DAY,
     ),
     Ware(
-        "Suất ăn bồi dưỡng ca độc hại",
+        "Suất bồi dưỡng độc hại",
         "suất",
         15000,
         25000,
@@ -111,7 +111,7 @@ CATERING = (
     ),
     Ware(
         "Cà phê pha phin giữa ca",
-        "ly",
+        "cốc",
         12000,
         18000,
         REDUCED,
@@ -131,7 +131,7 @@ CATERING = (
         ANY_DAY,
     ),
     Ware(
-        "Tiệc liên hoan cuối tháng, trọn gói",
+        "Tiệc liên hoan công ty, trọn gói",
         "bàn",
         1800000,
         3200000,
@@ -262,7 +262,8 @@ CLEANING = (
 
 FREIGHT = (
     Ware(
-        "Cước vận chuyển xe tải 1,25 tấn nội thành",
+        "Cước vận chuyển xe tải 1,25 tấn nội thành,"
+        " tuyến Mỏ Rơm - Đồi Lác, BKS 42C-318.27",
         "chuyến",
         650000,
         1100000,
@@ -271,7 +272,8 @@ FREIGHT = (
         ANY_DAY,
     ),
     Ware(
-        "Cước vận chuyển xe tải 5 tấn liên tỉnh",
+        "Cước vận chuyển xe tải 5 tấn liên tỉnh,"
+        " tuyến Mỏ Rơm - Gành Rạ, BKS 42C-507.64",
         "chuyến",
         4500000,
         8500000,
@@ -280,7 +282,8 @@ FREIGHT = (
         ANY_DAY,
     ),
     Ware(
-        "Cước vận chuyển container 40 feet từ cảng về kho",
+        "Cước vận chuyển container 40 feet,"
+        " tuyến cảng Gành Rạ - kho Mỏ Rơm, BKS 42C-266.09",
         "chuyến",
         3200000,
         5500000,
@@ -289,7 +292,7 @@ FREIGHT = (
         ANY_DAY,
     ),
     Ware(
-        "Cước vận chuyển hàng lạnh xe 2,5 tấn",
+        "Cước vận chuyển hàng lạnh xe 2,5 tấn, tuyến Đồi Lác - Gành Rạ, BKS 42C-731.52",
         "chuyến",
         1400000,
         2400000,
@@ -317,7 +320,7 @@ FREIGHT = (
     ),
     Ware(
         "Phí lưu kho theo pallet",
-        "pallet",
+        "pallet/tháng",
         180000,
         260000,
         REDUCED,
@@ -325,7 +328,7 @@ FREIGHT = (
         ONCE,
     ),
     Ware(
-        "Phí chờ xe quá giờ", "giờ", 120000, 200000, REDUCED, span(1000, 8000), ANY_DAY
+        "Phí xe chờ quá giờ", "giờ", 120000, 200000, REDUCED, span(1000, 8000), ANY_DAY
     ),
     Ware(
         "Đóng gói hàng hoá bằng màng co",
@@ -467,7 +470,7 @@ OFFICE_EQUIPMENT = (
         ANY_DAY,
     ),
     Ware(
-        "Giấy in A4 định lượng 70 (thùng 5 ram)",
+        "Giấy in A4 70 gsm (thùng 5 ram)",
         "thùng",
         320000,
         420000,
@@ -701,7 +704,7 @@ FURNITURE = (
         ANY_DAY,
     ),
     Ware(
-        "Phí vận chuyển và lắp đặt",
+        "Phí vận chuyển",
         "chuyến",
         300000,
         900000,
@@ -817,7 +820,7 @@ PRINTING = (
         ANY_DAY,
     ),
     Ware(
-        "In tờ rơi A5 giấy couche 150",
+        "In tờ rơi A5 giấy couche 150 gsm",
         "tờ",
         650,
         1500,
@@ -1018,14 +1021,15 @@ UNIFORMS = (
 )
 
 HANOI = "Thành phố Hà Nội"
-BAC_NINH = "Tỉnh Bắc Ninh"
 HO_CHI_MINH = "Thành phố Hồ Chí Minh"
-NGHE_AN = "Tỉnh Nghệ An"
-DA_NANG = "Thành phố Đà Nẵng"
-CAN_THO = "Thành phố Cần Thơ"
-HAI_PHONG = "Thành phố Hải Phòng"
-KHANH_HOA = "Tỉnh Khánh Hòa"
-LAM_DONG = "Tỉnh Lâm Đồng"
+HUNG_YEN = "Tỉnh Hưng Yên"
+BAC_NINH = "Tỉnh Bắc Ninh"
+NINH_BINH = "Tỉnh Ninh Bình"
+THAI_NGUYEN = "Tỉnh Thái Nguyên"
+THANH_HOA = "Tỉnh Thanh Hóa"
+DONG_NAI = "Tỉnh Đồng Nai"
+TAY_NINH = "Tỉnh Tây Ninh"
+DAK_LAK = "Tỉnh Đắk Lắk"
 
 LAYOUT_ONE_SELLERS = (
     Firm(
@@ -1045,8 +1049,8 @@ LAYOUT_ONE_SELLERS = (
         "7",
         "Mạ Non",
         "Gò Lụa",
-        BAC_NINH,
-        "0699942030",
+        HANOI,
+        "0167220193",
         "LD",
         CLEANING,
     ),
@@ -1056,8 +1060,8 @@ LAYOUT_ONE_SELLERS = (
         "214",
         "Bờ Lau",
         "Bãi Trầm",
-        HO_CHI_MINH,
-        "0981024827",
+        NINH_BINH,
+        "0699942030",
         "TV",
         FREIGHT,
     ),
@@ -1067,8 +1071,8 @@ LAYOUT_ONE_SELLERS = (
         "56",
         "Gác Chuông",
         "Đầm Bấc",
-        NGHE_AN,
-        "0167220193",
+        DAK_LAK,
+        "4469989271",
         "VC",
         OFFICE_EQUIPMENT,
     ),
@@ -1078,8 +1082,8 @@ LAYOUT_ONE_SELLERS = (
         "9",
         "Liềm Bạc",
         "Vạn Lục",
-        DA_NANG,
-        "4639238733",
+        BAC_NINH,
+        "2345053535",
         "QD",
         PROVISIONS,
     ),
@@ -1089,8 +1093,8 @@ LAYOUT_ONE_SELLERS = (
         "63",
         "Nong Tằm",
         "Cồn Vạc",
-        CAN_THO,
-        "2811573830",
+        HO_CHI_MINH,
+        "3799958135",
         "BK",
         FURNITURE,
     ),
@@ -1101,55 +1105,55 @@ LAYOUT_ONE_BUYERS = (
         "Công ty TNHH May mặc Vân Ổ",
         "Vân Ổ",
         "52",
-        "Tơ Hạc",
-        "Nghè Sen",
-        HANOI,
-        "0396503524",
+        "Mái Chèo",
+        "Cầu Mạ",
+        HUNG_YEN,
+        "0981024827",
     ),
     Firm(
         "Công ty Cổ phần Dược phẩm Cúc Ngàn",
         "Cúc Ngàn",
         "140",
-        "Mạ Non",
-        "Gò Lụa",
-        BAC_NINH,
-        "0184742175",
+        "Gùi Mây",
+        "Bàu Nứa",
+        HANOI,
+        "0564115357",
     ),
     Firm(
         "Công ty Cổ phần Chế biến Gỗ Lục Dã",
         "Lục Dã",
         "77",
-        "Bờ Lau",
-        "Bãi Trầm",
-        HO_CHI_MINH,
-        "4469989271",
+        "Liếp Tre",
+        "Bến Rạ",
+        NINH_BINH,
+        "0627042584",
     ),
     Firm(
         "Công ty TNHH Cơ khí Chu Lạp",
         "Chu Lạp",
         "11",
-        "Gác Chuông",
-        "Đầm Bấc",
-        NGHE_AN,
-        "0627042584",
+        "Then Cài",
+        "Cồn Rơm",
+        THAI_NGUYEN,
+        "4639238733",
     ),
     Firm(
         "Công ty TNHH Giáo dục Đình Sương",
         "Đình Sương",
         "120",
-        "Liềm Bạc",
-        "Vạn Lục",
-        DA_NANG,
-        "0129065902",
+        "Vó Bè",
+        "Vạn Nứa",
+        HANOI,
+        "0184742175",
     ),
     Firm(
         "Công ty TNHH Kiến trúc Phong Ỷ",
         "Phong Ỷ",
         "28",
-        "Nong Tằm",
-        "Cồn Vạc",
-        CAN_THO,
-        "3629211508",
+        "Chum Sành",
+        "Nghè Mây",
+        HANOI,
+        "0129065902",
     ),
 )
 
@@ -1160,8 +1164,8 @@ LAYOUT_TWO_SELLERS = (
         "31",
         "Hũ Muối",
         "Bến Thừng",
-        HAI_PHONG,
-        "3945225851",
+        DONG_NAI,
+        "3629211508",
         "LV",
         SECURITY,
     ),
@@ -1171,8 +1175,8 @@ LAYOUT_TWO_SELLERS = (
         "102",
         "Vải Thô",
         "Lũng Ngà",
-        KHANH_HOA,
-        "0564115357",
+        THANH_HOA,
+        "2811573830",
         "PD",
         PRINTING,
     ),
@@ -1182,8 +1186,8 @@ LAYOUT_TWO_SELLERS = (
         "17",
         "Dây Mơ",
         "Gò Ấu",
-        LAM_DONG,
-        "3799958135",
+        DAK_LAK,
+        "4444124974",
         "MT",
         UNIFORMS,
     ),
@@ -1194,28 +1198,28 @@ LAYOUT_TWO_BUYERS = (
         "Công ty Cổ phần Thủy sản Bội Lam",
         "Bội Lam",
         "88",
-        "Hũ Muối",
-        "Bến Thừng",
-        HAI_PHONG,
-        "4444124974",
+        "Nơm Tre",
+        "Bãi Rạ",
+        HO_CHI_MINH,
+        "0396503524",
     ),
     Firm(
         "Công ty TNHH Khách sạn Nghi Liễu",
         "Nghi Liễu",
         "45",
-        "Vải Thô",
-        "Lũng Ngà",
-        KHANH_HOA,
-        "3657432065",
+        "Gáo Dừa",
+        "Gò Sậy",
+        TAY_NINH,
+        "3945225851",
     ),
     Firm(
         "Công ty TNHH Nông sản Quyên Thạch",
         "Quyên Thạch",
         "210",
-        "Dây Mơ",
-        "Gò Ấu",
-        LAM_DONG,
-        "2345053535",
+        "Mõ Gỗ",
+        "Truông Nứa",
+        DONG_NAI,
+        "3657432065",
     ),
 )
 

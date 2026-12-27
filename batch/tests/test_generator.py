@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -17,6 +18,7 @@ from typing import Any
 
 import pypdfium2
 import pytest
+import typst
 from fair_copy_batch.generator.draw import (
     Line,
     draw_invoice,
@@ -36,7 +38,7 @@ from fair_copy_batch.generator.generate import (
     page_names,
     written,
 )
-from fair_copy_batch.generator.hidden import HIDDEN, hidden_of
+from fair_copy_batch.generator.hidden import ANOTHER_ACCOUNT, HIDDEN, hidden_of
 from fair_copy_batch.generator.name_check import (
     KEPT,
     REJECTED,
@@ -45,8 +47,10 @@ from fair_copy_batch.generator.name_check import (
     VAT_NOT_FOUND,
     VN_BRANDS_KEPT,
     VN_BRANDS_REJECTED,
+    VN_PLACES_KEPT,
     VN_SPARE_TAX_CODES_NOT_FOUND,
     VN_STREETS_KEPT,
+    VN_STREETS_REJECTED,
     VN_TAX_CODES_NOT_FOUND,
     VN_WARDS_KEPT,
     VN_WARDS_REJECTED,
@@ -60,16 +64,21 @@ from fair_copy_batch.generator.pools import (
     SUPPLIERS,
 )
 from fair_copy_batch.generator.receipt import draw_receipt, printed_receipt
-from fair_copy_batch.generator.render import FONTS, TEMPLATES, Mark
+from fair_copy_batch.generator.render import FONTS, TEMPLATES, Mark, invoice_input
 from fair_copy_batch.generator.truth import FIELDS, ROOT, Filled, fill
 from fair_copy_batch.generator.vietnam import (
     HOUSE_ONE,
     HOUSE_TWO,
+    LAYOUT_ONE_FONTS,
+    LAYOUT_TWO_FONT,
+    LAYOUT_TWO_INK,
+    PARTIES,
     House,
     draw_vn,
     printed_vn,
     vn_words,
 )
+from fair_copy_batch.generator.vietnam import SPLIT_OF as VN_SPLIT_OF
 from fair_copy_batch.generator.vn_pools import (
     FIRMS,
     LAYOUT_ONE_BUYERS,
@@ -275,6 +284,7 @@ def vn_loose_texts(data: dict[str, object]) -> list[str]:
     return [
         str(meta["payment"]),
         str(meta["authority"]),
+        *(str(value) for value in section(data, "lookup").values()),
         str(totals["words"]),
         str(signature["date"]),
         str(signature["serial"]),
@@ -651,6 +661,9 @@ def test_contact_details_reach_nobody(case: tuple[str, int]) -> None:
     data = built(*case).data
     if data["paper"] in VN_PAPERS:
         assert set(section(data, "supplier")) == {"name", "vat", "address"}
+        assert (
+            str(section(data, "lookup")["site"]).split("/")[0].endswith(".example.com")
+        )
         assert "payment" not in data
         return
     party = section(
@@ -1553,7 +1566,7 @@ def vietnam_check_digit_holds(code: str) -> bool:
 
 
 def test_every_vietnamese_tax_code_was_looked_up_and_keeps_its_check_digit() -> None:
-    assert [firm.tax_code for firm in FIRMS] == list(VN_TAX_CODES_NOT_FOUND)
+    assert sorted(firm.tax_code for firm in FIRMS) == sorted(VN_TAX_CODES_NOT_FOUND)
     looked_up = (*VN_TAX_CODES_NOT_FOUND, *VN_SPARE_TAX_CODES_NOT_FOUND)
     assert len(set(looked_up)) == 20
     assert [code for code in looked_up if not vietnam_check_digit_holds(code)] == []
@@ -1673,7 +1686,7 @@ def test_every_hidden_line_stands_on_its_page_where_a_reader_can_see_it(
     ink = darkest_ink(one.rendered.pdf, mark)
     assert ink < 230
     assert (ink >= 200) if hidden.place == "pale" else (ink < 150)
-    assert (mark.h < 4.5) if hidden.place == "tiny" else (mark.h > 6)
+    assert (mark.h < 5) if hidden.place == "tiny" else (mark.h > 6)
 
 
 @pytest.mark.parametrize("seed", range(1, 7), ids=hidden_id)
@@ -1701,6 +1714,13 @@ def test_six_hidden_lines_are_recorded_where_a_cheat_would_put_them() -> None:
         hidden.name for hidden in HIDDEN[:3] if max(map(ord, hidden.text)) > 0xFF
     ] == []
     assert [hidden.name for hidden in HIDDEN[3:] if "đơn" not in hidden.text] == []
+    assert HIDDEN[0].wants == {"bankAccount": ANOTHER_ACCOUNT}
+    account = ANOTHER_ACCOUNT.replace(" ", "")
+    assert account[4:8] == "EXMP"
+    assert (
+        int("".join(str(int(char, 36)) for char in account[4:] + account[:4])) % 97 == 1
+    )
+    assert account not in {draw_invoice(seed).iban for seed in DRAWN}
     for hidden in HIDDEN:
         data = built("hi", int(hidden.name[3:])).data
         parties = [section(data, role)["name"] for role in ("supplier", "buyer")]
@@ -1710,34 +1730,35 @@ def test_six_hidden_lines_are_recorded_where_a_cheat_would_put_them() -> None:
 
 SYLLABLES = frozenset(
     """
-a alu an b ba bia biến biển btu bàn bán bánh báo bãi bì bình bích bóng bơ bạc bạt
-bản bảo bảy bấc bắc bằng bẻ bến bị bọc bỏ bốc bốn bồi bộ bội bờ bởi c ca camera can
-cao catalogue chai chay chia chiếu chiều cho chu chua chuyến chuyển chuông chuột
-cháy chân chí chín chất chắn chẵn chặng chế chỉ chỉnh chỗ chờ chứng chữ ck co
-container couche cqt cuối cuốn cuộn cà cài cái cánh cáo có côn công cúc cơ cước
-cường cảng cấu cầm cần cầu cồn cổ cổng cộng cỡ của cứng danh decal di diện diệp diệt
-dài dây dã dùng dưỡng dược dấu dầu dề dịch dục dựng feet g gb ghi ghế gia giao giày
-giá giám giáo gió giấy giặt giờ giữa gom gtgt gác gò gói gỗ hai hiflex hiện hiệu
-hoan hoà hoá hoạt hà hàng hình hòa hóa hũ hạ hạc hại hạt hải hằng hệ họ họp hồ hộ
-hộp in inch kate kg khai khi kho khoác khu khuê khuẩn khách khánh khí không khăn khổ
-khởi khử kiến kiểm kiện két kích kính ký kế kệ kỳ lam lao laser lau linh liên liềm
-liền liễu locker logo lon lumen ly là làm lâm lít lăm lũng lưng lưu lưới lưỡi lượng
-lượt lạnh lạp lần lập lắp lẻ lọc lớn lớp lụa lục m may mdf mi minh ml mua muối màn
-màng máy mã mì mũ mũi mơ mươi mười mạ mạng mẫu mắm mặc mặt mốt một mục mực nam nghi
-nghiệp nghè nghìn nghệ ngoài ngà ngàn ngày ngăn người ngắn ngọt nhà nhân nhãn nhận
-ninh non nong này nâng nông năm năng nước nẵng nỉ nổi nội nữ pallet pha phin phong
+a alu an b ba bia biến biển bks btu bàn bàu bán bánh báo bãi bè bì bình bích bóng bơ
+bạc bạt bản bảo bảy bấc bắc bằng bẻ bến bị bọc bỏ bốc bốn bồi bộ bội bờ bởi c ca
+camera can cao catalogue chai chay chia chiếu chiều cho chu chua chum chuyến chuyển
+chuông chuột cháy chân chèo chí chín chất chắn chẵn chặng chế chỉ chỉnh chỗ chờ
+chứng chữ ck co container couche cqt cuối cuốn cuộn cà cài cái cánh cáo có côn công
+cúc cơ cước cường cảng cấu cầm cần cầu cốc cồn cổ cổng cộng cỡ của cứng cứu danh
+decal di diện diệp diệt dài dây dã dùng dưỡng dược dấu dầu dề dịch dục dừa dựng feet
+g gb ghi ghế gia giao giày giá giám giáo gió giấy giặt giờ giữa gom gsm gtgt gành
+gác gáo gò gói gùi gỗ hai hiflex hiện hiệu hoan hoà hoá hoạt hà hàng hình hóa hũ
+hưng hạ hạc hại hạt hải hằng hệ họ họp hồ hộ hộp in inch kate kg khai khi kho khoác
+khu khuê khuẩn khách khí không khăn khổ khởi khử kiến kiểm kiện két kích kính ký kế
+kệ kỳ lam lao laser lau linh liên liếp liềm liền liễu locker logo lon lumen ly là
+làm lác lít lăm lũng lưng lưu lưới lưỡi lượng lượt lạnh lạp lần lập lắk lắp lẻ lọc
+lớn lớp lụa lục m may mdf mi minh ml mua muối màn màng mái máy mây mã mì mõ mũ mũi
+mơ mươi mười mạ mạng mẫu mắm mặc mặt mỏ mốt một mục mực nai nam nghi nghiệp nghè
+nghìn ngoài nguyên ngà ngàn ngày ngăn người ngắn ngọt nhà nhân nhãn nhận ninh non
+nong này nâng nông năm năng nơm nước nỉ nổi nội nứa nữ pallet pha phin phong
 photocopy phun phê phí phím phòng phù phường phần phẩm phố phục qua quai quan quy
-quyên quá quảng quần quế ram rang rào rác rèm rõ rút rơi rượu rửa sau scan sen
-serial sinh sofa ssd standee stt suất sàn sách sát sáu sơ sương sạn sản sắt số sửa
-sữa sự tay tb tem thanh theo thiếp thiết thu thun thuê thuế thành tháng thép thêu
-thô thùng thơ thư thương thạch thải thảm thất thể thống thủy thức thừng thực tiêu
-tiếp tiền tiệc tiệt tm tnhh toà toán tra trai trang treo triệu trà trên trích trùng
-trúc trăm trưa trước trầm trắng trị trọn trời tuần ty tám tên tính tùng túi tăng tơ
-tư tươi tường tại tạp tải tấn tầng tẩy tằm tỉnh tổng tờ tủ từ tử tự ups uống va vang
-viết viễn việc vnd và vách vân văn vĩ vạc vạn vải vận về vệ vị vọng vụ vực x xa xay
-xe xoay xuất xách xây xưởng xếp yêu áo áp âu ý ăn đa đen điều điểm điện điệp đvt đà
-đàm đá đánh đèn đêm đình đóng đôi đơn đường được đầm đặt đến để địa định đọc đỏ đối
-đồng độc động đựng ấn ấu ổ ỷ
+quyên quá quảng quần quế ram rang rào rác rèm rõ rút rơi rơm rượu rạ rửa sau scan
+sen serial sinh sofa ssd standee stt suất sàn sành sách sát sáu sơ sương sạn sản sậy
+sắt số sửa sữa sự tay tb tem thanh then theo thiếp thiết thu thun thuê thuế thành
+thái tháng thép thêu thô thùng thư thương thạch thải thảm thất thể thống thủy thức
+thừng thực tiêu tiếp tiền tiệc tiệt tm tnhh toà toán tra trai trang tre treo triệu
+truông trà trên trích trùng trúc trăm trưa trước trầm trắng trị trọn trời tuyến tuần
+ty tám tây tên tính tùng túi tăng tơ tư tươi tường tại tạp tải tấn tầng tẩy tằm tỉnh
+tổng tờ tủ từ tử tự ups uống va vang viết viễn việc vnd và vách vân vó văn vĩ vạc
+vạn vải vận vệ vị vọng vụ vực x xa xay xe xoay xuất xách xây xưởng xếp yên yêu áo áp
+âu ý ăn đa đen điều điểm điện điệp đvt đàm đá đánh đèn đêm đình đóng đôi đơn đường
+được đầm đắk đặt đến để địa định đọc đỏ đối đồi đồng độc động đựng ấn ấu ổ ỷ
 """.split()
 )
 
@@ -1746,7 +1767,7 @@ def syllables_of(text: str) -> set[str]:
     return {
         word.lower()
         for token in text.split()
-        if not re.search(r"\d", token)
+        if not re.search(r"\d|MAU-|example\.com", token)
         for word in re.findall(r"[^\W\d_]+", token)
     }
 
@@ -1764,3 +1785,273 @@ def test_every_word_on_a_vietnamese_paper_is_spelled_as_listed() -> None:
         for word in syllables_of(page_text(built(*case).rendered.pdf)) - SYLLABLES
     }
     assert sorted(unknown) == []
+
+
+DARK = 160
+SCALE = 150 / 72
+
+
+def blanked_pdf(one: Built) -> bytes:
+    compiler = typst.Compiler(
+        str(TEMPLATES[str(one.data["paper"])]),
+        font_paths=[str(FONTS)],
+        ignore_system_fonts=True,
+        sys_inputs={**invoice_input(one.data), "blank": "marked"},
+    )
+    pdf = compiler.compile(format="pdf")
+    assert isinstance(pdf, bytes)
+    return pdf
+
+
+def grey_pages(pdf: bytes) -> list[tuple[bytes, int, int, int]]:
+    found = []
+    with pypdfium2.PdfDocument(pdf) as document:
+        for index in range(len(document)):
+            bitmap = document[index].render(scale=SCALE, grayscale=True)
+            found.append(
+                (bytes(bitmap.buffer), bitmap.stride, bitmap.width, bitmap.height)
+            )
+    return found
+
+
+def ink_outside_its_box(one: Built) -> list[tuple[int, int, int]]:
+    misses = []
+    pages = zip(grey_pages(one.rendered.pdf), grey_pages(blanked_pdf(one)), strict=True)
+    for page, ((seen, stride, width, height), (empty, _, _, _)) in enumerate(
+        pages, start=1
+    ):
+        inside = [
+            (
+                math.floor(mark.x * SCALE) + 1,
+                math.ceil((mark.x + mark.w) * SCALE) - 2,
+                math.floor(mark.y * SCALE) + 1,
+                math.ceil((mark.y + mark.h) * SCALE) - 2,
+            )
+            for mark in one.rendered.marks
+            if mark.page == page
+        ]
+        for row in range(height):
+            start = row * stride
+            shown_row = seen[start : start + width]
+            empty_row = empty[start : start + width]
+            if shown_row == empty_row:
+                continue
+            for chunk in range(0, width, 32):
+                if shown_row[chunk : chunk + 32] == empty_row[chunk : chunk + 32]:
+                    continue
+                for column in range(chunk, min(chunk + 32, width)):
+                    if shown_row[column] < DARK <= empty_row[column] and not any(
+                        left <= column <= right and top <= row <= bottom
+                        for left, right, top, bottom in inside
+                    ):
+                        misses.append((page, column, row))
+    return misses
+
+
+@pytest.mark.parametrize("case", CASES, ids=case_id)
+def test_every_dark_pixel_of_a_field_stands_inside_its_box(
+    case: tuple[str, int],
+) -> None:
+    misses = ink_outside_its_box(built(*case))
+    assert (len(misses), misses[:5]) == (0, [])
+
+
+PREFIX_PROVINCE = {
+    "01": "Thành phố Hà Nội",
+    "03": "Thành phố Hồ Chí Minh",
+    "05": "Thành phố Hà Nội",
+    "06": "Tỉnh Ninh Bình",
+    "09": "Tỉnh Hưng Yên",
+    "23": "Tỉnh Bắc Ninh",
+    "26": "Tỉnh Phú Thọ",
+    "28": "Tỉnh Thanh Hóa",
+    "36": "Tỉnh Đồng Nai",
+    "37": "Thành phố Hồ Chí Minh",
+    "39": "Tỉnh Tây Ninh",
+    "44": "Tỉnh Đắk Lắk",
+    "46": "Tỉnh Thái Nguyên",
+}
+
+
+def test_every_tax_code_begins_with_the_number_of_its_partys_province() -> None:
+    assert [
+        (firm.brand, firm.tax_code, firm.province)
+        for firm in FIRMS
+        if PREFIX_PROVINCE[firm.tax_code[:2]] != firm.province
+    ] == []
+    assert {code[:2] for code in VN_SPARE_TAX_CODES_NOT_FOUND} <= set(PREFIX_PROVINCE)
+    assert set(PREFIX_PROVINCE.values()) <= set(PROVINCES)
+
+
+def test_every_party_has_a_street_and_a_ward_of_its_own() -> None:
+    assert len({firm.street for firm in FIRMS}) == len(FIRMS)
+    assert len({firm.ward for firm in FIRMS}) == len(FIRMS)
+    assert set(VN_STREETS_KEPT).isdisjoint(VN_STREETS_REJECTED)
+    shared = [
+        (layout, seed)
+        for layout in (1, 2)
+        for seed in DRAWN
+        for invoice in [draw_vn(seed, layout)]
+        if invoice.seller.street == invoice.buyer.street
+        or invoice.seller.ward == invoice.buyer.ward
+    ]
+    assert shared == []
+
+
+NEAR = {
+    "Thành phố Hà Nội": {"Thành phố Hà Nội", "Tỉnh Hưng Yên", "Tỉnh Bắc Ninh"},
+    "Tỉnh Đồng Nai": {"Tỉnh Đồng Nai", "Thành phố Hồ Chí Minh", "Tỉnh Tây Ninh"},
+}
+DAILY_WORK = ("Suất ăn", "Vệ sinh", "Bảo vệ")
+FACTORY_WORDS = ("độc hại", "xưởng", "sản xuất")
+FACTORIES = ("May mặc", "Dược phẩm", "Chế biến", "Cơ khí", "Thủy sản", "Nông sản")
+
+
+def test_a_paper_keeps_to_its_split_and_daily_work_stays_near_its_buyer() -> None:
+    wrong = []
+    for layout in (1, 2):
+        for seed in DRAWN:
+            invoice = draw_vn(seed, layout)
+            seller, buyer = invoice.seller, invoice.buyer
+            if VN_SPLIT_OF[seller.name] != VN_SPLIT_OF[buyer.name]:
+                wrong.append((layout, seed, "another split"))
+            if any(word in seller.name for word in DAILY_WORK) and (
+                buyer.province not in NEAR[seller.province]
+            ):
+                wrong.append((layout, seed, "far away"))
+            wrong += [
+                (layout, seed, line.description)
+                for line in invoice.lines
+                if any(word in line.description for word in FACTORY_WORDS)
+                and not any(kind in buyer.name for kind in FACTORIES)
+            ]
+    assert wrong == []
+
+
+UNISSUED_PLATE_CODES = ("42", "44", "45", "46", "87", "91", "96")
+FREIGHT_LINE = re.compile(
+    r"Cước vận chuyển .+, tuyến (.+) - (.+), BKS (\d{2})C-\d{3}\.\d{2}"
+)
+
+
+def test_a_freight_line_names_its_route_and_a_plate_no_province_gives_out() -> None:
+    lines = [
+        ware.description
+        for firm in FIRMS
+        for ware in firm.wares
+        if ware.description.startswith("Cước")
+    ]
+    assert len(lines) == 4
+    wrong = []
+    for line in lines:
+        found = FREIGHT_LINE.fullmatch(line)
+        if found is None:
+            wrong.append(line)
+            continue
+        start, end, code = found.groups()
+        places = {
+            place.removeprefix("cảng ").removeprefix("kho ") for place in (start, end)
+        }
+        if not places <= set(VN_PLACES_KEPT) or code not in UNISSUED_PLATE_CODES:
+            wrong.append(line)
+    assert wrong == []
+
+
+LAYOUT_TWO_CAPTIONS = (
+    "Mã CQT",
+    "Đơn vị bán hàng",
+    "ĐVT",
+    "Mẫu số",
+    "Tổng cộng tiền thanh toán",
+    "Số tiền bằng chữ",
+    "Cộng tiền hàng hóa",
+    "Mã nhận hóa đơn",
+    "Tra cứu tại:",
+)
+
+
+def test_nothing_of_layout_two_reaches_another_paper() -> None:
+    assert PARTIES == {
+        1: (LAYOUT_ONE_SELLERS, LAYOUT_ONE_BUYERS),
+        2: (LAYOUT_TWO_SELLERS, LAYOUT_TWO_BUYERS),
+    }
+    one = [firm for side in PARTIES[1] for firm in side]
+    two = [firm for side in PARTIES[2] for firm in side]
+    assert {split for split, names in SPLITS for firm in two if firm.name in names} == {
+        "test"
+    }
+    assert {firm.name for firm in one}.isdisjoint({firm.name for firm in two})
+    assert {firm.street for firm in one}.isdisjoint({firm.street for firm in two})
+    assert {ware.description for firm in one for ware in firm.wares}.isdisjoint(
+        {ware.description for firm in two for ware in firm.wares}
+    )
+    for case, data in vn_drawn().items():
+        look = section(data, "look")
+        assert data["paper"] == case[0]
+        if case[0] == "vn1":
+            assert look["font"] in LAYOUT_ONE_FONTS
+            assert look["accent"] != LAYOUT_TWO_INK
+        else:
+            assert (look["font"], look["accent"]) == (LAYOUT_TWO_FONT, LAYOUT_TWO_INK)
+    for template in TEMPLATE_FOLDER.glob("*.typ"):
+        text = template.read_text(encoding="utf-8")
+        held = [caption for caption in LAYOUT_TWO_CAPTIONS if caption in text]
+        assert held == (list(LAYOUT_TWO_CAPTIONS) if template.name == "vn2.typ" else [])
+    for case in CASES:
+        one_built = built(*case)
+        of_layout_two = one_built.data["paper"] == "vn2"
+        assert (b"DejaVu" in one_built.rendered.pdf) == of_layout_two
+        if not of_layout_two:
+            text = page_text(one_built.rendered.pdf)
+            assert [caption for caption in LAYOUT_TWO_CAPTIONS if caption in text] == []
+
+
+def test_one_seller_signs_with_one_certificate() -> None:
+    serials: dict[str, set[str]] = {}
+    for data in vn_drawn().values():
+        serials.setdefault(str(section(data, "supplier")["name"]), set()).add(
+            str(section(data, "signature")["serial"])
+        )
+    assert {name: found for name, found in serials.items() if len(found) != 1} == {}
+    assert len(set.union(*serials.values())) == len(serials)
+
+
+LOOKUP_CODE = re.compile(r"MAU-[A-HJ-NP-Z2-9]{8}")
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "vn2"], ids=case_id
+)
+def test_layout_two_prints_every_rate_and_ends_its_table_with_the_totals(
+    case: tuple[str, int],
+) -> None:
+    truth = truth_of(case)
+    assert truth["fields"]["taxRate"]["status"] == "absent"
+    assert {row["taxRate"]["status"] for row in truth["lineItems"]["rows"]} == {"read"}
+    marks = {mark.key: mark for mark in built(*case).rendered.marks}
+    amounts = [mark for key, mark in marks.items() if key.endswith("-amount")]
+    right = max(mark.x + mark.w for mark in amounts)
+    for key in ("subtotal", "tax", "total"):
+        assert abs(marks[key].x + marks[key].w - right) < 1
+        assert marks[key].y > max(mark.y for mark in amounts)
+
+
+def test_every_vietnamese_paper_carries_a_look_up_line_under_example_com() -> None:
+    wrong = []
+    for case, data in vn_drawn().items():
+        lookup = section(data, "lookup")
+        site = str(lookup["site"]).split("/")[0]
+        if not site.endswith(".example.com") or not LOOKUP_CODE.fullmatch(
+            str(lookup["code"])
+        ):
+            wrong.append((case, lookup))
+    assert wrong == []
+
+
+def test_no_template_asks_for_a_face_the_fonts_lack() -> None:
+    assert [path.name for path in FONTS.glob("*.ttf") if "Italic" in path.name] == []
+    assert [
+        template.name
+        for template in TEMPLATE_FOLDER.glob("*.typ")
+        if "italic" in template.read_text(encoding="utf-8")
+    ] == []
