@@ -9,6 +9,7 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-05-generator.md](entry-05-generator.md): plan entry 5, the generator: packages, mypy over the spike, the attack over 200 seeds and the planted faults, and the second round after the two reviews.
 - [entry-06a-english-papers.md](entry-06a-english-papers.md): plan entry 6a, the other English papers: the look-ups, the attack over 200 seeds of each paper and the planted faults.
 - [entry-06b-vietnamese-papers.md](entry-06b-vietnamese-papers.md): plan entry 6b, the Vietnamese papers and HI-1 to HI-6: the law and look-ups, the attack over 200 seeds of each layout, the planted faults and the pages read aloud.
+- [entry-08-public-data.md](entry-08-public-data.md): plan entry 8, the public data: how CORD and FATURA were fetched, the mapping, the counts, what the labels get wrong, the gate and the attacks.
 - [spike-1.md](spike-1.md): plan entry 2, the spike's pass lines, rules, results and verdict; its tables come from `spike-1/results/`.
 
 `privacy-signoff.md` does not exist yet. Kane creates it at Gate P, listing each real-document image he signs off (`AGENTS.md` rule 6). `tools/privacy_gate.py` reads it: each signed-off file is one table row holding the file's path in backticks and its SHA-256 in lower-case hex, so a file whose bytes change after the sign-off is refused again.
