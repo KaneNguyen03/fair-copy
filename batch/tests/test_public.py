@@ -688,19 +688,28 @@ ROUNDING_TOTAL = line(
 )
 
 
-def test_a_rounding_line_becomes_rounding_with_the_sign_the_total_needs(
+def rounding_line(text: str) -> dict[str, object]:
+    return line(
+        "sub_total.etc", 9, word("PEMBULATAN", 10, 215, 1), word(text, 320, 215)
+    )
+
+
+def test_a_rounding_line_becomes_rounding_and_keeps_the_sign_it_prints(
     tmp_path: Path,
 ) -> None:
-    rounding = line(
-        "sub_total.etc", 9, word("PEMBULATAN", 10, 215, 1), word("50", 320, 215)
-    )
+    exact = line("total.total_price", 10, word("33.000", 320, 220))
     counts, found = imported(
-        tmp_path, [receipt("train", 1, *MENU[:9], ROUNDING_TOTAL, rounding)]
+        tmp_path,
+        [
+            receipt("train", 1, *MENU[:9], exact, rounding_line("0")),
+            receipt("train", 2, *MENU[:9], ROUNDING_TOTAL, rounding_line("-50")),
+            receipt("train", 3, *MENU[:9], ROUNDING_TOTAL, rounding_line("50")),
+        ],
     )
-    fields = found["cord-train-0001"]["fields"]
-    assert fields["rounding"]["status"] == "read"
-    assert fields["rounding"]["value"] == {"minor": -5000, "currency": "IDR"}
-    assert "total-arithmetic" not in counts.flags
+    roundings = [found[f"cord-train-000{n}"]["fields"]["rounding"] for n in (1, 2, 3)]
+    assert [rounding["text"] for rounding in roundings] == ["0", "-50", "50"]
+    assert [rounding["value"]["minor"] for rounding in roundings] == [0, -5000, 5000]
+    assert counts.flags == {"total-arithmetic": 1}
 
 
 def test_a_line_that_closes_the_sum_under_another_key_leaves_rounding_unlabelled(

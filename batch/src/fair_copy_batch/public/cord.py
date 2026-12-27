@@ -97,16 +97,6 @@ def closes(text: str, fields: dict[str, list[tuple[str, Box]]]) -> bool:
     )
 
 
-def signed(
-    found: tuple[str, Box], fields: dict[str, list[tuple[str, Box]]]
-) -> tuple[str, Box]:
-    text, place = found
-    amount = parse_amount(text)
-    if "-" in text or "(" in text or amount is None or gap(fields) != -amount:
-        return found
-    return f"-{text}", place
-
-
 def one_text(name: str, found: list[tuple[str, Box]], kind: str) -> Read:
     texts = {text for text, _ in found}
     if len(texts) > 1:
@@ -148,7 +138,7 @@ def cord_draft(row: dict[str, object], counts: Counts) -> tuple[str, dict[str, o
         else:
             counts.noted[f"no field for {category}"] += 1
     roundings = [found for key, found in others if ROUNDING_KEY.search(key)]
-    fields["rounding"] += [signed(found, fields) for found in roundings]
+    fields["rounding"] += roundings
     untold = not roundings and any(
         not key or closes(found[0], fields) for key, found in others
     )
