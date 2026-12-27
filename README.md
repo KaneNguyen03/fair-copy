@@ -1,10 +1,59 @@
 # Fair Copy
 
-Fair Copy will read messy invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person to review. Every quality figure will be scored field by field on a frozen test set and reported separately for each source, so real documents are never mixed with synthetic ones. Models will run as batch jobs on GitHub's free runners; everything after them is deterministic TypeScript that runs in CI and in the browser.
+Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, and a timed spike of both extractors; it has no accuracy figure on a frozen test set yet.
 
-## Status
+<img src="docs/generator/samples/generated-vn1-000009.png" width="300" alt="A generated Vietnamese VAT invoice: seller and buyer with tax codes, seven lines of goods at 8% and 10%, a table of tax by rate and the totals."> <img src="docs/generator/samples/generated-receipt-000010.png" width="260" alt="A generated till receipt from a cycle shop: six lines, VAT inside the prices, paid in cash with the change.">
 
-Nothing is built or measured yet. This repository holds the scaffold only: npm workspaces for the core, the evaluation and the site (one placeholder page), a Python project for the batch jobs, strict TypeScript, linting with a no-comments rule in both languages, formatting, tests and CI. There is no schema, data, model, OCR or deployment, and no accuracy figure. The build plan is [docs/plan.md](docs/plan.md); its section 7 lists the entries in order.
+<sub>Two papers the generator drew from a seed: a Vietnamese VAT invoice (layout one, seed 9) and a till receipt (seed 10). Every name, address, tax number and amount on them is invented.</sub>
+
+## What works today
+
+- **The schema and its readers** (`core/`). One JSON Schema for invoices, receipts and purchase orders, 23 fields, each read or missing in one of three ways. Readers for amounts, dates, tax numbers and bank accounts in four locales (Vietnam, Indonesia, the United Kingdom and the United States) that report every reading of an ambiguous text instead of guessing, and 14 validators that flag (sums, tax rates, check digits, date order) and never change a value. It imports no DOM or Node API, so it can run in a browser as well as in CI; nothing runs it in a browser yet.
+- **The generator** (`batch/`). From a seed it writes the PDF, the page images and the truth, with the box of every field: an English invoice, a long invoice over two or three pages, a till receipt, a purchase order and two layouts of the Vietnamese VAT invoice, the second kept for the test split; and six documents, HI-1 to HI-6, that carry a hidden instruction. The committed samples, written on ARM, come out byte for byte the same on CI's x86 runner, and tests find every truth value in the PDF's text and inside its own box.
+- **Two public sources imported as labels.** CORD v2's receipt labels (988 written, 12 refused) and FATURA's invoice annotations (9,400 written, 600 refused), fetched by range requests, mapped to the schema and written with their flags. Neither is committed; [`manifest.json`](docs/data/manifest.json) holds addresses, sizes and hashes.
+- **The spike.** Extractor A (PaddleOCR with simple rules) and extractor B (Qwen3-VL-2B on llama.cpp) installed and ran on GitHub's free x86 runner.
+- **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 32 generated files and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
+
+## Not built yet
+
+- Damaged pages, and generated papers printed and photographed (plan entries 7 and 23).
+- The golden set and its splits, and the FCC slice of real invoices (entries 9 and 10).
+- Metrics, baselines and `compare`: the `evals` workspace is a placeholder (entries 11 and 12).
+- Full extractor runs, merging, calibration, reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 13 to 17).
+- Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
+- The site beyond one placeholder page. Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
+
+## How it works
+
+```mermaid
+flowchart TB
+  S[seed] --> G[generator: Typst PDF, PNG, draft truth]
+  P[CORD and FATURA labels] --> M[mappers]
+  G --> C[core: readers and validators]
+  M --> C
+  C --> D[documents in the schema, with their flags]
+```
+
+Python draws each paper and writes its truth as printed; the Node step fills each value with `core`'s own readers and refuses a document with a schema error or a flag. The public labels go through the same readers and are written with their flags, not refused: CORD's 988 truths carry 131 flags and FATURA's 9,400 carry 8,582, most of FATURA's because its pages' own totals and dates disagree ([counts](docs/qa/entry-08-public-data.md#what-the-labels-get-wrong-by-kind)). Models will write predictions as JSON, and everything after them is deterministic TypeScript.
+
+## What is measured
+
+Only the spike, on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
+
+| Measure                    | A, PaddleOCR and rules | B, Qwen3-VL-2B         | Sample                      |
+| -------------------------- | ---------------------- | ---------------------- | --------------------------- |
+| Total read right           | 18 of 20 (70% to 97%)  | 20 of 20 (84% to 100%) | 20 CORD dev receipts        |
+| Subtotal read right        | 18 of 20 (70% to 97%)  | 14 of 20 (48% to 85%)  | 20 CORD dev receipts        |
+| Minutes a page, slower run | 0.09                   | 0.55                   | 5 FATURA pages, two runners |
+
+Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts. Not measured: field accuracy on a frozen test set, any figure on generated or damaged papers, calibration, the straight-through and silent-error rates, and reconciliation.
+
+## Decisions worth reading
+
+- **Real and synthetic are never mixed.** FATURA is labelled "synthetic, layouts copied from real invoices", and every figure is given per source. [plan.md, changes since the first draft](docs/plan.md#changes-since-the-first-draft)
+- **No real image enters git before Kane signs it off**, because a public history cannot be taken back; a gate in lint enforces it. [plan.md, section 5](docs/plan.md#5-safety-abuse-and-privacy)
+- **An ambiguous text is reported with every reading.** "03/04/2026" with no locale is ambiguous, and the currency decides "1,000". [schema.md](docs/schema.md#the-ambiguity-rule)
+- **Splits by party in the generator.** Every generated supplier, buyer and shop belongs to one split, and the second Vietnamese layout to the test split alone; CORD keeps its official splits and FATURA is split by template. [generator.md](docs/generator.md#splits)
 
 ## Run the checks
 
@@ -16,10 +65,13 @@ uv sync --locked
 npm run lint
 npm run typecheck
 npm test
+npm run generate -- --seed 1 --count 10
 ```
 
-[AGENTS.md](AGENTS.md) describes the layout, the commands and the rules every change follows. [docs/README.md](docs/README.md) indexes the documents.
+The last line writes ten invoices into `data/generated/`, which git ignores. [AGENTS.md](AGENTS.md) describes the layout, the commands and the rules every change follows; [docs/README.md](docs/README.md) indexes the documents, and section 7 of the [plan](docs/plan.md) lists the entries.
 
-## Licence
+## Licences
 
-MIT; see [LICENSE](LICENSE).
+- Code and the generated samples: [MIT](LICENSE).
+- CORD v2 (Park et al., NAVER Clova AI) and FATURA (Limam, Dhiaf and Kessentini): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither is in the repository; [licences.md](docs/data/licences.md) gives what was taken, what was changed and the attribution lines.
+- Generator fonts: Liberation 2.1.5 under the SIL Open Font License 1.1, and DejaVu Sans 2.37 under its own licence, both in `batch/src/fair_copy_batch/generator/fonts/`. Site fonts: Source Serif 4 and JetBrains Mono under the SIL Open Font License, in `site/src/styles/fonts/`.
