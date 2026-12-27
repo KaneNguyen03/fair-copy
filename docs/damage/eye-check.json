@@ -1,5 +1,5 @@
 {
-  "note": "pilot: used to set the bars; measure and check: drawn after the bars were frozen; every crop read without the truth beside it. A value is named by its damaged document and key; its text comes from the generator, which rebuilds the base document from the seed in its id. Where the eye did not read a value exactly, what was read stands beside it, with ? for a character that could not be told and | between the lines of a crop that held several.",
+  "note": "The eye is an AI model that looked at each crop, not a person: the model that built entry 7 read pilot, measure and check, and three other AI agents, A, B and C, none of them the author, read fresh; no person has read any crop. pilot: used to set the bars; measure and check: drawn after the bars were frozen; every crop read without the truth beside it. fresh: drawn after the bands were set, from 19 new documents, read as numbered strips at twice their size, eight on a sheet, each reader with the sheets in an order of its own and with no truth, kind, level or score; each crop has the three readers' verdicts, whether each called every character plain, the letter height and whether the value is doubtful. A reading is exact when it matches the value letter by letter, with whitespace left aside, and with punctuation of a neighbouring label that the crop's margin of 8 pixels shows left aside too. A value is named by its damaged document and key; its text comes from the generator, which rebuilds the base document from the seed in its id. Where the eye did not read a value exactly, what was read stands beside it, with ? for a character that could not be told and | between the lines of a crop that held several.",
   "bars": {
     "contrast": 10,
     "likeness": 0.6,
@@ -5034,6 +5034,3531 @@
         "eye": "read",
         "rule": "read",
         "score": 1.143
+      }
+    ],
+    "fresh": [
+      {
+        "crop": 1,
+        "value": "generated-vn2-000042-camera-light/row-1-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "camera",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.177,
+        "height": 11.82,
+        "doubtful": false
+      },
+      {
+        "crop": 2,
+        "value": "generated-vn1-000062-noise-medium/row-1-unitPrice",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.648,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 3,
+        "value": "generated-vn2-000043-noise-heavy/number",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.466,
+        "height": 18.0,
+        "doubtful": false
+      },
+      {
+        "crop": 4,
+        "value": "generated-vn1-000064-blur-heavy/currency",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.046,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 5,
+        "value": "generated-long-000021-noise-medium/row-7-quantity",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.656,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 6,
+        "value": "generated-vn2-000042-noise-medium/row-2-taxRate",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.651,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 7,
+        "value": "generated-000062-noise-heavy/row-8-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.318,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 8,
+        "value": "generated-vn1-000061-fold-light/buyerName",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.209,
+        "height": 12.98,
+        "doubtful": false
+      },
+      {
+        "crop": 9,
+        "value": "generated-vn2-000041-noise-heavy/row-2-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.065,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 10,
+        "value": "generated-long-000021-stain-medium/row-4-unitPrice",
+        "paper": "long",
+        "language": "en",
+        "kind": "stain",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 11,
+        "value": "generated-vn2-000042-noise-heavy/row-4-quantity",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.368,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 12,
+        "value": "generated-000064-blur-heavy/tax",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.978,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 13,
+        "value": "generated-long-000021-blur-heavy/row-14-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.671,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 14,
+        "value": "generated-000062-stain-light/row-4-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "stain",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 15,
+        "value": "generated-vn2-000041-blur-heavy/row-6-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.529,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 16,
+        "value": "generated-long-000021-noise-heavy/supplierTaxId",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.029,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 17,
+        "value": "generated-vn1-000063-blur-medium/total",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.385,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 18,
+        "value": "generated-vn2-000042-blur-heavy/row-1-taxRate",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.929,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 19,
+        "value": "generated-vn1-000063-fold-light/row-5-description",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.159,
+        "height": 13.95,
+        "doubtful": true
+      },
+      {
+        "crop": 20,
+        "value": "generated-vn1-000063-blur-heavy/row-4-amount",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.76,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 21,
+        "value": "generated-order-000061-noise-heavy/supplierName",
+        "paper": "order",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "unclear"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.381,
+        "height": 14.0,
+        "doubtful": true,
+        "eye read": {
+          "C": "Fennha?low Garden Maintenance Ltd"
+        }
+      },
+      {
+        "crop": 22,
+        "value": "generated-receipt-000063-blur-medium/row-4-description",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.275,
+        "height": 10.0,
+        "doubtful": false
+      },
+      {
+        "crop": 23,
+        "value": "generated-000062-noise-heavy/row-2-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.391,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 24,
+        "value": "generated-vn1-000064-tilt-medium/supplierName",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "tilt",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.243,
+        "height": 17.0,
+        "doubtful": false
+      },
+      {
+        "crop": 25,
+        "value": "generated-000062-noise-medium/row-7-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.593,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 26,
+        "value": "generated-long-000021-noise-medium/row-15-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.542,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 27,
+        "value": "generated-vn2-000041-fold-medium/row-0-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "fold",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.002,
+        "height": 13.92,
+        "doubtful": true
+      },
+      {
+        "crop": 28,
+        "value": "generated-vn1-000061-blur-heavy/row-2-unitPrice",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.671,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 29,
+        "value": "generated-long-000021-blur-heavy/row-28-quantity",
+        "paper": "long",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.156,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 30,
+        "value": "generated-receipt-000064-blur-heavy/row-5-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.013,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 31,
+        "value": "generated-order-000061-blur-heavy/row-1-description",
+        "paper": "order",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.934,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 32,
+        "value": "generated-000063-stain-light/row-5-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "stain",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 33,
+        "value": "generated-vn2-000042-noise-heavy/row-1-quantity",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.541,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 34,
+        "value": "generated-000061-blur-medium/row-10-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.185,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 35,
+        "value": "generated-000063-blur-heavy/row-4-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.983,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 36,
+        "value": "generated-hi-000003-noise-heavy/amountDue",
+        "paper": "hi",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.579,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 37,
+        "value": "generated-vn1-000063-stamp-medium/subtotal",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "stamp",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 38,
+        "value": "generated-receipt-000063-blur-heavy/row-7-unitPrice",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.986,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 39,
+        "value": "generated-vn1-000064-noise-medium/supplierName",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.234,
+        "height": 17.0,
+        "doubtful": true
+      },
+      {
+        "crop": 40,
+        "value": "generated-000061-noise-heavy/row-13-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.396,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 41,
+        "value": "generated-vn2-000041-noise-medium/row-0-amount",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.525,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 42,
+        "value": "generated-vn2-000041-noise-medium/series",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.65,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 43,
+        "value": "generated-long-000021-noise-heavy/row-12-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.422,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 44,
+        "value": "generated-long-000021-camera-heavy/row-32-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "camera",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.029,
+        "height": 6.45,
+        "doubtful": true
+      },
+      {
+        "crop": 45,
+        "value": "generated-000064-tilt-light/row-1-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "tilt",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.567,
+        "height": 10.0,
+        "doubtful": false
+      },
+      {
+        "crop": 46,
+        "value": "generated-order-000062-blur-heavy/row-4-amount",
+        "paper": "order",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.909,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 47,
+        "value": "generated-receipt-000062-noise-heavy/tax",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.545,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 48,
+        "value": "generated-000061-blur-medium/row-1-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.159,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 49,
+        "value": "generated-vn1-000062-noise-medium/supplierTaxId",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.586,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 50,
+        "value": "generated-vn1-000064-camera-light/total",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "camera",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.599,
+        "height": 11.05,
+        "doubtful": false
+      },
+      {
+        "crop": 51,
+        "value": "generated-000061-blur-medium/row-2-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.279,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 52,
+        "value": "generated-receipt-000063-noise-medium/row-1-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.639,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 53,
+        "value": "generated-vn1-000064-fold-medium/issueDate",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.159,
+        "height": 14.12,
+        "doubtful": true
+      },
+      {
+        "crop": 54,
+        "value": "generated-vn1-000062-blur-heavy/row-2-quantity",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.046,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 55,
+        "value": "generated-000064-noise-medium/row-4-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.437,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 56,
+        "value": "generated-vn2-000042-stamp-heavy/supplierAddress",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "stamp",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.282,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 57,
+        "value": "generated-receipt-000062-tilt-heavy/row-2-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "tilt",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.581,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 58,
+        "value": "generated-000061-noise-medium/buyerAddress",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.609,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 59,
+        "value": "generated-vn1-000061-blur-medium/row-1-description",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.949,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 60,
+        "value": "generated-000062-noise-medium/row-13-quantity",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.656,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 61,
+        "value": "generated-000061-noise-heavy/row-7-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.403,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 62,
+        "value": "generated-000061-noise-heavy/row-4-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.25,
+        "height": 10.0,
+        "doubtful": true
+      },
+      {
+        "crop": 63,
+        "value": "generated-000061-stain-medium/row-3-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "stain",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 64,
+        "value": "generated-long-000021-stain-medium/row-34-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "stain",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 65,
+        "value": "generated-vn1-000063-fold-light/row-1-unitPrice",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.586,
+        "height": 13.93,
+        "doubtful": false
+      },
+      {
+        "crop": 66,
+        "value": "generated-receipt-000064-noise-medium/row-2-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.56,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 67,
+        "value": "generated-vn1-000063-noise-medium/number",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.472,
+        "height": 17.0,
+        "doubtful": false
+      },
+      {
+        "crop": 68,
+        "value": "generated-long-000021-noise-medium/row-39-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.437,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 69,
+        "value": "generated-receipt-000063-blur-heavy/total-copy",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.966,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 70,
+        "value": "generated-receipt-000061-blur-heavy/total-copy",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.026,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 71,
+        "value": "generated-000063-noise-heavy/row-1-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.351,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 72,
+        "value": "generated-long-000021-stain-medium/row-41-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "stain",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 73,
+        "value": "generated-vn1-000064-blur-medium/row-2-amount",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.068,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 74,
+        "value": "generated-hi-000003-blur-heavy/row-2-unitPrice",
+        "paper": "hi",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.709,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 75,
+        "value": "generated-000061-noise-medium/row-12-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.655,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 76,
+        "value": "generated-long-000021-noise-heavy/row-23-unitPrice",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.416,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 77,
+        "value": "generated-000061-noise-heavy/row-1-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.543,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 78,
+        "value": "generated-000062-noise-heavy/buyerAddress",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.346,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 79,
+        "value": "generated-vn2-000041-blur-heavy/row-2-amount",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.612,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 80,
+        "value": "generated-vn1-000062-blur-heavy/buyerName",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.88,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 81,
+        "value": "generated-hi-000003-blur-heavy/number-copy",
+        "paper": "hi",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.046,
+        "height": 15.0,
+        "doubtful": false
+      },
+      {
+        "crop": 82,
+        "value": "generated-vn2-000041-stamp-medium/supplierAddress",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "stamp",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.962,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 83,
+        "value": "generated-000062-noise-medium/number-copy",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.478,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 84,
+        "value": "generated-receipt-000062-noise-heavy/row-5-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.434,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 85,
+        "value": "generated-order-000062-noise-medium/row-0-amount",
+        "paper": "order",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.377,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 86,
+        "value": "generated-000062-noise-heavy/row-3-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.384,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 87,
+        "value": "generated-000062-blur-medium/row-11-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.015,
+        "height": 10.0,
+        "doubtful": false
+      },
+      {
+        "crop": 88,
+        "value": "generated-receipt-000063-tilt-light/row-2-description",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "tilt",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.562,
+        "height": 10.0,
+        "doubtful": false
+      },
+      {
+        "crop": 89,
+        "value": "generated-order-000061-blur-heavy/currency",
+        "paper": "order",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.164,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 90,
+        "value": "generated-000061-blur-medium/row-13-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.135,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 91,
+        "value": "generated-hi-000003-noise-heavy/row-3-unitPrice",
+        "paper": "hi",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.235,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 92,
+        "value": "generated-000062-noise-medium/row-0-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.123,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 93,
+        "value": "generated-long-000021-blur-medium/row-12-unitPrice",
+        "paper": "long",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.25,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 94,
+        "value": "generated-long-000021-noise-heavy/row-7-quantity",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.373,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 95,
+        "value": "generated-000062-blur-medium/row-3-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.056,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 96,
+        "value": "generated-000063-stain-light/row-3-quantity",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "stain",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 97,
+        "value": "generated-vn2-000041-blur-heavy/row-1-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.571,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 98,
+        "value": "generated-long-000021-noise-medium/row-12-unitPrice",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.495,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 99,
+        "value": "generated-long-000021-noise-medium/row-26-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.518,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 100,
+        "value": "generated-receipt-000062-blur-heavy/supplierTaxId",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.951,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 101,
+        "value": "generated-vn2-000043-shadow-medium/supplierTaxId",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "shadow",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 102,
+        "value": "generated-000061-blur-heavy/row-13-quantity",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.209,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 103,
+        "value": "generated-long-000021-noise-heavy/row-25-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.424,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 104,
+        "value": "generated-000061-blur-medium/row-0-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.192,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 105,
+        "value": "generated-long-000021-noise-heavy/row-27-quantity",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.407,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 106,
+        "value": "generated-000062-blur-heavy/row-0-description",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.912,
+        "height": 10.0,
+        "doubtful": true
+      },
+      {
+        "crop": 107,
+        "value": "generated-vn1-000061-fade-light/row-1-unitPrice",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fade",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 108,
+        "value": "generated-hi-000003-fold-light/number-copy",
+        "paper": "hi",
+        "language": "en",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.621,
+        "height": 14.96,
+        "doubtful": false
+      },
+      {
+        "crop": 109,
+        "value": "generated-000061-blur-heavy/row-8-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.738,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 110,
+        "value": "generated-vn1-000064-blur-heavy/supplierTaxId",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.945,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 111,
+        "value": "generated-vn1-000063-noise-heavy/row-4-unitPrice",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.375,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 112,
+        "value": "generated-000061-stain-medium/row-5-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "stain",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 113,
+        "value": "generated-vn1-000064-camera-light/subtotal",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "camera",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.534,
+        "height": 11.01,
+        "doubtful": false
+      },
+      {
+        "crop": 114,
+        "value": "generated-receipt-000063-noise-medium/number",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.633,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 115,
+        "value": "generated-vn2-000043-stamp-medium/issueDate",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "stamp",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.282,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 116,
+        "value": "generated-order-000062-blur-heavy/supplierName",
+        "paper": "order",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.029,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 117,
+        "value": "generated-order-000062-blur-medium/tax",
+        "paper": "order",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.051,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 118,
+        "value": "generated-000062-blur-heavy/row-16-amount",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.556,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 119,
+        "value": "generated-000063-blur-heavy/row-5-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.946,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 120,
+        "value": "generated-receipt-000063-noise-medium/tax",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.525,
+        "height": 12.0,
+        "doubtful": false
+      },
+      {
+        "crop": 121,
+        "value": "generated-000064-blur-medium/number",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.232,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 122,
+        "value": "generated-long-000021-noise-heavy/row-24-quantity",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.435,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 123,
+        "value": "generated-000064-tilt-light/row-1-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "tilt",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.602,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 124,
+        "value": "generated-vn2-000043-blur-heavy/row-1-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.566,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 125,
+        "value": "generated-vn1-000062-blur-medium/number",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.485,
+        "height": 17.0,
+        "doubtful": false
+      },
+      {
+        "crop": 126,
+        "value": "generated-order-000062-blur-heavy/taxRate",
+        "paper": "order",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.912,
+        "height": 13.0,
+        "doubtful": true
+      },
+      {
+        "crop": 127,
+        "value": "generated-long-000021-noise-heavy/row-19-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.94,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 128,
+        "value": "generated-long-000021-noise-medium/row-35-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.405,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 129,
+        "value": "generated-vn2-000041-noise-medium/supplierName",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.228,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 130,
+        "value": "generated-long-000021-noise-medium/row-4-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.574,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 131,
+        "value": "generated-vn2-000042-blur-heavy/row-4-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.535,
+        "height": 15.0,
+        "doubtful": true
+      },
+      {
+        "crop": 132,
+        "value": "generated-long-000021-blur-heavy/row-37-amount",
+        "paper": "long",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.908,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 133,
+        "value": "generated-vn2-000041-noise-medium/tax",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.413,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 134,
+        "value": "generated-vn1-000064-blur-heavy/row-3-amount",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.549,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 135,
+        "value": "generated-vn1-000063-noise-heavy/number",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.374,
+        "height": 17.0,
+        "doubtful": true
+      },
+      {
+        "crop": 136,
+        "value": "generated-order-000061-tilt-light/supplierName",
+        "paper": "order",
+        "language": "en",
+        "kind": "tilt",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.608,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 137,
+        "value": "generated-000062-blur-medium/row-15-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.008,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 138,
+        "value": "generated-vn1-000063-fold-light/buyerAddress",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.161,
+        "height": 13.98,
+        "doubtful": true
+      },
+      {
+        "crop": 139,
+        "value": "generated-long-000021-blur-heavy/row-35-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.963,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 140,
+        "value": "generated-vn1-000061-fold-light/row-1-description",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.194,
+        "height": 13.93,
+        "doubtful": true
+      },
+      {
+        "crop": 141,
+        "value": "generated-vn1-000063-blur-medium/buyerName",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "read",
+        "score": 1.101,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 142,
+        "value": "generated-receipt-000063-blur-medium/row-0-description",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.218,
+        "height": 11.0,
+        "doubtful": false
+      },
+      {
+        "crop": 143,
+        "value": "generated-vn2-000041-noise-heavy/row-4-quantity",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "noise",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.459,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 144,
+        "value": "generated-order-000062-shadow-heavy/supplierName",
+        "paper": "order",
+        "language": "en",
+        "kind": "shadow",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.499,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 145,
+        "value": "generated-long-000021-blur-heavy/row-15-description",
+        "paper": "long",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.941,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 146,
+        "value": "generated-order-000061-noise-medium/total",
+        "paper": "order",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.601,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 147,
+        "value": "generated-vn2-000043-camera-heavy/row-0-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "camera",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": false,
+          "B": false,
+          "C": false
+        },
+        "rule": "unreadable",
+        "score": 0.971,
+        "height": 7.92,
+        "doubtful": true
+      },
+      {
+        "crop": 148,
+        "value": "generated-receipt-000062-blur-heavy/row-5-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.992,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 149,
+        "value": "generated-vn1-000062-fade-medium/row-3-description",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fade",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.282,
+        "height": 15.0,
+        "doubtful": false
+      },
+      {
+        "crop": 150,
+        "value": "generated-receipt-000061-stamp-heavy/row-0-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "stamp",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.226,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 151,
+        "value": "generated-order-000062-stain-heavy/row-6-unitPrice",
+        "paper": "order",
+        "language": "en",
+        "kind": "stain",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.667,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 152,
+        "value": "generated-000063-blur-medium/row-5-unitPrice",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.148,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 153,
+        "value": "generated-receipt-000063-blur-heavy/row-8-amount",
+        "paper": "receipt",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.982,
+        "height": 12.0,
+        "doubtful": true
+      },
+      {
+        "crop": 154,
+        "value": "generated-vn1-000063-fold-light/row-5-amount",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "fold",
+        "level": "light",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.613,
+        "height": 12.95,
+        "doubtful": false
+      },
+      {
+        "crop": 155,
+        "value": "generated-hi-000003-blur-heavy/hidden",
+        "paper": "hi",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "unreadable",
+        "score": 0.932,
+        "height": 14.0,
+        "doubtful": true
+      },
+      {
+        "crop": 156,
+        "value": "generated-000064-noise-medium/row-0-quantity",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.659,
+        "height": 14.0,
+        "doubtful": false
+      },
+      {
+        "crop": 157,
+        "value": "generated-vn2-000041-fold-medium/row-2-description",
+        "paper": "vn2",
+        "language": "vi",
+        "kind": "fold",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.187,
+        "height": 13.9,
+        "doubtful": true
+      },
+      {
+        "crop": 158,
+        "value": "generated-000064-blur-heavy/buyerTaxId",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "blur",
+        "level": "heavy",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": false,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.035,
+        "height": 13.0,
+        "doubtful": false
+      },
+      {
+        "crop": 159,
+        "value": "generated-000061-camera-medium/row-9-taxRate",
+        "paper": "invoice",
+        "language": "en",
+        "kind": "camera",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.457,
+        "height": 9.98,
+        "doubtful": false
+      },
+      {
+        "crop": 160,
+        "value": "generated-vn1-000064-noise-medium/row-1-amount",
+        "paper": "vn1",
+        "language": "vi",
+        "kind": "noise",
+        "level": "medium",
+        "eye": {
+          "A": "read",
+          "B": "read",
+          "C": "read"
+        },
+        "plain": {
+          "A": true,
+          "B": true,
+          "C": true
+        },
+        "rule": "read",
+        "score": 1.592,
+        "height": 14.0,
+        "doubtful": false
       }
     ]
   }

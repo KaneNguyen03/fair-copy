@@ -2,6 +2,8 @@
 
 Generated pages now come out as a scanner, a phone, a fold, a cup, a stamp, failing toner, a shadow or a noisy line would leave them, with boxes that follow the pixels and a measured rule for what still reads. Branch `KaneNguyen03/fc-07-damage` from `main` at `c567ad1`, merged once with `main` at `a2fd031` (pull request #8). What it is and why: `docs/damage.md`.
 
+Where this log says that I looked, or names the eye, it means an AI model looking at an image, not a person: Claude, the model that built this entry, set the levels by looking and read the 452 crops of the pilot, measure and check samples, and three other AI agents, none of them the author, read the 160 crops of the fresh sample. No person has read any of the crops.
+
 ## What was read first
 
 - In the plan: entry 7, the Augraphy rows in the tool table and the risks, the cost row "Render and degrade generated pages", the splits and the slices of ten documents.
@@ -84,6 +86,15 @@ The coordinator read the sheets, the heavy crops and the eye check at `6c0d5c3` 
 
 Run 52173850487 of the workflow `damage` on `c39ad0c`: the new table of 45 hashes came out the same in all 15 jobs (AMD EPYC 9V74, 9V45 and 7763, Intel Xeon Platinum 8573C and Xeon 6975P-C, Arm Neoverse-N2), and the measure gave the shares in `docs/damage.md`; levels out of order: 9 pages under stamp and 1 under noise, none under fold. Seconds a page now run 0.15 (fade) to 0.65 (fold), 0.29 on average. The contact sheets were made again; the folds meet along their creases, and the spill shows its rim and soak.
 
+## The fresh sample, read
+
+Three other AI agents read the 160 fresh crops at `3fbed99` without the key, as numbered strips at twice their size, eight on a sheet, each reader with the sheets in an order of its own; the coordinator compared their 480 readings with the key and gave me the readings. A script outside the repository read the key and the readings from the coordinator's folder, outside the repository too, compared them letter by letter with whitespace aside, and wrote the sample `fresh` into `docs/damage/eye-check.json` with the three verdicts for each crop, whether each reader called every character plain, the letter height and whether the value is doubtful. It quotes only what was not read exactly: one reading.
+
+- My count agrees with the coordinator's: outside the bands, the 88 crops the rule calls readable were read exactly by all three, and the one it calls unreadable (crop 127, heavy noise, score 0.94) was read exactly by all three, none of them calling it plain: 1 of 89 against the rule, 1.1%, Wilson 95% interval 0.2% to 6.1%, against an aim of at most 3 in 100. Inside the bands, a majority read all 71 and all three read 70 (one `?` from one reader on crop 21); all 31 under heavy blur were read by all three; in 22 of the 71 at most one reader called every character plain.
+- Two readings of the comparison that the coordinator's message left open. The readers wrote a two-line address with a line break (crops 58 and 78), and three crops of an invoice number's second copy show the colon of its label in the crop's margin of 8 pixels (crops 81, 83 and 108, nine readings): both are left aside, as the coordinator's counts show they were; otherwise 15 readings of 5 crops would count as misread.
+- The repeated texts: 119 distinct texts on 160 crops. Counted within each half of the numbering, as the coordinator did, 47 crops share their text with another and 113 stand alone, 49 of them doubtful (48 read by all three, 1 by two). Counted over the whole sample, which every reader saw, 63 share and 97 stand alone, 39 of them doubtful, every one read exactly by all three.
+- So the bands are wide on the safe side: they keep out values an eye can read, under heavy blur most. No code, setting, band or bar moved; narrowing the bands is named for entry 11 in `docs/damage.md`.
+
 ## Each new test failing once
 
 A script outside the repository writes each fault into its file, runs the test named and restores the file.
@@ -145,6 +156,7 @@ D19 first stayed green, because the copy test covered only the total and read it
 | `npm run lint`                                     | 0       | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py` and `cord_lines.py`                                     |
 | `npm run typecheck`                                | 0       | `tsc -b`, Ruff's ANN rules, mypy strict over 71 files                                                                     |
 | `npm test`, three times in a row on the final head | 0, 0, 0 | Vitest 674 and pytest 1574 passed each time; the times are in the pull request's logs comment                             |
+| `npm test` once, after the fresh sample's data     | 0       | Vitest 674 and pytest 1574 passed, on the tree of the commit that adds the sample before this row was written             |
 | CI on the pull request                             | success | `lint`, `types`, `test`; the test job's pytest took 88 s on the runner at `c39ad0c`, against about 31 s before this entry |
 
 Before every push, every added line of the branch's diff, documents included, was counted against the 7,311 printed rows of CORD's labels, caption and amount together: no document line matches a row that stands on fewer than three receipts; two lines of code match a figure beside a word that is a whole row on one receipt and part of a row on 16 or more.
