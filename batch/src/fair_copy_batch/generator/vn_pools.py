@@ -283,7 +283,7 @@ FREIGHT = (
     ),
     Ware(
         "Cước vận chuyển container 40 feet,"
-        " tuyến cảng Gành Rạ - kho Mỏ Rơm, BKS 42C-266.09",
+        " tuyến cảng Đồi Lác - kho Mỏ Rơm, BKS 42C-266.09",
         "chuyến",
         3200000,
         5500000,
@@ -292,7 +292,7 @@ FREIGHT = (
         ANY_DAY,
     ),
     Ware(
-        "Cước vận chuyển hàng lạnh xe 2,5 tấn, tuyến Đồi Lác - Gành Rạ, BKS 42C-731.52",
+        "Cước vận chuyển xe tải 2,5 tấn, tuyến Đồi Lác - Gành Rạ, BKS 42C-731.52",
         "chuyến",
         1400000,
         2400000,
@@ -590,7 +590,7 @@ PROVISIONS = (
         ANY_DAY,
     ),
     Ware(
-        "Ly giấy dùng một lần (gói 50 cái)",
+        "Cốc giấy dùng một lần (gói 50 cái)",
         "gói",
         25000,
         45000,

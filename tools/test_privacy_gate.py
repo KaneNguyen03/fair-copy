@@ -37,6 +37,7 @@ def sign_off(root: Path, name: str, data: bytes) -> None:
 
 planted = {
     "a PNG image": ("data/receipt.png", png),
+    "a PNG image renamed to .txt": ("docs/receipt.txt", png),
     "a JPEG image under another suffix": ("docs/notes.md", jpeg),
     "a PDF": ("data/invoice.pdf", pdf),
     "a PDF without its suffix": ("data/invoice", pdf),

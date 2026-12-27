@@ -216,7 +216,6 @@
     },
     "fatura": {
       "fields": [
-        "buyerTaxId",
         "buyerAddress",
         "series",
         "periodStart",

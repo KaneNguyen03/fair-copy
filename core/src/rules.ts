@@ -32,7 +32,7 @@ import {
   type Reading,
   sameValue,
 } from "./normalise.ts";
-import { currencies, ownValue, taxRates } from "./reference.ts";
+import { currencies, notLookedFor, ownValue, taxRates } from "./reference.ts";
 
 type RowFieldName = Exclude<keyof LineItem, "at">;
 
@@ -247,18 +247,23 @@ type Parts = {
   rounding: Money | "zero" | undefined;
 };
 
-const partsOf = (document: Document): Parts => {
-  const { subtotal, total, tax, serviceCharge, discount, rounding } =
-    document.fields;
-  return {
-    subtotal: money(subtotal),
-    total: money(total),
-    tax: addend(tax),
-    service: addend(serviceCharge),
-    discount: addend(discount),
-    rounding: addend(rounding),
-  };
-};
+const sourceAddend = (
+  document: Document,
+  name: "tax" | "serviceCharge" | "discount" | "rounding",
+): Money | "zero" | undefined =>
+  document.fields[name].status === "not-looked-for" &&
+  notLookedFor[document.source].fields.includes(name)
+    ? "zero"
+    : addend(document.fields[name]);
+
+const partsOf = (document: Document): Parts => ({
+  subtotal: money(document.fields.subtotal),
+  total: money(document.fields.total),
+  tax: sourceAddend(document, "tax"),
+  service: sourceAddend(document, "serviceCharge"),
+  discount: sourceAddend(document, "discount"),
+  rounding: sourceAddend(document, "rounding"),
+});
 
 const lineAmounts = (document: Document): Money[] | undefined => {
   const rows = rowsOf(document);
