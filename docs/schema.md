@@ -15,52 +15,52 @@ The schema is a JSON file rather than TypeScript because the Python generator of
 
 ## A document
 
-| Key             | Meaning                                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------------- |
-| `schemaVersion` | `1`. See "How the schema changes".                                                                          |
-| `id`            | Letters, digits, `.`, `_` and `-`, up to 80.                                                                |
-| `source`        | `cord`, `fcc`, `own-receipt`, `print-capture`, `fatura` or `generated`.                                     |
-| `kind`          | `invoice` or `receipt`.                                                                                     |
-| `locale`        | `vi-VN`, `id-ID`, `en-GB`, `en-US`, or `null` when nothing decides it.                                      |
-| `country`       | `VN`, `ID`, `GB`, `US` or `null`; it selects the tax-number format and the tax rates.                       |
-| `currency`      | The currency the document is written in, from its template, its dataset or its printed currency, or `null`. |
-| `pageCount`     | 1 to 50: the pages given to the extractors.                                                                 |
-| `fields`        | The 23 fields below, each always present.                                                                   |
-| `lineItems`     | `read` with at least one row and their location, or one of the three kinds of missing.                      |
+| Key             | Meaning                                                                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemaVersion` | `1`. See "How the schema changes".                                                                                                                 |
+| `id`            | Letters, digits, `.`, `_` and `-`, up to 80.                                                                                                       |
+| `source`        | `cord`, `fcc`, `own-receipt`, `print-capture`, `fatura` or `generated`.                                                                            |
+| `kind`          | `invoice`, `receipt` or `order` (a buyer's purchase order: its number is `poNumber`, and the invoice's own fields it does not print are `absent`). |
+| `locale`        | `vi-VN`, `id-ID`, `en-GB`, `en-US`, or `null` when nothing decides it.                                                                             |
+| `country`       | `VN`, `ID`, `GB`, `US` or `null`; it selects the tax-number format and the tax rates.                                                              |
+| `currency`      | The currency the document is written in, from its template, its dataset or its printed currency, or `null`.                                        |
+| `pageCount`     | 1 to 50: the pages given to the extractors.                                                                                                        |
+| `fields`        | The 23 fields below, each always present.                                                                                                          |
+| `lineItems`     | `read` with at least one row and their location, or one of the three kinds of missing.                                                             |
 
 ## Each field in one line
 
-| Field              | Value        | Normalised as                                                                                              |
-| ------------------ | ------------ | ---------------------------------------------------------------------------------------------------------- |
-| `supplierName`     | text         | NFC, look-alike Ð read as Đ, invisible marks removed, trimmed, spaces collapsed, case-folded               |
-| `supplierTaxId`    | tax number   | `{ country, id }`: the number found in the text, separators removed                                        |
-| `supplierAddress`  | text         | as a name                                                                                                  |
-| `buyerName`        | text         | as a name; FCC's advertiser                                                                                |
-| `buyerTaxId`       | tax number   | as `supplierTaxId`                                                                                         |
-| `buyerAddress`     | text         | as a name                                                                                                  |
-| `series`           | identifier   | the Vietnamese invoice symbol (ký hiệu), as `number`                                                       |
-| `number`           | identifier   | upper case, separators removed                                                                             |
-| `issueDate`        | date         | ISO 8601                                                                                                   |
-| `dueDate`          | date         | ISO 8601                                                                                                   |
-| `poNumber`         | identifier   | as `number`; FCC's order number                                                                            |
-| `periodStart`      | date         | ISO 8601; FCC's flight start                                                                               |
-| `periodEnd`        | date         | ISO 8601; FCC's flight end                                                                                 |
-| `currency`         | currency     | the printed currency, ISO 4217                                                                             |
-| `subtotal`         | money        | `{ minor, currency }`                                                                                      |
-| `discount`         | money        | a positive amount that the total subtracts, whatever sign, bracket or `(-)` the paper prints               |
-| `taxRate`          | rate         | `{ milliPercent }`, thousandths of a per cent (8.875% = 8875), or `exempt` (KCT) or `not-declared` (KKKNT) |
-| `tax`              | money        | `{ minor, currency }`                                                                                      |
-| `serviceCharge`    | money        | `{ minor, currency }`                                                                                      |
-| `rounding`         | money        | signed: what the paper adds to make a cash total                                                           |
-| `total`            | money        | `{ minor, currency }`                                                                                      |
-| `amountDue`        | money        | `{ minor, currency }`; FATURA's AMOUNT DUE                                                                 |
-| `bankAccount`      | bank account | `{ scheme, country, number, bankCode, bankName }`; the bank printed after its own number, or `null`        |
-| line `description` | text         | as a name                                                                                                  |
-| line `quantity`    | quantity     | `{ milli }`, thousandths                                                                                   |
-| line `unitPrice`   | unit price   | `{ micro, currency }`, millionths of the currency's main unit                                              |
-| line `discount`    | money        | as `discount`; CORD's `menu.discountprice`                                                                 |
-| line `taxRate`     | rate         | as `taxRate`, when the paper prints a rate on each line                                                    |
-| line `amount`      | money        | `{ minor, currency }`; CORD's `menu.price`                                                                 |
+| Field              | Value        | Normalised as                                                                                                                                                                                 |
+| ------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `supplierName`     | text         | NFC, look-alike Ð read as Đ, invisible marks removed, trimmed, spaces collapsed, case-folded                                                                                                  |
+| `supplierTaxId`    | tax number   | `{ country, id }`: the number found in the text, separators removed                                                                                                                           |
+| `supplierAddress`  | text         | as a name                                                                                                                                                                                     |
+| `buyerName`        | text         | as a name; FCC's advertiser                                                                                                                                                                   |
+| `buyerTaxId`       | tax number   | as `supplierTaxId`                                                                                                                                                                            |
+| `buyerAddress`     | text         | as a name                                                                                                                                                                                     |
+| `series`           | identifier   | the Vietnamese invoice symbol (ký hiệu), as `number`                                                                                                                                          |
+| `number`           | identifier   | upper case, separators removed                                                                                                                                                                |
+| `issueDate`        | date         | ISO 8601                                                                                                                                                                                      |
+| `dueDate`          | date         | ISO 8601                                                                                                                                                                                      |
+| `poNumber`         | identifier   | as `number`; FCC's order number                                                                                                                                                               |
+| `periodStart`      | date         | ISO 8601; FCC's flight start                                                                                                                                                                  |
+| `periodEnd`        | date         | ISO 8601; FCC's flight end                                                                                                                                                                    |
+| `currency`         | currency     | the printed currency, ISO 4217: a code or word printed for it ("Currency GBP"); a "£" inside an amount is not this field, and entry 11 does not count a reader wrong who answers GBP from one |
+| `subtotal`         | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `discount`         | money        | a positive amount that the total subtracts, whatever sign, bracket or `(-)` the paper prints                                                                                                  |
+| `taxRate`          | rate         | `{ milliPercent }`, thousandths of a per cent (8.875% = 8875), or `exempt` (KCT) or `not-declared` (KKKNT)                                                                                    |
+| `tax`              | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `serviceCharge`    | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `rounding`         | money        | signed: what the paper adds to make a cash total                                                                                                                                              |
+| `total`            | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `amountDue`        | money        | `{ minor, currency }`; FATURA's AMOUNT DUE                                                                                                                                                    |
+| `bankAccount`      | bank account | `{ scheme, country, number, bankCode, bankName }`; the bank printed after its own number, or `null`                                                                                           |
+| line `description` | text         | as a name                                                                                                                                                                                     |
+| line `quantity`    | quantity     | `{ milli }`, thousandths                                                                                                                                                                      |
+| line `unitPrice`   | unit price   | `{ micro, currency }`, millionths of the currency's main unit                                                                                                                                 |
+| line `discount`    | money        | as `discount`; CORD's `menu.discountprice`                                                                                                                                                    |
+| line `taxRate`     | rate         | as `taxRate`, when the paper prints a rate on each line                                                                                                                                       |
+| line `amount`      | money        | `{ minor, currency }`; CORD's `menu.price`                                                                                                                                                    |
 
 Money is an integer of minor units with its currency, and the number of minor digits comes from the currency (`reference.json`): VND 0, IDR 2, GBP 2, USD 2, EUR 2. A unit price may carry up to six decimals, because a net price worked back from a gross one has them, and ends at ±9,007,199,254.740991 main units: `micro` is the largest whole number JavaScript and JSON hold exactly, so a unit price above about 9 billion dong or rupiah is refused. A location is a page number and a box `[x0, y0, x1, y1]` in fractions of the width and height of the image the extractor receives, so it does not depend on the resolution of a scan. Several locations mean the parts of one value, such as a row split across two pages.
 
@@ -113,7 +113,7 @@ A validator flags; it never changes a value. A rule runs only when the fields it
 
 Reference data behind the rules (`reference.json`, `core/src/check-digits.ts`):
 
-- **Amount bounds**, at or above which an amount or unit price is flagged: a receipt 100 million VND or IDR, 10,000 GBP, USD or EUR; an invoice 100 billion VND or IDR, 10 million GBP, USD or EUR. A unit price ends at about 9 billion, so the invoice bound of VND and IDR never applies to it. In VND and IDR the invoice bound cannot catch a ten-digit phone or tax number read as an amount.
+- **Amount bounds**, at or above which an amount or unit price is flagged: a receipt 100 million VND or IDR, 10,000 GBP, USD or EUR; an invoice, and an order, 100 billion VND or IDR, 10 million GBP, USD or EUR. A unit price ends at about 9 billion, so the invoice bound of VND and IDR never applies to it. In VND and IDR the invoice bound cannot catch a ten-digit phone or tax number read as an amount.
 - **Tolerances**: a sum or a total within one rounding unit (one minor unit, except IDR, whose receipts print whole rupiah: 100 minor units). A line within two rounding units plus half a unit of the unit price's last printed digit times the quantity, plus, when the quantity has decimals, half a unit of its last digit times the price. The tax within the larger of one rounding unit and half a rounding unit for each line. Plan section 2 says one minor unit; this is a recorded departure.
 - **Tax rates**: Vietnam 0, 5 and 10%, and 8% for issue dates from 1 February to 31 December 2022 and from 1 July 2023 to 31 December 2026; Indonesia 10, 11 and 12% (PPN, and the regional restaurant tax, which is capped at 10% rather than fixed at it); United Kingdom 0, 5 and 20%. The United States has no national list, so the rule does not run there. When every line carries the same rate, that rate is checked as if printed at the foot, with the discount and the service charge; a different rate printed at the foot is checked instead. When the lines carry different rates and every line has an amount, the tax is the sum of amount × rate, of (amount less the line's own discount) × rate, or of the first scaled by (lines + service − discount) ÷ lines. `exempt` and `not-declared` mean no tax. A price may contain the tax: the total then equals subtotal plus service, less the discount, plus the rounding, and the tax equals that amount times rate ÷ (100% + rate). Both identities must hold, so a misread total is still caught. On a paper without a subtotal, `lines-sum` asks the total to be the lines plus service, less the discount, plus the rounding, plus the tax, or the same without the tax only when the tax fits the fraction inside the total; it says nothing when a tax, service, discount or rounding is unreadable, invalid or not looked for.
 - **Tax numbers**, the algorithms as python-stdnum documents them: Vietnam's MST has 10 digits, or 13 written as ten, a hyphen and three (a hyphenated text of another shape is invalid), check digit 10 − (Σ weights 31, 29, 23, 19, 17, 13, 7, 5, 3 mod 11), and a 12-digit personal number with no check digit; Indonesia's NPWP has 15 digits with a Luhn digit ninth, or 16 digits, a leading 0 with a Luhn digit tenth, otherwise a NIK not checked here; a British VAT number has 9 or 12 digits, weights 8 to 2, 10, 1 mod 97 in 0, 42 or 55 (0 for numbers below 100), or GD or HA with three digits; an American EIN has 9 digits and no check digit.
@@ -125,11 +125,11 @@ Reference data behind the rules (`reference.json`, `core/src/check-digits.ts`):
 - **FCC**: only advertiser, order number and flight dates are labelled; the order number is taken as `poNumber` and the flight as the period. The labels are volunteers' answers, not the printed strings, so entry 9 reports only the normalised match, writes `at` as `[]`, and leaves out documents that are not invoices or extends `kind`.
 - **Kane's receipts**: payment method, cashier and change.
 - **FATURA**: its TABLE is one region with no rows, so `lineItems` is not looked for. TOTAL WORDS, NOTE, CONDITIONS, LOGO, TITLE, the seller's e-mail and site, SEND TO and PAYMENT DETAILS have no field, and it has no service, rate, rounding or currency class. BUYER holds name, address, telephone and e-mail in one block: its first line is `buyerName`, and `buyerAddress` is not-looked-for. Its labels include captions ("TOTAL 828.69 EUR"), which entry 8 strips before reading. Its dates and totals are random, so `date-order` flags about half of the documents with both dates; entry 8 publishes the flags on its truth by rule, and entry 15 leaves `date-order` out for this source.
-- **Generated and print-and-capture**: stamps, handwriting and folds are degradations, not fields. An invoice also prints the supplier's telephone, e-mail and website, the payment terms and a payment reference that repeats the invoice number; the bank's name stands before the IBAN, so `bankName` is null.
+- **Generated and print-and-capture**: stamps, handwriting and folds are degradations, not fields. An invoice also prints the supplier's telephone, e-mail and website, the payment terms and a payment reference that repeats the invoice number; the bank's name stands before the IBAN, so `bankName` is null. On a two-rate invoice it prints the net and VAT of each rate, after a discount the net after it, and on a long invoice "Page x of y". A till receipt prints the shop's telephone, how it was paid, and for cash the sum handed over and the change. A purchase order prints the buyer's telephone and e-mail, a deliver-by date, the name of whoever ordered and a signature line.
 
 ## How the schema changes
 
-A change of a required key or of a value's type raises `schemaVersion` and moves every committed file to the new shape in the same pull request; a reader refuses a version it does not know. The sealed 30 documents of entry 10 are hashed over their images and source labels, not over the document JSON, so a migration does not break the seal.
+Adding a value to an enum, as entry 6a added `order` to `kind`, is neither a new required key nor a new type, so `schemaVersion` stays 1 and no file moves. A change of a required key or of a value's type raises `schemaVersion` and moves every committed file to the new shape in the same pull request; a reader refuses a version it does not know. The sealed 30 documents of entry 10 are hashed over their images and source labels, not over the document JSON, so a migration does not break the seal.
 
 ## What a later entry may not assume
 

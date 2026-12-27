@@ -4,6 +4,7 @@ import cordTotalOnly from "./examples/cord-total-only.json" with { type: "json" 
 import fatura from "./examples/fatura-invoice.json" with { type: "json" };
 import fcc from "./examples/fcc-invoice.json" with { type: "json" };
 import generated from "./examples/generated-invoice.json" with { type: "json" };
+import generatedOrder from "./examples/generated-order.json" with { type: "json" };
 import ownReceipt from "./examples/own-receipt.json" with { type: "json" };
 import printCapture from "./examples/print-capture-invoice.json" with { type: "json" };
 import type { Document } from "./document.generated.ts";
@@ -22,6 +23,7 @@ const examples = [
   fatura,
   fcc,
   generated,
+  generatedOrder,
   ownReceipt,
   printCapture,
 ] as Document[];

@@ -7,6 +7,12 @@ import typst
 
 PACKAGE = Path(__file__).parent
 TEMPLATE = PACKAGE / "templates" / "invoice.typ"
+TEMPLATES = {
+    "invoice": TEMPLATE,
+    "long": TEMPLATE,
+    "receipt": PACKAGE / "templates" / "receipt.typ",
+    "order": PACKAGE / "templates" / "order.typ",
+}
 FONTS = PACKAGE / "fonts"
 PPI = 150.0
 
@@ -24,7 +30,7 @@ class Mark:
 @dataclass(frozen=True)
 class Rendered:
     pdf: bytes
-    png: bytes
+    pngs: tuple[bytes, ...]
     marks: tuple[Mark, ...]
     page_count: int
     width: float
@@ -35,17 +41,8 @@ def invoice_input(data: dict[str, object]) -> dict[str, str]:
     return {"invoice": json.dumps(data, ensure_ascii=False, sort_keys=True)}
 
 
-def marks_of(template: Path, inputs: dict[str, str]) -> tuple[Mark, ...]:
-    found = json.loads(
-        typst.query(
-            str(template),
-            "<fc>",
-            field="value",
-            font_paths=[str(FONTS)],
-            ignore_system_fonts=True,
-            sys_inputs=inputs,
-        )
-    )
+def marks_of(compiler: typst.Compiler) -> tuple[Mark, ...]:
+    found = json.loads(compiler.query("<fc>", field="value"))
     return tuple(
         Mark(
             str(entry["key"]),
@@ -60,24 +57,17 @@ def marks_of(template: Path, inputs: dict[str, str]) -> tuple[Mark, ...]:
 
 
 def render(data: dict[str, object], template: Path = TEMPLATE) -> Rendered:
-    inputs = invoice_input(data)
-    pdf = typst.compile(
+    compiler = typst.Compiler(
         str(template),
-        format="pdf",
         font_paths=[str(FONTS)],
         ignore_system_fonts=True,
-        sys_inputs=inputs,
+        sys_inputs=invoice_input(data),
     )
-    pages: bytes | list[bytes] = typst.compile(
-        str(template),
-        format="png",
-        ppi=PPI,
-        font_paths=[str(FONTS)],
-        ignore_system_fonts=True,
-        sys_inputs=inputs,
-    )
-    png = pages if isinstance(pages, bytes) else pages[0]
-    page_count = 1 if isinstance(pages, bytes) else len(pages)
+    pdf = compiler.compile(format="pdf")
+    pages = compiler.compile(format="png", ppi=PPI)
+    assert isinstance(pdf, bytes)
+    assert pages is not None
+    pngs = (pages,) if isinstance(pages, bytes) else tuple(pages)
     with pypdfium2.PdfDocument(pdf) as document:
         width, height = document[0].get_size()
-    return Rendered(pdf, png, marks_of(template, inputs), page_count, width, height)
+    return Rendered(pdf, pngs, marks_of(compiler), len(pngs), width, height)

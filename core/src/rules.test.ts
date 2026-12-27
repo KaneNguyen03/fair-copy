@@ -20,6 +20,7 @@ import cordTotalOnly from "./examples/cord-total-only.json" with { type: "json" 
 import fatura from "./examples/fatura-invoice.json" with { type: "json" };
 import fcc from "./examples/fcc-invoice.json" with { type: "json" };
 import generated from "./examples/generated-invoice.json" with { type: "json" };
+import generatedOrder from "./examples/generated-order.json" with { type: "json" };
 import ownReceipt from "./examples/own-receipt.json" with { type: "json" };
 import printCapture from "./examples/print-capture-invoice.json" with { type: "json" };
 import {
@@ -46,6 +47,7 @@ const examples = [
   fatura,
   fcc,
   generated,
+  generatedOrder,
   ownReceipt,
   printCapture,
 ] as Document[];
@@ -1650,6 +1652,23 @@ const sortedKeys = (value: unknown): unknown =>
       : value;
 
 describe("the rules on cases the spike and the review met", () => {
+  it("bound an order's amounts as an invoice's, above a receipt's", () => {
+    const order = generatedOrder as Document;
+    const boundFlags = (minor: number) =>
+      validate({
+        ...order,
+        fields: {
+          ...order.fields,
+          total: read(formatAmount({ minor, currency: "GBP" }, "en-GB"), {
+            minor,
+            currency: "GBP",
+          }),
+        },
+      }).filter((flag) => flag.rule === "amount-bound");
+    expect(boundFlags(2_000_000)).toEqual([]);
+    expect(boundFlags(1_000_000_000)).toHaveLength(1);
+  });
+
   it("flag an eleven-digit number read as a receipt total", () => {
     const receipt = cordTotalOnly as Document;
     const total = { minor: 12_345_678_901 * 100, currency: "IDR" as const };

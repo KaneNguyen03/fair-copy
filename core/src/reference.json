@@ -7,7 +7,8 @@
       "markers": ["vnđ", "vnd", "đồng", "₫", "đ"],
       "bound": {
         "receipt": 100000000,
-        "invoice": 100000000000
+        "invoice": 100000000000,
+        "order": 100000000000
       }
     },
     "IDR": {
@@ -17,7 +18,8 @@
       "markers": ["rupiah", "idr.", "idr", "rp.", "rp"],
       "bound": {
         "receipt": 100000000,
-        "invoice": 100000000000
+        "invoice": 100000000000,
+        "order": 100000000000
       }
     },
     "GBP": {
@@ -27,7 +29,8 @@
       "markers": ["gbp", "£"],
       "bound": {
         "receipt": 10000,
-        "invoice": 10000000
+        "invoice": 10000000,
+        "order": 10000000
       }
     },
     "USD": {
@@ -37,7 +40,8 @@
       "markers": ["us $", "us$", "usd", "$"],
       "bound": {
         "receipt": 10000,
-        "invoice": 10000000
+        "invoice": 10000000,
+        "order": 10000000
       }
     },
     "EUR": {
@@ -47,7 +51,8 @@
       "markers": ["eur", "€"],
       "bound": {
         "receipt": 10000,
-        "invoice": 10000000
+        "invoice": 10000000,
+        "order": 10000000
       }
     }
   },

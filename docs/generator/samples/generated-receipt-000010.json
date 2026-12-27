@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-receipt-000010",
+  "source": "generated",
+  "kind": "receipt",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Spokesford Cycles",
+      "value": "spokesford cycles",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.05,
+            0.064646,
+            0.95,
+            0.09666
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "GB753271730",
+      "value": {
+        "country": "GB",
+        "id": "753271730"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.468245,
+            0.225247,
+            0.701116,
+            0.249612
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "27 Bridge End Oxlip Down QU7 1FU",
+      "value": "27 bridge end oxlip down qu7 1fu",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.05,
+            0.115665,
+            0.95,
+            0.175037
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "absent"
+    },
+    "buyerTaxId": {
+      "status": "absent"
+    },
+    "buyerAddress": {
+      "status": "absent"
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "read",
+      "text": "5072/71521",
+      "value": "507271521",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.738299,
+            0.280019,
+            0.95,
+            0.304384
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "04/12/2026 16:24",
+      "value": "2026-12-04",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.611278,
+            0.315158,
+            0.95,
+            0.339523
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "absent"
+    },
+    "poNumber": {
+      "status": "absent"
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "absent"
+    },
+    "subtotal": {
+      "status": "absent"
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "value": {
+        "milliPercent": 20000
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.13468,
+            0.821211,
+            0.198191,
+            0.845575
+          ]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "£20.99",
+      "value": {
+        "minor": 2099,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.822979,
+            0.821211,
+            0.95,
+            0.845575
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£125.93",
+      "value": {
+        "minor": 12593,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.764762,
+            0.70168,
+            0.95,
+            0.733694
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "absent"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Inner tube, 700 x 25c",
+          "value": "inner tube, 700 x 25c",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.05,
+                0.36993,
+                0.494572,
+                0.394295
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.0875,
+                0.409498,
+                0.10867,
+                0.433863
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£6.99",
+          "value": {
+            "micro": 6990000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.17218,
+                0.409498,
+                0.278031,
+                0.433863
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£13.98",
+          "value": {
+            "minor": 1398,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.822979,
+                0.36993,
+                0.95,
+                0.394295
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.05,
+              0.36993,
+              0.95,
+              0.433863
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Gear cable, stainless",
+          "value": "gear cable, stainless",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.05,
+                0.449067,
+                0.494572,
+                0.473431
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "absent"
+        },
+        "unitPrice": {
+          "status": "absent"
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£6.99",
+          "value": {
+            "minor": 699,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.844149,
+                0.449067,
+                0.95,
+                0.473431
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.05,
+              0.449067,
+              0.95,
+              0.473431
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Folding tyre, 700 x 28c",
+          "value": "folding tyre, 700 x 28c",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.05,
+                0.488635,
+                0.536913,
+                0.512999
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "absent"
+        },
+        "unitPrice": {
+          "status": "absent"
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£34.99",
+          "value": {
+            "minor": 3499,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.822979,
+                0.488635,
+                0.95,
+                0.512999
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.05,
+              0.488635,
+              0.95,
+              0.512999
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Puncture repair, labour",
+          "value": "puncture repair, labour",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.05,
+                0.528203,
+                0.536913,
+                0.552568
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "absent"
+        },
+        "unitPrice": {
+          "status": "absent"
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£12.00",
+          "value": {
+            "minor": 1200,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.822979,
+                0.528203,
+                0.95,
+                0.552568
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.05,
+              0.528203,
+              0.95,
+              0.552568
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Brake pads, pair",
+          "value": "brake pads, pair",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.05,
+                0.567771,
+                0.388722,
+                0.592136
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "2",
+          "value": {
+            "milli": 2000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.0875,
+                0.60734,
+                0.10867,
+                0.631704
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£8.99",
+          "value": {
+            "micro": 8990000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.17218,
+                0.60734,
+                0.278031,
+                0.631704
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£17.98",
+          "value": {
+            "minor": 1798,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.822979,
+                0.567771,
+                0.95,
+                0.592136
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.05,
+              0.567771,
+              0.95,
+              0.631704
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "D-lock, 13 mm",
+          "value": "d-lock, 13 mm",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.05,
+                0.646908,
+                0.325211,
+                0.671272
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "absent"
+        },
+        "unitPrice": {
+          "status": "absent"
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£39.99",
+          "value": {
+            "minor": 3999,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.822979,
+                0.646908,
+                0.95,
+                0.671272
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.05,
+              0.646908,
+              0.95,
+              0.671272
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.05,
+          0.36993,
+          0.95,
+          0.671272
+        ]
+      }
+    ]
+  }
+}

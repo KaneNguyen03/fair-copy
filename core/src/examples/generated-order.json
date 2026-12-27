@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "id": "example-generated-order",
+  "source": "generated",
+  "kind": "order",
+  "locale": "en-GB",
+  "country": "GB",
+  "currency": "GBP",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "Lowmoor Courier Company Ltd",
+      "value": "lowmoor courier company ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.095238, 0.240223, 0.327064, 0.250479]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "absent"
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Bay 3, Fieldgate Depot Lowmoor QJ1 1DY",
+      "value": "bay 3, fieldgate depot lowmoor qj1 1dy",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.095238, 0.257035, 0.25246, 0.282136]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "Thistledown Veterinary Group Ltd",
+      "value": "thistledown veterinary group ltd",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.085714, 0.050505, 0.463354, 0.066111]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "GB 201 6929 82",
+      "value": {
+        "country": "GB",
+        "id": "201692982"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.139301, 0.124291, 0.239635, 0.133432]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "The Paddocks, Ferry Lane Thistledown QT6 7BN",
+      "value": "the paddocks, ferry lane thistledown qt6 7bn",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.085714, 0.076035, 0.267832, 0.101136]
+        }
+      ]
+    },
+    "series": {
+      "status": "absent"
+    },
+    "number": {
+      "status": "absent"
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "20 Jan 2026",
+      "value": "2026-01-20",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.302381, 0.179874, 0.387459, 0.19013]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "absent"
+    },
+    "poNumber": {
+      "status": "read",
+      "text": "4504881779",
+      "value": "4504881779",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.095238, 0.179874, 0.181192, 0.19013]
+        }
+      ]
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "GBP",
+      "value": "GBP",
+      "at": [
+        {
+          "page": 1,
+          "box": [0.716667, 0.179874, 0.749305, 0.19013]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "£112.78",
+      "value": {
+        "minor": 11278,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.850043, 0.40615, 0.904762, 0.416406]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "value": {
+        "milliPercent": 20000
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.629913, 0.42718, 0.660846, 0.437436]
+        }
+      ]
+    },
+    "tax": {
+      "status": "read",
+      "text": "£22.56",
+      "value": {
+        "minor": 2256,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.857491, 0.42718, 0.904762, 0.437436]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "£135.34",
+      "value": {
+        "minor": 13534,
+        "currency": "GBP"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [0.848896, 0.44821, 0.904762, 0.458466]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "absent"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Packaging, double-wall box",
+          "value": "packaging, double-wall box",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.095238, 0.343056, 0.283392, 0.353311]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "5",
+          "value": {
+            "milli": 5000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.6295, 0.343056, 0.638095, 0.353311]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£4.22",
+          "value": {
+            "micro": 4220000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.727991, 0.343056, 0.766667, 0.353311]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£21.10",
+          "value": {
+            "minor": 2110,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.857491, 0.343056, 0.904762, 0.353311]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.095238, 0.343056, 0.904762, 0.353311]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Waiting time, driver",
+          "value": "waiting time, driver",
+          "at": [
+            {
+              "page": 1,
+              "box": [0.095238, 0.364759, 0.226923, 0.375015]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "3",
+          "value": {
+            "milli": 3000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.6295, 0.364759, 0.638095, 0.375015]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "£30.56",
+          "value": {
+            "micro": 30560000,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.719396, 0.364759, 0.766667, 0.375015]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "absent"
+        },
+        "amount": {
+          "status": "read",
+          "text": "£91.68",
+          "value": {
+            "minor": 9168,
+            "currency": "GBP"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [0.857491, 0.364759, 0.904762, 0.375015]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [0.095238, 0.364759, 0.904762, 0.375015]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [0.095238, 0.343056, 0.904762, 0.375015]
+      }
+    ]
+  }
+}
