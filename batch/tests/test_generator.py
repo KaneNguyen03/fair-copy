@@ -72,6 +72,7 @@ from fair_copy_batch.generator.vietnam import (
     LAYOUT_ONE_FONTS,
     LAYOUT_TWO_FONT,
     LAYOUT_TWO_INK,
+    LONGEST_DIGIT_RUN,
     PARTIES,
     House,
     draw_vn,
@@ -2055,3 +2056,66 @@ def test_no_template_asks_for_a_face_the_fonts_lack() -> None:
         for template in TEMPLATE_FOLDER.glob("*.typ")
         if "italic" in template.read_text(encoding="utf-8")
     ] == []
+
+
+LOOKED_UP_CODES = {*VAT_NOT_FOUND, *SHOP_VAT_NOT_FOUND, *VN_TAX_CODES_NOT_FOUND}
+
+
+@pytest.mark.parametrize("case", CASES, ids=case_id)
+def test_every_run_of_five_digits_on_a_page_is_the_papers_own_or_a_looked_up_code(
+    case: tuple[str, int],
+) -> None:
+    one = built(*case)
+    own = {
+        run
+        for _, text, _, _ in read_cells(one.draft)
+        for run in re.findall(r"\d+", text)
+    }
+    runs = set(re.findall(r"\d{5,}", page_text(one.rendered.pdf)))
+    assert sorted(runs - own - LOOKED_UP_CODES) == []
+
+
+def test_letters_break_every_run_of_digits_in_a_made_up_code() -> None:
+    longest = {
+        (layout, seed, code): max(
+            (len(run) for run in re.findall(r"\d+", code)), default=0
+        )
+        for layout in (1, 2)
+        for seed in range(1, 501)
+        for invoice in [draw_vn(seed, layout)]
+        for code in (invoice.authority, invoice.serial, invoice.lookup)
+    }
+    assert {key: run for key, run in longest.items() if run > LONGEST_DIGIT_RUN} == {}
+
+
+LAYOUT_TWO_NUMERALS = ("ngàn", "lẻ", "tư", "chẵn")
+
+
+@pytest.mark.parametrize(
+    "case",
+    [case for case in CASES if case[0] == "vn1" or (case[0] == "hi" and case[1] > 3)],
+    ids=case_id,
+)
+def test_layout_one_writes_its_amount_in_its_own_words(case: tuple[str, int]) -> None:
+    text = page_text(built(*case).rendered.pdf)
+    words = text.split("Số tiền viết bằng chữ:", 1)[1].split(".", 1)[0].lower().split()
+    assert words[-1] == "đồng"
+    assert [word for word in words if word in LAYOUT_TWO_NUMERALS] == []
+
+
+@pytest.mark.parametrize("case", VN_PAGE_CASES, ids=case_id)
+def test_a_vietnamese_paper_is_a_vat_invoice_of_its_own_year(
+    case: tuple[str, int],
+) -> None:
+    one = built(*case)
+    fields = truth_of(case)["fields"]
+    year = date.fromisoformat(fields["issueDate"]["value"]).year % 100
+    series = fields["series"]["text"]
+    text = page_text(one.rendered.pdf)
+    if one.data["paper"] == "vn1":
+        assert re.fullmatch(rf"1C{year:02d}T[A-Z]{{2}}", series)
+        assert holds(text, "HOÁ ĐƠN GIÁ TRỊ GIA TĂNG")
+    else:
+        assert re.fullmatch(rf"C{year:02d}T[A-Z]{{2}}", series)
+        assert holds(text, "Mẫu số: 1")
+        assert holds(text, "HÓA ĐƠN GIÁ TRỊ GIA TĂNG")

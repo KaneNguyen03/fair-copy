@@ -24,11 +24,23 @@ LAYOUT_TWO_INK = "#8c1d18"
 PAYMENTS = ("TM/CK", "CK")
 LOOKUP_SITES = {1: "tracuu.example.com", 2: "hoadon.example.com/tra-cuu"}
 LOOKUP_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+HEX = "0123456789ABCDEF"
+LONGEST_DIGIT_RUN = 4
 SPLIT_OF = {name: split for split, names in SPLITS for name in names}
 PARTIES = {
     1: (LAYOUT_ONE_SELLERS, LAYOUT_ONE_BUYERS),
     2: (LAYOUT_TWO_SELLERS, LAYOUT_TWO_BUYERS),
 }
+
+
+def code_of(rng: random.Random, alphabet: str, length: int) -> str:
+    letters = "".join(char for char in alphabet if not char.isdigit())
+    found = ""
+    for _ in range(length):
+        tail = found[-LONGEST_DIGIT_RUN:]
+        run_is_full = len(tail) == LONGEST_DIGIT_RUN and tail.isdigit()
+        found += rng.choice(letters if run_is_full else alphabet)
+    return found
 
 
 @dataclass(frozen=True)
@@ -131,7 +143,7 @@ class VnInvoice:
     @property
     def serial(self) -> str:
         certificate = random.Random(f"certificate-{self.seller.tax_code}")
-        return f"MAU-{certificate.getrandbits(48):012X}"
+        return f"MAU-{code_of(certificate, HEX, 12)}"
 
     @property
     def subtotal(self) -> int:
@@ -185,9 +197,9 @@ def draw_vn(seed: int, layout: int) -> VnInvoice:
     wares = rng.sample(seller.wares, count)
     lines = tuple(draw_ware(rng, ware) for ware in wares)
     number = rng.randint(1, LAST_NUMBER)
-    authority = "MAU-" + "-".join(f"{rng.getrandbits(32):08X}" for _ in range(3))
+    authority = "MAU-" + "-".join(code_of(rng, HEX, 8) for _ in range(3))
     payment = rng.choice(PAYMENTS)
-    lookup = "MAU-" + "".join(rng.choice(LOOKUP_LETTERS) for _ in range(8))
+    lookup = "MAU-" + code_of(rng, LOOKUP_LETTERS, 8)
     return VnInvoice(
         seed=seed,
         layout=layout,
