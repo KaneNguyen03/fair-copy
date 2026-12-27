@@ -9,13 +9,24 @@ from fair_copy_batch.generator.draw import (
     draw_long_invoice,
     printed,
 )
+from fair_copy_batch.generator.hidden import hidden_data, hidden_of
 from fair_copy_batch.generator.order import Order, draw_order, printed_order
 from fair_copy_batch.generator.receipt import Receipt, draw_receipt, printed_receipt
 from fair_copy_batch.generator.render import TEMPLATES, Rendered, render
 from fair_copy_batch.generator.truth import Filled, draft, fill
+from fair_copy_batch.generator.vietnam import VnInvoice, draw_vn, printed_vn
 
-PAPERS = ("invoice", "receipt", "order", "long")
-PAGES = {"invoice": (1, 1), "receipt": (1, 1), "order": (1, 1), "long": (2, 3)}
+PAPERS = ("invoice", "receipt", "order", "long", "vn1", "vn2", "hi")
+PAGES = {
+    "invoice": (1, 1),
+    "receipt": (1, 1),
+    "order": (1, 1),
+    "long": (2, 3),
+    "vn1": (1, 1),
+    "vn2": (1, 1),
+    "hi": (1, 1),
+}
+Drawn = Invoice | Receipt | Order | VnInvoice
 KEPT_WITH_TOTALS = 3
 
 
@@ -23,7 +34,7 @@ KEPT_WITH_TOTALS = 3
 class Built:
     id: str
     paper: str
-    drawn: Invoice | Receipt | Order
+    drawn: Drawn
     data: dict[str, object]
     rendered: Rendered
     draft: dict[str, object]
@@ -37,9 +48,15 @@ def document_id(seed: int, paper: str = "invoice") -> str:
     )
 
 
-def drawn_of(
-    seed: int, paper: str
-) -> tuple[Invoice | Receipt | Order, dict[str, object]]:
+def drawn_of(seed: int, paper: str) -> tuple[Drawn, dict[str, object]]:
+    if paper == "hi":
+        hidden = hidden_of(seed)
+        drawn, data = drawn_of(hidden.seed, hidden.paper)
+        data["hidden"] = hidden_data(hidden)
+        return drawn, data
+    if paper in ("vn1", "vn2"):
+        vn_invoice = draw_vn(seed, int(paper[2]))
+        return vn_invoice, printed_vn(vn_invoice)
     if paper == "receipt":
         receipt = draw_receipt(seed)
         return receipt, printed_receipt(receipt)
@@ -58,7 +75,7 @@ def totals_alone(rendered: Rendered) -> bool:
 
 def build(seed: int, paper: str = "invoice", template: Path | None = None) -> Built:
     drawn, data = drawn_of(seed, paper)
-    source = template or TEMPLATES[paper]
+    source = template or TEMPLATES[str(data["paper"])]
     rendered = render(data, source)
     if totals_alone(rendered):
         lines = data["lines"]

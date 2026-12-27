@@ -1,0 +1,1023 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-vn1-000009",
+  "source": "generated",
+  "kind": "invoice",
+  "locale": "vi-VN",
+  "country": "VN",
+  "currency": "VND",
+  "pageCount": 1,
+  "fields": {
+    "supplierName": {
+      "status": "read",
+      "text": "CÔNG TY TNHH THỰC PHẨM QUẾ DIỆP",
+      "value": "công ty tnhh thực phẩm quế diệp",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.069581,
+            0.040374,
+            0.425006,
+            0.057601
+          ]
+        }
+      ]
+    },
+    "supplierTaxId": {
+      "status": "read",
+      "text": "2345053535",
+      "value": {
+        "country": "VN",
+        "id": "2345053535"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.158439,
+            0.06446,
+            0.245548,
+            0.078555
+          ]
+        }
+      ]
+    },
+    "supplierAddress": {
+      "status": "read",
+      "text": "Số 9 đường Liềm Bạc, Phường Vạn Lục, Tỉnh Bắc Ninh",
+      "value": "số 9 đường liềm bạc, phường vạn lục, tỉnh bắc ninh",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.158439,
+            0.07887,
+            0.535763,
+            0.092965
+          ]
+        }
+      ]
+    },
+    "buyerName": {
+      "status": "read",
+      "text": "CÔNG TY TNHH KIẾN TRÚC PHONG Ỷ",
+      "value": "công ty tnhh kiến trúc phong ỷ",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.244045,
+            0.229723,
+            0.522305,
+            0.243818
+          ]
+        }
+      ]
+    },
+    "buyerTaxId": {
+      "status": "read",
+      "text": "0129065902",
+      "value": {
+        "country": "VN",
+        "id": "0129065902"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.244045,
+            0.244132,
+            0.331153,
+            0.258227
+          ]
+        }
+      ]
+    },
+    "buyerAddress": {
+      "status": "read",
+      "text": "Số 28 đường Chum Sành, Phường Nghè Mây, Thành phố Hà Nội",
+      "value": "số 28 đường chum sành, phường nghè mây, thành phố hà nội",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.244045,
+            0.258542,
+            0.68665,
+            0.272637
+          ]
+        }
+      ]
+    },
+    "series": {
+      "status": "read",
+      "text": "1C26TQD",
+      "value": "1C26TQD",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.753117,
+            0.040992,
+            0.824199,
+            0.055086
+          ]
+        }
+      ]
+    },
+    "number": {
+      "status": "read",
+      "text": "00026955",
+      "value": "00026955",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.752782,
+            0.054784,
+            0.838694,
+            0.072011
+          ]
+        }
+      ]
+    },
+    "issueDate": {
+      "status": "read",
+      "text": "Ngày 15 tháng 01 năm 2026",
+      "value": "2026-01-15",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.403082,
+            0.160854,
+            0.596918,
+            0.174949
+          ]
+        }
+      ]
+    },
+    "dueDate": {
+      "status": "absent"
+    },
+    "poNumber": {
+      "status": "absent"
+    },
+    "periodStart": {
+      "status": "absent"
+    },
+    "periodEnd": {
+      "status": "absent"
+    },
+    "currency": {
+      "status": "read",
+      "text": "VND",
+      "value": "VND",
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.501205,
+            0.272952,
+            0.53615,
+            0.287046
+          ]
+        }
+      ]
+    },
+    "subtotal": {
+      "status": "read",
+      "text": "21.954.120",
+      "value": {
+        "minor": 21954120,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.85139,
+            0.57171,
+            0.930083,
+            0.585805
+          ]
+        }
+      ]
+    },
+    "discount": {
+      "status": "absent"
+    },
+    "taxRate": {
+      "status": "absent"
+    },
+    "tax": {
+      "status": "read",
+      "text": "1.911.103",
+      "value": {
+        "minor": 1911103,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.860921,
+            0.58713,
+            0.930083,
+            0.601225
+          ]
+        }
+      ]
+    },
+    "serviceCharge": {
+      "status": "absent"
+    },
+    "rounding": {
+      "status": "absent"
+    },
+    "total": {
+      "status": "read",
+      "text": "23.865.223",
+      "value": {
+        "minor": 23865223,
+        "currency": "VND"
+      },
+      "at": [
+        {
+          "page": 1,
+          "box": [
+            0.85139,
+            0.60255,
+            0.930083,
+            0.616645
+          ]
+        }
+      ]
+    },
+    "amountDue": {
+      "status": "absent"
+    },
+    "bankAccount": {
+      "status": "absent"
+    }
+  },
+  "lineItems": {
+    "status": "read",
+    "rows": [
+      {
+        "description": {
+          "status": "read",
+          "text": "Bia lon 330 ml (thùng 24 lon)",
+          "value": "bia lon 330 ml (thùng 24 lon)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.357988,
+                0.316723,
+                0.372083
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "25",
+          "value": {
+            "milli": 25000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.621671,
+                0.357988,
+                0.641512,
+                0.372083
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "309.545",
+          "value": {
+            "micro": 309545000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.683837,
+                0.357988,
+                0.741512,
+                0.372083
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "10%",
+          "value": {
+            "milliPercent": 10000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.770133,
+                0.357988,
+                0.803417,
+                0.372083
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "7.738.625",
+          "value": {
+            "minor": 7738625,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.357988,
+                0.922464,
+                0.372083
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.357988,
+              0.922464,
+              0.372083
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Nước uống đóng chai 500 ml (thùng 24 chai)",
+          "value": "nước uống đóng chai 500 ml (thùng 24 chai)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.378122,
+                0.424174,
+                0.392216
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "18",
+          "value": {
+            "milli": 18000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.621671,
+                0.378122,
+                0.641512,
+                0.392216
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "91.500",
+          "value": {
+            "micro": 91500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.692245,
+                0.378122,
+                0.741512,
+                0.392216
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "8%",
+          "value": {
+            "milliPercent": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.778541,
+                0.378122,
+                0.803417,
+                0.392216
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "1.647.000",
+          "value": {
+            "minor": 1647000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.378122,
+                0.922464,
+                0.392216
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.378122,
+              0.922464,
+              0.392216
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Trà túi lọc (hộp 25 túi)",
+          "value": "trà túi lọc (hộp 25 túi)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.398255,
+                0.269912,
+                0.41235
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "57",
+          "value": {
+            "milli": 57000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.621671,
+                0.398255,
+                0.641512,
+                0.41235
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "43.000",
+          "value": {
+            "micro": 43000000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.692245,
+                0.398255,
+                0.741512,
+                0.41235
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "8%",
+          "value": {
+            "milliPercent": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.778541,
+                0.398255,
+                0.803417,
+                0.41235
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "2.451.000",
+          "value": {
+            "minor": 2451000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.398255,
+                0.922464,
+                0.41235
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.398255,
+              0.922464,
+              0.41235
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Hạt điều rang muối (hũ 500 g)",
+          "value": "hạt điều rang muối (hũ 500 g)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.418389,
+                0.324283,
+                0.432483
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "15",
+          "value": {
+            "milli": 15000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.621671,
+                0.418389,
+                0.641512,
+                0.432483
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "158.333",
+          "value": {
+            "micro": 158333000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.683837,
+                0.418389,
+                0.741512,
+                0.432483
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "8%",
+          "value": {
+            "milliPercent": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.778541,
+                0.418389,
+                0.803417,
+                0.432483
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "2.374.995",
+          "value": {
+            "minor": 2374995,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.418389,
+                0.922464,
+                0.432483
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.418389,
+              0.922464,
+              0.432483
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Bánh quy bơ (hộp 400 g)",
+          "value": "bánh quy bơ (hộp 400 g)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.438522,
+                0.291358,
+                0.452617
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "19",
+          "value": {
+            "milli": 19000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.621671,
+                0.438522,
+                0.641512,
+                0.452617
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "75.000",
+          "value": {
+            "micro": 75000000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.692245,
+                0.438522,
+                0.741512,
+                0.452617
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "8%",
+          "value": {
+            "milliPercent": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.778541,
+                0.438522,
+                0.803417,
+                0.452617
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "1.425.000",
+          "value": {
+            "minor": 1425000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.438522,
+                0.922464,
+                0.452617
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.438522,
+              0.922464,
+              0.452617
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Khăn giấy rút (thùng 30 gói)",
+          "value": "khăn giấy rút (thùng 30 gói)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.458656,
+                0.310006,
+                0.472751
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "7",
+          "value": {
+            "milli": 7000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.63008,
+                0.458656,
+                0.641512,
+                0.472751
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "240.000",
+          "value": {
+            "micro": 240000000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.683837,
+                0.458656,
+                0.741512,
+                0.472751
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "8%",
+          "value": {
+            "milliPercent": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.778541,
+                0.458656,
+                0.803417,
+                0.472751
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "1.680.000",
+          "value": {
+            "minor": 1680000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.458656,
+                0.922464,
+                0.472751
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.458656,
+              0.922464,
+              0.472751
+            ]
+          }
+        ]
+      },
+      {
+        "description": {
+          "status": "read",
+          "text": "Cà phê rang xay (gói 500 g)",
+          "value": "cà phê rang xay (gói 500 g)",
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.120393,
+                0.478789,
+                0.31084,
+                0.492884
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "status": "read",
+          "text": "25",
+          "value": {
+            "milli": 25000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.621671,
+                0.478789,
+                0.641512,
+                0.492884
+              ]
+            }
+          ]
+        },
+        "unitPrice": {
+          "status": "read",
+          "text": "185.500",
+          "value": {
+            "micro": 185500000000,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.683837,
+                0.478789,
+                0.741512,
+                0.492884
+              ]
+            }
+          ]
+        },
+        "discount": {
+          "status": "absent"
+        },
+        "taxRate": {
+          "status": "read",
+          "text": "8%",
+          "value": {
+            "milliPercent": 8000
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.778541,
+                0.478789,
+                0.803417,
+                0.492884
+              ]
+            }
+          ]
+        },
+        "amount": {
+          "status": "read",
+          "text": "4.637.500",
+          "value": {
+            "minor": 4637500,
+            "currency": "VND"
+          },
+          "at": [
+            {
+              "page": 1,
+              "box": [
+                0.85218,
+                0.478789,
+                0.922464,
+                0.492884
+              ]
+            }
+          ]
+        },
+        "at": [
+          {
+            "page": 1,
+            "box": [
+              0.120393,
+              0.478789,
+              0.922464,
+              0.492884
+            ]
+          }
+        ]
+      }
+    ],
+    "at": [
+      {
+        "page": 1,
+        "box": [
+          0.120393,
+          0.357988,
+          0.922464,
+          0.492884
+        ]
+      }
+    ]
+  }
+}
