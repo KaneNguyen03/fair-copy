@@ -6,9 +6,11 @@ from fractions import Fraction
 from fair_copy_batch.generator.pools import (
     ACCENTS,
     BANKS,
+    BILLED_ONCE,
     BUYERS,
     DRAMA_PREFIXES,
     MONTHS,
+    ONE_PER_DAY,
     SUPPLIERS,
     Buyer,
     Item,
@@ -252,7 +254,7 @@ def draw_invoice(seed: int) -> Invoice:
     )
 
 
-def working_days(first: date) -> list[date]:
+def weekdays(first: date) -> list[date]:
     days = []
     day = first
     while day.month == first.month:
@@ -277,21 +279,29 @@ def draw_long_invoice(seed: int) -> Invoice:
     buyer = BUYERS[buyer_index]
     look = look_of(supplier_index)
     first = date(2026, rng.randint(1, 11), 1)
-    days = working_days(first)
+    days = weekdays(first)
     last = date(first.year, first.month + 1, 1) - timedelta(days=1)
     issue = last + timedelta(days=rng.randint(1, 5))
     terms = rng.choice(TERMS)
     items = supplier.items
     prices = [price_of(rng, item) for item in items]
+    pairs = [
+        (index, day)
+        for index, item in enumerate(items)
+        for day in (
+            [rng.randrange(len(days))]
+            if item.description in BILLED_ONCE
+            else range(len(days))
+        )
+    ]
     chosen = sorted(
-        rng.sample(range(len(items) * len(days)), rng.randint(25, 60)),
-        key=lambda pair: (pair % len(days), pair // len(days)),
+        rng.sample(pairs, rng.randint(25, 60)), key=lambda pair: (pair[1], pair[0])
     )
     lines = []
-    for pair in chosen:
-        item, day = items[pair // len(days)], days[pair % len(days)]
-        milli = rng.choice(item.quantities)
-        pence = prices[pair // len(days)]
+    for index, day_index in chosen:
+        item, day = items[index], days[day_index]
+        milli = 1000 if item.description in ONE_PER_DAY else rng.choice(item.quantities)
+        pence = prices[index]
         lines.append(
             Line(
                 f"{item.description} ({day.day} {MONTHS[day.month - 1][:3]})",

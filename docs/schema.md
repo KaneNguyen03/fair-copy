@@ -30,37 +30,37 @@ The schema is a JSON file rather than TypeScript because the Python generator of
 
 ## Each field in one line
 
-| Field              | Value        | Normalised as                                                                                              |
-| ------------------ | ------------ | ---------------------------------------------------------------------------------------------------------- |
-| `supplierName`     | text         | NFC, look-alike Ð read as Đ, invisible marks removed, trimmed, spaces collapsed, case-folded               |
-| `supplierTaxId`    | tax number   | `{ country, id }`: the number found in the text, separators removed                                        |
-| `supplierAddress`  | text         | as a name                                                                                                  |
-| `buyerName`        | text         | as a name; FCC's advertiser                                                                                |
-| `buyerTaxId`       | tax number   | as `supplierTaxId`                                                                                         |
-| `buyerAddress`     | text         | as a name                                                                                                  |
-| `series`           | identifier   | the Vietnamese invoice symbol (ký hiệu), as `number`                                                       |
-| `number`           | identifier   | upper case, separators removed                                                                             |
-| `issueDate`        | date         | ISO 8601                                                                                                   |
-| `dueDate`          | date         | ISO 8601                                                                                                   |
-| `poNumber`         | identifier   | as `number`; FCC's order number                                                                            |
-| `periodStart`      | date         | ISO 8601; FCC's flight start                                                                               |
-| `periodEnd`        | date         | ISO 8601; FCC's flight end                                                                                 |
-| `currency`         | currency     | the printed currency, ISO 4217                                                                             |
-| `subtotal`         | money        | `{ minor, currency }`                                                                                      |
-| `discount`         | money        | a positive amount that the total subtracts, whatever sign, bracket or `(-)` the paper prints               |
-| `taxRate`          | rate         | `{ milliPercent }`, thousandths of a per cent (8.875% = 8875), or `exempt` (KCT) or `not-declared` (KKKNT) |
-| `tax`              | money        | `{ minor, currency }`                                                                                      |
-| `serviceCharge`    | money        | `{ minor, currency }`                                                                                      |
-| `rounding`         | money        | signed: what the paper adds to make a cash total                                                           |
-| `total`            | money        | `{ minor, currency }`                                                                                      |
-| `amountDue`        | money        | `{ minor, currency }`; FATURA's AMOUNT DUE                                                                 |
-| `bankAccount`      | bank account | `{ scheme, country, number, bankCode, bankName }`; the bank printed after its own number, or `null`        |
-| line `description` | text         | as a name                                                                                                  |
-| line `quantity`    | quantity     | `{ milli }`, thousandths                                                                                   |
-| line `unitPrice`   | unit price   | `{ micro, currency }`, millionths of the currency's main unit                                              |
-| line `discount`    | money        | as `discount`; CORD's `menu.discountprice`                                                                 |
-| line `taxRate`     | rate         | as `taxRate`, when the paper prints a rate on each line                                                    |
-| line `amount`      | money        | `{ minor, currency }`; CORD's `menu.price`                                                                 |
+| Field              | Value        | Normalised as                                                                                                                                                                                 |
+| ------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `supplierName`     | text         | NFC, look-alike Ð read as Đ, invisible marks removed, trimmed, spaces collapsed, case-folded                                                                                                  |
+| `supplierTaxId`    | tax number   | `{ country, id }`: the number found in the text, separators removed                                                                                                                           |
+| `supplierAddress`  | text         | as a name                                                                                                                                                                                     |
+| `buyerName`        | text         | as a name; FCC's advertiser                                                                                                                                                                   |
+| `buyerTaxId`       | tax number   | as `supplierTaxId`                                                                                                                                                                            |
+| `buyerAddress`     | text         | as a name                                                                                                                                                                                     |
+| `series`           | identifier   | the Vietnamese invoice symbol (ký hiệu), as `number`                                                                                                                                          |
+| `number`           | identifier   | upper case, separators removed                                                                                                                                                                |
+| `issueDate`        | date         | ISO 8601                                                                                                                                                                                      |
+| `dueDate`          | date         | ISO 8601                                                                                                                                                                                      |
+| `poNumber`         | identifier   | as `number`; FCC's order number                                                                                                                                                               |
+| `periodStart`      | date         | ISO 8601; FCC's flight start                                                                                                                                                                  |
+| `periodEnd`        | date         | ISO 8601; FCC's flight end                                                                                                                                                                    |
+| `currency`         | currency     | the printed currency, ISO 4217: a code or word printed for it ("Currency GBP"); a "£" inside an amount is not this field, and entry 11 does not count a reader wrong who answers GBP from one |
+| `subtotal`         | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `discount`         | money        | a positive amount that the total subtracts, whatever sign, bracket or `(-)` the paper prints                                                                                                  |
+| `taxRate`          | rate         | `{ milliPercent }`, thousandths of a per cent (8.875% = 8875), or `exempt` (KCT) or `not-declared` (KKKNT)                                                                                    |
+| `tax`              | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `serviceCharge`    | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `rounding`         | money        | signed: what the paper adds to make a cash total                                                                                                                                              |
+| `total`            | money        | `{ minor, currency }`                                                                                                                                                                         |
+| `amountDue`        | money        | `{ minor, currency }`; FATURA's AMOUNT DUE                                                                                                                                                    |
+| `bankAccount`      | bank account | `{ scheme, country, number, bankCode, bankName }`; the bank printed after its own number, or `null`                                                                                           |
+| line `description` | text         | as a name                                                                                                                                                                                     |
+| line `quantity`    | quantity     | `{ milli }`, thousandths                                                                                                                                                                      |
+| line `unitPrice`   | unit price   | `{ micro, currency }`, millionths of the currency's main unit                                                                                                                                 |
+| line `discount`    | money        | as `discount`; CORD's `menu.discountprice`                                                                                                                                                    |
+| line `taxRate`     | rate         | as `taxRate`, when the paper prints a rate on each line                                                                                                                                       |
+| line `amount`      | money        | `{ minor, currency }`; CORD's `menu.price`                                                                                                                                                    |
 
 Money is an integer of minor units with its currency, and the number of minor digits comes from the currency (`reference.json`): VND 0, IDR 2, GBP 2, USD 2, EUR 2. A unit price may carry up to six decimals, because a net price worked back from a gross one has them, and ends at ±9,007,199,254.740991 main units: `micro` is the largest whole number JavaScript and JSON hold exactly, so a unit price above about 9 billion dong or rupiah is refused. A location is a page number and a box `[x0, y0, x1, y1]` in fractions of the width and height of the image the extractor receives, so it does not depend on the resolution of a scan. Several locations mean the parts of one value, such as a row split across two pages.
 

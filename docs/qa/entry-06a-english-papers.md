@@ -86,7 +86,7 @@ The suite grew from 417 to 735 Python tests. Locally the generator's file went f
 
 - **The look-ups were made by the coordinator**, by hand on HMRC's public page, because it is a form this agent cannot send; HMRC's open API needs credentials since version 2.
 - **A long invoice's lines are deliveries on days of a month**, "Toner cartridge, black, high yield (9 Mar)": 25 to 60 lines from catalogues of 21 or 22 items cannot keep entry 5's rule that an item stands once, so each item keeps one price and the day makes each line its own. Its period is printed as `periodStart` and `periodEnd`.
-- **Long invoices of three pages are rare**: 2 of 200, because a page holds about 30 lines and the brief bounds the lines at 60. Sample 4 is one of them.
+- **Long invoices of three pages are rare**: 2 of 200, because a page holds about 30 lines and the brief bounds the lines at 60. Sample 4 was one of them; after the second review the sample is seed 48.
 - **The till receipt has one rate.** A shop that sells 0% goods marks them with letters and a summary that `tax-rate` cannot read as rates, so the six shops sell only standard-rated goods; it is named as a limit for entry 24.
 - **No sort code with an account number is printed**, as the brief allows when nothing makes a pair certain to belong to nobody.
 - **The purchase order prints no net and VAT for each rate**: point 4 names invoices, and an order's VAT column suffices for `tax-rate`.
@@ -104,3 +104,74 @@ The suite grew from 417 to 735 Python tests. Locally the generator's file went f
 - Whether a real clerk would take the order form and the receipt for real ones: they were looked at as pictures by this agent only.
 - How the pages look in viewers other than Typst's own renderer and pdfium, and on a thermal printer.
 - Whether Vocalink's specification of today differs from version 9.10 on the points quoted; a newer version 9.20 is named by a third party.
+
+## Round 2: the code review and the page readers
+
+Run on 27 December 2026 (UTC) on the same machine, each command under `nice -n 10`. The review is on the pull request; P1 to P3 are the page readers' findings, the rest the code reviewer's.
+
+### Each finding reproduced first
+
+| Finding | What this run found before any change                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1      | 47 lines of "Saturday delivery surcharge" on long invoices of seeds 1 to 200, every one dated Monday to Friday, since a long invoice dates its lines on weekdays. Looking through every catalogue for words against a date, a month or a quantity also found "Delegate refreshments, per day" counted in delegates, and visits counted several to one dated line ("Office cleaning, scheduled visit (9 Mar)" 20 times) |
+| P2      | 10 of 200 long invoices bill a reception counter on two days or more; printed envelopes, a pocket dictionary and a hole punch recur on 17 or 18                                                                                                                                                                                                                                                                        |
+| P3      | 57 of 200 orders ask for delivery by a Saturday or a Sunday beside "Goods inwards, weekdays only"                                                                                                                                                                                                                                                                                                                      |
+| S1      | long invoices 19, 21 and 48 carry 2, 1 and 1 lines beside their totals                                                                                                                                                                                                                                                                                                                                                 |
+| S2      | six postcodes printed for a shop and a supplier (`postcode(i, 17)` equals `postcode(i + 2, 3)`), and the towns Thistledown, Greyfriars Ford and Saltcote printed for parties of two splits                                                                                                                                                                                                                             |
+| S3, N5  | the review's F2, F3, F6, F8, F9, F10, F12, F14 and F15, planted one at a time, left every per-document test green (`test_generator.py` without the samples test)                                                                                                                                                                                                                                                       |
+| N7      | `core/src/examples/` held no order                                                                                                                                                                                                                                                                                                                                                                                     |
+| N8      | CI's `test` job took 52 s on `e8075fa`, pytest 32.8 s of it                                                                                                                                                                                                                                                                                                                                                            |
+
+### What changed, and each new test red on the old fault
+
+- **P1.** The courier's "Saturday delivery surcharge" is now "Evening delivery surcharge", true on any weekday, and the trainer's "Delegate refreshments, per day" is counted "per delegate". `ONE_PER_DAY` in `pools.py` names the visits and day hires, which a long invoice bills once on their day.
+- **P2.** `BILLED_ONCE` names what is bought once, a durable good or a monthly or yearly fee; a long invoice bills each on one day at most. Every supplier keeps enough item-days for 60 lines (the fewest, Kestrel Lane, has 116), so none stops writing long invoices.
+- **P3.** The order form says "The address above" and no longer "weekdays only".
+- **S1.** The claim is now "never alone", in `docs/generator.md` and the pull request; the three lines stay as what is carried over when the totals would stand alone.
+- **S2.** The shops stand in six towns of their own and print postcodes of their own (`postcode(i, 5)`).
+- **S3, N5.** New per-document tests: each paper's `kind`; every string printed from the data is a truth text or a listed loose text, which now holds the e-mail, website, bank, title, payment method and signatory too; a box holds exactly its own text; the period runs from the 1st to the month's last day and the invoice comes after it; deliver-by lies after the order date; every page of a long invoice starts with the header row; no receipt of 200 passes 25,000 pence.
+- **N7.** `core/src/examples/generated-order.json`, a two-line order, joins the examples of `rules.test.ts` and `schema.test.ts`, with a test that its total is bounded as an invoice's.
+- **N8.** The box test opens each PDF once; the fills are filled once and reused; `render()` makes one `typst.Compiler` for the PDF, the PNGs and the marks, and gives the same bytes and marks for invoices 15 and 32, receipt 10, order 17 and long invoice 4.
+- The long sample is now seed 48 (60 lines, three pages, three lines carried over), and the long cases are seeds 1 to 5 and 48, since no seed from 1 to 6 needs the carry any more.
+
+| Fault planted                                         | Result                                                                                                              |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| P1: "Saturday delivery surcharge" back                | `test_no_item_names_a_day_of_the_week` red                                                                          |
+| P2: an item bought once allowed on every day          | `test_a_long_invoice_bills_a_once_item_once_and_a_visit_one_a_day` red: seeds 3, 4, 5, 7 …                          |
+| P2: a visit billed several times on one day           | the same test red: seeds 7, 9, 10, 15 …                                                                             |
+| P3: "weekdays only" back                              | `test_an_order_names_no_delivery_days[order-1]` red                                                                 |
+| S1: no second layout when the totals stand alone      | `test_the_totals_of_a_long_invoice_share_their_page_with_lines[long-48]` red: totals on page 3, lines end on page 2 |
+| S2: the shops' postcodes back on the suppliers'       | `test_no_address_crosses_two_parties_or_two_splits` red: 20 postcodes for 26 parties                                |
+| S2: Spokesford back in Thistledown                    | the same test red: Thistledown in dev and test                                                                      |
+| S3 (F9): an order written as `kind: invoice`          | `test_every_paper_has_its_own_kind[order-1]` red                                                                    |
+| S3 (F10): the order's printed currency left `absent`  | `test_every_string_printed_from_the_data_is_truth_or_listed[order-1]` red: `['GBP']`                                |
+| S3 (F14): the receipt's total box over its caption    | `test_every_box_holds_its_own_text[receipt-1]` red: the box holds "TOTAL £62.90"                                    |
+| N5 (F2): the period ends on the 1st of the next month | `test_a_long_invoice_covers_a_whole_month_and_comes_after_it[long-1]` red                                           |
+| N5 (F3): the invoice issued before its period ends    | the same test red: 26 March against 31 March                                                                        |
+| N5 (F6): the simplified-invoice limit at £2,500       | `test_no_receipt_passes_the_simplified_invoice_limit` red: 31,786 pence                                             |
+| N5 (F8): deliver-by before the order date             | `test_an_order_asks_for_delivery_after_its_date[order-1]` red                                                       |
+| N5 (F15): the header row not repeated                 | `test_every_page_of_a_long_invoice_starts_its_table_with_the_header[long-1]` red                                    |
+| N7: GBP's order bound set to the receipt's            | `core/src/rules.test.ts`, "bound an order's amounts as an invoice's, above a receipt's", red                        |
+
+The review's F12, `KEPT_WITH_TOTALS = 1`, stays green on purpose: the claim is now "never alone", and the test counts at least one line on the totals' page.
+
+### The attack again, 200 seeds of each paper
+
+|                           | Invoice                    | Long invoice                                             | Till receipt                 | Purchase order               |
+| ------------------------- | -------------------------- | -------------------------------------------------------- | ---------------------------- | ---------------------------- |
+| Written                   | 200 of 200                 | 200 of 200                                               | 200 of 200                   | 200 of 200                   |
+| Schema errors, flags      | none                       | none                                                     | none                         | none                         |
+| Closest rule              | `tax-rate`, 0.49p (seed 2) | `tax-rate`, 0.48p (seed 48)                              | `tax-rate`, 0.50p (seed 198) | `tax-rate`, 0.40p (seed 195) |
+| Pages                     | 1                          | 197 of two, 3 of three; 20 with three lines carried over | 1                            | 1                            |
+| A total alone on its page | never                      | never; the fewest lines beside the totals is one         | never                        | never                        |
+
+### The gates
+
+| Command                                 | Exit    | Result                                                                                                                                                  |
+| --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                          | 0       | clean                                                                                                                                                   |
+| `npm run typecheck`                     | 0       | `tsc -b`, `ruff check --select ANN` and mypy (`Success: no issues found in 44 source files`) clean                                                      |
+| `npm run build`, `npm run schema:types` | 0, 0    | the site builds; the types do not change                                                                                                                |
+| `npm test`, three times in a row        | 0, 0, 0 | Vitest 673 passed and pytest 867 passed each time; 125 s, 105 s and 104 s at load averages from 8.9 to 7.6, against 336 s, 281 s and 240 s on `e8075fa` |
+
+Locally the generator's test file runs in about three minutes, against six; CI's time on the new head is in the pull request.

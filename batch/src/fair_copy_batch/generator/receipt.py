@@ -99,7 +99,7 @@ def printed_receipt(receipt: Receipt) -> dict[str, object]:
         "look": {"font": "Liberation Mono", "dashes": index % 2 == 1},
         "shop": {
             "name": shop.name,
-            "address": [shop.street, f"{shop.town} {postcode(index, 17)}"],
+            "address": [shop.street, f"{shop.town} {postcode(index, 5)}"],
             "phone": telephone(index + 20),
             "vat": vat_number(shop.vat, index % 3 != 1),
         },
@@ -118,7 +118,6 @@ def printed_receipt(receipt: Receipt) -> dict[str, object]:
             for line in receipt.lines
         ],
         "totals": {
-            "subtotal": money(total),
             "total": money(total),
             "rate": f"{RATE}%",
             "tax": money(receipt.tax_pence),

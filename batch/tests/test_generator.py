@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 from dataclasses import replace
+from datetime import date, datetime, timedelta
 from fractions import Fraction
 from functools import cache
 from pathlib import Path
@@ -39,12 +40,15 @@ from fair_copy_batch.generator.name_check import (
     VAT_NOT_FOUND,
 )
 from fair_copy_batch.generator.order import draw_order, printed_order
-from fair_copy_batch.generator.pools import BUYERS, SHOPS, SPLITS, SUPPLIERS
-from fair_copy_batch.generator.receipt import (
-    SIMPLIFIED_LIMIT,
-    draw_receipt,
-    printed_receipt,
+from fair_copy_batch.generator.pools import (
+    BILLED_ONCE,
+    BUYERS,
+    ONE_PER_DAY,
+    SHOPS,
+    SPLITS,
+    SUPPLIERS,
 )
+from fair_copy_batch.generator.receipt import draw_receipt, printed_receipt
 from fair_copy_batch.generator.render import Mark
 from fair_copy_batch.generator.truth import ROOT, Filled, fill
 
@@ -52,7 +56,7 @@ CASES = (
     *(("invoice", seed) for seed in range(1, 21)),
     *(("receipt", seed) for seed in range(1, 13)),
     *(("order", seed) for seed in range(1, 11)),
-    *(("long", seed) for seed in range(1, 7)),
+    *(("long", seed) for seed in (1, 2, 3, 4, 5, 48)),
 )
 SAMPLES = ROOT / "docs" / "generator" / "samples"
 SAMPLE_CASES = (
@@ -61,7 +65,7 @@ SAMPLE_CASES = (
     ("invoice", 333),
     ("receipt", 10),
     ("order", 17),
-    ("long", 4),
+    ("long", 48),
 )
 DRAWN = tuple(range(1, 201))
 OFCOM_DRAMA_RANGES = (*(f"011{area} 496 0" for area in range(3, 9)), "01632 960")
@@ -77,14 +81,21 @@ def built(paper: str, seed: int) -> Built:
     return build(seed, paper)
 
 
-@cache
+FILLS: dict[tuple[str, int], Filled] = {}
+
+
 def filled() -> dict[tuple[str, int], Filled]:
-    return dict(zip(CASES, fill([built(*case).draft for case in CASES]), strict=True))
+    if len(FILLS) < len(CASES):
+        FILLS.update(
+            zip(CASES, fill([built(*case).draft for case in CASES]), strict=True)
+        )
+    return FILLS
 
 
-@cache
 def one_filled(case: tuple[str, int]) -> Filled:
-    return fill([built(*case).draft])[0]
+    if case not in FILLS:
+        FILLS[case] = fill([built(*case).draft])[0]
+    return FILLS[case]
 
 
 def case_id(case: tuple[str, int]) -> str:
@@ -169,19 +180,25 @@ def page_text(pdf: bytes) -> str:
     return " ".join(page_texts(pdf))
 
 
-def text_in_box(pdf: bytes, page: int, box: list[float]) -> str:
+def texts_in_boxes(pdf: bytes, places: list[tuple[int, list[float]]]) -> list[str]:
+    found = []
     with pypdfium2.PdfDocument(pdf) as document:
-        sheet = document[page - 1]
-        width, height = sheet.get_size()
-        left, top, right, bottom = box
-        return normalized(
-            sheet.get_textpage().get_text_bounded(
-                left * width,
-                height - bottom * height,
-                right * width,
-                height - top * height,
+        pages = [document[index] for index in range(len(document))]
+        layers = [sheet.get_textpage() for sheet in pages]
+        for page, box in places:
+            width, height = pages[page - 1].get_size()
+            left, top, right, bottom = box
+            found.append(
+                normalized(
+                    layers[page - 1].get_text_bounded(
+                        left * width,
+                        height - bottom * height,
+                        right * width,
+                        height - top * height,
+                    )
+                )
             )
-        )
+    return found
 
 
 def numbers_in(text: str) -> set[str]:
@@ -194,17 +211,29 @@ def loose_texts(one: Built) -> list[str]:
         payment = section(data, "payment")
         return [
             str(section(data, "shop")["phone"]),
+            str(payment["method"]),
             *(str(payment[key]) for key in ("tendered", "change") if payment[key]),
         ]
     if one.paper == "order":
         meta = section(data, "meta")
-        return [str(section(data, "buyer")["phone"]), str(meta["deliver"])]
+        buyer = section(data, "buyer")
+        return [
+            str(buyer["phone"]),
+            str(buyer["email"]),
+            str(meta["deliver"]),
+            str(meta["orderedBy"]),
+        ]
+    supplier = section(data, "supplier")
     totals = section(data, "totals")
     rates = totals["rates"]
     assert rates is None or isinstance(rates, list)
     count = one.rendered.page_count
     return [
-        str(section(data, "supplier")["phone"]),
+        str(supplier["phone"]),
+        str(supplier["email"]),
+        str(supplier["web"]),
+        str(section(data, "payment")["bank"]),
+        str(section(data, "look")["title"]),
         str(section(data, "meta")["terms"]),
         *([str(totals["net"])] if totals["net"] else []),
         *(str(rate[key]) for rate in rates or [] for key in ("rate", "net", "vat")),
@@ -231,10 +260,14 @@ def test_truth_fits_the_schema_and_raises_no_flag(case: tuple[str, int]) -> None
 @pytest.mark.parametrize("case", CASES, ids=case_id)
 def test_every_box_holds_its_own_text(case: tuple[str, int]) -> None:
     one = built(*case)
+    cells = read_cells(one.draft)
+    inside = texts_in_boxes(
+        one.rendered.pdf, [(page, box) for _, _, page, box in cells]
+    )
     misses = [
-        (name, text, page)
-        for name, text, page, box in read_cells(one.draft)
-        if not holds(text_in_box(one.rendered.pdf, page, box), text)
+        (name, text, found)
+        for (name, text, _, _), found in zip(cells, inside, strict=True)
+        if found != normalized(text)
     ]
     assert misses == []
 
@@ -361,7 +394,7 @@ def test_the_figures_for_each_rate_and_after_discount_add_up(
 def test_cash_covers_the_total_and_the_change_adds_up(case: tuple[str, int]) -> None:
     payment = section(built(*case).data, "payment")
     total = truth_of(case)["fields"]["total"]["value"]["minor"]
-    assert total <= SIMPLIFIED_LIMIT
+    assert total <= 25000
     if payment["method"] == "Card":
         assert payment["tendered"] is None
         return
@@ -690,3 +723,149 @@ def test_the_templates_hold_no_comment() -> None:
         text = template.read_text()
         assert "//" not in text
         assert "/*" not in text
+
+
+KINDS = {
+    "invoice": "invoice",
+    "long": "invoice",
+    "receipt": "receipt",
+    "order": "order",
+}
+NOT_PRINTED = {"paper", "font", "accent", "layout", "dashes"}
+WEEKDAY_WORDS = re.compile(
+    r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|weekday",
+    re.IGNORECASE,
+)
+
+
+def printed_strings(value: object, key: str = "") -> list[str]:
+    if key in NOT_PRINTED:
+        return []
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [
+            text for name, item in value.items() for text in printed_strings(item, name)
+        ]
+    if isinstance(value, list):
+        return [text for item in value for text in printed_strings(item, key)]
+    return []
+
+
+def written_day(text: str) -> date:
+    for form in ("%d/%m/%Y", "%d %B %Y", "%d %b %Y"):
+        try:
+            return datetime.strptime(text, form).date()
+        except ValueError:
+            continue
+    message = f"no date in {text!r}"
+    raise ValueError(message)
+
+
+@pytest.mark.parametrize("case", CASES, ids=case_id)
+def test_every_paper_has_its_own_kind(case: tuple[str, int]) -> None:
+    assert built(*case).draft["kind"] == KINDS[case[0]]
+
+
+@pytest.mark.parametrize("case", CASES, ids=case_id)
+def test_every_string_printed_from_the_data_is_truth_or_listed(
+    case: tuple[str, int],
+) -> None:
+    one = built(*case)
+    truths = [normalized(text) for _, text, _, _ in read_cells(one.draft)]
+    loose = set(loose_texts(one))
+    assert [
+        text
+        for text in printed_strings(one.data)
+        if text not in loose and not any(holds(truth, text) for truth in truths)
+    ] == []
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "long"], ids=case_id
+)
+def test_a_long_invoice_covers_a_whole_month_and_comes_after_it(
+    case: tuple[str, int],
+) -> None:
+    fields = truth_of(case)["fields"]
+    start = date.fromisoformat(fields["periodStart"]["value"])
+    end = date.fromisoformat(fields["periodEnd"]["value"])
+    issued = date.fromisoformat(fields["issueDate"]["value"])
+    assert start.day == 1
+    assert (end + timedelta(days=1)).day == 1
+    assert end.month == start.month
+    assert issued > end
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "order"], ids=case_id
+)
+def test_an_order_asks_for_delivery_after_its_date(case: tuple[str, int]) -> None:
+    deliver = written_day(str(section(built(*case).data, "meta")["deliver"]))
+    ordered = date.fromisoformat(truth_of(case)["fields"]["issueDate"]["value"])
+    assert deliver > ordered
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "long"], ids=case_id
+)
+def test_every_page_of_a_long_invoice_starts_its_table_with_the_header(
+    case: tuple[str, int],
+) -> None:
+    for text in page_texts(built(*case).rendered.pdf):
+        assert "Description Qty Unit price" in text
+
+
+@pytest.mark.parametrize(
+    "case", [case for case in CASES if case[0] == "order"], ids=case_id
+)
+def test_an_order_names_no_delivery_days(case: tuple[str, int]) -> None:
+    assert not WEEKDAY_WORDS.search(page_text(built(*case).rendered.pdf))
+
+
+def test_no_item_names_a_day_of_the_week() -> None:
+    names = [item.description for supplier in SUPPLIERS for item in supplier.items]
+    names += [item.description for shop in SHOPS for item in shop.items]
+    assert [name for name in names if WEEKDAY_WORDS.search(name)] == []
+
+
+def test_a_long_invoice_bills_a_once_item_once_and_a_visit_one_a_day() -> None:
+    catalogue = {item.description for supplier in SUPPLIERS for item in supplier.items}
+    assert BILLED_ONCE <= catalogue
+    assert ONE_PER_DAY <= catalogue
+    repeated, crowded = [], []
+    for seed in DRAWN:
+        invoice = draw_long_invoice(seed)
+        items = [line.description.rsplit(" (", 1)[0] for line in invoice.lines]
+        if any(items.count(item) > 1 for item in set(items) & BILLED_ONCE):
+            repeated.append(seed)
+        if any(
+            item in ONE_PER_DAY and line.quantity_milli != 1000
+            for item, line in zip(items, invoice.lines, strict=True)
+        ):
+            crowded.append(seed)
+    assert repeated == []
+    assert crowded == []
+
+
+def test_no_address_crosses_two_parties_or_two_splits() -> None:
+    split_of = {name: split for split, names in SPLITS for name in names}
+    postcodes: dict[str, set[str]] = {}
+    towns: dict[str, set[str]] = {}
+    for data in drawn().values():
+        for role in ("supplier", "buyer", "shop"):
+            party = data.get(role)
+            if not isinstance(party, dict):
+                continue
+            last = str(party["address"][-1])
+            town, code = last.rsplit(" ", 2)[0], " ".join(last.rsplit(" ", 2)[1:])
+            postcodes.setdefault(code, set()).add(str(party["name"]))
+            towns.setdefault(town, set()).add(split_of[str(party["name"])])
+    assert len(postcodes) == 26
+    assert {code: names for code, names in postcodes.items() if len(names) > 1} == {}
+    assert {town: splits for town, splits in towns.items() if len(splits) > 1} == {}
+
+
+def test_no_receipt_passes_the_simplified_invoice_limit() -> None:
+    totals = [draw_receipt(seed).total_pence for seed in DRAWN]
+    assert max(totals) <= 25000

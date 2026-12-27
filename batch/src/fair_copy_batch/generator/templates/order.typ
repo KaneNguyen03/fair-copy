@@ -67,8 +67,7 @@
   [
     #label[Deliver to]
     #v(0.5mm)
-    The address above \
-    Goods inwards, weekdays only
+    The address above
   ],
 )
 

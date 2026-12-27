@@ -195,7 +195,7 @@ COURIER = (
     Item("Same-day delivery, local zone", 1850, 3600, 20, counts(*range(1, 13))),
     Item("Next-day parcel service", 795, 1650, 20, counts(1, 2, 4, 5, 8, 10, 15, 25)),
     Item("Pallet collection and delivery", 6500, 12800, 20, SOME),
-    Item("Saturday delivery surcharge", 1200, 2500, 20, SOME),
+    Item("Evening delivery surcharge", 1200, 2500, 20, SOME),
     Item("Waiting time, driver", 2200, 3800, 20, (500, *hours(1, 3))),
     Item("Document courier, same day", 2400, 4800, 20, PACKS),
     Item("Timed delivery before noon", 1650, 2950, 20, PACKS),
@@ -232,7 +232,7 @@ TRAINING = (
     Item("Course design and preparation time", 5500, 9500, 20, hours(2, 12)),
     Item("Refresher course, half day, per delegate", 4500, 8500, 20, DELEGATES),
     Item("Assessment and feedback, per delegate", 3500, 6500, 20, DELEGATES),
-    Item("Delegate refreshments, per day", 650, 1250, 20, DELEGATES),
+    Item("Delegate refreshments, per delegate", 650, 1250, 20, DELEGATES),
     Item("Projector and screen hire, per day", 6500, 12500, 20, ONE_OR_TWO),
     Item("Pocket guide to fire safety, paperback", 650, 1150, 0, DELEGATES),
     Item("Fire extinguisher practical session", 35000, 65000, 20, ONE),
@@ -636,27 +636,27 @@ PETS = (
 
 SHOPS = (
     Shop(
-        "Brindlecott Hardware", "14 Market Street", "Cobbleton", "373950528", HARDWARE
+        "Brindlecott Hardware", "14 Market Street", "Marrowdean", "373950528", HARDWARE
     ),
-    Shop("Inkpenny Art and Stationery", "3 Weavers Row", "Merriwell", "434979605", ART),
+    Shop(
+        "Inkpenny Art and Stationery", "3 Weavers Row", "Fernspinney", "434979605", ART
+    ),
     Shop(
         "Voltmere Accessories",
         "Unit 2, Station Parade",
-        "Saltcote",
+        "Grindlecote",
         "678850184",
         ELECTRICAL,
     ),
     Shop(
         "Pottlebury Garden Supplies",
         "Old Forge Yard",
-        "Lower Wendling",
+        "Hobbleton Marsh",
         "836783584",
         GARDEN,
     ),
-    Shop("Spokesford Cycles", "27 Bridge End", "Thistledown", "753271730", CYCLES),
-    Shop(
-        "Whiskerlow Pet Supplies", "8 Chapel Walk", "Greyfriars Ford", "105953180", PETS
-    ),
+    Shop("Spokesford Cycles", "27 Bridge End", "Oxlip Down", "753271730", CYCLES),
+    Shop("Whiskerlow Pet Supplies", "8 Chapel Walk", "Tallowford", "105953180", PETS),
 )
 
 SPLITS = (
@@ -701,4 +701,89 @@ SPLITS = (
             "Whiskerlow Pet Supplies",
         ),
     ),
+)
+
+BILLED_ONCE = frozenset(
+    {
+        "Desk diary, week to view",
+        "Reference book: Office Procedures Handbook",
+        "Printed wall planner, laminated",
+        "Stapler, full strip, metal",
+        "Hole punch, two hole, heavy duty",
+        "Desk organiser, mesh",
+        "Pocket dictionary, English, paperback",
+        "Roller banner with carry case",
+        "Wall calendars, printed, 100 copies",
+        "Pull-up banner, replacement graphic",
+        "Foamboard display panel, A1",
+        "Pest control inspection",
+        "Gutter clearing, single storey",
+        "Key holding and alarm response, monthly",
+        "Sanitary bin service, per unit",
+        "Managed support, monthly fee per user",
+        "Backup storage, monthly fee",
+        "Hosted telephone line, monthly fee",
+        "Email security filtering, per user",
+        "Firewall subscription, annual",
+        "Domain name renewal, two years",
+        "Server health check",
+        "Laptop, 14 inch, 16 GB memory",
+        "Network switch, 24 port, managed",
+        "Monitor, 24 inch",
+        "Docking station, USB-C",
+        "Wireless access point",
+        "Keyboard and mouse set, wireless",
+        "Uninterruptible power supply, 1500 VA",
+        "Network printer, A4 colour",
+        "Headset, USB, noise cancelling",
+        "Oak shelving unit, made to measure",
+        "Replacement fire door with frame",
+        "Kitchen worktop, laminate, fitted",
+        "Door ironmongery set, lever handles",
+        "Built-in wardrobe, two doors",
+        "Window sill, hardwood, fitted",
+        "Door closer, overhead, fitted",
+        "Stair handrail, oak, per metre",
+        "Replacement cupboard doors",
+        "Desk, made to measure",
+        "Reception counter, laminate finish",
+        "Lock change, five-lever mortice",
+        "Notice board, framed, cork",
+        "Aluminium sign panel, 600 x 400 mm",
+        "Illuminated projecting sign",
+        "Fascia sign, aluminium composite, 3 metres",
+        "Door plaque, brushed steel",
+        "Directional sign post, two arms",
+        "A-board pavement sign",
+        "Car park sign, reflective, 600 x 450 mm",
+        "Pop-up exhibition stand, 3 x 3 panels",
+        "Exhibition graphics, replacement panels",
+        "Acrylic notice board",
+        "Removal of old signage",
+        "Site survey and measuring",
+        "Room number signs, engraved",
+        "Hoarding panels, printed, per panel",
+        "Raised bed construction, timber",
+        "Lawn feed and weed treatment",
+        "Patio cleaning and sealing",
+        "Pond clearing",
+    }
+)
+
+ONE_PER_DAY = frozenset(
+    {
+        "Office cleaning, scheduled visit",
+        "Window cleaning, internal and external",
+        "Deep clean of kitchen area",
+        "Hard floor scrub and polish",
+        "General waste collection, per lift",
+        "Projector and screen hire, per day",
+        "Lawn mowing and edging, scheduled visit",
+        "Hedge cutting and removal of cuttings",
+        "Car park sweeping",
+        "Litter picking, grounds and car park",
+        "Weed control, hard surfaces",
+        "Border maintenance, scheduled visit",
+        "Verge grass cutting, per visit",
+    }
 )
