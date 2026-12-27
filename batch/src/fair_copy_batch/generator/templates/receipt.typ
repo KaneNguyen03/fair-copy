@@ -54,7 +54,7 @@
   row-gutter: 1.2mm,
   text(size: 10pt, weight: "bold")[TOTAL], align(right, text(size: 10pt, weight: "bold", mark("total", data.totals.total))),
   ..if data.payment.method == "Card" {
-    ([Card], align(right, data.totals.total))
+    ([Card], align(right, mark("total-copy", data.totals.total)))
   } else {
     ([Cash], align(right, data.payment.tendered), [Change], align(right, data.payment.change))
   },

@@ -172,7 +172,7 @@
     #v(0.5mm)
     Bank: #data.payment.bank \
     IBAN: #mark("bankAccount", data.payment.iban) \
-    Reference: #data.payment.reference
+    Reference: #mark("number-copy", data.payment.reference)
   ],
   grid(
     columns: (1fr, auto),
