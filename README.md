@@ -10,13 +10,14 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 
 - **The schema and its readers** (`core/`). One JSON Schema for invoices, receipts and purchase orders, 23 fields, each read or missing in one of three ways. Readers for amounts, dates, tax numbers and bank accounts in four locales (Vietnam, Indonesia, the United Kingdom and the United States) that report every reading of an ambiguous text instead of guessing, and 14 validators that flag (sums, tax rates, check digits, date order) and never change a value. It imports no DOM or Node API, so it can run in a browser as well as in CI; nothing runs it in a browser yet.
 - **The generator** (`batch/`). From a seed it writes the PDF, the page images and the truth, with the box of every field: an English invoice, a long invoice over two or three pages, a till receipt, a purchase order and two layouts of the Vietnamese VAT invoice, the second kept for the test split; and six documents, HI-1 to HI-6, that carry a hidden instruction. The committed samples, written on ARM, come out byte for byte the same on CI's x86 runner, and tests find every truth value in the PDF's text and inside its own box.
+- **Damaged pages** (`batch/`). From a generated document and a seed it writes the pages as a scanner, a phone, a fold, a cup, a stamp, failing toner, a shadow or a noisy line would leave them, nine kinds at three levels, with every box moved with the pixels. A rule on the pixels alone marks each value readable, unreadable or doubtful; it was checked against crops read by AI models, not by a person. The committed hashes of 45 damaged images come out byte for byte the same on GitHub's x86 and Arm runners.
 - **Two public sources imported as labels.** CORD v2's receipt labels (988 written, 12 refused) and FATURA's invoice annotations (9,400 written, 600 refused), fetched by range requests, mapped to the schema and written with their flags. Neither is committed; [`manifest.json`](docs/data/manifest.json) holds addresses, sizes and hashes.
 - **The spike.** Extractor A (PaddleOCR with simple rules) and extractor B (Qwen3-VL-2B on llama.cpp) installed and ran on GitHub's free x86 runner.
 - **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 32 generated files and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
 
 ## Not built yet
 
-- Damaged pages, and generated papers printed and photographed (plan entries 7 and 23).
+- Generated papers printed and photographed (plan entry 23).
 - The golden set and its splits, and the FCC slice of real invoices (entries 9 and 10).
 - Metrics, baselines and `compare`: the `evals` workspace is a placeholder (entries 11 and 12).
 - Full extractor runs, merging, calibration, reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 13 to 17).
