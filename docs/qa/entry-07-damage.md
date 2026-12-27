@@ -123,4 +123,13 @@ D19 first stayed green, because the copy test covered only the total and read it
 
 ## The gates
 
-GATES_SECTION
+| Command                                            | Exit    | Result                                                                                                       |
+| -------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm run lint`                                     | 0       | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py` and `cord_lines.py`                        |
+| `npm run typecheck`                                | 0       | `tsc -b`, Ruff's ANN rules, mypy strict over 71 files                                                        |
+| `npm test`, three times in a row on the final head | 0, 0, 0 | Vitest 674 and pytest 1565 passed each time; the times are in the pull request's logs comment                |
+| CI on the pull request                             | success | `lint`, `types`, `test`; the test job's pytest took 63 s on the runner, against about 31 s before this entry |
+
+Before every push, every added line of the branch's diff, documents included, was counted against the 7,311 printed rows of CORD's labels, caption and amount together: no document line matches a row that stands on fewer than three receipts; two lines of code match a figure beside a word that is a whole row on one receipt and part of a row on 16 or more.
+
+Disk: 400 MB under `data/damaged/` (the contact sheet, the three eye samples' crops and the 81 damaged documents of the sheets) and under 1 MB under `data/generated/`, both ignored by git; the limit was 1 GB.
