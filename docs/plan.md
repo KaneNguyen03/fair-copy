@@ -120,7 +120,7 @@ There is no paid model and no paid host. The shared ARM build machine (2 cores) 
 
 | Step | Where | Min per page | Source |
 |---|---|---|---|
-| Render and degrade generated pages | Runner | about 0.007, measured: 0.21 s a page on average to damage, 0.12 to 0.21 s to build and render the base (*corrected on 27 December 2026, entry 7; the estimate was under 0.1*) | `docs/damage.md` |
+| Render and degrade generated pages | Runner | about 0.008, measured: 0.29 s a page on average to damage, 0.13 to 0.21 s to build and render the base (*corrected on 27 December 2026, entry 7; the estimate was under 0.1*) | `docs/damage.md` |
 | A: PP-OCRv5 mobile detection + recognition | Runner, 4 CPU | about 0.05 (estimate: 57.77 ms detection + 21.20 ms per text line on an 8-thread Xeon, × ~60 lines, × 2 for 4 CPUs) | [PaddleOCR timings][paddle-times] |
 | A: PP-StructureV3 tables | Runner | unknown | not published; measured in entry 2 |
 | B-small, whole page (~2,100 tokens) | Runner, 4 CPU | 2–4 (estimate) | A desktop Ryzen took 235 s to encode a 4,070-token image ([llama.cpp #9246][llama-9246]). A Raspberry Pi 5 reads a 1.5B Q4_0 prompt at 51.5 tok/s and writes 12.4 tok/s on 2 threads ([CNX][cnx]) |

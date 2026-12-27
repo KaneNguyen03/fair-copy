@@ -55,21 +55,34 @@ No container is needed; the test `test_the_committed_table_of_hashes_comes_out_a
 
 ## Shares unreadable and cost, on the runner
 
-`python -m fair_copy_batch.damage.measure <kind>` in nine jobs of run 52162582932, one for each kind, over 100 documents (seeds 301 to 400, the six papers in turn) at every level: the shares are in `docs/damage.md`, and are the second run; the first (52155387315) had the floor of 10 values described above. Light damage loses 0 to 0.05% of values by kind; heavy loses 93.7% under blur, 23.3% under noise, 4.9% under camera angle, 1.95% under fold, 0.41% under stamp and almost none under tilt, stain, fade and shadow. A page lost more at medium than at heavy 13 times of 100 under fold, 7 under stamp and once under noise; light lost more than medium once under fold and once under noise.
+`python -m fair_copy_batch.damage.measure <kind>` in nine jobs of run 52173850487 on `c39ad0c`, one for each kind, over 100 documents (seeds 301 to 400, the six papers in turn) at every level: the shares, plainly readable, doubtful and plainly unreadable, are in `docs/damage.md`. The two runs before it (52155387315 and 52162582932) measured the settings and the fold of `6c0d5c3` and before, and count no longer. Light damage loses 0 to 0.02% of values by kind; heavy loses 67.7% under blur, 9.2% under noise, 2.9% under camera angle, 0.27% under fold, 0.17% under stamp and almost none under tilt, stain, fade and shadow. A page lost more at medium than at heavy 9 times of 100 under stamp and once under noise; light never lost more than medium.
 
-| Kind   | Seconds a page, light / medium / heavy |
-| ------ | -------------------------------------- |
-| blur   | 0.131 / 0.132 / 0.134                  |
-| tilt   | 0.179 / 0.183 / 0.195                  |
-| camera | 0.233 / 0.229 / 0.231                  |
-| fold   | 0.246 / 0.299 / 0.565                  |
-| stain  | 0.215 / 0.238 / 0.216                  |
-| stamp  | 0.165 / 0.164 / 0.164                  |
-| fade   | 0.169 / 0.169 / 0.168                  |
-| shadow | 0.148 / 0.150 / 0.149                  |
-| noise  | 0.241 / 0.247 / 0.271                  |
+| Kind   | Seconds an image, light / medium / heavy |
+| ------ | ---------------------------------------- |
+| blur   | 0.252 / 0.252 / 0.253                    |
+| tilt   | 0.293 / 0.298 / 0.308                    |
+| camera | 0.351 / 0.341 / 0.342                    |
+| fold   | 0.476 / 0.640 / 0.648                    |
+| stain  | 0.325 / 0.345 / 0.354                    |
+| stamp  | 0.162 / 0.161 / 0.161                    |
+| fade   | 0.150 / 0.147 / 0.147                    |
+| shadow | 0.286 / 0.283 / 0.283                    |
+| noise  | 0.151 / 0.159 / 0.169                    |
 
-Building, rendering with the values hidden and filling the 100 base documents took 12.4 to 20.9 s a job. A hundred images, one kind each, come to about 40 s of a 4-CPU runner.
+Building, rendering with the values hidden and filling the 100 base documents took 13.0 to 21.1 s a job. A hundred images, one kind each, come to about 47 s of a 4-CPU runner, the base documents included.
+
+## The coordinator's reading, and what changed
+
+The coordinator read the sheets, the heavy crops and the eye check at `6c0d5c3` and asked for four things.
+
+- **A band of doubt, by kind, and a floor.** Counted by kind after the freeze, the rule called 12 values unreadable under medium blur of which the eye read 9, and 16 readable under heavy noise of which the eye could not read 7. No bar parts them. A value whose score lies in its kind's band is now `doubtful` in the record (blur 0.50–1.00, noise 1.00–1.45, camera 0.85–1.00, fold 1.00–1.20, every other kind 0.95–1.10), and a value whose letters stand under 7 pixels, after the map's enlargement where it lands, is doubtful at best; entry 11 leaves doubtful values out of every count and reports how many. On the 452 crops the bands were set on, 76 are doubtful (blur 33, noise 27, fold 9, camera 4, tilt 2, shadow 1) and the rule and the eye agree on all 376 others. HI-5's line stands 6 pixels high and is doubtful even clean; the smallest truth values stand 10.
+- **A fresh sample for other eyes.** 160 crops from 19 new documents at the new settings (60 blur, 60 noise, 40 the rest, weighted to both edges of each band), numbered with nothing else on them, and a key with each value, its text, score, letter height, the rule's verdict and whether it is doubtful, written to a folder outside the repository that the coordinator named. 71 of the 160 lie in a band and 89 outside. I did not look at them.
+- **Weaker blur and noise.** On 18 documents, σ 1.4 put 28% of values in the band and σ 1.6 64%, and heavy noise of 3-px specks at 23,000 a page left 12% plainly readable. Medium blur is now σ 1.10–1.30 and heavy 1.55–1.75; medium noise keeps 2-px specks, and heavy is grain ±28–32 with 12,000–15,000 specks of 3 px. On the runner's 100 documents medium blur keeps 94.5% plainly readable and heavy 32.4%, medium noise 86.2% and heavy 31.1%.
+- **A fold is not a cut.** Each panel is now a plane hinged on its creases, seen through one pinhole from above: neighbours' matrices take a point on their crease to one place (a test to a millionth of a pixel), lines cross unbroken, the panel's light follows its slope, and the ink is worn along the crease. A till roll is folded only across, once or twice (a test). The heavy fold's straight random creases are gone.
+- **The spill** is pale inside, darker at a thin uneven rim, and soaks out softly; the rings are unchanged.
+- **Marks.** The diacritic bar is now chosen by each value's own text in the record too, as in the eye check, not by the document's language.
+
+Run 52173850487 of the workflow `damage` on `c39ad0c`: the new table of 45 hashes came out the same in all 15 jobs (AMD EPYC 9V74, 9V45 and 7763, Intel Xeon Platinum 8573C and Xeon 6975P-C, Arm Neoverse-N2), and the measure gave the shares in `docs/damage.md`; levels out of order: 9 pages under stamp and 1 under noise, none under fold. Seconds a page now run 0.15 (fade) to 0.65 (fold), 0.29 on average. The contact sheets were made again; the folds meet along their creases, and the spill shows its rim and soak.
 
 ## Each new test failing once
 
@@ -96,6 +109,10 @@ A script outside the repository writes each fault into its file, runs the test n
 | D17 English stamps on Vietnamese papers               | 1    | test_a_stamp_says_received_or_paid_in_the_papers_language_with_a_later_date                   |
 | D18 a light blur as heavy as heavy                    | 1    | test_light_damage_leaves_nearly_every_value_readable                                          |
 | D19 the second copies left unmarked by the templates  | 1    | test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable[number-at-reference] |
+| D20 a fold whose panels do not meet                   | 1    | test_a_point_on_a_crease_lands_on_one_place_from_both_sides[invoice-15-medium]                |
+| D21 a till roll folded down its middle                | 1    | test_a_till_roll_is_folded_across_and_never_down_its_middle                                   |
+| D22 no band of doubt                                  | 1    | test_a_score_in_its_kinds_band_or_letters_below_the_floor_are_doubtful                        |
+| D23 no floor on the height of the letters             | 1    | test_the_tiny_hidden_line_is_doubtful_at_best_even_clean                                      |
 
 D19 first stayed green, because the copy test covered only the total and read it at the Amount due, a field of its own; the test then gained the invoice number read at its payment reference and a card receipt's total read at its Card line, and turned red on the plant. D1's first plant text stood twice in its file and was run again on the right line.
 
@@ -123,12 +140,12 @@ D19 first stayed green, because the copy test covered only the total and read it
 
 ## The gates
 
-| Command                                            | Exit    | Result                                                                                                       |
-| -------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| `npm run lint`                                     | 0       | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py` and `cord_lines.py`                        |
-| `npm run typecheck`                                | 0       | `tsc -b`, Ruff's ANN rules, mypy strict over 71 files                                                        |
-| `npm test`, three times in a row on the final head | 0, 0, 0 | Vitest 674 and pytest 1565 passed each time; the times are in the pull request's logs comment                |
-| CI on the pull request                             | success | `lint`, `types`, `test`; the test job's pytest took 63 s on the runner, against about 31 s before this entry |
+| Command                                            | Exit    | Result                                                                                                                    |
+| -------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                                     | 0       | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py` and `cord_lines.py`                                     |
+| `npm run typecheck`                                | 0       | `tsc -b`, Ruff's ANN rules, mypy strict over 71 files                                                                     |
+| `npm test`, three times in a row on the final head | 0, 0, 0 | Vitest 674 and pytest 1574 passed each time; the times are in the pull request's logs comment                             |
+| CI on the pull request                             | success | `lint`, `types`, `test`; the test job's pytest took 88 s on the runner at `c39ad0c`, against about 31 s before this entry |
 
 Before every push, every added line of the branch's diff, documents included, was counted against the 7,311 printed rows of CORD's labels, caption and amount together: no document line matches a row that stands on fewer than three receipts; two lines of code match a figure beside a word that is a whole row on one receipt and part of a row on 16 or more.
 
