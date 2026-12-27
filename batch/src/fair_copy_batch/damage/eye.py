@@ -100,7 +100,7 @@ def sample(name: str, out: Path) -> None:
                 if mark.key not in texts:
                     continue
                 index = mark.page - 1
-                rect = mark_rect(mark)
+                rect = mark_rect(mark, base.scale)
                 found = features(
                     base.pages[index],
                     base.blanks[index],

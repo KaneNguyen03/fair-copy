@@ -51,6 +51,7 @@ class Base:
     pages: tuple[Image, ...]
     blanks: tuple[Image, ...]
     marks: tuple[Mark, ...]
+    scale: tuple[float, float]
 
 
 @dataclass(frozen=True)
@@ -101,14 +102,18 @@ def blank_pages(built: Built) -> tuple[tuple[Image, ...], tuple[Mark, ...]]:
 def base_from(built: Built, truth: dict[str, object]) -> Base:
     blanks, copies = blank_pages(built)
     paper, seed = paper_and_seed(built.id)
+    pages = tuple(decoded(png) for png in built.rendered.pngs)
+    height, width = pages[0].shape[:2]
+    scale = (width / built.rendered.width, height / built.rendered.height)
     return Base(
         built.id,
         paper,
         seed,
         truth,
-        tuple(decoded(png) for png in built.rendered.pngs),
+        pages,
         blanks,
         built.rendered.marks + copies,
+        scale,
     )
 
 
@@ -138,13 +143,13 @@ def base_of(truth: dict[str, object], images: list[Image]) -> Base:
     return base_from(built, truth)
 
 
-def mark_rect(mark: Mark) -> Rect:
-    scale = PPI / 72
+def mark_rect(mark: Mark, scale: tuple[float, float]) -> Rect:
+    across, down = scale
     return (
-        mark.x * scale,
-        mark.y * scale,
-        (mark.x + mark.w) * scale,
-        (mark.y + mark.h) * scale,
+        mark.x * across,
+        mark.y * down,
+        (mark.x + mark.w) * across,
+        (mark.y + mark.h) * down,
     )
 
 
@@ -171,7 +176,7 @@ def facts_of(base: Base) -> list[Facts]:
     found = []
     for number, page in enumerate(base.pages, start=1):
         targets = {
-            name: mark_rect(mark)
+            name: mark_rect(mark, base.scale)
             for mark in base.marks
             if mark.page == number
             for name, key in (("total", "total"), ("address", "supplierAddress"))
@@ -257,7 +262,7 @@ def applied(
             base.blanks[index],
             images[index],
             maps[index],
-            mark_rect(mark),
+            mark_rect(mark, base.scale),
             base.truth.get("locale") == "vi-VN",
         )
     marks = {mark.key: mark for mark in base.marks}
@@ -284,7 +289,7 @@ def applied(
             twin = seen.get(copy)
             if twin and twin.readable and copy in marks:
                 values[key] = {**result, "copy": copy}
-                rect = mark_rect(marks[copy])
+                rect = mark_rect(marks[copy], base.scale)
                 page = marks[copy].page
                 through = box_through(maps[page - 1], rect)
                 assert through is not None

@@ -2,6 +2,7 @@ import json
 import math
 from dataclasses import dataclass
 from datetime import date, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 import cv2
@@ -10,10 +11,8 @@ import typst
 from numpy.typing import NDArray
 
 from fair_copy_batch.damage.geometry import (
-    IDENTITY,
     Image,
     Map,
-    Matrix,
     Part,
     Rect,
     identity,
@@ -137,7 +136,7 @@ def draw(kind: str, level: str, seed: int, pages: list[Facts]) -> list[Parameter
     if kind == "stamp":
         return stamp_pages(rng, drawn, level, pages)
     found = []
-    for facts in pages:
+    for _facts in pages:
         own = {name: pick(rng, low, high) for name, (low, high) in ranges.items()}
         if kind == "camera":
             own |= {
@@ -316,7 +315,7 @@ def number(p: Parameters, name: str) -> int:
 
 
 def faded(page: Image, p: Parameters) -> Image:
-    height, width = page.shape[:2]
+    _height, width = page.shape[:2]
     streaks = field(number(p, "seed"), 8, width, 24)[4]
     keep = number(p, "kept") * 256 // 100
     columns = keep - (keep * number(p, "streak") * streaks // (100 * 255))
@@ -419,7 +418,7 @@ def stamped(page: Image, p: Parameters) -> Image:
         return page
     alpha = stamp_ink(p)
     h, w = alpha.shape
-    side_length = int(math.ceil(math.hypot(w, h))) + 4
+    side_length = math.ceil(math.hypot(w, h)) + 4
     around = product(
         shift(side_length / 2, side_length / 2),
         product(turn(number(p, "angle")), shift(-w / 2, -h / 2)),
@@ -456,8 +455,8 @@ def tilt_map(page: Image, p: Parameters) -> Map:
     rotation = product(turn(number(p, "angle")), shift(-width / 2, -height / 2))
     x0, y0, x1, y1 = rect_through(rotation, (0.0, 0.0, float(width), float(height)))
     margin = 12
-    size_w = int(math.ceil(x1 - x0)) + 2 * margin
-    size_h = int(math.ceil(y1 - y0)) + 2 * margin
+    size_w = math.ceil(x1 - x0) + 2 * margin
+    size_h = math.ceil(y1 - y0) + 2 * margin
     whole = product(shift(size_w / 2, size_h / 2), rotation)
     return Map(size_w, size_h, (Part((0.0, 0.0, float(width), float(height)), whole),))
 
@@ -508,17 +507,25 @@ def fold_map(page: Image, p: Parameters) -> Map:
     margin = 8
     parts = []
     index = 0
-    for top, bottom in zip(ys, ys[1:]):
-        for left, right in zip(xs, xs[1:]):
+    for top, bottom in pairwise(ys):
+        for left, right in pairwise(xs):
             panel = panels[index % len(panels)]
             index += 1
             cx, cy = (left + right) / 2, (top + bottom) / 2
             moved = product(
-                shift(cx + margin + panel["dx"], cy + margin + panel["dy"]),
+                shift(cx + panel["dx"], cy + panel["dy"]),
                 product(turn(panel["turn"]), shift(-cx, -cy)),
             )
             parts.append(Part((left, top, right, bottom), moved))
-    return Map(width + 2 * margin, height + 2 * margin, tuple(parts))
+    reach = [rect_through(part.matrix, part.rect) for part in parts]
+    left = min(r[0] for r in reach) - margin
+    top = min(r[1] for r in reach) - margin
+    size_w = math.ceil(max(r[2] for r in reach) - left) + margin
+    size_h = math.ceil(max(r[3] for r in reach) - top) + margin
+    placed = tuple(
+        Part(part.rect, product(shift(-left, -top), part.matrix)) for part in parts
+    )
+    return Map(size_w, size_h, placed)
 
 
 def table(width: int, height: int, p: Parameters) -> Image:
