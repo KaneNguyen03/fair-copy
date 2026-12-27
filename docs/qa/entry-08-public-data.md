@@ -31,7 +31,7 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 - A menu line, by its `group_id`, becomes a row: `nm` is the description, with two name lines joined; `cnt` the quantity, `unitprice` the unit price, `discountprice` the line's discount, `price` the amount.
 - What CORD has no class for stays not-looked-for, never absent: the parties, the dates, the number, the currency, the rate, the bank. What it has a class for and does not label on a receipt is absent.
 - Each text is the labelled words that are not captions (`is_key` 0); its box is their quads over the image's size.
-- `sub_total.etc`: a line whose own caption reads as a rounding (round, rnd, bulat) becomes `rounding`, its text as printed, sign included: a rounding printed without the sign the total needs keeps its text and is flagged by `total-arithmetic`. _Round two: no minus is added._ A line that closes the sum under another caption (by less than Rp 1,000), or a line with no caption, leaves `rounding` not-looked-for on that receipt, because what it is cannot be told. Any other `sub_total.etc` line is counted. _Round one, S1._
+- `sub_total.etc`: a line whose own caption reads as a rounding (round, rnd, bulat) becomes `rounding`, unless the caption names a total before or after the rounding (before, after, sebelum, setelah), which has no field; its text as printed, sign included: a rounding printed without the sign the total needs keeps its text and is flagged by `total-arithmetic`. _Round two: no minus is added._ A line that closes the sum under another caption (by less than Rp 1,000), or a line with no caption, leaves `rounding` not-looked-for on that receipt, because what it is cannot be told. Any other `sub_total.etc` line is counted. _Round one, S1._
 - No field: sub-items (`menu.sub.*`), `menu.num`, `etc`, `itemsubtotal`, `vatyn`, void lines, `othersvc_price` and the payment and count classes of `total`. Each is counted.
 - `tax_and_service`, never met, would leave `tax` and `serviceCharge` not-looked-for.
 - Splits as published: test to test, dev to calibration, train to dev.
@@ -49,27 +49,27 @@ Nothing of a CORD receipt is printed in this log, the pull request or any commen
 
 Counts after round one; what moved is under "Round one" below.
 
-**CORD**: 986 documents written (calibration 100; dev 787; test 99), 14 refused, 2535 rows.
+**CORD**: 988 documents written (calibration 100; dev 789; test 99), 12 refused, 2543 rows.
 
 | Field             | read | absent | not-looked-for |
 | ----------------- | ---- | ------ | -------------- |
-| `supplierName`    | 0    | 0      | 986            |
-| `supplierTaxId`   | 0    | 0      | 986            |
-| `supplierAddress` | 0    | 0      | 986            |
-| `buyerName`       | 0    | 0      | 986            |
-| `buyerTaxId`      | 0    | 0      | 986            |
-| `number`          | 0    | 0      | 986            |
-| `issueDate`       | 0    | 0      | 986            |
-| `dueDate`         | 0    | 0      | 986            |
-| `poNumber`        | 0    | 0      | 986            |
-| `subtotal`        | 649  | 337    | 0              |
-| `discount`        | 70   | 916    | 0              |
-| `tax`             | 436  | 550    | 0              |
-| `serviceCharge`   | 123  | 863    | 0              |
-| `rounding`        | 34   | 950    | 2              |
-| `total`           | 958  | 28     | 0              |
-| `amountDue`       | 0    | 0      | 986            |
-| `lineItems`       | 986  | 0      | 0              |
+| `supplierName`    | 0    | 0      | 988            |
+| `supplierTaxId`   | 0    | 0      | 988            |
+| `supplierAddress` | 0    | 0      | 988            |
+| `buyerName`       | 0    | 0      | 988            |
+| `buyerTaxId`      | 0    | 0      | 988            |
+| `number`          | 0    | 0      | 988            |
+| `issueDate`       | 0    | 0      | 988            |
+| `dueDate`         | 0    | 0      | 988            |
+| `poNumber`        | 0    | 0      | 988            |
+| `subtotal`        | 651  | 337    | 0              |
+| `discount`        | 70   | 918    | 0              |
+| `tax`             | 438  | 550    | 0              |
+| `serviceCharge`   | 123  | 865    | 0              |
+| `rounding`        | 36   | 950    | 2              |
+| `total`           | 960  | 28     | 0              |
+| `amountDue`       | 0    | 0      | 988            |
+| `lineItems`       | 988  | 0      | 0              |
 
 **FATURA**: 9400 documents written (calibration 1600; dev 5800; test 2000), 600 refused.
 
@@ -99,7 +99,6 @@ Counts after round one; what moved is under "Round one" below.
 | ------ | ---------------------------------------------- | ----- | ---------------- |
 | CORD   | a line with two different discount labels      | 3     | refused          |
 | CORD   | a line with two different quantity labels      | 1     | refused          |
-| CORD   | rounding labelled twice with different texts   | 2     | refused          |
 | CORD   | subtotal labelled twice with different texts   | 2     | refused          |
 | CORD   | tax labelled twice with different texts        | 5     | refused          |
 | CORD   | total labelled twice with different texts      | 1     | refused          |
@@ -122,7 +121,7 @@ Counts after round one; what moved is under "Round one" below.
   - `value-invalid`, 33: in the review's count of the first 31, 12 labels hold no amount (a dash, a rate, or a rate and an amount in one label), 8 hold a closing bracket without an opening one and 11 are groupings the id-ID reading refuses. Of the 8, two discounts lose their opening bracket because the label marks it as a caption word, which the mapping drops: that is the mapping's doing, and both are flagged, not read wrong (N5). Round one adds 2: a rounding printed with a plus sign, which `core` refuses (`docs/schema.md`), and a rounding label with no figure.
 - **FATURA.** `total-arithmetic` flags 4991 of 9400 and `date-order` 2791. Each flag is worked out from the page's own printed subtotal, tax, discount and total, or its two dates, which the truth holds as printed; the review checked every `total-arithmetic` case and found the page's own figures disagreeing in each, none caused by the mapping (for example `fatura-48-059`, whose 9% tax is right on its subtotal and whose total is neither sum). This rests on the data, not on FATURA's paper, which says its generator checks the total against the products (N4). `value-invalid` is GSTIN numbers that are no tax number.
 - **Refused FATURA templates.** Template 25 prints its tax on five rate lines and template 29 prints VAT and GST both: two taxes where the schema has one. Template 49 names two buyers.
-- Fields with no class in the schema, counted: menu.etc 9; menu.itemsubtotal 7; menu.num 109; menu.sub.cnt 191; menu.sub.nm 404; menu.sub.price 157; menu.sub.unitprice 14; menu.vatyn 3; sub_total.etc 84, besides 42 lines of rounding; sub_total.othersvc_price 2; total.cashprice 656; total.changeprice 621; total.creditcardprice 152; total.emoneyprice 51; total.menuqty_cnt 283; total.menutype_cnt 52; total.total_etc 33; void_menu.nm 1; void_menu.price 1.
+- Fields with no class in the schema, counted: menu.etc 9; menu.itemsubtotal 7; menu.num 109; menu.sub.cnt 191; menu.sub.nm 404; menu.sub.price 157; menu.sub.unitprice 14; menu.vatyn 3; sub_total.etc 86, besides 40 lines of rounding; sub_total.othersvc_price 2; total.cashprice 656; total.changeprice 621; total.creditcardprice 152; total.emoneyprice 51; total.menuqty_cnt 283; total.menutype_cnt 52; total.total_etc 33; void_menu.nm 1; void_menu.price 1.
 
 ## Two changes in `core`
 
@@ -180,6 +179,12 @@ A script outside the repository writes each fault into its file, runs the test n
 | S1 the same                                                                                                       | 1    | test_a_line_that_closes_the_sum_under_another_key_leaves_rounding_unlabelled      |
 | S2 the code before round one: every chunk decoded before its hash                                                 | 1    | test_a_changed_byte_is_refused_by_its_hash_before_anything_is_decoded, both cases |
 | Round two: a minus added to a printed zero, as on `ea8a3ff`                                                       | 1    | test_a_rounding_line_becomes_rounding_and_keeps_the_sign_it_prints                |
+| S1b the code before round three: a total before rounding read as a rounding                                       | 1    | test_a_total_before_rounding_is_no_rounding_and_two_roundings_are_refused         |
+| S2b the code before round three: a file the manifest does not know decoded                                        | 1    | test_a_file_the_manifest_does_not_know_is_refused_before_any_range                |
+| N9 a line without a caption not left unlabelled                                                                   | 1    | test_a_line_without_a_caption_leaves_rounding_unlabelled_and_a_large_gap_does_not |
+| N9 no bound on a closing amount                                                                                   | 1    | test_a_line_without_a_caption_leaves_rounding_unlabelled_and_a_large_gap_does_not |
+| N9 the `#` kept after a caption word                                                                              | 1    | test_a_hash_after_a_caption_word_goes_and_a_caption_alone_keeps_its_last_word     |
+| N9 a number of caption words alone emptied                                                                        | 1    | test_a_hash_after_a_caption_word_goes_and_a_caption_alone_keeps_its_last_word     |
 | N3 an unknown codec read as plain                                                                                 | 1    | test_an_unknown_codec_and_a_short_chunk_are_refused                               |
 | N3 a chunk's row count left unchecked                                                                             | 1    | test_an_unknown_codec_and_a_short_chunk_are_refused                               |
 
@@ -220,9 +225,10 @@ The generator's tests pass, and no sample changed.
 The review of 27 December 2026 found one Blocker, two Should-fix and eight Notes. Each finding was reproduced here before it was fixed.
 
 - **B1, fixed.** Before: all 8,200 read FATURA numbers began with "INVOICE" (5,432) or "Invoice" (2,768), in all 41 templates with a number read, because every template prints three captions with no colon and their shared prefix is empty. After: 0 of 8,200. The count of the first and the last word of every field, below, was looked at template by template: after the fix every first and last word of a field other than a name or an address holds a digit or is `$`, `EUR`, `USD` or `(-)`.
-- **S1, fixed.** Of CORD's 127 `sub_total.etc` lines, 42 have a caption that reads as a rounding, 32 of which close the sum; 4 close it under another caption; 1 has no caption. Now 34 receipts read a rounding (32 with a value, 2 flagged `value-invalid`), 2 have `rounding` not-looked-for, 950 have it absent, and 2 receipts that label a rounding twice with different amounts are refused by kind. `total-arithmetic` went from 26 to 16: 8 flags went on receipts that now read their rounding (7 whose sum now holds, 1 whose rounding reads as no amount, so the rule stands aside), and 2 went with the two receipts now refused; none came.
+- **S1, fixed.** Of CORD's 127 `sub_total.etc` lines, 42 have a caption that reads as a rounding, 2 of which name the total before rounding and are no rounding (round three); 4 close the sum under another caption; 1 has no caption. Now 36 receipts read a rounding (34 with a value, 2 flagged `value-invalid`), 2 have `rounding` not-looked-for and 950 have it absent. `total-arithmetic` went from 26 to 16: 10 flags went on receipts that now read their rounding (9 whose sum now holds, 1 whose rounding reads as no amount, so the rule stands aside); none came.
 - **S2, fixed.** On a fetch with a manifest, each file's footer and each column chunk are compared with the manifest's size and hash before the Thrift reader or the decoder sees them; the manifest gains each footer's length and hash. A test changes one byte of a chunk, and one of a footer, and shows that the decoder was never called. The six label files were fetched again and came out byte for byte as before; the manifest changed only by the six footers.
 - **Round two: no minus is added.** Round one gave a rounding a minus when the total needed one and the label printed none. Of the 34 roundings read, the 12 negative ones all print their own minus or bracket; the rule added a minus only to nine zeros ("0" became "-0"), where an amount of 0 met a gap of 0. A truth's text is what is printed, so the rule is gone: a rounding printed without the sign the total needs keeps its text and is flagged. CORD imported again: 9 rounding texts changed, all of them those zeros; no status, no other field, no row and no flag moved (`total-arithmetic` 16, `value-invalid` 33).
+- **Round three.** S1b: two receipts (`cord-train-0400`, `cord-train-0425`) were refused as labelling a rounding twice; on each, one line's caption names the total before rounding. A caption with before, after, sebelum or setelah is no rounding and has no field, so both are written with their rounding and no flag on their sum: 988 written, 12 refused, no other document changed, no flag came or went. The refusal of a rounding labelled twice stays, tested on an invented receipt. S2b: with CORD in the manifest, the host's list of files (addresses, sizes, LFS hashes) must be the manifest's, or the fetch is refused before the first range request; a test lists one more file and shows that neither the Thrift reader nor the decoder is called. N9: tests for a `sub_total.etc` line without a caption, the bound on a closing amount, the `#` after a caption word and a number of caption words alone, each red on its bend. N10: the invented lines of the tests were counted against the 1,000 labels, caption and amount together; four stood on one or two receipts (`SUBTOTAL 5.000` twice, a rounding caption with 0, `es batu`, and one short phrase) and are replaced by invented ones that no label holds; `ITEM 2` stands on 33 receipts and `nasi goreng` on 14, and are kept as common.
 - **N3, fixed.** A test holds the refusal of an unknown codec and of a chunk with fewer rows than its metadata says; the euro sign is gone, since no FATURA file holds one.
 - **N1 to N8, words.** N1 and N2 are under "Limits"; N4, N5, N6 and N8 above; N7 in `docs/data/licences.md`, which now says the classes were removed from the labels while the photographs still show them, and names all seven authors as the citation gives them.
 
@@ -230,9 +236,9 @@ What moved when both sources were imported again; every other count of every fie
 
 | Source | Field or cell              | Before                                  | After                                                     |
 | ------ | -------------------------- | --------------------------------------- | --------------------------------------------------------- |
-| CORD   | documents                  | 988 (calibration 100, dev 789, test 99) | 986 (calibration 100, dev 787, test 99)                   |
-| CORD   | `rounding`                 | absent 988                              | read 32, read and invalid 2, not-looked-for 2, absent 950 |
-| CORD   | every other field and cell | as before                               | less the two refused receipts' fields and their 8 rows    |
+| CORD   | documents                  | 988 (calibration 100, dev 789, test 99) | 988 (calibration 100, dev 789, test 99)                   |
+| CORD   | `rounding`                 | absent 988                              | read 34, read and invalid 2, not-looked-for 2, absent 950 |
+| CORD   | every other field and cell | unchanged                               | unchanged                                                 |
 | FATURA | `number`                   | read 8,200, caption kept on all         | read 8,200, caption kept on none                          |
 | FATURA | every other field          | unchanged                               | unchanged                                                 |
 

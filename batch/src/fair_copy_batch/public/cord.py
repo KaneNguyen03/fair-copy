@@ -32,6 +32,7 @@ CELL_OF = {
 MERGED = "sub_total.tax_and_service"
 OTHER = "sub_total.etc"
 ROUNDING_KEY = re.compile(r"round|rnd|bulat", re.IGNORECASE)
+BEFORE_OR_AFTER = re.compile(r"before|after|sebelum|setelah", re.IGNORECASE)
 ROUNDING_BELOW = 100000
 SPLIT_OF = {
     "test": "test",
@@ -137,7 +138,11 @@ def cord_draft(row: dict[str, object], counts: Counts) -> tuple[str, dict[str, o
             others.append((key_of(line), found))
         else:
             counts.noted[f"no field for {category}"] += 1
-    roundings = [found for key, found in others if ROUNDING_KEY.search(key)]
+    roundings = [
+        found
+        for key, found in others
+        if ROUNDING_KEY.search(key) and not BEFORE_OR_AFTER.search(key)
+    ]
     fields["rounding"] += roundings
     untold = not roundings and any(
         not key or closes(found[0], fields) for key, found in others

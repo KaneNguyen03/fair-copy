@@ -23,7 +23,7 @@ def invented(folder: Path) -> Kept:
                 {"category": "menu.price", "words": [word("25.000", 1)]},
                 {
                     "category": "sub_total.subtotal_price",
-                    "words": [word("SUBTOTAL", 2), word("5.000", 2)],
+                    "words": [word("SUBTOTAL", 2), word("7.319", 2)],
                 },
             ]
         }
@@ -90,7 +90,7 @@ def test_a_cord_line_in_a_log_is_found_before_it_is_posted(tmp_path: Path) -> No
 
 def test_short_and_common_phrases_do_not_trip_the_gate(tmp_path: Path) -> None:
     kept = invented(tmp_path / "cord")
-    assert lines_found("subtotal 5.000\nnasi goreng\nbottled water", kept) == 0
+    assert lines_found("subtotal 7.319\nnasi goreng\ncốc giấy", kept) == 0
     salt, fewest, most, _, hashes = kept
     assert (fewest, most) == (4, 6)
     assert len(hashes) == 2

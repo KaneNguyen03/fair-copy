@@ -100,6 +100,20 @@ def fetch_cord(client: Client, root: Path, manifest: dict[str, object]) -> None:
     )
     assert isinstance(entry, dict)
     known = {kept["path"]: kept for kept in entry["files"]}
+    listed_now = sorted(
+        (CORD_FILE + name, size, lfs)
+        for listed in files.values()
+        for name, size, lfs in listed
+    )
+    listed_before = sorted(
+        (kept["url"], kept["size"], kept["lfsSha256"]) for kept in known.values()
+    )
+    if known and listed_now != listed_before:
+        message = (
+            f"CORD's list of files differs from the manifest: {len(listed_now)}"
+            f" listed, {len(listed_before)} in the manifest"
+        )
+        raise Refused(message)
     kept_files = []
     for split, listed in files.items():
         rows_in_split = 0

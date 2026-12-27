@@ -319,7 +319,7 @@ MENU = (
     line("menu.price", 1, word("Rp 25.000", 320, 100)),
     line("menu.nm", 2, word("Teh Contoh", 10, 120)),
     line("menu.price", 2, word("5,000", 320, 120)),
-    line("menu.sub.nm", 2, word("es batu", 20, 130)),
+    line("menu.sub.nm", 2, word("es contoh", 20, 130)),
     line(
         "sub_total.subtotal_price",
         9,
@@ -690,7 +690,11 @@ ROUNDING_TOTAL = line(
 
 def rounding_line(text: str) -> dict[str, object]:
     return line(
-        "sub_total.etc", 9, word("PEMBULATAN", 10, 215, 1), word(text, 320, 215)
+        "sub_total.etc",
+        9,
+        word("Pembulatan", 10, 215, 1),
+        word("Contoh", 60, 215, 1),
+        word(text, 320, 215),
     )
 
 
@@ -793,3 +797,113 @@ def test_an_unknown_codec_and_a_short_chunk_are_refused() -> None:
     longer = Chunk(one.start, one.length, one.codec, one.rows + 1)
     with pytest.raises(Refused, match="gave 3 rows, not 4"):
         strings(longer, data[one.start : one.start + one.length])
+
+
+def test_a_total_before_rounding_is_no_rounding_and_two_roundings_are_refused(
+    tmp_path: Path,
+) -> None:
+    before = line(
+        "sub_total.etc",
+        9,
+        word("Total", 10, 212, 1),
+        word("Sebelum", 60, 212, 1),
+        word("Pembulatan", 110, 212, 1),
+        word("33.000", 320, 212),
+    )
+    counts, found = imported(
+        tmp_path,
+        [
+            receipt(
+                "train", 1, *MENU[:9], ROUNDING_TOTAL, before, rounding_line("-50")
+            ),
+            receipt(
+                "train",
+                2,
+                *MENU[:9],
+                ROUNDING_TOTAL,
+                rounding_line("-50"),
+                rounding_line("-40"),
+            ),
+        ],
+    )
+    assert found["cord-train-0001"]["fields"]["rounding"]["text"] == "-50"
+    assert "total-arithmetic" not in counts.flags
+    assert counts.refused == {"rounding labelled twice with different texts": 1}
+
+
+def test_a_line_without_a_caption_leaves_rounding_unlabelled_and_a_large_gap_does_not(
+    tmp_path: Path,
+) -> None:
+    exact = line("total.total_price", 10, word("33.000", 320, 220))
+    above = line("total.total_price", 10, word("35.000", 320, 220))
+    large = line("sub_total.etc", 9, word("LAIN", 10, 215, 1), word("2.000", 320, 215))
+    _, found = imported(
+        tmp_path,
+        [
+            receipt(
+                "train",
+                1,
+                *MENU[:9],
+                exact,
+                line("sub_total.etc", 9, word("7", 320, 215)),
+            ),
+            receipt("train", 2, *MENU[:9], above, large),
+        ],
+    )
+    statuses = [
+        found[f"cord-train-000{n}"]["fields"]["rounding"]["status"] for n in (1, 2)
+    ]
+    assert statuses == ["not-looked-for", "absent"]
+
+
+def test_a_hash_after_a_caption_word_goes_and_a_caption_alone_keeps_its_last_word(
+    tmp_path: Path,
+) -> None:
+    _, found = fatura_imported(
+        tmp_path,
+        {
+            "Template3_Instance0.json": numbered("INVOICE # 77-12"),
+            "Template3_Instance1.json": numbered("Invoice NO"),
+        },
+    )
+    texts = [found[f"fatura-03-00{n}"]["fields"]["number"]["text"] for n in (0, 1)]
+    assert texts == ["77-12", "NO"]
+
+
+def test_a_file_the_manifest_does_not_know_is_refused_before_any_range(
+    server: Server, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    data = column_file([label(0), label(1), label(2)])
+    served_cord(server, monkeypatch, data)
+    root = tmp_path / "data" / "fetched"
+    manifest: dict[str, Any] = {}
+    fetch.fetch_cord(client(), root, manifest)
+    (root / "cord" / "test-0.json").unlink()
+    extra = "data/test-00001-of-00001-invented.parquet"
+    server.files[f"/files/{extra}"] = data
+    info = {
+        "sha": fetch.CORD_REVISION,
+        "siblings": [
+            {"rfilename": name, "size": len(data), "lfs": {"sha256": "0" * 64}}
+            for name in ("data/test-00000-of-00001-invented.parquet", extra)
+        ],
+    }
+    server.answers["/info"] = [
+        (200, {"Content-Type": "application/json"}, json.dumps(info).encode())
+    ]
+    decoded: list[str] = []
+
+    def spy(name: str) -> Callable[..., NoReturn]:
+        def called(*arguments: object) -> NoReturn:
+            decoded.append(name)
+            raise AssertionError(name)
+
+        return called
+
+    monkeypatch.setattr(fetch, "strings", spy("strings"))
+    monkeypatch.setattr(fetch, "column_chunks", spy("column_chunks"))
+    asked = len(server.asked)
+    with pytest.raises(Refused, match="list of files differs from the manifest"):
+        fetch.fetch_cord(client(), root, manifest)
+    assert decoded == []
+    assert len(server.asked) == asked + 1
