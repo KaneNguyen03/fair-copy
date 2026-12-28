@@ -32,7 +32,7 @@ Names, tax numbers, accounts and addresses are invented. E-mail addresses use th
 
 Phone screenshots are 390 CSS pixels wide at twice the pixel density; desktop ones 1,280 pixels at one, and the review also at 1,024, a tablet held sideways. Every page is also measured at 320 and 768 (`docs/design.md`, "Widths every page is looked at"). Each shows the whole page. `uv run python tools/design_screenshots.py --browser <chromium>` takes them again and lists them; without `--browser` it only lists them.
 
-**Made before plan entry 9.** The queue, scorecard and test-set screenshots (1, 2, 9, 10, 11 and 12) still show the visitor sentence of 270 documents and an FCC block or row. Entry 9 dropped the FCC slice on 28 December 2026; the plan's sentence now counts 230 documents (`docs/data/licences.md`).
+**Made before plan entry 9.** The queue screenshots (1 and 2) still show the visitor sentence of 270 documents, the scorecard screenshots (9 and 10) that sentence and an FCC block, and the test-set screenshots (11 and 12) an FCC row. Entry 9 dropped the FCC slice on 28 December 2026; the plan's sentence now counts 230 documents (`docs/data/licences.md`).
 
 **What "generated" means here.** `tools/allowed_media.json` lists each screenshot by path and SHA-256 with the source `generated` and the licence MIT: it is a picture of this repository's own HTML and CSS, drawn by a headless browser, of invented documents only. Nothing in it comes from CORD, FCC, FATURA or the web.
 

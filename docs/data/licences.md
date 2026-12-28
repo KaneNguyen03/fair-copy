@@ -39,7 +39,7 @@ Plan entry 9 was to score 40 real US television-advertising invoices from the FC
 - **`files.fcc.gov`**, where the one download tried led: its `robots.txt` says `User-Agent: *` and `Disallow: /` (read on 28 December 2026 when the entry was given out; this entry did not ask it again). Nothing was fetched from it. The exit rests on that one redirect and on the API's description, which names no other way to a file; the 36 searches by order number do not prove the documents gone.
 - **DocumentCloud**, which holds copies of the 2012 set, refuses AI agents by name and says `ai-train=no, use=reference` (read on the same day, before this entry). Nothing was fetched from it. Deepform names further copies (a Google Drive folder for 2012 and 2014, Overview Docs and its own S3 bucket for 2020); none of these hosts was asked, and the copies carry no stated licence.
 - **Two candidates, neither taken**, as decided by the plan's coordinator on 29 December 2026; none was searched for, and nothing waits for Kane.
-  - Deepform's 2020 set: 1,000 hand-labelled documents, labels under MIT, but the PDFs carry no licence and most of their FCC originals are gone (9 of the 10 drawn).
+  - Deepform's 2020 set: 1,000 hand-labelled documents, labels under MIT, but the PDFs carry no licence, and 9 of the 10 drawn answer "Invalid File ID".
   - RealKIE's FCC Invoices: CC BY-NC 4.0, a non-commercial licence, which does not fit an MIT repository.
 
 ## What CC BY 4.0 asks of someone who changes and shares
