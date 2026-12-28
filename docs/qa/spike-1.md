@@ -97,6 +97,8 @@ A miss can match more than one test; the job reports each that holds.
 
 ## The budget for entries 13 and 14
 
+_Marked on 29 December 2026, in entry 9: the plan now counts a pass as 580 pages, since the 40 FCC documents (80 pages) left it; this record of 27 December keeps 660._
+
 Runner-hours a pass = 660 pages × the slower run's minutes a page ÷ 60, plus the measured setup time of a job (install and model restore) × 20 shards. Given for A, for B on whole pages and for B with crops, against the plan's 40 runner-hours a pass. The whole spike stays under 6 runner-hours; the hours used are the sum of the jobs' run times from the Actions API.
 
 ## Privacy
