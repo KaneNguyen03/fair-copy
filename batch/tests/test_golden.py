@@ -226,7 +226,7 @@ def only_reason(case: dict[str, Any], rule: str) -> bool:
     neutral = {**case, rule: NEUTRAL[rule]}
     if rule == "po" and case["po"] in cases.NO_ORDER:
         neutral.update(amount="exact", lines="match")
-    return cases.decision(neutral)[0] != case["decision"]
+    return bool(cases.decision(neutral)[0] != case["decision"])
 
 
 def outcome_rows(chosen: list[dict[str, Any]], kept: set[str]) -> list[list[str]]:

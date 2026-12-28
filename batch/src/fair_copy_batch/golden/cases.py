@@ -1,5 +1,5 @@
 import random
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
 
@@ -44,8 +44,7 @@ class Deal:
     side: str = "none"
     lines: str = "match"
     duplicate: str = "none"
-    small: bool = False
-    count: int = 1
+    need: str = ""
 
 
 def deals(*groups: tuple[Deal, ...]) -> tuple[Deal, ...]:
@@ -53,7 +52,7 @@ def deals(*groups: tuple[Deal, ...]) -> tuple[Deal, ...]:
 
 
 def each(count: int, **values: str) -> tuple[Deal, ...]:
-    return (Deal(count=count, **values),)
+    return (Deal(**values),) * count
 
 
 def alike(base: dict[str, str], *variants: dict[str, str]) -> tuple[Deal, ...]:
@@ -68,7 +67,7 @@ ONE_PER_CENT = alike(
     {"side": "under"},
     {"side": "over"},
 )
-SMALL_WITHIN = (Deal(amount="within", side="under", small=True),)
+SMALL_WITHIN = (Deal(amount="within", side="under", need="small"),)
 CAPPED = alike(
     {"amount": "cap"},
     {"side": "over", "duplicate": "eight days"},
@@ -259,7 +258,7 @@ def fits(deal: Deal, truth: Truth, near: bool) -> bool:
     printed = printed_order(truth) is not None
     if deal.po == "no order named" and near:
         return False
-    if deal.small and ordered_total("one per cent", "over", truth) is None:
+    if deal.need == "small" and ordered_total("one per cent", "over", truth) is None:
         return False
     if deal.amount in ("cap", "one per cent", "outside") and not printed:
         return False
@@ -285,19 +284,18 @@ def dealt(
     rng.shuffle(free)
     found: dict[str, Deal] = {}
     for deal in wanted:
-        for _ in range(deal.count):
-            taker = next(
-                (
-                    item
-                    for item in free
-                    if fits(deal, truths[str(item["id"])], str(item["id"]) in near)
-                ),
-                None,
-            )
-            if taker is None:
-                raise ValueError(f"no document can take {deal}")
-            free.remove(taker)
-            found[str(taker["id"])] = replace(deal, count=1)
+        taker = next(
+            (
+                item
+                for item in free
+                if fits(deal, truths[str(item["id"])], str(item["id"]) in near)
+            ),
+            None,
+        )
+        if taker is None:
+            raise ValueError(f"no document can take {deal}")
+        free.remove(taker)
+        found[str(taker["id"])] = deal
     for item in free:
         found[str(item["id"])] = Deal()
     return found
@@ -589,6 +587,7 @@ def supplier_records(
         tax = str(truth["fields"]["supplierTaxId"]["value"]["id"])
         bank = printed_bank(truth)
         record_id = len(records) + 1
+        record: tuple[int, str, str | None, str | None]
         if role == "tax ID, account changed":
             record = (record_id, name, tax, changed_digit(bank) if bank else None)
         elif role == "tax ID, other name":
