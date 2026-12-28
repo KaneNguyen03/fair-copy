@@ -150,6 +150,8 @@ Read first: the re-review of `d8c1f9b` (B2, S-a, S-b, N-a to N-d) and the coordi
 
 **The plan.** Lines 21 and 290 no longer ask for ten test documents a case, with the date and the reason: ten of each let an engine without its main rule pass. In their place each clause of the rules is tried, shown by an engine without it that fails, and every figure prints its own n; line 210 keeps ten of ten only as an example of what a small n says, and the note of entry 16 no longer says "until entry 27".
 
+**The runs of this round.** `golden.yml` run 52411346251 on `e45f7b9`, from a push to the branch: `list` made every file of `docs/golden` and `db` byte for byte as committed on x86 and on Arm (`cases.json` `d1df4936…`, `cases-dev.json` `e32b9d52…`, `trivial.json` `eac1e648…`, `seed.sql` `93a5efa2…`, `seed-dev.sql` `e81c60d9…`, the same on both), and `readability` and `merge` were green with `readability.json` unchanged. The push trigger is gone again.
+
 **Each changed test failing once**, by the same kind of script:
 
 | Planted fault                                           | Exit | Red                                                            |
