@@ -1,0 +1,280 @@
+{
+ "command": "npm run golden",
+ "reader": "leave-one-out 5 nearest neighbours, balanced accuracy, 200 label shuffles for p",
+ "before": {
+  "case: po": {
+   "n": 55,
+   "groups": {
+    "closed": 10,
+    "missing": 10,
+    "open": 35
+   },
+   "chance": 0.333,
+   "reader": 0.381,
+   "p": 0.174,
+   "best feature": "total height",
+   "best feature reader": 0.505
+  },
+  "case: amount": {
+   "n": 55,
+   "groups": {
+    "cap": 10,
+    "exact": 25,
+    "outside": 10,
+    "within": 10
+   },
+   "chance": 0.25,
+   "reader": 0.21,
+   "p": 0.642,
+   "best feature": "total height",
+   "best feature reader": 0.455
+  },
+  "case: lines": {
+   "n": 55,
+   "groups": {
+    "match": 45,
+    "short": 10
+   },
+   "chance": 0.5,
+   "reader": 0.456,
+   "p": 0.945,
+   "best feature": "lines",
+   "best feature reader": 0.556
+  },
+  "case: duplicate": {
+   "n": 86,
+   "groups": {
+    "eight-days": 10,
+    "none": 56,
+    "number": 10,
+    "seven-days": 10
+   },
+   "chance": 0.25,
+   "reader": 0.485,
+   "p": 0.005,
+   "best feature": "paper",
+   "best feature reader": 0.455
+  },
+  "case: supplier": {
+   "n": 86,
+   "groups": {
+    "name": 16,
+    "none": 12,
+    "one-letter": 19,
+    "tax-id": 18,
+    "tax-id-other-name": 21
+   },
+   "chance": 0.2,
+   "reader": 0.918,
+   "p": 0.005,
+   "best feature": "supplier",
+   "best feature reader": 1.0
+  },
+  "case: bank": {
+   "n": 55,
+   "groups": {
+    "one-digit": 16,
+    "same": 39
+   },
+   "chance": 0.5,
+   "reader": 0.844,
+   "p": 0.005,
+   "best feature": "supplier",
+   "best feature reader": 1.0
+  },
+  "damage level, test": {
+   "n": 100,
+   "groups": {
+    "heavy": 34,
+    "light": 33,
+    "medium": 33
+   },
+   "chance": 0.333,
+   "reader": 0.309,
+   "p": 0.612,
+   "best feature": "paper",
+   "best feature reader": 0.37
+  },
+  "damage kind, test": {
+   "n": 100,
+   "groups": {
+    "blur": 13,
+    "camera": 11,
+    "fade": 16,
+    "fold": 11,
+    "noise": 6,
+    "shadow": 13,
+    "stain": 6,
+    "stamp": 14,
+    "tilt": 10
+   },
+   "chance": 0.111,
+   "reader": 0.079,
+   "p": 0.652,
+   "best feature": "total height",
+   "best feature reader": 0.128
+  },
+  "language, test": {
+   "n": 100,
+   "groups": {
+    "en": 69,
+    "vi": 31
+   },
+   "chance": 0.5,
+   "reader": 1.0,
+   "p": 0.005,
+   "best feature": "total digits",
+   "best feature reader": 0.871
+  },
+  "test against calibration, shared papers": {
+   "n": 232,
+   "groups": {
+    "calibration": 150,
+    "test": 82
+   },
+   "chance": 0.5,
+   "reader": 0.561,
+   "p": 0.095,
+   "best feature": "total digits",
+   "best feature reader": 0.547
+  }
+ },
+ "after": {
+  "case: po": {
+   "n": 55,
+   "groups": {
+    "closed": 10,
+    "missing": 10,
+    "open": 35
+   },
+   "chance": 0.333,
+   "reader": 0.305,
+   "p": 0.498,
+   "best feature": "file bytes",
+   "best feature reader": 0.414
+  },
+  "case: amount": {
+   "n": 55,
+   "groups": {
+    "cap": 10,
+    "exact": 25,
+    "outside": 10,
+    "within": 10
+   },
+   "chance": 0.25,
+   "reader": 0.16,
+   "p": 0.876,
+   "best feature": "paper",
+   "best feature reader": 0.295
+  },
+  "case: lines": {
+   "n": 55,
+   "groups": {
+    "match": 45,
+    "short": 10
+   },
+   "chance": 0.5,
+   "reader": 0.5,
+   "p": 0.438,
+   "best feature": "paper",
+   "best feature reader": 0.5
+  },
+  "case: duplicate": {
+   "n": 86,
+   "groups": {
+    "eight-days": 10,
+    "none": 56,
+    "number": 10,
+    "seven-days": 10
+   },
+   "chance": 0.25,
+   "reader": 0.288,
+   "p": 0.144,
+   "best feature": "paper",
+   "best feature reader": 0.354
+  },
+  "case: supplier": {
+   "n": 86,
+   "groups": {
+    "name": 16,
+    "none": 12,
+    "one-letter": 19,
+    "tax-id": 18,
+    "tax-id-other-name": 21
+   },
+   "chance": 0.2,
+   "reader": 0.918,
+   "p": 0.005,
+   "best feature": "supplier",
+   "best feature reader": 1.0
+  },
+  "case: bank": {
+   "n": 55,
+   "groups": {
+    "one-digit": 16,
+    "same": 39
+   },
+   "chance": 0.5,
+   "reader": 0.844,
+   "p": 0.005,
+   "best feature": "supplier",
+   "best feature reader": 1.0
+  },
+  "damage level, test": {
+   "n": 100,
+   "groups": {
+    "heavy": 33,
+    "light": 33,
+    "medium": 34
+   },
+   "chance": 0.333,
+   "reader": 0.37,
+   "p": 0.269,
+   "best feature": "lines",
+   "best feature reader": 0.392
+  },
+  "damage kind, test": {
+   "n": 100,
+   "groups": {
+    "blur": 11,
+    "camera": 12,
+    "fade": 11,
+    "fold": 11,
+    "noise": 11,
+    "shadow": 11,
+    "stain": 11,
+    "stamp": 11,
+    "tilt": 11
+   },
+   "chance": 0.111,
+   "reader": 0.051,
+   "p": 0.91,
+   "best feature": "language",
+   "best feature reader": 0.101
+  },
+  "language, test": {
+   "n": 100,
+   "groups": {
+    "en": 69,
+    "vi": 31
+   },
+   "chance": 0.5,
+   "reader": 1.0,
+   "p": 0.005,
+   "best feature": "total digits",
+   "best feature reader": 0.871
+  },
+  "test against calibration, shared papers": {
+   "n": 232,
+   "groups": {
+    "calibration": 150,
+    "test": 82
+   },
+   "chance": 0.5,
+   "reader": 0.561,
+   "p": 0.095,
+   "best feature": "total digits",
+   "best feature reader": 0.547
+  }
+ }
+}

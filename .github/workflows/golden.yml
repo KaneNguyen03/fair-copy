@@ -1,0 +1,71 @@
+name: golden
+
+on:
+  push:
+    branches: [KaneNguyen03/fc-10-golden]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_LOCKED: "1"
+  PYTHONPATH: batch/src
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  list:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: npm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+      - run: npm ci
+      - run: uv sync
+      - run: lscpu | grep -E "^(Architecture|Model name|CPU\(s\))"
+      - run: uv run python -m fair_copy_batch.public fetch cord
+      - run: uv run python -m fair_copy_batch.public fetch fatura
+      - run: uv run python -m fair_copy_batch.public import cord
+      - run: uv run python -m fair_copy_batch.public import fatura
+      - run: npm run golden
+      - run: sha256sum docs/golden/*.json db/seed.sql
+      - run: git diff --stat --exit-code -- docs/golden db
+
+  readability:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: npm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+      - run: npm ci
+      - run: uv sync
+      - run: uv run python -m fair_copy_batch.golden readability --shard ${{ matrix.shard }} --of 8 --out shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+          retention-days: 3
