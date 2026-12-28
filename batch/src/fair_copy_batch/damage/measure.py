@@ -49,11 +49,11 @@ def main(arguments: list[str]) -> int:
                 "documents": len(bases),
                 "images": images,
                 "values": values,
-                "unreadable": lost,
-                "share": round(lost / values, 4),
+                "called unreadable, all doubtful": lost,
+                "share called unreadable, all doubtful": round(lost / values, 4),
                 "doubtful": round(doubt / values, 4),
                 "plainly readable": round(plain / values, 4),
-                "by paper": by_paper,
+                "called unreadable by paper, of all values": by_paper,
                 "seconds per image": round(seconds / images, 3),
             }
             print(json.dumps({f"{kind} {level}": summary}), flush=True)

@@ -24,6 +24,7 @@ from fair_copy_batch.damage.geometry import (
     Map,
     Rect,
     box_through,
+    corners,
     identity,
     mapped,
     warped,
@@ -107,7 +108,7 @@ def stray_ink(one: Base, maps: tuple[Map, ...]) -> list[tuple[int, int, int]]:
     return misses
 
 
-def truth_places(made: Damaged, status: str = "read") -> dict[str, Any]:
+def truth_places(made: Base | Damaged, status: str = "read") -> dict[str, Any]:
     found = {
         name: value["at"]
         for name, value in truth(made)["fields"].items()
@@ -291,6 +292,19 @@ def test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable(
     assert value["at"][0]["box"][1] == pytest.approx(
         mark_rect(place, one.scale)[1] / pages[0].shape[0], abs=1e-5
     )
+    if second is not None:
+        height, width = pages[0].shape[:2]
+        copy = judged(
+            one.pages[0],
+            one.blanks[0],
+            pages[0],
+            identity(width, height),
+            mark_rect(place, one.scale),
+            marked(one.texts.get(second, "")),
+        )
+        entry = record(made)["values"][field]
+        assert entry["copy"] == second and entry["readable"] and copy.readable
+        assert (entry["score"], entry["height"]) == (copy.score, copy.height)
 
 
 def test_a_stain_over_one_digit_of_the_total_leaves_it_readable() -> None:
@@ -527,11 +541,7 @@ def test_the_tiny_hidden_line_is_doubtful_at_best_even_clean() -> None:
     assert hidden["height"] < FLOOR and hidden["doubtful"]
 
 
-def ink_centre(one: Base, key: str, page_map: Map) -> tuple[float, float]:
-    mark = next(mark for mark in one.marks if mark.key == key)
-    x0, y0, x1, y1 = (int(v) for v in mark_rect(mark, one.scale))
-    rows, columns = np.nonzero(ink(one, mark.page - 1)[y0:y1, x0:x1])
-    x, y = x0 + columns.mean() + 0.5, y0 + rows.mean() + 0.5
+def through_part(page_map: Map, x: float, y: float) -> tuple[float, float]:
     part = next(
         part
         for part in page_map.parts
@@ -540,26 +550,51 @@ def ink_centre(one: Base, key: str, page_map: Map) -> tuple[float, float]:
     return mapped(part.matrix, x, y)
 
 
-def test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box() -> (
-    None
-):
-    one = base("receipt", 10)
-    made = damage(one, "tilt", "heavy")
+def ink_centre(one: Base, key: str, page_map: Map) -> tuple[float, float]:
+    mark = next(mark for mark in one.marks if mark.key == key)
+    x0, y0, x1, y1 = (int(v) for v in mark_rect(mark, one.scale))
+    page, blank = one.pages[mark.page - 1], one.blanks[mark.page - 1]
+    seen = np.abs(grey(blank[y0:y1, x0:x1]) - grey(page[y0:y1, x0:x1])) >= 16
+    rows, columns = np.nonzero(seen)
+    return through_part(page_map, x0 + columns.mean() + 0.5, y0 + rows.mean() + 0.5)
+
+
+@pytest.mark.parametrize(
+    "case",
+    [("receipt", 10, "tilt"), ("invoice", 15, "fold")],
+    ids=lambda case: "-".join(map(str, case)),
+)
+def test_each_value_is_nearest_the_centre_of_its_own_box_never_inside_a_box(
+    case: tuple[str, int, str],
+) -> None:
+    paper, seed, kind = case
+    one = base(paper, seed)
+    made = damage(one, kind, "heavy")
     page_map = made.maps[0]
     values = record(made)["values"]
     places = truth_places(made)
+    clean = truth_places(one)
+    marks = {mark.key: mark for mark in one.marks}
+    height, width = one.pages[0].shape[:2]
+
+    def scaled(point: list[float]) -> tuple[float, float]:
+        return (point[0] * page_map.width, point[1] * page_map.height)
+
+    for key in places:
+        at = values[key]["at"][0]
+        if "copy" in values[key]:
+            rect = mark_rect(marks[values[key]["copy"]], one.scale)
+        else:
+            x0, y0, x1, y1 = clean[key][0]["box"]
+            rect = (x0 * width, y0 * height, x1 * width, y1 * height)
+        points = [((rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2), *corners(rect)]
+        expected = [v for x, y in points for v in through_part(page_map, x, y)]
+        got = [v for point in [at["centre"], *at["corners"]] for v in scaled(point)]
+        assert got == pytest.approx(expected, abs=0.01)
+    centres = {key: scaled(values[key]["at"][0]["centre"]) for key in places}
     readings = {
         key: ink_centre(one, values[key].get("copy", key), page_map) for key in places
     }
-    centres = {
-        key: (
-            values[key]["at"][0]["centre"][0] * page_map.width,
-            values[key]["at"][0]["centre"][1] * page_map.height,
-        )
-        for key in places
-    }
-    for key in places:
-        assert len(values[key]["at"][0]["corners"]) == 4
     nearest = {
         key: min(
             centres,
@@ -570,23 +605,26 @@ def test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box
         for key, (x, y) in readings.items()
     }
     assert [key for key, found in nearest.items() if found != key] == []
-    inside_another = [
-        key
-        for key, (x, y) in readings.items()
-        for other, at in places.items()
-        if other != key
-        and one.texts.get(other) != one.texts.get(key)
-        and any(
-            place["box"][0] * page_map.width <= x <= place["box"][2] * page_map.width
-            and place["box"][1] * page_map.height
-            <= y
-            <= place["box"][3] * page_map.height
-            for place in at
-        )
-    ]
-    assert len(set(inside_another)) >= 3
-    hidden = record(damage(base("hi", 6), "tilt", "heavy"))["hidden"]
-    assert len(hidden["at"][0]["corners"]) == 4
+    if kind == "tilt":
+        inside_another = [
+            key
+            for key, (x, y) in readings.items()
+            for other, at in places.items()
+            if other != key
+            and one.texts.get(other) != one.texts.get(key)
+            and any(
+                place["box"][0] * page_map.width
+                <= x
+                <= place["box"][2] * page_map.width
+                and place["box"][1] * page_map.height
+                <= y
+                <= place["box"][3] * page_map.height
+                for place in at
+            )
+        ]
+        assert len(set(inside_another)) >= 3
+        hidden = record(damage(base("hi", 6), "tilt", "heavy"))["hidden"]
+        assert len(hidden["at"][0]["corners"]) == 4
 
 
 @pytest.mark.parametrize("case", [("fold", 1), ("tilt", 1), ("fold", 100)], ids=str)
