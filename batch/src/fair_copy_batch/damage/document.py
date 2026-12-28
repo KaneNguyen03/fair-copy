@@ -401,8 +401,8 @@ def applied(
     }
     if "hidden" in seen:
         hidden = marks["hidden"]
-        page = hidden.page
-        at = [place_of(page, mark_rect(hidden, base.scale), maps[page - 1])]
+        rect = mark_rect(hidden, base.scale)
+        at = [place_of(hidden.page, rect, maps[hidden.page - 1])]
         record["hidden"] = entry(kind, seen["hidden"], at)
     return Damaged(document_id, tuple(images), tuple(maps), truth, record)
 
