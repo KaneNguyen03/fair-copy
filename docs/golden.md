@@ -70,7 +70,7 @@ The generated papers, by kind:
 - the test and dev invoices follow their rule (below): six of the supplier whose account is changed, eight under 100.00 of the others;
 - `cases.py`'s decision table gives every committed decision and reason, and a decider written in the tests from section 2 of the plan finds every outcome of every test and dev case again from the paper and the records (`batch/tests/test_golden_engines.py`).
 
-**What CI holds, and what only the workflow holds.** The tests above run in CI on every push, but they read the committed files and the generator; none of them runs `sets.py`'s draw over the public labels, `cases.py`'s dealing, `readable.py` or `trivial.py`, which need the fetched labels or the damage of every page. Those are held by `.github/workflows/golden.yml` alone, run by hand: the job `list` makes the whole list again on an x86 and an Arm runner, after fetching and importing CORD and FATURA as entry 8 does, and fails on any byte of `docs/golden` or `db` that differs from what is committed; the jobs `readability` and `merge` damage every test and calibration paper again, merge the shards and fail when `docs/golden/readability.json` differs. A change to the dealing of the cases, to the readability rule or to the trivial reader is caught there, not in CI.
+**What CI holds, and what only the workflow holds.** The tests above run in CI on every push, but they read the committed files and the generator; none of them runs `sets.py`'s draw over the public labels, `cases.py`'s dealing, `readable.py` or `trivial.py`, which need the fetched labels or the damage of every page; the rule that draws the generated papers (`split_of` and the seed scan) is checked in CI only as committed data, by the tests above. Those are held by `.github/workflows/golden.yml` alone, run by hand: the job `list` makes the whole list again on an x86 and an Arm runner, after fetching and importing CORD and FATURA as entry 8 does, and fails on any byte of `docs/golden` or `db` that differs from what is committed; the jobs `readability` and `merge` damage every test and calibration paper again, merge the shards and fail when `docs/golden/readability.json` differs. A change to the dealing of the cases, to the readability rule or to the trivial reader is caught there, not in CI.
 
 ## The sealed thirty
 
@@ -78,7 +78,7 @@ The generated papers, by kind:
 
 **What "sealed" can mean here, and what it cannot.** The repository is public and anybody can run the generator and hash every test document, so the thirty are hidden from nobody who tries. Sealing means three things only: they were chosen, and their hashes committed, before any reader was scored; any change to one of them changes the committed hash; and no figure of a reader on them is made before entry 27 except through the command that logs the look. Our own code does handle them as papers: `sets.py`, `cases.py`, `readable.py` and `trivial.py` take every test paper, sealed or not, since the sealed papers need their damage, their cases and their records like any other, and `readable.py` and the tests call `sealed.unsealed` to count without them. Only `sealed.py` names the list. It does not keep a model's makers from training on them, and it does not keep a person from looking. The CORD and FATURA thirteen are hashed over their labels, not their images, which no entry has fetched yet.
 
-**Counted with and without them.** No figure before entry 27 may stand on the thirty, so every count this page gives for the test split stands beside the same count without them: 15 of the 86 reconciliation cases and 17 of the 100 damaged papers are sealed, with 8 of the 50 CORD receipts and 5 of the 30 FATURA invoices. Several outcomes then stand on fewer than the plan's ten papers (the table of outcomes says which); entries 11 to 16 score without the thirty and print each n, and entry 27 scores all of them once.
+**Counted with and without them.** No figure before entry 27 may stand on the thirty, so every count this page gives for the test split stands beside the same count without them: 15 of the 86 reconciliation cases and 17 of the 100 damaged papers are sealed, with 8 of the 50 CORD receipts and 5 of the 30 FATURA invoices. Many outcomes stand on fewer than ten papers, with or without them (the table of outcomes gives each n); entries 11 to 16 score without the thirty and print each n, and entry 27 scores all of them once.
 
 ## Damage, spread by a plan
 
@@ -127,41 +127,48 @@ Every generated test and calibration paper was damaged by its plan on GitHub's r
 
 `db/seed.sql` holds the shop's records for the 86 test papers that are supplier invoices (English and long invoices, both Vietnamese layouts, HI-1 to HI-6): suppliers, purchase orders with their lines, receipts of goods and earlier invoices. `docs/golden/cases.json` writes beside each paper the outcome of each rule, the decision and its reasons by the plan's section 2 with its amendment of 29 December, and the paper's own facts (supplier, tax number, bank account, number, date, total, purchase order, lines). `db/seed-dev.sql` and `docs/golden/cases-dev.json` are the same dealing over the 70 dev invoices: entry 16 builds and tunes its engine there and reads the test cases once.
 
-**A case set is good when every broken engine fails on it.** `batch/tests/test_golden_engines.py` holds a decider written from section 2 alone, and twenty-one broken ones, each with one clause taken out or bent. The decider finds every outcome, decision and reason of every test and dev paper from the paper's facts and the records, and no paper is skipped; each broken engine must lose at least five test decisions, or be named here as untried, and the test reads this table:
+**A case set is good when every broken engine fails on it.** `batch/tests/test_golden_engines.py` holds a decider written from section 2 alone, and twenty-eight broken ones, each with one clause taken out or bent: twenty-one of ours, and seven the reviews of this entry added, among them the two that read the amendment's "by the supplier" and "open" loosely. The decider finds every outcome, decision and reason of every test and dev paper from the paper's facts and the records, and no paper is skipped. Since entry 16 scores the reasons as well as the decision, a broken engine fails a paper when either differs; each must fail at least five test papers, or be named here as untried or under five, and the test reads this table:
 
-| Engine                                       | Decisions lost, all 86 | Without the sealed, 71 | What fails it                                                                            |
-| -------------------------------------------- | ---------------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
-| the decider of section 2                     | 0 of 86                | 0 of 71                | —                                                                                        |
-| no order rule                                | 24 of 86               | 20 of 71               | closed, missing, another supplier's and unnamed orders                                   |
-| closed orders accepted                       | 5 of 86                | 4 of 71                | a closed order, the only reason                                                          |
-| another supplier's order accepted            | 5 of 86                | 4 of 71                | an order of that number on another supplier's record                                     |
-| overcharges passed                           | 6 of 86                | 3 of 71                | `cap`, `one per cent` and `outside` with the invoice above its order                     |
-| undercharges passed                          | 6 of 86                | 4 of 71                | the same with the invoice below its order                                                |
-| 1% lost, GBP                                 | 5 of 86                | 2 of 71                | `one per cent`: the eight invoices under 100.00                                          |
-| 1% lost, VND                                 | 0 of 86                | 0 of 71                | untried: no Vietnamese paper totals under 1,000,000 VND, so 1% is never the tighter half |
-| cap lost, GBP                                | 6 of 86                | 4 of 71                | `cap`: off by 1.01 on orders above 101.00                                                |
-| cap lost, VND                                | 6 of 86                | 5 of 71                | `no order named` with an order 10,001 VND off, which 1% alone would find                 |
-| received quantity never read                 | 5 of 86                | 3 of 71                | `short`                                                                                  |
-| ordered quantity never read                  | 5 of 86                | 5 of 71                | `over order`                                                                             |
-| duplicates by number only                    | 5 of 86                | 4 of 71                | `seven days`                                                                             |
-| duplicates by total only                     | 5 of 86                | 3 of 71                | `number`                                                                                 |
-| duplicates over all suppliers                | 6 of 86                | 5 of 71                | `other supplier`: another firm's earlier invoice with the number or the total            |
-| duplicate window of 6 days                   | 5 of 86                | 4 of 71                | `seven days`                                                                             |
-| duplicate window of 8 days                   | 6 of 86                | 4 of 71                | `eight days`                                                                             |
-| no bank rule                                 | 5 of 86                | 5 of 71                | `changed`, the only hold                                                                 |
-| name at any distance up to 15 letters        | 7 of 86                | 7 of 71                | layout two's off-file seller, three letters from a firm on file                          |
-| an exact name refused                        | 28 of 86               | 23 of 71               | `name` and `one letter`                                                                  |
-| a doubt about the order passed over          | 5 of 86                | 5 of 71                | `several by total`                                                                       |
-| an invoice equal to its order sent to review | 12 of 86               | 11 of 71               | the clean invoices and every exact order                                                 |
+| Engine                                              | Decisions lost, of 86 | Reasons wrong, of 86 | Decision or reasons, of 86 | Decisions lost, of 71 unsealed | Reasons wrong, of 71 | What fails it                                                                                  |
+| --------------------------------------------------- | --------------------- | -------------------- | -------------------------- | ------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------- |
+| the decider of section 2                            | 0 of 86               | 0 of 86              | 0 of 86                    | 0 of 71                        | 0 of 71              | —                                                                                              |
+| no order rule                                       | 24 of 86              | 31 of 86             | 31 of 86                   | 20 of 71                       | 26 of 71             | closed, missing, another supplier's and unnamed orders                                         |
+| closed orders accepted                              | 5 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 6 of 71              | a closed order, the only reason                                                                |
+| another supplier's order accepted                   | 5 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 6 of 71              | an order of that number on another supplier's record                                           |
+| overcharges passed                                  | 6 of 86               | 8 of 86              | 8 of 86                    | 3 of 71                        | 5 of 71              | `cap`, `one per cent` and `outside` with the invoice above its order                           |
+| undercharges passed                                 | 6 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 5 of 71              | the same with the invoice below its order                                                      |
+| 1% lost, GBP                                        | 5 of 86               | 5 of 86              | 5 of 86                    | 2 of 71                        | 2 of 71              | `one per cent`: the eight invoices under 100.00                                                |
+| 1% lost, VND                                        | 0 of 86               | 0 of 86              | 0 of 86                    | 0 of 71                        | 0 of 71              | untried: no Vietnamese paper totals under 1,000,000 VND, so 1% is never the tighter half       |
+| cap lost, GBP                                       | 6 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 5 of 71              | `cap`: off by 1.01 on orders above 101.00                                                      |
+| cap lost, VND                                       | 6 of 86               | 9 of 86              | 9 of 86                    | 5 of 71                        | 8 of 71              | `no order named` with an order 10,001 VND off, which 1% alone would find                       |
+| received quantity never read                        | 5 of 86               | 9 of 86              | 9 of 86                    | 3 of 71                        | 6 of 71              | `short`                                                                                        |
+| ordered quantity never read                         | 5 of 86               | 8 of 86              | 8 of 86                    | 5 of 71                        | 8 of 71              | `over order`                                                                                   |
+| duplicates by number only                           | 5 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 6 of 71              | `seven days`                                                                                   |
+| duplicates by total only                            | 5 of 86               | 8 of 86              | 8 of 86                    | 3 of 71                        | 6 of 71              | `number`                                                                                       |
+| duplicates over all suppliers                       | 6 of 86               | 7 of 86              | 7 of 86                    | 5 of 71                        | 6 of 71              | `other supplier`: another firm's earlier invoice with the number or the total                  |
+| duplicate window of 6 days                          | 5 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 6 of 71              | `seven days`                                                                                   |
+| duplicate window of 8 days                          | 6 of 86               | 7 of 86              | 7 of 86                    | 4 of 71                        | 5 of 71              | `eight days`                                                                                   |
+| no bank rule                                        | 5 of 86               | 10 of 86             | 10 of 86                   | 5 of 71                        | 10 of 71             | `changed`, the only hold                                                                       |
+| name at any distance up to 15 letters               | 7 of 86               | 7 of 86              | 7 of 86                    | 7 of 71                        | 7 of 71              | layout two's off-file seller, three letters from a firm on file                                |
+| an exact name refused                               | 28 of 86              | 38 of 86             | 38 of 86                   | 23 of 71                       | 30 of 71             | `name` and `one letter`                                                                        |
+| a doubt about the order passed over                 | 5 of 86               | 6 of 86              | 6 of 86                    | 5 of 71                        | 5 of 71              | `several by total`                                                                             |
+| an invoice equal to its order sent to review        | 12 of 86              | 34 of 86             | 34 of 86                   | 11 of 71                       | 29 of 71             | the clean invoices and every exact order                                                       |
+| an unnamed order looked up over every supplier      | 0 of 86               | 5 of 86              | 5 of 86                    | 0 of 71                        | 4 of 71              | `found by total, another firm near`: another firm's open order within the tolerance            |
+| a closed order found by total                       | 3 of 86               | 5 of 86              | 5 of 86                    | 2 of 71                        | 2 of 71              | `found by total, closed near`: a closed order of the paper's own supplier within the tolerance |
+| the name tried before the tax number                | 0 of 86               | 8 of 86              | 8 of 86                    | 0 of 71                        | 8 of 71              | Lowmoor's papers: the first record with Lowmoor's name is Silverbirch's                        |
+| the duplicate window counted from the goods receipt | 4 of 86               | 5 of 86              | 5 of 86                    | 2 of 71                        | 3 of 71              | `eight days`, counted from a receipt two days after the invoice                                |
+| the amount's reason written as purchase order       | 0 of 86               | 15 of 86             | 15 of 86                   | 0 of 71                        | 10 of 71             | every amount refused, in its reasons                                                           |
+| 1% of the invoice, not of the order                 | 2 of 86               | 2 of 86              | 2 of 86                    | 1 of 71                        | 1 of 71              | under five: only two papers stand between 1% of the order and 1% of the invoice                |
+| the reason found by total left out                  | 0 of 86               | 17 of 86             | 17 of 86                   | 0 of 71                        | 13 of 71             | every order found by total, in its reasons                                                     |
 
-The table before this round, on the cases of `d1b6361`, is in `docs/qa/entry-10-golden.md`: eleven of the twenty-one lost fewer than five decisions, and nine lost none. **Without the sealed thirty** many engines lose fewer than five: before entry 27, entry 16 scores the 71 unsealed papers, prints this column beside its figures, and names the engines that its cases there cannot tell apart; entry 27 scores all 86.
+**What the cases try.** On all 86 test papers, 26 of the 28 named engines fail at least five papers; `1% lost, VND` fails none and is untried, and `1% of the invoice` fails two. Without the sealed thirty, 22 of the 28 fail at least five of the 71 papers. Entry 16 scores the 71 unsealed papers, prints the columns without the sealed beside its figures and names the engines its cases there cannot tell apart; entry 27 scores all 86. These cases try the named engines only; an engine not on the list is not shown to fail. The tables of the earlier rounds, on `d1b6361` and on `d8c1f9b`, are in `docs/qa/entry-10-golden.md`.
 
 **How the decider reads section 2**, where the plan leaves a choice:
 
 - **Supplier.** The tax number first; else a name within one letter, case aside and accents kept, of exactly one record; else on hold. The threshold of one letter is the decider's; entry 16 sets its own on the dev cases.
-- **Order.** A printed number names an open order of the paper's supplier (`open`), a closed one (`closed`), an order on another supplier's record (`other supplier`), or none (`missing`); the last three are _needs review_, "purchase order". With no number printed (nine English papers and every Vietnamese one), the amendment: one open order of the supplier with a total within the tolerance is the order (`found by total`, and the reason says so); none (`no order named`) or several (`several by total`) is _needs review_, "no order named". An order no paper names is filed without a number, so nothing but its supplier and total can find it.
+- **Order.** A printed number names an open order of the paper's supplier (`open`), a closed one (`closed`), an order on another supplier's record (`other supplier`), or none (`missing`); the last three are _needs review_, "purchase order". With no number printed (nine English papers and every Vietnamese one), the amendment: one open order of the supplier with a total within the tolerance is the order (`found by total`, and the reason says so); none (`no order named`) or several (`several by total`) is _needs review_, "no order named". An order no paper names is filed without a number, so nothing but its supplier and total can find it. Two near misses must not count: another firm's open order within the tolerance (`found by total, another firm near`), and a closed order of the paper's own supplier within it (`found by total, closed near`); five test and five dev papers carry each, added in the third round to records only, with no paper changed.
 - **Amount**, against the order's total, and against a closed order's too: within the smaller of 1% of the order and 1.00 of the currency (10,000 VND) is a match. `cap` is a difference only the 1.00 refuses, `one per cent` one only the 1% refuses, `outside` one both refuse; `side` says whether the invoice is above its order (`over`) or below (`under`). With no order, `no order`.
-- **Lines**, three ways by position: an invoiced quantity above the ordered one (`over order`) or above the received one (`short`) is _needs review_.
+- **Lines**, three ways by position, against the order found and against a closed order's lines too: an invoiced quantity above the ordered one (`over order`) or above the received one (`short`) is _needs review_.
 - **Duplicates**: the same supplier and number (`number`), or the same supplier and total within seven days either way (`seven days`), is _on hold_. Two near misses must not hold: the same total eight days back (`eight days`), and another supplier's earlier invoice with the paper's number or total (`other supplier`).
 - **Bank account**: a printed account that differs from the record (`changed`) is _on hold_; the Vietnamese papers print none (`not printed`).
 
@@ -169,50 +176,52 @@ The table before this round, on the cases of `d1b6361`, is in `docs/qa/entry-10-
 
 **The outcomes**, with the papers that carry each, those without the sealed thirty, and, for an outcome that changes a decision, the papers on which it is the only reason (a test holds at least two each, and both signs of every amount outcome); a test reads this table:
 
-| Rule      | Outcome            | Papers | Without the sealed | The only reason on |
-| --------- | ------------------ | ------ | ------------------ | ------------------ |
-| supplier  | name               | 19     | 15                 | —                  |
-| supplier  | none               | 7      | 7                  | 7                  |
-| supplier  | one letter         | 19     | 15                 | —                  |
-| supplier  | tax ID             | 15     | 13                 | —                  |
-| supplier  | tax ID, other name | 26     | 21                 | —                  |
-| po        | closed             | 7      | 6                  | 5                  |
-| po        | found by total     | 17     | 13                 | —                  |
-| po        | missing            | 3      | 2                  | 2                  |
-| po        | no order named     | 8      | 7                  | 7                  |
-| po        | no supplier        | 7      | 7                  | —                  |
-| po        | open               | 31     | 25                 | —                  |
-| po        | other supplier     | 7      | 6                  | 5                  |
-| po        | several by total   | 6      | 5                  | 5                  |
-| amount    | cap                | 6      | 4                  | 5                  |
-| amount    | exact              | 34     | 29                 | —                  |
-| amount    | no order           | 24     | 20                 | —                  |
-| amount    | no supplier        | 7      | 7                  | —                  |
-| amount    | one per cent       | 5      | 2                  | 5                  |
-| amount    | outside            | 4      | 4                  | 2                  |
-| amount    | within             | 6      | 5                  | —                  |
-| side      | no supplier        | 7      | 7                  | —                  |
-| side      | none               | 58     | 49                 | —                  |
-| side      | over               | 11     | 8                  | —                  |
-| side      | under              | 10     | 7                  | —                  |
-| lines     | match              | 38     | 30                 | —                  |
-| lines     | no order           | 24     | 20                 | —                  |
-| lines     | no supplier        | 7      | 7                  | —                  |
-| lines     | over order         | 8      | 8                  | 5                  |
-| lines     | short              | 9      | 6                  | 5                  |
-| duplicate | eight days         | 7      | 5                  | —                  |
-| duplicate | no supplier        | 7      | 7                  | —                  |
-| duplicate | none               | 50     | 41                 | —                  |
-| duplicate | number             | 8      | 6                  | 5                  |
-| duplicate | other supplier     | 7      | 6                  | —                  |
-| duplicate | seven days         | 7      | 6                  | 5                  |
-| bank      | changed            | 10     | 10                 | 5                  |
-| bank      | no supplier        | 7      | 7                  | —                  |
-| bank      | not printed        | 24     | 18                 | —                  |
-| bank      | same               | 45     | 36                 | —                  |
-| decision  | auto-accepted      | 13     | 12                 | —                  |
-| decision  | needs review       | 46     | 35                 | —                  |
-| decision  | on hold            | 27     | 24                 | —                  |
+| Rule      | Outcome                           | Papers | Without the sealed | The only reason on |
+| --------- | --------------------------------- | ------ | ------------------ | ------------------ |
+| supplier  | name                              | 19     | 15                 | —                  |
+| supplier  | none                              | 7      | 7                  | 7                  |
+| supplier  | one letter                        | 19     | 15                 | —                  |
+| supplier  | tax ID                            | 15     | 13                 | —                  |
+| supplier  | tax ID, other name                | 26     | 21                 | —                  |
+| po        | closed                            | 7      | 6                  | 5                  |
+| po        | found by total                    | 7      | 7                  | —                  |
+| po        | found by total, another firm near | 5      | 4                  | —                  |
+| po        | found by total, closed near       | 5      | 2                  | —                  |
+| po        | missing                           | 3      | 2                  | 2                  |
+| po        | no order named                    | 8      | 7                  | 7                  |
+| po        | no supplier                       | 7      | 7                  | —                  |
+| po        | open                              | 31     | 25                 | —                  |
+| po        | other supplier                    | 7      | 6                  | 5                  |
+| po        | several by total                  | 6      | 5                  | 5                  |
+| amount    | cap                               | 6      | 4                  | 5                  |
+| amount    | exact                             | 34     | 29                 | —                  |
+| amount    | no order                          | 24     | 20                 | —                  |
+| amount    | no supplier                       | 7      | 7                  | —                  |
+| amount    | one per cent                      | 5      | 2                  | 5                  |
+| amount    | outside                           | 4      | 4                  | 2                  |
+| amount    | within                            | 6      | 5                  | —                  |
+| side      | no supplier                       | 7      | 7                  | —                  |
+| side      | none                              | 58     | 49                 | —                  |
+| side      | over                              | 11     | 8                  | —                  |
+| side      | under                             | 10     | 7                  | —                  |
+| lines     | match                             | 38     | 30                 | —                  |
+| lines     | no order                          | 24     | 20                 | —                  |
+| lines     | no supplier                       | 7      | 7                  | —                  |
+| lines     | over order                        | 8      | 8                  | 5                  |
+| lines     | short                             | 9      | 6                  | 5                  |
+| duplicate | eight days                        | 7      | 5                  | —                  |
+| duplicate | no supplier                       | 7      | 7                  | —                  |
+| duplicate | none                              | 50     | 41                 | —                  |
+| duplicate | number                            | 8      | 6                  | 5                  |
+| duplicate | other supplier                    | 7      | 6                  | —                  |
+| duplicate | seven days                        | 7      | 6                  | 5                  |
+| bank      | changed                           | 10     | 10                 | 5                  |
+| bank      | no supplier                       | 7      | 7                  | —                  |
+| bank      | not printed                       | 24     | 18                 | —                  |
+| bank      | same                              | 45     | 36                 | —                  |
+| decision  | auto-accepted                     | 13     | 12                 | —                  |
+| decision  | needs review                      | 46     | 35                 | —                  |
+| decision  | on hold                           | 27     | 24                 | —                  |
 
 | Decision, test papers                   | Auto-accepted | Needs review | On hold |
 | --------------------------------------- | ------------- | ------------ | ------- |
@@ -221,7 +230,7 @@ The table before this round, on the cases of `d1b6361`, is in `docs/qa/entry-10-
 | Layout two                              | 3             | 2            | 7       |
 
 - **A right acceptance stands on 13 papers**: 10 English papers wholly clean (an open order, the exact amount, everything received, no earlier invoice, the right account; a test holds ten), none sealed, and 3 of layout two, 2 unsealed. On layout one it stands on none. With no silent error at all, the Wilson 95% upper bound of the reconciliation's silent-error rate is 22.8% on 13 papers, 27.8% on the English 10 and 56.1% on layout two's 3; on layout one there is no denominator. Entry 15's document-level rate (plan, section 4) stands on these papers and says so.
-- **What gave.** A hundred papers carry all of this only by giving up three things: ten papers for each outcome (the table says which stand on fewer, with and without the sealed); the auto-accepted papers of layout one, nineteen before, now none, since every one of its papers carries a duplicate, an unnamed order or a line short or over; and the `within` papers on an order small enough for 1% to bind, which no broken engine needs.
+- **What gave.** A hundred papers carry all of this only by giving up three things: ten papers for each outcome, which the plan no longer asks since ten of each let an engine without its main rule pass (the table gives each outcome's n, with and without the sealed); the auto-accepted papers of layout one, nineteen before, now none, since every one of its papers carries a duplicate, an unnamed order or a line short or over; and the `within` papers on an order small enough for 1% to bind, which no broken engine needs.
 - **Ten papers are not ten suppliers.** The supplier and bank outcomes belong to a supplier's record: the 10 papers of `changed` are Lowmoor's, `name` is Quillfield's, `none` is Mặc Tùng's. Name match, bank change, layout and language still go together in these cases: no English supplier is off file, and no Vietnamese paper prints an account.
 - **No case of an unreadable bank account.** The rule holds a paper whose bank account cannot be read, but no value here is known to be unreadable (`docs/damage.md`). It waits for the surely unreadable values of entry 10b.
 - **Doubtful inputs.** `docs/golden/readability.json` lists, for each test case, the rule inputs its damage made doubtful (supplier, tax number, account, number, date, total, order number, a line's quantity). Entry 16 reports apart the papers whose decision hangs on one, with their count.
@@ -234,7 +243,7 @@ For each group a figure will compare, a reader that never reads a field's value 
 | Group                                      | Papers | Chance | Dealt in name order | p     | Now   | p     | Best single feature |
 | ------------------------------------------ | ------ | ------ | ------------------- | ----- | ----- | ----- | ------------------- |
 | Supplier outcome                           | 86     | 0.2    | 0.902               | 0.005 | 0.902 | 0.005 | supplier 1.0        |
-| Purchase-order outcome                     | 79     | 0.143  | 0.237               | 0.01  | 0.228 | 0.04  | paper 0.281         |
+| Purchase-order outcome                     | 79     | 0.111  | 0.179               | 0.045 | 0.292 | 0.005 | supplier 0.239      |
 | Amount outcome                             | 79     | 0.167  | 0.268               | 0.005 | 0.249 | 0.03  | total digits 0.316  |
 | Side of the amount                         | 79     | 0.333  | 0.299               | 0.896 | 0.31  | 0.741 | file bytes 0.389    |
 | Line-items outcome                         | 79     | 0.25   | 0.273               | 0.194 | 0.289 | 0.144 | paper 0.335         |
@@ -248,7 +257,7 @@ For each group a figure will compare, a reader that never reads a field's value 
 
 - **The decision is told by the paper**, at 0.572 against a chance of 0.333, and by the supplier alone at 0.656: Lowmoor's papers are always on hold for the changed account, Mặc Tùng's always for the supplier off file, and no paper of layout one is accepted. A decision figure is read beside the table of decisions by layout (above).
 - **The supplier and bank outcomes are told by the supplier**, since they belong to its record. That cannot be drawn away with three English test suppliers; it is said beside every figure on them.
-- **The order, amount and duplicate outcomes are told a little** (0.228, 0.249 and 0.267 against 0.143, 0.167 and 0.2): the eight small invoices carry the `one per cent` papers and fewer digits, the unnamed orders stand on the papers that print no number, and the duplicates on layout one. Entry 16 prints these outcomes by language and layout.
+- **The order, amount and duplicate outcomes are told a little** (0.292, 0.249 and 0.267 against 0.111, 0.167 and 0.2): the eight small invoices carry the `one per cent` papers and fewer digits, the unnamed orders and the near orders stand on the papers that print no number, and the duplicates on layout one. Entry 16 prints these outcomes by language and layout.
 - **The language is told perfectly without the paper or the supplier**: the total of a Vietnamese paper has more digits. Any figure that compares languages compares layouts, currencies and lengths of amount with them.
 - **Test against calibration** is told at 0.566, p 0.04, more than before, since the eight small invoices entered the test split. The mix is the test split's, and what remains comes from the suppliers' letterheads and amounts, since the splits are drawn by party (above). The first draw of calibration's mix (0.596, p 0.01) is in no committed file: "dealt in name order" deals the cases and the damage again, not calibration's first mix.
 - **The damaged images tell their own kind of damage** (above). That is the damage itself, not a difference between groups, but entry 15's blur score and every feature of the image carry it.
@@ -258,17 +267,17 @@ For each group a figure will compare, a reader that never reads a field's value 
 
 | Known, then told | supplier       | po             | amount         | side           | lines         | duplicate    | bank        | decision       |
 | ---------------- | -------------- | -------------- | -------------- | -------------- | ------------- | ------------ | ----------- | -------------- |
-| supplier         | —              | 0.171 (0.143)  | 0.182 (0.167)  | 0.373 (0.333)  | 0.27 (0.25)   | 0.262* (0.2) | 1.0* (0.5)  | 0.507* (0.333) |
-| po               | 0.478* (0.25)  | —              | 0.333* (0.167) | 0.333 (0.333)  | 0.579* (0.25) | 0.214 (0.2)  | 0.5 (0.5)   | 0.555* (0.333) |
-| amount           | 0.348* (0.25)  | 0.253* (0.143) | —              | 0.364 (0.333)  | 0.5* (0.25)   | 0.271* (0.2) | 0.467 (0.5) | 0.373 (0.333)  |
-| side             | 0.334* (0.25)  | 0.134 (0.143)  | 0.222* (0.167) | —              | 0.25 (0.25)   | 0.176 (0.2)  | 0.433 (0.5) | 0.324 (0.333)  |
-| lines            | 0.209 (0.25)   | 0.275* (0.143) | 0.333* (0.167) | 0.333 (0.333)  | —             | 0.2 (0.2)    | 0.478 (0.5) | 0.473* (0.333) |
-| duplicate        | 0.297 (0.25)   | 0.192* (0.143) | 0.165 (0.167)  | 0.333 (0.333)  | 0.237 (0.25)  | —            | 0.65* (0.5) | 0.528* (0.333) |
+| supplier         | —              | 0.15 (0.111)   | 0.182 (0.167)  | 0.373 (0.333)  | 0.27 (0.25)   | 0.262* (0.2) | 1.0* (0.5)  | 0.507* (0.333) |
+| po               | 0.532* (0.25)  | —              | 0.333* (0.167) | 0.333 (0.333)  | 0.498* (0.25) | 0.233 (0.2)  | 0.5 (0.5)   | 0.615* (0.333) |
+| amount           | 0.348* (0.25)  | 0.212* (0.111) | —              | 0.364 (0.333)  | 0.5* (0.25)   | 0.271* (0.2) | 0.467 (0.5) | 0.373 (0.333)  |
+| side             | 0.334* (0.25)  | 0.104 (0.111)  | 0.222* (0.167) | —              | 0.25 (0.25)   | 0.176 (0.2)  | 0.433 (0.5) | 0.324 (0.333)  |
+| lines            | 0.209 (0.25)   | 0.211* (0.111) | 0.333* (0.167) | 0.333 (0.333)  | —             | 0.2 (0.2)    | 0.478 (0.5) | 0.473* (0.333) |
+| duplicate        | 0.297 (0.25)   | 0.163* (0.111) | 0.165 (0.167)  | 0.333 (0.333)  | 0.237 (0.25)  | —            | 0.65* (0.5) | 0.528* (0.333) |
 | bank             | 0.667* (0.333) | 0.129 (0.143)  | 0.151 (0.167)  | 0.362* (0.333) | 0.25 (0.25)   | 0.185 (0.2)  | —           | 0.667* (0.333) |
-| decision         | 0.333* (0.2)   | 0.162 (0.143)  | 0.183 (0.167)  | 0.35 (0.333)   | 0.25 (0.25)   | 0.255* (0.2) | 1.0* (0.5)  | —              |
+| decision         | 0.333* (0.2)   | 0.126 (0.111)  | 0.183 (0.167)  | 0.35 (0.333)   | 0.25 (0.25)   | 0.255* (0.2) | 1.0* (0.5)  | —              |
 
 - Some ties are the rules themselves: an order not found leaves the amount and lines `no order`, a changed account is always on hold, and the account belongs to the supplier.
-- The rest are the dealing's: the near misses `eight days` and `other supplier` stand on review papers, and the duplicates on layout one's papers, so the duplicate outcome tells the order outcome a little (0.192 against 0.143). No outcome that changes a decision is welded to another, as `missing` was to `number` in `d1b6361`: each is the only reason on at least two papers, and an engine without any one rule loses at least five decisions (above).
+- The rest are the dealing's: the near misses `eight days` and `other supplier` stand on review papers, and the duplicates on layout one's papers, so the duplicate outcome tells the order outcome a little (0.163 against 0.111). No outcome that changes a decision is welded to another, as `missing` was to `number` in `d1b6361`: each is the only reason on at least two papers, and an engine without any one rule loses at least five decisions (above).
 
 ## What the visitor sentence rests on
 
@@ -305,7 +314,7 @@ So every CORD and FATURA field can be scored as the plan said; the intervals are
 | A template that looks like another under heavy damage                        | the generated splits are drawn by party, and the three English letterhead layouts stand in every split, so a reader that learns a layout in dev meets it in test, damaged or not; only layout two is held out. FATURA's templates are not damaged here |
 | A damaged paper whose truth calls half its values doubtful in the test split | listed by the runner (above); entry 11 counts such a paper's doubtful values out like any others and reports how many papers it holds                                                                                                                  |
 | A purchase order that fits two invoices                                      | a test refuses two papers of one supplier with one order number, and the decider finds each paper's order alone                                                                                                                                        |
-| A broken reconciliation engine that looks right                              | twenty of twenty-one broken engines lose at least five test decisions; the one that cannot, 1% lost in VND, is named as untried                                                                                                                        |
+| A broken reconciliation engine that looks right                              | of the 28 named engines, 26 fail at least five of the 86 test papers on decision or reasons, and 22 of the 71 without the sealed; `1% lost, VND` is untried and `1% of the invoice` fails two. An engine not on the list is not shown to fail          |
 | The readability counted once and never again                                 | the workflow's job `merge` merges the runners' shards and fails when `readability.json` differs                                                                                                                                                        |
 | A case whose right decision depends on the order the invoices come in        | none: each paper is decided against the records alone, and a test holds that no two test papers meet the duplicate rule between them                                                                                                                   |
 | A document moved by hand from test to dev                                    | the split test works out each paper's split again from its parties; an empty place or the spike's mark moved by hand fails the count tests                                                                                                             |

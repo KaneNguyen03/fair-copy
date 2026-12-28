@@ -32,7 +32,7 @@ The hashes the runners printed for the files they made: `sets.json` `f17d66a2…
 
 ## The sets, the cases and the figures
 
-In `docs/golden.md`: the sets by source and split, and the generated papers by kind; the reconciliation cases with their outcomes (each at least 10 test papers) and decisions (auto-accepted 23, needs review 19, on hold 44); the trivial reader's figures before and after; the plainly readable and doubtful values of every field by split and level; the CORD and FATURA fields with the plan's intervals against the drawn ones. The sealed thirty's hash is `e716452b3fd8a6132dd90923912b1fa9c48b01c6aeffcada2c877b328be96e98`.
+In `docs/golden.md`: the sets by source and split, and the generated papers by kind; the reconciliation cases with their outcomes (each at least 10 test papers) and decisions (auto-accepted 23, needs review 19, on hold 44); the trivial reader's figures before and after; the plainly readable and doubtful values of every field by split and level; the CORD and FATURA fields with the plan's intervals against the drawn ones. The sealed thirty's hash is `e716452b3fd8a6132dd90923912b1fa9c48b01c6aeffcada2c877b328be96e98`. _Corrected in the third round:_ that was the first round's set. The cases now hold no outcome to ten papers (the plan no longer asks it), the decisions are auto-accepted 13, needs review 46, on hold 27, and the sealed thirty's hash is `b91cefe0…`.
 
 ## Each new test failing once
 
@@ -129,6 +129,34 @@ Read first: the attack on `d1b6361` (eight findings on the cases, eight on the s
 | S2: `readability.json` left as it was while the papers moved | 1    | the workflow's job `merge`, on the first run of this round          |
 
 **The runs of this round.** `golden.yml` run 52389650593 on `469768e`: the job `list` made every file of `docs/golden` and `db` byte for byte as committed on x86 and on Arm (`sets.json` `13a4c5c5…`, `cases.json` `16ed0107…`, `cases-dev.json` `0ea7b533…`, `sealed.json` `16c9ca61…`, `trivial.json` `5c8e8cb2…`, `seed.sql` `3232a777…`, the same on both); `readability` damaged the 250 papers in eight shards; `merge` failed on the stale `readability.json`, as planted. `npm run golden -- merge` here wrote it from those shards (`fe2b2fa6…`). Run 52390710292 on `653802b` made all of it again, `list` on both platforms and `merge` green. The workflow runs by `workflow_dispatch` only again; the push trigger was this round's alone.
+
+## The third round: the re-review
+
+Read first: the re-review of `d8c1f9b` (B2, S-a, S-b, N-a to N-d) and the coordinator's word as the plan's keeper.
+
+**Red first.** The seven engines the re-review added, and the reasons counted beside the decisions, were run on the cases and records of `d8c1f9b`: the engine that looks an unnamed order up over every supplier's orders and the one that counts a closed order found by total failed no paper, decision or reasons, since no paper that prints no order number had another firm's open order or a closed order of its own within the tolerance.
+
+| Engine                                              | `d8c1f9b`: decisions, reasons, either (of 86) | Now: decisions, reasons, either (of 86) | Now, of 71 unsealed: decisions, reasons |
+| --------------------------------------------------- | --------------------------------------------- | --------------------------------------- | --------------------------------------- |
+| an unnamed order looked up over every supplier      | 0, 0, 0                                       | 0, 5, 5                                 | 0, 4                                    |
+| a closed order found by total                       | 0, 0, 0                                       | 3, 5, 5                                 | 2, 2                                    |
+| the name tried before the tax number                | 0, 8, 8                                       | 0, 8, 8                                 | 0, 8                                    |
+| the duplicate window counted from the goods receipt | 4, 5, 5                                       | 4, 5, 5                                 | 2, 3                                    |
+| the amount's reason written as purchase order       | 0, 15, 15                                     | 0, 15, 15                               | 0, 10                                   |
+| 1% of the invoice, not of the order                 | 2, 2, 2                                       | 2, 2, 2                                 | 1, 1                                    |
+| the reason found by total left out                  | 0, 17, 17                                     | 0, 17, 17                               | 0, 13                                   |
+
+**What moved.** Records and cases only; no paper, damage, seal or image changed. Five test and five dev papers found by total got, in the records, another firm's open order with their total (`found by total, another firm near`), and five more each a closed order of their own supplier with their total (`found by total, closed near`), on papers whose total stands more than 2% from every other paper's. In test, `found by total` went from 17 papers to 7, 5 and 5; in dev from 26 to 16, 5 and 5. No decision and no reason moved; `trivial.json` moved with the order outcome's labels.
+
+**The plan.** Lines 21 and 290 no longer ask for ten test documents a case, with the date and the reason: ten of each let an engine without its main rule pass. In their place each clause of the rules is tried, shown by an engine without it that fails, and every figure prints its own n; line 210 keeps ten of ten only as an example of what a small n says, and the note of entry 16 no longer says "until entry 27".
+
+**Each changed test failing once**, by the same kind of script:
+
+| Planted fault                                           | Exit | Red                                                            |
+| ------------------------------------------------------- | ---- | -------------------------------------------------------------- |
+| F1 the cases and records of d8c1f9b                     | 1    | test_every_broken_engine_loses_five_papers_or_is_named         |
+| F2 a near order's label written as plain found by total | 1    | test_the_decider_of_section_2_finds_every_label_of_every_paper |
+| F3 a reasons count of the engines table changed         | 1    | test_the_document_prints_the_engines_table                     |
 
 ## Departures
 
