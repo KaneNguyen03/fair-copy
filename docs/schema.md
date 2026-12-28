@@ -71,6 +71,7 @@ Money is an integer of minor units with its currency, and the number of minor di
   - When it reads as no valid value, `value` is `null`, `issue` is `invalid` and `reason` says why.
 - **absent**: the source has a class for the field, and this document carries no label for it. In the arithmetic rules an absent amount counts as zero.
 - **unreadable**: the document carries it at `at`, but it cannot be read.
+  - In a damaged truth (`docs/damage.md`) `unreadable` is the damage rule's call, not a finding that nobody can read the value: its record marks every such value doubtful, readers have read most of the values it was tried on, and nobody may score a damaged truth without its record. A bank account that a damaged truth calls unreadable is no proof that a hold is right.
 - **not-looked-for**: the source has no class for the field, or its class merges the field with another (CORD's `tax_and_service`). It is never scored. `reference.json` lists for each source the fields that are always not-looked-for (`fields`) and those that are when merged (`merged`); a test holds every example to it.
 
 `readField(name, text, context, at)` builds a read field from its text with the field's normaliser, and `value-matches-text` uses the same map.

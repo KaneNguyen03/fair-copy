@@ -5,6 +5,7 @@
   "dejavu sans": 0.45,
 )
 #let blank = sys.inputs.at("blank", default: none) == "marked"
+#let copies = sys.inputs.at("copies", default: none) == "marked"
 
 #let spot(key, body, width: auto, stretch: false) = context {
   let p = here().position()
@@ -28,3 +29,4 @@
 #let markblock(key, body) = layout(size => block(width: size.width)[#spot(key, body, width: size.width)#shown(body)])
 #let lines-of(items) = items.join(linebreak())
 #let markwide(key, body) = layout(size => block(width: size.width)[#spot(key, body, width: size.width, stretch: true)#shown(body)])
+#let markcopy(key, body) = if copies { mark(key, body) } else { body }
