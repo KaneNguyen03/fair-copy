@@ -128,7 +128,7 @@ Read first: the attack on `d1b6361` (eight findings on the cases, eight on the s
 | E11 two papers of one supplier with one order number         | 1    | test_no_two_papers_meet_a_rule_between_them                         |
 | S2: `readability.json` left as it was while the papers moved | 1    | the workflow's job `merge`, on the first run of this round          |
 
-**The runs of this round.** `golden.yml` run 52389650593 on `469768e`: the job `list` made every file of `docs/golden` and `db` byte for byte as committed on x86 and on Arm (`sets.json` `13a4c5c5…`, `cases.json` `16ed0107…`, `cases-dev.json` `0ea7b533…`, `sealed.json` `16c9ca61…`, `trivial.json` `5c8e8cb2…`, `seed.sql` `3232a777…`, the same on both); `readability` damaged the 250 papers in eight shards; `merge` failed on the stale `readability.json`, as planted. `npm run golden -- merge` here wrote it from those shards (`fe2b2fa6…`). Run SECOND on `SECONDHEAD` made all of it again with `merge` green.
+**The runs of this round.** `golden.yml` run 52389650593 on `469768e`: the job `list` made every file of `docs/golden` and `db` byte for byte as committed on x86 and on Arm (`sets.json` `13a4c5c5…`, `cases.json` `16ed0107…`, `cases-dev.json` `0ea7b533…`, `sealed.json` `16c9ca61…`, `trivial.json` `5c8e8cb2…`, `seed.sql` `3232a777…`, the same on both); `readability` damaged the 250 papers in eight shards; `merge` failed on the stale `readability.json`, as planted. `npm run golden -- merge` here wrote it from those shards (`fe2b2fa6…`). Run 52390710292 on `653802b` made all of it again, `list` on both platforms and `merge` green. The workflow runs by `workflow_dispatch` only again; the push trigger was this round's alone.
 
 ## Departures
 
