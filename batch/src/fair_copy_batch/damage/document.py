@@ -254,6 +254,15 @@ def moved(locations: object, base: Base, maps: list[Map]) -> list[dict[str, obje
     return found
 
 
+def entry(kind: str, seen: Seen | None) -> dict[str, object]:
+    return {
+        "readable": bool(seen and seen.readable),
+        "doubtful": seen is None or doubtful(kind, seen),
+        "score": seen.score if seen else 0.0,
+        "height": seen.height if seen else 0.0,
+    }
+
+
 def versions() -> dict[str, str]:
     return {
         "python": platform.python_version(),
@@ -305,19 +314,13 @@ def applied(
             return value
         moved_at = moved(value["at"], base, maps)
         first = seen.get(key)
-        result = {
-            "readable": bool(first and first.readable),
-            "doubtful": bool(first and doubtful(kind, first)),
-            "score": first.score if first else 0.0,
-            "height": first.height if first else 0.0,
-        }
         if first and first.readable:
-            values[key] = result
+            values[key] = entry(kind, first)
             return {**value, "at": moved_at}
         for copy in copies:
             twin = seen.get(copy)
             if twin and twin.readable and copy in marks:
-                values[key] = {**result, "copy": copy, "doubtful": doubtful(kind, twin)}
+                values[key] = {**entry(kind, twin), "copy": copy}
                 rect = mark_rect(marks[copy], base.scale)
                 page = marks[copy].page
                 through = box_through(maps[page - 1], rect)
@@ -328,7 +331,7 @@ def applied(
                         {"page": page, "box": fraction_box(through, maps[page - 1])}
                     ],
                 }
-        values[key] = result
+        values[key] = entry(kind, first)
         return {"status": "unreadable", "at": moved_at}
 
     fields = truth["fields"]
@@ -361,12 +364,7 @@ def applied(
         "versions": versions(),
     }
     if "hidden" in seen:
-        record["hidden"] = {
-            "readable": seen["hidden"].readable,
-            "doubtful": doubtful(kind, seen["hidden"]),
-            "score": seen["hidden"].score,
-            "height": seen["hidden"].height,
-        }
+        record["hidden"] = entry(kind, seen["hidden"])
     return Damaged(document_id, tuple(images), tuple(maps), truth, record)
 
 

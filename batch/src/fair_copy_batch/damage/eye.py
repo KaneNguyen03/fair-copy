@@ -11,8 +11,6 @@ from fair_copy_batch.damage.document import base_from, damage, mark_rect
 from fair_copy_batch.damage.geometry import box_through
 from fair_copy_batch.damage.kinds import KINDS, LEVELS
 from fair_copy_batch.damage.readable import (
-    BAND,
-    BANDS,
     CONTRAST,
     LIKENESS,
     MARKED,
@@ -194,8 +192,16 @@ def chosen(name: str, out: Path, contrast: int, alike: float, count: int) -> Non
     print(f"{len(key)} crops on {number} sheets")
 
 
+DRAWN_ROUND = {
+    "blur": (0.5, 1.0),
+    "noise": (1.0, 1.45),
+    "camera": (0.85, 1.0),
+    "fold": (1.0, 1.2),
+}
+
+
 def edge_weight(kind: str, score: float) -> float:
-    low, high = BANDS.get(kind, BAND)
+    low, high = DRAWN_ROUND.get(kind, (0.95, 1.1))
     nearest = min(abs(score - low), abs(score - high))
     return 1.0 / (0.05 + nearest)
 

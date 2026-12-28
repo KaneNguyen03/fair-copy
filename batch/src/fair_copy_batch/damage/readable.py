@@ -14,13 +14,8 @@ CONTRAST = 10
 LIKENESS = 0.6
 MARKED = 0.78
 FLOOR = 7.0
-BANDS = {
-    "blur": (0.5, 1.0),
-    "noise": (1.0, 1.45),
-    "camera": (0.85, 1.0),
-    "fold": (1.0, 1.2),
-}
-BAND = (0.95, 1.1)
+EDGES = {"blur": 1.0, "noise": 1.45, "camera": 1.0, "fold": 1.2}
+EDGE = 1.1
 
 
 @dataclass(frozen=True)
@@ -218,8 +213,9 @@ def scale_at(page_map: Map, rect: Rect) -> float:
 
 
 def doubtful(kind: str, seen: Seen) -> bool:
-    low, high = BANDS.get(kind, BAND)
-    return low <= seen.score < high or (seen.readable and seen.height < FLOOR)
+    return (
+        not seen.readable or seen.score < EDGES.get(kind, EDGE) or seen.height < FLOOR
+    )
 
 
 def marked(text: str) -> bool:

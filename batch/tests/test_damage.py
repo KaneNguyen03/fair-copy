@@ -98,6 +98,19 @@ def stray_ink(one: Base, maps: tuple[Map, ...]) -> list[tuple[int, int, int]]:
     return misses
 
 
+def truth_places(made: Damaged, status: str = "read") -> dict[str, Any]:
+    found = {
+        name: value["at"]
+        for name, value in truth(made)["fields"].items()
+        if value.get("status") == status
+    }
+    for index, row in enumerate(truth(made)["lineItems"].get("rows", [])):
+        for cell, value in row.items():
+            if cell != "at" and value.get("status") == status:
+                found[f"row-{index}-{cell}"] = value["at"]
+    return found
+
+
 def test_one_seed_gives_the_same_image_twice_and_another_seed_another() -> None:
     one = base("receipt", 10)
     for kind in ("noise", "stain", "fold", "stamp"):
@@ -457,15 +470,47 @@ def test_a_till_roll_is_folded_across_and_never_down_its_middle() -> None:
             assert lines and {axis for axis, _ in lines} == {"h"}
 
 
-def test_a_score_in_its_kinds_band_or_letters_below_the_floor_are_doubtful() -> None:
+def test_unreadable_below_its_kinds_upper_edge_or_under_the_floor_is_doubtful() -> None:
     def seen(score: float, height: float = 12.0) -> Seen:
-        return Seen(score >= 1.0, 4, 0, 50, 0.7, score, height)
+        return Seen(score >= 1.0, 4, int(score < 1.0), 50, 0.7, score, height)
 
-    assert doubtful("blur", seen(0.7)) and not doubtful("blur", seen(1.2))
-    assert doubtful("noise", seen(1.3)) and not doubtful("noise", seen(1.5))
-    assert not doubtful("stain", seen(1.3)) and not doubtful("blur", seen(0.3))
-    assert doubtful("stain", seen(1.5, FLOOR - 0.5))
-    assert not doubtful("stain", seen(0.3, FLOOR - 0.5))
+    edges = {"blur": 1.0, "camera": 1.0, "noise": 1.45, "fold": 1.2}
+    for kind in KINDS:
+        edge = edges.get(kind, 1.1)
+        assert doubtful(kind, seen(round(edge - 0.001, 3)))
+        assert not doubtful(kind, seen(edge))
+        assert doubtful(kind, seen(0.2)) and doubtful(kind, seen(0.999))
+        assert doubtful(kind, seen(1.6, FLOOR - 0.5))
+        assert not doubtful(kind, seen(1.6, FLOOR))
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        ("receipt", 10, "noise", "heavy"),
+        ("vn1", 9, "blur", "heavy"),
+        ("hi", 6, "noise", "light"),
+        ("hi", 6, "fade", "medium"),
+    ],
+    ids=lambda case: "-".join(map(str, case)),
+)
+def test_no_value_stands_unreadable_without_doubt(
+    case: tuple[str, int, str, str],
+) -> None:
+    paper, seed, kind, level = case
+    made = damage(base(paper, seed), kind, level)
+    entries = dict(record(made)["values"])
+    if "hidden" in record(made):
+        entries["hidden"] = record(made)["hidden"]
+    assert any(not entry["readable"] for entry in entries.values())
+    plain = [
+        key
+        for key, entry in entries.items()
+        if not entry["readable"] and not entry["doubtful"]
+    ]
+    assert plain == []
+    for key, place in truth_places(made, "unreadable").items():
+        assert place and entries[key]["doubtful"]
 
 
 def test_the_tiny_hidden_line_is_doubtful_at_best_even_clean() -> None:
