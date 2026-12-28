@@ -1,6 +1,7 @@
 import hashlib
 import json
 import random
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,7 +40,14 @@ PUBLIC = {
 }
 EMPTY = {"own-receipt": 20, "print-capture": 30}
 SEED = "golden-2026-12-29"
-SCAN = 4000
+SCAN = 8000
+ACCOUNT_CHANGED = {
+    "test": "Lowmoor Courier Company Ltd",
+    "dev": "Fennhallow Garden Maintenance Ltd",
+}
+AT_MOST_CHANGED = 6
+SMALL_INVOICES = 8
+SMALL_UNDER = 10000
 
 
 @dataclass(frozen=True)
@@ -156,10 +164,29 @@ def generated_item(
     }
 
 
-def candidates(paper: str) -> list[Drawing]:
+def candidates(paper: str) -> Iterator[Drawing]:
     if paper == "hi":
-        return [drawing("hi", seed) for seed in range(1, 7)]
-    return [drawing(paper, seed) for seed in range(1, SCAN)]
+        return (drawing("hi", seed) for seed in range(1, 7))
+    return (drawing(paper, seed) for seed in range(1, SCAN))
+
+
+def room_of(
+    found: Drawing, split: str, rooms: dict[tuple[str, str], int], wanted: int
+) -> str | None:
+    if found.paper != "invoice" or split not in ACCOUNT_CHANGED:
+        return "plain"
+    if not isinstance(found.drawn, Invoice):
+        raise TypeError(type(found.drawn).__name__)
+    changed = found.parties[0].name == ACCOUNT_CHANGED[split]
+    if changed and rooms.get((split, "changed"), 0) >= AT_MOST_CHANGED:
+        return None
+    small = found.drawn.total_pence < SMALL_UNDER and not changed
+    if small and rooms.get((split, "small"), 0) < SMALL_INVOICES:
+        return "small"
+    plain = rooms.get((split, "plain"), 0) + rooms.get((split, "changed"), 0)
+    if plain < wanted - SMALL_INVOICES:
+        return "changed" if changed else "plain"
+    return None
 
 
 def generated_sets() -> tuple[list[dict[str, object]], dict[str, dict[str, object]]]:
@@ -167,6 +194,7 @@ def generated_sets() -> tuple[list[dict[str, object]], dict[str, dict[str, objec
     chosen: list[tuple[Drawing, str]] = []
     pairs: set[tuple[str, str, str]] = set()
     for paper in papers:
+        rooms: dict[tuple[str, str], int] = {}
         wanted = {split: GENERATED[split].get(paper, 0) for split in SPLIT_NAMES}
         taken = dict.fromkeys(SPLIT_NAMES, 0)
         for found in candidates(paper):
@@ -180,6 +208,10 @@ def generated_sets() -> tuple[list[dict[str, object]], dict[str, dict[str, objec
             )
             if pair in pairs:
                 continue
+            room = room_of(found, split, rooms, wanted[split])
+            if room is None:
+                continue
+            rooms[(split, room)] = rooms.get((split, room), 0) + 1
             pairs.add(pair)
             chosen.append((found, split))
             taken[split] += 1

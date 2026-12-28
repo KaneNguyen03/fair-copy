@@ -24,6 +24,18 @@
   "tax": 20,
   "total": 46
  },
+ "cord | test without the sealed": {
+  "discount": 5,
+  "lineItems.amount": 103,
+  "lineItems.description": 103,
+  "lineItems.quantity": 83,
+  "lineItems.unitPrice": 19,
+  "rounding": 1,
+  "serviceCharge": 6,
+  "subtotal": 28,
+  "tax": 17,
+  "total": 39
+ },
  "fatura | calibration": {
   "buyerName": 38,
   "discount": 6,
@@ -52,5 +64,20 @@
   "supplierTaxId": 15,
   "tax": 12,
   "total": 18
+ },
+ "fatura | test without the sealed": {
+  "amountDue": 3,
+  "buyerName": 22,
+  "discount": 2,
+  "dueDate": 4,
+  "issueDate": 25,
+  "number": 23,
+  "poNumber": 6,
+  "subtotal": 17,
+  "supplierAddress": 15,
+  "supplierName": 18,
+  "supplierTaxId": 14,
+  "tax": 11,
+  "total": 16
  }
 }

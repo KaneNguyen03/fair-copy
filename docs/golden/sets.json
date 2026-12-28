@@ -1240,58 +1240,6 @@
   }
  },
  {
-  "id": "generated-000212",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 212,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "51ce487904fe4def0ec48a401b68f9d2ce41c12a6159dab2936acfc158bc26e6",
-  "truth": {
-   "sha256": "1628ce3ac577a9cab175d1eca591c1cee3a1767485c697c7d3dca908325f3489",
-   "bytes": 12262
-  },
-  "content": "69eddcc62222b2e28a7d9994aa154122aef1453a418bf13a3ac0d127ce9e92ac",
-  "pages": [
-   {
-    "sha256": "17b214674551a6c6014c6d254ddd879f85ab62e6761547215744113ca17d3dfa",
-    "bytes": 142063
-   }
-  ],
-  "damage": {
-   "kind": "noise",
-   "level": "medium",
-   "seed": 133209227788697
-  }
- },
- {
-  "id": "generated-000248",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 248,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "dbcf6f86c71deaddbd76041be0b6ac09404ab21032616abd92726a080bd3a210",
-  "truth": {
-   "sha256": "a12827703e90576823040dfdcf3b7d313f15c22e55627355cecbc4c276e26bee",
-   "bytes": 27357
-  },
-  "content": "7dc7defae9f699ed96b45e8032c38579035c09c7589567911ca739835aedfb1d",
-  "pages": [
-   {
-    "sha256": "3ea36ef25b7fb3c59c32516eed66c02e95de170f07d959e4e9a90d9ccca6cf51",
-    "bytes": 189755
-   }
-  ],
-  "damage": {
-   "kind": "fold",
-   "level": "light",
-   "seed": 136348042450646
-  }
- },
- {
   "id": "generated-000253",
   "source": "generated",
   "split": "test",
@@ -1312,35 +1260,9 @@
    }
   ],
   "damage": {
-   "kind": "stain",
+   "kind": "noise",
    "level": "medium",
-   "seed": 219682606620954
-  }
- },
- {
-  "id": "generated-000265",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 265,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "76e3d1896707038df0f802c7a32061836eef96b05abaaada93455f0f775ad568",
-  "truth": {
-   "sha256": "2463a49d8aa0ac53e391d2bcefd8d5642f086d117060832f3330a00add286508",
-   "bytes": 19405
-  },
-  "content": "835ba94c15f9829649a115c53e32b504c2fbeb60d383e088e6be1cf5ae0b7e67",
-  "pages": [
-   {
-    "sha256": "e1cc2677ab019e2dec9c78f24a69b1f72b5e7e8c0866ff8d95b1904e58679d5d",
-    "bytes": 161352
-   }
-  ],
-  "damage": {
-   "kind": "stamp",
-   "level": "heavy",
-   "seed": 269798164493222
+   "seed": 135797171422143
   }
  },
  {
@@ -1364,9 +1286,9 @@
    }
   ],
   "damage": {
-   "kind": "blur",
-   "level": "medium",
-   "seed": 95791468757373
+   "kind": "fold",
+   "level": "light",
+   "seed": 88167798303886
   }
  },
  {
@@ -1390,9 +1312,9 @@
    }
   ],
   "damage": {
-   "kind": "tilt",
-   "level": "heavy",
-   "seed": 180263257670362
+   "kind": "stain",
+   "level": "medium",
+   "seed": 91738670460662
   }
  },
  {
@@ -1416,35 +1338,9 @@
    }
   ],
   "damage": {
-   "kind": "camera",
-   "level": "light",
-   "seed": 121544800012226
-  }
- },
- {
-  "id": "generated-000301",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 301,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "b84b81281950fc7b599839b226fd95a12a0f4e4785a11374921640f8d9e62438",
-  "truth": {
-   "sha256": "ac87f3dce70b4126205d6dcc774b073b863ec386ada00c1f364ee09fe7474a81",
-   "bytes": 25170
-  },
-  "content": "0088e5007d15e375a4bb16c164680fc4ac5fe2a922337e9fb710910939e4d997",
-  "pages": [
-   {
-    "sha256": "79e7721034d76ce3710847c3bb0e87beb7314b9cdbc155a2de729e12097b901f",
-    "bytes": 181539
-   }
-  ],
-  "damage": {
-   "kind": "fade",
-   "level": "light",
-   "seed": 52799909319252
+   "kind": "stamp",
+   "level": "heavy",
+   "seed": 73693309693812
   }
  },
  {
@@ -1468,35 +1364,9 @@
    }
   ],
   "damage": {
-   "kind": "shadow",
+   "kind": "blur",
    "level": "medium",
-   "seed": 28952438953652
-  }
- },
- {
-  "id": "generated-000306",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 306,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "dd55964e2e7b9e944c5d4d1e812151d91a1a4e3fcc89e44bdaccc315fdef7ce3",
-  "truth": {
-   "sha256": "c168a1c1ae1acec9608d1185bf17fbad540d20323d5b7a68c18c6b62eae4585b",
-   "bytes": 30611
-  },
-  "content": "dccdcd4bf63d24ebacfd6d52640900f8359e1b95ee72a56e79344f232a521c84",
-  "pages": [
-   {
-    "sha256": "75e98129ddc0563d28b061a4a8bccaca51e55e23bfdbdb230005982cf0656202",
-    "bytes": 190339
-   }
-  ],
-  "damage": {
-   "kind": "noise",
-   "level": "heavy",
-   "seed": 12745343173637
+   "seed": 265313014043794
   }
  },
  {
@@ -1520,61 +1390,9 @@
    }
   ],
   "damage": {
-   "kind": "fold",
-   "level": "medium",
-   "seed": 71443704086832
-  }
- },
- {
-  "id": "generated-000340",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 340,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "bc65b9b1c05798cfed58a82d3cc376614c263532e371995d55c0f7cabba0f279",
-  "truth": {
-   "sha256": "e1f0adfbfa5d5469f88011831455fb32ef4f5648369938df30abe0de3a18401f",
-   "bytes": 21572
-  },
-  "content": "5a894913c612b4898ddcf06e9b4607d11226b45cda860023bb08ea2691eebd16",
-  "pages": [
-   {
-    "sha256": "9dfd6ef572e979ac994146311b6babf56d305b68853244e5172d88564bc70d34",
-    "bytes": 167657
-   }
-  ],
-  "damage": {
-   "kind": "stain",
+   "kind": "tilt",
    "level": "heavy",
-   "seed": 205042091419174
-  }
- },
- {
-  "id": "generated-000349",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 349,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "865f6ebcd3bc08b7d9600aa30c4f28ae2b3f95b18293bed8f1ad6f40c0fffdac",
-  "truth": {
-   "sha256": "bfc96cf0c7c937ef25ea1fef66da12be8e751499feae4591e540e62c2e42970d",
-   "bytes": 30651
-  },
-  "content": "34c7fa666b54a5e22db85a6dbffbb4416b8a28d0c35a7320e5a1420797aa74de",
-  "pages": [
-   {
-    "sha256": "ccdfba5f40b16673043b0aa2aa4d4f313923a81a2bccbc0c1e3ec1dab3ec1e20",
-    "bytes": 192993
-   }
-  ],
-  "damage": {
-   "kind": "stamp",
-   "level": "light",
-   "seed": 5988706223218
+   "seed": 252888611386210
   }
  },
  {
@@ -1598,9 +1416,9 @@
    }
   ],
   "damage": {
-   "kind": "blur",
-   "level": "heavy",
-   "seed": 48276383354311
+   "kind": "camera",
+   "level": "light",
+   "seed": 98640596051742
   }
  },
  {
@@ -1624,35 +1442,9 @@
    }
   ],
   "damage": {
-   "kind": "tilt",
+   "kind": "fade",
    "level": "light",
-   "seed": 257404802321362
-  }
- },
- {
-  "id": "generated-000376",
-  "source": "generated",
-  "split": "test",
-  "paper": "invoice",
-  "seed": 376,
-  "language": "en",
-  "supplier": "Lowmoor Courier Company Ltd",
-  "drawn": "0fa7ca9c14c7d83a206d6d97f047e57c452be54f956e12a4fd6a3f577df66d8f",
-  "truth": {
-   "sha256": "d141ca35b99bbbd93de9668d6ccf35d281f261790c24e7e7a82258692bd97e1b",
-   "bytes": 25142
-  },
-  "content": "63e053fe6ea486be94043fc908a6684d5eced9723308627c65b3618a943f78e0",
-  "pages": [
-   {
-    "sha256": "0a50286a41698e391507d7d8d1d556bf5f55bed6bd139714e2829ccb6525f177",
-    "bytes": 180493
-   }
-  ],
-  "damage": {
-   "kind": "camera",
-   "level": "medium",
-   "seed": 26380354826263
+   "seed": 52910602201428
   }
  },
  {
@@ -1676,9 +1468,9 @@
    }
   ],
   "damage": {
-   "kind": "fade",
+   "kind": "shadow",
    "level": "medium",
-   "seed": 160518725628605
+   "seed": 271165307860499
   }
  },
  {
@@ -1702,9 +1494,9 @@
    }
   ],
   "damage": {
-   "kind": "shadow",
+   "kind": "noise",
    "level": "heavy",
-   "seed": 676384686412
+   "seed": 139021049636754
   }
  },
  {
@@ -1728,9 +1520,9 @@
    }
   ],
   "damage": {
-   "kind": "noise",
-   "level": "light",
-   "seed": 16455248905423
+   "kind": "fold",
+   "level": "medium",
+   "seed": 220415735815395
   }
  },
  {
@@ -1754,9 +1546,217 @@
    }
   ],
   "damage": {
+   "kind": "stain",
+   "level": "heavy",
+   "seed": 192070817339690
+  }
+ },
+ {
+  "id": "generated-000850",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 850,
+  "language": "en",
+  "supplier": "Silverbirch Training Partners Ltd",
+  "drawn": "d1894bd9ce8ea2d1a3a418d3a99e8fbb021ca87cf51e8dd3365281411557a6fb",
+  "truth": {
+   "sha256": "cf35a7b8a72e15187a25cc0f82466969bac554a65d250b639c184b9ab0732248",
+   "bytes": 7927
+  },
+  "content": "cc1318aeb35c68a4c59eb9b02ca9d474d33f567b13ef7a14ebf50313241dd9d7",
+  "pages": [
+   {
+    "sha256": "21f320931fe81841c7d16137756a899d82a100f9b00e08a0d661aac6946d14fe",
+    "bytes": 110603
+   }
+  ],
+  "damage": {
+   "kind": "stamp",
+   "level": "light",
+   "seed": 71590288319783
+  }
+ },
+ {
+  "id": "generated-000987",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 987,
+  "language": "en",
+  "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+  "drawn": "a5a14cc8cade4b2751fbb4b0d8e53db2cf1156d0206a6b6443635009fb163d43",
+  "truth": {
+   "sha256": "335d632242a8fc3b2029264cbf611cbdff90ee27c38ae531325113b72ef314b4",
+   "bytes": 8260
+  },
+  "content": "4dd6df2167743a398ba9a1bbbc30a7f7d684cf9f69c582b3e5fac9ca9310a62b",
+  "pages": [
+   {
+    "sha256": "7ede896df5d914bcbc893213e64a2543c8691cd439f72c8077022f6be78dd290",
+    "bytes": 132446
+   }
+  ],
+  "damage": {
+   "kind": "blur",
+   "level": "heavy",
+   "seed": 181355887090343
+  }
+ },
+ {
+  "id": "generated-002453",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 2453,
+  "language": "en",
+  "supplier": "Silverbirch Training Partners Ltd",
+  "drawn": "13c4c53af62c58529d184e7c883543691bbe1ff318f3ed9251d72c73c4bc38e7",
+  "truth": {
+   "sha256": "721e8275fdfcea4e0a4c3764a0462eb9d2248fa98270ea4e2747da527d37a694",
+   "bytes": 7882
+  },
+  "content": "fdc10f3d1b341eb64e7a904549263166a00c5911a572fedd132d33b578b77914",
+  "pages": [
+   {
+    "sha256": "77bce5fe74ae021977c5982ed6c0240a441bcaa32fa120fafa36a2893d9e79e5",
+    "bytes": 108552
+   }
+  ],
+  "damage": {
+   "kind": "tilt",
+   "level": "light",
+   "seed": 249123738047831
+  }
+ },
+ {
+  "id": "generated-003521",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 3521,
+  "language": "en",
+  "supplier": "Silverbirch Training Partners Ltd",
+  "drawn": "53faa37319764ead471a91ab3ad82e5570f1f573988cbaf41b378094d4545786",
+  "truth": {
+   "sha256": "e8c0661c07529a6802f8054689fd3ce1467374744b1b39fc95c3a9f2011ed5ae",
+   "bytes": 7876
+  },
+  "content": "de899576af28f75bcf0098147522adbdda8b8be932bc6d8f1326bac82be49f94",
+  "pages": [
+   {
+    "sha256": "1be4f469217892283f7a2f06ababfe6e8c85510505ac93581ba32e17d15428dd",
+    "bytes": 107125
+   }
+  ],
+  "damage": {
+   "kind": "camera",
+   "level": "medium",
+   "seed": 105990720871369
+  }
+ },
+ {
+  "id": "generated-003902",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 3902,
+  "language": "en",
+  "supplier": "Silverbirch Training Partners Ltd",
+  "drawn": "5ecb906c2c8eb0ac6fa33b92bd81f985d935dfa8f41612ece7566a69228f58a8",
+  "truth": {
+   "sha256": "d6ceda1584a5930501713e1e1832ddd63a1763d57988a3c6053f95de761e9b25",
+   "bytes": 7938
+  },
+  "content": "7747971490e6907ed36779722cb6ac342720ae6254973c694e570debc8d14f5c",
+  "pages": [
+   {
+    "sha256": "2be2948064c731526102a938e4d97a878e0d667844525e062c0008ed06742ed2",
+    "bytes": 111184
+   }
+  ],
+  "damage": {
+   "kind": "fade",
+   "level": "medium",
+   "seed": 121710994189671
+  }
+ },
+ {
+  "id": "generated-004564",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 4564,
+  "language": "en",
+  "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+  "drawn": "f2b204157f3aa29c7b6f0a9eb84d5127219c41a91aca2bf20f21d0a7266b0e19",
+  "truth": {
+   "sha256": "584ecf24a6243302b6f922d605f7456d2601b7f35e4f65208178fe12b6a73e38",
+   "bytes": 8306
+  },
+  "content": "4d79bff11279ba8d55616cf793ab106465c8ba3c19c96d9d3ddcd33157292bf6",
+  "pages": [
+   {
+    "sha256": "502a815c9331ba18f93a6c5a05af1fbb772954454e6c6edb34093960e3ae011e",
+    "bytes": 131233
+   }
+  ],
+  "damage": {
+   "kind": "shadow",
+   "level": "heavy",
+   "seed": 89550273962588
+  }
+ },
+ {
+  "id": "generated-006083",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 6083,
+  "language": "en",
+  "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+  "drawn": "727b6843b7d20f653de3d0f08fc5361fcf309f0efd0879ffc87bf42bb8b5e181",
+  "truth": {
+   "sha256": "5054fc27b7dd66fde728d9336fbd6cb512ceb97547d7cc105bcd576a33667974",
+   "bytes": 7947
+  },
+  "content": "2953f4367d37404857f460f401350435c2ed534fa52a2ea688bac22e517b9146",
+  "pages": [
+   {
+    "sha256": "855eab6104c3db55402e88f194aa4e21cf6c40897011c9ca9a057ee156d70d1b",
+    "bytes": 123595
+   }
+  ],
+  "damage": {
+   "kind": "noise",
+   "level": "light",
+   "seed": 207226806754225
+  }
+ },
+ {
+  "id": "generated-006236",
+  "source": "generated",
+  "split": "test",
+  "paper": "invoice",
+  "seed": 6236,
+  "language": "en",
+  "supplier": "Silverbirch Training Partners Ltd",
+  "drawn": "41f5a4cefb94a2903baf124085c72dc6fa25eb112f4692eb57a3ed9c9bd12a19",
+  "truth": {
+   "sha256": "6adaedeb897d9770bb59d797c2d7bc49234a8e31e0ce69d7c4aef4cdd6d0af82",
+   "bytes": 7643
+  },
+  "content": "fdd51c7f8ab6eb5f153c7d549aa1b1b50a27134e05b50ee4db391859ff26dc0c",
+  "pages": [
+   {
+    "sha256": "9aa0398f02a2294edfdcc3c494414395a30f7020ebe05e9931d61f02e5bb12fe",
+    "bytes": 105470
+   }
+  ],
+  "damage": {
    "kind": "fold",
    "level": "heavy",
-   "seed": 191365350183027
+   "seed": 47503112874229
   }
  },
  {
@@ -17361,32 +17361,6 @@
   }
  },
  {
-  "id": "generated-000062",
-  "source": "generated",
-  "split": "dev",
-  "paper": "invoice",
-  "seed": 62,
-  "language": "en",
-  "supplier": "Fennhallow Garden Maintenance Ltd",
-  "drawn": "61240f468b082fc5aa2b5fdec50c8d197414ebd020935b53bd87310100d01ad5",
-  "truth": {
-   "sha256": "a9d8c94d41e894b5696df92eef8e50b5b632e6af5a71111410bdd901b6cfcb0f",
-   "bytes": 38808
-  },
-  "content": "a6a813ed4f62697674bfbab99cc5aa16fdb06380fb680b379e2dc68264b52748",
-  "pages": [
-   {
-    "sha256": "d156100cb80cdba0743ceff065055bdbde02e7aec73117c192cc1add10ce08fd",
-    "bytes": 200681
-   }
-  ],
-  "damage": {
-   "kind": "fold",
-   "level": "medium",
-   "seed": 188351567158694
-  }
- },
- {
   "id": "generated-000069",
   "source": "generated",
   "split": "dev",
@@ -17407,9 +17381,9 @@
    }
   ],
   "damage": {
-   "kind": "stain",
-   "level": "heavy",
-   "seed": 271076570717864
+   "kind": "fold",
+   "level": "medium",
+   "seed": 150497129762684
   }
  },
  {
@@ -17433,9 +17407,9 @@
    }
   ],
   "damage": {
-   "kind": "stamp",
-   "level": "light",
-   "seed": 217868102435952
+   "kind": "stain",
+   "level": "heavy",
+   "seed": 48822152124393
   }
  },
  {
@@ -17459,35 +17433,9 @@
    }
   ],
   "damage": {
-   "kind": "fade",
-   "level": "medium",
-   "seed": 117837992691204
-  }
- },
- {
-  "id": "generated-000101",
-  "source": "generated",
-  "split": "dev",
-  "paper": "invoice",
-  "seed": 101,
-  "language": "en",
-  "supplier": "Fennhallow Garden Maintenance Ltd",
-  "drawn": "bf0b31e4bcc3e17a7478560cfb7a9cf073c6892e7a10704b58ca1e06d7b5650d",
-  "truth": {
-   "sha256": "379a49172e5bae102a32c796f8a5f37097dd7c84f14b7c5a1d7e5b0831e09bcf",
-   "bytes": 17485
-  },
-  "content": "6f951c6ab483092dbdbdca3bfaa1999b3db9050bb3317427c4bcd1bac4df7177",
-  "pages": [
-   {
-    "sha256": "63420abe0a61c65eef413e065c57ec0b4faf9f44539f2ddf0a18ffc71fbd9998",
-    "bytes": 135388
-   }
-  ],
-  "damage": {
-   "kind": "shadow",
-   "level": "heavy",
-   "seed": 89607094842835
+   "kind": "stamp",
+   "level": "light",
+   "seed": 217288158907715
   }
  },
  {
@@ -17511,9 +17459,9 @@
    }
   ],
   "damage": {
-   "kind": "noise",
-   "level": "light",
-   "seed": 132348608978149
+   "kind": "fade",
+   "level": "medium",
+   "seed": 117349159351357
   }
  },
  {
@@ -17537,9 +17485,9 @@
    }
   ],
   "damage": {
-   "kind": "blur",
+   "kind": "shadow",
    "level": "heavy",
-   "seed": 184319322017260
+   "seed": 160746419856191
   }
  },
  {
@@ -17563,9 +17511,9 @@
    }
   ],
   "damage": {
-   "kind": "tilt",
+   "kind": "noise",
    "level": "light",
-   "seed": 235623088852715
+   "seed": 134378041127946
   }
  },
  {
@@ -17589,61 +17537,9 @@
    }
   ],
   "damage": {
-   "kind": "camera",
-   "level": "medium",
-   "seed": 45812132373872
-  }
- },
- {
-  "id": "generated-000126",
-  "source": "generated",
-  "split": "dev",
-  "paper": "invoice",
-  "seed": 126,
-  "language": "en",
-  "supplier": "Fennhallow Garden Maintenance Ltd",
-  "drawn": "d51344b68f406bd8ef31da3f6cb37b02ebdc0db4dd2facc8a38d3a15683a8d30",
-  "truth": {
-   "sha256": "5f5f33c4214bd606e7c09f6e76e646fa9c105d3f276ee0a28c8e33f9f2226bf3",
-   "bytes": 10401
-  },
-  "content": "f7b5782a57292c6b1432c3edd99da59f13abb7c02a422217f5169382ca12dacb",
-  "pages": [
-   {
-    "sha256": "06635a212e0c2b4e67117bd9d240dd41ba7a99607bc5ced9e185e3c07808479b",
-    "bytes": 123610
-   }
-  ],
-  "damage": {
-   "kind": "fold",
+   "kind": "blur",
    "level": "heavy",
-   "seed": 6321855526651
-  }
- },
- {
-  "id": "generated-000147",
-  "source": "generated",
-  "split": "dev",
-  "paper": "invoice",
-  "seed": 147,
-  "language": "en",
-  "supplier": "Fennhallow Garden Maintenance Ltd",
-  "drawn": "cd657300c796acec6aaca97f5044da25bb95ae94981522b66191b1fad7624bf5",
-  "truth": {
-   "sha256": "e86f916d23b53d5b5dc1d81f53f615c332caadbae93129cac8641a917a93f3fb",
-   "bytes": 23479
-  },
-  "content": "77c66f282ee8b8481418fa06f254be0c7f75327f322f49ad0bf3a4e171cba261",
-  "pages": [
-   {
-    "sha256": "1997332c42372553fa61c737e115b485a18ab9c5529aa5f882deaa8e2b2c13e3",
-    "bytes": 152120
-   }
-  ],
-  "damage": {
-   "kind": "stain",
-   "level": "light",
-   "seed": 146393230856356
+   "seed": 138676249342288
   }
  },
  {
@@ -17667,9 +17563,9 @@
    }
   ],
   "damage": {
-   "kind": "stamp",
-   "level": "medium",
-   "seed": 220678887968786
+   "kind": "tilt",
+   "level": "light",
+   "seed": 9470410617120
   }
  },
  {
@@ -17693,9 +17589,9 @@
    }
   ],
   "damage": {
-   "kind": "fade",
-   "level": "heavy",
-   "seed": 88159623303747
+   "kind": "camera",
+   "level": "medium",
+   "seed": 125055809170094
   }
  },
  {
@@ -17719,9 +17615,9 @@
    }
   ],
   "damage": {
-   "kind": "shadow",
-   "level": "light",
-   "seed": 177876499667471
+   "kind": "fold",
+   "level": "heavy",
+   "seed": 88697831320003
   }
  },
  {
@@ -17745,35 +17641,9 @@
    }
   ],
   "damage": {
-   "kind": "noise",
-   "level": "medium",
-   "seed": 230239029393768
-  }
- },
- {
-  "id": "generated-000181",
-  "source": "generated",
-  "split": "dev",
-  "paper": "invoice",
-  "seed": 181,
-  "language": "en",
-  "supplier": "Fennhallow Garden Maintenance Ltd",
-  "drawn": "492dff97cf5095f1b614fdeb74c827c6f59943d15510452eb0aa5d536f7cf017",
-  "truth": {
-   "sha256": "32dc960ccdf1a8309f09a268dd8e0e1212ade03e46d3e211d10e0b2534afc08e",
-   "bytes": 40683
-  },
-  "content": "342681288ad28a833822210064c7ed24c57ba1c194e67fd34f3210b55532df49",
-  "pages": [
-   {
-    "sha256": "8ca67808e28355615b4324e8ba597637b898808764e7ee8d52cf794821b6dee9",
-    "bytes": 204435
-   }
-  ],
-  "damage": {
-   "kind": "blur",
+   "kind": "stain",
    "level": "light",
-   "seed": 269307121169887
+   "seed": 222534328714887
   }
  },
  {
@@ -17797,35 +17667,9 @@
    }
   ],
   "damage": {
-   "kind": "tilt",
+   "kind": "stamp",
    "level": "medium",
-   "seed": 151250620991468
-  }
- },
- {
-  "id": "generated-000194",
-  "source": "generated",
-  "split": "dev",
-  "paper": "invoice",
-  "seed": 194,
-  "language": "en",
-  "supplier": "Fennhallow Garden Maintenance Ltd",
-  "drawn": "2ff1072088842776fe45cc975527510deef602fc89fc729170fb5ced78236776",
-  "truth": {
-   "sha256": "a0bc769c4807e93bc056b97ef17350e081a1bad597a3c099e8c08053d1c5ea4c",
-   "bytes": 13621
-  },
-  "content": "cec211378895441b0e75f7b5cc94d00b53c70dcdc48ef240113582671aefd45d",
-  "pages": [
-   {
-    "sha256": "acbcb82a23a4ca4223579054287913a3ff022a07a36d547f34e657ee967f4bb0",
-    "bytes": 125362
-   }
-  ],
-  "damage": {
-   "kind": "camera",
-   "level": "heavy",
-   "seed": 193599597970536
+   "seed": 196691907812872
   }
  },
  {
@@ -17849,9 +17693,9 @@
    }
   ],
   "damage": {
-   "kind": "fold",
-   "level": "light",
-   "seed": 22886359648424
+   "kind": "fade",
+   "level": "heavy",
+   "seed": 112945650882514
   }
  },
  {
@@ -17875,9 +17719,9 @@
    }
   ],
   "damage": {
-   "kind": "stain",
-   "level": "medium",
-   "seed": 57216173853067
+   "kind": "shadow",
+   "level": "light",
+   "seed": 29826288831044
   }
  },
  {
@@ -17901,61 +17745,217 @@
    }
   ],
   "damage": {
-   "kind": "stamp",
-   "level": "heavy",
-   "seed": 139720755373989
+   "kind": "noise",
+   "level": "medium",
+   "seed": 256429359119331
   }
  },
  {
-  "id": "generated-000218",
+  "id": "generated-000238",
   "source": "generated",
   "split": "dev",
   "paper": "invoice",
-  "seed": 218,
+  "seed": 238,
   "language": "en",
-  "supplier": "Kestrel Lane IT Services Ltd",
-  "drawn": "a81cf89ff7a5e1b0f757dc41ff65d4b7642ab0b4887c5ab51df3769586afbe34",
+  "supplier": "Tanbrook Joinery Ltd",
+  "drawn": "89538db17da7ab8c0a18e4f1ce6f472f76ec03e10a36fe0ddaab9f8acf8eb194",
   "truth": {
-   "sha256": "f9290c4d995f57b7652b6babcd33f5aea4501b5c5e8e3e9f53a5570e479170f3",
-   "bytes": 13926
+   "sha256": "1a6806e4271c1b73e58c44f3e8117dc8211b33f3cc3e421003ef6b95216e8193",
+   "bytes": 7601
   },
-  "content": "3e057c4f4f61fa53dd520b7cd7a4b6bdb8a5f7e5c78a506a3c65ab97cf02a354",
+  "content": "88f4ede72859f71d68bdb2ebac5c93832915de5895e1398ae8e28093aa4ce104",
   "pages": [
    {
-    "sha256": "78993e1de182064373b3ce0670180f637c2d02ea494af9596eb61dc975d39038",
-    "bytes": 144755
+    "sha256": "0374aa5025457c3904e64385ad2d23a9458b3da3cf563944f7eee17f80829b2f",
+    "bytes": 100781
+   }
+  ],
+  "damage": {
+   "kind": "blur",
+   "level": "light",
+   "seed": 210804895998982
+  }
+ },
+ {
+  "id": "generated-000897",
+  "source": "generated",
+  "split": "dev",
+  "paper": "invoice",
+  "seed": 897,
+  "language": "en",
+  "supplier": "Harrowmere Office Supplies Ltd",
+  "drawn": "c354b044fc3bd0c112cbf036aeb658d856c440c46036f0d9c1b08a89f72ef7b3",
+  "truth": {
+   "sha256": "5625cc1565423a44363ef5ef7681f2fd3d5ef757382693e74f004c366cef33f3",
+   "bytes": 12060
+  },
+  "content": "a5aad434bc2f42a60a069d256055b00f93c5c6f38595e845405b5a0bfcd1b18c",
+  "pages": [
+   {
+    "sha256": "e1ca62f905dbd917ffd3376058dcc9971b1cb6405969a3a4815962d00091e709",
+    "bytes": 139552
+   }
+  ],
+  "damage": {
+   "kind": "tilt",
+   "level": "medium",
+   "seed": 224621555320417
+  }
+ },
+ {
+  "id": "generated-000903",
+  "source": "generated",
+  "split": "dev",
+  "paper": "invoice",
+  "seed": 903,
+  "language": "en",
+  "supplier": "Harrowmere Office Supplies Ltd",
+  "drawn": "ddfb323150680aadde200068ae2b5e0d4504fdd08f06d1d7c071f1a7ea2ea671",
+  "truth": {
+   "sha256": "72ecdc2b110bb340bc2391caf5e8c81ebe56d005ec4ea305830921fc6add3158",
+   "bytes": 9952
+  },
+  "content": "04c2bae6548226136f24d267ebd0e269ce5be20cc9116a6acb61528eb974fa30",
+  "pages": [
+   {
+    "sha256": "4100e088efcea25e4da9e2c1e50f6df95fd376d08ebb71a916c0f5cf1c23844e",
+    "bytes": 134417
+   }
+  ],
+  "damage": {
+   "kind": "camera",
+   "level": "heavy",
+   "seed": 277876434247852
+  }
+ },
+ {
+  "id": "generated-001027",
+  "source": "generated",
+  "split": "dev",
+  "paper": "invoice",
+  "seed": 1027,
+  "language": "en",
+  "supplier": "Harrowmere Office Supplies Ltd",
+  "drawn": "fe35a6cb2a1b3f9540f43361bbca5b3a021dccd7c6f8cb367201ef2e6c014e78",
+  "truth": {
+   "sha256": "0635f31b2a4767419b0b09f449ca52e92451f49aba5ca4f230b0654aa851196f",
+   "bytes": 10180
+  },
+  "content": "ad32db8e3c00db9d8abdee75b975ae630241a49c88484cc97552022d6b395397",
+  "pages": [
+   {
+    "sha256": "8878402174e418430fcaa3daf7ea63fbddf46608168d257b6f05233e1d6245fb",
+    "bytes": 136141
+   }
+  ],
+  "damage": {
+   "kind": "fold",
+   "level": "light",
+   "seed": 185346937340695
+  }
+ },
+ {
+  "id": "generated-001100",
+  "source": "generated",
+  "split": "dev",
+  "paper": "invoice",
+  "seed": 1100,
+  "language": "en",
+  "supplier": "Harrowmere Office Supplies Ltd",
+  "drawn": "dcea80e8e8d871520e3b2272657643827c607d9ea3d5d7927e822d8535387e81",
+  "truth": {
+   "sha256": "22483312e3f96f69f4638df1122b6b21b6e39b19a56f9488f01f2e8ab51316e9",
+   "bytes": 8190
+  },
+  "content": "b9432952f84a80fdcf18667477b10b940a8b3db88f2d9eafb384cab0bf839b34",
+  "pages": [
+   {
+    "sha256": "a3541f76393fdcb7cfe30fe0ff15fb0cf5626f711598917b2aa9732b38ab5d60",
+    "bytes": 128347
+   }
+  ],
+  "damage": {
+   "kind": "stain",
+   "level": "medium",
+   "seed": 232754841149075
+  }
+ },
+ {
+  "id": "generated-001105",
+  "source": "generated",
+  "split": "dev",
+  "paper": "invoice",
+  "seed": 1105,
+  "language": "en",
+  "supplier": "Harrowmere Office Supplies Ltd",
+  "drawn": "dbf4aa6827ab41b778964705c92eefddab4db5f7954864aebeae23f9b96bd83c",
+  "truth": {
+   "sha256": "7fcbdea779834582437cb9eaf8f8e146ad6529dd5b30b26abea36b30ee8959f8",
+   "bytes": 7897
+  },
+  "content": "69cf75b5e2261cc84f129e6147f5e1f48cd77beb26f0b3e86c4f142276037129",
+  "pages": [
+   {
+    "sha256": "0e593432ecfb0e49ec273126dd31a45e78108ea250affbd183fdd2d557c3d252",
+    "bytes": 121405
+   }
+  ],
+  "damage": {
+   "kind": "stamp",
+   "level": "heavy",
+   "seed": 129584605521675
+  }
+ },
+ {
+  "id": "generated-001163",
+  "source": "generated",
+  "split": "dev",
+  "paper": "invoice",
+  "seed": 1163,
+  "language": "en",
+  "supplier": "Harrowmere Office Supplies Ltd",
+  "drawn": "292c1b6e5d7e2fca3995d534faf90f3c912f2f95bab68ff4c1084286309b66f9",
+  "truth": {
+   "sha256": "4826792889ce455e55adfe794119ce4aaf0169001453f97ad10d99ffb30a37d0",
+   "bytes": 7646
+  },
+  "content": "2232f5cab3cb661312f9193b49effe1f024f4c8d93269c067d7673347385e7e4",
+  "pages": [
+   {
+    "sha256": "209d67422a5a9fe3310219dfff6a0209ff17ae08781a51c9cfa119fbe3766966",
+    "bytes": 115989
    }
   ],
   "damage": {
    "kind": "fade",
    "level": "light",
-   "seed": 265647559113447
+   "seed": 89205125834742
   }
  },
  {
-  "id": "generated-000231",
+  "id": "generated-001207",
   "source": "generated",
   "split": "dev",
   "paper": "invoice",
-  "seed": 231,
+  "seed": 1207,
   "language": "en",
   "supplier": "Harrowmere Office Supplies Ltd",
-  "drawn": "0d60dbf8aaa54c6f0d3264750fd84a39b68b7647c22ccebef89bf6c703661cf6",
+  "drawn": "0e92ee15540931d64dd3c2d57aa73b201d645702a7266efc0ad45ea5efc16f91",
   "truth": {
-   "sha256": "1d53049b342e09170981d654af1640eff07cd2f2fa51e1fbf1ee43d867c77a2d",
-   "bytes": 35361
+   "sha256": "1691cf7d58c91e36b30d69eb554b3eefb5f531948d3518b45806d7e361712497",
+   "bytes": 8459
   },
-  "content": "7dcc9a9e3a612daa3174cde0e35718df3315e0dbdb5617b90549156273defdd7",
+  "content": "d6df511b8452127140695223713608e1109da22d286b3e4f30e590b470942e58",
   "pages": [
    {
-    "sha256": "19912acfdc5cf1446e04b57615daa77bec2891720d160edb8c549436df8fcb7c",
-    "bytes": 225284
+    "sha256": "22a8699c0080d3e9d06e3d11159e0b2ea9fa4b593fb6b520a4b66e577eae6e80",
+    "bytes": 131332
    }
   ],
   "damage": {
    "kind": "shadow",
    "level": "medium",
-   "seed": 250941179155059
+   "seed": 39843645998893
   }
  },
  {

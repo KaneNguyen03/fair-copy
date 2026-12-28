@@ -1,6 +1,5 @@
 import copy
 import json
-import sqlite3
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -11,7 +10,7 @@ from fair_copy_batch.damage.kinds import KINDS, LEVELS
 from fair_copy_batch.generator.generate import build, drawn_of
 from fair_copy_batch.generator.hidden import hidden_of
 from fair_copy_batch.generator.truth import fill
-from fair_copy_batch.golden import sealed, sets
+from fair_copy_batch.golden import cases, sealed, sets
 
 ROOT = Path(__file__).resolve().parents[2]
 GOLDEN = ROOT / "docs" / "golden"
@@ -19,14 +18,24 @@ ITEMS: list[dict[str, Any]] = json.loads((GOLDEN / "sets.json").read_text())
 CASES: list[dict[str, Any]] = json.loads((GOLDEN / "cases.json").read_text())
 GENERATED = [item for item in ITEMS if item["source"] == "generated"]
 CORD_SPLIT = {"test": "test", "valid": "calibration", "train": "dev"}
-CAP = {"VND": 10000, "GBP": 100, "USD": 100, "EUR": 100}
-EVERY_OUTCOME = {
-    "supplier": {"tax-id", "tax-id-other-name", "name", "one-letter", "none"},
-    "po": {"open", "missing", "closed"},
-    "amount": {"exact", "within", "outside", "cap"},
-    "lines": {"match", "short"},
-    "duplicate": {"none", "number", "seven-days", "eight-days"},
-    "bank": {"same", "one-digit"},
+DEV_CASES: list[dict[str, Any]] = json.loads((GOLDEN / "cases-dev.json").read_text())
+SPIKE_MARKED = "22ac7cd01966eab265ea35d8091b51e95b3e69a97b85a5c84cfa94abad0cb6cb"
+RULES = ("supplier", "po", "amount", "side", "lines", "duplicate", "bank", "decision")
+NEUTRAL = {
+    "supplier": "tax ID",
+    "po": "open",
+    "amount": "exact",
+    "lines": "match",
+    "duplicate": "none",
+    "bank": "same",
+}
+CHANGING = {
+    "supplier": ("none",),
+    "po": ("closed", "missing", "other supplier", "no order named", "several by total"),
+    "amount": ("cap", "one per cent", "outside"),
+    "lines": ("short", "over order"),
+    "duplicate": ("number", "seven days"),
+    "bank": ("changed",),
 }
 
 
@@ -206,140 +215,137 @@ def test_nothing_but_the_open_command_reads_the_sealed_list() -> None:
     assert readers == ["batch/src/fair_copy_batch/golden/sealed.py"]
 
 
-def by_rules(case: dict[str, Any]) -> str:
-    holds = (
-        case["supplier"] == "none"
-        or case["bank"] == "one-digit"
-        or case["duplicate"] in ("number", "seven-days")
-    )
-    reviews = (
-        case["po"] in ("missing", "closed")
-        or case["amount"] in ("outside", "cap")
-        or case["lines"] == "short"
-    )
-    return "on hold" if holds else "needs review" if reviews else "auto-accepted"
+def test_the_decision_table_of_cases_gives_every_committed_decision() -> None:
+    for case in CASES + DEV_CASES:
+        assert cases.decision(case) == (case["decision"], case["reasons"]), case["id"]
 
 
-def test_each_outcome_of_each_rule_has_ten_test_documents_and_its_decision() -> None:
-    for rule, outcomes in EVERY_OUTCOME.items():
-        counts = {
-            outcome: sum(case[rule] == outcome for case in CASES)
-            for outcome in outcomes
-        }
-        assert min(counts.values()) >= 10, (rule, counts)
-    assert [case["decision"] for case in CASES] == [by_rules(case) for case in CASES]
+def only_reason(case: dict[str, Any], rule: str) -> bool:
+    if case["supplier"] == "none":
+        return rule == "supplier"
+    neutral = {**case, rule: NEUTRAL[rule]}
+    if rule == "po" and case["po"] in cases.NO_ORDER:
+        neutral.update(amount="exact", lines="match")
+    return cases.decision(neutral)[0] != case["decision"]
 
 
-def database() -> sqlite3.Connection:
-    connection = sqlite3.connect(":memory:")
-    connection.executescript((ROOT / "db" / "seed.sql").read_text())
-    return connection
-
-
-def supplier_found(
-    db: sqlite3.Connection, facts: dict[str, Any]
-) -> tuple[str, int | None]:
-    row = db.execute(
-        "SELECT id, name FROM suppliers WHERE tax_id = ?", (facts["taxId"],)
-    ).fetchone()
-    if row:
-        return (
-            "tax-id"
-            if plain(row[1]) == plain(facts["supplier"])
-            else "tax-id-other-name"
-        ), row[0]
-    for row in db.execute("SELECT id, name FROM suppliers WHERE tax_id IS NULL"):
-        if plain(row[1]) == plain(facts["supplier"]):
-            return "name", row[0]
-        if one_edit(plain(row[1]), plain(facts["supplier"])):
-            return "one-letter", row[0]
-    return "none", None
-
-
-def amount_of(invoice: int, ordered: int, currency: str) -> str:
-    difference = abs(invoice - ordered)
-    one = ordered // 100
-    if difference == 0:
-        return "exact"
-    if difference <= min(one, CAP[currency]):
-        return "within"
-    return "cap" if difference <= one else "outside"
-
-
-def test_the_records_make_each_case_and_no_order_or_shared_order_matters() -> None:
-    db = database()
-    for case in CASES:
-        facts = case["facts"]
-        found, owner = supplier_found(db, facts)
-        assert found == case["supplier"], case["id"]
-        if facts["bankAccount"] is not None and owner is not None:
-            (bank,) = db.execute(
-                "SELECT bank_account FROM suppliers WHERE id = ?", (owner,)
-            ).fetchone()
-            assert ("same" if bank == facts["bankAccount"] else "one-digit") == case[
-                "bank"
-            ]
-        if facts["poNumber"] is not None:
-            rows = db.execute(
-                "SELECT id, supplier_id, status, total_minor FROM purchase_orders"
-                " WHERE number = ?",
-                (facts["poNumber"],),
-            ).fetchall()
-            assert len(rows) <= 1
-            mine = [row for row in rows if row[1] == owner]
-            status = "missing" if not mine else mine[0][2]
-            assert status == case["po"], case["id"]
-            if status == "open":
-                order_id, _, _, ordered = mine[0]
-                assert (
-                    amount_of(facts["total"], ordered, facts["currency"])
-                    == case["amount"]
-                )
-                received = [
-                    row[0]
-                    for row in db.execute(
-                        "SELECT received_milli FROM goods_receipts"
-                        " WHERE purchase_order_id = ? ORDER BY line",
-                        (order_id,),
-                    )
-                ]
-                invoiced = [quantity for quantity, _ in facts["lines"]]
-                short = any(r < q for r, q in zip(received, invoiced, strict=True))
-                assert ("short" if short else "match") == case["lines"]
-        earlier = (
-            db.execute(
-                "SELECT number, issue_date, total_minor FROM invoices"
-                " WHERE supplier_id = ?",
-                (owner,),
-            ).fetchall()
-            if owner is not None
-            else []
-        )
-        issued = date.fromisoformat(facts["issueDate"])
-        outcome = "none"
-        for number, day, total in earlier:
-            gap = abs((issued - date.fromisoformat(day)).days)
-            if number == facts["number"]:
-                outcome = "number"
-            elif total == facts["total"] and gap <= 7 and outcome != "number":
-                outcome = "seven-days"
-            elif total == facts["total"] and gap == 8 and outcome == "none":
-                outcome = "eight-days"
-        assert outcome == case["duplicate"], case["id"]
-    for one in CASES:
-        for other in CASES:
-            if (
-                one["id"] >= other["id"]
-                or one["facts"]["supplier"] != other["facts"]["supplier"]
-            ):
-                continue
-            a, b = one["facts"], other["facts"]
-            gap = abs(
-                (
-                    date.fromisoformat(a["issueDate"])
-                    - date.fromisoformat(b["issueDate"])
-                ).days
+def outcome_rows(chosen: list[dict[str, Any]], kept: set[str]) -> list[list[str]]:
+    rows = []
+    for rule in RULES:
+        for outcome in sorted({str(case[rule]) for case in chosen}):
+            members = [case for case in chosen if case[rule] == outcome]
+            alone = (
+                str(sum(only_reason(case, rule) for case in members))
+                if outcome in CHANGING.get(rule, ())
+                else "—"
             )
-            assert a["number"] != b["number"]
-            assert not (a["total"] == b["total"] and gap <= 7)
-            assert a["poNumber"] is None or a["poNumber"] != b["poNumber"]
+            unsealed = sum(case["id"] in kept for case in members)
+            rows.append([rule, outcome, str(len(members)), str(unsealed), alone])
+    return rows
+
+
+def test_each_changing_outcome_is_the_only_reason_on_some_papers() -> None:
+    for rule, outcomes in CHANGING.items():
+        for outcome in outcomes:
+            alone = [
+                case["id"]
+                for case in CASES
+                if case[rule] == outcome and only_reason(case, rule)
+            ]
+            assert len(alone) >= 2, (rule, outcome, alone)
+    for amount in ("within", "cap", "one per cent", "outside"):
+        sides = {case["side"] for case in CASES if case["amount"] == amount}
+        assert sides == {"over", "under"}, amount
+
+
+def test_ten_english_invoices_are_wholly_clean() -> None:
+    clean = [
+        case
+        for case in CASES
+        if case["facts"]["poNumber"] is not None
+        and (case["po"], case["amount"], case["lines"], case["duplicate"], case["bank"])
+        == ("open", "exact", "match", "none", "same")
+    ]
+    assert len(clean) >= 10
+    assert all(case["decision"] == "auto-accepted" for case in clean)
+
+
+def test_the_document_prints_every_outcome_with_and_without_the_sealed() -> None:
+    kept = {str(item["id"]) for item in sealed.unsealed(ITEMS)}
+    text = (ROOT / "docs" / "golden.md").read_text()
+    printed = [
+        cells
+        for cells in (
+            [cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in text.splitlines()
+            if line.startswith("|")
+        )
+        if cells[0] in RULES and len(cells) == 5
+    ]
+    assert printed == outcome_rows(CASES, kept)
+
+
+def test_small_invoices_and_the_changed_account_are_drawn_by_their_rule() -> None:
+    for chosen, split in ((CASES, "test"), (DEV_CASES, "dev")):
+        invoices = [
+            case for case in chosen if str(case["id"]).startswith("generated-0")
+        ]
+        changed = [
+            case
+            for case in invoices
+            if case["facts"]["supplier"] == sets.ACCOUNT_CHANGED[split]
+        ]
+        small = [
+            case
+            for case in invoices
+            if case not in changed and case["facts"]["total"] < sets.SMALL_UNDER
+        ]
+        assert len(changed) == sets.AT_MOST_CHANGED
+        assert len(small) == sets.SMALL_INVOICES
+        assert len(invoices) == sets.GENERATED[split]["invoice"]
+
+
+def test_every_split_holds_the_papers_it_was_drawn_with() -> None:
+    counts: dict[tuple[str, str, str], int] = {}
+    for item in ITEMS:
+        key = (str(item["split"]), str(item["source"]), str(item.get("paper", "")))
+        counts[key] = counts.get(key, 0) + 1
+    wanted = {
+        (split, "generated", paper): count
+        for split, papers in sets.GENERATED.items()
+        for paper, count in papers.items()
+    }
+    wanted.update(
+        {
+            (split, source, ""): count
+            for source, sizes in sets.PUBLIC.items()
+            for split, count in sizes.items()
+        }
+    )
+    wanted.update({("test", source, ""): count for source, count in sets.EMPTY.items()})
+    assert counts == wanted
+    empty = [item for item in ITEMS if item.get("state") == "empty"]
+    assert empty == sets.empty_places()
+
+
+def test_the_spike_mark_stands_on_the_labels_it_was_matched_to() -> None:
+    marked = sorted(str(item["id"]) for item in ITEMS if item.get("look") == "spike-1")
+    assert sets.sha256("\n".join(marked).encode()) == SPIKE_MARKED
+
+
+def test_no_two_papers_meet_a_rule_between_them() -> None:
+    for chosen in (CASES, DEV_CASES):
+        for one in chosen:
+            for other in chosen:
+                a, b = one["facts"], other["facts"]
+                if one["id"] >= other["id"] or a["supplier"] != b["supplier"]:
+                    continue
+                days = abs(
+                    (
+                        date.fromisoformat(a["issueDate"])
+                        - date.fromisoformat(b["issueDate"])
+                    ).days
+                )
+                assert a["number"] != b["number"], (one["id"], other["id"])
+                assert not (a["total"] == b["total"] and days <= 8)
+                assert a["poNumber"] is None or a["poNumber"] != b["poNumber"]

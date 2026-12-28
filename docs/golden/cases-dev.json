@@ -1,0 +1,4710 @@
+[
+ {
+  "id": "generated-000002",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-7560",
+   "issueDate": "2026-02-17",
+   "total": 62896,
+   "currency": "GBP",
+   "poNumber": "PO-74227",
+   "lines": [
+    [
+     3000,
+     2058
+    ],
+    [
+     1000,
+     576
+    ],
+    [
+     4000,
+     7608
+    ],
+    [
+     1000,
+     2766
+    ],
+    [
+     2000,
+     2446
+    ],
+    [
+     3000,
+     1983
+    ],
+    [
+     1000,
+     1498
+    ],
+    [
+     3000,
+     1338
+    ],
+    [
+     1000,
+     2079
+    ],
+    [
+     6000,
+     1506
+    ],
+    [
+     2000,
+     3524
+    ],
+    [
+     4000,
+     4700
+    ],
+    [
+     5000,
+     9725
+    ],
+    [
+     5000,
+     12620
+    ],
+    [
+     2000,
+     4124
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000006",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-0359",
+   "issueDate": "2026-09-10",
+   "total": 41290,
+   "currency": "GBP",
+   "poNumber": "PO612587",
+   "lines": [
+    [
+     2000,
+     34408
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000007",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/8314",
+   "issueDate": "2026-07-26",
+   "total": 13673,
+   "currency": "GBP",
+   "poNumber": "PO-14914",
+   "lines": [
+    [
+     2000,
+     11394
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000010",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "seven days",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-7487",
+   "issueDate": "2026-08-12",
+   "total": 199918,
+   "currency": "GBP",
+   "poNumber": "PO-67625",
+   "lines": [
+    [
+     1000,
+     8547
+    ],
+    [
+     3000,
+     11046
+    ],
+    [
+     1000,
+     63185
+    ],
+    [
+     1000,
+     9970
+    ],
+    [
+     4000,
+     20252
+    ],
+    [
+     1000,
+     13146
+    ],
+    [
+     1000,
+     33469
+    ],
+    [
+     1000,
+     6983
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000023",
+  "supplier": "name",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E57054",
+   "issueDate": "2026-01-13",
+   "total": 241460,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     40822
+    ],
+    [
+     1000,
+     79642
+    ],
+    [
+     1000,
+     1601
+    ],
+    [
+     1000,
+     14305
+    ],
+    [
+     4000,
+     87204
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000033",
+  "supplier": "tax ID",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-9094",
+   "issueDate": "2026-11-24",
+   "total": 402030,
+   "currency": "GBP",
+   "poNumber": "4552216382",
+   "lines": [
+    [
+     2000,
+     19244
+    ],
+    [
+     1000,
+     64453
+    ],
+    [
+     1000,
+     9477
+    ],
+    [
+     20000,
+     63720
+    ],
+    [
+     5000,
+     34195
+    ],
+    [
+     6000,
+     20400
+    ],
+    [
+     1000,
+     21603
+    ],
+    [
+     1000,
+     16421
+    ],
+    [
+     1000,
+     3153
+    ],
+    [
+     40000,
+     16360
+    ],
+    [
+     1000,
+     10497
+    ],
+    [
+     1000,
+     14770
+    ],
+    [
+     1000,
+     16901
+    ],
+    [
+     3000,
+     14433
+    ],
+    [
+     1000,
+     9398
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000036",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/1385",
+   "issueDate": "2026-01-15",
+   "total": 949535,
+   "currency": "GBP",
+   "poNumber": "PO-49562",
+   "lines": [
+    [
+     1000,
+     47945
+    ],
+    [
+     4000,
+     16744
+    ],
+    [
+     1000,
+     4505
+    ],
+    [
+     1000,
+     115678
+    ],
+    [
+     3000,
+     24033
+    ],
+    [
+     1000,
+     265074
+    ],
+    [
+     16000,
+     10448
+    ],
+    [
+     1000,
+     8189
+    ],
+    [
+     1000,
+     23042
+    ],
+    [
+     2000,
+     19842
+    ],
+    [
+     2000,
+     109284
+    ],
+    [
+     4000,
+     49828
+    ],
+    [
+     22000,
+     14564
+    ],
+    [
+     1000,
+     5167
+    ],
+    [
+     38000,
+     26068
+    ],
+    [
+     12000,
+     50868
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000037",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-5913",
+   "issueDate": "2026-11-17",
+   "total": 223916,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     14860
+    ],
+    [
+     1000,
+     3872
+    ],
+    [
+     10000,
+     19530
+    ],
+    [
+     3000,
+     23937
+    ],
+    [
+     1000,
+     28047
+    ],
+    [
+     2000,
+     28218
+    ],
+    [
+     3000,
+     38208
+    ],
+    [
+     1000,
+     4152
+    ],
+    [
+     1000,
+     10638
+    ],
+    [
+     60000,
+     19920
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000047",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/5791",
+   "issueDate": "2026-08-13",
+   "total": 887920,
+   "currency": "GBP",
+   "poNumber": "PO684885",
+   "lines": [
+    [
+     1000,
+     6505
+    ],
+    [
+     3000,
+     16416
+    ],
+    [
+     2000,
+     161654
+    ],
+    [
+     6000,
+     5838
+    ],
+    [
+     3000,
+     207087
+    ],
+    [
+     1000,
+     242322
+    ],
+    [
+     6000,
+     39630
+    ],
+    [
+     1000,
+     60981
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000052",
+  "supplier": "name",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E88491",
+   "issueDate": "2026-09-24",
+   "total": 1317210,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     43546
+    ],
+    [
+     1000,
+     40160
+    ],
+    [
+     4500,
+     37755
+    ],
+    [
+     1000,
+     3501
+    ],
+    [
+     8000,
+     79256
+    ],
+    [
+     1000,
+     57096
+    ],
+    [
+     1000,
+     55176
+    ],
+    [
+     4000,
+     283472
+    ],
+    [
+     1000,
+     63885
+    ],
+    [
+     5000,
+     70280
+    ],
+    [
+     14000,
+     4942
+    ],
+    [
+     38000,
+     173698
+    ],
+    [
+     3000,
+     12138
+    ],
+    [
+     1000,
+     18178
+    ],
+    [
+     1000,
+     41752
+    ],
+    [
+     4000,
+     112840
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000053",
+  "supplier": "tax ID",
+  "po": "closed",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-4211",
+   "issueDate": "2026-08-26",
+   "total": 367343,
+   "currency": "GBP",
+   "poNumber": "PO-17344",
+   "lines": [
+    [
+     6000,
+     12354
+    ],
+    [
+     2000,
+     9876
+    ],
+    [
+     3000,
+     16785
+    ],
+    [
+     5000,
+     24755
+    ],
+    [
+     1000,
+     13060
+    ],
+    [
+     2000,
+     7740
+    ],
+    [
+     1000,
+     20842
+    ],
+    [
+     1000,
+     43097
+    ],
+    [
+     12500,
+     31475
+    ],
+    [
+     1000,
+     16830
+    ],
+    [
+     1000,
+     26074
+    ],
+    [
+     7000,
+     18984
+    ],
+    [
+     1000,
+     12159
+    ],
+    [
+     1000,
+     13800
+    ],
+    [
+     1000,
+     4041
+    ],
+    [
+     2000,
+     10564
+    ],
+    [
+     1000,
+     9665
+    ],
+    [
+     1000,
+     14018
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000058",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "outside",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-4265",
+   "issueDate": "2026-04-20",
+   "total": 23746,
+   "currency": "GBP",
+   "poNumber": "4582588533",
+   "lines": [
+    [
+     4000,
+     19788
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000069",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-9949",
+   "issueDate": "2026-03-31",
+   "total": 39430,
+   "currency": "GBP",
+   "poNumber": "PO142667",
+   "lines": [
+    [
+     10000,
+     3520
+    ],
+    [
+     4000,
+     4604
+    ],
+    [
+     1000,
+     2298
+    ],
+    [
+     3000,
+     6303
+    ],
+    [
+     2000,
+     1742
+    ],
+    [
+     2000,
+     4464
+    ],
+    [
+     2000,
+     1510
+    ],
+    [
+     1000,
+     2043
+    ],
+    [
+     5000,
+     6665
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000073",
+  "supplier": "name",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E70850",
+   "issueDate": "2026-09-19",
+   "total": 339521,
+   "currency": "GBP",
+   "poNumber": "PO410108",
+   "lines": [
+    [
+     2000,
+     16386
+    ],
+    [
+     2000,
+     5980
+    ],
+    [
+     10000,
+     20420
+    ],
+    [
+     1000,
+     92137
+    ],
+    [
+     1000,
+     53174
+    ],
+    [
+     2500,
+     16350
+    ],
+    [
+     4000,
+     71416
+    ],
+    [
+     1000,
+     7071
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000084",
+  "supplier": "name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E24112",
+   "issueDate": "2026-09-12",
+   "total": 265114,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     21000,
+     8799
+    ],
+    [
+     4000,
+     77720
+    ],
+    [
+     3000,
+     28320
+    ],
+    [
+     1000,
+     39021
+    ],
+    [
+     1000,
+     41871
+    ],
+    [
+     1000,
+     2111
+    ],
+    [
+     1000,
+     23086
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000104",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-5281",
+   "issueDate": "2026-05-01",
+   "total": 41323,
+   "currency": "GBP",
+   "poNumber": "PO-92354",
+   "lines": [
+    [
+     2000,
+     14834
+    ],
+    [
+     2000,
+     5650
+    ],
+    [
+     6000,
+     2892
+    ],
+    [
+     10000,
+     11060
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000109",
+  "supplier": "name",
+  "po": "open",
+  "amount": "outside",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E96886",
+   "issueDate": "2026-08-28",
+   "total": 405816,
+   "currency": "GBP",
+   "poNumber": "4519366031",
+   "lines": [
+    [
+     1000,
+     35480
+    ],
+    [
+     3000,
+     56736
+    ],
+    [
+     1000,
+     60097
+    ],
+    [
+     1000,
+     37051
+    ],
+    [
+     3000,
+     16422
+    ],
+    [
+     1000,
+     86998
+    ],
+    [
+     3000,
+     15990
+    ],
+    [
+     3000,
+     29406
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000115",
+  "supplier": "name",
+  "po": "closed",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E31641",
+   "issueDate": "2026-03-04",
+   "total": 69544,
+   "currency": "GBP",
+   "poNumber": "PO-29047",
+   "lines": [
+    [
+     1000,
+     2652
+    ],
+    [
+     3000,
+     10590
+    ],
+    [
+     1000,
+     38327
+    ],
+    [
+     16000,
+     6384
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000119",
+  "supplier": "name",
+  "po": "open",
+  "amount": "cap",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E37644",
+   "issueDate": "2026-10-07",
+   "total": 48836,
+   "currency": "GBP",
+   "poNumber": "4578261710",
+   "lines": [
+    [
+     1000,
+     40697
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000162",
+  "supplier": "tax ID, other name",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-0699",
+   "issueDate": "2026-09-18",
+   "total": 54573,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     1014
+    ],
+    [
+     3000,
+     2157
+    ],
+    [
+     5000,
+     9640
+    ],
+    [
+     10000,
+     33300
+    ],
+    [
+     1000,
+     701
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000165",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-9929",
+   "issueDate": "2026-08-13",
+   "total": 35015,
+   "currency": "GBP",
+   "poNumber": "4535612223",
+   "lines": [
+    [
+     2000,
+     1692
+    ],
+    [
+     2000,
+     3418
+    ],
+    [
+     8000,
+     2448
+    ],
+    [
+     3000,
+     8040
+    ],
+    [
+     5000,
+     9360
+    ],
+    [
+     2000,
+     1510
+    ],
+    [
+     1000,
+     3253
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000172",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/7355",
+   "issueDate": "2026-04-24",
+   "total": 1209089,
+   "currency": "GBP",
+   "poNumber": "4556505519",
+   "lines": [
+    [
+     1000,
+     55705
+    ],
+    [
+     2000,
+     147986
+    ],
+    [
+     3000,
+     12660
+    ],
+    [
+     6000,
+     28224
+    ],
+    [
+     21000,
+     22512
+    ],
+    [
+     9000,
+     6030
+    ],
+    [
+     4000,
+     49168
+    ],
+    [
+     8000,
+     73944
+    ],
+    [
+     1000,
+     305486
+    ],
+    [
+     2000,
+     106276
+    ],
+    [
+     1000,
+     89244
+    ],
+    [
+     1000,
+     19424
+    ],
+    [
+     2000,
+     25726
+    ],
+    [
+     4000,
+     41164
+    ],
+    [
+     1000,
+     4561
+    ],
+    [
+     4000,
+     19464
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000176",
+  "supplier": "tax ID, other name",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-9083",
+   "issueDate": "2026-04-29",
+   "total": 100823,
+   "currency": "GBP",
+   "poNumber": "PO446760",
+   "lines": [
+    [
+     6000,
+     1572
+    ],
+    [
+     6000,
+     12108
+    ],
+    [
+     10000,
+     2880
+    ],
+    [
+     1000,
+     2723
+    ],
+    [
+     2000,
+     3942
+    ],
+    [
+     1000,
+     942
+    ],
+    [
+     5000,
+     14610
+    ],
+    [
+     4000,
+     6024
+    ],
+    [
+     3000,
+     25770
+    ],
+    [
+     5000,
+     2765
+    ],
+    [
+     8000,
+     6376
+    ],
+    [
+     1000,
+     1625
+    ],
+    [
+     2000,
+     2700
+    ],
+    [
+     1000,
+     2219
+    ],
+    [
+     1000,
+     2185
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000184",
+  "supplier": "name",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E80662",
+   "issueDate": "2026-05-08",
+   "total": 101638,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     33284
+    ],
+    [
+     1000,
+     3772
+    ],
+    [
+     2000,
+     37534
+    ],
+    [
+     2000,
+     10108
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000200",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "outside",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-2133",
+   "issueDate": "2026-01-20",
+   "total": 73079,
+   "currency": "GBP",
+   "poNumber": "4565990625",
+   "lines": [
+    [
+     2000,
+     3288
+    ],
+    [
+     2000,
+     5528
+    ],
+    [
+     6000,
+     19410
+    ],
+    [
+     8000,
+     6232
+    ],
+    [
+     6000,
+     8136
+    ],
+    [
+     4000,
+     4084
+    ],
+    [
+     2000,
+     2704
+    ],
+    [
+     2000,
+     3504
+    ],
+    [
+     6000,
+     8694
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000206",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-2788",
+   "issueDate": "2026-06-10",
+   "total": 107218,
+   "currency": "GBP",
+   "poNumber": "PO-25489",
+   "lines": [
+    [
+     2000,
+     4038
+    ],
+    [
+     1000,
+     1350
+    ],
+    [
+     5000,
+     2430
+    ],
+    [
+     6000,
+     2802
+    ],
+    [
+     3000,
+     4368
+    ],
+    [
+     6000,
+     9720
+    ],
+    [
+     4000,
+     32000
+    ],
+    [
+     1000,
+     1826
+    ],
+    [
+     4000,
+     5288
+    ],
+    [
+     6000,
+     5970
+    ],
+    [
+     5000,
+     8060
+    ],
+    [
+     2000,
+     262
+    ],
+    [
+     2000,
+     3664
+    ],
+    [
+     1000,
+     3281
+    ],
+    [
+     6000,
+     4836
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000217",
+  "supplier": "name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E54752",
+   "issueDate": "2026-04-09",
+   "total": 407825,
+   "currency": "GBP",
+   "poNumber": "4518345960",
+   "lines": [
+    [
+     1000,
+     21588
+    ],
+    [
+     23000,
+     4393
+    ],
+    [
+     1000,
+     3795
+    ],
+    [
+     3000,
+     48180
+    ],
+    [
+     1000,
+     39480
+    ],
+    [
+     1000,
+     57350
+    ],
+    [
+     1000,
+     3851
+    ],
+    [
+     10000,
+     51360
+    ],
+    [
+     1000,
+     49638
+    ],
+    [
+     3000,
+     21021
+    ],
+    [
+     8000,
+     76960
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000238",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/0694",
+   "issueDate": "2026-08-15",
+   "total": 5504,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     4587
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000897",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-7070",
+   "issueDate": "2026-05-26",
+   "total": 9862,
+   "currency": "GBP",
+   "poNumber": "4509250181",
+   "lines": [
+    [
+     3000,
+     855
+    ],
+    [
+     3000,
+     4893
+    ],
+    [
+     5000,
+     2470
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000903",
+  "supplier": "tax ID, other name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-6000",
+   "issueDate": "2026-06-02",
+   "total": 2949,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     2066
+    ],
+    [
+     4000,
+     736
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-001027",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-9473",
+   "issueDate": "2026-02-16",
+   "total": 4791,
+   "currency": "GBP",
+   "poNumber": "PO480714",
+   "lines": [
+    [
+     1000,
+     1061
+    ],
+    [
+     2000,
+     3108
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-001100",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-9197",
+   "issueDate": "2026-09-25",
+   "total": 2258,
+   "currency": "GBP",
+   "poNumber": "4505611037",
+   "lines": [
+    [
+     1000,
+     2509
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-001105",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-7090",
+   "issueDate": "2026-05-26",
+   "total": 5237,
+   "currency": "GBP",
+   "poNumber": "4524181544",
+   "lines": [
+    [
+     2000,
+     4364
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-001163",
+  "supplier": "tax ID, other name",
+  "po": "found by total",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-6093",
+   "issueDate": "2026-08-17",
+   "total": 1022,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     852
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-001207",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-9522",
+   "issueDate": "2026-06-03",
+   "total": 8351,
+   "currency": "GBP",
+   "poNumber": "PO-14578",
+   "lines": [
+    [
+     3000,
+     7959
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000005",
+  "supplier": "name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E34177",
+   "issueDate": "2026-12-02",
+   "total": 1328777,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     12608
+    ],
+    [
+     1000,
+     8996
+    ],
+    [
+     4000,
+     71388
+    ],
+    [
+     3000,
+     27540
+    ],
+    [
+     3000,
+     227880
+    ],
+    [
+     1500,
+     9456
+    ],
+    [
+     9000,
+     17955
+    ],
+    [
+     1000,
+     41415
+    ],
+    [
+     6000,
+     22032
+    ],
+    [
+     1000,
+     57319
+    ],
+    [
+     1000,
+     4302
+    ],
+    [
+     38000,
+     7638
+    ],
+    [
+     1000,
+     6304
+    ],
+    [
+     2500,
+     22490
+    ],
+    [
+     1000,
+     1600
+    ],
+    [
+     6000,
+     71202
+    ],
+    [
+     6000,
+     60252
+    ],
+    [
+     4000,
+     79140
+    ],
+    [
+     37000,
+     134088
+    ],
+    [
+     1000,
+     6304
+    ],
+    [
+     2500,
+     22490
+    ],
+    [
+     2000,
+     66552
+    ],
+    [
+     2000,
+     24270
+    ],
+    [
+     1000,
+     66364
+    ],
+    [
+     1000,
+     37729
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000017",
+  "supplier": "tax ID, other name",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-6638",
+   "issueDate": "2026-03-05",
+   "total": 190054,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     6000,
+     12408
+    ],
+    [
+     2000,
+     5452
+    ],
+    [
+     6000,
+     3384
+    ],
+    [
+     5000,
+     8425
+    ],
+    [
+     6000,
+     13194
+    ],
+    [
+     1000,
+     1685
+    ],
+    [
+     3000,
+     765
+    ],
+    [
+     1000,
+     2199
+    ],
+    [
+     4000,
+     5232
+    ],
+    [
+     3000,
+     2031
+    ],
+    [
+     4000,
+     9848
+    ],
+    [
+     2000,
+     1128
+    ],
+    [
+     5000,
+     10340
+    ],
+    [
+     2000,
+     4924
+    ],
+    [
+     4000,
+     3892
+    ],
+    [
+     10000,
+     7940
+    ],
+    [
+     1000,
+     2726
+    ],
+    [
+     2000,
+     1588
+    ],
+    [
+     2000,
+     4136
+    ],
+    [
+     10000,
+     3870
+    ],
+    [
+     5000,
+     6540
+    ],
+    [
+     3000,
+     8178
+    ],
+    [
+     2000,
+     1946
+    ],
+    [
+     6000,
+     12408
+    ],
+    [
+     5000,
+     3970
+    ],
+    [
+     3000,
+     5724
+    ],
+    [
+     3000,
+     6597
+    ],
+    [
+     6000,
+     7848
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000021",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-6095",
+   "issueDate": "2026-03-02",
+   "total": 740243,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     9073
+    ],
+    [
+     3000,
+     24027
+    ],
+    [
+     1000,
+     20227
+    ],
+    [
+     1000,
+     9082
+    ],
+    [
+     1000,
+     4292
+    ],
+    [
+     60000,
+     23280
+    ],
+    [
+     1000,
+     15788
+    ],
+    [
+     1000,
+     5982
+    ],
+    [
+     1000,
+     16448
+    ],
+    [
+     12000,
+     30528
+    ],
+    [
+     2000,
+     13154
+    ],
+    [
+     5500,
+     18403
+    ],
+    [
+     1000,
+     3745
+    ],
+    [
+     1000,
+     5110
+    ],
+    [
+     1000,
+     9073
+    ],
+    [
+     1000,
+     4292
+    ],
+    [
+     1000,
+     15788
+    ],
+    [
+     1000,
+     5982
+    ],
+    [
+     1000,
+     19123
+    ],
+    [
+     2000,
+     14420
+    ],
+    [
+     1000,
+     16448
+    ],
+    [
+     1000,
+     8774
+    ],
+    [
+     9000,
+     30114
+    ],
+    [
+     1000,
+     4292
+    ],
+    [
+     1000,
+     15788
+    ],
+    [
+     1000,
+     5982
+    ],
+    [
+     1000,
+     16448
+    ],
+    [
+     1000,
+     10925
+    ],
+    [
+     12000,
+     31920
+    ],
+    [
+     4500,
+     15057
+    ],
+    [
+     1000,
+     3745
+    ],
+    [
+     1000,
+     5110
+    ],
+    [
+     1000,
+     9073
+    ],
+    [
+     1000,
+     4292
+    ],
+    [
+     1000,
+     15886
+    ],
+    [
+     1000,
+     15788
+    ],
+    [
+     1000,
+     16448
+    ],
+    [
+     1000,
+     56121
+    ],
+    [
+     6000,
+     20076
+    ],
+    [
+     1000,
+     3745
+    ],
+    [
+     1000,
+     5110
+    ],
+    [
+     1000,
+     37910
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000022",
+  "supplier": "tax ID",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "seven days",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "purchase order",
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-8445",
+   "issueDate": "2026-02-05",
+   "total": 667846,
+   "currency": "GBP",
+   "poNumber": "4596095477",
+   "lines": [
+    [
+     1000,
+     13033
+    ],
+    [
+     1000,
+     8850
+    ],
+    [
+     1000,
+     7995
+    ],
+    [
+     1000,
+     4798
+    ],
+    [
+     4000,
+     11192
+    ],
+    [
+     1000,
+     4228
+    ],
+    [
+     1000,
+     26408
+    ],
+    [
+     1000,
+     4570
+    ],
+    [
+     1000,
+     13033
+    ],
+    [
+     1000,
+     7995
+    ],
+    [
+     1000,
+     16099
+    ],
+    [
+     1000,
+     17763
+    ],
+    [
+     1000,
+     4798
+    ],
+    [
+     6000,
+     16626
+    ],
+    [
+     1000,
+     15161
+    ],
+    [
+     6500,
+     18187
+    ],
+    [
+     1000,
+     4228
+    ],
+    [
+     1000,
+     12796
+    ],
+    [
+     3000,
+     25206
+    ],
+    [
+     1000,
+     4570
+    ],
+    [
+     9000,
+     29574
+    ],
+    [
+     1000,
+     3696
+    ],
+    [
+     2000,
+     14132
+    ],
+    [
+     1000,
+     7995
+    ],
+    [
+     1000,
+     4798
+    ],
+    [
+     4000,
+     11192
+    ],
+    [
+     1000,
+     4228
+    ],
+    [
+     1000,
+     3696
+    ],
+    [
+     20000,
+     6440
+    ],
+    [
+     1000,
+     13033
+    ],
+    [
+     1000,
+     22298
+    ],
+    [
+     1000,
+     7995
+    ],
+    [
+     1000,
+     17763
+    ],
+    [
+     1000,
+     4798
+    ],
+    [
+     8500,
+     23783
+    ],
+    [
+     1000,
+     4228
+    ],
+    [
+     2000,
+     21886
+    ],
+    [
+     4000,
+     33580
+    ],
+    [
+     1000,
+     3696
+    ],
+    [
+     1000,
+     13033
+    ],
+    [
+     1000,
+     7995
+    ],
+    [
+     1000,
+     17763
+    ],
+    [
+     1000,
+     4798
+    ],
+    [
+     1000,
+     36602
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000023",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/8321",
+   "issueDate": "2026-03-02",
+   "total": 1357532,
+   "currency": "GBP",
+   "poNumber": "4542601640",
+   "lines": [
+    [
+     5500,
+     20790
+    ],
+    [
+     3000,
+     18846
+    ],
+    [
+     1000,
+     45254
+    ],
+    [
+     7000,
+     3136
+    ],
+    [
+     2000,
+     21454
+    ],
+    [
+     1000,
+     266733
+    ],
+    [
+     6000,
+     3918
+    ],
+    [
+     1000,
+     6107
+    ],
+    [
+     8000,
+     53480
+    ],
+    [
+     8500,
+     32130
+    ],
+    [
+     1000,
+     109101
+    ],
+    [
+     6500,
+     24570
+    ],
+    [
+     2000,
+     105454
+    ],
+    [
+     7500,
+     28350
+    ],
+    [
+     4500,
+     17010
+    ],
+    [
+     1000,
+     6107
+    ],
+    [
+     6500,
+     24570
+    ],
+    [
+     4000,
+     38932
+    ],
+    [
+     19000,
+     15276
+    ],
+    [
+     2000,
+     45412
+    ],
+    [
+     4000,
+     15120
+    ],
+    [
+     4000,
+     30720
+    ],
+    [
+     4500,
+     17010
+    ],
+    [
+     1000,
+     6107
+    ],
+    [
+     6500,
+     24570
+    ],
+    [
+     2500,
+     9450
+    ],
+    [
+     3000,
+     11340
+    ],
+    [
+     2500,
+     9450
+    ],
+    [
+     4000,
+     15120
+    ],
+    [
+     7000,
+     50225
+    ],
+    [
+     1000,
+     6107
+    ],
+    [
+     3500,
+     13230
+    ],
+    [
+     1000,
+     51957
+    ],
+    [
+     1000,
+     13248
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000024",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-3103",
+   "issueDate": "2026-02-05",
+   "total": 401203,
+   "currency": "GBP",
+   "poNumber": "4562169093",
+   "lines": [
+    [
+     3000,
+     588
+    ],
+    [
+     6000,
+     13224
+    ],
+    [
+     3000,
+     4443
+    ],
+    [
+     4000,
+     2652
+    ],
+    [
+     6000,
+     13620
+    ],
+    [
+     6000,
+     11664
+    ],
+    [
+     4000,
+     7776
+    ],
+    [
+     3000,
+     4500
+    ],
+    [
+     1000,
+     687
+    ],
+    [
+     8000,
+     2376
+    ],
+    [
+     1000,
+     752
+    ],
+    [
+     1000,
+     663
+    ],
+    [
+     3000,
+     6591
+    ],
+    [
+     1000,
+     2204
+    ],
+    [
+     10000,
+     30100
+    ],
+    [
+     6000,
+     3450
+    ],
+    [
+     3000,
+     2061
+    ],
+    [
+     4000,
+     2652
+    ],
+    [
+     1000,
+     297
+    ],
+    [
+     6000,
+     11664
+    ],
+    [
+     6000,
+     9000
+    ],
+    [
+     4000,
+     37576
+    ],
+    [
+     6000,
+     9000
+    ],
+    [
+     2000,
+     1504
+    ],
+    [
+     3000,
+     28182
+    ],
+    [
+     5000,
+     2875
+    ],
+    [
+     2000,
+     3888
+    ],
+    [
+     4000,
+     2652
+    ],
+    [
+     3000,
+     6591
+    ],
+    [
+     5000,
+     980
+    ],
+    [
+     1000,
+     2204
+    ],
+    [
+     4000,
+     2300
+    ],
+    [
+     3000,
+     2256
+    ],
+    [
+     3000,
+     9030
+    ],
+    [
+     2000,
+     392
+    ],
+    [
+     6000,
+     11664
+    ],
+    [
+     3000,
+     2256
+    ],
+    [
+     4000,
+     9080
+    ],
+    [
+     2000,
+     3888
+    ],
+    [
+     1000,
+     1500
+    ],
+    [
+     3000,
+     2256
+    ],
+    [
+     3000,
+     1725
+    ],
+    [
+     4000,
+     1188
+    ],
+    [
+     2000,
+     3888
+    ],
+    [
+     4000,
+     37576
+    ],
+    [
+     1000,
+     297
+    ],
+    [
+     3000,
+     1989
+    ],
+    [
+     2000,
+     4394
+    ],
+    [
+     4000,
+     7776
+    ],
+    [
+     1000,
+     3010
+    ],
+    [
+     3000,
+     2061
+    ],
+    [
+     2000,
+     4394
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000038",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Tanbrook Joinery Ltd",
+   "taxId": "778371386",
+   "bankAccount": "GB90EXMP45856501274162",
+   "number": "SI/26/5756",
+   "issueDate": "2026-07-05",
+   "total": 1339226,
+   "currency": "GBP",
+   "poNumber": "PO169692",
+   "lines": [
+    [
+     4000,
+     14736
+    ],
+    [
+     7000,
+     25788
+    ],
+    [
+     3000,
+     22953
+    ],
+    [
+     1000,
+     114459
+    ],
+    [
+     2000,
+     104148
+    ],
+    [
+     6000,
+     22104
+    ],
+    [
+     34000,
+     16830
+    ],
+    [
+     6000,
+     22104
+    ],
+    [
+     1000,
+     88802
+    ],
+    [
+     7000,
+     25788
+    ],
+    [
+     1000,
+     302508
+    ],
+    [
+     3000,
+     11052
+    ],
+    [
+     8000,
+     29472
+    ],
+    [
+     8500,
+     31314
+    ],
+    [
+     2000,
+     23858
+    ],
+    [
+     4000,
+     14736
+    ],
+    [
+     8500,
+     31314
+    ],
+    [
+     3000,
+     16125
+    ],
+    [
+     7500,
+     27630
+    ],
+    [
+     28000,
+     13720
+    ],
+    [
+     7000,
+     25788
+    ],
+    [
+     2000,
+     21894
+    ],
+    [
+     23000,
+     19803
+    ],
+    [
+     6500,
+     23946
+    ],
+    [
+     8500,
+     31314
+    ],
+    [
+     3000,
+     7485
+    ],
+    [
+     6500,
+     23946
+    ],
+    [
+     1000,
+     19591
+    ],
+    [
+     2000,
+     11430
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000039",
+  "supplier": "name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Kestrel Lane IT Services Ltd",
+   "taxId": "400919478",
+   "bankAccount": "GB69EXMP44481201266243",
+   "number": "E96129",
+   "issueDate": "2026-08-02",
+   "total": 1390044,
+   "currency": "GBP",
+   "poNumber": "4588362954",
+   "lines": [
+    [
+     26000,
+     104546
+    ],
+    [
+     1000,
+     28716
+    ],
+    [
+     4000,
+     20496
+    ],
+    [
+     1000,
+     58984
+    ],
+    [
+     12000,
+     89580
+    ],
+    [
+     14000,
+     24864
+    ],
+    [
+     21000,
+     7035
+    ],
+    [
+     3000,
+     25989
+    ],
+    [
+     1000,
+     36845
+    ],
+    [
+     3000,
+     20340
+    ],
+    [
+     1000,
+     3815
+    ],
+    [
+     2500,
+     25560
+    ],
+    [
+     6000,
+     95910
+    ],
+    [
+     2500,
+     12810
+    ],
+    [
+     8000,
+     38728
+    ],
+    [
+     1000,
+     63318
+    ],
+    [
+     1000,
+     2713
+    ],
+    [
+     3500,
+     35784
+    ],
+    [
+     1500,
+     7686
+    ],
+    [
+     5000,
+     105485
+    ],
+    [
+     2000,
+     131280
+    ],
+    [
+     8000,
+     81792
+    ],
+    [
+     1000,
+     53285
+    ],
+    [
+     3000,
+     62313
+    ],
+    [
+     4000,
+     20496
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000050",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Harrowmere Office Supplies Ltd",
+   "taxId": "502636866",
+   "bankAccount": "GB63EXMP40000001234567",
+   "number": "INV-2026-7424",
+   "issueDate": "2026-05-02",
+   "total": 286763,
+   "currency": "GBP",
+   "poNumber": "4561560614",
+   "lines": [
+    [
+     3000,
+     5922
+    ],
+    [
+     1000,
+     609
+    ],
+    [
+     3000,
+     9234
+    ],
+    [
+     5000,
+     9870
+    ],
+    [
+     3000,
+     4524
+    ],
+    [
+     6000,
+     1758
+    ],
+    [
+     3000,
+     5226
+    ],
+    [
+     4000,
+     7496
+    ],
+    [
+     5000,
+     8710
+    ],
+    [
+     6000,
+     18468
+    ],
+    [
+     2000,
+     21672
+    ],
+    [
+     2000,
+     6156
+    ],
+    [
+     6000,
+     9084
+    ],
+    [
+     4000,
+     4936
+    ],
+    [
+     3000,
+     5922
+    ],
+    [
+     5000,
+     3660
+    ],
+    [
+     4000,
+     6056
+    ],
+    [
+     4000,
+     12312
+    ],
+    [
+     6000,
+     10452
+    ],
+    [
+     2000,
+     1760
+    ],
+    [
+     1000,
+     3078
+    ],
+    [
+     3000,
+     32508
+    ],
+    [
+     5000,
+     8710
+    ],
+    [
+     3000,
+     3702
+    ],
+    [
+     2000,
+     21672
+    ],
+    [
+     1000,
+     1742
+    ],
+    [
+     4000,
+     4936
+    ],
+    [
+     3000,
+     414
+    ],
+    [
+     2000,
+     3856
+    ],
+    [
+     3000,
+     4524
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000063",
+  "supplier": "tax ID",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Fennhallow Garden Maintenance Ltd",
+   "taxId": "571315555",
+   "bankAccount": "GB88EXMP49337701305838",
+   "number": "INV-2026-2015",
+   "issueDate": "2026-05-01",
+   "total": 500416,
+   "currency": "GBP",
+   "poNumber": "PO-86308",
+   "lines": [
+    [
+     6000,
+     15360
+    ],
+    [
+     4000,
+     36916
+    ],
+    [
+     1000,
+     10371
+    ],
+    [
+     1000,
+     15307
+    ],
+    [
+     2000,
+     11868
+    ],
+    [
+     1000,
+     7298
+    ],
+    [
+     1000,
+     5856
+    ],
+    [
+     1000,
+     6708
+    ],
+    [
+     6000,
+     15360
+    ],
+    [
+     1000,
+     10371
+    ],
+    [
+     1000,
+     6708
+    ],
+    [
+     1000,
+     4476
+    ],
+    [
+     1000,
+     2767
+    ],
+    [
+     6000,
+     15360
+    ],
+    [
+     30000,
+     14670
+    ],
+    [
+     1000,
+     7298
+    ],
+    [
+     1000,
+     45099
+    ],
+    [
+     6000,
+     61794
+    ],
+    [
+     1000,
+     4476
+    ],
+    [
+     1000,
+     2767
+    ],
+    [
+     1000,
+     10371
+    ],
+    [
+     1000,
+     16578
+    ],
+    [
+     1000,
+     7298
+    ],
+    [
+     1000,
+     5856
+    ],
+    [
+     8000,
+     23104
+    ],
+    [
+     1000,
+     6708
+    ],
+    [
+     1000,
+     4476
+    ],
+    [
+     1000,
+     18574
+    ],
+    [
+     1000,
+     23218
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000005",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00016508",
+   "issueDate": "2026-03-01",
+   "total": 49918723,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     133000,
+     3458000
+    ],
+    [
+     34000,
+     1621290
+    ],
+    [
+     1250000,
+     21412500
+    ],
+    [
+     50500,
+     3358250
+    ],
+    [
+     2000,
+     11961000
+    ],
+    [
+     14000,
+     4410000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000013",
+  "supplier": "one letter",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00011503",
+   "issueDate": "2026-06-23",
+   "total": 5647320,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     21000,
+     5229000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000014",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00005845",
+   "issueDate": "2026-05-12",
+   "total": 82696129,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1600000,
+     38400000
+    ],
+    [
+     7000,
+     2245831
+    ],
+    [
+     3000,
+     15183000
+    ],
+    [
+     1000,
+     11207000
+    ],
+    [
+     2000,
+     3266000
+    ],
+    [
+     18500,
+     767750
+    ],
+    [
+     228500,
+     5500909
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000023",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00027273",
+   "issueDate": "2026-08-10",
+   "total": 44488235,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     35000,
+     1620360
+    ],
+    [
+     6000,
+     3312000
+    ],
+    [
+     98500,
+     5122000
+    ],
+    [
+     15000,
+     4050000
+    ],
+    [
+     450000,
+     9166500
+    ],
+    [
+     25000,
+     7256950
+    ],
+    [
+     355500,
+     10665000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000025",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "other supplier",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00020965",
+   "issueDate": "2026-03-29",
+   "total": 70245360,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1450000,
+     52200000
+    ],
+    [
+     1000,
+     1622000
+    ],
+    [
+     1700000,
+     11220000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000026",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00014186",
+   "issueDate": "2026-11-08",
+   "total": 24115860,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     2179500
+    ],
+    [
+     650000,
+     20150000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000027",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00017370",
+   "issueDate": "2026-06-13",
+   "total": 799740,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     500000,
+     740500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000031",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00028884",
+   "issueDate": "2026-11-09",
+   "total": 107482017,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     55000,
+     3575000
+    ],
+    [
+     700000,
+     10850000
+    ],
+    [
+     450000,
+     18000000
+    ],
+    [
+     1350000,
+     18022500
+    ],
+    [
+     24000,
+     4152000
+    ],
+    [
+     6000,
+     1914000
+    ],
+    [
+     1000,
+     2089500
+    ],
+    [
+     11000,
+     32281942
+    ],
+    [
+     400000,
+     8600000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000033",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00000994",
+   "issueDate": "2026-06-11",
+   "total": 6162700,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     65000,
+     3965000
+    ],
+    [
+     1000,
+     1741204
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000034",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00006103",
+   "issueDate": "2026-02-01",
+   "total": 99743409,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     4000,
+     10640000
+    ],
+    [
+     1000,
+     2199500
+    ],
+    [
+     1650000,
+     28264500
+    ],
+    [
+     72500,
+     5075000
+    ],
+    [
+     18000,
+     6840000
+    ],
+    [
+     1000,
+     9859500
+    ],
+    [
+     84000,
+     2100000
+    ],
+    [
+     12000,
+     2611116
+    ],
+    [
+     33000,
+     1419000
+    ],
+    [
+     3700000,
+     15170000
+    ],
+    [
+     21000,
+     8176392
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000039",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00008780",
+   "issueDate": "2026-08-03",
+   "total": 18019800,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     470000,
+     16685000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000044",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00002253",
+   "issueDate": "2026-07-02",
+   "total": 4484160,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     24000,
+     4152000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000045",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00003293",
+   "issueDate": "2026-03-08",
+   "total": 48125719,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     100500,
+     2000654
+    ],
+    [
+     490000,
+     19055610
+    ],
+    [
+     250000,
+     4875000
+    ],
+    [
+     1000,
+     11021296
+    ],
+    [
+     11000,
+     2799500
+    ],
+    [
+     13000,
+     4808791
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000046",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00005674",
+   "issueDate": "2026-06-07",
+   "total": 199712543,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     100000,
+     6050000
+    ],
+    [
+     1950000,
+     74100000
+    ],
+    [
+     1150000,
+     28750000
+    ],
+    [
+     4600000,
+     8050000
+    ],
+    [
+     220000,
+     6111160
+    ],
+    [
+     1000,
+     1851389
+    ],
+    [
+     12000,
+     20172228
+    ],
+    [
+     1100000,
+     15785000
+    ],
+    [
+     24000,
+     5952000
+    ],
+    [
+     1900000,
+     13370300
+    ],
+    [
+     14000,
+     4641000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000049",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00014150",
+   "issueDate": "2026-12-10",
+   "total": 17958150,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     5648000
+    ],
+    [
+     150500,
+     3461500
+    ],
+    [
+     500000,
+     2199000
+    ],
+    [
+     12000,
+     3024000
+    ],
+    [
+     17500,
+     691250
+    ],
+    [
+     1000,
+     1604167
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000051",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00005834",
+   "issueDate": "2026-07-06",
+   "total": 24850800,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     475000,
+     18050000
+    ],
+    [
+     3200000,
+     4960000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000054",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "eight days",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00024259",
+   "issueDate": "2026-11-25",
+   "total": 119427391,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     825000,
+     24750000
+    ],
+    [
+     225000,
+     7395750
+    ],
+    [
+     8000,
+     15414816
+    ],
+    [
+     150000,
+     3225000
+    ],
+    [
+     600000,
+     1200000
+    ],
+    [
+     750000,
+     24750000
+    ],
+    [
+     500000,
+     5787000
+    ],
+    [
+     1200000,
+     17220000
+    ],
+    [
+     1000,
+     2466500
+    ],
+    [
+     800000,
+     5960000
+    ],
+    [
+     8000,
+     2368000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000057",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00016771",
+   "issueDate": "2026-06-04",
+   "total": 44540075,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     25000,
+     3787500
+    ],
+    [
+     675000,
+     21937500
+    ],
+    [
+     100000,
+     5000000
+    ],
+    [
+     170000,
+     5115810
+    ],
+    [
+     3600000,
+     5400000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000058",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00005532",
+   "issueDate": "2026-11-03",
+   "total": 172153845,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000000,
+     1574000
+    ],
+    [
+     1950000,
+     61387950
+    ],
+    [
+     2200000,
+     12324400
+    ],
+    [
+     185000,
+     9805000
+    ],
+    [
+     20000,
+     3290000
+    ],
+    [
+     650000,
+     9930700
+    ],
+    [
+     115000,
+     3300960
+    ],
+    [
+     1850000,
+     20997500
+    ],
+    [
+     19000,
+     5786355
+    ],
+    [
+     500000,
+     10750000
+    ],
+    [
+     10000,
+     18157410
+    ],
+    [
+     1000,
+     1990278
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000059",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00011445",
+   "issueDate": "2026-09-09",
+   "total": 1649989,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     33000,
+     1527768
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000060",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00010844",
+   "issueDate": "2026-02-12",
+   "total": 73399038,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     600000,
+     12600000
+    ],
+    [
+     44500,
+     2225000
+    ],
+    [
+     1000,
+     10946000
+    ],
+    [
+     350000,
+     8050000
+    ],
+    [
+     260500,
+     5861250
+    ],
+    [
+     5000,
+     3157405
+    ],
+    [
+     11500,
+     580750
+    ],
+    [
+     5000,
+     930555
+    ],
+    [
+     21000,
+     6300000
+    ],
+    [
+     2000,
+     436112
+    ],
+    [
+     450000,
+     16875000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000063",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp",
+   "taxId": "0167220193",
+   "bankAccount": null,
+   "number": "00021661",
+   "issueDate": "2026-12-05",
+   "total": 46563120,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     15000,
+     607500
+    ],
+    [
+     207500,
+     6225000
+    ],
+    [
+     19000,
+     12977000
+    ],
+    [
+     1000,
+     12925500
+    ],
+    [
+     1700000,
+     9945000
+    ],
+    [
+     2000,
+     434000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000068",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00024218",
+   "issueDate": "2026-01-12",
+   "total": 88858631,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     110000,
+     5856510
+    ],
+    [
+     2500000,
+     17875000
+    ],
+    [
+     1350000,
+     24975000
+    ],
+    [
+     12000,
+     33570000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000075",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00011596",
+   "issueDate": "2026-02-13",
+   "total": 24897024,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     90000,
+     5760000
+    ],
+    [
+     200000,
+     4200000
+    ],
+    [
+     1400000,
+     13092800
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000076",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn",
+   "taxId": "0176304499",
+   "bankAccount": null,
+   "number": "00004174",
+   "issueDate": "2026-03-26",
+   "total": 15444000,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1300000,
+     14300000
+    ]
+   ]
+  }
+ }
+]

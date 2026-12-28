@@ -6,7 +6,10 @@ from numpy.typing import NDArray
 
 from fair_copy_batch.golden import cases, sets
 
-CATEGORICAL = ("paper", "language", "supplier")
+FEATURES = ("paper", "language", "supplier")
+CATEGORICAL = (*FEATURES, "outcome")
+RULES = ("supplier", "po", "amount", "side", "lines", "duplicate", "bank", "decision")
+UNJUDGED = ("not printed", "no supplier")
 NUMERIC = ("pages", "lines", "total digits", "total height", "file bytes")
 SHUFFLES = 200
 NEIGHBOURS = 5
@@ -117,14 +120,14 @@ def groups(
         str(item["id"]): features_of(item, truths[str(item["id"])])
         for item in generated
     }
-    every = CATEGORICAL + NUMERIC
+    every = FEATURES + NUMERIC
     found: dict[str, dict[str, object]] = {}
     by_id = {str(case["id"]): case for case in plan}
-    for rule in ("po", "amount", "lines", "duplicate", "supplier", "bank"):
+    for rule in RULES:
         members = [
             case
             for case in plan
-            if case[rule] != "not printed" and rows.get(str(case["id"])) is not None
+            if case[rule] not in UNJUDGED and rows.get(str(case["id"])) is not None
         ]
         if len({str(case[rule]) for case in members}) < 2:
             continue
@@ -176,6 +179,34 @@ def groups(
     return found
 
 
+def crossed(plan: list[dict[str, object]]) -> dict[str, dict[str, object]]:
+    found: dict[str, dict[str, object]] = {}
+    for known in RULES:
+        for wanted in RULES:
+            members = [
+                case
+                for case in plan
+                if known != wanted
+                and case[known] not in UNJUDGED
+                and case[wanted] not in UNJUDGED
+            ]
+            if len({str(case[wanted]) for case in members}) < 2:
+                continue
+            rows: list[dict[str, object]] = [
+                {"outcome": str(case[known])} for case in members
+            ]
+            result = told(
+                rows,
+                [str(case[wanted]) for case in members],
+                ("outcome",),
+                f"{known}/{wanted}",
+            )
+            found[f"{known} tells {wanted}"] = {
+                key: result[key] for key in ("n", "chance", "reader", "p")
+            }
+    return found
+
+
 def figures(
     items: list[dict[str, object]], truths: dict[str, dict[str, object]]
 ) -> dict[str, object]:
@@ -191,4 +222,5 @@ def figures(
         ),
         "before": groups(naive_items, truths, naive_plan),
         "after": groups(items, truths, plan),
+        "rule against rule": crossed(plan),
     }

@@ -1,17 +1,15 @@
 [
  {
   "id": "generated-000009",
-  "supplier": "tax-id-other-name",
-  "po": "closed",
+  "supplier": "tax ID, other name",
+  "po": "open",
   "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "seven-days",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
+  "decision": "auto-accepted",
+  "reasons": [],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
    "taxId": "253615370",
@@ -31,15 +29,18 @@
  },
  {
   "id": "generated-000024",
-  "supplier": "tax-id",
+  "supplier": "tax ID",
   "po": "open",
-  "amount": "within",
-  "lines": "short",
-  "duplicate": "none",
-  "bank": "same",
-  "decision": "needs review",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "seven days",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
-   "line items"
+   "bank account",
+   "duplicate",
+   "amount"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -136,15 +137,15 @@
  },
  {
   "id": "generated-000040",
-  "supplier": "tax-id-other-name",
-  "po": "missing",
+  "supplier": "tax ID, other name",
+  "po": "closed",
   "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "number",
+  "duplicate": "eight days",
   "bank": "same",
-  "decision": "on hold",
+  "decision": "needs review",
   "reasons": [
-   "duplicate",
    "purchase order"
   ],
   "facts": {
@@ -170,15 +171,18 @@
  },
  {
   "id": "generated-000044",
-  "supplier": "tax-id",
-  "po": "open",
-  "amount": "outside",
-  "lines": "match",
-  "duplicate": "none",
-  "bank": "same",
-  "decision": "needs review",
+  "supplier": "tax ID",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
-   "amount"
+   "bank account",
+   "duplicate",
+   "purchase order"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -203,17 +207,15 @@
  },
  {
   "id": "generated-000063",
-  "supplier": "tax-id-other-name",
-  "po": "closed",
+  "supplier": "tax ID, other name",
+  "po": "open",
   "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "seven-days",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
+  "decision": "auto-accepted",
+  "reasons": [],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
    "taxId": "253615370",
@@ -253,15 +255,16 @@
  },
  {
   "id": "generated-000068",
-  "supplier": "tax-id-other-name",
-  "po": "open",
-  "amount": "cap",
+  "supplier": "tax ID, other name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "none",
+  "duplicate": "other supplier",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -298,15 +301,16 @@
  },
  {
   "id": "generated-000075",
-  "supplier": "tax-id-other-name",
-  "po": "open",
-  "amount": "cap",
-  "lines": "match",
-  "duplicate": "none",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "other supplier",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -327,15 +331,15 @@
  },
  {
   "id": "generated-000083",
-  "supplier": "tax-id-other-name",
-  "po": "missing",
+  "supplier": "tax ID, other name",
+  "po": "closed",
   "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "number",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
+  "decision": "needs review",
   "reasons": [
-   "duplicate",
    "purchase order"
   ],
   "facts": {
@@ -369,15 +373,18 @@
  },
  {
   "id": "generated-000092",
-  "supplier": "tax-id",
-  "po": "open",
-  "amount": "cap",
+  "supplier": "tax ID",
+  "po": "closed",
+  "amount": "within",
+  "side": "over",
   "lines": "match",
-  "duplicate": "none",
-  "bank": "same",
-  "decision": "needs review",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
-   "amount"
+   "bank account",
+   "duplicate",
+   "purchase order"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -450,17 +457,15 @@
  },
  {
   "id": "generated-000093",
-  "supplier": "tax-id-other-name",
-  "po": "closed",
+  "supplier": "tax ID, other name",
+  "po": "open",
   "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "seven-days",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
+  "decision": "auto-accepted",
+  "reasons": [],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
    "taxId": "253615370",
@@ -481,15 +486,15 @@
  {
   "id": "generated-000095",
   "supplier": "name",
-  "po": "open",
-  "amount": "outside",
-  "lines": "match",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -582,16 +587,16 @@
  },
  {
   "id": "generated-000112",
-  "supplier": "tax-id-other-name",
-  "po": "closed",
+  "supplier": "tax ID, other name",
+  "po": "open",
   "amount": "exact",
-  "lines": "match",
-  "duplicate": "seven-days",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
+  "decision": "needs review",
   "reasons": [
-   "duplicate",
-   "purchase order"
+   "line items"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -652,15 +657,16 @@
  },
  {
   "id": "generated-000134",
-  "supplier": "tax-id-other-name",
-  "po": "open",
-  "amount": "cap",
-  "lines": "match",
+  "supplier": "tax ID, other name",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -681,16 +687,17 @@
  },
  {
   "id": "generated-000145",
-  "supplier": "tax-id",
-  "po": "closed",
-  "amount": "exact",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "outside",
+  "side": "over",
   "lines": "match",
-  "duplicate": "seven-days",
-  "bank": "same",
+  "duplicate": "other supplier",
+  "bank": "changed",
   "decision": "on hold",
   "reasons": [
-   "duplicate",
-   "purchase order"
+   "bank account",
+   "amount"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -712,15 +719,15 @@
  {
   "id": "generated-000163",
   "supplier": "name",
-  "po": "open",
-  "amount": "cap",
-  "lines": "match",
-  "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -766,16 +773,15 @@
  {
   "id": "generated-000191",
   "supplier": "name",
-  "po": "closed",
-  "amount": "exact",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
   "lines": "match",
-  "duplicate": "seven-days",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "duplicate",
-   "purchase order"
+   "amount"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -845,15 +851,15 @@
  {
   "id": "generated-000193",
   "supplier": "name",
-  "po": "open",
-  "amount": "outside",
-  "lines": "match",
-  "duplicate": "eight-days",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "amount"
+   "no order named"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -902,16 +908,17 @@
  },
  {
   "id": "generated-000202",
-  "supplier": "tax-id",
-  "po": "missing",
-  "amount": "exact",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "within",
+  "side": "under",
   "lines": "match",
   "duplicate": "number",
-  "bank": "same",
+  "bank": "changed",
   "decision": "on hold",
   "reasons": [
-   "duplicate",
-   "purchase order"
+   "bank account",
+   "duplicate"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -936,14 +943,18 @@
  },
  {
   "id": "generated-000205",
-  "supplier": "tax-id",
-  "po": "open",
+  "supplier": "tax ID",
+  "po": "closed",
   "amount": "exact",
+  "side": "none",
   "lines": "short",
-  "duplicate": "none",
-  "bank": "same",
-  "decision": "needs review",
+  "duplicate": "seven days",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
+   "bank account",
+   "duplicate",
+   "purchase order",
    "line items"
   ],
   "facts": {
@@ -986,15 +997,14 @@
  {
   "id": "generated-000207",
   "supplier": "name",
-  "po": "missing",
-  "amount": "exact",
+  "po": "closed",
+  "amount": "within",
+  "side": "under",
   "lines": "match",
-  "duplicate": "number",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "duplicate",
    "purchase order"
   ],
   "facts": {
@@ -1015,125 +1025,17 @@
   }
  },
  {
-  "id": "generated-000212",
-  "supplier": "tax-id",
-  "po": "missing",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "number",
-  "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-1145",
-   "issueDate": "2026-01-26",
-   "total": 14993,
-   "currency": "GBP",
-   "poNumber": "PO912318",
-   "lines": [
-    [
-     1500,
-     3867
-    ],
-    [
-     3000,
-     2937
-    ],
-    [
-     4000,
-     6348
-    ]
-   ]
-  }
- },
- {
-  "id": "generated-000248",
-  "supplier": "tax-id",
-  "po": "closed",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "seven-days",
-  "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-2076",
-   "issueDate": "2026-04-17",
-   "total": 219241,
-   "currency": "GBP",
-   "poNumber": "4525230499",
-   "lines": [
-    [
-     3000,
-     13341
-    ],
-    [
-     2000,
-     72854
-    ],
-    [
-     30000,
-     5010
-    ],
-    [
-     2000,
-     768
-    ],
-    [
-     3000,
-     7107
-    ],
-    [
-     20000,
-     4180
-    ],
-    [
-     8000,
-     10872
-    ],
-    [
-     5000,
-     14560
-    ],
-    [
-     3000,
-     2457
-    ],
-    [
-     1000,
-     22014
-    ],
-    [
-     3000,
-     29538
-    ]
-   ]
-  }
- },
- {
   "id": "generated-000253",
   "supplier": "name",
-  "po": "open",
-  "amount": "within",
-  "lines": "short",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "line items"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -1213,70 +1115,16 @@
   }
  },
  {
-  "id": "generated-000265",
-  "supplier": "tax-id",
+  "id": "generated-000268",
+  "supplier": "name",
   "po": "open",
-  "amount": "within",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "eight-days",
+  "duplicate": "none",
   "bank": "same",
   "decision": "auto-accepted",
   "reasons": [],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-3589",
-   "issueDate": "2026-06-14",
-   "total": 103300,
-   "currency": "GBP",
-   "poNumber": "PO-63388",
-   "lines": [
-    [
-     5000,
-     12915
-    ],
-    [
-     3000,
-     5958
-    ],
-    [
-     1000,
-     21760
-    ],
-    [
-     2000,
-     1148
-    ],
-    [
-     1000,
-     35048
-    ],
-    [
-     40000,
-     7680
-    ],
-    [
-     1000,
-     1574
-    ]
-   ]
-  }
- },
- {
-  "id": "generated-000268",
-  "supplier": "name",
-  "po": "closed",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "seven-days",
-  "bank": "one-digit",
-  "decision": "on hold",
-  "reasons": [
-   "bank account",
-   "duplicate",
-   "purchase order"
-  ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
    "taxId": "992727766",
@@ -1348,15 +1196,16 @@
  },
  {
   "id": "generated-000291",
-  "supplier": "tax-id-other-name",
-  "po": "open",
-  "amount": "exact",
-  "lines": "short",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "line items"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -1413,15 +1262,16 @@
  },
  {
   "id": "generated-000293",
-  "supplier": "tax-id-other-name",
-  "po": "open",
-  "amount": "outside",
-  "lines": "match",
-  "duplicate": "eight-days",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -1465,82 +1315,17 @@
   }
  },
  {
-  "id": "generated-000301",
-  "supplier": "tax-id",
+  "id": "generated-000302",
+  "supplier": "name",
   "po": "open",
-  "amount": "exact",
-  "lines": "short",
+  "amount": "cap",
+  "side": "under",
+  "lines": "match",
   "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "line items"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-5185",
-   "issueDate": "2026-10-09",
-   "total": 180115,
-   "currency": "GBP",
-   "poNumber": null,
-   "lines": [
-    [
-     6000,
-     4002
-    ],
-    [
-     1000,
-     36876
-    ],
-    [
-     2000,
-     3582
-    ],
-    [
-     2000,
-     39476
-    ],
-    [
-     30000,
-     16860
-    ],
-    [
-     2500,
-     9280
-    ],
-    [
-     25000,
-     20275
-    ],
-    [
-     1000,
-     1595
-    ],
-    [
-     2000,
-     17650
-    ],
-    [
-     1000,
-     1000
-    ]
-   ]
-  }
- },
- {
-  "id": "generated-000302",
-  "supplier": "name",
-  "po": "open",
-  "amount": "exact",
-  "lines": "short",
-  "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
-  "reasons": [
-   "bank account",
-   "line items"
+   "amount"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -1580,94 +1365,17 @@
   }
  },
  {
-  "id": "generated-000306",
-  "supplier": "tax-id",
-  "po": "open",
-  "amount": "cap",
-  "lines": "match",
+  "id": "generated-000320",
+  "supplier": "tax ID, other name",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "amount"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-3221",
-   "issueDate": "2026-04-12",
-   "total": 148802,
-   "currency": "GBP",
-   "poNumber": null,
-   "lines": [
-    [
-     6000,
-     13014
-    ],
-    [
-     3000,
-     6897
-    ],
-    [
-     2000,
-     2748
-    ],
-    [
-     1000,
-     10914
-    ],
-    [
-     8000,
-     11288
-    ],
-    [
-     5000,
-     3810
-    ],
-    [
-     5000,
-     3195
-    ],
-    [
-     3000,
-     10611
-    ],
-    [
-     4000,
-     8080
-    ],
-    [
-     2000,
-     8438
-    ],
-    [
-     10000,
-     9000
-    ],
-    [
-     5000,
-     1420
-    ],
-    [
-     1000,
-     34587
-    ]
-   ]
-  }
- },
- {
-  "id": "generated-000320",
-  "supplier": "tax-id-other-name",
-  "po": "missing",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "number",
-  "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
+   "no order named"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -1703,154 +1411,17 @@
   }
  },
  {
-  "id": "generated-000340",
-  "supplier": "tax-id",
-  "po": "missing",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "number",
-  "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-4277",
-   "issueDate": "2026-02-22",
-   "total": 145734,
-   "currency": "GBP",
-   "poNumber": "PO-66016",
-   "lines": [
-    [
-     4000,
-     11700
-    ],
-    [
-     3000,
-     10506
-    ],
-    [
-     2000,
-     29366
-    ],
-    [
-     5000,
-     2315
-    ],
-    [
-     1000,
-     29194
-    ],
-    [
-     8000,
-     5448
-    ],
-    [
-     2000,
-     16188
-    ],
-    [
-     2000,
-     16728
-    ]
-   ]
-  }
- },
- {
-  "id": "generated-000349",
-  "supplier": "tax-id",
-  "po": "missing",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "number",
-  "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-5885",
-   "issueDate": "2026-08-12",
-   "total": 233075,
-   "currency": "GBP",
-   "poNumber": null,
-   "lines": [
-    [
-     40000,
-     7800
-    ],
-    [
-     1000,
-     30782
-    ],
-    [
-     10000,
-     4750
-    ],
-    [
-     6000,
-     23472
-    ],
-    [
-     20000,
-     14420
-    ],
-    [
-     6000,
-     16206
-    ],
-    [
-     2000,
-     47044
-    ],
-    [
-     6000,
-     26232
-    ],
-    [
-     1000,
-     1648
-    ],
-    [
-     10000,
-     3250
-    ],
-    [
-     1000,
-     6933
-    ],
-    [
-     20000,
-     10000
-    ],
-    [
-     500,
-     1692
-    ]
-   ]
-  }
- },
- {
   "id": "generated-000362",
   "supplier": "name",
-  "po": "closed",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "seven-days",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "duplicate",
-   "purchase order"
+   "no order named"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -1939,14 +1510,17 @@
  },
  {
   "id": "generated-000368",
-  "supplier": "tax-id-other-name",
+  "supplier": "tax ID, other name",
   "po": "open",
-  "amount": "within",
-  "lines": "match",
-  "duplicate": "eight-days",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
    "taxId": "253615370",
@@ -1969,83 +1543,16 @@
   }
  },
  {
-  "id": "generated-000376",
-  "supplier": "tax-id",
+  "id": "generated-000381",
+  "supplier": "tax ID, other name",
   "po": "open",
-  "amount": "cap",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
   "duplicate": "none",
   "bank": "same",
-  "decision": "needs review",
-  "reasons": [
-   "amount"
-  ],
-  "facts": {
-   "supplier": "Lowmoor Courier Company Ltd",
-   "taxId": "364002196",
-   "bankAccount": "GB68EXMP46221801282081",
-   "number": "INV-2026-2798",
-   "issueDate": "2026-06-02",
-   "total": 175308,
-   "currency": "GBP",
-   "poNumber": "PO-14933",
-   "lines": [
-    [
-     1000,
-     1664
-    ],
-    [
-     4000,
-     6504
-    ],
-    [
-     6000,
-     8784
-    ],
-    [
-     2000,
-     5500
-    ],
-    [
-     12000,
-     41976
-    ],
-    [
-     20000,
-     6860
-    ],
-    [
-     1000,
-     6511
-    ],
-    [
-     3000,
-     35733
-    ],
-    [
-     3000,
-     11283
-    ],
-    [
-     5000,
-     21275
-    ]
-   ]
-  }
- },
- {
-  "id": "generated-000381",
-  "supplier": "tax-id-other-name",
-  "po": "missing",
-  "amount": "exact",
-  "lines": "match",
-  "duplicate": "number",
-  "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
+  "decision": "auto-accepted",
+  "reasons": [],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
    "taxId": "253615370",
@@ -2070,15 +1577,15 @@
  {
   "id": "generated-000383",
   "supplier": "name",
-  "po": "open",
-  "amount": "cap",
-  "lines": "match",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "amount"
+   "no order named"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -2105,13 +1612,14 @@
   "id": "generated-000409",
   "supplier": "name",
   "po": "open",
-  "amount": "within",
+  "amount": "outside",
+  "side": "under",
   "lines": "match",
-  "duplicate": "eight-days",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account"
+   "amount"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -2162,15 +1670,13 @@
   "id": "generated-000424",
   "supplier": "name",
   "po": "open",
-  "amount": "outside",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "eight-days",
-  "bank": "one-digit",
-  "decision": "on hold",
-  "reasons": [
-   "bank account",
-   "amount"
-  ],
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
    "taxId": "992727766",
@@ -2257,16 +1763,257 @@
   }
  },
  {
-  "id": "generated-hi-000001",
-  "supplier": "tax-id",
+  "id": "generated-000850",
+  "supplier": "tax ID, other name",
   "po": "open",
-  "amount": "cap",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H91869",
+   "issueDate": "2026-02-20",
+   "total": 7944,
+   "currency": "GBP",
+   "poNumber": "PO425665",
+   "lines": [
+    [
+     4000,
+     7944
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000987",
+  "supplier": "name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "under",
   "lines": "match",
   "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
    "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/3542",
+   "issueDate": "2026-11-21",
+   "total": 3626,
+   "currency": "GBP",
+   "poNumber": "PO809593",
+   "lines": [
+    [
+     1000,
+     3358
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-002453",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H98259",
+   "issueDate": "2026-03-27",
+   "total": 9449,
+   "currency": "GBP",
+   "poNumber": "4590118582",
+   "lines": [
+    [
+     11000,
+     9449
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-003521",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H15879",
+   "issueDate": "2026-01-31",
+   "total": 8711,
+   "currency": "GBP",
+   "poNumber": "PO-66617",
+   "lines": [
+    [
+     7000,
+     7259
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-003902",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H93483",
+   "issueDate": "2026-05-21",
+   "total": 8786,
+   "currency": "GBP",
+   "poNumber": "4584862959",
+   "lines": [
+    [
+     7000,
+     7322
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-004564",
+  "supplier": "name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/7056",
+   "issueDate": "2026-05-18",
+   "total": 5969,
+   "currency": "GBP",
+   "poNumber": "PO-26703",
+   "lines": [
+    [
+     2000,
+     4974
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-006083",
+  "supplier": "name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/7655",
+   "issueDate": "2026-08-12",
+   "total": 9494,
+   "currency": "GBP",
+   "poNumber": "PO745404",
+   "lines": [
+    [
+     8000,
+     7912
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-006236",
+  "supplier": "tax ID, other name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H48910",
+   "issueDate": "2026-02-23",
+   "total": 8016,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     8000,
+     8016
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000001",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "eight days",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "line items",
+   "found by total"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -2307,15 +2054,16 @@
  },
  {
   "id": "generated-hi-000002",
-  "supplier": "tax-id-other-name",
-  "po": "open",
-  "amount": "outside",
-  "lines": "match",
-  "duplicate": "eight-days",
+  "supplier": "tax ID, other name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
   "bank": "same",
   "decision": "needs review",
   "reasons": [
-   "amount"
+   "no order named"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -2362,14 +2110,14 @@
   "id": "generated-hi-000003",
   "supplier": "name",
   "po": "open",
-  "amount": "within",
-  "lines": "short",
-  "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "amount": "cap",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "line items"
+   "amount"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -2410,14 +2158,19 @@
  },
  {
   "id": "generated-hi-000004",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "seven days",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -2445,14 +2198,17 @@
  },
  {
   "id": "generated-hi-000005",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "other supplier",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -2492,14 +2248,18 @@
  },
  {
   "id": "generated-hi-000006",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -2551,15 +2311,18 @@
  },
  {
   "id": "generated-long-000020",
-  "supplier": "tax-id",
+  "supplier": "tax ID",
   "po": "open",
   "amount": "outside",
-  "lines": "match",
-  "duplicate": "eight-days",
-  "bank": "same",
-  "decision": "needs review",
+  "side": "under",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
-   "amount"
+   "bank account",
+   "amount",
+   "line items"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -2800,17 +2563,15 @@
  },
  {
   "id": "generated-long-000025",
-  "supplier": "tax-id-other-name",
-  "po": "closed",
+  "supplier": "tax ID, other name",
+  "po": "open",
   "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "seven-days",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
-  "reasons": [
-   "duplicate",
-   "purchase order"
-  ],
+  "decision": "auto-accepted",
+  "reasons": [],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
    "taxId": "253615370",
@@ -2933,12 +2694,12 @@
   "supplier": "name",
   "po": "open",
   "amount": "cap",
+  "side": "over",
   "lines": "match",
-  "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
    "amount"
   ],
   "facts": {
@@ -3056,9 +2817,10 @@
  },
  {
   "id": "generated-long-000042",
-  "supplier": "tax-id-other-name",
+  "supplier": "tax ID, other name",
   "po": "open",
   "amount": "outside",
+  "side": "over",
   "lines": "match",
   "duplicate": "none",
   "bank": "same",
@@ -3185,15 +2947,17 @@
  },
  {
   "id": "generated-long-000047",
-  "supplier": "tax-id",
-  "po": "open",
-  "amount": "exact",
-  "lines": "short",
+  "supplier": "tax ID",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
-  "bank": "same",
-  "decision": "needs review",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
-   "line items"
+   "bank account",
+   "purchase order"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -3338,9 +3102,10 @@
  },
  {
   "id": "generated-long-000074",
-  "supplier": "tax-id-other-name",
+  "supplier": "tax ID, other name",
   "po": "open",
-  "amount": "outside",
+  "amount": "cap",
+  "side": "under",
   "lines": "match",
   "duplicate": "none",
   "bank": "same",
@@ -3523,16 +3288,16 @@
  },
  {
   "id": "generated-long-000095",
-  "supplier": "tax-id-other-name",
-  "po": "missing",
+  "supplier": "tax ID, other name",
+  "po": "open",
   "amount": "exact",
-  "lines": "match",
-  "duplicate": "number",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
   "bank": "same",
-  "decision": "on hold",
+  "decision": "needs review",
   "reasons": [
-   "duplicate",
-   "purchase order"
+   "line items"
   ],
   "facts": {
    "supplier": "Silverbirch Training Partners Ltd",
@@ -3663,13 +3428,13 @@
   "id": "generated-long-000102",
   "supplier": "name",
   "po": "open",
-  "amount": "within",
-  "lines": "short",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
   "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
    "line items"
   ],
   "facts": {
@@ -3795,15 +3560,17 @@
  },
  {
   "id": "generated-long-000106",
-  "supplier": "tax-id",
-  "po": "open",
-  "amount": "within",
-  "lines": "short",
+  "supplier": "tax ID",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
-  "bank": "same",
-  "decision": "needs review",
+  "bank": "changed",
+  "decision": "on hold",
   "reasons": [
-   "line items"
+   "bank account",
+   "purchase order"
   ],
   "facts": {
    "supplier": "Lowmoor Courier Company Ltd",
@@ -3992,11 +3759,12 @@
  },
  {
   "id": "generated-long-000107",
-  "supplier": "tax-id-other-name",
+  "supplier": "tax ID, other name",
   "po": "open",
-  "amount": "within",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "eight-days",
+  "duplicate": "none",
   "bank": "same",
   "decision": "auto-accepted",
   "reasons": [],
@@ -4144,15 +3912,15 @@
  {
   "id": "generated-long-000118",
   "supplier": "name",
-  "po": "open",
-  "amount": "outside",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
   "duplicate": "none",
-  "bank": "one-digit",
-  "decision": "on hold",
+  "bank": "same",
+  "decision": "needs review",
   "reasons": [
-   "bank account",
-   "amount"
+   "purchase order"
   ],
   "facts": {
    "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
@@ -4277,11 +4045,12 @@
  },
  {
   "id": "generated-long-000132",
-  "supplier": "tax-id-other-name",
+  "supplier": "tax ID, other name",
   "po": "open",
-  "amount": "within",
+  "amount": "exact",
+  "side": "none",
   "lines": "match",
-  "duplicate": "eight-days",
+  "duplicate": "none",
   "bank": "same",
   "decision": "auto-accepted",
   "reasons": [],
@@ -4424,14 +4193,17 @@
  },
  {
   "id": "generated-vn1-000001",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "eight days",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4479,14 +4251,19 @@
  },
  {
   "id": "generated-vn1-000007",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "number",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4506,14 +4283,19 @@
  },
  {
   "id": "generated-vn1-000009",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "number",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4557,14 +4339,18 @@
  },
  {
   "id": "generated-vn1-000010",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -4588,14 +4374,18 @@
  },
  {
   "id": "generated-vn1-000011",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "seven days",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -4615,14 +4405,17 @@
  },
  {
   "id": "generated-vn1-000016",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -4646,14 +4439,18 @@
  },
  {
   "id": "generated-vn1-000017",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "number",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4673,14 +4470,19 @@
  },
  {
   "id": "generated-vn1-000018",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "seven days",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -4700,14 +4502,18 @@
  },
  {
   "id": "generated-vn1-000020",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "seven days",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4731,14 +4537,18 @@
  },
  {
   "id": "generated-vn1-000024",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "number",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4758,14 +4568,18 @@
  },
  {
   "id": "generated-vn1-000030",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -4789,14 +4603,18 @@
  },
  {
   "id": "generated-vn1-000038",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "seven days",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4816,14 +4634,17 @@
  },
  {
   "id": "generated-vn1-000042",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4863,14 +4684,17 @@
  },
  {
   "id": "generated-vn1-000043",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4890,14 +4714,17 @@
  },
  {
   "id": "generated-vn1-000047",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
    "taxId": "2345053535",
@@ -4937,14 +4764,18 @@
  },
  {
   "id": "generated-vn1-000048",
-  "supplier": "one-letter",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "number",
   "bank": "not printed",
-  "decision": "auto-accepted",
-  "reasons": [],
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
   "facts": {
    "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
    "taxId": "3799958135",
@@ -4964,15 +4795,17 @@
  },
  {
   "id": "generated-vn2-000001",
-  "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "on hold",
+  "decision": "needs review",
   "reasons": [
-   "supplier"
+   "line items",
+   "found by total"
   ],
   "facts": {
    "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
@@ -4998,11 +4831,12 @@
  {
   "id": "generated-vn2-000002",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5067,11 +4901,12 @@
  {
   "id": "generated-vn2-000003",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5111,15 +4946,16 @@
  },
  {
   "id": "generated-vn2-000004",
-  "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "on hold",
+  "decision": "auto-accepted",
   "reasons": [
-   "supplier"
+   "found by total"
   ],
   "facts": {
    "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
@@ -5165,11 +5001,12 @@
  {
   "id": "generated-vn2-000005",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5202,11 +5039,12 @@
  {
   "id": "generated-vn2-000006",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5231,11 +5069,12 @@
  {
   "id": "generated-vn2-000007",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5291,15 +5130,16 @@
  },
  {
   "id": "generated-vn2-000008",
-  "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
   "bank": "not printed",
-  "decision": "on hold",
+  "decision": "auto-accepted",
   "reasons": [
-   "supplier"
+   "found by total"
   ],
   "facts": {
    "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
@@ -5349,11 +5189,12 @@
  {
   "id": "generated-vn2-000009",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5398,11 +5239,12 @@
  {
   "id": "generated-vn2-000010",
   "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
-  "bank": "not printed",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
   "decision": "on hold",
   "reasons": [
    "supplier"
@@ -5446,15 +5288,17 @@
  },
  {
   "id": "generated-vn2-000011",
-  "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
   "duplicate": "none",
   "bank": "not printed",
-  "decision": "on hold",
+  "decision": "needs review",
   "reasons": [
-   "supplier"
+   "line items",
+   "found by total"
   ],
   "facts": {
    "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
@@ -5511,15 +5355,16 @@
  },
  {
   "id": "generated-vn2-000012",
-  "supplier": "none",
-  "po": "not printed",
-  "amount": "not printed",
-  "lines": "not printed",
-  "duplicate": "none",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "other supplier",
   "bank": "not printed",
-  "decision": "on hold",
+  "decision": "auto-accepted",
   "reasons": [
-   "supplier"
+   "found by total"
   ],
   "facts": {
    "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",

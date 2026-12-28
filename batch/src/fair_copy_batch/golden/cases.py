@@ -1,57 +1,207 @@
 import random
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import Any
 
-from fair_copy_batch.golden.sets import SEED
+from fair_copy_batch.golden.sets import ACCOUNT_CHANGED, SEED
 
 RECONCILED = ("invoice", "long", "vn1", "vn2", "hi")
 CAP = {"VND": 10000, "GBP": 100, "USD": 100, "EUR": 100}
-EACH = 10
-SUPPLIER_CASE = {
-    "Lowmoor": "tax-id",
-    "Silverbirch": "tax-id-other-name",
-    "Quillfield": "name",
+ROLES = {
+    "Silverbirch Training Partners Ltd": "tax ID, other name",
+    "Quillfield Signs, Displays and Exhibition Stands Company Ltd": "name",
+    "Công ty TNHH Thực phẩm Quế Diệp": "one letter",
+    "Công ty TNHH Nội thất Văn phòng Bích Khởi": "one letter",
+    "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng": "tax ID",
+    "Công ty TNHH May Đồng phục Mặc Tùng": "near miss",
+    "Harrowmere Office Supplies Ltd": "tax ID, other name",
+    "Kestrel Lane IT Services Ltd": "name",
+    "Tanbrook Joinery Ltd": "near miss",
+    "Công ty TNHH Suất ăn Công nghiệp Khuê Viễn": "one letter",
+    "Công ty TNHH Vệ sinh Công nghiệp Lam Điệp": "tax ID",
 }
-BANK_CASE = {"Quillfield": "one-digit"}
-DEVIATIONS = (
-    ("po", "missing"),
-    ("po", "closed"),
-    ("amount", "within"),
-    ("amount", "outside"),
-    ("amount", "cap"),
-    ("lines", "short"),
-)
-DUPLICATES = ("number", "seven-days", "eight-days")
+SUPPLIER_OUTCOME = {
+    "tax ID": "tax ID",
+    "tax ID, account changed": "tax ID",
+    "tax ID, other name": "tax ID, other name",
+    "name": "name",
+    "one letter": "one letter",
+    "near miss": "none",
+}
+HOLDS = ("supplier", "bank account", "duplicate")
+REVIEWS = ("purchase order", "no order named", "amount", "line items")
+NOTES = ("found by total",)
+PRINTED_ONLY = ("closed", "missing", "other supplier")
+UNPRINTED_ONLY = ("no order named", "several by total")
+NO_ORDER = ("missing", "other supplier", "no order named", "several by total")
 Truth = dict[str, Any]
 
 
-def gap(outcome: str, minor: int, currency: str) -> int:
-    if outcome == "within":
-        found = min(minor // 100, CAP[currency])
-        while found != min((minor + found) // 100, CAP[currency]):
-            found = min((minor + found) // 100, CAP[currency])
-        return found
-    if outcome == "outside":
-        return minor // 99 + 2
-    if outcome == "cap":
-        return CAP[currency] + 1
-    return 0
+@dataclass(frozen=True)
+class Deal:
+    po: str = "open"
+    amount: str = "exact"
+    side: str = "none"
+    lines: str = "match"
+    duplicate: str = "none"
+    small: bool = False
+    count: int = 1
 
 
-def first_word(name: str) -> str:
-    return name.split()[0]
+def deals(*groups: tuple[Deal, ...]) -> tuple[Deal, ...]:
+    return tuple(deal for group in groups for deal in group)
 
 
-def supplier_case(item: dict[str, object]) -> str:
-    if item["language"] == "vi":
-        return "none" if item["paper"] == "vn2" else "one-letter"
-    return SUPPLIER_CASE[first_word(str(item["supplier"]))]
+def each(count: int, **values: str) -> tuple[Deal, ...]:
+    return (Deal(count=count, **values),)
 
 
-def bank_case(item: dict[str, object]) -> str:
-    if item["language"] == "vi":
-        return "not printed"
-    return BANK_CASE.get(first_word(str(item["supplier"])), "same")
+def alike(base: dict[str, str], *variants: dict[str, str]) -> tuple[Deal, ...]:
+    return tuple(Deal(**{**base, **variant}) for variant in variants)
+
+
+ONE_PER_CENT = alike(
+    {"amount": "one per cent"},
+    {"side": "over", "duplicate": "eight days"},
+    {"side": "under", "duplicate": "other supplier"},
+    {"side": "over"},
+    {"side": "under"},
+    {"side": "over"},
+)
+SMALL_WITHIN = (Deal(amount="within", side="under", small=True),)
+CAPPED = alike(
+    {"amount": "cap"},
+    {"side": "over", "duplicate": "eight days"},
+    {"side": "under", "duplicate": "other supplier"},
+    {"side": "over"},
+    {"side": "under"},
+    {"side": "under"},
+)
+OUTSIDE = alike({"amount": "outside"}, {"side": "over"}, {"side": "under"})
+CLOSED = alike(
+    {"po": "closed"},
+    {"duplicate": "eight days"},
+    {"duplicate": "other supplier"},
+    {"amount": "within", "side": "under"},
+    {},
+    {},
+)
+OTHER = alike(
+    {"po": "other supplier"},
+    {"duplicate": "eight days"},
+    {"duplicate": "other supplier"},
+    {},
+    {},
+    {},
+)
+HELD = alike(
+    {},
+    {"po": "closed", "amount": "within", "side": "over", "duplicate": "number"},
+    {"po": "missing"},
+    {"po": "other supplier"},
+    {"po": "closed", "lines": "short", "duplicate": "seven days"},
+    {"amount": "outside", "side": "under", "lines": "short"},
+    {"amount": "cap", "side": "over", "duplicate": "seven days"},
+    {"amount": "outside", "side": "over", "duplicate": "other supplier"},
+    {"po": "other supplier", "duplicate": "number"},
+    {"lines": "over order", "duplicate": "eight days"},
+    {"amount": "within", "side": "under", "duplicate": "number"},
+)
+NUMBER = alike(
+    {"duplicate": "number"},
+    {"po": "several by total"},
+    {"lines": "short"},
+    {"amount": "within", "side": "over"},
+    {"lines": "over order"},
+    {},
+)
+SEVEN = alike(
+    {"duplicate": "seven days"},
+    {"po": "no order named"},
+    {"lines": "short"},
+    {"amount": "within", "side": "under"},
+    {"lines": "over order"},
+    {},
+)
+UNNAMED = alike(
+    {"po": "no order named"},
+    {"duplicate": "eight days"},
+    {"duplicate": "other supplier"},
+    {},
+    {},
+    {},
+    {},
+)
+DEALS = {
+    "test": {
+        "held": HELD,
+        "en": deals(
+            each(1, po="no order named"),
+            each(5, po="several by total"),
+            ONE_PER_CENT,
+            CLOSED,
+            OTHER,
+            CAPPED,
+            OUTSIDE,
+            each(2, lines="short"),
+            each(3, lines="over order"),
+            each(2, po="missing"),
+        ),
+        "vn": deals(
+            NUMBER,
+            SEVEN,
+            UNNAMED,
+            each(2, lines="short"),
+            each(1, lines="over order"),
+        ),
+        "vn-tax": deals(
+            each(1, lines="short"),
+            each(1, lines="over order"),
+            each(1, amount="within", side="over", duplicate="eight days"),
+            each(1, duplicate="other supplier"),
+        ),
+    },
+    "dev": {
+        "held": deals(HELD[:4], HELD[5:7], HELD[9:]),
+        "en": deals(
+            each(2, po="no order named"),
+            each(3, po="several by total"),
+            ONE_PER_CENT[:4],
+            SMALL_WITHIN,
+            CLOSED[:3],
+            OTHER[:3],
+            CAPPED[:3],
+            OUTSIDE,
+            each(1, lines="short"),
+            each(1, lines="over order"),
+            each(1, po="missing"),
+        ),
+        "vn": deals(NUMBER[:3], SEVEN[:3], UNNAMED[:3]),
+        "vn-tax": deals(
+            each(2, lines="short"),
+            each(2, lines="over order"),
+            each(1, amount="within", side="over", duplicate="eight days"),
+            each(1, duplicate="other supplier"),
+        ),
+    },
+}
+
+
+def role_of(name: str) -> str:
+    if name in ACCOUNT_CHANGED.values():
+        return "tax ID, account changed"
+    return ROLES[name]
+
+
+def class_of(item: dict[str, object]) -> str:
+    role = role_of(str(item["supplier"]))
+    if role == "near miss":
+        return "off"
+    if role == "tax ID, account changed":
+        return "held"
+    if item["language"] == "en":
+        return "en"
+    return "vn-tax" if role == "tax ID" else "vn"
 
 
 def total_of(truth: Truth) -> tuple[int, str]:
@@ -59,124 +209,200 @@ def total_of(truth: Truth) -> tuple[int, str]:
     return int(value["minor"]), str(value["currency"])
 
 
+def printed_order(truth: Truth) -> str | None:
+    field = truth["fields"].get("poNumber", {})
+    return str(field["text"]) if field.get("status") == "read" else None
+
+
+def printed_bank(truth: Truth) -> str | None:
+    field = truth["fields"].get("bankAccount", {})
+    return str(field["value"]["number"]) if field.get("status") == "read" else None
+
+
+def difference(amount: str, side: str, total: int, currency: str) -> int | None:
+    cap = CAP[currency]
+    share = total // 101 if side == "over" else total // 99
+    found = {
+        "exact": 0,
+        "within": min(cap, share),
+        "cap": cap + 1 if cap + 1 <= share else None,
+        "one per cent": share + 1 if share + 1 <= cap else None,
+        "outside": max(cap, share) + 1,
+    }.get(amount)
+    if found is None or (amount == "within" and found < 1):
+        return None
+    return found
+
+
+def ordered_total(amount: str, side: str, truth: Truth) -> int | None:
+    minor, currency = total_of(truth)
+    found = difference(amount, side, minor, currency)
+    if found is None:
+        return None
+    return minor - found if side == "over" else minor + found
+
+
+def crowded(members: list[dict[str, object]], truths: dict[str, Truth]) -> set[str]:
+    found: set[str] = set()
+    for one in members:
+        for other in members:
+            if one is other or one["supplier"] != other["supplier"]:
+                continue
+            a, _ = total_of(truths[str(one["id"])])
+            b, _ = total_of(truths[str(other["id"])])
+            if 50 * abs(a - b) <= max(a, b):
+                found.add(str(one["id"]))
+    return found
+
+
+def fits(deal: Deal, truth: Truth, near: bool) -> bool:
+    printed = printed_order(truth) is not None
+    if deal.po == "no order named" and near:
+        return False
+    if deal.small and ordered_total("one per cent", "over", truth) is None:
+        return False
+    if deal.amount in ("cap", "one per cent", "outside") and not printed:
+        return False
+    if deal.po in PRINTED_ONLY and not printed:
+        return False
+    if deal.po in UNPRINTED_ONLY and printed:
+        return False
+    if deal.po == "no order named":
+        return ordered_total("cap", "over", truth) is not None
+    if deal.po in NO_ORDER:
+        return True
+    return ordered_total(deal.amount, deal.side, truth) is not None
+
+
+def dealt(
+    members: list[dict[str, object]],
+    truths: dict[str, Truth],
+    wanted: tuple[Deal, ...],
+    rng: random.Random,
+    near: set[str],
+) -> dict[str, Deal]:
+    free = sorted(members, key=lambda item: str(item["id"]))
+    rng.shuffle(free)
+    found: dict[str, Deal] = {}
+    for deal in wanted:
+        for _ in range(deal.count):
+            taker = next(
+                (
+                    item
+                    for item in free
+                    if fits(deal, truths[str(item["id"])], str(item["id"]) in near)
+                ),
+                None,
+            )
+            if taker is None:
+                raise ValueError(f"no document can take {deal}")
+            free.remove(taker)
+            found[str(taker["id"])] = replace(deal, count=1)
+    for item in free:
+        found[str(item["id"])] = Deal()
+    return found
+
+
+def labels(item: dict[str, object], deal: Deal, truth: Truth) -> dict[str, str]:
+    role = role_of(str(item["supplier"]))
+    if role == "near miss":
+        unjudged = ("po", "amount", "side", "lines", "duplicate", "bank")
+        return {"supplier": "none", **dict.fromkeys(unjudged, "no supplier")}
+    po = deal.po
+    if po == "open" and printed_order(truth) is None:
+        po = "found by total"
+    if printed_bank(truth) is None:
+        bank = "not printed"
+    else:
+        bank = "changed" if role == "tax ID, account changed" else "same"
+    unordered = po in NO_ORDER
+    return {
+        "supplier": SUPPLIER_OUTCOME[role],
+        "po": po,
+        "amount": "no order" if unordered else deal.amount,
+        "side": "none" if unordered else deal.side,
+        "lines": "no order" if unordered else deal.lines,
+        "duplicate": deal.duplicate,
+        "bank": bank,
+    }
+
+
 def decision(case: dict[str, str]) -> tuple[str, list[str]]:
-    holds = []
-    reviews = []
     if case["supplier"] == "none":
-        holds.append("supplier")
-    if case["bank"] == "one-digit":
-        holds.append("bank account")
-    if case["duplicate"] in ("number", "seven-days"):
-        holds.append("duplicate")
-    if case["po"] in ("missing", "closed"):
-        reviews.append("purchase order")
-    if case["amount"] in ("outside", "cap"):
-        reviews.append("amount")
-    if case["lines"] == "short":
-        reviews.append("line items")
-    if holds:
-        return "on hold", holds + reviews
-    if reviews:
-        return "needs review", reviews
-    return "auto-accepted", []
+        return "on hold", ["supplier"]
+    reasons = set()
+    if case["bank"] == "changed":
+        reasons.add("bank account")
+    if case["duplicate"] in ("number", "seven days"):
+        reasons.add("duplicate")
+    if case["po"] in PRINTED_ONLY:
+        reasons.add("purchase order")
+    if case["po"] in UNPRINTED_ONLY:
+        reasons.add("no order named")
+    if case["amount"] in ("cap", "one per cent", "outside"):
+        reasons.add("amount")
+    if case["lines"] in ("short", "over order"):
+        reasons.add("line items")
+    if case["po"] == "found by total":
+        reasons.add("found by total")
+    ordered = [reason for reason in HOLDS + REVIEWS + NOTES if reason in reasons]
+    if reasons & set(HOLDS):
+        return "on hold", ordered
+    if reasons & set(REVIEWS):
+        return "needs review", ordered
+    return "auto-accepted", ordered
 
 
 def facts(item: dict[str, object], truth: Truth) -> dict[str, object]:
     fields = truth["fields"]
     minor, currency = total_of(truth)
-    bank = fields.get("bankAccount", {})
-    po = fields.get("poNumber", {})
     return {
         "supplier": item["supplier"],
         "taxId": str(fields["supplierTaxId"]["value"]["id"]),
-        "bankAccount": (
-            str(bank["value"]["number"]) if bank.get("status") == "read" else None
-        ),
+        "bankAccount": printed_bank(truth),
         "number": str(fields["number"]["text"]),
         "issueDate": str(fields["issueDate"]["value"]),
         "total": minor,
         "currency": currency,
-        "poNumber": str(po["text"]) if po.get("status") == "read" else None,
+        "poNumber": printed_order(truth),
         "lines": [[quantity, amount] for _, quantity, amount in rows_of(truth)],
     }
 
 
-def can_take(case: dict[str, str], rule: str, outcome: str, truth: Truth) -> bool:
-    taken = sum(
-        case[name] not in ("open", "exact", "match", "none")
-        for name in ("po", "amount", "lines", "duplicate")
+def reconciled(items: list[dict[str, object]], split: str) -> list[dict[str, object]]:
+    return sorted(
+        (
+            item
+            for item in items
+            if item["source"] == "generated"
+            and item["split"] == split
+            and item["paper"] in RECONCILED
+        ),
+        key=lambda item: str(item["id"]),
     )
-    if taken >= 2 or case[rule] not in ("open", "exact", "match", "none"):
-        return False
-    if rule in ("amount", "lines") and case["po"] != "open":
-        return False
-    if rule == "po" and (case["amount"] != "exact" or case["lines"] != "match"):
-        return False
-    if outcome == "cap":
-        minor, currency = total_of(truth)
-        return minor // 100 > CAP[currency] + 1
-    return True
-
-
-def dealt(
-    order: list[dict[str, object]],
-    cases: dict[str, dict[str, str]],
-    truths: dict[str, Truth],
-    wanted: list[tuple[str, str]],
-) -> None:
-    start = 0
-    for rule, outcome in wanted:
-        for step in range(len(order)):
-            item = order[(start + step) % len(order)]
-            case = cases[str(item["id"])]
-            if can_take(case, rule, outcome, truths[str(item["id"])]):
-                case[rule] = outcome
-                start = (start + step + 1) % len(order)
-                break
-        else:
-            raise ValueError(f"no document can take {rule} {outcome}")
 
 
 def case_plan(
-    items: list[dict[str, object]], truths: dict[str, Truth], naive: bool = False
+    items: list[dict[str, object]],
+    truths: dict[str, Truth],
+    split: str = "test",
+    naive: bool = False,
 ) -> list[dict[str, object]]:
-    reconciled = [
-        item
-        for item in items
-        if item["source"] == "generated"
-        and item["split"] == "test"
-        and item["paper"] in RECONCILED
-    ]
-    reconciled.sort(key=lambda item: str(item["id"]))
-    cases: dict[str, dict[str, str]] = {}
-    for item in reconciled:
-        printed = item["language"] == "en"
-        cases[str(item["id"])] = {
-            "supplier": supplier_case(item),
-            "po": "open" if printed else "not printed",
-            "amount": "exact" if printed else "not printed",
-            "lines": "match" if printed else "not printed",
-            "duplicate": "none",
-            "bank": bank_case(item),
-        }
-    english = [item for item in reconciled if item["language"] == "en"]
-    vietnamese = [item for item in reconciled if item["language"] == "vi"]
-    if not naive:
-        rng = random.Random(f"{SEED}/cases")
-        rng.shuffle(english)
-        rng.shuffle(vietnamese)
-    dealt(
-        english,
-        cases,
-        truths,
-        [deviation for deviation in DEVIATIONS for _ in range(EACH)],
-    )
-    duplicates = [("duplicate", outcome) for outcome in DUPLICATES for _ in range(EACH)]
-    recorded = [item for item in vietnamese + english if supplier_case(item) != "none"]
-    dealt(recorded, cases, truths, duplicates)
+    members = reconciled(items, split)
+    rng = random.Random(f"{SEED}/cases/{split}")
+    found: dict[str, Deal] = {}
+    near = crowded(members, truths)
+    for name, wanted in DEALS[split].items():
+        group = [item for item in members if class_of(item) == name]
+        if naive:
+            group.sort(key=lambda item: str(item["id"]))
+            found.update(dealt(group, truths, wanted, random.Random(0), near))
+        else:
+            found.update(dealt(group, truths, wanted, rng, near))
     plan: list[dict[str, object]] = []
-    for item in reconciled:
-        case = cases[str(item["id"])]
+    for item in members:
+        truth = truths[str(item["id"])]
+        case = labels(item, found.get(str(item["id"]), Deal()), truth)
         verdict, reasons = decision(case)
         plan.append(
             {
@@ -184,7 +410,7 @@ def case_plan(
                 **case,
                 "decision": verdict,
                 "reasons": reasons,
-                "facts": facts(item, truths[str(item["id"])]),
+                "facts": facts(item, truth),
             }
         )
     return plan
@@ -198,14 +424,27 @@ def quoted(value: object) -> str:
     return "'" + str(value).replace("'", "''") + "'"
 
 
-def one_letter(name: str) -> str:
-    last = name[-1]
-    return name[:-1] + ("a" if last == "z" else chr(ord(last) + 1))
+def letters_of(name: str) -> list[int]:
+    return [at for at, char in enumerate(name) if char.isascii() and char.isalpha()]
 
 
-def one_digit(account: str) -> str:
-    digits = [index for index, char in enumerate(account) if char.isdigit()]
-    at = digits[-1]
+def next_letter(char: str) -> str:
+    if char in "zZ":
+        return chr(ord(char) - 25)
+    return chr(ord(char) + 1)
+
+
+def changed_letters(name: str, count: int) -> str:
+    places = letters_of(name)
+    chosen = [places[len(places) * (step + 1) // (count + 1)] for step in range(count)]
+    return "".join(
+        next_letter(char) if at in chosen else char for at, char in enumerate(name)
+    )
+
+
+def changed_digit(account: str) -> str:
+    digits = [at for at, char in enumerate(account) if char.isdigit()]
+    at = digits[len(digits) // 2]
     return account[:at] + str((int(account[at]) + 1) % 10) + account[at + 1 :]
 
 
@@ -226,11 +465,6 @@ def number_of(truth: Truth) -> str:
     return str(truth["fields"]["number"]["text"])
 
 
-def po_number(document: str, truth: Truth) -> str:
-    field = truth["fields"]["poNumber"]
-    return str(field["text"]) if field.get("status") == "read" else f"PO-{document}"
-
-
 SCHEMA = """CREATE TABLE suppliers (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,
@@ -240,7 +474,7 @@ SCHEMA = """CREATE TABLE suppliers (
 CREATE TABLE purchase_orders (
   id INTEGER PRIMARY KEY,
   supplier_id INTEGER NOT NULL REFERENCES suppliers (id),
-  number TEXT NOT NULL,
+  number TEXT,
   status TEXT NOT NULL CHECK (status IN ('open', 'closed')),
   currency TEXT NOT NULL,
   total_minor INTEGER NOT NULL
@@ -275,144 +509,169 @@ def shifted(day: str, days: int) -> str:
     return (date.fromisoformat(day) - timedelta(days=days)).isoformat()
 
 
+@dataclass
+class Book:
+    lines: list[str]
+    orders: int = 0
+    invoices: int = 0
+
+    def order(
+        self,
+        owner: int,
+        number: str | None,
+        status: str,
+        currency: str,
+        total: int,
+        truth: Truth,
+        lines: str,
+    ) -> None:
+        self.orders += 1
+        minor, _ = total_of(truth)
+        rows = rows_of(truth)
+        self.lines.append(
+            insert(
+                "purchase_orders",
+                (self.orders, owner, number, status, currency, total),
+            )
+        )
+        changed = max(range(len(rows)), key=lambda at: rows[at][1])
+        issued = str(truth["fields"]["issueDate"]["value"])
+        for line, (description, quantity, amount) in enumerate(rows, start=1):
+            extra = total - minor if line == len(rows) else 0
+            ordered, received = quantity, quantity
+            if line - 1 == changed and lines == "over order":
+                ordered = max(quantity - 1000, 0)
+            if line - 1 == changed and lines == "short":
+                received = max(quantity - 1000, 0)
+            self.lines.append(
+                insert(
+                    "purchase_order_lines",
+                    (self.orders, line, description, ordered, amount + extra),
+                )
+            )
+            self.lines.append(
+                insert(
+                    "goods_receipts",
+                    (self.orders, line, received, shifted(issued, 2)),
+                )
+            )
+
+    def invoice(
+        self, owner: int, number: str, issued: str, currency: str, total: int
+    ) -> None:
+        self.invoices += 1
+        self.lines.append(
+            insert("invoices", (self.invoices, owner, number, issued, currency, total))
+        )
+
+
+def supplier_records(
+    items: list[dict[str, object]],
+    truths: dict[str, Truth],
+    plan: list[dict[str, object]],
+    split: str,
+) -> tuple[dict[str, int], list[tuple[int, str, str | None, str | None]]]:
+    by_id = {str(item["id"]): item for item in items}
+    owners: dict[str, int] = {}
+    records: list[tuple[int, str, str | None, str | None]] = []
+    near: list[str] = []
+    for case in plan:
+        item = by_id[str(case["id"])]
+        name = str(item["supplier"])
+        role = role_of(name)
+        if role == "near miss":
+            if name not in near:
+                near.append(name)
+            continue
+        if name in owners:
+            continue
+        truth = truths[str(case["id"])]
+        tax = str(truth["fields"]["supplierTaxId"]["value"]["id"])
+        bank = printed_bank(truth)
+        record_id = len(records) + 1
+        if role == "tax ID, account changed":
+            record = (record_id, name, tax, changed_digit(bank) if bank else None)
+        elif role == "tax ID, other name":
+            record = (record_id, ACCOUNT_CHANGED[split], tax, bank)
+        elif role == "tax ID":
+            record = (record_id, name, tax, bank)
+        elif role == "name":
+            record = (record_id, name, None, bank)
+        else:
+            record = (record_id, changed_letters(name, 1), None, bank)
+        owners[name] = record_id
+        records.append(record)
+    for name in near:
+        record_id = len(records) + 1
+        owners[f"near {name}"] = record_id
+        records.append((record_id, changed_letters(name, 3), None, None))
+    return owners, records
+
+
 def seed_sql(
     items: list[dict[str, object]],
     truths: dict[str, Truth],
     plan: list[dict[str, object]],
+    split: str = "test",
 ) -> str:
     by_id = {str(item["id"]): item for item in items}
-    suppliers: dict[str, tuple[int, str, str | None, str | None]] = {}
-    lines = ["PRAGMA foreign_keys = ON;", "BEGIN;", SCHEMA.rstrip()]
-
-    def supplier_record(item: dict[str, object], truth: Truth) -> int | None:
-        name = str(item["supplier"])
-        if name in suppliers:
-            return suppliers[name][0]
-        case = supplier_case(item)
-        if case == "none":
-            return None
-        fields = truth["fields"]
-        tax = str(fields["supplierTaxId"]["value"]["id"])
-        bank_field = fields.get("bankAccount", {})
-        bank = (
-            str(bank_field["value"]["number"])
-            if bank_field.get("status") == "read"
-            else None
-        )
-        if bank is not None and bank_case(item) == "one-digit":
-            bank = one_digit(bank)
-        record: tuple[int, str, str | None, str | None]
-        if case == "tax-id-other-name":
-            others = sorted(
-                str(other["supplier"])
-                for other in items
-                if other["source"] == "generated"
-                and other["split"] == "test"
-                and other["language"] == "en"
-                and other["paper"] in RECONCILED
-                and supplier_case(other) == "tax-id"
-            )
-            record = (len(suppliers) + 1, others[0], tax, bank)
-        elif case == "tax-id":
-            record = (len(suppliers) + 1, name, tax, bank)
-        elif case == "name":
-            record = (len(suppliers) + 1, name, None, bank)
-        else:
-            record = (len(suppliers) + 1, one_letter(name), None, bank)
-        suppliers[name] = record
-        return record[0]
-
-    ordered = sorted(plan, key=lambda case: str(case["id"]))
-    owners = {
-        str(case["id"]): supplier_record(
-            by_id[str(case["id"])], truths[str(case["id"])]
-        )
-        for case in ordered
-    }
-    for record in sorted(suppliers.values()):
-        lines.append(insert("suppliers", record))
-    record_ids = sorted(record[0] for record in suppliers.values())
+    owners, records = supplier_records(items, truths, plan, split)
+    book = Book(["PRAGMA foreign_keys = ON;", "BEGIN;", SCHEMA.rstrip()])
+    book.lines += [insert("suppliers", record) for record in records]
+    other = next(record for key, record in owners.items() if key.startswith("near "))
     numbers = {
         (str(by_id[str(case["id"])]["supplier"]), number_of(truths[str(case["id"])]))
-        for case in ordered
+        for case in plan
     }
-    order_id = 0
-    invoice_id = 0
-    missing = 0
-    for case in ordered:
+    others = 0
+    unnamed = 0
+    for case in plan:
         document = str(case["id"])
         truth = truths[document]
-        owner = owners[document]
+        name = str(by_id[document]["supplier"])
+        if case["supplier"] == "none":
+            continue
+        owner = owners[name]
         minor, currency = total_of(truth)
         issued = str(truth["fields"]["issueDate"]["value"])
-        po_owner = owner
-        if case["po"] == "missing":
-            missing += 1
-            po_owner = None
-            if missing % 2 == 0:
-                po_owner = next(other for other in record_ids if other != owner)
-        if po_owner is not None:
-            order_id += 1
-            difference = gap(str(case["amount"]), minor, currency)
-            status = "closed" if case["po"] == "closed" else "open"
-            lines.append(
-                insert(
-                    "purchase_orders",
-                    (
-                        order_id,
-                        po_owner,
-                        po_number(document, truth),
-                        status,
-                        currency,
-                        minor + difference,
-                    ),
-                )
+        po, lines = str(case["po"]), str(case["lines"])
+        number = printed_order(truth)
+        if po in ("open", "closed", "found by total"):
+            total = ordered_total(str(case["amount"]), str(case["side"]), truth)
+            if total is None:
+                raise ValueError(f"{document}: no order total for {case['amount']}")
+            status = "closed" if po == "closed" else "open"
+            book.order(owner, number, status, currency, total, truth, lines)
+        elif po == "other supplier":
+            book.order(other, number, "open", currency, minor, truth, "match")
+        elif po == "several by total":
+            book.order(owner, None, "open", currency, minor, truth, "match")
+            book.order(owner, None, "open", currency, minor, truth, "match")
+        elif po == "no order named":
+            unnamed += 1
+            total = ordered_total("cap", "over" if unnamed % 2 else "under", truth)
+            if total is None:
+                raise ValueError(f"{document}: no order total beyond the cap")
+            book.order(owner, None, "open", currency, total, truth, "match")
+        paper_number = number_of(truth)
+        elsewhere = paper_number + "1"
+        while (name, elsewhere) in numbers:
+            elsewhere += "1"
+        duplicate = str(case["duplicate"])
+        if duplicate == "number":
+            book.invoice(
+                owner, paper_number, shifted(issued, 30), currency, minor + 1000
             )
-            rows = rows_of(truth)
-            short = max(range(len(rows)), key=lambda at: rows[at][1])
-            for line, (description, quantity, amount) in enumerate(rows, start=1):
-                extra = difference if line == len(rows) else 0
-                lines.append(
-                    insert(
-                        "purchase_order_lines",
-                        (order_id, line, description, quantity, amount + extra),
-                    )
-                )
-                received = (
-                    quantity - 1000
-                    if case["lines"] == "short" and line - 1 == short
-                    else quantity
-                )
-                lines.append(
-                    insert(
-                        "goods_receipts", (order_id, line, received, shifted(issued, 2))
-                    )
-                )
-        if owner is not None and case["duplicate"] in DUPLICATES:
-            invoice_id += 1
-            number = number_of(truth)
-            if case["duplicate"] == "number":
-                earlier = (
-                    invoice_id,
-                    owner,
-                    number,
-                    shifted(issued, 30),
-                    currency,
-                    minor + 1000,
+        elif duplicate in ("seven days", "eight days"):
+            days = 7 if duplicate == "seven days" else 8
+            book.invoice(owner, elsewhere, shifted(issued, days), currency, minor)
+        elif duplicate == "other supplier":
+            others += 1
+            if others % 2:
+                book.invoice(
+                    other, paper_number, shifted(issued, 30), currency, minor + 1000
                 )
             else:
-                days = 7 if case["duplicate"] == "seven-days" else 8
-                other = number + "1"
-                while (str(by_id[document]["supplier"]), other) in numbers:
-                    other += "1"
-                earlier = (
-                    invoice_id,
-                    owner,
-                    other,
-                    shifted(issued, days),
-                    currency,
-                    minor,
-                )
-            lines.append(insert("invoices", earlier))
-    lines.append("COMMIT;")
-    return "\n".join(lines) + "\n"
+                book.invoice(other, elsewhere, shifted(issued, 3), currency, minor)
+    book.lines.append("COMMIT;")
+    return "\n".join(book.lines) + "\n"

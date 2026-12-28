@@ -6,11 +6,21 @@ import cv2
 from fair_copy_batch.damage.document import base_from, damage
 from fair_copy_batch.generator.generate import build
 from fair_copy_batch.generator.truth import fill
-from fair_copy_batch.golden import trivial
+from fair_copy_batch.golden import sealed, trivial
 from fair_copy_batch.golden.sets import OUT, sha256
 
 LEVELS = ("light", "medium", "heavy")
 ENOUGH = 100
+RULE_INPUTS = (
+    "supplierName",
+    "supplierTaxId",
+    "bankAccount",
+    "number",
+    "issueDate",
+    "total",
+    "poNumber",
+    "lineItems.quantity",
+)
 
 
 def field_of(key: str) -> str:
@@ -129,8 +139,31 @@ def merged(folder: Path) -> dict[str, object]:
     for path in sorted(folder.glob("shard-*.json")):
         found += json.loads(path.read_text())
     found.sort(key=lambda document: str(document["id"]))
+    kept = {
+        str(item["id"])
+        for item in sealed.unsealed(json.loads((OUT / "sets.json").read_text()))
+    }
+    unsealed = [document for document in found if str(document["id"]) in kept]
     return {
         "damaged images alone, test": image_reader(found),
         **table(found),
+        "without the sealed": table(unsealed),
+        "doubtful rule inputs of the test cases": doubtful_inputs(found),
         "documents": found,
     }
+
+
+def doubtful_inputs(found: list[dict[str, object]]) -> dict[str, list[str]]:
+    by_id = {str(document["id"]): document for document in found}
+    inputs: dict[str, list[str]] = {}
+    for case in json.loads((OUT / "cases.json").read_text()):
+        values = by_id[str(case["id"])]["values"]
+        assert isinstance(values, dict)
+        doubtful = [
+            key
+            for key, (_, doubt) in values.items()
+            if doubt and field_of(key) in RULE_INPUTS
+        ]
+        if doubtful:
+            inputs[str(case["id"])] = doubtful
+    return inputs
