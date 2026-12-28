@@ -28,7 +28,7 @@ The hashes the runners printed for the files they made: `sets.json` `f17d66a2…
 - **Two seeds gave one paper.** The first draw stopped: layout one's seed 28 was drawn into calibration, and it is the base of HI-5, whose truth differs from it by its id alone (the hidden line is not a truth field). The supplier and number of an HI paper now count with its base's papers, so the bases of HI-1 to HI-6 are refused as papers of their own; a test holds it.
 - **The spike's 20 receipts match 29 labels** of CORD's dev split by their four amounts: several receipts print only a total, and their images, which would tell them apart, were never fetched. All 29 are kept out of the fit.
 - **Test told from calibration.** With calibration's first mix of papers (55 invoices, 15 long, 40 of layout one, 25 receipts, 15 orders), the trivial reader told test from calibration on the papers they share at 0.596, chance 0.5, p 0.01. Calibration's mix now follows the test split's (65, 18, 46, 14, 7): 0.561, p 0.095.
-- **The duplicates told by the paper.** Dealt in the order of the papers' names, the duplicate cases fell mostly on Vietnamese papers and were told at 0.485, chance 0.25, p 0.005; dealt over a shuffled order, 0.288, p 0.144.
+- **The duplicates told by the paper.** Dealt in the order of the papers' names, the duplicate cases were told at 0.485, chance 0.25, p 0.005; dealt over a shuffled order, 0.288, p 0.144. _Corrected in the second round:_ this log first said the duplicates of the first draw fell mostly on Vietnamese papers. They did not: no duplicate ever fell on a Vietnamese paper, in either draw, since the dealing counted `not printed` as an outcome already taken (the attack's R5); the 0.485 came from the English papers' order of names.
 
 ## The sets, the cases and the figures
 
@@ -55,18 +55,91 @@ A script outside the repository writes each fault into its file, runs the test n
 
 Two tests failed first on the code they test, before it was right: the sealed thirty's test counted the refusal's words with the thirty, and the reader test refused `command.py`, which then wrote the sealed list; the list is now written by `sealed.py` alone.
 
+## The second round: the attack, the review and the planner's decision
+
+Read first: the attack on `d1b6361` (eight findings on the cases, eight on the splits, two missed by each attacker), the review of `d1b6361` (B1, S1 to S4, N1 to N7) and the planner's amendment to section 2 for an invoice that prints no order number, now in the plan with its date and reason.
+
+**The broken engines, red first.** `batch/tests/test_golden_engines.py` was written before the cases were dealt again, and run on the cases and records of `d1b6361`: the decider of section 2 (with the amendment) got all 86 decisions, and eleven of the twenty-one broken engines lost fewer than five, nine of them none. Then the cases were dealt again; the same test, now:
+
+| Engine                                       | `d1b6361`, all 86 | `d1b6361`, without its sealed 71 | Now, all 86 | Now, without the sealed 71 |
+| -------------------------------------------- | ----------------- | -------------------------------- | ----------- | -------------------------- |
+| the decider of section 2                     | 0 of 86           | 0 of 71                          | 0 of 86     | 0 of 71                    |
+| no order rule                                | 3 of 86           | 3 of 71                          | 24 of 86    | 20 of 71                   |
+| closed orders accepted                       | 0 of 86           | 0 of 71                          | 5 of 86     | 4 of 71                    |
+| another supplier's order accepted            | 0 of 86           | 0 of 71                          | 5 of 86     | 4 of 71                    |
+| overcharges passed                           | 0 of 86           | 0 of 71                          | 6 of 86     | 3 of 71                    |
+| undercharges passed                          | 10 of 86          | 9 of 71                          | 6 of 86     | 4 of 71                    |
+| 1% lost, GBP                                 | 0 of 86           | 0 of 71                          | 5 of 86     | 2 of 71                    |
+| 1% lost, VND                                 | 0 of 86           | 0 of 71                          | 0 of 86     | 0 of 71                    |
+| cap lost, GBP                                | 7 of 86           | 6 of 71                          | 6 of 86     | 4 of 71                    |
+| cap lost, VND                                | 2 of 86           | 2 of 71                          | 6 of 86     | 5 of 71                    |
+| received quantity never read                 | 6 of 86           | 5 of 71                          | 5 of 86     | 3 of 71                    |
+| ordered quantity never read                  | 0 of 86           | 0 of 71                          | 5 of 86     | 5 of 71                    |
+| duplicates by number only                    | 7 of 86           | 7 of 71                          | 5 of 86     | 4 of 71                    |
+| duplicates by total only                     | 9 of 86           | 8 of 71                          | 5 of 86     | 3 of 71                    |
+| duplicates over all suppliers                | 0 of 86           | 0 of 71                          | 6 of 86     | 5 of 71                    |
+| duplicate window of 6 days                   | 7 of 86           | 7 of 71                          | 5 of 86     | 4 of 71                    |
+| duplicate window of 8 days                   | 7 of 86           | 5 of 71                          | 6 of 86     | 4 of 71                    |
+| no bank rule                                 | 12 of 86          | 9 of 71                          | 5 of 86     | 5 of 71                    |
+| name at any distance up to 15 letters        | 0 of 86           | 0 of 71                          | 7 of 86     | 7 of 71                    |
+| an exact name refused                        | 19 of 86          | 15 of 71                         | 28 of 86    | 23 of 71                   |
+| a doubt about the order passed over          | 0 of 86           | 0 of 71                          | 5 of 86     | 5 of 71                    |
+| an invoice equal to its order sent to review | 19 of 86          | 15 of 71                         | 12 of 86    | 11 of 71                   |
+
+`1% lost, VND` cannot be made to fail: no Vietnamese paper totals under 1,000,000 VND, so 1% of its order always exceeds 10,000 VND and the cap is the tighter half. It is named as untried in `docs/golden.md`, and the test holds that it loses nothing. Without the sealed thirty, eleven engines lose fewer than five; the document says entry 16 prints that column and entry 27 scores all 86.
+
+**What moved, and why.** No English test invoice totalled under 149.93, so no order was small enough for 1% to bind (the attack's R3), and Lowmoor, whose changed account holds every one of its papers, had 18. The rule for test and dev invoices now takes at most six of the changed account's supplier and the first eight under 100.00 of the others. Test: seeds 212, 248, 265, 301, 306, 340, 349 and 376 (Lowmoor) out; 850, 987, 2453, 3521, 3902, 4564, 6083 and 6236 (Quillfield and Silverbirch) in. Dev: 62, 101, 126, 147, 181, 194 (Fennhallow), 218 and 231 out; 238, 897, 903, 1027, 1100, 1105, 1163 and 1207 in. The damage plan was dealt again over the new list, the sealed thirty drawn again by their seed (`b91cefe0…`), and the readability counted again on the runners. Calibration did not move.
+
+| Finding                                                     | What was done                                                                                                                                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1, SPLIT-1: the order rule decided no paper                | the cases are dealt again by templates; each outcome that changes a decision is the only reason on at least two papers, and the order rule's engines lose 5 to 24 decisions           |
+| R2, SPLIT-3: no clean English invoice                       | ten wholly clean English papers, all unsealed, a test holds ten; decisions by language and layout, the silent-error denominators and what gave are in `docs/golden.md`                |
+| R3, SPLIT-4: one sign, no small order, no over-ordered line | both signs of `within`, `cap`, `one per cent` and `outside`, held by a test; eight invoices under 100.00; `over order` beside `short`; VND judged against the order found             |
+| R4, SPLIT-2: outcomes nobody could find                     | the amendment; an order no paper names is filed without a number; amount and lines are `no order` where there is none; the decider skips no paper                                     |
+| R5: no Vietnamese duplicate                                 | duplicates on layout one; another supplier's earlier invoice with a paper's number or total; the first-draw sentences corrected here and in `docs/golden.md`                          |
+| R6, SPLIT-5: one supplier for name and bank                 | the changed account is Lowmoor's, found by tax number; a firm three letters from layout two's off-file seller is on file; letters and digits change in the middle                     |
+| R7: decisions on doubtful values                            | `readability.json` lists each case's doubtful rule inputs; entry 16 reports those papers apart                                                                                        |
+| R8, B1: the sealed thirty in every count                    | every count stands beside its count without the thirty; the outcomes under ten are named; which entry may score what is written in `docs/golden.md` and in plan entries 11, 13 and 16 |
+| Missed: no cases outside the test split                     | `db/seed-dev.sql` and `cases-dev.json`, dealt the same way; "accept a name one letter away" is gone                                                                                   |
+| Missed: no denominator for silent errors                    | 13 right acceptances, by language and layout, with their Wilson bounds                                                                                                                |
+| SPLIT-6                                                     | `docs/golden/distinct.json` counts the distinct values behind each field; the half-width is called a lower bound; entry 11 resamples by party and by document                         |
+| SPLIT-7                                                     | the mix is kept because it is the test split's; the splits are still told apart within each kind                                                                                      |
+| SPLIT-8, S1                                                 | 8 calibration and 29 dev templates of FATURA, with 6 or 7 and 3 or 4 documents                                                                                                        |
+| S2                                                          | the workflow's job `merge` merges the shards and fails on a difference; it went red first on the stale file                                                                           |
+| S3                                                          | tests of the decision table, the empty places, the spike's mark, the papers of each kind and the invoice rule; what only the workflow holds is said in `docs/golden.md`               |
+| S4                                                          | the README lists the golden set under what works                                                                                                                                      |
+| N1, N2, N5, N6, N7                                          | in words, in `docs/golden.md` and in plan entries 10b, 11, 13, 15 and 16                                                                                                              |
+| N3, N4                                                      | limits in `docs/golden.md`, for entry 12                                                                                                                                              |
+
+**Each new test failing once**, by the same kind of script:
+
+| Planted fault                                                | Exit | Red                                                                 |
+| ------------------------------------------------------------ | ---- | ------------------------------------------------------------------- |
+| E1 a label written by hand against the records               | 1    | test_the_decider_of_section_2_finds_every_label_of_every_paper      |
+| E2 the cases and records of d1b6361                          | 1    | test_every_broken_engine_loses_five_decisions_or_is_named_untried   |
+| E3 a number of the engines table changed                     | 1    | test_the_document_prints_the_engines_table                          |
+| E4 a dev decision written by hand against the table          | 1    | test_the_decision_table_of_cases_gives_every_committed_decision     |
+| E5 every outside amount on one side                          | 1    | test_each_changing_outcome_is_the_only_reason_on_some_papers        |
+| E6 a clean invoice given a near miss                         | 1    | test_ten_english_invoices_are_wholly_clean                          |
+| E7 a count of the outcomes table changed                     | 1    | test_the_document_prints_every_outcome_with_and_without_the_sealed  |
+| E8 five invoices of the changed account allowed              | 1    | test_small_invoices_and_the_changed_account_are_drawn_by_their_rule |
+| E9 an empty place moved from test to dev                     | 1    | test_every_split_holds_the_papers_it_was_drawn_with                 |
+| E10 the spike's mark moved to another label                  | 1    | test_the_spike_mark_stands_on_the_labels_it_was_matched_to          |
+| E11 two papers of one supplier with one order number         | 1    | test_no_two_papers_meet_a_rule_between_them                         |
+| S2: `readability.json` left as it was while the papers moved | 1    | the workflow's job `merge`, on the first run of this round          |
+
 ## Departures
 
 - **No unreadable bank account.** The case is in the rule, but no value of a generated paper is known to be unreadable (`docs/damage.md`); it waits for entry 10b, now in the plan.
-- **Supplier and bank outcomes go by supplier**, since they live in a supplier's record: the 16 papers of `one-digit` are one supplier's, and the supplier outcomes stand on one to three suppliers each.
+- **Supplier and bank outcomes go by supplier**, since they live in a supplier's record: the 10 papers of `changed` are Lowmoor's, found by its tax number, and each supplier outcome stands on one to three suppliers.
 - **The 20 receipts of the spike are 29**, by their labels; all 29 are kept out of the fit.
 - **The CORD and FATURA documents of the sealed thirty are hashed over their labels**, not their images, which no entry has fetched.
 - **CORD's and FATURA's counts are below what the plan foresaw**: 46 CORD receipts with a total (±8.9 points, not ±8.5), 105 of CORD's four amount fields (±5.8, not ±4.8 to ±4.2), 124 rows (±6.3, not ±4.7), 204 FATURA header fields (±4.1, not ±3.4). Every field can still be scored with its interval.
 - **Calibration's mix of papers** is the test split's, not the first draw's.
-- **The Vietnamese papers print no order number or bank account**: their order is found by supplier and total, and the order, amount, lines and bank rules are written `not printed` for them.
+- **The Vietnamese papers print no order number or bank account**: by the planner's amendment to section 2 their order is found by supplier and total, and the amount and lines are judged against it; the bank rule is `not printed` for them.
 - **The tolerance's "1.00 USD" is read as 1.00 of the currency** for pounds, dollars and euros.
 - **The sizes of the dev sets**, which the plan leaves open: 100 generated papers, 100 FATURA invoices, all 789 CORD train receipts.
-- **CI reproduces the drawings, the plan, the cases and the sealed list on every run, and renders one paper of each kind in each split**; the whole list, byte for byte, is made again by `golden.yml` on both platforms, not on every run.
+- **CI reproduces the drawings, the damage plan and the sealed list on every run, and renders one paper of each kind in each split**; the cases, the readability and the trivial reader are made again only by `golden.yml`, on both platforms, run by hand. _Corrected in the second round:_ this line first said CI reproduces the cases; no test called `cases.py`, `readable.py` or `trivial.py` (the review's S3).
 - **`docs/golden/` joins `.prettierignore`**, as `docs/generator/samples/` did: Prettier would reformat files `npm run golden` makes byte for byte.
 - **`readability.json` comes from the runners**, merged here; `npm run golden` does not make it, since the damage takes a runner's hour.
 
@@ -84,5 +157,4 @@ Before every push, every added line was counted against the 7,311 printed rows o
 ## Not verified
 
 - The trivial reader is one reader of a few features; a cleverer one could tell more.
-- The fuzzy threshold that entry 16 will set must accept a name one letter away; this entry writes that decision down but cannot check a threshold that does not exist yet.
 - Kane's papers and receipts are empty places.

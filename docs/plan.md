@@ -103,6 +103,8 @@ A logistic calibrator is fitted only on the calibration split. The flag threshol
 | Bank account | Differs from the record, **or is unreadable**: always *on hold*. |
 | Line items | Three-way match of PO line, received quantity and invoice quantity. Short delivery: flagged. |
 
+*Amended on 29 December 2026 by the planner, in entry 10, because the attack on the golden set found that the table gives no single reading for an invoice that prints no order number (nine English papers of the test split and every Vietnamese one): when an invoice prints no order number, the order is looked up by the supplier and a total within the tolerance. Exactly one open order found is the order, and the reason says "found by total"; none or several is *needs review*, "no order named". Amount and lines are then judged against the order found, in VND with its own tolerance too.*
+
 A document is released only when every flag is cleared and the reconciliation decision is *match*.
 
 ## 3. Where it runs and what it costs
@@ -292,6 +294,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 
     - *Built on 29 December 2026 (`docs/golden.md`): the sets, the sealed thirty, the damage plan, `db/seed.sql` with its cases, and what a trivial reader can tell. No case of an unreadable bank account stands in it, since no value here is known to be unreadable (entry 10b).*
 10b. **Surely unreadable values.** *Added on 29 December 2026, in entry 10.* A ladder of damage beyond heavy on generated papers of the dev and test splits, in the three kinds whose heavy level still left values that readers read (the review of entry 7 read 37 of 41 values the rule called unreadable, most under noise and blur): blur from σ 1.75 upward in steps of 0.25, noise from 15,000 specks of 3 px upward, and fade below 25% of the ink kept. At each rung, crops of 100 values of each field type are read blind by three readers who did not build the damage and see no truth, kind or level; a value fails when no reader gets every character right, and a rung is surely unreadable for a field type when at least 95 of its 100 values fail. Only those values may stand `unreadable` without doubt, so that entry 11 can score whether a reader gives up when it should, and the bank-account case of entry 16 can be built. Verifiable: the ladder's records, the readers' sheets and the counts per rung. Depends on: 10.
+    - *Added on 29 December 2026, after the review of entry 10: the readers' crops of test papers are a look at test documents. Log the look in `docs/evals/test-looks.md` and leave the sealed thirty out.*
 
 *Phase 3: measure, then extract*
 
@@ -299,16 +302,20 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
     - *Changed on 28 December 2026, in entry 9: there is no FCC block; the real-document blocks are CORD, Kane's receipts and the print-and-capture set.*
     - Report fields the label has on their own: the spike counted a `null` reading of a field the label lacks as right, and 17 of A's 20 right services on CORD's dev receipts are such cases.
     - Use each currency's own minor digits: the spike's `amounts.py` fixes two, right for IDR, but VND has none (section 2), so reusing it would scale VND by 100.
+    - *Added on 29 December 2026, in entry 10: `docs/golden/readability.json` counts each field with and without the sealed thirty; print the figure without them. Print beside each field the number of distinct values behind it (`docs/golden/distinct.json`): the Wilson half-width counts repeats of one party as independent, so it is a lower bound. Resample by supplier and buyer for party fields and by document for rows, and print no line-item figure for one kind of damage alone.*
 12. **`compare`, baselines and the test-look log.** Verifiable: empty and oracle-text baselines committed with intervals. Depends on: 11.
     - *Changed on 28 December 2026, in entry 9: no FCC block in `compare`, the baselines or the test-look log.*
     - The rule mapper does not reuse the spike's keyword match as is: it matches substrings after mapping look-alike characters, so `SPAGHETTI` and `BOTTLE` count as total, `TAXI` as tax and `RESERVASI` as service; subtotal, tax and service take the first match in reading order, and total takes the largest amount among its matches.
     - The rule mapper bounds every amount: the spike's `largest-amount` fallback had no bound, read a non-amount number off a real receipt as a total, and a dotted date such as `15.04.2019` parses as an amount.
 13. **Extractor A, full run** on sharded runners; predictions committed (field values only for real documents). Verifiable: results by source in `docs/evals/results.md`, and runner-hours logged. Depends on: 2, 12.
+    - *Added on 29 December 2026, in entry 10: leave the sealed thirty out of the run (`sealed.unsealed`).*
 14. **Extractor B-small, full run**, using whole pages or crops as the spike decided. Verifiable: 100% schema-valid output, results by source, and runner-hours within budget. Depends on: 2, 12.
     - B's CORD block is labelled "possibly seen in training" and never read as accuracy on unseen documents; Kane's receipts and the print-and-capture set carry that claim. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
 15. **Merge, confidence and calibration.** Calibrator and threshold frozen on the calibration split; the curves; CI threshold 3 set. Verifiable: curves and silent-error rates committed. Depends on: 13, 14.
     - An A–B agreement signal calibrated on CORD's dev split, which either model may have seen in training, may be overconfident on unseen documents: the CORD curves are labelled "possibly seen in training", and the claim about unseen real documents rests on Kane's receipts and the print-and-capture set. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
+    - *Added on 29 December 2026, in entry 10: test and calibration papers are still told apart within each kind of paper by lines, amounts and file size (`docs/golden.md`); report calibration by kind of paper.*
 16. **Reconciliation engine**, scored on extracted values. Verifiable: false and missed holds per case, with intervals, and an unreadable bank account holds. Depends on: 15. *Added on 28 December 2026, in entry 7: a bank account that a damaged truth calls unreadable is no proof that a hold is right; there `unreadable` is the damage rule's call, its record marks it doubtful, and nobody may score a damaged truth without its record (`docs/damage.md`).*
+    - *Added on 29 December 2026, in entry 10: build and tune on the dev cases (`db/seed-dev.sql`, `docs/golden/cases-dev.json`) and read the test cases once. Score `reasons` as well as `decision`; report apart the papers whose decision hangs on a doubtful value, which each test case lists; and print each case's n without the sealed thirty, since several cases stand on fewer than ten until entry 27 (`docs/golden.md`).*
 17. **Guardrails.** Fixtures: a decompression bomb, wrong magic bytes, an encrypted PDF, a page-count bomb, hidden text. Verifiable: CI threshold 6 holds. Depends on: 15.
 
 *Phase 4: the site, on synthetic images*

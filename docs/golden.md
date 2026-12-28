@@ -27,8 +27,8 @@ Most of the test set comes from the same hand as the code that will read it. Bef
 | Source                                     | Test            | Calibration | Dev     | Drawn by                                                                                                                                                                                      |
 | ------------------------------------------ | --------------- | ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CORD v2, real receipts                     | 50              | 100         | 789     | test: 50 of the 99 written labels of CORD's official test split, seed `golden-2026-12-29/cord/test`; calibration: all 100 of the official dev split; dev: all 789 of the official train split |
-| FATURA, synthetic invoices on real layouts | 30              | 50          | 100     | spread over the templates of each split of `docs/data/fatura-templates.json`: 3 of each of 10 test templates, 5 of each of 10 calibration templates, 3 or 4 of each of 30 dev templates       |
-| Generated, damaged                         | 100             | 150         | 100     | the first seeds whose parties all stand in the split (`docs/generator.md`, "Splits"), paper by paper                                                                                          |
+| FATURA, synthetic invoices on real layouts | 30              | 50          | 100     | spread over the templates of each split of `docs/data/fatura-templates.json`: 3 of each of 10 test templates, 6 or 7 of each of 8 calibration templates, 3 or 4 of each of 29 dev templates   |
+| Generated, damaged                         | 100             | 150         | 100     | the first seeds whose parties all stand in the split (`docs/generator.md`, "Splits"), paper by paper, with the rule for test and dev invoices below                                           |
 | Kane's own receipts                        | 20 empty places |             |         | entry 24                                                                                                                                                                                      |
 | Printed and photographed                   | 30 empty places |             |         | entry 23, from papers we generated and FATURA's                                                                                                                                               |
 | **All**                                    | **230**         | **300**     | **989** |                                                                                                                                                                                               |
@@ -50,9 +50,10 @@ The generated papers, by kind:
 ## How they were drawn
 
 - **Generated papers.** For each kind of paper the seeds are read from 1 upward. A seed is taken for a split when every party it draws (supplier and buyer, seller and buyer, the shop) stands in that split in `SPLITS`, and refused when its supplier and number repeat a paper already taken, when its content repeats one, or when its truth does not fill without a flag. HI-1 to HI-6 stand in the test split; each is built on an ordinary paper (HI-1 to HI-3 on English invoices of seeds 110, 11 and 81, HI-4 to HI-6 on layout one's seeds 2, 28 and 32), so those six seeds are refused as papers of their own: the first draw took layout one's seed 28 into calibration, and the check that no content repeats found it.
-- **Calibration's mix of papers follows the test split's.** The first draw gave calibration 55 invoices, 15 long, 40 of layout one, 25 receipts and 15 orders; a trivial reader then told test from calibration on the papers they share at 0.596, chance 0.5, p 0.01 (below). The calibration split now holds 65, 18, 46, 14 and 7, the test split's shares with layout two and the HI papers counted as their bases, and the same reader gives 0.561, p 0.095.
-- **CORD.** The official splits are kept: test → test, dev → calibration, train → dev. The 20 receipts entry 2 scored stand in the dev split; by their four amounts they match 29 labels, since several receipts print only a total, so all 29 carry `look: spike-1` and `fit: false`: they are kept out of what fits the calibrator, and the look is the first line of `docs/evals/test-looks.md`.
-- **FATURA.** The template split of entry 8, three or five documents of each template, so no template stands on two sides.
+- **Calibration's mix of papers follows the test split's.** The first draw gave calibration 55 invoices, 15 long, 40 of layout one, 25 receipts and 15 orders. The calibration split now holds 65, 18, 46, 14 and 7, the test split's shares with layout two and the HI papers counted as their bases. The mix is kept because it is the test split's, not because a p-value moved: test and calibration are still told apart within each kind of paper, by lines, amounts and file size, since the splits are drawn by party (the attack's reader: long invoices 0.847, layout one 0.726, English invoices 0.681). Entry 15 reports calibration by kind of paper.
+- **The test and dev invoices.** Of the forty test invoices, six at most are Lowmoor's, whose account on file is changed, so that every Lowmoor paper is on hold and tries the bank rule alone; and eight are the first invoices under 100.00 of the other two suppliers, so that an order is small enough for 1% to be the tighter half of the amount rule (no test invoice was under 149.93 before). The dev invoices follow the same rule with Fennhallow. So eight Lowmoor test invoices (seeds 212, 248, 265, 301, 306, 340, 349 and 376) gave way to eight smaller ones of Quillfield and Silverbirch (seeds 850, 987, 2453, 3521, 3902, 4564, 6083 and 6236); in dev, six of Fennhallow and the last two of the forty by seed (seeds 62, 101, 126, 147, 181, 194, 218 and 231) gave way to eight under 100.00 (seeds 238, 897, 903, 1027, 1100, 1105, 1163 and 1207); the damage plan was dealt again over the new list, the sealed thirty drawn again by their seed, and the readability counted again on the runners.
+- **CORD.** The official splits are kept: test → test, dev → calibration, train → dev. The 20 receipts entry 2 scored stand in CORD's official dev split, which is our calibration split; by their four amounts they match 29 labels, since several receipts print only a total, so all 29 carry `look: spike-1` and `fit: false`: they are kept out of what fits the calibrator, and the look is the first line of `docs/evals/test-looks.md`.
+- **FATURA.** The template split of entry 8, so no template stands on two sides: 3 documents of each of the 10 test templates, 6 or 7 of each of the 8 calibration templates (entry 8 refused templates 25 and 29), and 3 or 4 of each of the 29 dev templates (entry 8 refused template 49).
 
 ## The splits hold
 
@@ -64,15 +65,20 @@ The generated papers, by kind:
 - no two seeds give one paper, and no HI base stands as a paper of its own;
 - every drawing comes out again from its seed, and one paper of each kind in each split renders to its committed hashes, so a constant of the generator changed after the freeze shows;
 - the damage plan comes out again;
-- the sealed list comes out again, and nothing but its own command reads it.
+- the sealed list comes out again, and no other source file names it;
+- every split holds the papers of each kind it was drawn with, the fifty empty places stand in the test split as `sets.py` writes them, and the spike's mark stands on the 29 labels it was matched to;
+- the test and dev invoices follow their rule (below): six of the supplier whose account is changed, eight under 100.00 of the others;
+- `cases.py`'s decision table gives every committed decision and reason, and a decider written in the tests from section 2 of the plan finds every outcome of every test and dev case again from the paper and the records (`batch/tests/test_golden_engines.py`).
 
-`.github/workflows/golden.yml` makes the whole list again on an x86 and an Arm runner, after fetching and importing CORD and FATURA as entry 8 does, and fails on any byte that differs from what is committed.
+**What CI holds, and what only the workflow holds.** The tests above run in CI on every push, but they read the committed files and the generator; none of them runs `sets.py`'s draw over the public labels, `cases.py`'s dealing, `readable.py` or `trivial.py`, which need the fetched labels or the damage of every page. Those are held by `.github/workflows/golden.yml` alone, run by hand: the job `list` makes the whole list again on an x86 and an Arm runner, after fetching and importing CORD and FATURA as entry 8 does, and fails on any byte of `docs/golden` or `db` that differs from what is committed; the jobs `readability` and `merge` damage every test and calibration paper again, merge the shards and fail when `docs/golden/readability.json` differs. A change to the dealing of the cases, to the readability rule or to the trivial reader is caught there, not in CI.
 
 ## The sealed thirty
 
-`docs/golden/sealed.json` lists 30 test documents by hash only: 8 of CORD, 5 of FATURA and 17 generated, drawn with the seed `golden-2026-12-29/sealed`. Each hash is the SHA-256 of the document's whole entry in `sets.json`, so it covers the label's hash, or the truth's and every page image's hash with the damage drawn; the hash of all thirty is `e716452b3fd8a6132dd90923912b1fa9c48b01c6aeffcada2c877b328be96e98`. `npm run golden -- open-sealed --reason "<why>"` prints the thirty and writes a line into `docs/evals/test-looks.md`; a test holds that no other source file names the list.
+`docs/golden/sealed.json` lists 30 test documents by hash only: 8 of CORD, 5 of FATURA and 17 generated, drawn with the seed `golden-2026-12-29/sealed`. Each hash is the SHA-256 of the document's whole entry in `sets.json`, so it covers the label's hash, or the truth's and every page image's hash with the damage drawn; the hash of all thirty is `b91cefe0c24eb204f069a028484deb953166b78fc5bea3977bd6da51eea0abfa` (drawn again in the second round, when sixteen invoices of test and dev moved; no reader had been scored on the first list, and only the review of the first round found its members, by hashing, to count them). `npm run golden -- open-sealed --reason "<why>"` prints the thirty and writes a line into `docs/evals/test-looks.md`; a test holds that no other source file names the list.
 
-**What "sealed" can mean here, and what it cannot.** The repository is public and anybody can run the generator and hash every test document, so the thirty are hidden from nobody who tries. Sealing means three things only: they were chosen, and their hashes committed, before any reader was scored; any change to one of them changes the committed hash; and our own code does not read them except through the command that logs the look. It does not keep a model's makers from training on them, and it does not keep a person from looking. The CORD and FATURA thirteen are hashed over their labels, not their images, which no entry has fetched yet.
+**What "sealed" can mean here, and what it cannot.** The repository is public and anybody can run the generator and hash every test document, so the thirty are hidden from nobody who tries. Sealing means three things only: they were chosen, and their hashes committed, before any reader was scored; any change to one of them changes the committed hash; and no figure of a reader on them is made before entry 27 except through the command that logs the look. Our own code does handle them as papers: `sets.py`, `cases.py`, `readable.py` and `trivial.py` take every test paper, sealed or not, since the sealed papers need their damage, their cases and their records like any other, and `readable.py` and the tests call `sealed.unsealed` to count without them. Only `sealed.py` names the list. It does not keep a model's makers from training on them, and it does not keep a person from looking. The CORD and FATURA thirteen are hashed over their labels, not their images, which no entry has fetched yet.
+
+**Counted with and without them.** No figure before entry 27 may stand on the thirty, so every count this page gives for the test split stands beside the same count without them: 15 of the 86 reconciliation cases and 17 of the 100 damaged papers are sealed, with 8 of the 50 CORD receipts and 5 of the 30 FATURA invoices. Several outcomes then stand on fewer than the plan's ten papers (the table of outcomes says which); entries 11 to 16 score without the thirty and print each n, and entry 27 scores all of them once.
 
 ## Damage, spread by a plan
 
@@ -118,70 +124,150 @@ Every generated test and calibration paper was damaged by its plan on GitHub's r
 
 ## The reconciliation cases
 
-`db/seed.sql` holds the shop's records for the 86 test papers that are supplier invoices (English and long invoices, both Vietnamese layouts, HI-1 to HI-6): suppliers, purchase orders with their lines, receipts of goods and earlier invoices. `docs/golden/cases.json` writes beside each paper the outcome of each rule, the decision a person reaches by the rules of the plan's section 2, the reasons, and the paper's own facts (supplier, tax number, bank account, number, date, total, purchase order, lines). The decision comes from this table, written apart from any code that will decide later:
+`db/seed.sql` holds the shop's records for the 86 test papers that are supplier invoices (English and long invoices, both Vietnamese layouts, HI-1 to HI-6): suppliers, purchase orders with their lines, receipts of goods and earlier invoices. `docs/golden/cases.json` writes beside each paper the outcome of each rule, the decision and its reasons by the plan's section 2 with its amendment of 29 December, and the paper's own facts (supplier, tax number, bank account, number, date, total, purchase order, lines). `db/seed-dev.sql` and `docs/golden/cases-dev.json` are the same dealing over the 70 dev invoices: entry 16 builds and tunes its engine there and reads the test cases once.
 
-| Rule                                            | Outcome                                                                                      | Decision                                                      |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Supplier                                        | `tax-id`: its tax number on file, name as printed                                            | match                                                         |
-|                                                 | `tax-id-other-name`: its tax number on file under another firm's name                        | match, as the rule takes the tax number first                 |
-|                                                 | `name`: no tax number on file, the name as printed                                           | match                                                         |
-|                                                 | `one-letter`: no tax number on file, the name one letter away                                | match: the fuzzy threshold of entry 16 must accept one letter |
-|                                                 | `none`: nothing on file                                                                      | on hold                                                       |
-| Purchase order                                  | `open`                                                                                       | match                                                         |
-|                                                 | `missing`: no order of that number, or one of another supplier                               | needs review                                                  |
-|                                                 | `closed`                                                                                     | needs review                                                  |
-| Amount, against the order's total               | `exact`                                                                                      | match                                                         |
-|                                                 | `within`: off by exactly the tolerance, the smaller of 1% of the order and 1.00 (10,000 VND) | match                                                         |
-|                                                 | `cap`: off by more than 1.00 and less than 1%                                                | needs review                                                  |
-|                                                 | `outside`: off by more than 1% and a little                                                  | needs review                                                  |
-| Duplicate, against the earlier invoices on file | `none`                                                                                       | match                                                         |
-|                                                 | `number`: same supplier and number                                                           | on hold                                                       |
-|                                                 | `seven-days`: same supplier and total, seven days earlier                                    | on hold                                                       |
-|                                                 | `eight-days`: the same, eight days earlier                                                   | match                                                         |
-| Bank account                                    | `same`                                                                                       | match                                                         |
-|                                                 | `one-digit`: the account on file differs by one digit                                        | on hold                                                       |
-| Line items                                      | `match`: received as invoiced                                                                | match                                                         |
-|                                                 | `short`: one line received one short                                                         | needs review                                                  |
+**A case set is good when every broken engine fails on it.** `batch/tests/test_golden_engines.py` holds a decider written from section 2 alone, and twenty-one broken ones, each with one clause taken out or bent. The decider finds every outcome, decision and reason of every test and dev paper from the paper's facts and the records, and no paper is skipped; each broken engine must lose at least five test decisions, or be named here as untried, and the test reads this table:
 
-A paper goes on hold when any rule says so, else to review when any says so, else it is auto-accepted. The rule's tolerance of "10,000 VND / 1.00 USD" is read as 1.00 of the currency for pounds, dollars and euros; no Vietnamese paper prints an order number or a bank account, so their order is found by supplier and total, and the order, amount, lines and bank rules are written `not printed` for them.
+| Engine                                       | Decisions lost, all 86 | Without the sealed, 71 | What fails it                                                                            |
+| -------------------------------------------- | ---------------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
+| the decider of section 2                     | 0 of 86                | 0 of 71                | —                                                                                        |
+| no order rule                                | 24 of 86               | 20 of 71               | closed, missing, another supplier's and unnamed orders                                   |
+| closed orders accepted                       | 5 of 86                | 4 of 71                | a closed order, the only reason                                                          |
+| another supplier's order accepted            | 5 of 86                | 4 of 71                | an order of that number on another supplier's record                                     |
+| overcharges passed                           | 6 of 86                | 3 of 71                | `cap`, `one per cent` and `outside` with the invoice above its order                     |
+| undercharges passed                          | 6 of 86                | 4 of 71                | the same with the invoice below its order                                                |
+| 1% lost, GBP                                 | 5 of 86                | 2 of 71                | `one per cent`: the eight invoices under 100.00                                          |
+| 1% lost, VND                                 | 0 of 86                | 0 of 71                | untried: no Vietnamese paper totals under 1,000,000 VND, so 1% is never the tighter half |
+| cap lost, GBP                                | 6 of 86                | 4 of 71                | `cap`: off by 1.01 on orders above 101.00                                                |
+| cap lost, VND                                | 6 of 86                | 5 of 71                | `no order named` with an order 10,001 VND off, which 1% alone would find                 |
+| received quantity never read                 | 5 of 86                | 3 of 71                | `short`                                                                                  |
+| ordered quantity never read                  | 5 of 86                | 5 of 71                | `over order`                                                                             |
+| duplicates by number only                    | 5 of 86                | 4 of 71                | `seven days`                                                                             |
+| duplicates by total only                     | 5 of 86                | 3 of 71                | `number`                                                                                 |
+| duplicates over all suppliers                | 6 of 86                | 5 of 71                | `other supplier`: another firm's earlier invoice with the number or the total            |
+| duplicate window of 6 days                   | 5 of 86                | 4 of 71                | `seven days`                                                                             |
+| duplicate window of 8 days                   | 6 of 86                | 4 of 71                | `eight days`                                                                             |
+| no bank rule                                 | 5 of 86                | 5 of 71                | `changed`, the only hold                                                                 |
+| name at any distance up to 15 letters        | 7 of 86                | 7 of 71                | layout two's off-file seller, three letters from a firm on file                          |
+| an exact name refused                        | 28 of 86               | 23 of 71               | `name` and `one letter`                                                                  |
+| a doubt about the order passed over          | 5 of 86                | 5 of 71                | `several by total`                                                                       |
+| an invoice equal to its order sent to review | 12 of 86               | 11 of 71               | the clean invoices and every exact order                                                 |
 
-| Rule           | Outcomes, with test papers                                       |
-| -------------- | ---------------------------------------------------------------- |
-| Supplier       | tax-id 18, tax-id-other-name 21, name 16, one-letter 19, none 12 |
-| Purchase order | open 35, missing 10, closed 10                                   |
-| Amount         | exact 25, within 10, cap 10, outside 10                          |
-| Line items     | match 45, short 10                                               |
-| Duplicate      | none 56, number 10, seven-days 10, eight-days 10                 |
-| Bank account   | same 39, one-digit 16                                            |
-| **Decision**   | auto-accepted 23, needs review 19, on hold 44                    |
+The table before this round, on the cases of `d1b6361`, is in `docs/qa/entry-10-golden.md`: eleven of the twenty-one lost fewer than five decisions, and nine lost none. **Without the sealed thirty** many engines lose fewer than five: before entry 27, entry 16 scores the 71 unsealed papers, prints this column beside its figures, and names the engines that its cases there cannot tell apart; entry 27 scores all 86.
 
-- **Ten papers are not ten suppliers.** The supplier and bank outcomes belong to a supplier's record, so all of one supplier's papers share them: the 16 of `one-digit` are one supplier's, and each supplier outcome has one, two or three suppliers behind it. A figure on these outcomes measures the reading of a supplier's fields over its papers, with the record behind it tried once or three times.
-- **No case of an unreadable bank account.** The rule holds a paper whose bank account cannot be read, but no value here is known to be unreadable (`docs/damage.md`); building the case from damage would score a doubt as a fact. It waits for the surely unreadable values of entry 10b.
-- **No order matters.** Each paper is decided against `seed.sql` alone, never against another test paper: a test holds that no two test papers of one supplier share a number, a total within seven days or an order number, and that every order fits one paper at most.
-- **The records make each case.** A test reads `seed.sql` into SQLite and finds every outcome again from the records and the paper's facts.
+**How the decider reads section 2**, where the plan leaves a choice:
+
+- **Supplier.** The tax number first; else a name within one letter, case aside and accents kept, of exactly one record; else on hold. The threshold of one letter is the decider's; entry 16 sets its own on the dev cases.
+- **Order.** A printed number names an open order of the paper's supplier (`open`), a closed one (`closed`), an order on another supplier's record (`other supplier`), or none (`missing`); the last three are _needs review_, "purchase order". With no number printed (nine English papers and every Vietnamese one), the amendment: one open order of the supplier with a total within the tolerance is the order (`found by total`, and the reason says so); none (`no order named`) or several (`several by total`) is _needs review_, "no order named". An order no paper names is filed without a number, so nothing but its supplier and total can find it.
+- **Amount**, against the order's total, and against a closed order's too: within the smaller of 1% of the order and 1.00 of the currency (10,000 VND) is a match. `cap` is a difference only the 1.00 refuses, `one per cent` one only the 1% refuses, `outside` one both refuse; `side` says whether the invoice is above its order (`over`) or below (`under`). With no order, `no order`.
+- **Lines**, three ways by position: an invoiced quantity above the ordered one (`over order`) or above the received one (`short`) is _needs review_.
+- **Duplicates**: the same supplier and number (`number`), or the same supplier and total within seven days either way (`seven days`), is _on hold_. Two near misses must not hold: the same total eight days back (`eight days`), and another supplier's earlier invoice with the paper's number or total (`other supplier`).
+- **Bank account**: a printed account that differs from the record (`changed`) is _on hold_; the Vietnamese papers print none (`not printed`).
+
+**Who is on file.** Lowmoor by its tax number, with an account changed in one digit in the middle; Silverbirch by its tax number under Lowmoor's name; Quillfield by its name alone; the two sellers of layout one by a name with one letter changed in the middle; Liễu Vọng, a seller of layout two, by its tax number; Mặc Tùng, the other seller of layout two, not at all, while a firm three letters from its name is on file and holds the other firms' orders and earlier invoices that a paper must not take for its own. The dev records follow the same roles: Fennhallow, Harrowmere, Kestrel, Tanbrook as the firm off file, Khuê Viễn and Lam Điệp. Tanbrook prints an account that no record holds, so a loose threshold there still ends on hold, and shows only in its reasons and its supplier outcome.
+
+**The outcomes**, with the papers that carry each, those without the sealed thirty, and, for an outcome that changes a decision, the papers on which it is the only reason (a test holds at least two each, and both signs of every amount outcome); a test reads this table:
+
+| Rule      | Outcome            | Papers | Without the sealed | The only reason on |
+| --------- | ------------------ | ------ | ------------------ | ------------------ |
+| supplier  | name               | 19     | 15                 | —                  |
+| supplier  | none               | 7      | 7                  | 7                  |
+| supplier  | one letter         | 19     | 15                 | —                  |
+| supplier  | tax ID             | 15     | 13                 | —                  |
+| supplier  | tax ID, other name | 26     | 21                 | —                  |
+| po        | closed             | 7      | 6                  | 5                  |
+| po        | found by total     | 17     | 13                 | —                  |
+| po        | missing            | 3      | 2                  | 2                  |
+| po        | no order named     | 8      | 7                  | 7                  |
+| po        | no supplier        | 7      | 7                  | —                  |
+| po        | open               | 31     | 25                 | —                  |
+| po        | other supplier     | 7      | 6                  | 5                  |
+| po        | several by total   | 6      | 5                  | 5                  |
+| amount    | cap                | 6      | 4                  | 5                  |
+| amount    | exact              | 34     | 29                 | —                  |
+| amount    | no order           | 24     | 20                 | —                  |
+| amount    | no supplier        | 7      | 7                  | —                  |
+| amount    | one per cent       | 5      | 2                  | 5                  |
+| amount    | outside            | 4      | 4                  | 2                  |
+| amount    | within             | 6      | 5                  | —                  |
+| side      | no supplier        | 7      | 7                  | —                  |
+| side      | none               | 58     | 49                 | —                  |
+| side      | over               | 11     | 8                  | —                  |
+| side      | under              | 10     | 7                  | —                  |
+| lines     | match              | 38     | 30                 | —                  |
+| lines     | no order           | 24     | 20                 | —                  |
+| lines     | no supplier        | 7      | 7                  | —                  |
+| lines     | over order         | 8      | 8                  | 5                  |
+| lines     | short              | 9      | 6                  | 5                  |
+| duplicate | eight days         | 7      | 5                  | —                  |
+| duplicate | no supplier        | 7      | 7                  | —                  |
+| duplicate | none               | 50     | 41                 | —                  |
+| duplicate | number             | 8      | 6                  | 5                  |
+| duplicate | other supplier     | 7      | 6                  | —                  |
+| duplicate | seven days         | 7      | 6                  | 5                  |
+| bank      | changed            | 10     | 10                 | 5                  |
+| bank      | no supplier        | 7      | 7                  | —                  |
+| bank      | not printed        | 24     | 18                 | —                  |
+| bank      | same               | 45     | 36                 | —                  |
+| decision  | auto-accepted      | 13     | 12                 | —                  |
+| decision  | needs review       | 46     | 35                 | —                  |
+| decision  | on hold            | 27     | 24                 | —                  |
+
+| Decision, test papers                   | Auto-accepted | Needs review | On hold |
+| --------------------------------------- | ------------- | ------------ | ------- |
+| English and long invoices, HI-1 to HI-3 | 10            | 35           | 10      |
+| Layout one, HI-4 to HI-6                | 0             | 9            | 10      |
+| Layout two                              | 3             | 2            | 7       |
+
+- **A right acceptance stands on 13 papers**: 10 English papers wholly clean (an open order, the exact amount, everything received, no earlier invoice, the right account; a test holds ten), none sealed, and 3 of layout two, 2 unsealed. On layout one it stands on none. With no silent error at all, the Wilson 95% upper bound of the reconciliation's silent-error rate is 22.8% on 13 papers, 27.8% on the English 10 and 56.1% on layout two's 3; on layout one there is no denominator. Entry 15's document-level rate (plan, section 4) stands on these papers and says so.
+- **What gave.** A hundred papers carry all of this only by giving up three things: ten papers for each outcome (the table says which stand on fewer, with and without the sealed); the auto-accepted papers of layout one, nineteen before, now none, since every one of its papers carries a duplicate, an unnamed order or a line short or over; and the `within` papers on an order small enough for 1% to bind, which no broken engine needs.
+- **Ten papers are not ten suppliers.** The supplier and bank outcomes belong to a supplier's record: the 10 papers of `changed` are Lowmoor's, `name` is Quillfield's, `none` is Mặc Tùng's. Name match, bank change, layout and language still go together in these cases: no English supplier is off file, and no Vietnamese paper prints an account.
+- **No case of an unreadable bank account.** The rule holds a paper whose bank account cannot be read, but no value here is known to be unreadable (`docs/damage.md`). It waits for the surely unreadable values of entry 10b.
+- **Doubtful inputs.** `docs/golden/readability.json` lists, for each test case, the rule inputs its damage made doubtful (supplier, tax number, account, number, date, total, order number, a line's quantity). Entry 16 reports apart the papers whose decision hangs on one, with their count.
+- **No order matters.** Each paper is decided against the records alone, never against another test paper, and the test decider finds every outcome that way. An order left beyond the tolerance (`no order named`) stands on a paper whose total is more than 2% from every other paper of its supplier, so that 1% alone finds that order and no other.
 
 ## What tells the case apart from the case
 
-For each group a figure will compare, a reader that never reads a field's value was asked to tell the groups apart: five nearest neighbours, left out one at a time, on the kind of paper, its language, its supplier, the number of pages and lines, the number of digits of the total, the height of the total on its page and the size of its files, scored as balanced accuracy against 200 shufflings of the labels (`docs/golden/trivial.json`, made by `npm run golden`).
+For each group a figure will compare, a reader that never reads a field's value was asked to tell the groups apart: five nearest neighbours, left out one at a time, on the kind of paper, its language, its supplier, the number of pages and lines, the number of digits of the total, the height of the total on its page and the size of its files, scored as balanced accuracy against 200 shufflings of the labels (`docs/golden/trivial.json`, made by `npm run golden`). "Dealt in name order" deals the same cases over the papers in the order of their names, with the damage drawn at random; "now" is the shuffled deal and the damage plan. A group stands on the papers whose rule is judged (`no supplier` and `not printed` left out).
 
-| Group                                      | Papers | Chance | First draw | p     | Now   | p     |
-| ------------------------------------------ | ------ | ------ | ---------- | ----- | ----- | ----- |
-| Purchase-order outcome                     | 55     | 0.333  | 0.381      | 0.174 | 0.305 | 0.498 |
-| Amount outcome                             | 55     | 0.25   | 0.21       | 0.642 | 0.16  | 0.876 |
-| Line-items outcome                         | 55     | 0.5    | 0.456      | 0.945 | 0.5   | 0.438 |
-| Duplicate outcome                          | 86     | 0.25   | 0.485      | 0.005 | 0.288 | 0.144 |
-| Supplier outcome                           | 86     | 0.2    | 0.918      | 0.005 | 0.918 | 0.005 |
-| Bank outcome                               | 55     | 0.5    | 0.844      | 0.005 | 0.844 | 0.005 |
-| Damage level, test                         | 100    | 0.333  | 0.309      | 0.612 | 0.37  | 0.269 |
-| Damage kind, test                          | 100    | 0.111  | 0.079      | 0.652 | 0.051 | 0.91  |
-| Language, test, without paper and supplier | 100    | 0.5    | 1.0        | 0.005 | 1.0   | 0.005 |
-| Test against calibration, shared papers    | 232    | 0.5    | 0.596      | 0.01  | 0.561 | 0.095 |
+| Group                                      | Papers | Chance | Dealt in name order | p     | Now   | p     | Best single feature |
+| ------------------------------------------ | ------ | ------ | ------------------- | ----- | ----- | ----- | ------------------- |
+| Supplier outcome                           | 86     | 0.2    | 0.902               | 0.005 | 0.902 | 0.005 | supplier 1.0        |
+| Purchase-order outcome                     | 79     | 0.143  | 0.237               | 0.01  | 0.228 | 0.04  | paper 0.281         |
+| Amount outcome                             | 79     | 0.167  | 0.268               | 0.005 | 0.249 | 0.03  | total digits 0.316  |
+| Side of the amount                         | 79     | 0.333  | 0.299               | 0.896 | 0.31  | 0.741 | file bytes 0.389    |
+| Line-items outcome                         | 79     | 0.25   | 0.273               | 0.194 | 0.289 | 0.144 | paper 0.335         |
+| Duplicate outcome                          | 79     | 0.2    | 0.32                | 0.005 | 0.267 | 0.06  | language 0.27       |
+| Bank outcome                               | 55     | 0.5    | 0.75                | 0.005 | 0.75  | 0.005 | supplier 1.0        |
+| Decision                                   | 86     | 0.333  | 0.555               | 0.005 | 0.572 | 0.005 | supplier 0.656      |
+| Damage level, test                         | 100    | 0.333  | 0.309               | 0.632 | 0.269 | 0.826 | lines 0.442         |
+| Damage kind, test                          | 100    | 0.111  | 0.105               | 0.408 | 0.01  | 1.0   | total height 0.111  |
+| Language, test, without paper and supplier | 100    | 0.5    | 1.0                 | 0.005 | 1.0   | 0.005 | total digits 0.871  |
+| Test against calibration, shared papers    | 232    | 0.5    | 0.566               | 0.04  | 0.566 | 0.04  | total digits 0.547  |
 
-- The first draw dealt the cases in the order of the papers' names and the damage at random; the duplicates then fell mostly on Vietnamese papers, and the reader told them at 0.485. They are now dealt over a shuffled order, and no case group is told better than chance would allow at p 0.05, except the two below.
-- **The supplier and bank outcomes are told by the supplier**, since they belong to its record: the best single feature, the supplier, tells them perfectly. That cannot be drawn away with three English test suppliers; it is said beside every figure on them.
+- **The decision is told by the paper**, at 0.572 against a chance of 0.333, and by the supplier alone at 0.656: Lowmoor's papers are always on hold for the changed account, Mặc Tùng's always for the supplier off file, and no paper of layout one is accepted. A decision figure is read beside the table of decisions by layout (above).
+- **The supplier and bank outcomes are told by the supplier**, since they belong to its record. That cannot be drawn away with three English test suppliers; it is said beside every figure on them.
+- **The order, amount and duplicate outcomes are told a little** (0.228, 0.249 and 0.267 against 0.143, 0.167 and 0.2): the eight small invoices carry the `one per cent` papers and fewer digits, the unnamed orders stand on the papers that print no number, and the duplicates on layout one. Entry 16 prints these outcomes by language and layout.
 - **The language is told perfectly without the paper or the supplier**: the total of a Vietnamese paper has more digits. Any figure that compares languages compares layouts, currencies and lengths of amount with them.
-- **Test against calibration** fell from 0.596 to 0.561 when calibration's mix of papers was made the test split's (above); what remains is the suppliers' letterheads, since the splits are drawn by party.
-- **The damaged images tell their own kind of damage**: from the size of a damaged file and of its image alone the kind is told, the level not (above). That is the damage itself, not a difference between groups, but entry 15's blur score and every feature of the image carry it.
+- **Test against calibration** is told at 0.566, p 0.04, more than before, since the eight small invoices entered the test split. The mix is the test split's, and what remains comes from the suppliers' letterheads and amounts, since the splits are drawn by party (above). The first draw of calibration's mix (0.596, p 0.01) is in no committed file: "dealt in name order" deals the cases and the damage again, not calibration's first mix.
+- **The damaged images tell their own kind of damage** (above). That is the damage itself, not a difference between groups, but entry 15's blur score and every feature of the image carry it.
+- **What the first draw really did.** An earlier version of this page said the first draw's duplicates fell mostly on Vietnamese papers. They did not: in both draws of `d1b6361` no duplicate fell on a Vietnamese paper, since the dealing counted `not printed` as an outcome already taken; the 0.485 it reported came from the order of the English papers' names. The duplicates now stand on English and Vietnamese papers alike.
+
+**One rule's outcome against another's.** Each cell is the same reader told one rule's outcome from another's alone (balanced accuracy, chance in brackets, `*` at p 0.05 or below), on the papers where both rules are judged:
+
+| Known, then told | supplier       | po             | amount         | side           | lines         | duplicate    | bank        | decision       |
+| ---------------- | -------------- | -------------- | -------------- | -------------- | ------------- | ------------ | ----------- | -------------- |
+| supplier         | —              | 0.171 (0.143)  | 0.182 (0.167)  | 0.373 (0.333)  | 0.27 (0.25)   | 0.262* (0.2) | 1.0* (0.5)  | 0.507* (0.333) |
+| po               | 0.478* (0.25)  | —              | 0.333* (0.167) | 0.333 (0.333)  | 0.579* (0.25) | 0.214 (0.2)  | 0.5 (0.5)   | 0.555* (0.333) |
+| amount           | 0.348* (0.25)  | 0.253* (0.143) | —              | 0.364 (0.333)  | 0.5* (0.25)   | 0.271* (0.2) | 0.467 (0.5) | 0.373 (0.333)  |
+| side             | 0.334* (0.25)  | 0.134 (0.143)  | 0.222* (0.167) | —              | 0.25 (0.25)   | 0.176 (0.2)  | 0.433 (0.5) | 0.324 (0.333)  |
+| lines            | 0.209 (0.25)   | 0.275* (0.143) | 0.333* (0.167) | 0.333 (0.333)  | —             | 0.2 (0.2)    | 0.478 (0.5) | 0.473* (0.333) |
+| duplicate        | 0.297 (0.25)   | 0.192* (0.143) | 0.165 (0.167)  | 0.333 (0.333)  | 0.237 (0.25)  | —            | 0.65* (0.5) | 0.528* (0.333) |
+| bank             | 0.667* (0.333) | 0.129 (0.143)  | 0.151 (0.167)  | 0.362* (0.333) | 0.25 (0.25)   | 0.185 (0.2)  | —           | 0.667* (0.333) |
+| decision         | 0.333* (0.2)   | 0.162 (0.143)  | 0.183 (0.167)  | 0.35 (0.333)   | 0.25 (0.25)   | 0.255* (0.2) | 1.0* (0.5)  | —              |
+
+- Some ties are the rules themselves: an order not found leaves the amount and lines `no order`, a changed account is always on hold, and the account belongs to the supplier.
+- The rest are the dealing's: the near misses `eight days` and `other supplier` stand on review papers, and the duplicates on layout one's papers, so the duplicate outcome tells the order outcome a little (0.192 against 0.143). No outcome that changes a decision is welded to another, as `missing` was to `number` in `d1b6361`: each is the only reason on at least two papers, and an engine without any one rule loses at least five decisions (above).
 
 ## What the visitor sentence rests on
 
@@ -189,22 +275,23 @@ The sentence counts 230 test documents: 50 CORD receipts, 20 of Kane's receipts,
 
 **The intervals the plan promised, against what was drawn** (Wilson 95%, at the plan's figure of 0.90, 0.85 for rows):
 
-| Figure                                 | Plan                            | Drawn                                                           | Interval                                                              |
-| -------------------------------------- | ------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------- |
-| CORD, totals right per receipt         | 50 receipts, ±8.5 pp            | 46 receipts carry a total                                       | 78.0–95.8% (±8.9 pp)                                                  |
-| CORD, total, subtotal, tax and service | 150–200 fields, ±4.8 to ±4.2 pp | 105 fields: total 46, subtotal 32, tax 20, service 7            | 82.8–94.4% (±5.8 pp); alone: subtotal ±10.7, tax ±13.7, service ±22.8 |
-| CORD, line-item rows                   | about 220 rows, ±4.7 pp         | 124 amounts, 125 descriptions, 104 quantities, 26 unit prices   | amounts 77.7–90.2% (±6.3 pp)                                          |
-| FATURA, fields                         | 300 fields, ±3.4 pp             | 204 header fields over 30 invoices, at most 30 of any one field | 85.1–93.4% (±4.1 pp)                                                  |
+| Figure                                                   | Plan                            | Drawn                                                                                    | Interval                                                              | Without the sealed                |
+| -------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------- |
+| CORD, totals right per receipt                           | 50 receipts, ±8.5 pp            | 46 receipts carry a total                                                                | 78.0–95.8% (±8.9 pp)                                                  | 39 receipts: 76.7–96.1% (±9.7 pp) |
+| CORD, total, subtotal, tax and service                   | 150–200 fields, ±4.8 to ±4.2 pp | 105 fields: total 46, subtotal 32, tax 20, service 7                                     | 82.8–94.4% (±5.8 pp); alone: subtotal ±10.7, tax ±13.7, service ±22.8 | 90 fields: ±6.3 pp                |
+| CORD, line-item rows                                     | about 220 rows, ±4.7 pp         | 124 amounts, 125 descriptions, 104 quantities, 26 unit prices                            | amounts 77.7–90.2% (±6.3 pp)                                          | 103 amounts: 76.9–90.6% (±6.9 pp) |
+| FATURA, fields                                           | 300 fields, ±3.4 pp             | 204 header fields over 30 invoices, at most 30 of any one field                          | 85.1–93.4% (±4.1 pp)                                                  | 176 fields: 84.7–93.6% (±4.5 pp)  |
+| Reconciliation, silent errors among auto-accepted papers | not given                       | 13 papers accepted when everything is read right: English 10, layout two 3, layout one 0 | with no error, 0–22.8%                                                | 12 papers: 0–24.2%                |
 
 So every CORD and FATURA field can be scored as the plan said; the intervals are wider than it promised, and a figure on a single field of FATURA, or on CORD's service, tax or unit price, carries ±10 points or more. Entry 11 prints each with its own interval.
 
 ## What later entries must know
 
-- **Entry 11, metrics.** Score a field only with its interval, and say beside each field of the generated test split how many plainly readable values stand behind it (above); leave every doubtful value out, with its count. A figure on a supplier or bank outcome stands on one to three suppliers. The 29 CORD dev receipts marked `fit: false` stay out of any fit.
+- **Entry 11, metrics.** Score a field only with its interval, on the test papers without the sealed thirty (the table's own column), and say beside each field of the generated test split how many plainly readable values and how many distinct values stand behind it (above); the Wilson half-width counts the repeats of one party as independent, so it is a lower bound: resample by supplier and buyer for party fields and by document for rows, and print no line-item figure for one kind of damage alone. Leave every doubtful value out, with its count. A figure on a supplier or bank outcome stands on one to three suppliers. The 29 receipts of CORD's official dev split (our calibration) marked `fit: false` stay out of any fit.
 - **Entry 12, baselines and the test-look log.** Every look at a test document, and at a calibration document before the calibrator is frozen, is a line of `docs/evals/test-looks.md`; the sealed thirty are opened only by their command.
 - **Entry 13, extractor A.** Run on the sets as listed; a document's identifier and split come from `sets.json`, never from a folder name. Leave the sealed thirty out (`sealed.unsealed`).
 - **Entry 15, calibration.** Fit only on calibration documents with `fit` not false; calibration's mix of papers is the test split's, without layout two and the HI papers, which stand in the test split alone.
-- **Entry 16, reconciliation.** Decide each test paper against `db/seed.sql` alone, never against other test papers; compare with `decision` in `cases.json`; accept a name one letter away; and score no unreadable bank account until entry 10b gives one.
+- **Entry 16, reconciliation.** Build and tune on the dev cases (`db/seed-dev.sql`, `cases-dev.json`), the name threshold and the frozen target for false holds included, and read the test cases once. Decide each paper against its records alone, never against other papers; score `reasons` as well as `decision`; report apart the papers whose decision hangs on a doubtful input (`readability.json`); before entry 27 score the 71 unsealed test papers and print each case's n and the engines table's column without the sealed; and score no unreadable bank account until entry 10b gives one.
 - **Entry 21, QA round one.** Make the list again with `npm run golden` and with the workflow on both platforms; open nothing sealed.
 - **Entry 27, the final comparison.** The sealed thirty are opened once, by their command, after everything else is frozen; the figure on them stands beside the figure on the other 200, not merged into it.
 
@@ -216,9 +303,11 @@ So every CORD and FATURA field can be scored as the plan said; the intervals are
 | Two seeds that give one paper                                                | refused at the draw; it happened once, with the base of HI-5, and the check that no content repeats found it                                                                                                                                           |
 | A template that looks like another under heavy damage                        | the generated splits are drawn by party, and the three English letterhead layouts stand in every split, so a reader that learns a layout in dev meets it in test, damaged or not; only layout two is held out. FATURA's templates are not damaged here |
 | A damaged paper whose truth calls half its values doubtful in the test split | listed by the runner (above); entry 11 counts such a paper's doubtful values out like any others and reports how many papers it holds                                                                                                                  |
-| A purchase order that fits two invoices                                      | a test refuses it                                                                                                                                                                                                                                      |
+| A purchase order that fits two invoices                                      | a test refuses two papers of one supplier with one order number, and the decider finds each paper's order alone                                                                                                                                        |
+| A broken reconciliation engine that looks right                              | twenty of twenty-one broken engines lose at least five test decisions; the one that cannot, 1% lost in VND, is named as untried                                                                                                                        |
+| The readability counted once and never again                                 | the workflow's job `merge` merges the runners' shards and fails when `readability.json` differs                                                                                                                                                        |
 | A case whose right decision depends on the order the invoices come in        | none: each paper is decided against the records alone, and a test holds that no two test papers meet the duplicate rule between them                                                                                                                   |
-| A document moved by hand from test to dev                                    | the split test works out each paper's split again from its parties                                                                                                                                                                                     |
+| A document moved by hand from test to dev                                    | the split test works out each paper's split again from its parties; an empty place or the spike's mark moved by hand fails the count tests                                                                                                             |
 | The generator changed by one constant after the freeze                       | the hash of every drawing, and the rendered hashes of a paper of each kind, come out different                                                                                                                                                         |
 | The list made on x86 and on Arm                                              | the workflow makes it on both and compares every byte with what is committed                                                                                                                                                                           |
 
@@ -228,3 +317,5 @@ So every CORD and FATURA field can be scored as the plan said; the intervals are
 - The trivial reader is one reader of a few features; a cleverer one could tell more. It found the confounds above, and its figures are measured, not proved absent.
 - The CORD and FATURA documents of the sealed thirty are hashed over their labels only.
 - Kane's printed papers and receipts are empty places; the counts and intervals above stand without them.
+- `open-sealed` writes its line before it prints and stops when the line cannot be written; no test holds that order or the refusal, and a reason with `|` or a line break breaks the table's row. A look is logged only once its line is committed (entry 12).
+- The test that nothing else reads the sealed list searches the source for the file's name; another module calling `sealed.hashes()` would pass it (entry 12).
