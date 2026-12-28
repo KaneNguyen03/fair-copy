@@ -18,7 +18,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 ## Not built yet
 
 - Generated papers printed and photographed (plan entry 23).
-- The golden set and its splits, and the FCC slice of real invoices (entries 9 and 10).
+- The golden set and its splits (entry 10). The FCC slice of real invoices has left the plan: entry 9 found that no document can be fetched through the FCC's API, whose downloads all lead to a host that refuses automated requests ([licences.md](docs/data/licences.md)).
 - Metrics, baselines and `compare`: the `evals` workspace is a placeholder (entries 11 and 12).
 - Full extractor runs, merging, calibration, reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 13 to 17).
 - Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
