@@ -147,7 +147,7 @@ A script outside the repository writes each fault into its file, runs the test n
 | D22 no band of doubt                                  | 1    | test_a_score_in_its_kinds_band_or_letters_below_the_floor_are_doubtful                        |
 | D23 no floor on the height of the letters             | 1    | test_the_tiny_hidden_line_is_doubtful_at_best_even_clean                                      |
 | D24 the old doubt, with lower edges                   | 1    | test_no_value_stands_unreadable_without_doubt[receipt-10-noise-heavy], and three more         |
-| D25 no centre or corners of the box in the record     | 1    | test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box                  |
+| D25 no centre or corners of the box in the record     | 1    | test_each_value_is_nearest_the_centre_of_its_own_box_never_inside_a_box[receipt-10-tilt]      |
 | D26 page two's boxes through page one's map           | 1    | test_the_boxes_written_into_the_truth_hold_the_damaged_ink_on_every_page, all three           |
 | D27 the likeness bar at 0.30                          | 1    | test_the_likeness_bar_holds_a_seeded_total_on_each_side                                       |
 | D28 the bar for marked text at 0.60                   | 1    | test_the_bar_for_marked_text_holds_a_seeded_name_on_each_side                                 |
