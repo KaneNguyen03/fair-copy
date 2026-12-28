@@ -285,7 +285,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 
 *Phase 3: measure, then extract*
 
-11. **Metrics.** Every metric in section 4, with document-level bootstrap intervals. Verifiable: hand-computed fixtures match. Depends on: 10.
+11. **Metrics.** Every metric in section 4, with document-level bootstrap intervals. Verifiable: hand-computed fixtures match. Depends on: 10. *Added on 28 December 2026, in entry 7: a damaged truth is scored only with its record. There `unreadable` is the damage rule's call and every such value is doubtful, left out of every count and reported (`docs/damage.md`). A bank account that a damaged truth calls unreadable is no proof that a hold is right.*
     - Report fields the label has on their own: the spike counted a `null` reading of a field the label lacks as right, and 17 of A's 20 right services on CORD's dev receipts are such cases.
     - Use each currency's own minor digits: the spike's `amounts.py` fixes two, right for IDR, but VND has none (section 2), so reusing it would scale VND by 100.
 12. **`compare`, baselines and the test-look log.** Verifiable: empty and oracle-text baselines committed with intervals. Depends on: 11.
@@ -296,7 +296,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
     - B's CORD block is labelled "possibly seen in training" and never read as accuracy on unseen documents; Kane's receipts and the print-and-capture set carry that claim. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
 15. **Merge, confidence and calibration.** Calibrator and threshold frozen on the calibration split; the curves; CI threshold 3 set. Verifiable: curves and silent-error rates committed. Depends on: 13, 14.
     - An A–B agreement signal calibrated on CORD's dev split, which either model may have seen in training, may be overconfident on unseen documents: the CORD curves are labelled "possibly seen in training", and the claim about unseen real documents rests on Kane's receipts and the print-and-capture set. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
-16. **Reconciliation engine**, scored on extracted values. Verifiable: false and missed holds per case, with intervals, and an unreadable bank account holds. Depends on: 15.
+16. **Reconciliation engine**, scored on extracted values. Verifiable: false and missed holds per case, with intervals, and an unreadable bank account holds. Depends on: 15. *Added on 28 December 2026, in entry 7: a bank account that a damaged truth calls unreadable is no proof that a hold is right; there `unreadable` is the damage rule's call, its record marks it doubtful, and nobody may score a damaged truth without its record (`docs/damage.md`).*
 17. **Guardrails.** Fixtures: a decompression bomb, wrong magic bytes, an encrypted PDF, a page-count bomb, hidden text. Verifiable: CI threshold 6 holds. Depends on: 15.
 
 *Phase 4: the site, on synthetic images*

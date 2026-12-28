@@ -55,9 +55,9 @@ Ladders of each kind on one invoice's address block (8-point grey) and totals, r
 
 No container is needed; the test `test_the_committed_table_of_hashes_comes_out_again` makes the 45 again in every CI run.
 
-## Shares unreadable and cost, on the runner
+## Shares and cost on the runner, before the review
 
-`python -m fair_copy_batch.damage.measure <kind>` in nine jobs of run 52173850487 on `c39ad0c`, one for each kind, over 100 documents (seeds 301 to 400, the six papers in turn) at every level: the shares, plainly readable, doubtful and plainly unreadable, are in `docs/damage.md`. The two runs before it (52155387315 and 52162582932) measured the settings and the fold of `6c0d5c3` and before, and count no longer. Light damage loses 0 to 0.02% of values by kind; heavy loses 67.7% under blur, 9.2% under noise, 2.9% under camera angle, 0.27% under fold, 0.17% under stamp and almost none under tilt, stain, fade and shadow. A page lost more at medium than at heavy 9 times of 100 under stamp and once under noise; light never lost more than medium.
+`python -m fair_copy_batch.damage.measure <kind>` in nine jobs of run 52173850487 on `c39ad0c`, one for each kind, over 100 documents (seeds 301 to 400, the six papers in turn) at every level: its shares, plainly readable, doubtful and plainly unreadable, stood in `docs/damage.md` until the review; run 52267155050 (below, in the review's section) replaced them with two columns, plainly readable and doubtful. The two runs before it (52155387315 and 52162582932) measured the settings and the fold of `6c0d5c3` and before, and count no longer. Light damage loses 0 to 0.02% of values by kind; heavy loses 67.7% under blur, 9.2% under noise, 2.9% under camera angle, 0.27% under fold, 0.17% under stamp and almost none under tilt, stain, fade and shadow. A page lost more at medium than at heavy 9 times of 100 under stamp and once under noise; light never lost more than medium.
 
 | Kind   | Seconds an image, light / medium / heavy |
 | ------ | ---------------------------------------- |
@@ -95,12 +95,23 @@ Three other AI agents read the 160 fresh crops at `3fbed99` without the key, as 
 - The repeated texts: 119 distinct texts on 160 crops. Counted within each half of the numbering, as the coordinator did, 47 crops share their text with another and 113 stand alone, 49 of them doubtful (48 read by all three, 1 by two). Counted over the whole sample, which every reader saw, 63 share and 97 stand alone, 39 of them doubtful, every one read exactly by all three.
 - So the bands are wide on the safe side: they keep out values an eye can read, under heavy blur most. No code, setting, band or bar moved; narrowing the bands is named for entry 11 in `docs/damage.md`.
 
+## The closing re-review, and what changed
+
+The re-review of pull request 9 at `1c48594` closed B1, S1, S2 and Note 9, upheld the dispute of R5, and left one Should-fix and five Notes. Words, two tests and the names in the measure's output; no truth, record or image changed.
+
+- **S3.** A damaged truth says `unreadable`, which `docs/schema.md` defines as "it cannot be read", of values a reader reads. The words now say, beside the status in `docs/schema.md`, where the damaged truth is described in `docs/damage.md`, and in the plan at entries 11 and 16, that in a damaged truth `unreadable` is the rule's call, that its record marks every such value doubtful, and that nobody may score a damaged truth without its record; a bank account that a damaged truth calls unreadable is no proof that a hold is right.
+- **M2.** The copy test now holds that a value read at its second copy carries the copy's readable, score and height in the record, against the copy judged on its own. Green on the code; red in all three copy cases when the entry takes the first copy's reading.
+- **M5.** The test of the centres of the boxes runs on invoice 15 under a heavy fold as well as on receipt 10 under heavy tilt, and checks each recorded centre and corner against its own computation through the part that holds the point. Green on the code; red on the fold when every point goes through the first part. The test was renamed `test_each_value_is_nearest_the_centre_of_its_own_box_never_inside_a_box`, and its ink centre now takes the ink as the difference from the render with the values hidden, so pale and white text count.
+- **Note 2.** The section on the runner's shares before the review no longer says its shares stand in `docs/damage.md`.
+- **Note 3.** `measure.py` prints "called unreadable, all doubtful" and "share called unreadable, all doubtful" where it printed "unreadable" and "share"; the figures are the same.
+- **Note 5.** "The centre of its box" wherever a document said "moved centre".
+
 ## The independent review, and what changed
 
 The review of pull request 9 at `51d82cf` failed on one Blocker, B1: the fresh sample held 88 crops on the readable side outside the bands and one on the other, so it said nothing of "unreadable", and the reviewer, an AI model, read blind 37 of 41 crops that the rule called plainly unreadable. Each finding was reproduced first by a script outside the repository, its output kept.
 
 - **B1, reproduced.** At `51d82cf`, receipt 10 under heavy noise had 2 values unreadable and not doubtful (scores 0.2 and 0.806), Vietnamese invoice 9 under heavy blur 4 (0.453 to 0.484), and HI-6's line was not readable and not doubtful under light noise (0.623) and medium fade (0.8). Fixed in `1a1ad79`: whatever the rule calls unreadable is doubtful, in every kind, and a band keeps only its upper edge. `doubtful` lost its lower edges, and a value read at its second copy now carries that copy's measures, so the record agrees with the truth. The new tests were red on the old rule (4 cases of `test_no_value_stands_unreadable_without_doubt` and the edges test) and green after; the test of D22 below was replaced by the edges test.
-- **S1, reproduced.** Counting the boxes that hold another value's ink centre (other texts only): receipt 10, 9 of 24 under heavy tilt and 1 of 24 under medium; Vietnamese invoice 9, 5 of 48 under heavy tilt. Fixed in `91f6786` and `61c6f95`: each value, second copy and hidden line keeps its moved centre and four moved corners in the record, and `docs/damage.md` tells entry 11 to take the nearest moved centre. The test was red (`KeyError: 'at'`) and green after.
+- **S1, reproduced.** Counting the boxes that hold another value's ink centre (other texts only): receipt 10, 9 of 24 under heavy tilt and 1 of 24 under medium; Vietnamese invoice 9, 5 of 48 under heavy tilt. Fixed in `91f6786` and `61c6f95`: each value, second copy and hidden line keeps the centre of its box and the box's four corners, taken through the map, in the record, and `docs/damage.md` tells entry 11 to take the value with the centre of its box nearest the reading. The test was red (`KeyError: 'at'`) and green after.
 - **S2, reproduced.** With page two's and three's boxes sent through page one's map (the reviewer's D3), the 18 tests of the long invoice, the record and the copies stayed green. `4ed791d` adds a test that reads the boxes from the written truth, with the first copies erased so that the number and the total are read at their second copies, on long invoices 1 (fold and tilt, two pages) and 100 (fold, three pages): green on the code, red under D3 with 254, 6 and 79 pixels outside every box on pages 2 and 3.
 - **Note 9, reproduced.** The reviewer's bends R2, R3, R5, R7 and R8 stayed green on the 18 tests of the rule. `f33940a` adds seeded cases on each side of each bar, through the blur kind with a set σ: invoice 15's total reads at σ 1.40 and loses one character at σ 2.00 (contrast 47, likeness 0.476); Vietnamese invoice 9's buyer name reads at σ 1.20 and not at σ 1.60 (likeness 0.713, under the bar of 0.78 for marked text); its second line description reads at σ 1.00 with each tone mark joined to its letter, and not at σ 1.30; and the total with its last character erased loses exactly that one.
 - **Words.** Note 1 (levels out of order, light above medium counted too, the fold's sentence corrected), Note 2 (the stamp's date is the due date on about 3% of stamped invoices, and what entry 11 does), Note 4 (`--sheet` writes both), Note 5 (OpenSSL 1.1.1k in the wheel, never called); limits for Note 3 and Note 7, both entry 10.
@@ -136,7 +147,7 @@ A script outside the repository writes each fault into its file, runs the test n
 | D22 no band of doubt                                  | 1    | test_a_score_in_its_kinds_band_or_letters_below_the_floor_are_doubtful                        |
 | D23 no floor on the height of the letters             | 1    | test_the_tiny_hidden_line_is_doubtful_at_best_even_clean                                      |
 | D24 the old doubt, with lower edges                   | 1    | test_no_value_stands_unreadable_without_doubt[receipt-10-noise-heavy], and three more         |
-| D25 no moved centre or corners in the record          | 1    | test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box                  |
+| D25 no centre or corners of the box in the record     | 1    | test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box                  |
 | D26 page two's boxes through page one's map           | 1    | test_the_boxes_written_into_the_truth_hold_the_damaged_ink_on_every_page, all three           |
 | D27 the likeness bar at 0.30                          | 1    | test_the_likeness_bar_holds_a_seeded_total_on_each_side                                       |
 | D28 the bar for marked text at 0.60                   | 1    | test_the_bar_for_marked_text_holds_a_seeded_name_on_each_side                                 |
@@ -144,6 +155,8 @@ A script outside the repository writes each fault into its file, runs the test n
 | D30 noise's upper edge down to 1.35                   | 1    | test_unreadable_below_its_kinds_upper_edge_or_under_the_floor_is_doubtful                     |
 | D31 one lost character forgiven                       | 1    | test_one_character_gone_makes_a_seeded_value_unreadable, and three more                       |
 | D32 tone marks never joined to their letters          | 1    | test_a_tone_mark_reads_with_its_letter_on_a_seeded_line                                       |
+| D33 a copy's entry takes the first copy's reading     | 1    | test_a_first_copy_gone_is_read_at_the_second_and_both_gone_is_unreadable, three cases         |
+| D34 every point through the first part of the map     | 1    | test_each_value_is_nearest_the_centre_of_its_own_box_never_inside_a_box[invoice-15-fold]      |
 
 The reviewer's R5, blur's upper edge down to 0.90, stays green and cannot turn red: that edge is the bar itself, and every value under the bar is unreadable and so doubtful whatever the edge. D29 and D30 move an edge where it changes a verdict. D24 to D32 ran against the tests of the rule, the record and the long invoice by name, as the reviewer's bends did.
 
@@ -177,7 +190,7 @@ D19 first stayed green, because the copy test covered only the total and read it
 | -------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run lint`                                     | 0           | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py` and `cord_lines.py`                                                       |
 | `npm run typecheck`                                | 0           | `tsc -b`, Ruff's ANN rules, mypy strict over 71 files                                                                                       |
-| `npm test`, three times in a row on the final head | in the logs | 1586 pytest tests and 674 Vitest tests collected; each run's end is in the pull request's logs comment, written as it ended                 |
+| `npm test`, three times in a row on the final head | in the logs | 1587 pytest tests and 674 Vitest tests collected; each run's end is in the pull request's logs comment, written as it ended                 |
 | `npm test` once, after the fresh sample's data     | 0           | Vitest 674 and pytest 1574 passed, on the tree of the commit that adds the sample before this row was written                               |
 | CI on the pull request                             | success     | `lint`, `types`, `test` on every pushed head of this round (`a77d721`: run 52267161734); the final head's run is in the pull request's body |
 
