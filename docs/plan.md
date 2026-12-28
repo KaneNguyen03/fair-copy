@@ -10,7 +10,7 @@ Every fact about a tool, price, limit, licence or model links to a source read o
 
 1. **FATURA is synthetic.** It uses real layouts filled with random text and generated logos ([paper §3.1][fatura-paper]). It is now labelled "synthetic, layouts copied from real invoices" everywhere. No headline mixes sources. The real-document claims are recounted with their intervals (section 4).
 2. **More real documents:**
-   - FCC political-advertising invoices: real, multi-page scans, with CC0 labels. They are scored but never shown. *Dropped on 28 December 2026, in entry 9: no document can be fetched through the FCC's API, whose downloads all lead to a host that refuses automated requests (`docs/data/licences.md`).*
+   - FCC political-advertising invoices: real, multi-page scans, with CC0 labels. They are scored but never shown. *Dropped on 28 December 2026, in entry 9: none of 40 sampled invoices could be had. The one document that was still there answered with a redirect to a host whose `robots.txt` refuses all automated requests, and the API's own description names no other way to a file (`docs/data/licences.md`).*
    - Optional: Kane's own Vietnamese receipts.
    - A print-and-capture set: generated invoices printed and photographed for real.
 3. **Compute moved.** Models run on the public repository's free x86 runners and on Kane's graphics card. The shared two-core ARM build machine runs only TypeScript. PaddlePaddle has no Linux aarch64 wheel ([PyPI][pypi-paddle]). Each step now carries a minutes-per-page figure and its source (section 3).
@@ -42,7 +42,7 @@ Every fact about a tool, price, limit, licence or model links to a source read o
 
 > These results come from 230 test documents: 50 real Indonesian shop receipts (CORD, scored on totals and line items only), 20 real Vietnamese receipts photographed by the author, 30 synthetic invoices on layouts copied from real ones (FATURA), 100 invoices we generated and damaged by software, and 30 of those generated and FATURA invoices printed, folded and photographed for real; supplier matching is tested on generated records only.
 
-*Changed on 28 December 2026, in entry 9: the FCC clause is gone, and the count is 230 (`docs/data/licences.md`).*
+*Changed on 28 December 2026, in entry 9: the FCC clause is gone, and the count is 230 (`docs/data/licences.md`).* The sentence names no real invoice: no field of a real invoice's header is scored anywhere now: the real evidence is CORD's totals and rows, Kane's own receipts if he gives them, and papers of ours printed and photographed.
 
 **What proves the skill:** field accuracy, exact and normalised, by field type and by degradation. Line-item matching covers tables. The scorecard also reports the straight-through rate and the silent-error rate, with a calibrated confidence curve. Every figure is given per source with an interval, and CI recomputes all of them from committed predictions with no model running. **Real-document evidence is limited.** No real supplier, purchase order or bank record exists in the set, so reconciliation is proven on generated data only. The scorecard says so.
 
@@ -146,7 +146,7 @@ There is no paid model and no paid host. The shared ARM build machine (2 cores) 
 | Source | Real? | Licence / terms | Shown | Committed | Use |
 |---|---|---|---|---|---|
 | [CORD v2][cord-hf] (1,000 Indonesian receipts, 800/100/100) | **Real** | CC BY 4.0 ([repo][cord]); labels drop `store_info`, `payment_info` and `etc`, and have no date class | Only ~12 signed-off images | Labels; image hashes | Official test → 50 test; official dev → 100 calibration; train → dev |
-| FCC political-advertising invoices ([DeepForm][deepform]) | **Real** (TV-station invoices and contracts from FCC public files) | Labels: CC0 1.0 ([Byrnes archive][byrnes]). The PDFs carry no stated licence | **Never** | Labels, PDF URLs and hashes | None: dropped on 28 December 2026 in entry 9, since no document can be fetched through the FCC's API (`docs/data/licences.md`); it was to be 40 test documents, first 2 pages: advertiser, order number, flight start and end |
+| FCC political-advertising invoices ([DeepForm][deepform]) | **Real** (TV-station invoices and contracts from FCC public files) | Labels: CC0 1.0 ([Byrnes archive][byrnes]). The PDFs carry no stated licence | **Never** | Labels, PDF URLs and hashes | None: dropped on 28 December 2026 in entry 9, since none of 40 sampled invoices could be had through the FCC's API (`docs/data/licences.md`); it was to be 40 test documents, first 2 pages: advertiser, order number, flight start and end |
 | Kane's own receipts (optional) | **Real** (Vietnamese) | His own photographs, released under the repository licence after redaction | Yes, after sign-off | Yes | 20 test |
 | Print-and-capture (Kane) | Real capture of synthetic content | Ours | Yes | Yes | 30 test |
 | [FATURA][fatura] | **Synthetic**: real layouts, random text, generated logos ([paper][fatura-paper]) | CC BY 4.0 | Yes | Yes | Unseen-template split: 30 test, 50 calibration |
@@ -196,7 +196,7 @@ There is no paid model and no paid host. The shared ARM build machine (2 cores) 
 
 *Changed on 28 December 2026, in entry 9: the FCC row, 40 documents × 4 header fields at ±5.5 pp, is gone with its slice.*
 
-No real invoice total, supplier, PO or bank account is scored, so these blocks show **no** reconciliation figure.
+No real invoice is scored, so these blocks show **no** reconciliation figure. No field of a real invoice's header is scored anywhere now: the real evidence is CORD's totals and rows, Kane's own receipts if he gives them, and papers of ours printed and photographed.
 
 **CORD may have been seen in training.** CORD has been public since 2019, the training data of Qwen3-VL and of PP-OCRv5 is not published, and Qwen3-VL's authors benchmark on CORD. The CORD block is therefore labelled "possibly seen in training" wherever it is shown, and it is never presented as accuracy on unseen documents. The claim about unseen real documents rests on Kane's own receipts and the print-and-capture set. *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
 
@@ -284,7 +284,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
     - *Changed on 27 December 2026, in entry 7: no container. The hashes reproduce on Arm and x86 runners of eight processor types without one, so CI makes them again on every run instead (`docs/damage.md`).*
 8. **Public-data import.** CORD and FATURA labels mapped to the schema, a FATURA region-to-field parser, image hashes, an attribution file. It adds a gate that refuses an image, a PDF or OCR text outside the signed-off list, unless entry 2 added it first. Verifiable: `docs/data/licences.md` lists every source, and the diff holds no CORD image. Depends on: 4.
 9. **FCC real-invoice slice.** 40 documents from the CC0 labels, PDFs fetched from their public URLs and frozen by hash, never committed. **Exit**: if fewer than 40 can be retrieved, drop the slice and its clause from the visitor sentence. Verifiable: a manifest of URLs and hashes, and a retrieval log. Depends on: 8.
-    - *Exit taken on 28 December 2026: none of 40 invoices drawn from the CC0 labels could be fetched. Every download through the FCC's API leads to `files.fcc.gov`, whose `robots.txt` refuses all automated requests, and a search by order number found none of the 36 whose station still stands under its call sign. The slice and its clause have left the plan; `docs/data/licences.md` keeps what was tried and what each door answered, with two candidates for Kane to decide on.*
+    - *Exit taken on 28 December 2026: none of 40 invoices drawn from the CC0 labels could be had. Four stations no longer stand under the label's call sign, and a search by order number found none of the other 36, which does not prove them gone. The one document that was still there, of ten drawn from Deepform's 2020 labels, answered its download with a redirect to `files.fcc.gov`, whose `robots.txt` refuses all automated requests; the API's own description names no other way to a file, so the search was stopped there. The slice and its clause have left the plan; `docs/data/licences.md` keeps what was tried and what each door answered. Its two candidates are not taken, as decided by the plan's coordinator on 29 December 2026: one is under a non-commercial licence, the other's PDFs carry no licence and most of its originals are gone.*
 10. **Golden set.** Splits by base document, supplier and template; the sealed 30; `db/seed.sql` with at least 10 test documents for each reconciliation case. Verifiable: `npm run golden` reproduces committed files, and a test proves no base document, supplier or held-out template crosses splits. Depends on: 7, 8, 9.
     - *Changed on 28 December 2026, in entry 9: entry 9 took its exit, so the golden set holds no FCC document and depends on 7 and 8; the test split is 230 documents.*
     - The CORD block is labelled "possibly seen in training"; the unseen real evidence is Kane's receipts and the print-and-capture set (section 4). *Changed on 26 December 2026, after the review of entry 2: B may have seen CORD in training.*
@@ -393,7 +393,7 @@ That comes to **about 4 h 55 min with every option, or 3 h 5 min without his own
 - Every per-page speed in section 3 except the published component figures. Entries 2 and 26 measure them.
 - Whether Qwen3-VL-2B or 4B reads Vietnamese (the card says "32 languages" and lists none, [card][qwen2b]).
 - PP-StructureV3 CPU speed, and whether it handles cross-page tables.
-- How many of the FCC PDFs behind the CC0 labels can still be retrieved, and their image rights. *Answered on 28 December 2026, in entry 9: none through the FCC's API (`docs/data/licences.md`).*
+- How many of the FCC PDFs behind the CC0 labels can still be retrieved, and their image rights. *Answered on 28 December 2026, in entry 9: none of 40 sampled could be had through the FCC's API (`docs/data/licences.md`).*
 - FATURA's region-text format, and whether its "plausible texts" include real company names.
 - The Vietnamese font licences (entry 6). *The rasteriser licence of entry 5 is settled: Typst's own PNG export, Apache 2.0.*
 - Whether CORD images show personal data (entry 22 sign-off).

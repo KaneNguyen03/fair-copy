@@ -1,6 +1,6 @@
 # Entry 9: the FCC real-invoice slice
 
-Plan entry 9 was to bring in 40 real US television-advertising invoices from the FCC's public files, with an exit of its own: if 40 could not be had, the slice and its clause leave the plan. The question was asked first, in a time box of one hour and at most 60 requests to the FCC's API. **The exit was taken**: no document can be fetched through the FCC's API, the one door that allows it, because every download leads to a host whose `robots.txt` refuses all automated requests. Branch `KaneNguyen03/fc-09-fcc` from `main` at `7dba762`. What was tried and what each door answered is kept in `docs/data/licences.md`.
+Plan entry 9 was to bring in 40 real US television-advertising invoices from the FCC's public files, with an exit of its own: if 40 could not be had, the slice and its clause leave the plan. The question was asked first, in a time box of one hour and at most 60 requests to the FCC's API. **The exit was taken**: none of 40 could be had through the FCC's API, the one door that allows it. The one document that was still there answered with a redirect to a host whose `robots.txt` refuses all automated requests, and the API's own description names no other way to a file, so the search was stopped there. Branch `KaneNguyen03/fc-09-fcc` from `main` at `7dba762`. What was tried and what each door answered is kept in `docs/data/licences.md`.
 
 ## What was read first
 
@@ -51,7 +51,7 @@ Nothing of Kane's or of the machine was in a request. Reading the two repositori
   - The API's file look-up answered "Invalid File ID" for 9 and "File Found" for 1.
 - **The download.** For the one file still there, the download address the manifest gives answered `302` with `Location: https://files.fcc.gov/download/…`, and the request stopped there.
   - `files.fcc.gov` says `User-Agent: *` and `Disallow: /` in its `robots.txt`, as read on 28 December 2026 when the entry was given out. It was not asked again.
-  - So no document can be fetched through the door, whether it still exists or not.
+  - The API's own description names no other way to a file, so the search was stopped there. The 36 searches by order number do not prove the documents gone.
 - **How long a political file is kept,** at the source: the FAQ speaks of "the relatively short two-year retention period for political files". It lets stations delete documents "past their retention period", and says the old online file's documents were moved on 24 June 2016.
 
 ## What the terms say of what we would do
@@ -61,7 +61,7 @@ Nothing of Kane's or of the machine was in a request. Reading the two repositori
   - "You may use any FCC API to develop a service or service to search, display, analyze, retrieve, view and otherwise 'get' information from FCC data."
   - The notice "This product uses the FCC Data API but is not endorsed or certified by the FCC".
   - The warranty that the use "will not infringe or misappropriate the intellectual property rights of any third party".
-- **For what we would do,** fetch at build time, keep it uncommitted, score it and show only the figure: the terms allow it. What stops it is the robots of the host the downloads lead to.
+- **For what we would do,** fetch at build time, keep it uncommitted, score it and show only the figure: the terms allow it. What stops it is the robots of the host the one download led to.
 
 ## What moved
 
@@ -77,7 +77,7 @@ Nothing of Kane's or of the machine was in a request. Reading the two repositori
 
   Each change carries its date.
 
-- **`docs/data/licences.md`:** what was tried, when, and what each door answered, with two candidates for Kane to decide on.
+- **`docs/data/licences.md`:** what was tried, when, and what each door answered, with two candidates, neither taken, as decided by the plan's coordinator on 29 December 2026: one is under a non-commercial licence, the other's PDFs carry no licence and most of its originals are gone.
 - **`docs/schema.md`:** the FCC note says that none is imported. The source `fcc` and the invented example stay.
 - **`README.md`:** the line under "Not built yet".
 - **Not changed:**
@@ -97,6 +97,6 @@ No new gate: nothing of a document is brought in, so the privacy gate learns not
 ## Not verified
 
 - The `robots.txt` of `files.fcc.gov` and DocumentCloud's refusal were read when the entry was given out, not asked again here.
-- Whether the 36 sampled 2014 documents still stand under other names in their stations' files: one station keeps a 2014 folder, and only a listing of each folder would tell. It would not change the exit, since the door's downloads all lead to `files.fcc.gov`.
+- Whether the 36 sampled 2014 documents still stand under other names in their stations' files: one station keeps a 2014 folder, and only a listing of each folder would tell. It would not change the exit, which rests on the one redirect and on the API's description naming no other way to a file.
 - The `url` column of Byrnes's `polfile` table, which is in the database dumps and was not read; it points at `stations.fcc.gov`, which no longer resolves.
 - Byrnes's contracts and orders, which were not sampled.
