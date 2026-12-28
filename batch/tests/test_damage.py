@@ -39,7 +39,15 @@ from fair_copy_batch.damage.kinds import (
     stained,
     tilt_map,
 )
-from fair_copy_batch.damage.readable import FLOOR, Seen, doubtful, judged
+from fair_copy_batch.damage.readable import (
+    FLOOR,
+    Seen,
+    characters,
+    doubtful,
+    grey,
+    judged,
+    marked,
+)
 from fair_copy_batch.generator.generate import build
 from fair_copy_batch.generator.receipt import draw_receipt
 from fair_copy_batch.generator.truth import fill
@@ -630,3 +638,55 @@ def test_the_boxes_written_into_the_truth_hold_the_damaged_ink_on_every_page(
         ]
     assert pages_with_ink == set(range(1, len(one.pages) + 1))
     assert (len(misses), misses[:5]) == (0, [])
+
+
+def seen_under_blur(paper: str, seed: int, key: str, sigma: int) -> Seen:
+    one = base(paper, seed)
+    made = applied(one, "blur", "heavy", 1, [{"sigma": sigma}] * len(one.pages))
+    mark = next(mark for mark in one.marks if mark.key == key)
+    index = mark.page - 1
+    return judged(
+        one.pages[index],
+        one.blanks[index],
+        made.pages[index],
+        made.maps[index],
+        mark_rect(mark, one.scale),
+        marked(one.texts[key]),
+    )
+
+
+def test_the_likeness_bar_holds_a_seeded_total_on_each_side() -> None:
+    assert seen_under_blur("invoice", 15, "total", 140).readable
+    lost = seen_under_blur("invoice", 15, "total", 200)
+    assert not lost.readable and lost.lost == 1
+    assert lost.contrast >= 10 and 0.3 < lost.likeness < 0.6
+
+
+def test_the_bar_for_marked_text_holds_a_seeded_name_on_each_side() -> None:
+    assert seen_under_blur("vn1", 9, "buyerName", 120).readable
+    lost = seen_under_blur("vn1", 9, "buyerName", 160)
+    assert not lost.readable
+    assert lost.contrast >= 10 and 0.6 < lost.likeness < 0.78
+
+
+def test_one_character_gone_makes_a_seeded_value_unreadable() -> None:
+    one = base("invoice", 15)
+    mark = next(mark for mark in one.marks if mark.key == "total")
+    x0, y0, x1, y1 = (int(v) for v in mark_rect(mark, one.scale))
+    page, blank = one.pages[0], one.blanks[0]
+    height, width = page.shape[:2]
+    rect = mark_rect(mark, one.scale)
+    ink_of = np.abs(grey(blank[y0:y1, x0:x1]) - grey(page[y0:y1, x0:x1])) >= 16
+    last = characters(ink_of)[-1][0]
+    columns = np.flatnonzero(last.any(axis=0))
+    gone = page.copy()
+    left, right = x0 + columns[0] - 2, x0 + columns[-1] + 3
+    gone[y0:y1, left:right] = blank[y0:y1, left:right]
+    assert judged(page, blank, page, identity(width, height), rect, False).readable
+    seen = judged(page, blank, gone, identity(width, height), rect, False)
+    assert not seen.readable and seen.lost == 1
+
+
+def test_a_tone_mark_reads_with_its_letter_on_a_seeded_line() -> None:
+    assert seen_under_blur("vn1", 9, "row-1-description", 100).readable
+    assert not seen_under_blur("vn1", 9, "row-1-description", 130).readable
