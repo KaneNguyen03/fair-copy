@@ -431,7 +431,7 @@
  {
   "id": "generated-000037",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -2038,7 +2038,7 @@
  {
   "id": "generated-long-000017",
   "supplier": "tax ID, other name",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -3528,7 +3528,7 @@
  {
   "id": "generated-vn1-000005",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -3609,7 +3609,7 @@
  {
   "id": "generated-vn1-000014",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "short",
@@ -3918,7 +3918,7 @@
  {
   "id": "generated-vn1-000034",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -4049,7 +4049,7 @@
  {
   "id": "generated-vn1-000045",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "over order",
@@ -4100,7 +4100,7 @@
  {
   "id": "generated-vn1-000046",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -4449,7 +4449,7 @@
  {
   "id": "generated-vn1-000059",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -4479,7 +4479,7 @@
  {
   "id": "generated-vn1-000060",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "short",
@@ -4680,7 +4680,7 @@
  {
   "id": "generated-vn1-000076",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "match",

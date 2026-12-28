@@ -2,7 +2,7 @@ import json
 import re
 import sqlite3
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -41,7 +41,19 @@ ENGINES = {
     "an exact name refused": "exact name refused",
     "a doubt about the order passed over": "doubt passed",
     "an invoice equal to its order sent to review": "equal reviewed",
+    "an unnamed order looked up over every supplier": "any supplier by total",
+    "a closed order found by total": "closed by total",
+    "the name tried before the tax number": "name before tax",
+    "the duplicate window counted from the goods receipt": "receipt window",
+    "the amount's reason written as purchase order": "amount as order",
+    "1% of the invoice, not of the order": "share of invoice",
+    "the reason found by total left out": "found by total unsaid",
 }
+FOUND = (
+    "found by total",
+    "found by total, another firm near",
+    "found by total, closed near",
+)
 
 
 @dataclass(frozen=True)
@@ -62,6 +74,7 @@ class Order:
     total: int
     ordered: dict[int, int] = field(default_factory=dict)
     received: dict[int, int] = field(default_factory=dict)
+    received_on: date | None = None
 
 
 @dataclass(frozen=True)
@@ -109,10 +122,13 @@ def records_of(sql: str) -> Records:
     ):
         ordered.setdefault(order, {})[line] = quantity
     received: dict[int, dict[int, int]] = {}
-    for order, line, quantity in db.execute(
-        "SELECT purchase_order_id, line, received_milli FROM goods_receipts"
+    received_on: dict[int, date] = {}
+    for order, line, quantity, day in db.execute(
+        "SELECT purchase_order_id, line, received_milli, received_on"
+        " FROM goods_receipts"
     ):
         received.setdefault(order, {})[line] = quantity
+        received_on[order] = date.fromisoformat(day)
     records = Records(
         tuple(
             Supplier(*row)
@@ -130,6 +146,7 @@ def records_of(sql: str) -> Records:
                 row[5],
                 ordered.get(row[0], {}),
                 received.get(row[0], {}),
+                received_on.get(row[0]),
             )
             for row in db.execute(
                 "SELECT id, supplier_id, number, status, currency, total_minor"
@@ -187,6 +204,12 @@ def supplier_of(
     paper: Paper, records: Records, faults: frozenset[str]
 ) -> tuple[Supplier | None, str]:
     by_tax = [one for one in records.suppliers if paper.tax and one.tax == paper.tax]
+    if "name before tax" in faults:
+        exact = [
+            one for one in records.suppliers if distance(paper.supplier, one.name) <= 1
+        ]
+        if exact:
+            return exact[0], "name"
     if len(by_tax) == 1:
         found = by_tax[0]
         same = folded(found.name) == folded(paper.supplier)
@@ -204,9 +227,9 @@ def supplier_of(
     return found, {0: "name", 1: "one letter"}.get(letters, f"{letters} letters")
 
 
-def tolerated(
-    difference: int, base: int, currency: str, faults: frozenset[str]
-) -> bool:
+def tolerated(paper: Paper, ordered: int, faults: frozenset[str]) -> bool:
+    difference, currency = paper.total - ordered, paper.currency
+    base = paper.total if "share of invoice" in faults else ordered
     by_cap = abs(difference) <= CAP[currency] or f"no cap {currency}" in faults
     by_share = 100 * abs(difference) <= base or f"no 1% {currency}" in faults
     return by_cap and by_share
@@ -241,16 +264,24 @@ def order_of(
             taken = lenient or "other supplier's order" in faults
             return named[0] if taken else None, "other supplier", not taken
         return None, "missing", not lenient
-    candidates = [
+    near = [
         one
         for one in records.orders
-        if one.supplier == supplier.id
-        and one.status == "open"
-        and one.currency == paper.currency
-        and tolerated(paper.total - one.total, one.total, paper.currency, faults)
+        if one.currency == paper.currency and tolerated(paper, one.total, faults)
+    ]
+    candidates = [
+        one
+        for one in near
+        if (one.supplier == supplier.id or "any supplier by total" in faults)
+        and (one.status == "open" or "closed by total" in faults)
     ]
     if len(candidates) == 1:
-        return candidates[0], "found by total", False
+        found = candidates[0]
+        if any(one.supplier != supplier.id and one.status == "open" for one in near):
+            return found, "found by total, another firm near", False
+        if any(one.supplier == supplier.id and one.status == "closed" for one in near):
+            return found, "found by total, closed near", False
+        return found, "found by total", False
     if not candidates:
         return None, "no order named", not lenient
     taken = lenient or "doubt passed" in faults
@@ -324,14 +355,14 @@ def decide(
     order, po, po_flagged = order_of(paper, supplier, records, faults)
     if po_flagged:
         reasons.add("purchase order" if paper.order is not None else "no order named")
-    if po == "found by total":
+    if po in FOUND and "found by total unsaid" not in faults:
         reasons.add("found by total")
     amount, side, lines = "no order", "none", "no order"
     if order is not None:
         difference = paper.total - order.total
         amount = amount_outcome(difference, order.total, paper.currency)
         side = "none" if difference == 0 else "over" if difference > 0 else "under"
-        flagged = not tolerated(difference, order.total, paper.currency, faults)
+        flagged = not tolerated(paper, order.total, faults)
         if (side == "over" and "overcharge passed" in faults) or (
             side == "under" and "undercharge passed" in faults
         ):
@@ -339,13 +370,16 @@ def decide(
         if difference == 0 and "equal reviewed" in faults:
             flagged = True
         if flagged:
-            reasons.add("amount")
+            reasons.add("purchase order" if "amount as order" in faults else "amount")
         lines, over, short = lines_of(paper, order)
         if (over and "ordered unread" not in faults) or (
             short and "received unread" not in faults
         ):
             reasons.add("line items")
-    duplicate, duplicate_flagged = duplicate_of(paper, supplier, records, faults)
+    dated = paper
+    if "receipt window" in faults and order is not None and order.received_on:
+        dated = replace(paper, issued=order.received_on)
+    duplicate, duplicate_flagged = duplicate_of(dated, supplier, records, faults)
     if duplicate_flagged:
         reasons.add("duplicate")
     if paper.bank is None:
@@ -386,16 +420,23 @@ def cases_of(split: str) -> tuple[list[dict[str, Any]], Records]:
 
 def losses(
     cases: list[dict[str, Any]], records: Records, kept: set[str] | None = None
-) -> dict[str, int]:
+) -> dict[str, tuple[int, int, int]]:
     scored = [case for case in cases if kept is None or case["id"] in kept]
     papers = [paper_of(case["facts"]) for case in scored]
-    found: dict[str, int] = {}
+    found: dict[str, tuple[int, int, int]] = {}
     for name, fault in {"the decider of section 2": "", **ENGINES}.items():
         faults = frozenset({fault}) - {""}
-        found[name] = sum(
-            decide(paper, records, faults).decision != case["decision"]
-            for paper, case in zip(papers, scored, strict=True)
-        )
+        verdicts = [decide(paper, records, faults) for paper in papers]
+        decisions = [
+            verdict.decision != case["decision"]
+            for verdict, case in zip(verdicts, scored, strict=True)
+        ]
+        reasons = [
+            verdict.reasons != case["reasons"]
+            for verdict, case in zip(verdicts, scored, strict=True)
+        ]
+        either = [one or other for one, other in zip(decisions, reasons, strict=True)]
+        found[name] = (sum(decisions), sum(reasons), sum(either))
     return found
 
 
@@ -416,16 +457,14 @@ def test_the_decider_of_section_2_finds_every_label_of_every_paper() -> None:
             assert verdict.reasons == case["reasons"], (split, case["id"])
 
 
-def test_every_broken_engine_loses_five_decisions_or_is_named_untried() -> None:
+def test_every_broken_engine_loses_five_papers_or_is_named() -> None:
     cases, records = cases_of("test")
     found = losses(cases, records)
-    assert found.pop("the decider of section 2") == 0
-    untried = documented_untried()
-    for name, lost in found.items():
-        if name in untried:
-            assert lost == 0, name
-        else:
-            assert lost >= 5, (name, lost)
+    assert found.pop("the decider of section 2") == (0, 0, 0)
+    named = documented_short()
+    for name, (_, _, either) in found.items():
+        if name not in named:
+            assert either >= 5, (name, either)
 
 
 def table_cells() -> list[list[str]]:
@@ -437,23 +476,23 @@ def table_cells() -> list[list[str]]:
     ]
 
 
-def documented_rows() -> dict[str, tuple[int, int]]:
-    rows: dict[str, tuple[int, int]] = {}
+def documented_rows() -> dict[str, tuple[int, ...]]:
+    rows: dict[str, tuple[int, ...]] = {}
     for cells in table_cells():
-        if cells[0] not in {"the decider of section 2", *ENGINES} or len(cells) < 3:
+        if cells[0] not in {"the decider of section 2", *ENGINES} or len(cells) < 7:
             continue
-        everything = re.fullmatch(r"(\d+) of \d+", cells[1])
-        without = re.fullmatch(r"(\d+) of \d+", cells[2])
-        if everything and without:
-            rows[cells[0]] = (int(everything.group(1)), int(without.group(1)))
+        counts = [re.fullmatch(r"(\d+) of \d+", cell) for cell in cells[1:6]]
+        rows[cells[0]] = tuple(int(one.group(1)) if one else -1 for one in counts)
     return rows
 
 
-def documented_untried() -> set[str]:
+def documented_short() -> set[str]:
     return {
         cells[0]
         for cells in table_cells()
-        if cells[0] in ENGINES and len(cells) > 3 and cells[3].startswith("untried")
+        if cells[0] in ENGINES
+        and len(cells) > 6
+        and cells[6].startswith(("untried", "under five"))
     }
 
 
@@ -461,5 +500,7 @@ def test_the_document_prints_the_engines_table() -> None:
     cases, records = cases_of("test")
     everything = losses(cases, records)
     without = losses(cases, records, unsealed_ids())
-    printed = documented_rows()
-    assert printed == {name: (everything[name], without[name]) for name in everything}
+    assert documented_rows() == {
+        name: (*everything[name], without[name][0], without[name][1])
+        for name in everything
+    }

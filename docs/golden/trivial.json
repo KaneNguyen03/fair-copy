@@ -21,18 +21,20 @@
    "n": 79,
    "groups": {
     "closed": 7,
-    "found by total": 17,
+    "found by total": 7,
+    "found by total, another firm near": 5,
+    "found by total, closed near": 5,
     "missing": 3,
     "no order named": 8,
     "open": 31,
     "other supplier": 7,
     "several by total": 6
    },
-   "chance": 0.143,
-   "reader": 0.237,
-   "p": 0.01,
-   "best feature": "language",
-   "best feature reader": 0.236
+   "chance": 0.111,
+   "reader": 0.179,
+   "p": 0.045,
+   "best feature": "supplier",
+   "best feature reader": 0.22
   },
   "case: amount": {
    "n": 79,
@@ -194,18 +196,20 @@
    "n": 79,
    "groups": {
     "closed": 7,
-    "found by total": 17,
+    "found by total": 7,
+    "found by total, another firm near": 5,
+    "found by total, closed near": 5,
     "missing": 3,
     "no order named": 8,
     "open": 31,
     "other supplier": 7,
     "several by total": 6
    },
-   "chance": 0.143,
-   "reader": 0.228,
-   "p": 0.04,
-   "best feature": "paper",
-   "best feature reader": 0.281
+   "chance": 0.111,
+   "reader": 0.292,
+   "p": 0.005,
+   "best feature": "supplier",
+   "best feature reader": 0.239
   },
   "case: amount": {
    "n": 79,
@@ -350,9 +354,9 @@
  "rule against rule": {
   "supplier tells po": {
    "n": 79,
-   "chance": 0.143,
-   "reader": 0.171,
-   "p": 0.134
+   "chance": 0.111,
+   "reader": 0.15,
+   "p": 0.07
   },
   "supplier tells amount": {
    "n": 79,
@@ -393,7 +397,7 @@
   "po tells supplier": {
    "n": 79,
    "chance": 0.25,
-   "reader": 0.478,
+   "reader": 0.532,
    "p": 0.005
   },
   "po tells amount": {
@@ -411,14 +415,14 @@
   "po tells lines": {
    "n": 79,
    "chance": 0.25,
-   "reader": 0.579,
+   "reader": 0.498,
    "p": 0.005
   },
   "po tells duplicate": {
    "n": 79,
    "chance": 0.2,
-   "reader": 0.214,
-   "p": 0.154
+   "reader": 0.233,
+   "p": 0.119
   },
   "po tells bank": {
    "n": 55,
@@ -429,7 +433,7 @@
   "po tells decision": {
    "n": 79,
    "chance": 0.333,
-   "reader": 0.555,
+   "reader": 0.615,
    "p": 0.005
   },
   "amount tells supplier": {
@@ -440,8 +444,8 @@
   },
   "amount tells po": {
    "n": 79,
-   "chance": 0.143,
-   "reader": 0.253,
+   "chance": 0.111,
+   "reader": 0.212,
    "p": 0.005
   },
   "amount tells side": {
@@ -482,9 +486,9 @@
   },
   "side tells po": {
    "n": 79,
-   "chance": 0.143,
-   "reader": 0.134,
-   "p": 0.507
+   "chance": 0.111,
+   "reader": 0.104,
+   "p": 0.478
   },
   "side tells amount": {
    "n": 79,
@@ -524,8 +528,8 @@
   },
   "lines tells po": {
    "n": 79,
-   "chance": 0.143,
-   "reader": 0.275,
+   "chance": 0.111,
+   "reader": 0.211,
    "p": 0.005
   },
   "lines tells amount": {
@@ -566,9 +570,9 @@
   },
   "duplicate tells po": {
    "n": 79,
-   "chance": 0.143,
-   "reader": 0.192,
-   "p": 0.035
+   "chance": 0.111,
+   "reader": 0.163,
+   "p": 0.04
   },
   "duplicate tells amount": {
    "n": 79,
@@ -650,9 +654,9 @@
   },
   "decision tells po": {
    "n": 79,
-   "chance": 0.143,
-   "reader": 0.162,
-   "p": 0.149
+   "chance": 0.111,
+   "reader": 0.126,
+   "p": 0.144
   },
   "decision tells amount": {
    "n": 79,

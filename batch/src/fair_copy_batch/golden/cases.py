@@ -34,6 +34,9 @@ NOTES = ("found by total",)
 PRINTED_ONLY = ("closed", "missing", "other supplier")
 UNPRINTED_ONLY = ("no order named", "several by total")
 NO_ORDER = ("missing", "other supplier", "no order named", "several by total")
+NEAR = ("found by total, another firm near", "found by total, closed near")
+FOUND = ("found by total", *NEAR)
+NEARBY = 5
 Truth = dict[str, Any]
 
 
@@ -254,6 +257,19 @@ def crowded(members: list[dict[str, object]], truths: dict[str, Truth]) -> set[s
     return found
 
 
+def lonely(members: list[dict[str, object]], truths: dict[str, Truth]) -> set[str]:
+    totals = {str(item["id"]): total_of(truths[str(item["id"])]) for item in members}
+    return {
+        one
+        for one, (a, currency) in totals.items()
+        if all(
+            50 * abs(a - b) > max(a, b)
+            for other, (b, theirs) in totals.items()
+            if other != one and theirs == currency
+        )
+    }
+
+
 def fits(deal: Deal, truth: Truth, near: bool) -> bool:
     printed = printed_order(truth) is not None
     if deal.po == "no order named" and near:
@@ -341,7 +357,7 @@ def decision(case: dict[str, str]) -> tuple[str, list[str]]:
         reasons.add("amount")
     if case["lines"] in ("short", "over order"):
         reasons.add("line items")
-    if case["po"] == "found by total":
+    if case["po"] in FOUND:
         reasons.add("found by total")
     ordered = [reason for reason in HOLDS + REVIEWS + NOTES if reason in reasons]
     if reasons & set(HOLDS):
@@ -397,10 +413,29 @@ def case_plan(
             found.update(dealt(group, truths, wanted, random.Random(0), near))
         else:
             found.update(dealt(group, truths, wanted, rng, near))
+    labelled = {
+        str(item["id"]): labels(
+            item, found.get(str(item["id"]), Deal()), truths[str(item["id"])]
+        )
+        for item in members
+    }
+    alone = lonely(members, truths)
+    open_ids = sorted(
+        key
+        for key, case in labelled.items()
+        if case["po"] == "found by total" and key in alone
+    )
+    random.Random(f"{SEED}/cases/{split}/near").shuffle(open_ids)
+    for at, name in enumerate(NEAR):
+        chosen = open_ids[at * NEARBY : (at + 1) * NEARBY]
+        if len(chosen) < NEARBY:
+            raise ValueError(f"{split}: {len(chosen)} papers can take {name}")
+        for key in chosen:
+            labelled[key]["po"] = name
     plan: list[dict[str, object]] = []
     for item in members:
         truth = truths[str(item["id"])]
-        case = labels(item, found.get(str(item["id"]), Deal()), truth)
+        case = labelled[str(item["id"])]
         verdict, reasons = decision(case)
         plan.append(
             {
@@ -635,12 +670,16 @@ def seed_sql(
         issued = str(truth["fields"]["issueDate"]["value"])
         po, lines = str(case["po"]), str(case["lines"])
         number = printed_order(truth)
-        if po in ("open", "closed", "found by total"):
+        if po in ("open", "closed", *FOUND):
             total = ordered_total(str(case["amount"]), str(case["side"]), truth)
             if total is None:
                 raise ValueError(f"{document}: no order total for {case['amount']}")
             status = "closed" if po == "closed" else "open"
             book.order(owner, number, status, currency, total, truth, lines)
+            if po == NEAR[0]:
+                book.order(other, None, "open", currency, minor, truth, "match")
+            if po == NEAR[1]:
+                book.order(owner, None, "closed", currency, minor, truth, "match")
         elif po == "other supplier":
             book.order(other, number, "open", currency, minor, truth, "match")
         elif po == "several by total":

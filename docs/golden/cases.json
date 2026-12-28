@@ -2159,7 +2159,7 @@
  {
   "id": "generated-hi-000004",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "over order",
@@ -2249,7 +2249,7 @@
  {
   "id": "generated-hi-000006",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "over order",
@@ -4252,7 +4252,7 @@
  {
   "id": "generated-vn1-000007",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "over order",
@@ -4284,7 +4284,7 @@
  {
   "id": "generated-vn1-000009",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "short",
@@ -4375,7 +4375,7 @@
  {
   "id": "generated-vn1-000011",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "within",
   "side": "under",
   "lines": "match",
@@ -4503,7 +4503,7 @@
  {
   "id": "generated-vn1-000020",
   "supplier": "one letter",
-  "po": "found by total",
+  "po": "found by total, another firm near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -4796,7 +4796,7 @@
  {
   "id": "generated-vn2-000001",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "short",
@@ -4947,7 +4947,7 @@
  {
   "id": "generated-vn2-000004",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
@@ -5131,7 +5131,7 @@
  {
   "id": "generated-vn2-000008",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "within",
   "side": "over",
   "lines": "match",
@@ -5356,7 +5356,7 @@
  {
   "id": "generated-vn2-000012",
   "supplier": "tax ID",
-  "po": "found by total",
+  "po": "found by total, closed near",
   "amount": "exact",
   "side": "none",
   "lines": "match",
