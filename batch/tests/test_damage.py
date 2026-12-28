@@ -33,6 +33,7 @@ from fair_copy_batch.damage.kinds import (
     KINDS,
     STAMP_WORDS,
     camera_map,
+    damaged,
     draw,
     fold_map,
     stained,
@@ -578,3 +579,54 @@ def test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box
     assert len(set(inside_another)) >= 3
     hidden = record(damage(base("hi", 6), "tilt", "heavy"))["hidden"]
     assert len(hidden["at"][0]["corners"]) == 4
+
+
+@pytest.mark.parametrize("case", [("fold", 1), ("tilt", 1), ("fold", 100)], ids=str)
+def test_the_boxes_written_into_the_truth_hold_the_damaged_ink_on_every_page(
+    monkeypatch: pytest.MonkeyPatch, case: tuple[str, int]
+) -> None:
+    kind, seed = case
+    one = base("long", seed)
+    gone = dict(zip(map(id, one.pages), covered(one, ("number", "total")), strict=True))
+    monkeypatch.setattr(
+        document_module,
+        "damaged",
+        lambda kind, page, p: damaged(kind, gone[id(page)], p),
+    )
+    made = damage(one, kind, "heavy")
+    values = record(made)["values"]
+    assert values["number"]["copy"] == "number-copy"
+    assert values["total"]["copy"] == "amountDue"
+    places = truth_places(made)
+    marks = {mark.key: mark for mark in one.marks}
+    pages_with_ink = set()
+    misses = []
+    for index, page_map in enumerate(made.maps):
+        mask = np.zeros(one.pages[index].shape[:2], dtype=np.uint8)
+        whole = ink(one, index)
+        for key in places:
+            mark = marks[values[key].get("copy", key)]
+            if mark.page == index + 1:
+                x0, y0, x1, y1 = (int(v) for v in mark_rect(mark, one.scale))
+                mask[y0:y1, x0:x1] = whole[y0:y1, x0:x1]
+        moved, _ = warped(np.dstack([mask, mask, mask]), page_map)
+        rows, columns = np.nonzero(moved[..., 0] >= 128)
+        inside = np.zeros(rows.shape, dtype=bool)
+        for at in places.values():
+            for place in at:
+                if place["page"] == index + 1:
+                    x0, y0, x1, y1 = place["box"]
+                    inside |= (
+                        (columns + 0.5 >= x0 * page_map.width - 1)
+                        & (columns + 0.5 <= x1 * page_map.width + 1)
+                        & (rows + 0.5 >= y0 * page_map.height - 1)
+                        & (rows + 0.5 <= y1 * page_map.height + 1)
+                    )
+        if rows.size:
+            pages_with_ink.add(index + 1)
+        misses += [
+            (index + 1, int(c), int(r))
+            for r, c in zip(rows[~inside], columns[~inside], strict=True)
+        ]
+    assert pages_with_ink == set(range(1, len(one.pages) + 1))
+    assert (len(misses), misses[:5]) == (0, [])
