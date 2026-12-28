@@ -516,3 +516,65 @@ def test_no_value_stands_unreadable_without_doubt(
 def test_the_tiny_hidden_line_is_doubtful_at_best_even_clean() -> None:
     hidden = record(damage(base("hi", 5), "tilt", "light"))["hidden"]
     assert hidden["height"] < FLOOR and hidden["doubtful"]
+
+
+def ink_centre(one: Base, key: str, page_map: Map) -> tuple[float, float]:
+    mark = next(mark for mark in one.marks if mark.key == key)
+    x0, y0, x1, y1 = (int(v) for v in mark_rect(mark, one.scale))
+    rows, columns = np.nonzero(ink(one, mark.page - 1)[y0:y1, x0:x1])
+    x, y = x0 + columns.mean() + 0.5, y0 + rows.mean() + 0.5
+    part = next(
+        part
+        for part in page_map.parts
+        if part.rect[0] <= x <= part.rect[2] and part.rect[1] <= y <= part.rect[3]
+    )
+    return mapped(part.matrix, x, y)
+
+
+def test_under_heavy_tilt_each_value_is_nearest_its_own_moved_centre_not_its_box() -> (
+    None
+):
+    one = base("receipt", 10)
+    made = damage(one, "tilt", "heavy")
+    page_map = made.maps[0]
+    values = record(made)["values"]
+    places = truth_places(made)
+    readings = {
+        key: ink_centre(one, values[key].get("copy", key), page_map) for key in places
+    }
+    centres = {
+        key: (
+            values[key]["at"][0]["centre"][0] * page_map.width,
+            values[key]["at"][0]["centre"][1] * page_map.height,
+        )
+        for key in places
+    }
+    for key in places:
+        assert len(values[key]["at"][0]["corners"]) == 4
+    nearest = {
+        key: min(
+            centres,
+            key=lambda other: (
+                (centres[other][0] - x) ** 2 + (centres[other][1] - y) ** 2
+            ),
+        )
+        for key, (x, y) in readings.items()
+    }
+    assert [key for key, found in nearest.items() if found != key] == []
+    inside_another = [
+        key
+        for key, (x, y) in readings.items()
+        for other, at in places.items()
+        if other != key
+        and one.texts.get(other) != one.texts.get(key)
+        and any(
+            place["box"][0] * page_map.width <= x <= place["box"][2] * page_map.width
+            and place["box"][1] * page_map.height
+            <= y
+            <= place["box"][3] * page_map.height
+            for place in at
+        )
+    ]
+    assert len(set(inside_another)) >= 3
+    hidden = record(damage(base("hi", 6), "tilt", "heavy"))["hidden"]
+    assert len(hidden["at"][0]["corners"]) == 4

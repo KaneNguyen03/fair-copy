@@ -6,7 +6,15 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from fair_copy_batch.damage.geometry import Image, Map, Rect, mapped, sample, through
+from fair_copy_batch.damage.geometry import (
+    Image,
+    Map,
+    Rect,
+    mapped,
+    part_at,
+    sample,
+    through,
+)
 
 INK = 16
 PAD = 2
@@ -198,17 +206,10 @@ def letter_height(clean: Image, blank: Image, rect: Rect) -> float:
 
 def scale_at(page_map: Map, rect: Rect) -> float:
     cx, cy = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
-    part = next(
-        (
-            part
-            for part in page_map.parts
-            if part.rect[0] <= cx <= part.rect[2] and part.rect[1] <= cy <= part.rect[3]
-        ),
-        page_map.parts[0],
-    )
-    x0, y0 = mapped(part.matrix, cx, cy)
-    x1, y1 = mapped(part.matrix, cx + 1.0, cy)
-    x2, y2 = mapped(part.matrix, cx, cy + 1.0)
+    matrix = part_at(page_map, cx, cy).matrix
+    x0, y0 = mapped(matrix, cx, cy)
+    x1, y1 = mapped(matrix, cx + 1.0, cy)
+    x2, y2 = mapped(matrix, cx, cy + 1.0)
     return math.sqrt(abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)))
 
 

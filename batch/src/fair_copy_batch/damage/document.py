@@ -9,7 +9,14 @@ import cv2
 import numpy as np
 import typst
 
-from fair_copy_batch.damage.geometry import Image, Map, Rect, box_through
+from fair_copy_batch.damage.geometry import (
+    Image,
+    Map,
+    Rect,
+    box_through,
+    corners,
+    point_through,
+)
 from fair_copy_batch.damage.kinds import KINDS, LEVELS, Facts, Parameters, damaged, draw
 from fair_copy_batch.damage.readable import Seen, doubtful, judged, marked
 from fair_copy_batch.generator.generate import Built, build
@@ -240,26 +247,54 @@ def fraction_box(rect: Rect, page_map: Map) -> list[float]:
     ]
 
 
-def moved(locations: object, base: Base, maps: list[Map]) -> list[dict[str, object]]:
+def clean_rects(locations: object, base: Base) -> list[tuple[int, Rect]]:
     assert isinstance(locations, list)
     found = []
     for location in locations:
         page = int(location["page"])
         height, width = base.pages[page - 1].shape[:2]
         x0, y0, x1, y1 = location["box"]
-        rect = (x0 * width, y0 * height, x1 * width, y1 * height)
+        found.append((page, (x0 * width, y0 * height, x1 * width, y1 * height)))
+    return found
+
+
+def moved(locations: object, base: Base, maps: list[Map]) -> list[dict[str, object]]:
+    found = []
+    for page, rect in clean_rects(locations, base):
         through = box_through(maps[page - 1], rect)
         assert through is not None
         found.append({"page": page, "box": fraction_box(through, maps[page - 1])})
     return found
 
 
-def entry(kind: str, seen: Seen | None) -> dict[str, object]:
+def place_of(page: int, rect: Rect, page_map: Map) -> dict[str, object]:
+    def fraction(x: float, y: float) -> list[float]:
+        px, py = point_through(page_map, x, y)
+        return [round(px / page_map.width, 6), round(py / page_map.height, 6)]
+
+    return {
+        "page": page,
+        "centre": fraction((rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2),
+        "corners": [fraction(x, y) for x, y in corners(rect)],
+    }
+
+
+def placed(locations: object, base: Base, maps: list[Map]) -> list[dict[str, object]]:
+    return [
+        place_of(page, rect, maps[page - 1])
+        for page, rect in clean_rects(locations, base)
+    ]
+
+
+def entry(
+    kind: str, seen: Seen | None, at: list[dict[str, object]]
+) -> dict[str, object]:
     return {
         "readable": bool(seen and seen.readable),
         "doubtful": seen is None or doubtful(kind, seen),
         "score": seen.score if seen else 0.0,
         "height": seen.height if seen else 0.0,
+        "at": at,
     }
 
 
@@ -315,14 +350,15 @@ def applied(
         moved_at = moved(value["at"], base, maps)
         first = seen.get(key)
         if first and first.readable:
-            values[key] = entry(kind, first)
+            values[key] = entry(kind, first, placed(value["at"], base, maps))
             return {**value, "at": moved_at}
         for copy in copies:
             twin = seen.get(copy)
             if twin and twin.readable and copy in marks:
-                values[key] = {**entry(kind, twin), "copy": copy}
                 rect = mark_rect(marks[copy], base.scale)
                 page = marks[copy].page
+                at = [place_of(page, rect, maps[page - 1])]
+                values[key] = {**entry(kind, twin, at), "copy": copy}
                 through = box_through(maps[page - 1], rect)
                 assert through is not None
                 return {
@@ -331,7 +367,7 @@ def applied(
                         {"page": page, "box": fraction_box(through, maps[page - 1])}
                     ],
                 }
-        values[key] = entry(kind, first)
+        values[key] = entry(kind, first, placed(value["at"], base, maps))
         return {"status": "unreadable", "at": moved_at}
 
     fields = truth["fields"]
@@ -364,7 +400,10 @@ def applied(
         "versions": versions(),
     }
     if "hidden" in seen:
-        record["hidden"] = entry(kind, seen["hidden"])
+        hidden = marks["hidden"]
+        page = hidden.page
+        at = [place_of(page, mark_rect(hidden, base.scale), maps[page - 1])]
+        record["hidden"] = entry(kind, seen["hidden"], at)
     return Damaged(document_id, tuple(images), tuple(maps), truth, record)
 
 

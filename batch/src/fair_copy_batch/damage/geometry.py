@@ -88,6 +88,21 @@ class Map:
         }
 
 
+def part_at(page_map: Map, x: float, y: float) -> Part:
+    return next(
+        (
+            part
+            for part in page_map.parts
+            if part.rect[0] <= x <= part.rect[2] and part.rect[1] <= y <= part.rect[3]
+        ),
+        page_map.parts[0],
+    )
+
+
+def point_through(page_map: Map, x: float, y: float) -> tuple[float, float]:
+    return mapped(part_at(page_map, x, y).matrix, x, y)
+
+
 def identity(width: int, height: int) -> Map:
     return Map(
         width, height, (Part((0.0, 0.0, float(width), float(height)), IDENTITY),)
