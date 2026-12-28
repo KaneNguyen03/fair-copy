@@ -2,6 +2,8 @@ name: golden
 
 on:
   workflow_dispatch:
+  push:
+    branches: [KaneNguyen03/fc-10-golden]
 
 permissions:
   contents: read
@@ -67,3 +69,24 @@ jobs:
           name: shard-${{ matrix.shard }}
           path: shard-${{ matrix.shard }}.json
           retention-days: 3
+
+  merge:
+    needs: readability
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+      - run: uv sync
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - run: uv run python -m fair_copy_batch.golden merge --folder shards
+      - run: sha256sum docs/golden/readability.json
+      - run: git diff --stat --exit-code -- docs/golden/readability.json
