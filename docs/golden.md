@@ -86,41 +86,42 @@ Every generated test and calibration paper takes one kind at one level, chosen i
 
 ## What can be scored: plainly readable and doubtful values
 
-Every generated test and calibration paper was damaged by its plan on GitHub's runners (`.github/workflows/golden.yml`, the job `readability` in eight shards, run 52356543043 on `d44958a`), and each value of its record counted as plainly readable or doubtful by the rule of `docs/damage.md`; `npm run golden -- merge` wrote `docs/golden/readability.json` from the shards, with each paper's values and the hash and size of each damaged page. Each cell is plainly readable / doubtful; the interval is the Wilson 95% half-width at the plan's figure (0.90, 0.85 for rows) on the plainly readable values of the whole test split.
+Every generated test and calibration paper was damaged by its plan on GitHub's runners (`.github/workflows/golden.yml`, the job `readability` in eight shards, run 52389650593 on `469768e`), and each value of its record counted as plainly readable or doubtful by the rule of `docs/damage.md`; `npm run golden -- merge` wrote `docs/golden/readability.json` from the shards, with each paper's values and the hash and size of each damaged page, and the workflow's job `merge` makes it again from the shards and fails when it differs. Each cell is plainly readable / doubtful; the interval is the Wilson 95% half-width at the plan's figure (0.90, 0.85 for rows), on the whole test split and on the test split without the sealed thirty. "Distinct values" counts the different values behind the field in the truths of the hundred test papers (`docs/golden/distinct.json`).
 
-| Field                   | Test, all levels | ± pp  | Light    | Medium   | Heavy    | Calibration |
-| ----------------------- | ---------------- | ----- | -------- | -------- | -------- | ----------- |
-| `amountDue`             | 52 / 3           | ±8.3  | 18 / 0   | 18 / 0   | 16 / 3   | 80 / 3      |
-| `bankAccount`           | 51 / 4           | ±8.4  | 18 / 0   | 18 / 0   | 15 / 4   | 78 / 5      |
-| `buyerAddress`          | 76 / 15          | ±6.9  | 26 / 4   | 27 / 4   | 23 / 7   | 114 / 22    |
-| `buyerName`             | 84 / 7           | ±6.5  | 28 / 2   | 28 / 3   | 28 / 2   | 123 / 13    |
-| `buyerTaxId`            | 53 / 3           | ±8.3  | 18 / 0   | 18 / 0   | 17 / 3   | 79 / 6      |
-| `currency`              | 78 / 1           | ±6.8  | 26 / 0   | 27 / 0   | 25 / 1   | 134 / 2     |
-| `discount`              | 19 / 1           | ±14.0 | 9 / 0    | 6 / 0    | 4 / 1    | 29 / 0      |
-| `dueDate`               | 52 / 3           | ±8.3  | 18 / 0   | 18 / 0   | 16 / 3   | 79 / 4      |
-| `issueDate`             | 87 / 13          | ±6.4  | 30 / 3   | 30 / 4   | 27 / 6   | 131 / 19    |
-| `lineItems.amount`      | 878 / 72         | ±2.4  | 328 / 0  | 285 / 4  | 265 / 68 | 1256 / 68   |
-| `lineItems.description` | 817 / 133        | ±2.4  | 316 / 12 | 264 / 25 | 237 / 96 | 1163 / 161  |
-| `lineItems.quantity`    | 878 / 16         | ±2.4  | 297 / 0  | 276 / 1  | 305 / 15 | 1246 / 8    |
-| `lineItems.taxRate`     | 290 / 38         | ±4.1  | 146 / 0  | 66 / 0   | 78 / 38  | 339 / 42    |
-| `lineItems.unitPrice`   | 828 / 66         | ±2.4  | 297 / 0  | 273 / 4  | 258 / 62 | 1193 / 61   |
-| `number`                | 92 / 3           | ±6.2  | 31 / 0   | 32 / 0   | 29 / 3   | 138 / 5     |
-| `periodEnd`             | 12 / 0           | ±17.7 | 4 / 0    | 4 / 0    | 4 / 0    | 17 / 1      |
-| `periodStart`           | 12 / 0           | ±17.7 | 4 / 0    | 4 / 0    | 4 / 0    | 17 / 1      |
-| `poNumber`              | 48 / 3           | ±8.7  | 17 / 0   | 16 / 1   | 15 / 2   | 61 / 6      |
-| `series`                | 30 / 1           | ±11.1 | 10 / 0   | 11 / 0   | 9 / 1    | 40 / 6      |
-| `subtotal`              | 86 / 5           | ±6.4  | 30 / 0   | 31 / 0   | 25 / 5   | 126 / 10    |
-| `supplierAddress`       | 84 / 16          | ±6.5  | 29 / 4   | 28 / 6   | 27 / 6   | 123 / 27    |
-| `supplierName`          | 93 / 7           | ±6.2  | 31 / 2   | 34 / 0   | 28 / 5   | 135 / 15    |
-| `supplierTaxId`         | 87 / 8           | ±6.4  | 31 / 0   | 31 / 1   | 25 / 7   | 125 / 18    |
-| `tax`                   | 91 / 9           | ±6.3  | 33 / 0   | 32 / 2   | 26 / 7   | 138 / 12    |
-| `taxRate`               | 71 / 2           | ±7.1  | 23 / 0   | 26 / 0   | 22 / 2   | 117 / 2     |
-| `total`                 | 95 / 5           | ±6.1  | 33 / 0   | 34 / 0   | 28 / 5   | 143 / 7     |
+| Field                   | Test, all levels | ± pp  | Without the sealed | ± pp  | Distinct values | Light    | Medium   | Heavy    | Calibration |
+| ----------------------- | ---------------- | ----- | ------------------ | ----- | --------------- | -------- | -------- | -------- | ----------- |
+| `amountDue`             | 52 / 3           | ±8.3  | 43 / 3             | ±9.2  | 55              | 18 / 0   | 18 / 0   | 16 / 3   | 80 / 3      |
+| `bankAccount`           | 50 / 5           | ±8.5  | 41 / 5             | ±9.4  | 3               | 18 / 0   | 18 / 0   | 14 / 5   | 78 / 5      |
+| `buyerAddress`          | 76 / 15          | ±6.9  | 62 / 13            | ±7.6  | 8               | 26 / 4   | 27 / 4   | 23 / 7   | 114 / 22    |
+| `buyerName`             | 84 / 7           | ±6.5  | 69 / 6             | ±7.2  | 8               | 28 / 2   | 28 / 3   | 28 / 2   | 123 / 13    |
+| `buyerTaxId`            | 50 / 4           | ±8.5  | 42 / 4             | ±9.3  | 8               | 17 / 0   | 18 / 0   | 15 / 4   | 79 / 6      |
+| `currency`              | 78 / 1           | ±6.8  | 64 / 1             | ±7.5  | 2               | 26 / 0   | 27 / 0   | 25 / 1   | 134 / 2     |
+| `discount`              | 18 / 1           | ±14.4 | 14 / 1             | ±16.4 | 18              | 8 / 0    | 6 / 0    | 4 / 1    | 29 / 0      |
+| `dueDate`               | 52 / 3           | ±8.3  | 43 / 3             | ±9.2  | 52              | 18 / 0   | 18 / 0   | 16 / 3   | 79 / 4      |
+| `issueDate`             | 88 / 12          | ±6.4  | 73 / 10            | ±7.0  | 87              | 30 / 3   | 30 / 4   | 28 / 5   | 131 / 19    |
+| `lineItems.amount`      | 836 / 47         | ±2.4  | 734 / 47           | ±2.6  | 760             | 314 / 0  | 273 / 4  | 249 / 43 | 1256 / 68   |
+| `lineItems.description` | 774 / 109        | ±2.5  | 681 / 100          | ±2.7  | 546             | 302 / 12 | 249 / 28 | 223 / 69 | 1163 / 161  |
+| `lineItems.quantity`    | 818 / 9          | ±2.4  | 720 / 9            | ±2.6  | 86              | 283 / 0  | 265 / 0  | 270 / 9  | 1246 / 8    |
+| `lineItems.taxRate`     | 290 / 38         | ±4.1  | 263 / 38           | ±4.3  | 4               | 146 / 0  | 61 / 0   | 83 / 38  | 339 / 42    |
+| `lineItems.unitPrice`   | 783 / 44         | ±2.5  | 685 / 44           | ±2.7  | 649             | 283 / 0  | 261 / 4  | 239 / 40 | 1193 / 61   |
+| `number`                | 92 / 3           | ±6.2  | 76 / 3             | ±6.9  | 95              | 31 / 0   | 32 / 0   | 29 / 3   | 138 / 5     |
+| `periodEnd`             | 12 / 0           | ±17.7 | 11 / 0             | ±18.4 | 10              | 4 / 0    | 4 / 0    | 4 / 0    | 17 / 1      |
+| `periodStart`           | 12 / 0           | ±17.7 | 11 / 0             | ±18.4 | 10              | 4 / 0    | 4 / 0    | 4 / 0    | 17 / 1      |
+| `poNumber`              | 49 / 4           | ±8.6  | 39 / 4             | ±9.7  | 53              | 18 / 0   | 17 / 1   | 14 / 3   | 61 / 6      |
+| `series`                | 30 / 1           | ±11.1 | 24 / 1             | ±12.4 | 4               | 10 / 0   | 11 / 0   | 9 / 1    | 40 / 6      |
+| `subtotal`              | 85 / 6           | ±6.5  | 69 / 6             | ±7.2  | 91              | 30 / 0   | 31 / 0   | 24 / 6   | 126 / 10    |
+| `supplierAddress`       | 84 / 16          | ±6.5  | 69 / 14            | ±7.2  | 9               | 29 / 4   | 28 / 6   | 27 / 6   | 123 / 27    |
+| `supplierName`          | 93 / 7           | ±6.2  | 77 / 6             | ±6.8  | 9               | 31 / 2   | 34 / 0   | 28 / 5   | 135 / 15    |
+| `supplierTaxId`         | 87 / 8           | ±6.4  | 71 / 8             | ±7.1  | 9               | 31 / 0   | 31 / 1   | 25 / 7   | 125 / 18    |
+| `tax`                   | 92 / 8           | ±6.2  | 75 / 8             | ±6.9  | 98              | 33 / 0   | 33 / 1   | 26 / 7   | 138 / 12    |
+| `taxRate`               | 70 / 3           | ±7.2  | 57 / 3             | ±8.0  | 4               | 23 / 0   | 27 / 0   | 20 / 3   | 117 / 2     |
+| `total`                 | 97 / 3           | ±6.1  | 80 / 3             | ±6.7  | 100             | 33 / 0   | 34 / 0   | 30 / 3   | 143 / 7     |
 
-- **Every field can be scored, with its interval.** The line items stand on 817 to 878 plainly readable values (±2.4 points), their tax rate on 290 (±4.1). Each header field stands on 48 to 95 (±6.1 to ±8.7 points), since a paper prints it once; that is the plan's single figure of 1,200 fields at ±1.7 points split field by field, and entry 11 prints each with its own interval.
-- **Fewer than a hundred plainly readable values stand behind every header field of the generated test split, and behind every field at one level** (15 to 34 a level, ±10 to ±15 points). The period's dates (12) and the discount (19) are too few to print on their own; `series` (30), the Vietnamese papers' alone, carries ±11. Entry 11 says so beside each such figure, and pools a level's header fields rather than printing them one by one.
-- **Seven test papers have more than half their values doubtful**: `generated-000040`, `generated-000075`, `generated-000306`, `generated-000362`, `generated-long-000132`, `generated-receipt-000019`, `generated-vn1-000047`. Entry 11 counts their doubtful values out like any others and says how many papers it holds.
-- **From the damaged images alone**, their size and their files' size, the kind of damage is told (balanced accuracy 0.361 against a chance of 0.111, p 0.005), since tilt, camera and fold change the image's size; the level is not (0.37 against 0.333, p 0.229).
+- **Every field can be scored, with its interval, and the interval is a lower bound.** The line items stand on 774 to 836 plainly readable values (±2.4 to ±2.5 points), their tax rate on 290 (±4.1). The header fields stand on 49 to 97 (±6.1 to ±8.6), the discount on 18, the period's dates on 12 and `series` on 30, since a paper prints each once. The Wilson half-width counts each value as a trial of its own, but a party repeats: the 50 bank accounts are 3 accounts, the 84 buyer names 8 names, the 93 supplier names 9, and a reader that always misreads one account moves the bank figure by a third. Entry 11 prints the distinct values beside each field and resamples by supplier and buyer for party fields and by document for rows.
+- **Fewer than a hundred plainly readable values stand behind every header field of the generated test split, and behind every field at one level**: at one level the header fields stand on 14 to 34 (±10 to ±15 points), `series` on 9 to 11, the discount on 4 to 8 and the period's dates on 4. The period's dates and the discount are too few to print on their own; `series`, the Vietnamese papers' alone, carries ±11. Entry 11 says so beside each such figure, pools a level's header fields rather than printing them one by one, and prints no line-item figure for one kind of damage alone, where the largest paper holds 23% to 49% of the plainly readable line amounts.
+- **Seven test papers have more than half their values doubtful**: `generated-000040`, `generated-000075`, `generated-000383`, `generated-000987`, `generated-long-000132`, `generated-receipt-000019`, `generated-vn1-000047`, none of them sealed. Entry 11 counts their doubtful values out like any others and says how many papers it holds.
+- **Fifteen reconciliation cases have a doubtful rule input** (8 needs review, 5 on hold, 2 auto-accepted); `readability.json` lists them with the inputs, for entry 16 to report apart.
+- **From the damaged images alone**, their size and their files' size, the kind of damage is told (balanced accuracy 0.381 against a chance of 0.111, p 0.005), since tilt, camera and fold change the image's size; the level is not (0.429 against 0.333, p 0.055).
 
 ## The reconciliation cases
 

@@ -40,7 +40,7 @@ jobs:
       - run: uv run python -m fair_copy_batch.public import cord
       - run: uv run python -m fair_copy_batch.public import fatura
       - run: npm run golden
-      - run: sha256sum docs/golden/*.json db/seed.sql
+      - run: sha256sum docs/golden/*.json db/*.sql
       - run: git diff --stat --exit-code -- docs/golden db
 
   readability:
