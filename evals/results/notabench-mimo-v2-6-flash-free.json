@@ -41,7 +41,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 2,
+       "exact": 0,
        "wrong": 0,
        "missing": 1,
        "refused": 1,
@@ -64,7 +64,7 @@
         "upper": 0.9259,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 1,
        "missing": 6,
        "refused": 4,
@@ -79,7 +79,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 1,
+       "exact": 0,
        "wrong": 0,
        "missing": 2,
        "refused": 2,
@@ -140,7 +140,7 @@
         "upper": 0.8981,
         "by": "wilson"
        },
-       "exact": 154,
+       "exact": 0,
        "wrong": 0,
        "missing": 30,
        "refused": 29,
@@ -163,7 +163,7 @@
         "upper": 0.9565,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 0,
        "missing": 5,
        "refused": 5,
@@ -201,7 +201,7 @@
         "upper": 0.8989,
         "by": "wilson"
        },
-       "exact": 8,
+       "exact": 0,
        "wrong": 1,
        "missing": 30,
        "refused": 29,
@@ -227,20 +227,20 @@
       }
      },
      "exact": {
-      "right": 173,
+      "right": 0,
       "of": 713,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.2426,
+      "share": 0,
       "interval": {
-       "lower": 0.1989,
-       "upper": 0.2818,
-       "by": "bootstrap"
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
       },
       "wilson": {
-       "lower": 0.2126,
-       "upper": 0.2754,
+       "lower": 0,
+       "upper": 0.0054,
        "by": "wilson"
       }
      },
@@ -396,7 +396,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 2,
+       "exact": 0,
        "wrong": 0,
        "missing": 1,
        "refused": 1,
@@ -419,7 +419,7 @@
         "upper": 0.9259,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 1,
        "missing": 6,
        "refused": 4,
@@ -434,7 +434,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 1,
+       "exact": 0,
        "wrong": 0,
        "missing": 2,
        "refused": 2,
@@ -495,7 +495,7 @@
         "upper": 0.8981,
         "by": "wilson"
        },
-       "exact": 154,
+       "exact": 0,
        "wrong": 0,
        "missing": 30,
        "refused": 29,
@@ -518,7 +518,7 @@
         "upper": 0.9565,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 0,
        "missing": 5,
        "refused": 5,
@@ -556,7 +556,7 @@
         "upper": 0.8989,
         "by": "wilson"
        },
-       "exact": 8,
+       "exact": 0,
        "wrong": 1,
        "missing": 30,
        "refused": 29,
@@ -582,20 +582,20 @@
       }
      },
      "exact": {
-      "right": 173,
+      "right": 0,
       "of": 713,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.2426,
+      "share": 0,
       "interval": {
-       "lower": 0.2032,
-       "upper": 0.2829,
-       "by": "bootstrap"
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
       },
       "wilson": {
-       "lower": 0.2126,
-       "upper": 0.2754,
+       "lower": 0,
+       "upper": 0.0054,
        "by": "wilson"
       }
      },
@@ -751,7 +751,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 2,
+       "exact": 0,
        "wrong": 0,
        "missing": 1,
        "refused": 1,
@@ -774,7 +774,7 @@
         "upper": 0.9259,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 1,
        "missing": 6,
        "refused": 4,
@@ -789,7 +789,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 1,
+       "exact": 0,
        "wrong": 0,
        "missing": 2,
        "refused": 2,
@@ -850,7 +850,7 @@
         "upper": 0.8981,
         "by": "wilson"
        },
-       "exact": 154,
+       "exact": 0,
        "wrong": 0,
        "missing": 30,
        "refused": 29,
@@ -873,7 +873,7 @@
         "upper": 0.9565,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 0,
        "missing": 5,
        "refused": 5,
@@ -911,7 +911,7 @@
         "upper": 0.8989,
         "by": "wilson"
        },
-       "exact": 8,
+       "exact": 0,
        "wrong": 1,
        "missing": 30,
        "refused": 29,
@@ -937,20 +937,20 @@
       }
      },
      "exact": {
-      "right": 173,
+      "right": 0,
       "of": 713,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.2426,
+      "share": 0,
       "interval": {
-       "lower": 0.202,
-       "upper": 0.2841,
-       "by": "bootstrap"
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
       },
       "wilson": {
-       "lower": 0.2126,
-       "upper": 0.2754,
+       "lower": 0,
+       "upper": 0.0054,
        "by": "wilson"
       }
      },
@@ -1106,7 +1106,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 2,
+       "exact": 0,
        "wrong": 0,
        "missing": 1,
        "refused": 1,
@@ -1129,7 +1129,7 @@
         "upper": 0.9259,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 1,
        "missing": 6,
        "refused": 4,
@@ -1144,7 +1144,7 @@
        "share": null,
        "interval": null,
        "wilson": null,
-       "exact": 1,
+       "exact": 0,
        "wrong": 0,
        "missing": 2,
        "refused": 2,
@@ -1205,7 +1205,7 @@
         "upper": 0.8981,
         "by": "wilson"
        },
-       "exact": 154,
+       "exact": 0,
        "wrong": 0,
        "missing": 30,
        "refused": 29,
@@ -1228,7 +1228,7 @@
         "upper": 0.9565,
         "by": "wilson"
        },
-       "exact": 4,
+       "exact": 0,
        "wrong": 0,
        "missing": 5,
        "refused": 5,
@@ -1266,7 +1266,7 @@
         "upper": 0.8989,
         "by": "wilson"
        },
-       "exact": 8,
+       "exact": 0,
        "wrong": 1,
        "missing": 30,
        "refused": 29,
@@ -1292,20 +1292,20 @@
       }
      },
      "exact": {
-      "right": 173,
+      "right": 0,
       "of": 713,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.2426,
+      "share": 0,
       "interval": {
-       "lower": 0.2024,
-       "upper": 0.2821,
-       "by": "bootstrap"
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
       },
       "wilson": {
-       "lower": 0.2126,
-       "upper": 0.2754,
+       "lower": 0,
+       "upper": 0.0054,
        "by": "wilson"
       }
      },

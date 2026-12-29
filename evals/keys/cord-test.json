@@ -1,7 +1,7 @@
 {
  "source": "cord",
  "split": "test",
- "attribution": "CORD v2 by Seunghyun Park et al. (NAVER Clova AI), CC BY 4.0, https://github.com/clovaai/cord. Amounts and quantities only; no text of a receipt.",
+ "attribution": "CORD v2 by Seunghyun Park et al. (NAVER Clova AI), CC BY 4.0, https://github.com/clovaai/cord. Values of amounts and quantities only; no text of a receipt.",
  "documents": [
   {
    "id": "cord-test-0000",
@@ -66,7 +66,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "60.000",
+      "text": "withheld",
       "value": {
        "minor": 6000000,
        "currency": "IDR"
@@ -75,7 +75,7 @@
      },
      "discount": {
       "status": "read",
-      "text": "-60.000",
+      "text": "withheld",
       "value": {
        "minor": 6000000,
        "currency": "IDR"
@@ -87,7 +87,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "5.455",
+      "text": "withheld",
       "value": {
        "minor": 545500,
        "currency": "IDR"
@@ -102,7 +102,7 @@
      },
      "total": {
       "status": "read",
-      "text": "60.000",
+      "text": "withheld",
       "value": {
        "minor": 6000000,
        "currency": "IDR"
@@ -125,7 +125,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -142,7 +142,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "60.000",
+        "text": "withheld",
         "value": {
          "minor": 6000000,
          "currency": "IDR"
@@ -219,7 +219,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "28,000",
+      "text": "withheld",
       "value": {
        "minor": 2800000,
        "currency": "IDR"
@@ -243,7 +243,7 @@
      },
      "total": {
       "status": "read",
-      "text": "28,000",
+      "text": "withheld",
       "value": {
        "minor": 2800000,
        "currency": "IDR"
@@ -266,7 +266,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -283,7 +283,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "24,000",
+        "text": "withheld",
         "value": {
          "minor": 2400000,
          "currency": "IDR"
@@ -360,7 +360,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "194,000",
+      "text": "withheld",
       "value": {
        "minor": 19400000,
        "currency": "IDR"
@@ -369,7 +369,7 @@
      },
      "discount": {
       "status": "read",
-      "text": "19,400",
+      "text": "withheld",
       "value": {
        "minor": 1940000,
        "currency": "IDR"
@@ -390,7 +390,7 @@
      },
      "total": {
       "status": "read",
-      "text": "174,600",
+      "text": "withheld",
       "value": {
        "minor": 17460000,
        "currency": "IDR"
@@ -413,7 +413,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -430,7 +430,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "82,000",
+        "text": "withheld",
         "value": {
          "minor": 8200000,
          "currency": "IDR"
@@ -445,7 +445,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -462,7 +462,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "61,000",
+        "text": "withheld",
         "value": {
          "minor": 6100000,
          "currency": "IDR"
@@ -477,7 +477,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -494,7 +494,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "51,000",
+        "text": "withheld",
         "value": {
          "minor": 5100000,
          "currency": "IDR"
@@ -571,7 +571,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "36000",
+      "text": "withheld",
       "value": {
        "minor": 3600000,
        "currency": "IDR"
@@ -615,7 +615,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "36000",
+        "text": "withheld",
         "value": {
          "micro": 36000000000,
          "currency": "IDR"
@@ -630,7 +630,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "36000",
+        "text": "withheld",
         "value": {
          "minor": 3600000,
          "currency": "IDR"
@@ -707,7 +707,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "17,000",
+      "text": "withheld",
       "value": {
        "minor": 1700000,
        "currency": "IDR"
@@ -731,7 +731,7 @@
      },
      "total": {
       "status": "read",
-      "text": "17,000",
+      "text": "withheld",
       "value": {
        "minor": 1700000,
        "currency": "IDR"
@@ -754,7 +754,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1 x",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -762,7 +762,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "17,000",
+        "text": "withheld",
         "value": {
          "micro": 17000000000,
          "currency": "IDR"
@@ -777,7 +777,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "17,000",
+        "text": "withheld",
         "value": {
          "minor": 1700000,
          "currency": "IDR"
@@ -854,7 +854,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "46.636",
+      "text": "withheld",
       "value": {
        "minor": 4663600,
        "currency": "IDR"
@@ -869,7 +869,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "4.664",
+      "text": "withheld",
       "value": {
        "minor": 466400,
        "currency": "IDR"
@@ -884,7 +884,7 @@
      },
      "total": {
       "status": "read",
-      "text": "51.300",
+      "text": "withheld",
       "value": {
        "minor": 5130000,
        "currency": "IDR"
@@ -907,7 +907,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -915,7 +915,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "43.636",
+        "text": "withheld",
         "value": {
          "micro": 43636000000,
          "currency": "IDR"
@@ -930,7 +930,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "43.636",
+        "text": "withheld",
         "value": {
          "minor": 4363600,
          "currency": "IDR"
@@ -945,7 +945,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -953,7 +953,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "3,000",
+        "text": "withheld",
         "value": {
          "micro": 3000000000,
          "currency": "IDR"
@@ -968,7 +968,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "3,000",
+        "text": "withheld",
         "value": {
          "minor": 300000,
          "currency": "IDR"
@@ -1045,7 +1045,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "238,000",
+      "text": "withheld",
       "value": {
        "minor": 23800000,
        "currency": "IDR"
@@ -1060,7 +1060,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "25,585",
+      "text": "withheld",
       "value": {
        "minor": 2558500,
        "currency": "IDR"
@@ -1069,7 +1069,7 @@
      },
      "serviceCharge": {
       "status": "read",
-      "text": "17,850",
+      "text": "withheld",
       "value": {
        "minor": 1785000,
        "currency": "IDR"
@@ -1081,7 +1081,7 @@
      },
      "total": {
       "status": "read",
-      "text": "281,435",
+      "text": "withheld",
       "value": {
        "minor": 28143500,
        "currency": "IDR"
@@ -1104,7 +1104,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1121,7 +1121,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "38,000",
+        "text": "withheld",
         "value": {
          "minor": 3800000,
          "currency": "IDR"
@@ -1136,7 +1136,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1153,7 +1153,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "55,000",
+        "text": "withheld",
         "value": {
          "minor": 5500000,
          "currency": "IDR"
@@ -1168,7 +1168,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1185,7 +1185,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "65,000",
+        "text": "withheld",
         "value": {
          "minor": 6500000,
          "currency": "IDR"
@@ -1200,7 +1200,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1217,7 +1217,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "35,000",
+        "text": "withheld",
         "value": {
          "minor": 3500000,
          "currency": "IDR"
@@ -1232,7 +1232,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1249,7 +1249,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "25,000",
+        "text": "withheld",
         "value": {
          "minor": 2500000,
          "currency": "IDR"
@@ -1264,7 +1264,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1281,7 +1281,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -1358,7 +1358,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "63,636",
+      "text": "withheld",
       "value": {
        "minor": 6363600,
        "currency": "IDR"
@@ -1373,7 +1373,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "6,364",
+      "text": "withheld",
       "value": {
        "minor": 636400,
        "currency": "IDR"
@@ -1385,7 +1385,7 @@
      },
      "rounding": {
       "status": "read",
-      "text": "0",
+      "text": "withheld",
       "value": {
        "minor": 0,
        "currency": "IDR"
@@ -1394,7 +1394,7 @@
      },
      "total": {
       "status": "read",
-      "text": "70,000",
+      "text": "withheld",
       "value": {
        "minor": 7000000,
        "currency": "IDR"
@@ -1417,7 +1417,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1434,7 +1434,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "59,091",
+        "text": "withheld",
         "value": {
          "minor": 5909100,
          "currency": "IDR"
@@ -1449,7 +1449,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1466,7 +1466,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "4,545",
+        "text": "withheld",
         "value": {
          "minor": 454500,
          "currency": "IDR"
@@ -1543,7 +1543,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "91,000",
+      "text": "withheld",
       "value": {
        "minor": 9100000,
        "currency": "IDR"
@@ -1552,7 +1552,7 @@
      },
      "discount": {
       "status": "read",
-      "text": "(0)",
+      "text": "withheld",
       "value": {
        "minor": 0,
        "currency": "IDR"
@@ -1573,7 +1573,7 @@
      },
      "total": {
       "status": "read",
-      "text": "Rp. 91,000",
+      "text": "withheld",
       "value": {
        "minor": 9100000,
        "currency": "IDR"
@@ -1596,7 +1596,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1613,7 +1613,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "25,000",
+        "text": "withheld",
         "value": {
          "minor": 2500000,
          "currency": "IDR"
@@ -1628,7 +1628,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -1645,7 +1645,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "38,000",
+        "text": "withheld",
         "value": {
          "minor": 3800000,
          "currency": "IDR"
@@ -1660,7 +1660,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1677,7 +1677,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "14,000",
+        "text": "withheld",
         "value": {
          "minor": 1400000,
          "currency": "IDR"
@@ -1692,7 +1692,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1709,7 +1709,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "14,000",
+        "text": "withheld",
         "value": {
          "minor": 1400000,
          "currency": "IDR"
@@ -1724,7 +1724,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1741,7 +1741,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "0",
+        "text": "withheld",
         "value": {
          "minor": 0,
          "currency": "IDR"
@@ -1756,7 +1756,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -1773,7 +1773,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "0",
+        "text": "withheld",
         "value": {
          "minor": 0,
          "currency": "IDR"
@@ -1868,7 +1868,7 @@
      },
      "total": {
       "status": "read",
-      "text": "40,000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -1891,7 +1891,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -1908,7 +1908,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -1923,7 +1923,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -1940,7 +1940,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -2035,7 +2035,7 @@
      },
      "total": {
       "status": "read",
-      "text": "43,000",
+      "text": "withheld",
       "value": {
        "minor": 4300000,
        "currency": "IDR"
@@ -2058,7 +2058,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2075,7 +2075,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "10,000",
+        "text": "withheld",
         "value": {
          "minor": 1000000,
          "currency": "IDR"
@@ -2090,7 +2090,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2107,7 +2107,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "17,000",
+        "text": "withheld",
         "value": {
          "minor": 1700000,
          "currency": "IDR"
@@ -2122,7 +2122,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2139,7 +2139,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "16,000",
+        "text": "withheld",
         "value": {
          "minor": 1600000,
          "currency": "IDR"
@@ -2216,7 +2216,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "56,000",
+      "text": "withheld",
       "value": {
        "minor": 5600000,
        "currency": "IDR"
@@ -2231,7 +2231,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "5,600",
+      "text": "withheld",
       "value": {
        "minor": 560000,
        "currency": "IDR"
@@ -2246,7 +2246,7 @@
      },
      "total": {
       "status": "read",
-      "text": "61,600",
+      "text": "withheld",
       "value": {
        "minor": 6160000,
        "currency": "IDR"
@@ -2281,7 +2281,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "33,000",
+        "text": "withheld",
         "value": {
          "minor": 3300000,
          "currency": "IDR"
@@ -2308,7 +2308,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "23,000",
+        "text": "withheld",
         "value": {
          "minor": 2300000,
          "currency": "IDR"
@@ -2385,7 +2385,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "369,000",
+      "text": "withheld",
       "value": {
        "minor": 36900000,
        "currency": "IDR"
@@ -2394,7 +2394,7 @@
      },
      "discount": {
       "status": "read",
-      "text": "0",
+      "text": "withheld",
       "value": {
        "minor": 0,
        "currency": "IDR"
@@ -2406,7 +2406,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "38,745",
+      "text": "withheld",
       "value": {
        "minor": 3874500,
        "currency": "IDR"
@@ -2415,7 +2415,7 @@
      },
      "serviceCharge": {
       "status": "read",
-      "text": "18,450",
+      "text": "withheld",
       "value": {
        "minor": 1845000,
        "currency": "IDR"
@@ -2427,7 +2427,7 @@
      },
      "total": {
       "status": "read",
-      "text": "426,195",
+      "text": "withheld",
       "value": {
        "minor": 42619500,
        "currency": "IDR"
@@ -2450,7 +2450,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -2467,7 +2467,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "194,000",
+        "text": "withheld",
         "value": {
          "minor": 19400000,
          "currency": "IDR"
@@ -2482,7 +2482,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2499,7 +2499,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "75,000",
+        "text": "withheld",
         "value": {
          "minor": 7500000,
          "currency": "IDR"
@@ -2514,7 +2514,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2531,7 +2531,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "100,000",
+        "text": "withheld",
         "value": {
          "minor": 10000000,
          "currency": "IDR"
@@ -2608,7 +2608,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "132,636",
+      "text": "withheld",
       "value": {
        "minor": 13263600,
        "currency": "IDR"
@@ -2623,7 +2623,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "13,264",
+      "text": "withheld",
       "value": {
        "minor": 1326400,
        "currency": "IDR"
@@ -2638,7 +2638,7 @@
      },
      "total": {
       "status": "read",
-      "text": "145,900",
+      "text": "withheld",
       "value": {
        "minor": 14590000,
        "currency": "IDR"
@@ -2661,7 +2661,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2678,7 +2678,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "10,909",
+        "text": "withheld",
         "value": {
          "minor": 1090900,
          "currency": "IDR"
@@ -2693,7 +2693,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2710,7 +2710,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "54,455",
+        "text": "withheld",
         "value": {
          "minor": 5445500,
          "currency": "IDR"
@@ -2725,7 +2725,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2742,7 +2742,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12,727",
+        "text": "withheld",
         "value": {
          "minor": 1272700,
          "currency": "IDR"
@@ -2757,7 +2757,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2774,7 +2774,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12,727",
+        "text": "withheld",
         "value": {
          "minor": 1272700,
          "currency": "IDR"
@@ -2789,7 +2789,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2806,7 +2806,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "13,636",
+        "text": "withheld",
         "value": {
          "minor": 1363600,
          "currency": "IDR"
@@ -2821,7 +2821,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -2838,7 +2838,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "28,182",
+        "text": "withheld",
         "value": {
          "minor": 2818200,
          "currency": "IDR"
@@ -2915,7 +2915,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "85.000",
+      "text": "withheld",
       "value": {
        "minor": 8500000,
        "currency": "IDR"
@@ -2930,7 +2930,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "8.500",
+      "text": "withheld",
       "value": {
        "minor": 850000,
        "currency": "IDR"
@@ -2945,7 +2945,7 @@
      },
      "total": {
       "status": "read",
-      "text": "93.500",
+      "text": "withheld",
       "value": {
        "minor": 9350000,
        "currency": "IDR"
@@ -2968,7 +2968,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "5",
+        "text": "withheld",
         "value": {
          "milli": 5000
         },
@@ -2985,7 +2985,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "75.000",
+        "text": "withheld",
         "value": {
          "minor": 7500000,
          "currency": "IDR"
@@ -3000,7 +3000,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -3017,7 +3017,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "10.000",
+        "text": "withheld",
         "value": {
          "minor": 1000000,
          "currency": "IDR"
@@ -3129,7 +3129,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3146,7 +3146,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20.000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -3223,7 +3223,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "561,800",
+      "text": "withheld",
       "value": {
        "minor": 56180000,
        "currency": "IDR"
@@ -3238,7 +3238,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "60,394",
+      "text": "withheld",
       "value": {
        "minor": 6039400,
        "currency": "IDR"
@@ -3247,7 +3247,7 @@
      },
      "serviceCharge": {
       "status": "read",
-      "text": "42,135",
+      "text": "withheld",
       "value": {
        "minor": 4213500,
        "currency": "IDR"
@@ -3259,7 +3259,7 @@
      },
      "total": {
       "status": "read",
-      "text": "664,329",
+      "text": "withheld",
       "value": {
        "minor": 66432900,
        "currency": "IDR"
@@ -3282,7 +3282,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3299,7 +3299,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "78,000",
+        "text": "withheld",
         "value": {
          "minor": 7800000,
          "currency": "IDR"
@@ -3314,7 +3314,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3331,7 +3331,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "65,000",
+        "text": "withheld",
         "value": {
          "minor": 6500000,
          "currency": "IDR"
@@ -3346,7 +3346,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3363,7 +3363,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "58,000",
+        "text": "withheld",
         "value": {
          "minor": 5800000,
          "currency": "IDR"
@@ -3378,7 +3378,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3395,7 +3395,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "108,000",
+        "text": "withheld",
         "value": {
          "minor": 10800000,
          "currency": "IDR"
@@ -3410,7 +3410,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3427,7 +3427,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "88,000",
+        "text": "withheld",
         "value": {
          "minor": 8800000,
          "currency": "IDR"
@@ -3442,7 +3442,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3459,7 +3459,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "38,800",
+        "text": "withheld",
         "value": {
          "minor": 3880000,
          "currency": "IDR"
@@ -3474,7 +3474,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "5",
+        "text": "withheld",
         "value": {
          "milli": 5000
         },
@@ -3491,7 +3491,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "50,000",
+        "text": "withheld",
         "value": {
          "minor": 5000000,
          "currency": "IDR"
@@ -3506,7 +3506,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3523,7 +3523,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "38,000",
+        "text": "withheld",
         "value": {
          "minor": 3800000,
          "currency": "IDR"
@@ -3538,7 +3538,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -3555,7 +3555,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "38,000",
+        "text": "withheld",
         "value": {
          "minor": 3800000,
          "currency": "IDR"
@@ -3632,7 +3632,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "316017.00",
+      "text": "withheld",
       "value": {
        "minor": 31601700,
        "currency": "IDR"
@@ -3650,7 +3650,7 @@
      },
      "serviceCharge": {
       "status": "read",
-      "text": "48982.68",
+      "text": "withheld",
       "value": {
        "minor": 4898268,
        "currency": "IDR"
@@ -3662,7 +3662,7 @@
      },
      "total": {
       "status": "read",
-      "text": "365000.00",
+      "text": "withheld",
       "value": {
        "minor": 36500000,
        "currency": "IDR"
@@ -3697,7 +3697,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "47619.00",
+        "text": "withheld",
         "value": {
          "minor": 4761900,
          "currency": "IDR"
@@ -3724,7 +3724,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "30303.00",
+        "text": "withheld",
         "value": {
          "minor": 3030300,
          "currency": "IDR"
@@ -3751,7 +3751,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "34632.00",
+        "text": "withheld",
         "value": {
          "minor": 3463200,
          "currency": "IDR"
@@ -3778,7 +3778,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "30303.00",
+        "text": "withheld",
         "value": {
          "minor": 3030300,
          "currency": "IDR"
@@ -3805,7 +3805,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "30303.00",
+        "text": "withheld",
         "value": {
          "minor": 3030300,
          "currency": "IDR"
@@ -3832,7 +3832,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "43290.00",
+        "text": "withheld",
         "value": {
          "minor": 4329000,
          "currency": "IDR"
@@ -3859,7 +3859,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12987.00",
+        "text": "withheld",
         "value": {
          "minor": 1298700,
          "currency": "IDR"
@@ -3886,7 +3886,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12987.00",
+        "text": "withheld",
         "value": {
          "minor": 1298700,
          "currency": "IDR"
@@ -3913,7 +3913,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "25974.00",
+        "text": "withheld",
         "value": {
          "minor": 2597400,
          "currency": "IDR"
@@ -3940,7 +3940,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "47619.00",
+        "text": "withheld",
         "value": {
          "minor": 4761900,
          "currency": "IDR"
@@ -4035,7 +4035,7 @@
      },
      "total": {
       "status": "read",
-      "text": "40,000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -4058,7 +4058,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1X",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4081,7 +4081,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -4096,7 +4096,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1X",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4119,7 +4119,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -4199,7 +4199,7 @@
      },
      "discount": {
       "status": "read",
-      "text": "0.00",
+      "text": "withheld",
       "value": {
        "minor": 0,
        "currency": "IDR"
@@ -4220,7 +4220,7 @@
      },
      "total": {
       "status": "read",
-      "text": "63,000.00",
+      "text": "withheld",
       "value": {
        "minor": 6300000,
        "currency": "IDR"
@@ -4243,7 +4243,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4251,7 +4251,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "45,000.00",
+        "text": "withheld",
         "value": {
          "micro": 45000000000,
          "currency": "IDR"
@@ -4266,7 +4266,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "45,000.00",
+        "text": "withheld",
         "value": {
          "minor": 4500000,
          "currency": "IDR"
@@ -4281,7 +4281,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4289,7 +4289,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "0.00",
+        "text": "withheld",
         "value": {
          "micro": 0,
          "currency": "IDR"
@@ -4304,7 +4304,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "0.00",
+        "text": "withheld",
         "value": {
          "minor": 0,
          "currency": "IDR"
@@ -4319,7 +4319,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4327,7 +4327,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "18,000.00",
+        "text": "withheld",
         "value": {
          "micro": 18000000000,
          "currency": "IDR"
@@ -4342,7 +4342,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "18,000.00",
+        "text": "withheld",
         "value": {
          "minor": 1800000,
          "currency": "IDR"
@@ -4419,7 +4419,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "22,728",
+      "text": "withheld",
       "value": {
        "minor": 2272800,
        "currency": "IDR"
@@ -4434,7 +4434,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "2,272",
+      "text": "withheld",
       "value": {
        "minor": 227200,
        "currency": "IDR"
@@ -4449,7 +4449,7 @@
      },
      "total": {
       "status": "read",
-      "text": "25,000",
+      "text": "withheld",
       "value": {
        "minor": 2500000,
        "currency": "IDR"
@@ -4472,7 +4472,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1X",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4495,7 +4495,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "25,000",
+        "text": "withheld",
         "value": {
          "minor": 2500000,
          "currency": "IDR"
@@ -4572,7 +4572,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "23,000",
+      "text": "withheld",
       "value": {
        "minor": 2300000,
        "currency": "IDR"
@@ -4596,7 +4596,7 @@
      },
      "total": {
       "status": "read",
-      "text": "23,000",
+      "text": "withheld",
       "value": {
        "minor": 2300000,
        "currency": "IDR"
@@ -4619,7 +4619,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4636,7 +4636,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12,000",
+        "text": "withheld",
         "value": {
          "minor": 1200000,
          "currency": "IDR"
@@ -4651,7 +4651,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4668,7 +4668,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "11,000",
+        "text": "withheld",
         "value": {
          "minor": 1100000,
          "currency": "IDR"
@@ -4745,7 +4745,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "17,727",
+      "text": "withheld",
       "value": {
        "minor": 1772700,
        "currency": "IDR"
@@ -4760,7 +4760,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "1,773",
+      "text": "withheld",
       "value": {
        "minor": 177300,
        "currency": "IDR"
@@ -4775,7 +4775,7 @@
      },
      "total": {
       "status": "read",
-      "text": "19,500",
+      "text": "withheld",
       "value": {
        "minor": 1950000,
        "currency": "IDR"
@@ -4798,7 +4798,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4815,7 +4815,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "17,727",
+        "text": "withheld",
         "value": {
          "minor": 1772700,
          "currency": "IDR"
@@ -4892,7 +4892,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "40.000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -4916,7 +4916,7 @@
      },
      "total": {
       "status": "read",
-      "text": "40.000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -4939,7 +4939,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -4962,7 +4962,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20.000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -4977,7 +4977,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5000,7 +5000,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20.000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -5077,7 +5077,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "107.000",
+      "text": "withheld",
       "value": {
        "minor": 10700000,
        "currency": "IDR"
@@ -5092,7 +5092,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "11.235",
+      "text": "withheld",
       "value": {
        "minor": 1123500,
        "currency": "IDR"
@@ -5101,7 +5101,7 @@
      },
      "serviceCharge": {
       "status": "read",
-      "text": "5.350",
+      "text": "withheld",
       "value": {
        "minor": 535000,
        "currency": "IDR"
@@ -5113,7 +5113,7 @@
      },
      "total": {
       "status": "read",
-      "text": "123.585",
+      "text": "withheld",
       "value": {
        "minor": 12358500,
        "currency": "IDR"
@@ -5136,7 +5136,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5153,7 +5153,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "42.000",
+        "text": "withheld",
         "value": {
          "minor": 4200000,
          "currency": "IDR"
@@ -5168,7 +5168,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5185,7 +5185,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "47.000",
+        "text": "withheld",
         "value": {
          "minor": 4700000,
          "currency": "IDR"
@@ -5200,7 +5200,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -5217,7 +5217,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "18.000",
+        "text": "withheld",
         "value": {
          "minor": 1800000,
          "currency": "IDR"
@@ -5312,7 +5312,7 @@
      },
      "total": {
       "status": "read",
-      "text": "54,000",
+      "text": "withheld",
       "value": {
        "minor": 5400000,
        "currency": "IDR"
@@ -5335,7 +5335,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5352,7 +5352,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "22,000",
+        "text": "withheld",
         "value": {
          "minor": 2200000,
          "currency": "IDR"
@@ -5367,7 +5367,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -5384,7 +5384,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "32,000",
+        "text": "withheld",
         "value": {
          "minor": 3200000,
          "currency": "IDR"
@@ -5508,7 +5508,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -5535,7 +5535,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "22,000",
+        "text": "withheld",
         "value": {
          "minor": 2200000,
          "currency": "IDR"
@@ -5612,7 +5612,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "55,000",
+      "text": "withheld",
       "value": {
        "minor": 5500000,
        "currency": "IDR"
@@ -5627,7 +5627,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "5,500",
+      "text": "withheld",
       "value": {
        "minor": 550000,
        "currency": "IDR"
@@ -5642,7 +5642,7 @@
      },
      "total": {
       "status": "read",
-      "text": "60,500",
+      "text": "withheld",
       "value": {
        "minor": 6050000,
        "currency": "IDR"
@@ -5665,7 +5665,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5682,7 +5682,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "55,000",
+        "text": "withheld",
         "value": {
          "minor": 5500000,
          "currency": "IDR"
@@ -5777,7 +5777,7 @@
      },
      "total": {
       "status": "read",
-      "text": "48.000",
+      "text": "withheld",
       "value": {
        "minor": 4800000,
        "currency": "IDR"
@@ -5800,7 +5800,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5817,7 +5817,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "18.000",
+        "text": "withheld",
         "value": {
          "minor": 1800000,
          "currency": "IDR"
@@ -5832,7 +5832,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -5849,7 +5849,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "30.000",
+        "text": "withheld",
         "value": {
          "minor": 3000000,
          "currency": "IDR"
@@ -5944,7 +5944,7 @@
      },
      "total": {
       "status": "read",
-      "text": "16.000",
+      "text": "withheld",
       "value": {
        "minor": 1600000,
        "currency": "IDR"
@@ -5979,7 +5979,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "16.000",
+        "text": "withheld",
         "value": {
          "minor": 1600000,
          "currency": "IDR"
@@ -6056,7 +6056,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "13.000",
+      "text": "withheld",
       "value": {
        "minor": 1300000,
        "currency": "IDR"
@@ -6085,7 +6085,7 @@
      },
      "total": {
       "status": "read",
-      "text": "13.000",
+      "text": "withheld",
       "value": {
        "minor": 1300000,
        "currency": "IDR"
@@ -6108,7 +6108,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -6116,7 +6116,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "13.000",
+        "text": "withheld",
         "value": {
          "micro": 13000000000,
          "currency": "IDR"
@@ -6131,7 +6131,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "13.000",
+        "text": "withheld",
         "value": {
          "minor": 1300000,
          "currency": "IDR"
@@ -6208,7 +6208,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "36,364",
+      "text": "withheld",
       "value": {
        "minor": 3636400,
        "currency": "IDR"
@@ -6223,7 +6223,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "3,636",
+      "text": "withheld",
       "value": {
        "minor": 363600,
        "currency": "IDR"
@@ -6238,7 +6238,7 @@
      },
      "total": {
       "status": "read",
-      "text": "40,000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -6273,7 +6273,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "36,364",
+        "text": "withheld",
         "value": {
          "minor": 3636400,
          "currency": "IDR"
@@ -6300,7 +6300,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "0",
+        "text": "withheld",
         "value": {
          "minor": 0,
          "currency": "IDR"
@@ -6395,7 +6395,7 @@
      },
      "total": {
       "status": "read",
-      "text": "20,000",
+      "text": "withheld",
       "value": {
        "minor": 2000000,
        "currency": "IDR"
@@ -6430,7 +6430,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "20,000",
+        "text": "withheld",
         "value": {
          "minor": 2000000,
          "currency": "IDR"
@@ -6525,7 +6525,7 @@
      },
      "total": {
       "status": "read",
-      "text": "198000",
+      "text": "withheld",
       "value": {
        "minor": 19800000,
        "currency": "IDR"
@@ -6548,7 +6548,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -6556,7 +6556,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "198000",
+        "text": "withheld",
         "value": {
          "micro": 198000000000,
          "currency": "IDR"
@@ -6571,7 +6571,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "198000",
+        "text": "withheld",
         "value": {
          "minor": 19800000,
          "currency": "IDR"
@@ -6666,7 +6666,7 @@
      },
      "total": {
       "status": "read",
-      "text": "30.000",
+      "text": "withheld",
       "value": {
        "minor": 3000000,
        "currency": "IDR"
@@ -6689,7 +6689,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -6706,7 +6706,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "25.000",
+        "text": "withheld",
         "value": {
          "minor": 2500000,
          "currency": "IDR"
@@ -6783,7 +6783,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "25.000",
+      "text": "withheld",
       "value": {
        "minor": 2500000,
        "currency": "IDR"
@@ -6807,7 +6807,7 @@
      },
      "total": {
       "status": "read",
-      "text": "25.000",
+      "text": "withheld",
       "value": {
        "minor": 2500000,
        "currency": "IDR"
@@ -6830,7 +6830,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -6847,7 +6847,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "25,000",
+        "text": "withheld",
         "value": {
          "minor": 2500000,
          "currency": "IDR"
@@ -6924,7 +6924,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "Rp 36.000",
+      "text": "withheld",
       "value": {
        "minor": 3600000,
        "currency": "IDR"
@@ -6939,7 +6939,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "Rp 3.600",
+      "text": "withheld",
       "value": {
        "minor": 360000,
        "currency": "IDR"
@@ -6954,7 +6954,7 @@
      },
      "total": {
       "status": "read",
-      "text": "Rp 39.600",
+      "text": "withheld",
       "value": {
        "minor": 3960000,
        "currency": "IDR"
@@ -6977,7 +6977,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1x",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7000,7 +7000,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12.000",
+        "text": "withheld",
         "value": {
          "minor": 1200000,
          "currency": "IDR"
@@ -7015,7 +7015,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2x",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -7038,7 +7038,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "24.000",
+        "text": "withheld",
         "value": {
          "minor": 2400000,
          "currency": "IDR"
@@ -7115,7 +7115,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "22,000",
+      "text": "withheld",
       "value": {
        "minor": 2200000,
        "currency": "IDR"
@@ -7139,7 +7139,7 @@
      },
      "total": {
       "status": "read",
-      "text": "22,000",
+      "text": "withheld",
       "value": {
        "minor": 2200000,
        "currency": "IDR"
@@ -7162,7 +7162,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7179,7 +7179,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "9,500",
+        "text": "withheld",
         "value": {
          "minor": 950000,
          "currency": "IDR"
@@ -7194,7 +7194,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7211,7 +7211,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "12,500",
+        "text": "withheld",
         "value": {
          "minor": 1250000,
          "currency": "IDR"
@@ -7288,7 +7288,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "40,000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -7312,7 +7312,7 @@
      },
      "total": {
       "status": "read",
-      "text": "40,000",
+      "text": "withheld",
       "value": {
        "minor": 4000000,
        "currency": "IDR"
@@ -7335,7 +7335,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7352,7 +7352,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "40,000",
+        "text": "withheld",
         "value": {
          "minor": 4000000,
          "currency": "IDR"
@@ -7447,7 +7447,7 @@
      },
      "total": {
       "status": "read",
-      "text": "240.000",
+      "text": "withheld",
       "value": {
        "minor": 24000000,
        "currency": "IDR"
@@ -7470,7 +7470,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "4",
+        "text": "withheld",
         "value": {
          "milli": 4000
         },
@@ -7478,7 +7478,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "60.000",
+        "text": "withheld",
         "value": {
          "micro": 60000000000,
          "currency": "IDR"
@@ -7493,7 +7493,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "240,000",
+        "text": "withheld",
         "value": {
          "minor": 24000000,
          "currency": "IDR"
@@ -7570,7 +7570,7 @@
      },
      "subtotal": {
       "status": "read",
-      "text": "119,000",
+      "text": "withheld",
       "value": {
        "minor": 11900000,
        "currency": "IDR"
@@ -7585,7 +7585,7 @@
      },
      "tax": {
       "status": "read",
-      "text": "12,733",
+      "text": "withheld",
       "value": {
        "minor": 1273300,
        "currency": "IDR"
@@ -7594,7 +7594,7 @@
      },
      "serviceCharge": {
       "status": "read",
-      "text": "8,330",
+      "text": "withheld",
       "value": {
        "minor": 833000,
        "currency": "IDR"
@@ -7606,7 +7606,7 @@
      },
      "total": {
       "status": "read",
-      "text": "140,063",
+      "text": "withheld",
       "value": {
        "minor": 14006300,
        "currency": "IDR"
@@ -7629,7 +7629,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7646,7 +7646,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "28,000",
+        "text": "withheld",
         "value": {
          "minor": 2800000,
          "currency": "IDR"
@@ -7661,7 +7661,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7678,7 +7678,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "17,000",
+        "text": "withheld",
         "value": {
          "minor": 1700000,
          "currency": "IDR"
@@ -7693,7 +7693,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7710,7 +7710,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "63,000",
+        "text": "withheld",
         "value": {
          "minor": 6300000,
          "currency": "IDR"
@@ -7725,7 +7725,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "1",
+        "text": "withheld",
         "value": {
          "milli": 1000
         },
@@ -7742,7 +7742,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "11,000",
+        "text": "withheld",
         "value": {
          "minor": 1100000,
          "currency": "IDR"
@@ -7837,7 +7837,7 @@
      },
      "total": {
       "status": "read",
-      "text": "55.000",
+      "text": "withheld",
       "value": {
        "minor": 5500000,
        "currency": "IDR"
@@ -7860,7 +7860,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "2",
+        "text": "withheld",
         "value": {
          "milli": 2000
         },
@@ -7868,7 +7868,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "20.000",
+        "text": "withheld",
         "value": {
          "micro": 20000000000,
          "currency": "IDR"
@@ -7883,7 +7883,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "40.000",
+        "text": "withheld",
         "value": {
          "minor": 4000000,
          "currency": "IDR"
@@ -7910,7 +7910,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "6.000",
+        "text": "withheld",
         "value": {
          "minor": 600000,
          "currency": "IDR"
@@ -7925,7 +7925,7 @@
        },
        "quantity": {
         "status": "read",
-        "text": "3",
+        "text": "withheld",
         "value": {
          "milli": 3000
         },
@@ -7933,7 +7933,7 @@
        },
        "unitPrice": {
         "status": "read",
-        "text": "3.000",
+        "text": "withheld",
         "value": {
          "micro": 3000000000,
          "currency": "IDR"
@@ -7948,7 +7948,7 @@
        },
        "amount": {
         "status": "read",
-        "text": "9.000",
+        "text": "withheld",
         "value": {
          "minor": 900000,
          "currency": "IDR"

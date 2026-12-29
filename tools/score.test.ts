@@ -26,18 +26,13 @@ describe("the answer keys", () => {
     expect(fitting(all)).toHaveLength(all.length - 29);
   });
 
-  it("hold no text of a CORD receipt but numbers", () => {
+  it("hold no text of a CORD receipt", () => {
     const texts = all
       .filter((entry) => entry.source === "cord")
       .flatMap(
         (entry) => JSON.stringify(entry.truth).match(/"text":"[^"]*"/gu) ?? [],
       );
-    const worded = texts.filter(
-      (text) =>
-        !/^"text":"(withheld|-?\(?(Rp\.? ?)?[\d.,\s]+\)?( ?[xX])?|[xX] ?\d+)"$/u.test(
-          text,
-        ),
-    );
+    const worded = texts.filter((text) => text !== '"text":"withheld"');
     expect(worded).toEqual([]);
     expect(texts.length).toBeGreaterThan(0);
   });

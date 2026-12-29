@@ -22,22 +22,22 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | periodStart | 17 | 17 of 17, too few to print | 0 | 0 | 17 | 1 |
 | periodEnd | 17 | 17 of 17, too few to print | 0 | 0 | 17 | 1 |
 | currency | 134 | 100.0% (97.2% to 100.0%, Wilson) | 0 | 0 | 134 | 2 |
-| subtotal | 213 | 100.0% (98.2% to 100.0%, Wilson) | 0 | 0 | 213 | 10 |
-| discount | 40 | 100.0% (91.2% to 100.0%, Wilson) | 0 | 0 | 40 | 0 |
+| subtotal | 213 | 100.0% (98.2% to 100.0%, Wilson) | 0 | 0 | 146 | 10 |
+| discount | 40 | 100.0% (91.2% to 100.0%, Wilson) | 0 | 0 | 35 | 0 |
 | taxRate | 117 | 100.0% (96.8% to 100.0%, Wilson) | 0 | 0 | 117 | 2 |
-| tax | 198 | 100.0% (98.1% to 100.0%, Wilson) | 0 | 0 | 198 | 12 |
-| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 13 | 0 |
+| tax | 198 | 100.0% (98.1% to 100.0%, Wilson) | 0 | 0 | 151 | 12 |
+| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 279 | 100.0% (98.6% to 100.0%, Wilson) | 0 | 0 | 279 | 7 |
+| total | 279 | 100.0% (98.6% to 100.0%, Wilson) | 0 | 0 | 181 | 7 |
 | amountDue | 80 | 100.0% (95.4% to 100.0%, Wilson) | 0 | 0 | 80 | 3 |
 | bankAccount | 78 | 78 of 78, too few to print | 0 | 0 | 78 | 5 |
 | lineItems.description | 1163 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1163 | 161 |
-| lineItems.quantity | 1456 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1448 | 8 |
-| lineItems.unitPrice | 1243 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1235 | 61 |
-| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
+| lineItems.quantity | 1456 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1246 | 8 |
+| lineItems.unitPrice | 1243 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1193 | 61 |
+| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 339 | 100.0% (98.9% to 100.0%, Wilson) | 0 | 0 | 339 | 42 |
-| lineItems.amount | 1476 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1476 | 68 |
-| all values | 8296 | 100.0% (100.0% to 100.0%, Wilson) | | | 8280 | 524 |
+| lineItems.amount | 1476 | 100.0% (99.7% to 100.0%, Wilson) | 0 | 0 | 1256 | 68 |
+| all values | 8296 | 100.0% (100.0% to 100.0%, Wilson) | | | 7583 | 524 |
 
 - Invented: 0 of 4755 fields the paper does not print.
 - Whole documents right: 100.0% (98.7% to 100.0%, Wilson).
@@ -185,18 +185,18 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | issueDate | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 50 | 0 |
 | dueDate | 44 | 100.0% (92.0% to 100.0%, Wilson) | 0 | 0 | 44 | 0 |
 | poNumber | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| subtotal | 87 | 100.0% (95.8% to 100.0%, Wilson) | 0 | 0 | 87 | 0 |
-| discount | 11 | 11 of 11, too few to print | 0 | 0 | 11 | 0 |
-| tax | 60 | 100.0% (94.0% to 100.0%, Wilson) | 0 | 0 | 60 | 0 |
-| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 13 | 0 |
+| subtotal | 87 | 100.0% (95.8% to 100.0%, Wilson) | 0 | 0 | 20 | 0 |
+| discount | 11 | 11 of 11, too few to print | 0 | 0 | 6 | 0 |
+| tax | 60 | 100.0% (94.0% to 100.0%, Wilson) | 0 | 0 | 13 | 0 |
+| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 136 | 100.0% (97.3% to 100.0%, Wilson) | 0 | 0 | 136 | 0 |
+| total | 136 | 100.0% (97.3% to 100.0%, Wilson) | 0 | 0 | 38 | 0 |
 | amountDue | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.quantity | 210 | 100.0% (98.2% to 100.0%, Wilson) | 0 | 0 | 202 | 0 |
-| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 42 | 0 |
-| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
-| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 220 | 0 |
-| all values | 1072 | 100.0% (99.6% to 100.0%, Wilson) | | | 1056 | 0 |
+| lineItems.quantity | 210 | 100.0% (98.2% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
+| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 1072 | 100.0% (99.6% to 100.0%, Wilson) | | | 359 | 0 |
 
 - Invented: 0 of 1109 fields the paper does not print.
 - Whole documents right: 100.0% (97.5% to 100.0%, Wilson).
@@ -209,17 +209,17 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| subtotal | 67 | 100.0% (94.6% to 100.0%, Wilson) | 0 | 0 | 67 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 5 | 0 |
-| tax | 47 | 100.0% (92.4% to 100.0%, Wilson) | 0 | 0 | 47 | 0 |
-| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 13 | 0 |
+| subtotal | 67 | 100.0% (94.6% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 47 | 100.0% (92.4% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 98 | 100.0% (96.2% to 100.0%, Wilson) | 0 | 0 | 98 | 0 |
-| lineItems.quantity | 210 | 100.0% (98.2% to 100.0%, Wilson) | 0 | 0 | 202 | 0 |
-| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 42 | 0 |
-| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
-| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 220 | 0 |
-| all values | 713 | 100.0% (99.5% to 100.0%, Wilson) | | | 697 | 0 |
+| total | 98 | 100.0% (96.2% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.quantity | 210 | 100.0% (98.2% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
+| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 713 | 100.0% (99.5% to 100.0%, Wilson) | | | 0 | 0 |
 
 - Invented: 0 of 768 fields the paper does not print.
 - Whole documents right: 100.0% (96.3% to 100.0%, Wilson).
@@ -317,22 +317,22 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | periodStart | 11 | 11 of 11, too few to print | 0 | 0 | 11 | 0 |
 | periodEnd | 11 | 11 of 11, too few to print | 0 | 0 | 11 | 0 |
 | currency | 64 | 100.0% (94.3% to 100.0%, Wilson) | 0 | 0 | 64 | 1 |
-| subtotal | 114 | 100.0% (96.7% to 100.0%, Wilson) | 0 | 0 | 114 | 6 |
-| discount | 21 | 100.0% (84.5% to 100.0%, Wilson) | 0 | 0 | 21 | 1 |
+| subtotal | 114 | 100.0% (96.7% to 100.0%, Wilson) | 0 | 0 | 86 | 6 |
+| discount | 21 | 100.0% (84.5% to 100.0%, Wilson) | 0 | 0 | 16 | 1 |
 | taxRate | 57 | 100.0% (93.7% to 100.0%, Wilson) | 0 | 0 | 57 | 3 |
-| tax | 102 | 100.0% (96.4% to 100.0%, Wilson) | 0 | 0 | 102 | 8 |
-| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 1 | 0 |
-| total | 135 | 100.0% (97.2% to 100.0%, Wilson) | 0 | 0 | 135 | 3 |
+| tax | 102 | 100.0% (96.4% to 100.0%, Wilson) | 0 | 0 | 86 | 8 |
+| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 0 | 0 |
+| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
+| total | 135 | 100.0% (97.2% to 100.0%, Wilson) | 0 | 0 | 96 | 3 |
 | amountDue | 46 | 100.0% (92.3% to 100.0%, Wilson) | 0 | 0 | 46 | 3 |
 | bankAccount | 41 | 41 of 41, too few to print | 0 | 0 | 41 | 5 |
 | lineItems.description | 681 | 100.0% (99.4% to 100.0%, Wilson) | 0 | 0 | 681 | 100 |
-| lineItems.quantity | 803 | 100.0% (99.5% to 100.0%, Wilson) | 0 | 0 | 803 | 9 |
-| lineItems.unitPrice | 704 | 100.0% (99.5% to 100.0%, Wilson) | 0 | 0 | 697 | 44 |
+| lineItems.quantity | 803 | 100.0% (99.5% to 100.0%, Wilson) | 0 | 0 | 720 | 9 |
+| lineItems.unitPrice | 704 | 100.0% (99.5% to 100.0%, Wilson) | 0 | 0 | 685 | 44 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 263 | 100.0% (98.6% to 100.0%, Wilson) | 0 | 0 | 263 | 38 |
-| lineItems.amount | 837 | 100.0% (99.5% to 100.0%, Wilson) | 0 | 0 | 837 | 47 |
-| all values | 4666 | 100.0% (99.9% to 100.0%, Wilson) | | | 4659 | 340 |
+| lineItems.amount | 837 | 100.0% (99.5% to 100.0%, Wilson) | 0 | 0 | 734 | 47 |
+| all values | 4666 | 100.0% (99.9% to 100.0%, Wilson) | | | 4366 | 340 |
 
 - Invented: 0 of 2599 fields the paper does not print.
 - Whole documents right: 100.0% (97.5% to 100.0%, Wilson).
@@ -480,18 +480,18 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | issueDate | 25 | 100.0% (86.7% to 100.0%, Wilson) | 0 | 0 | 25 | 0 |
 | dueDate | 4 | 4 of 4, too few to print | 0 | 0 | 4 | 0 |
 | poNumber | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| subtotal | 45 | 100.0% (92.1% to 100.0%, Wilson) | 0 | 0 | 45 | 0 |
-| discount | 7 | 7 of 7, too few to print | 0 | 0 | 7 | 0 |
-| tax | 27 | 100.0% (87.5% to 100.0%, Wilson) | 0 | 0 | 27 | 0 |
-| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 1 | 0 |
-| total | 55 | 100.0% (93.5% to 100.0%, Wilson) | 0 | 0 | 55 | 0 |
+| subtotal | 45 | 100.0% (92.1% to 100.0%, Wilson) | 0 | 0 | 17 | 0 |
+| discount | 7 | 7 of 7, too few to print | 0 | 0 | 2 | 0 |
+| tax | 27 | 100.0% (87.5% to 100.0%, Wilson) | 0 | 0 | 11 | 0 |
+| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 0 | 0 |
+| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
+| total | 55 | 100.0% (93.5% to 100.0%, Wilson) | 0 | 0 | 16 | 0 |
 | amountDue | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
-| lineItems.quantity | 83 | 100.0% (95.6% to 100.0%, Wilson) | 0 | 0 | 83 | 0 |
-| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 12 | 0 |
+| lineItems.quantity | 83 | 100.0% (95.6% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.amount | 103 | 100.0% (96.4% to 100.0%, Wilson) | 0 | 0 | 103 | 0 |
-| all values | 473 | 100.0% (99.2% to 100.0%, Wilson) | | | 466 | 0 |
+| lineItems.amount | 103 | 100.0% (96.4% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 473 | 100.0% (99.2% to 100.0%, Wilson) | | | 173 | 0 |
 
 - Invented: 0 of 537 fields the paper does not print.
 - Whole documents right: 100.0% (94.6% to 100.0%, Wilson).
@@ -504,17 +504,17 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| subtotal | 28 | 100.0% (87.9% to 100.0%, Wilson) | 0 | 0 | 28 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 5 | 0 |
-| tax | 16 | 16 of 16, too few to print | 0 | 0 | 16 | 0 |
-| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 1 | 0 |
-| total | 39 | 100.0% (91.0% to 100.0%, Wilson) | 0 | 0 | 39 | 0 |
-| lineItems.quantity | 83 | 100.0% (95.6% to 100.0%, Wilson) | 0 | 0 | 83 | 0 |
-| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 12 | 0 |
+| subtotal | 28 | 100.0% (87.9% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 16 | 16 of 16, too few to print | 0 | 0 | 0 | 0 |
+| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 0 | 0 |
+| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
+| total | 39 | 100.0% (91.0% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.quantity | 83 | 100.0% (95.6% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.amount | 103 | 100.0% (96.4% to 100.0%, Wilson) | 0 | 0 | 103 | 0 |
-| all values | 300 | 100.0% (98.7% to 100.0%, Wilson) | | | 293 | 0 |
+| lineItems.amount | 103 | 100.0% (96.4% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 300 | 100.0% (98.7% to 100.0%, Wilson) | | | 0 | 0 |
 
 - Invented: 0 of 363 fields the paper does not print.
 - Whole documents right: 100.0% (91.6% to 100.0%, Wilson).

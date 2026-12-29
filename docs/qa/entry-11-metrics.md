@@ -14,13 +14,13 @@ The scorer every figure of the scorecard goes through, written before any reader
 
 ## The commands
 
-| Command                                                                         | Where                                          | Result                                                                                                                                   |
-| ------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `npx vitest run evals/src/expectations.test.ts`                                 | this machine                                   | the thirty, the statistics and the twenty broken scorers: 51 passed                                                                      |
-| the answer keys, written by `keys.written` from the golden set's truths         | this machine, with CORD and FATURA imported    | `evals/keys/`: test 83 generated, 42 CORD, 25 FATURA (the sealed thirty left out); calibration 150, 100 and 50; 29 receipts `fit: false` |
-| `npm run score`                                                                 | this machine                                   | `evals/results/`: the three made readers, the spike and the three NotaBench files, in 27 s                                               |
-| `npm run score -- notabench <file>`, three times                                | this machine, the files outside the repository | `evals/predictions/notabench-*.json`, amounts only, and the comparisons of their labels with ours                                        |
-| `npx vitest run evals tools/score.test.ts`, `pytest batch/tests/test_golden.py` | this machine                                   | every result comes out again byte for byte; the keys hold every unsealed document and no sealed one                                      |
+| Command                                                                         | Where                                          | Result                                                                                                                                                             |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npx vitest run evals/src/expectations.test.ts`                                 | this machine                                   | the thirty, the statistics and the twenty broken scorers: 51 passed                                                                                                |
+| the answer keys, written by `keys.written` from the golden set's truths         | this machine, with CORD and FATURA imported    | `evals/keys/`: test 83 generated, 42 CORD, 25 FATURA (the sealed thirty left out); calibration 150, 100 and 50; 29 receipts `fit: false`; every CORD text withheld |
+| `npm run score`                                                                 | this machine                                   | `evals/results/`: the three made readers, the spike and the three NotaBench files, in 27 s                                                                         |
+| `npm run score -- notabench <file>`, three times                                | this machine, the files outside the repository | `evals/predictions/notabench-*.json`, amounts only, and the comparisons of their labels with ours                                                                  |
+| `npx vitest run evals tools/score.test.ts`, `pytest batch/tests/test_golden.py` | this machine                                   | every result comes out again byte for byte; the keys hold every unsealed document and no sealed one                                                                |
 
 NotaBench's files were read from `putranst/kolektif-notabench` at `8b78f8540058373fdb8b17f9e3a809f526519381` into a folder outside the repository (SHA-256: DeepSeek `5dcc4779…`, mimo-v2.5 `b6b910eb…`, mimo-v2.6 `746a4080…`); only the validation split, which is CORD's official dev split and our calibration split, and the look is a line of `docs/evals/test-looks.md`. Their test split holds receipts of our test split and of the sealed thirty, and was not read.
 
@@ -43,13 +43,15 @@ A script outside the repository writes each fault into its file, runs the test n
 
 ## What the runs found
 
+- **A CORD amount's printed text is a label's text.** The first keys kept CORD texts that were pure numbers ("Rp 36.000"); the count of added lines against CORD's printed rows, before the first push of the scorer, found 97 of them standing on one or two receipts. Every CORD text in the keys and the converted predictions is now `withheld`, as the spike committed only values; the count then finds none in those files.
+
 - **A fault the thirty did not catch.** The perfect made reader showed 8 invented rows on heavily damaged papers: a truth row with every cell doubtful made no right cell with its own copy, so the copy stood unpaired. Rows are now paired on every cell, doubtful or not; `evals/src/rows.test.ts` holds it.
 - **The spike's counts come out again** where the label has the field, and every other difference is one of three named causes (`docs/metrics.md`).
 - **NotaBench's totals come out again** for the one model that answered every receipt (97 of 98); for the two that failed on some, their figures stand on the answered receipts and ours keep the failures as missing. One label differs: a tax printed with its sen, which their contract rounds.
 
 ## Departures
 
-In `docs/metrics.md`, "Departures": CORD's line descriptions not scored in what CI recomputes; exact scoring of CORD only for texts that are pure numbers; the document silent error counts a missing or invented field; answer keys committed; a document accepted only with the fields its kind needs; identifiers fold an en dash.
+In `docs/metrics.md`, "Departures": CORD's line descriptions not scored in what CI recomputes; no text of a CORD receipt in the keys or the converted predictions, so no exact scoring of CORD; the document silent error counts a missing or invented field; answer keys committed; a document accepted only with the fields its kind needs; identifiers fold an en dash.
 
 ## The gates
 

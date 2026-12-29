@@ -22,22 +22,22 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | periodStart | 17 | 14 of 17, too few to print | 3 | 0 | 17 | 1 |
 | periodEnd | 17 | 14 of 17, too few to print | 3 | 0 | 17 | 1 |
 | currency | 134 | 89.5% (84.3% to 94.8%) | 14 | 0 | 134 | 2 |
-| subtotal | 213 | 92.5% (88.7% to 95.8%) | 16 | 0 | 213 | 10 |
-| discount | 40 | 87.5% (77.5% to 97.5%) | 5 | 0 | 40 | 0 |
+| subtotal | 213 | 92.5% (88.7% to 95.8%) | 16 | 0 | 146 | 10 |
+| discount | 40 | 87.5% (77.5% to 97.5%) | 5 | 0 | 35 | 0 |
 | taxRate | 117 | 90.6% (84.6% to 95.7%) | 11 | 0 | 117 | 2 |
-| tax | 198 | 89.9% (85.4% to 93.9%) | 20 | 0 | 198 | 12 |
-| serviceCharge | 13 | 10 of 13, too few to print | 3 | 0 | 13 | 0 |
+| tax | 198 | 89.9% (85.4% to 93.9%) | 20 | 0 | 151 | 12 |
+| serviceCharge | 13 | 10 of 13, too few to print | 3 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 279 | 90.3% (86.4% to 93.5%) | 27 | 0 | 279 | 7 |
+| total | 279 | 90.3% (86.4% to 93.5%) | 27 | 0 | 181 | 7 |
 | amountDue | 80 | 86.3% (78.8% to 92.5%) | 11 | 0 | 80 | 3 |
 | bankAccount | 78 | 66 of 78, too few to print | 12 | 0 | 78 | 5 |
 | lineItems.description | 1163 | 91.8% (88.6% to 94.9%) | 95 | 0 | 1163 | 161 |
-| lineItems.quantity | 1456 | 90.3% (87.5% to 92.7%) | 141 | 0 | 1448 | 8 |
-| lineItems.unitPrice | 1243 | 91.5% (88.6% to 94.8%) | 105 | 0 | 1235 | 61 |
-| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
+| lineItems.quantity | 1456 | 90.3% (87.5% to 92.7%) | 141 | 0 | 1246 | 8 |
+| lineItems.unitPrice | 1243 | 91.5% (88.6% to 94.8%) | 105 | 0 | 1193 | 61 |
+| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 339 | 91.1% (82.3% to 97.8%) | 30 | 0 | 339 | 42 |
-| lineItems.amount | 1476 | 87.1% (83.6% to 90.2%) | 189 | 1 | 1475 | 68 |
-| all values | 8296 | 90.1% (89.9% to 90.3%) | | | 8279 | 524 |
+| lineItems.amount | 1476 | 87.1% (83.6% to 90.2%) | 189 | 1 | 1256 | 68 |
+| all values | 8296 | 90.1% (89.9% to 90.3%) | | | 7583 | 524 |
 
 - Invented: 4752 of 4755 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 1.3%, Wilson).
@@ -185,18 +185,18 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | issueDate | 50 | 98.0% (92.0% to 100.0%) | 1 | 0 | 50 | 0 |
 | dueDate | 44 | 81.8% (70.5% to 93.2%) | 8 | 0 | 44 | 0 |
 | poNumber | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| subtotal | 87 | 94.3% (89.7% to 98.9%) | 5 | 0 | 87 | 0 |
-| discount | 11 | 11 of 11, too few to print | 0 | 0 | 11 | 0 |
-| tax | 60 | 86.7% (76.7% to 95.0%) | 8 | 0 | 60 | 0 |
-| serviceCharge | 13 | 10 of 13, too few to print | 3 | 0 | 13 | 0 |
+| subtotal | 87 | 94.3% (89.7% to 98.9%) | 5 | 0 | 20 | 0 |
+| discount | 11 | 11 of 11, too few to print | 0 | 0 | 6 | 0 |
+| tax | 60 | 86.7% (76.7% to 95.0%) | 8 | 0 | 13 | 0 |
+| serviceCharge | 13 | 10 of 13, too few to print | 3 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 136 | 89.7% (83.8% to 94.8%) | 14 | 0 | 136 | 0 |
+| total | 136 | 89.7% (83.8% to 94.8%) | 14 | 0 | 38 | 0 |
 | amountDue | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.quantity | 210 | 91.9% (88.4% to 95.1%) | 17 | 0 | 202 | 0 |
-| lineItems.unitPrice | 50 | 90.0% (81.5% to 97.7%) | 5 | 0 | 42 | 0 |
-| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
-| lineItems.amount | 220 | 88.2% (84.4% to 92.0%) | 25 | 1 | 219 | 0 |
-| all values | 1072 | 90.0% (89.0% to 91.0%) | | | 1055 | 0 |
+| lineItems.quantity | 210 | 91.9% (88.4% to 95.1%) | 17 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 90.0% (81.5% to 97.7%) | 5 | 0 | 0 | 0 |
+| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
+| lineItems.amount | 220 | 88.2% (84.4% to 92.0%) | 25 | 1 | 0 | 0 |
+| all values | 1072 | 90.0% (89.0% to 91.0%) | | | 359 | 0 |
 
 - Invented: 1106 of 1109 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 2.5%, Wilson).
@@ -209,17 +209,17 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| subtotal | 67 | 94.0% (88.1% to 98.5%) | 4 | 0 | 67 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 5 | 0 |
-| tax | 47 | 87.2% (76.6% to 95.7%) | 6 | 0 | 47 | 0 |
-| serviceCharge | 13 | 10 of 13, too few to print | 3 | 0 | 13 | 0 |
+| subtotal | 67 | 94.0% (88.1% to 98.5%) | 4 | 0 | 0 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 47 | 87.2% (76.6% to 95.7%) | 6 | 0 | 0 | 0 |
+| serviceCharge | 13 | 10 of 13, too few to print | 3 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 98 | 89.8% (83.7% to 94.9%) | 10 | 0 | 98 | 0 |
-| lineItems.quantity | 210 | 91.9% (88.3% to 95.2%) | 17 | 0 | 202 | 0 |
-| lineItems.unitPrice | 50 | 90.0% (82.0% to 97.7%) | 5 | 0 | 42 | 0 |
-| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 3 | 0 |
-| lineItems.amount | 220 | 88.2% (84.2% to 91.9%) | 25 | 1 | 219 | 0 |
-| all values | 713 | 90.0% (88.7% to 91.2%) | | | 696 | 0 |
+| total | 98 | 89.8% (83.7% to 94.9%) | 10 | 0 | 0 | 0 |
+| lineItems.quantity | 210 | 91.9% (88.3% to 95.2%) | 17 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 90.0% (82.0% to 97.7%) | 5 | 0 | 0 | 0 |
+| lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
+| lineItems.amount | 220 | 88.2% (84.2% to 91.9%) | 25 | 1 | 0 | 0 |
+| all values | 713 | 90.0% (88.7% to 91.2%) | | | 0 | 0 |
 
 - Invented: 765 of 768 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 3.7%, Wilson).
@@ -317,22 +317,22 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | periodStart | 11 | 11 of 11, too few to print | 0 | 0 | 11 | 0 |
 | periodEnd | 11 | 8 of 11, too few to print | 3 | 0 | 11 | 0 |
 | currency | 64 | 89.1% (81.3% to 96.9%) | 7 | 0 | 64 | 1 |
-| subtotal | 114 | 86.8% (80.7% to 92.1%) | 15 | 0 | 114 | 6 |
-| discount | 21 | 90.5% (76.2% to 100.0%) | 2 | 0 | 21 | 1 |
+| subtotal | 114 | 86.8% (80.7% to 92.1%) | 15 | 0 | 86 | 6 |
+| discount | 21 | 90.5% (76.2% to 100.0%) | 2 | 0 | 16 | 1 |
 | taxRate | 57 | 93.0% (86.0% to 98.3%) | 4 | 0 | 57 | 3 |
-| tax | 102 | 91.2% (85.3% to 96.1%) | 9 | 0 | 102 | 8 |
-| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 1 | 0 |
-| total | 135 | 93.3% (88.9% to 97.0%) | 9 | 0 | 135 | 3 |
+| tax | 102 | 91.2% (85.3% to 96.1%) | 9 | 0 | 86 | 8 |
+| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 0 | 0 |
+| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
+| total | 135 | 93.3% (88.9% to 97.0%) | 9 | 0 | 96 | 3 |
 | amountDue | 46 | 87.0% (76.1% to 95.7%) | 6 | 0 | 46 | 3 |
 | bankAccount | 41 | 39 of 41, too few to print | 2 | 0 | 41 | 5 |
 | lineItems.description | 681 | 86.2% (80.9% to 91.0%) | 94 | 0 | 681 | 100 |
-| lineItems.quantity | 803 | 91.5% (86.4% to 95.6%) | 68 | 0 | 803 | 9 |
-| lineItems.unitPrice | 704 | 86.5% (81.0% to 92.0%) | 95 | 0 | 697 | 44 |
+| lineItems.quantity | 803 | 91.5% (86.4% to 95.6%) | 68 | 0 | 720 | 9 |
+| lineItems.unitPrice | 704 | 86.5% (81.0% to 92.0%) | 95 | 0 | 685 | 44 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 263 | 94.3% (86.1% to 99.6%) | 15 | 0 | 263 | 38 |
-| lineItems.amount | 837 | 93.4% (90.2% to 95.9%) | 53 | 2 | 835 | 47 |
-| all values | 4666 | 90.2% (89.8% to 90.6%) | | | 4657 | 340 |
+| lineItems.amount | 837 | 93.4% (90.2% to 95.9%) | 53 | 2 | 734 | 47 |
+| all values | 4666 | 90.2% (89.8% to 90.6%) | | | 4366 | 340 |
 
 - Invented: 2593 of 2599 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 2.5%, Wilson).
@@ -480,18 +480,18 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | issueDate | 25 | 92.0% (80.0% to 100.0%) | 2 | 0 | 25 | 0 |
 | dueDate | 4 | 4 of 4, too few to print | 0 | 0 | 4 | 0 |
 | poNumber | 6 | 5 of 6, too few to print | 1 | 0 | 6 | 0 |
-| subtotal | 45 | 88.9% (77.8% to 97.8%) | 5 | 0 | 45 | 0 |
-| discount | 7 | 7 of 7, too few to print | 0 | 0 | 7 | 0 |
-| tax | 27 | 88.9% (77.8% to 100.0%) | 3 | 0 | 27 | 0 |
-| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 1 | 0 |
-| total | 55 | 92.7% (85.5% to 98.2%) | 4 | 0 | 55 | 0 |
+| subtotal | 45 | 88.9% (77.8% to 97.8%) | 5 | 0 | 17 | 0 |
+| discount | 7 | 7 of 7, too few to print | 0 | 0 | 2 | 0 |
+| tax | 27 | 88.9% (77.8% to 100.0%) | 3 | 0 | 11 | 0 |
+| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 0 | 0 |
+| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
+| total | 55 | 92.7% (85.5% to 98.2%) | 4 | 0 | 16 | 0 |
 | amountDue | 3 | 2 of 3, too few to print | 1 | 0 | 3 | 0 |
-| lineItems.quantity | 83 | 89.2% (81.9% to 95.5%) | 9 | 0 | 83 | 0 |
-| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 12 | 0 |
+| lineItems.quantity | 83 | 89.2% (81.9% to 95.5%) | 9 | 0 | 0 | 0 |
+| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.amount | 103 | 87.4% (81.5% to 93.3%) | 11 | 2 | 101 | 0 |
-| all values | 473 | 90.1% (88.5% to 91.6%) | | | 464 | 0 |
+| lineItems.amount | 103 | 87.4% (81.5% to 93.3%) | 11 | 2 | 0 | 0 |
+| all values | 473 | 90.1% (88.5% to 91.6%) | | | 173 | 0 |
 
 - Invented: 531 of 537 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 5.4%, Wilson).
@@ -504,17 +504,17 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| subtotal | 28 | 85.7% (71.4% to 96.4%) | 4 | 0 | 28 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 5 | 0 |
-| tax | 16 | 15 of 16, too few to print | 1 | 0 | 16 | 0 |
-| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 1 | 0 |
-| total | 39 | 92.3% (82.0% to 100.0%) | 3 | 0 | 39 | 0 |
-| lineItems.quantity | 83 | 89.2% (81.8% to 95.1%) | 9 | 0 | 83 | 0 |
-| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 12 | 0 |
+| subtotal | 28 | 85.7% (71.4% to 96.4%) | 4 | 0 | 0 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 16 | 15 of 16, too few to print | 1 | 0 | 0 | 0 |
+| serviceCharge | 6 | 6 of 6, too few to print | 0 | 0 | 0 | 0 |
+| rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
+| total | 39 | 92.3% (82.0% to 100.0%) | 3 | 0 | 0 | 0 |
+| lineItems.quantity | 83 | 89.2% (81.8% to 95.1%) | 9 | 0 | 0 | 0 |
+| lineItems.unitPrice | 19 | 19 of 19, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.amount | 103 | 87.4% (81.4% to 92.8%) | 11 | 2 | 101 | 0 |
-| all values | 300 | 90.0% (87.9% to 92.0%) | | | 291 | 0 |
+| lineItems.amount | 103 | 87.4% (81.4% to 92.8%) | 11 | 2 | 0 | 0 |
+| all values | 300 | 90.0% (87.9% to 92.0%) | | | 0 | 0 |
 
 - Invented: 357 of 363 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 8.4%, Wilson).

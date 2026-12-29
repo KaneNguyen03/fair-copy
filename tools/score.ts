@@ -207,7 +207,7 @@ const rupiah = (value: number | null): Record<string, unknown> =>
     ? { status: "absent" }
     : {
         status: "read",
-        text: String(value),
+        text: "withheld",
         value: { minor: Math.round(value * 100), currency: "IDR" },
         at: [],
       };
@@ -218,7 +218,7 @@ const amountOf = (
 ): Record<string, unknown> =>
   value === null
     ? { status: "absent" }
-    : { status: "read", text: String(value), value: read(value), at: [] };
+    : { status: "read", text: "withheld", value: read(value), at: [] };
 
 const notaDocument = (id: string, nota: Nota): Document => {
   const fields: Record<string, unknown> = Object.fromEntries(

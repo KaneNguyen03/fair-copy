@@ -9,16 +9,16 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
 | subtotal | 67 | 0.0% (0.0% to 5.4%, Wilson) | 0 | 67 | 0 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 3 | 0 |
-| tax | 47 | 95.7% (89.4% to 100.0%) | 1 | 1 | 5 | 0 |
-| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 1 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 47 | 95.7% (89.4% to 100.0%) | 1 | 1 | 0 | 0 |
+| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | total | 98 | 99.0% (96.9% to 100.0%) | 1 | 0 | 0 | 0 |
-| lineItems.quantity | 210 | 99.1% (97.2% to 100.0%) | 2 | 0 | 173 | 0 |
-| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 4 | 0 |
+| lineItems.quantity | 210 | 99.1% (97.2% to 100.0%) | 2 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
 | lineItems.discount | 3 | 0 of 3, too few to print | 0 | 3 | 0 | 0 |
-| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 12 | 0 |
-| all values | 713 | 89.5% (87.7% to 91.0%) | | | 198 | 0 |
+| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 713 | 89.5% (87.7% to 91.0%) | | | 0 | 0 |
 
 - Invented: 187 of 768 fields the paper does not print.
 - Whole documents right: 31.0% (22.0% to 40.0%).
@@ -32,16 +32,16 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
 | subtotal | 67 | 0.0% (0.0% to 5.4%, Wilson) | 0 | 67 | 0 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 3 | 0 |
-| tax | 47 | 95.7% (89.4% to 100.0%) | 1 | 1 | 5 | 0 |
-| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 1 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 47 | 95.7% (89.4% to 100.0%) | 1 | 1 | 0 | 0 |
+| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | total | 98 | 99.0% (95.9% to 100.0%) | 1 | 0 | 0 | 0 |
-| lineItems.quantity | 210 | 99.1% (97.1% to 100.0%) | 2 | 0 | 173 | 0 |
-| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 4 | 0 |
+| lineItems.quantity | 210 | 99.1% (97.1% to 100.0%) | 2 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
 | lineItems.discount | 3 | 0 of 3, too few to print | 0 | 3 | 0 | 0 |
-| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 12 | 0 |
-| all values | 713 | 89.5% (87.8% to 91.0%) | | | 198 | 0 |
+| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 713 | 89.5% (87.8% to 91.0%) | | | 0 | 0 |
 
 - Invented: 187 of 768 fields the paper does not print.
 - Whole documents right: 31.0% (22.0% to 40.0%).
@@ -55,16 +55,16 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
 | subtotal | 67 | 0.0% (0.0% to 5.4%, Wilson) | 0 | 67 | 0 | 0 |
-| discount | 5 | 5 of 5, too few to print | 0 | 0 | 3 | 0 |
-| tax | 47 | 95.7% (89.4% to 100.0%) | 1 | 1 | 5 | 0 |
-| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 1 | 0 |
+| discount | 5 | 5 of 5, too few to print | 0 | 0 | 0 | 0 |
+| tax | 47 | 95.7% (89.4% to 100.0%) | 1 | 1 | 0 | 0 |
+| serviceCharge | 13 | 13 of 13, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | total | 98 | 99.0% (96.9% to 100.0%) | 1 | 0 | 0 | 0 |
-| lineItems.quantity | 210 | 99.1% (97.2% to 100.0%) | 2 | 0 | 173 | 0 |
-| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 4 | 0 |
+| lineItems.quantity | 210 | 99.1% (97.2% to 100.0%) | 2 | 0 | 0 | 0 |
+| lineItems.unitPrice | 50 | 100.0% (92.9% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
 | lineItems.discount | 3 | 0 of 3, too few to print | 0 | 3 | 0 | 0 |
-| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 12 | 0 |
-| all values | 713 | 89.5% (87.9% to 91.0%) | | | 198 | 0 |
+| lineItems.amount | 220 | 100.0% (98.3% to 100.0%, Wilson) | 0 | 0 | 0 | 0 |
+| all values | 713 | 89.5% (87.9% to 91.0%) | | | 0 | 0 |
 
 - Invented: 187 of 768 fields the paper does not print.
 - Whole documents right: 31.0% (22.0% to 40.0%).
