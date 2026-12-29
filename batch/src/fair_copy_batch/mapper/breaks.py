@@ -1,4 +1,5 @@
 import random
+import unicodedata
 
 from fair_copy_batch.mapper.words import Line, Word, lines_of
 
@@ -18,14 +19,21 @@ LOOK_ALIKES = {
 STRIP = 0.08
 
 
-def look_alike(word: Word, rate: float, chance: random.Random) -> Word:
-    text = "".join(
+def without_accents(text: str) -> str:
+    apart = unicodedata.normalize("NFD", text.replace("đ", "d").replace("Đ", "D"))
+    return "".join(char for char in apart if not unicodedata.combining(char))
+
+
+def misread(word: Word, rate: float, chance: random.Random) -> Word:
+    text = without_accents(word.text) if chance.random() < rate else word.text
+    kept = (char for char in text if not char.isdigit() or chance.random() >= rate / 4)
+    swapped = (
         LOOK_ALIKES[char]
         if char in LOOK_ALIKES and chance.random() < rate / 4
         else char
-        for char in word.text
+        for char in kept
     )
-    return Word(text, word.box, word.page, word.score)
+    return Word("".join(swapped), word.box, word.page, word.score)
 
 
 def halves(word: Word, at: int) -> list[Word]:
@@ -73,7 +81,8 @@ def broken_line(line: Line, rate: float, chance: random.Random) -> list[Word]:
             )
             for word in words[cut:]
         ]
-    return [look_alike(word, rate, chance) for word in words]
+    read = [misread(word, rate, chance) for word in words]
+    return [word for word in read if word.text]
 
 
 def broken(words: list[Word], rate: float, seed: str) -> list[Word]:

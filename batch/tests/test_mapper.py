@@ -144,6 +144,39 @@ def test_breaks_are_drawn_from_the_seed_and_change_nothing_at_rate_nought() -> N
     assert once != broken(words * 20, 0.4, "another seed")
 
 
+def test_broken_words_lose_digits_and_accents() -> None:
+    words = page((0.05, 0.10, "7777777777 8888888888"), (0.05, 0.20, "Tổng Đồng"))
+    texts = [word.text for word in broken(words * 20, 0.4, "seed")]
+    whole = "".join(word.text for word in words) * 20
+    assert sum(text.count("7") for text in texts) < whole.count("7")
+    assert any("Tong" in text for text in texts)
+    assert any("Dong" in text for text in texts)
+    assert any("Tổng" in text for text in texts)
+    assert all(texts)
+
+
+def test_an_amount_holds_twelve_digits_and_no_more() -> None:
+    assert bare_amount("123.456.789.012") is not None
+    assert bare_amount("1.234.567.890.123") is None
+
+
+def test_the_amount_due_is_the_total_only_where_no_total_stands() -> None:
+    due = [(0.05, 0.23, "Amount due"), (0.60, 0.23, "£40.00")]
+    alone = mapped_words(page(*due))
+    assert alone.fields["total"][0] == "£40.00"
+    beside = mapped_words(page((0.05, 0.20, "Total"), (0.60, 0.20, "£48.00"), *due))
+    assert beside.fields["total"][0] == "£48.00"
+    assert beside.fields["amountDue"][0] == "£40.00"
+
+
+def test_the_plain_total_beside_a_grand_total_is_the_subtotal() -> None:
+    grand = [(0.05, 0.23, "GRAND TOTAL"), (0.60, 0.23, "95.074")]
+    mapped = mapped_words(page((0.05, 0.20, "TOTAL"), (0.60, 0.20, "86.431"), *grand))
+    assert mapped.fields["total"][0] == "95.074"
+    assert mapped.fields["subtotal"][0] == "86.431"
+    assert "subtotal" not in mapped_words(page(*grand)).fields
+
+
 def test_the_nearest_number_mapper_takes_whatever_number_is_nearest() -> None:
     mapped = nearest_number(
         page(
