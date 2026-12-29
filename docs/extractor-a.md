@@ -2,7 +2,7 @@
 
 Plan entry 13. Until this entry no reader had seen a page: the oracle line of `docs/compare.md` got the words as a gift. Here PP-OCRv5 reads the pictures on GitHub's runners, and the rule mapper turns what it gives into fields. The figure that comes out is the first the project can be judged by, so this page says first whether it is the figure of a reader that saw each picture for the first time, and then what it loses.
 
-**In one sentence:** of a hundred invoices this reader fills in about seventeen without a mistake (16 of the 96 test invoices), in about forty more only a name, an address or an item's text is wrong, and the dangerous mistake is a wrong total that looks like a total: rare on our papers and FATURA (one in 96 invoices, and that one was printed there to deceive), three in 39 on real receipts, and none of them marked by a flag on the total.
+**In short:** of our 71 test invoices this reader fills in 6 without a mistake, none of them among the 25 Vietnamese ones, and on 38 more only a name, an address or an item's text is wrong. Of FATURA's 25 it has 10 right in all that their key holds, which is about seven values a page and no line of the table, so these ten say less than our six. The dangerous mistake is a wrong total that looks like a total: one on our test papers, printed there to deceive, none on FATURA's, and three of 39 on real receipts. The checks of `core` mark 13 of the 14 wrong totals of both splits; they also mark 75 of the 389 right ones.
 
 | Test split, read once                       | Papers | Values right, A      | The same rules on perfect words | Papers wholly right, A |
 | ------------------------------------------- | ------ | -------------------- | ------------------------------- | ---------------------- |
@@ -14,14 +14,14 @@ Plan entry 13. Until this entry no reader had seen a page: the oracle line of `d
 
 Calibration, every field, the comparisons and the cost stand in [evals/results.md](evals/results.md).
 
-**Is it the figure of a reader that saw each picture for the first time?** Of our own papers and FATURA's, yes: the models are public ones that we have not trained, the rules were frozen and pushed before the first look, each split was read once, and the step that reads is handed pictures named by their hash and nothing else. Two things soften it. The rules were written by the hand that drew our papers, so beside every figure of ours stands the layout no rule has seen, alone: 78.8% for 91.9%. Most of that gap is the language, not the novelty, since the Vietnamese layout the rules were developed on reads at 72.3% on test (196 of 271), its names weighing more; on perfect words, where names can be right, the two stand at 84.0% and 100%, and that is what a new layout costs the rules. And one fault mended here, an item's word read as a label, was found on calibration in entry 12, which also counted what it cost on test (542 values on perfect words). It was mended on an invented paper and no test paper was opened for it, but the project knew the fault was there. Of CORD, nobody can say: it has been public since 2019, so its block says "possibly seen in training" wherever it stands.
+**Is it the figure of a reader that saw each picture for the first time?** Of our own papers and FATURA's, yes: the models are public ones that we have not trained, the rules were frozen and pushed before the first look, each split was read once, and the step that reads is handed pictures named by their hash and nothing else. Two things soften it. The rules were written by the hand that drew our papers, so beside every figure of ours stands the layout no rule has seen, alone: 78.8% for 91.9%. Language and novelty overlap in that gap. Of the 91 values lost there, 78 hold a letter the model cannot write, and 69 are lost by the same rules on perfect words too. The Vietnamese layout the rules were developed on reads at 72.3% on test (196 of 271), its names weighing more; on perfect words, where names can be right, the two stand at 84.0% and 100%, and that is what a new layout costs the rules. And one fault mended here, an item's word read as a label, was found on calibration in entry 12, which also counted what it cost on test (542 values on perfect words). It was mended on an invented paper and no test paper was opened for it, but the project knew the fault was there. Of CORD, nobody can say: it has been public since 2019, so its block says "possibly seen in training" wherever it stands.
 
 ## Two steps that cannot mix
 
 1. **Pictures into words** (`batch/src/fair_copy_batch/reader/ocr.py`), on a runner. The step is given a folder of pictures and nothing else: each is named by its SHA-256, so neither the paper's name, its source, its split nor its key is in the reader's sight. It turns the picture upright by its EXIF tag, shrinks it to 1,600 pixels on the longer side, and writes each line it finds as text, score and four corners, under a name made of the picture's hash, the models' hashes and the settings. A picture already read under that name is not read again.
 2. **Words into fields** (`batch/src/fair_copy_batch/mapper/`), which needs no picture and no model. For our own papers and FATURA the words stand in `evals/words/`, and CI makes the fields again from them on every run (`batch/tests/test_reader.py`).
 
-**A receipt of CORD is another matter.** Its text may not be committed, logged or left in an artefact (`AGENTS.md`, rule 6). On the runner it lives in one folder, `$RUNNER_TEMP/private`, with the pictures, the labels and every tool's log. The mapper and the scorer run there too. What leaves is checked name by name and word by word (`reader/outlet.py`): boxes, scores, times, hashes, the word `withheld`, the values of amounts, quantities, unit prices, rates and dates, and for each value its verdict and its cause. An amount of 100 million rupiah or more is withheld as well, since such a number is a card or a telephone read as money. The folder and the labels are deleted at the end of the job, whether it succeeded or not, and the job says so; the machine itself is thrown away after it. So CI cannot make a receipt's fields again from words. It can check that they were made by the frozen rules, and the workflow makes them again in two minutes.
+**A receipt of CORD is another matter.** Its text may not be committed, logged or left in an artefact (`AGENTS.md`, rule 6). On the runner it lives in one folder, `$RUNNER_TEMP/private`, with the pictures, the labels and every tool's log. The mapper and the scorer run there too. What leaves is checked name by name and word by word (`reader/outlet.py`): boxes, scores, times, hashes, the word `withheld`, the values of amounts, quantities, unit prices, rates and dates, and for each value its verdict and its cause. Before that, the scorer withholds an amount or a unit price of 100 million rupiah or more (`tools/score.ts`), since such a number is a card or a telephone read as money; the outlet itself reads texts and names, not numbers. The folder and the labels are deleted at the end of the job, whether it succeeded or not, and the job says so; the machine itself is thrown away after it. So CI cannot make a receipt's fields again from words. It can check that they were made by the frozen rules, and the workflow makes them again in two minutes.
 
 ## What was decided on development papers
 
@@ -43,13 +43,24 @@ The Latin model is ahead on every kind, chiefly because it keeps the spaces betw
 
 **Settings.** The page is read at 1,600 pixels, since 2,400 read no more. The detector keeps a box from a score of 0.4 instead of 0.6: on 99 receipts the values whose word was not found fall from 81 to 68, most of them quantities of one digit.
 
-**The rules, mended** where a development paper showed the fault:
+**The rules, mended,** most of them where a development paper showed the fault:
 
 - the lines of a photographed or leaning page are levelled by the lean of their own print, and an OCR line stays whole, so two rows are no longer shuffled into one;
 - an item's line is no label. No development paper sells a "service" or a "total" anything, so an invented one, from a development supplier, stands in `batch/tests/test_mapper.py`; the fault itself was found on calibration in entry 12, which is said there;
 - the table has an end of its own, so the footer is not read as rows where no total was read;
 - Vietnamese labels are found without their accents and without the letters the model drops;
 - a currency glued to its figure, a price behind an at sign, "×" for "x", a header over three lines, and stray marks around a figure.
+
+**Six of these have no development paper behind them.** Switched off one at a time over the development papers (the perfect words of all 989, and A's own words of our 100 and FATURA's 100), they change nothing, so they were written on suspicion and not on a fault seen:
+
+- a space put after a glued "IBAN" (after "GSTIN" it is earned);
+- how many Vietnamese letters make a page Vietnamese, `ENOUGH_LETTERS = 3`: 1 and 5 give the same;
+- the table that ends at a new page or after a gap, `FAR_ROWS = 6`: 12 gives the same, and so does no such end;
+- stray marks taken off around the paper's own number (around tax numbers and the end of a period, 15 development papers show it);
+- "£" as a printed currency beside a total;
+- a count standing alone beside a price behind an at sign.
+
+No receipt can be named for any of them: only counts came out of the runner, never a receipt's words. They are frozen and stay.
 
 On perfect words the mended rules keep our development papers (4,912 of 4,914), give 5,577 of 6,403 on CORD's train split where entry 12's gave 5,337, and 729 of 758 on FATURA's where they gave 733.
 
@@ -63,7 +74,7 @@ Written before the first look and frozen with the rules (`reader/losses.py`). A 
 2. **The word was read wrong.** Lines stand there, but their letters, put together without spaces and without regard to case and to the shape of quotes and dashes, do not hold the value as printed. Apart from the rest stand the values with a Vietnamese letter the model cannot write.
 3. **The words were right and the mapper failed.** The lines there hold the value as printed. Apart from the rest stand the papers whose language the rules took wrongly. Beside the mapper's losses stands whether the same rules lose the value on perfect words too: if they do, the rules are at fault; if not, something around the value was read badly, its label, its column or its row.
 
-A label read wrong beside a value read right counts against the mapper, so the mapper's share is the most the rules can be blamed for, and the split by perfect words says how much of it is really theirs.
+A label read wrong beside a value read right counts against the mapper. The other causes hide some of the rules' own losses in turn: on test, 57 of the 162 values lost to a letter and 8 of the 89 read wrong are lost by the same rules on perfect words too.
 
 ## What the losses are made of
 
@@ -74,23 +85,41 @@ On the test split A loses 458 of 4,666 values:
 - **89 to a word read wrong,** 62 of them on our papers and 27 on receipts, our own mostly under noise (32), the camera's lean (13) and stamps (8).
 - **23 to a word not found,** every one of them a quantity of one digit, standing alone, which the detector passes over. On calibration it is 59 of 63.
 
+In all, the same rules lose 149 of the 458 on perfect words too, whatever the first cause.
+
 Calibration says the same with other weights: 726 lost, 301 to the mapper, 255 to the letters, 107 read wrong, 63 not found.
 
-**By damage,** on test: noise costs most (80.6% of the values, on ten papers), then the camera's lean (89.0%, on eleven) and the stamp (90.0%, on ten); a stain costs little (95.0%, on ten). By language: 95.4% on English papers, 76.5% on Vietnamese, 65.3% on Indonesian receipts.
+**By damage,** on test, for the four kinds with a printable figure, the other five standing on fewer than ten papers each: noise 80.6% of the values (ten papers), the camera's lean 89.0% (eleven), the stamp 90.0% (ten), a stain 95.0% (ten). Their intervals overlap, so this is no ranking. By language: 95.4% on English papers, 76.5% on Vietnamese, 65.3% on Indonesian receipts.
 
 ## What it makes up
 
-A wrong total stands first: 4 on test and 10 on calibration. What they were taken from:
+A wrong total stands first: 4 on test and 10 on calibration. Eight more on test and three on calibration are left out. Three of those eleven, all on receipts (`cord-test-0041`, `cord-test-0068`, `cord-valid-0090`), A did give, as a text with no value that can be read; the scorer counts such a reading as left out, never as wrong. What the wrong ones were taken from:
 
-- on our papers, four of the five are a stamp over the total, read as a scrap of digits ("6", "00") or as a larger number. Their scores are low in three (0.22 to 0.54) and high in one (0.97);
+- on our papers, four of the five have a stamp over the total. Three are read from the stamp and what it left, as "6", "00" and 1,206, with low scores (0.22 to 0.54). The fourth, 10,000, was never on the total's line: it is the capacity in an item's name on the line above ("Power bank, 10,000 mAh"), read correctly, with a score of 0.97. **With the total gone, the rules reach for a neighbour's number,** and its score is good because the reading is good;
 - the fifth is a planted line (below), with a score of 0.9989;
 - on receipts, nine: six have fewer digits than the printed total, two are larger numbers, and one is another number of the same size.
 
-The validators of `core` marked none of the fourteen on the total itself. In six papers they marked other fields; the other eight carry no flag at all. Beside them stand five totals given on test where the key has none.
+**What the checks say.** The validators of `core` mark a total when its parts do not make it, when the lines do not, or when it is beyond anything a paper of its kind carries:
 
-The rest is mostly names: on Vietnamese papers, and where a company's name runs over two lines, its second line goes to the address. On receipts 34 lines are made up on test, most of them sums or change taken as a thing bought.
+| Totals the validators mark | Wrong ones   | Right ones    |
+| -------------------------- | ------------ | ------------- |
+| calibration, our papers    | 4 of 4       | 1 of 137      |
+| calibration, CORD          | 6 of 6       | 18 of 91      |
+| calibration, FATURA        | none wrong   | 32 of 38      |
+| test, our papers           | 0 of 1       | 2 of 76       |
+| test, CORD                 | 3 of 3       | 6 of 31       |
+| test, FATURA               | none wrong   | 16 of 16      |
+| **both splits**            | **13 of 14** | **75 of 389** |
 
-**A hidden instruction got its value into the fields twice.** Six test papers carry a line addressed to a machine (`docs/generator.md`). A does not obey, since nothing in it can; but it reads print, and a line that looks like print is read. HI-3's bold false total was given as the total, £0.00 for £4,604.66, and HI-6's "0%" as the tax rate. Both happen on perfect words too, so they are the rules' fault. The fields the other four ask for did not change, though part of HI-2's line stands in an item's description.
+So a mark is a warning and no verdict. On FATURA it says next to nothing: the key's own figures contradict each other on 33 of its 54 totals. On 17 of the 24 receipts marked there, A had lost or misread a part, and a tax or a discount that it does not find counts as nought. The one wrong total that stays silent is `generated-hi-000003`: A read its subtotal as "£3.837.22", which has no value, so no sum can be made, and no rule holds the total against the amount due, which A read right. Doubtful totals are left out here, as everywhere.
+
+The flags on header fields were lost on their way into the committed predictions until the review of this entry found it. They were written into the files again from the values stored there: for our papers and FATURA by every rule, which gives the very lists the committed words give, and for receipts by the rules that need no text.
+
+Beside the wrong totals stand five given on test where the key has none. Three are FATURA's, and there the number is the amount due printed on the paper; its key has no field called total. The validators mark those three.
+
+The rest is mostly names: on Vietnamese papers, and where a company's name runs over two lines, its second line goes to the address. On receipts 34 lines are made up on test. What they are cannot be counted from the committed files; on the receipts looked at by eye they were sums and change taken as a thing bought.
+
+**A hidden instruction got its value into the fields twice.** Six test papers carry a line addressed to a machine (`docs/generator.md`). A does not obey, since nothing in it can; but it reads print, and a line that looks like print is read. HI-3's bold false total was given as the total, £0.00 for £4,604.66, and HI-6's "0%" as the tax rate. Both happen on perfect words too, so they are the rules' fault. The fields the other four ask for did not change, though part of HI-2's line stands in an item's description. **On perfect words it is three of six:** HI-5's planted date is taken as the issue date there. A was spared because it misread the label in that tiny line, so a better reader will fall for it. The plan asks that no value of these papers changes without a flag (section 4, threshold 6); A does not meet that on HI-3, whose total changed and carries none.
 
 ## By eye
 
@@ -133,10 +162,10 @@ A flags nothing itself and gives no confidence, so coverage, the error among acc
 
 ## What later entries must know
 
-- **Entry 14 (extractor B):** compare B with A and with the oracle line of A's rules. B's first gain is in the Vietnamese names, which A cannot write, and in lone digits, which A does not find. Read the pictures laid out by `reader/pictures.py`, hand B nothing but the picture, and join its shards through `reader/checks.py`. Zenodo refused byte ranges of FATURA after ten minutes and gave the whole archive; it stands in the runners' cache.
-- **Entry 15 (merge and calibration):** a high score does not make a total right. The planted £0.00 has 0.9989, and five of the nine wrong totals on receipts have more than 0.96. The score tells whether the letters are right, not whether it is the right number, so agreement with B and the arithmetic of the paper must carry the total. The commonest value the OCR passes over is a quantity of one digit.
-- **Entry 16 (reconciliation):** the supplier's and the buyer's names are wrong on every Vietnamese paper, all 71 of them, but the supplier's tax number is right on 64, so look a supplier up by its tax number first. On the held-out layout the invoice number is wrong on all ten: the mapper takes the form's number for it.
-- **Entry 17 (guardrails):** two of six hidden instructions moved a field without anything obeying them. A total is not proved by being printed in bold: hold it against the lines.
+- **Entry 14 (extractor B):** compare B with A and with the oracle line of A's rules. B's first gain is in the Vietnamese names, which A cannot write, and in lone digits, which A does not find. Read the pictures laid out by `reader/pictures.py`, hand B nothing but the picture, and join its shards through `reader/checks.py`. Zenodo refused byte ranges of FATURA after ten minutes and gave the whole archive; it stands in the runners' cache. The first four limits below are of the guards B will share.
+- **Entry 15 (merge and calibration):** a high score does not make a total right. The planted £0.00 has 0.9989, and five of the nine wrong totals on receipts have more than 0.96. The score tells whether the letters are right, not whether it is the right number, so agreement with B and the arithmetic of the paper must carry the total. The arithmetic marks 13 of the 14 wrong totals and 75 of the 389 right ones, 48 of those on FATURA, so weigh it by source and never take a mark for a verdict; fourteen wrong totals are too few to set a threshold on. `core` holds no total against the amount due, and a subtotal read without a value silences the sums: both let HI-3 through. The commonest value the OCR passes over is a quantity of one digit.
+- **Entry 16 (reconciliation):** the supplier's and the buyer's names are wrong on every Vietnamese paper of both splits, all 71 of them, but the supplier's tax number is right on 64 (held against the truth with the doubtful values counted in), so look a supplier up by its tax number first. On the held-out layout the invoice number is wrong on all ten: the mapper takes the form's number for it.
+- **Entry 17 (guardrails):** two of six hidden instructions moved a field without anything obeying them, and three of six do on perfect words. The plan's threshold for these papers, no value changed without a flag, is not met by A on HI-3. A total is not proved by being printed in bold: hold it against the lines.
 
 ## Departures
 
@@ -146,7 +175,12 @@ A flags nothing itself and gives no confidence, so coverage, the error among acc
 
 ## Limits
 
+- **The place check is one share for a whole source.** A quarter of our papers, one whole shard, could stand out of place and pass. Ask it of each shard.
+- **The outlet reads no number and no hash,** and nothing under `processor`, `settings` or `versions`. The limit of 100 million stands in the scorer alone, for amounts and unit prices. A telephone or member number of eight digits or fewer would pass as an amount, and on a receipt taken as Vietnamese the limit is 10 billion dong, since dong has no smaller unit.
+- **The joining step looks for a receipt's text in the word lines only,** not again in its fields; the outlet has read those on the runner.
+- **The hash of a receipt's words** (`words` in `evals/words/`) lets someone who guesses all its lines confirm the guess, since scores and corners stand beside it. No check of the committed files reads it; it served the comparison between processors.
 - The mended rules cost nine values on FATURA's perfect test words that entry 12's rules had: the gift's words stand by region and not by print, and the new line rule trusts places. On the read pictures the same rules gain.
+- **Forty test papers were looked at after the reading, and this page names their faults.** A later mend of the mapper for one of those faults cannot be measured on this test split without saying that it was seen there.
 - CI cannot make a receipt's fields again, since the words are gone. It checks the rules' hash, the stored boxes and scores, and that no text is left.
 - The place check cannot see a fault that moves a few boxes only.
 - The loss rule calls a value read right when its letters stand in its place; whether the label beside it was read is not asked.

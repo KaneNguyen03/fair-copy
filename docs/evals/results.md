@@ -6,7 +6,7 @@ No figure of one source speaks for another. Our own papers are drawn by us and d
 
 ## Extractor A: PP-OCRv5 and the rule mapper
 
-Read once on each split on 29 December 2026, with rules, models and settings frozen beforehand ([test-looks.md](test-looks.md)). A gives no confidence yet: coverage, the error among accepted values, the silent errors and the calibration error have no meaning for it, and its results files print nought accepted. Its scores stand as raw features in `evals/features/`, for entry 15.
+Read once on each split on 29 December 2026, with rules, models and settings frozen beforehand ([test-looks.md](test-looks.md)). The project already knew the main fault: entry 12 had counted, on calibration and on test, that an item's word read as a label cost its rules most (542 of the 707 values they lost on test, with the words read perfectly), and this entry mended it before the reading. A gives no confidence yet: coverage, the error among accepted values, the silent errors and the calibration error have no meaning for it, and its results files print nought accepted. Its scores stand as raw features in `evals/features/`, for entry 15.
 
 | Test                                           | Papers | Values right: A      | The same rules on perfect words | The nearest number, on A's words | Papers wholly right: A | The same, perfect words |
 | ---------------------------------------------- | ------ | -------------------- | ------------------------------- | -------------------------------- | ---------------------- | ----------------------- |
@@ -56,7 +56,7 @@ Against the nearest number on A's own words, A is higher in all values by 88.2 p
 | CORD, real receipts, possibly seen in training | 221                 | 128         | 54            | 2 of 768                              | 91 of 98     | 6            | 1               |
 | FATURA, made-up invoices on copied layouts     | not labelled        | —           | —             | 10 of 341                             | 38 of 38     | 0            | 0               |
 
-A total is counted here only where the key is sure of it. Beside the four wrong totals of the test split stand five totals given on papers whose key has none, two of CORD and three of FATURA.
+A total is counted here only where the key is sure of it. Beside the four wrong totals of the test split stand five totals given on papers whose key has none, two of CORD and three of FATURA; those three are the amount due printed on the paper. Among the totals left out are two receipts on test and one on calibration where A gave a text that has no readable value.
 
 ### What the losses are made of
 

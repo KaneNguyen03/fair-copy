@@ -42,7 +42,7 @@ Python draws each paper and writes its truth as printed; the Node step fills eac
 
 ## What is measured
 
-**Extractor A on the test set,** read once, with rules, models and settings frozen beforehand ([results.md](docs/evals/results.md)):
+**Extractor A on the test set,** read once, with rules, models and settings frozen beforehand ([results.md](docs/evals/results.md)). The project already knew the main fault: entry 12 had counted, on calibration and on test, that an item's word read as a label cost its rules most (542 of the 707 values they lost on test, with the words read perfectly), and this entry mended it before the reading.
 
 | Source                                               | Papers | Values read right    | Papers wholly right  |
 | ---------------------------------------------------- | ------ | -------------------- | -------------------- |
@@ -51,7 +51,7 @@ Python draws each paper and writes its truth as printed; the Node step fills eac
 | CORD, real receipts, possibly seen in training       | 42     | 65.3% (54.3 to 75.3) | 33.3% (19.1 to 47.6) |
 | FATURA, synthetic, layouts copied from real invoices | 25     | 91.9% (87.6 to 95.7) | 40.0% (20.0 to 60.0) |
 
-Four of its 135 totals are wrong, and it gives five where the paper has none. No Vietnamese name can be right, since the model cannot write the letters. With the words read perfectly, the same rules get 96.5% of all test values right (95.0 to 97.8) and 55.3% of the papers wholly right (48.0 to 63.3); what is missing there is lost by our rules, and this is not a ceiling. On thirty labels written by another hand the rules read 17.
+A paper of ours holds 50 values on average, a receipt or a FATURA page seven, so one wrong name spoils it: with names, addresses and item texts left aside, 54 of the 83 are whole. Of the 135 totals the key holds, 123 are right, 4 wrong and 8 left out; on five more papers, where the key has none, A gives a total, and on three of them it is the amount due printed there. No Vietnamese name can be right, since the model cannot write the letters. With the words read perfectly, the same rules get 96.5% of all test values right (95.0 to 97.8) and 55.3% of the papers wholly right (48.0 to 63.3); what is missing there is lost by our rules, and this is not a ceiling. On thirty labels written by another hand the rules read 17.
 
 **The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 
