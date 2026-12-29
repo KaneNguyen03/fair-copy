@@ -349,3 +349,20 @@ def test_no_two_papers_meet_a_rule_between_them() -> None:
                 assert a["number"] != b["number"], (one["id"], other["id"])
                 assert not (a["total"] == b["total"] and days <= 8)
                 assert a["poNumber"] is None or a["poNumber"] != b["poNumber"]
+
+
+def test_the_answer_keys_hold_every_unsealed_document_and_no_sealed_one() -> None:
+    kept = {str(item["id"]) for item in sealed.unsealed(ITEMS)}
+    for split in ("test", "calibration"):
+        for source in ("generated", "cord", "fatura"):
+            key = json.loads(
+                (ROOT / "evals" / "keys" / f"{source}-{split}.json").read_text()
+            )
+            wanted = sorted(
+                str(item["id"])
+                for item in ITEMS
+                if item["split"] == split
+                and item["source"] == source
+                and str(item["id"]) in kept
+            )
+            assert [document["id"] for document in key["documents"]] == wanted

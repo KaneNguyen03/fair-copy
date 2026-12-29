@@ -1,0 +1,3071 @@
+{
+ "source": "fatura",
+ "split": "test",
+ "attribution": "FATURA by Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini (Digital Research Center of Sfax), CC BY 4.0, https://doi.org/10.5281/zenodo.10371464. Annotations converted to Fair Copy's schema.",
+ "documents": [
+  {
+   "id": "fatura-02-000",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "33123456789102Z1",
+   "buyer": "suzanne sandoval",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-02-000",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Barnes, Garcia and Martin",
+      "value": "barnes, garcia and martin",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "33123456789102Z1",
+      "value": {
+       "country": null,
+       "id": "33123456789102Z1"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "13868 Michael Wall North Cindytown, CT 45483 US",
+      "value": "13868 michael wall north cindytown, ct 45483 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Suzanne Sandoval",
+      "value": "suzanne sandoval",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV17967327",
+      "value": "INV17967327",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "23-Feb-2014",
+      "value": "2014-02-23",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "645.92 $",
+      "value": {
+       "minor": 64592,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "45.21",
+      "value": {
+       "minor": 4521,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "653.95 $",
+      "value": {
+       "minor": 65395,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-02-147",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "33123456789102Z1",
+   "buyer": "lisa taylor",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-02-147",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Barnes, Garcia and Martin",
+      "value": "barnes, garcia and martin",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "33123456789102Z1",
+      "value": {
+       "country": null,
+       "id": "33123456789102Z1"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "13868 Michael Wall North Cindytown, CT 45483 US",
+      "value": "13868 michael wall north cindytown, ct 45483 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Lisa Taylor",
+      "value": "lisa taylor",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "2Y2M4d-720",
+      "value": "2Y2M4D720",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "17-Apr-1995",
+      "value": "1995-04-17",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "249.75 USD",
+      "value": {
+       "minor": 24975,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "17.48",
+      "value": {
+       "minor": 1748,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "251.14 USD",
+      "value": {
+       "minor": 25114,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-02-158",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "33123456789102Z1",
+   "buyer": "diane myers",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-02-158",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Barnes, Garcia and Martin",
+      "value": "barnes, garcia and martin",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "33123456789102Z1",
+      "value": {
+       "country": null,
+       "id": "33123456789102Z1"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "13868 Michael Wall North Cindytown, CT 45483 US",
+      "value": "13868 michael wall north cindytown, ct 45483 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Diane Myers",
+      "value": "diane myers",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "3Y7M2d-885",
+      "value": "3Y7M2D885",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "09-Feb-2015",
+      "value": "2015-02-09",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "595.40 $",
+      "value": {
+       "minor": 59540,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "41.68",
+      "value": {
+       "minor": 4168,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "603.95 $",
+      "value": {
+       "minor": 60395,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-04-107",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "huff-bryan",
+   "buyer": "seth gardner",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-04-107",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Huff-Bryan",
+      "value": "huff-bryan",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "2180 Michael Ridges Apt. 385 Port Lindsey, MP 98258 US",
+      "value": "2180 michael ridges apt. 385 port lindsey, mp 98258 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Seth Gardner",
+      "value": "seth gardner",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "absent"
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "14-Oct-2012",
+      "value": "2012-10-14",
+      "at": []
+     },
+     "dueDate": {
+      "status": "read",
+      "text": "19-Jan-2009",
+      "value": "2009-01-19",
+      "at": []
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "1104.43 EUR",
+      "value": {
+       "minor": 110443,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "read",
+      "text": "(-) 11.49",
+      "value": {
+       "minor": 1149,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "1114.00 EUR",
+      "value": {
+       "minor": 111400,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-04-195",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "huff-bryan",
+   "buyer": "patrick wallace",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-04-195",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Huff-Bryan",
+      "value": "huff-bryan",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "2180 Michael Ridges Apt. 385 Port Lindsey, MP 98258 US",
+      "value": "2180 michael ridges apt. 385 port lindsey, mp 98258 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Patrick Wallace",
+      "value": "patrick wallace",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "absent"
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "28-Nov-2013",
+      "value": "2013-11-28",
+      "at": []
+     },
+     "dueDate": {
+      "status": "read",
+      "text": "21-Mar-2014",
+      "value": "2014-03-21",
+      "at": []
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "552.94 $",
+      "value": {
+       "minor": 55294,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "read",
+      "text": "(-) 20.24",
+      "value": {
+       "minor": 2024,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "572.52 $",
+      "value": {
+       "minor": 57252,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-05-034",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "bailey group",
+   "buyer": "scott bowman",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-05-034",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Bailey Group",
+      "value": "bailey group",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "233 Foster Gardens Johnburgh, ID 41900 US",
+      "value": "233 foster gardens johnburgh, id 41900 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Scott Bowman",
+      "value": "scott bowman",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV99045409",
+      "value": "INV99045409",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "24-Oct-1994",
+      "value": "1994-10-24",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "55",
+      "value": "55",
+      "at": []
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "99.39 EUR",
+      "value": {
+       "minor": 9939,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "3.06 EUR",
+      "value": {
+       "minor": 306,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "101.36 EUR",
+      "value": {
+       "minor": 10136,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-05-124",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "bailey group",
+   "buyer": "regina williams",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-05-124",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Bailey Group",
+      "value": "bailey group",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "233 Foster Gardens Johnburgh, ID 41900 US",
+      "value": "233 foster gardens johnburgh, id 41900 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Regina Williams",
+      "value": "regina williams",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/45-91/920",
+      "value": "INV4591920",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "17-Feb-2001",
+      "value": "2001-02-17",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "71",
+      "value": "71",
+      "at": []
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "565.14 $",
+      "value": {
+       "minor": 56514,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "28.06 $",
+      "value": {
+       "minor": 2806,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "568.28 $",
+      "value": {
+       "minor": 56828,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-05-158",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "bailey group",
+   "buyer": "alan armstrong",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-05-158",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Bailey Group",
+      "value": "bailey group",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "233 Foster Gardens Johnburgh, ID 41900 US",
+      "value": "233 foster gardens johnburgh, id 41900 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Alan Armstrong",
+      "value": "alan armstrong",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/82-02/498",
+      "value": "INV8202498",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "05-May-2015",
+      "value": "2015-05-05",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "45",
+      "value": "45",
+      "at": []
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "702.56 USD",
+      "value": {
+       "minor": 70256,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "36.47 USD",
+      "value": {
+       "minor": 3647,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "724.28 USD",
+      "value": {
+       "minor": 72428,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-06-119",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "phillips, thomas and malone",
+   "buyer": "samuel ward",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-06-119",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Phillips, Thomas and Malone",
+      "value": "phillips, thomas and malone",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Samuel Ward",
+      "value": "samuel ward",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/73-16/106",
+      "value": "INV7316106",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "23-Oct-2009",
+      "value": "2009-10-23",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "07",
+      "value": "07",
+      "at": []
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "1068.50 EUR",
+      "value": {
+       "minor": 106850,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "42.99 EUR",
+      "value": {
+       "minor": 4299,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "1075.91 EUR",
+      "value": {
+       "minor": 107591,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-06-135",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "phillips, thomas and malone",
+   "buyer": "amy cruz",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-06-135",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Phillips, Thomas and Malone",
+      "value": "phillips, thomas and malone",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Amy Cruz",
+      "value": "amy cruz",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "3976-217",
+      "value": "3976217",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "30-Apr-2007",
+      "value": "2007-04-30",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "02",
+      "value": "02",
+      "at": []
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "930.45 USD",
+      "value": {
+       "minor": 93045,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "64.38 USD",
+      "value": {
+       "minor": 6438,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "977.71 USD",
+      "value": {
+       "minor": 97771,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-06-179",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "phillips, thomas and malone",
+   "buyer": "jasmine hayes",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-06-179",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Phillips, Thomas and Malone",
+      "value": "phillips, thomas and malone",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Jasmine Hayes",
+      "value": "jasmine hayes",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "8371-395",
+      "value": "8371395",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "16-Dec-2022",
+      "value": "2022-12-16",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "19",
+      "value": "19",
+      "at": []
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "195.36 EUR",
+      "value": {
+       "minor": 19536,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "12.04 EUR",
+      "value": {
+       "minor": 1204,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "203.57 EUR",
+      "value": {
+       "minor": 20357,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-09-097",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "09AABCS142961ZS",
+   "buyer": "elizabeth lewis",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-09-097",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Navarro, Ford and Bryan",
+      "value": "navarro, ford and bryan",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "09AABCS142961ZS",
+      "value": {
+       "country": null,
+       "id": "09AABCS142961ZS"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Elizabeth Lewis",
+      "value": "elizabeth lewis",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "7Y1M1d-933",
+      "value": "7Y1M1D933",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "18-Mar-2012",
+      "value": "2012-03-18",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "612.85 $",
+      "value": {
+       "minor": 61285,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-09-137",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "09AABCS142961ZS",
+   "buyer": "judith chase",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-09-137",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Navarro, Ford and Bryan",
+      "value": "navarro, ford and bryan",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "09AABCS142961ZS",
+      "value": {
+       "country": null,
+       "id": "09AABCS142961ZS"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Judith Chase",
+      "value": "judith chase",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/70-86/197",
+      "value": "INV7086197",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "17-May-2017",
+      "value": "2017-05-17",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "622.89 USD",
+      "value": {
+       "minor": 62289,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-09-145",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "09AABCS142961ZS",
+   "buyer": "tracey mccoy",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-09-145",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Navarro, Ford and Bryan",
+      "value": "navarro, ford and bryan",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "09AABCS142961ZS",
+      "value": {
+       "country": null,
+       "id": "09AABCS142961ZS"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Tracey Mccoy",
+      "value": "tracey mccoy",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "3499-396",
+      "value": "3499396",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "26-Jun-2017",
+      "value": "2017-06-26",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "974.74 USD",
+      "value": {
+       "minor": 97474,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-19-019",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "GSTIN4321AAD22",
+   "buyer": "nathan reed",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-19-019",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": null,
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Yoder LLC",
+      "value": "yoder llc",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "GSTIN4321AAD22",
+      "value": {
+       "country": null,
+       "id": "GSTIN4321AAD22"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "010 Jeffrey Glens Port Toddport, DC 16594 US",
+      "value": "010 jeffrey glens port toddport, dc 16594 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Nathan Reed",
+      "value": "nathan reed",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/74-41/221",
+      "value": "INV7441221",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "18-Jul-1994",
+      "value": "1994-07-18",
+      "at": []
+     },
+     "dueDate": {
+      "status": "read",
+      "text": "28-Oct-2021",
+      "value": "2021-10-28",
+      "at": []
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-19-042",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "GSTIN4321AAD22",
+   "buyer": "john johnson",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-19-042",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": null,
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Yoder LLC",
+      "value": "yoder llc",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "GSTIN4321AAD22",
+      "value": {
+       "country": null,
+       "id": "GSTIN4321AAD22"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "010 Jeffrey Glens Port Toddport, DC 16594 US",
+      "value": "010 jeffrey glens port toddport, dc 16594 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "John Johnson",
+      "value": "john johnson",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV90976385",
+      "value": "INV90976385",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "19-Sep-2020",
+      "value": "2020-09-19",
+      "at": []
+     },
+     "dueDate": {
+      "status": "read",
+      "text": "26-Jun-2010",
+      "value": "2010-06-26",
+      "at": []
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-27-078",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "T2ABCDEI24322E4",
+   "buyer": "edward johnson",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-27-078",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": null,
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "T2ABCDEI24322E4",
+      "value": {
+       "country": null,
+       "id": "T2ABCDEI24322E4"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Edward Johnson",
+      "value": "edward johnson",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV02484682",
+      "value": "INV02484682",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "20-Dec-2022",
+      "value": "2022-12-20",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-27-090",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "T2ABCDEI24322E4",
+   "buyer": "melanie gray",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-27-090",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": null,
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "T2ABCDEI24322E4",
+      "value": {
+       "country": null,
+       "id": "T2ABCDEI24322E4"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Melanie Gray",
+      "value": "melanie gray",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV70790085",
+      "value": "INV70790085",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "18-Oct-1999",
+      "value": "1999-10-18",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-27-110",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "T2ABCDEI24322E4",
+   "buyer": "jordan smith",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-27-110",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": null,
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "T2ABCDEI24322E4",
+      "value": {
+       "country": null,
+       "id": "T2ABCDEI24322E4"
+      },
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Jordan Smith",
+      "value": "jordan smith",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "2Y5M6d-211",
+      "value": "2Y5M6D211",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "19-Jun-2005",
+      "value": "2005-06-19",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "absent"
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-30-150",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "fatura-30-150",
+   "buyer": "fatura-30-150",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-30-150",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "absent"
+     },
+     "buyerName": {
+      "status": "absent"
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/84-75/113",
+      "value": "INV8475113",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "26-Sep-2019",
+      "value": "2019-09-26",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "746.63 EUR",
+      "value": {
+       "minor": 74663,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-36-000",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "fatura-36-000",
+   "buyer": "michael green",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-36-000",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "24AADCP1453)/AZZ",
+      "value": null,
+      "issue": "invalid",
+      "reason": "is not a tax number",
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "047 Jackson Meadows Apt. 391 Pearsonmouth, OH 83042 US",
+      "value": "047 jackson meadows apt. 391 pearsonmouth, oh 83042 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Michael Green",
+      "value": "michael green",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV37478055",
+      "value": "INV37478055",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "02-Aug-2021",
+      "value": "2021-08-02",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "1113.41 USD",
+      "value": {
+       "minor": 111341,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "read",
+      "text": "1141.74 USD",
+      "value": {
+       "minor": 114174,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-36-091",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "fatura-36-091",
+   "buyer": "omar washington",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-36-091",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "24AADCP1453)/AZZ",
+      "value": null,
+      "issue": "invalid",
+      "reason": "is not a tax number",
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "047 Jackson Meadows Apt. 391 Pearsonmouth, OH 83042 US",
+      "value": "047 jackson meadows apt. 391 pearsonmouth, oh 83042 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Omar Washington",
+      "value": "omar washington",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/98-11/133",
+      "value": "INV9811133",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "31-Jul-1994",
+      "value": "1994-07-31",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "465.87 USD",
+      "value": {
+       "minor": 46587,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "read",
+      "text": "477.12 USD",
+      "value": {
+       "minor": 47712,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-36-113",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "fatura-36-113",
+   "buyer": "taylor bridges",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-36-113",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "absent"
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "24AADCP1453)/AZZ",
+      "value": null,
+      "issue": "invalid",
+      "reason": "is not a tax number",
+      "at": []
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "047 Jackson Meadows Apt. 391 Pearsonmouth, OH 83042 US",
+      "value": "047 jackson meadows apt. 391 pearsonmouth, oh 83042 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Taylor Bridges",
+      "value": "taylor bridges",
+      "at": []
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV/55-74/858",
+      "value": "INV5574858",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "06-Nov-2012",
+      "value": "2012-11-06",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "271.40 EUR",
+      "value": {
+       "minor": 27140,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "absent"
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "absent"
+     },
+     "amountDue": {
+      "status": "read",
+      "text": "283.01 EUR",
+      "value": {
+       "minor": 28301,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-44-052",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "knight, huffman and moore",
+   "buyer": "fatura-44-052",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-44-052",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "EUR",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Knight, Huffman and Moore",
+      "value": "knight, huffman and moore",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "087 Michael Lodge Kristiborough, IN 63843 US",
+      "value": "087 michael lodge kristiborough, in 63843 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "absent"
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "6Y1M4d-801",
+      "value": "6Y1M4D801",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "15-Aug-2007",
+      "value": "2007-08-15",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "206.98 EUR",
+      "value": {
+       "minor": 20698,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "7.07 EUR",
+      "value": {
+       "minor": 707,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "206.00 EUR",
+      "value": {
+       "minor": 20600,
+       "currency": "EUR"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  },
+  {
+   "id": "fatura-44-135",
+   "source": "fatura",
+   "split": "test",
+   "language": "en",
+   "damage": null,
+   "supplier": "knight, huffman and moore",
+   "buyer": "fatura-44-135",
+   "fit": true,
+   "truth": {
+    "schemaVersion": 1,
+    "id": "fatura-44-135",
+    "source": "fatura",
+    "kind": "invoice",
+    "locale": null,
+    "country": null,
+    "currency": "USD",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Knight, Huffman and Moore",
+      "value": "knight, huffman and moore",
+      "at": []
+     },
+     "supplierTaxId": {
+      "status": "absent"
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "087 Michael Lodge Kristiborough, IN 63843 US",
+      "value": "087 michael lodge kristiborough, in 63843 us",
+      "at": []
+     },
+     "buyerName": {
+      "status": "absent"
+     },
+     "buyerTaxId": {
+      "status": "absent"
+     },
+     "buyerAddress": {
+      "status": "not-looked-for"
+     },
+     "series": {
+      "status": "not-looked-for"
+     },
+     "number": {
+      "status": "read",
+      "text": "8779-987",
+      "value": "8779987",
+      "at": []
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "21-Aug-2001",
+      "value": "2001-08-21",
+      "at": []
+     },
+     "dueDate": {
+      "status": "absent"
+     },
+     "poNumber": {
+      "status": "absent"
+     },
+     "periodStart": {
+      "status": "not-looked-for"
+     },
+     "periodEnd": {
+      "status": "not-looked-for"
+     },
+     "currency": {
+      "status": "not-looked-for"
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "449.78 USD",
+      "value": {
+       "minor": 44978,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "discount": {
+      "status": "absent"
+     },
+     "taxRate": {
+      "status": "not-looked-for"
+     },
+     "tax": {
+      "status": "read",
+      "text": "28.18 USD",
+      "value": {
+       "minor": 2818,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "serviceCharge": {
+      "status": "not-looked-for"
+     },
+     "rounding": {
+      "status": "not-looked-for"
+     },
+     "total": {
+      "status": "read",
+      "text": "469.95 USD",
+      "value": {
+       "minor": 46995,
+       "currency": "USD"
+      },
+      "at": []
+     },
+     "amountDue": {
+      "status": "absent"
+     },
+     "bankAccount": {
+      "status": "not-looked-for"
+     }
+    },
+    "lineItems": {
+     "status": "not-looked-for"
+    }
+   }
+  }
+ ]
+}

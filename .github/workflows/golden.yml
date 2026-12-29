@@ -2,6 +2,8 @@ name: golden
 
 on:
   workflow_dispatch:
+  push:
+    branches: [KaneNguyen03/fc-11-metrics]
 
 permissions:
   contents: read
@@ -38,8 +40,8 @@ jobs:
       - run: uv run python -m fair_copy_batch.public import cord
       - run: uv run python -m fair_copy_batch.public import fatura
       - run: npm run golden
-      - run: sha256sum docs/golden/*.json db/*.sql
-      - run: git diff --stat --exit-code -- docs/golden db
+      - run: sha256sum docs/golden/*.json db/*.sql evals/keys/*.json
+      - run: git diff --stat --exit-code -- docs/golden db evals/keys
 
   readability:
     strategy:

@@ -14,7 +14,9 @@
     "site/build.test.ts",
     "tools/*.ts",
     "core/src/*.ts",
-    "core/src/*.json"
+    "core/src/*.json",
+    "evals/src/*.ts",
+    "evals/fixtures/*.json"
   ],
-  "exclude": ["core/src/*.test.ts"]
+  "exclude": ["core/src/*.test.ts", "evals/src/*.test.ts"]
 }

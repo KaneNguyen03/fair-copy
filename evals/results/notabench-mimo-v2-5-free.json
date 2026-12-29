@@ -1,0 +1,1432 @@
+{
+ "reader": "NotaBench mimo-v2.5:free",
+ "threshold": 0.5,
+ "splits": {
+  "calibration": {
+   "documents": 100,
+   "withoutReading": 10,
+   "blocks": {
+    "all": {
+     "documents": 100,
+     "fields": {
+      "subtotal": {
+       "right": 0,
+       "of": 67,
+       "documents": 67,
+       "parties": null,
+       "printed": true,
+       "share": 0,
+       "interval": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 67,
+       "refused": 9,
+       "doubtful": 0
+      },
+      "discount": {
+       "right": 3,
+       "of": 5,
+       "documents": 5,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 2,
+       "refused": 2,
+       "doubtful": 0
+      },
+      "tax": {
+       "right": 39,
+       "of": 47,
+       "documents": 47,
+       "parties": null,
+       "printed": true,
+       "share": 0.8298,
+       "interval": {
+        "lower": 0.7234,
+        "upper": 0.9362,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.6986,
+        "upper": 0.9111,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 8,
+       "refused": 6,
+       "doubtful": 0
+      },
+      "serviceCharge": {
+       "right": 10,
+       "of": 13,
+       "documents": 13,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 3,
+       "doubtful": 0
+      },
+      "rounding": {
+       "right": 0,
+       "of": 0,
+       "documents": 0,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "total": {
+       "right": 88,
+       "of": 98,
+       "documents": 98,
+       "parties": null,
+       "printed": true,
+       "share": 0.898,
+       "interval": {
+        "lower": 0.8367,
+        "upper": 0.9592,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8223,
+        "upper": 0.9436,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 10,
+       "refused": 10,
+       "doubtful": 0
+      },
+      "lineItems.quantity": {
+       "right": 182,
+       "of": 210,
+       "documents": 94,
+       "parties": null,
+       "printed": true,
+       "share": 0.8667,
+       "interval": {
+        "lower": 0.7545,
+        "upper": 0.9558,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.814,
+        "upper": 0.9061,
+        "by": "wilson"
+       },
+       "exact": 152,
+       "wrong": 1,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      },
+      "lineItems.unitPrice": {
+       "right": 50,
+       "of": 50,
+       "documents": 31,
+       "parties": null,
+       "printed": true,
+       "share": 1,
+       "interval": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.discount": {
+       "right": 0,
+       "of": 3,
+       "documents": 3,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.amount": {
+       "right": 193,
+       "of": 220,
+       "documents": 99,
+       "parties": null,
+       "printed": true,
+       "share": 0.8773,
+       "interval": {
+        "lower": 0.7686,
+        "upper": 0.9596,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8273,
+        "upper": 0.9143,
+        "by": "wilson"
+       },
+       "exact": 8,
+       "wrong": 0,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      }
+     },
+     "values": {
+      "right": 565,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.7924,
+      "interval": {
+       "lower": 0.7069,
+       "upper": 0.8629,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.7611,
+       "upper": 0.8206,
+       "by": "wilson"
+      }
+     },
+     "exact": {
+      "right": 170,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.2384,
+      "interval": {
+       "lower": 0.1965,
+       "upper": 0.2763,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2086,
+       "upper": 0.2711,
+       "by": "wilson"
+      }
+     },
+     "invented": {
+      "invented": 162,
+      "of": 768
+     },
+     "whole": {
+      "right": 30,
+      "of": 100,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.3,
+      "interval": {
+       "lower": 0.21,
+       "upper": 0.39,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2189,
+       "upper": 0.3958,
+       "by": "wilson"
+      }
+     },
+     "accepted": {
+      "documents": 0,
+      "of": 100
+     },
+     "documentSilent": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "coverage": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "errorAtThreshold": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "fieldSilent": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "rows": {
+      "truth": 221,
+      "predicted": 217,
+      "right": 190,
+      "invented": 23,
+      "precision": 0.8756,
+      "recall": 0.8597,
+      "f1": 0.8676
+     },
+     "cells": {
+      "right": 425,
+      "of": 483,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.8799,
+      "interval": {
+       "lower": 0.7826,
+       "upper": 0.9607,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.8479,
+       "upper": 0.9059,
+       "by": "wilson"
+      }
+     },
+     "calibration": {
+      "values": 0,
+      "withoutConfidence": 566,
+      "ece": null,
+      "bins": []
+     },
+     "doubtful": 0
+    },
+    "language id": {
+     "documents": 100,
+     "fields": {
+      "subtotal": {
+       "right": 0,
+       "of": 67,
+       "documents": 67,
+       "parties": null,
+       "printed": true,
+       "share": 0,
+       "interval": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 67,
+       "refused": 9,
+       "doubtful": 0
+      },
+      "discount": {
+       "right": 3,
+       "of": 5,
+       "documents": 5,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 2,
+       "refused": 2,
+       "doubtful": 0
+      },
+      "tax": {
+       "right": 39,
+       "of": 47,
+       "documents": 47,
+       "parties": null,
+       "printed": true,
+       "share": 0.8298,
+       "interval": {
+        "lower": 0.7234,
+        "upper": 0.9149,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.6986,
+        "upper": 0.9111,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 8,
+       "refused": 6,
+       "doubtful": 0
+      },
+      "serviceCharge": {
+       "right": 10,
+       "of": 13,
+       "documents": 13,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 3,
+       "doubtful": 0
+      },
+      "rounding": {
+       "right": 0,
+       "of": 0,
+       "documents": 0,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "total": {
+       "right": 88,
+       "of": 98,
+       "documents": 98,
+       "parties": null,
+       "printed": true,
+       "share": 0.898,
+       "interval": {
+        "lower": 0.8265,
+        "upper": 0.949,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8223,
+        "upper": 0.9436,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 10,
+       "refused": 10,
+       "doubtful": 0
+      },
+      "lineItems.quantity": {
+       "right": 182,
+       "of": 210,
+       "documents": 94,
+       "parties": null,
+       "printed": true,
+       "share": 0.8667,
+       "interval": {
+        "lower": 0.7488,
+        "upper": 0.9596,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.814,
+        "upper": 0.9061,
+        "by": "wilson"
+       },
+       "exact": 152,
+       "wrong": 1,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      },
+      "lineItems.unitPrice": {
+       "right": 50,
+       "of": 50,
+       "documents": 31,
+       "parties": null,
+       "printed": true,
+       "share": 1,
+       "interval": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.discount": {
+       "right": 0,
+       "of": 3,
+       "documents": 3,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.amount": {
+       "right": 193,
+       "of": 220,
+       "documents": 99,
+       "parties": null,
+       "printed": true,
+       "share": 0.8773,
+       "interval": {
+        "lower": 0.7753,
+        "upper": 0.9668,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8273,
+        "upper": 0.9143,
+        "by": "wilson"
+       },
+       "exact": 8,
+       "wrong": 0,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      }
+     },
+     "values": {
+      "right": 565,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.7924,
+      "interval": {
+       "lower": 0.705,
+       "upper": 0.8652,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.7611,
+       "upper": 0.8206,
+       "by": "wilson"
+      }
+     },
+     "exact": {
+      "right": 170,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.2384,
+      "interval": {
+       "lower": 0.1972,
+       "upper": 0.2793,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2086,
+       "upper": 0.2711,
+       "by": "wilson"
+      }
+     },
+     "invented": {
+      "invented": 162,
+      "of": 768
+     },
+     "whole": {
+      "right": 30,
+      "of": 100,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.3,
+      "interval": {
+       "lower": 0.22,
+       "upper": 0.39,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2189,
+       "upper": 0.3958,
+       "by": "wilson"
+      }
+     },
+     "accepted": {
+      "documents": 0,
+      "of": 100
+     },
+     "documentSilent": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "coverage": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "errorAtThreshold": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "fieldSilent": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "rows": {
+      "truth": 221,
+      "predicted": 217,
+      "right": 190,
+      "invented": 23,
+      "precision": 0.8756,
+      "recall": 0.8597,
+      "f1": 0.8676
+     },
+     "cells": {
+      "right": 425,
+      "of": 483,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.8799,
+      "interval": {
+       "lower": 0.7807,
+       "upper": 0.961,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.8479,
+       "upper": 0.9059,
+       "by": "wilson"
+      }
+     },
+     "calibration": {
+      "values": 0,
+      "withoutConfidence": 566,
+      "ece": null,
+      "bins": []
+     },
+     "doubtful": 0
+    },
+    "level none": {
+     "documents": 100,
+     "fields": {
+      "subtotal": {
+       "right": 0,
+       "of": 67,
+       "documents": 67,
+       "parties": null,
+       "printed": true,
+       "share": 0,
+       "interval": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 67,
+       "refused": 9,
+       "doubtful": 0
+      },
+      "discount": {
+       "right": 3,
+       "of": 5,
+       "documents": 5,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 2,
+       "refused": 2,
+       "doubtful": 0
+      },
+      "tax": {
+       "right": 39,
+       "of": 47,
+       "documents": 47,
+       "parties": null,
+       "printed": true,
+       "share": 0.8298,
+       "interval": {
+        "lower": 0.7234,
+        "upper": 0.9362,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.6986,
+        "upper": 0.9111,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 8,
+       "refused": 6,
+       "doubtful": 0
+      },
+      "serviceCharge": {
+       "right": 10,
+       "of": 13,
+       "documents": 13,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 3,
+       "doubtful": 0
+      },
+      "rounding": {
+       "right": 0,
+       "of": 0,
+       "documents": 0,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "total": {
+       "right": 88,
+       "of": 98,
+       "documents": 98,
+       "parties": null,
+       "printed": true,
+       "share": 0.898,
+       "interval": {
+        "lower": 0.8367,
+        "upper": 0.9592,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8223,
+        "upper": 0.9436,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 10,
+       "refused": 10,
+       "doubtful": 0
+      },
+      "lineItems.quantity": {
+       "right": 182,
+       "of": 210,
+       "documents": 94,
+       "parties": null,
+       "printed": true,
+       "share": 0.8667,
+       "interval": {
+        "lower": 0.7545,
+        "upper": 0.952,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.814,
+        "upper": 0.9061,
+        "by": "wilson"
+       },
+       "exact": 152,
+       "wrong": 1,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      },
+      "lineItems.unitPrice": {
+       "right": 50,
+       "of": 50,
+       "documents": 31,
+       "parties": null,
+       "printed": true,
+       "share": 1,
+       "interval": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.discount": {
+       "right": 0,
+       "of": 3,
+       "documents": 3,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.amount": {
+       "right": 193,
+       "of": 220,
+       "documents": 99,
+       "parties": null,
+       "printed": true,
+       "share": 0.8773,
+       "interval": {
+        "lower": 0.7605,
+        "upper": 0.9641,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8273,
+        "upper": 0.9143,
+        "by": "wilson"
+       },
+       "exact": 8,
+       "wrong": 0,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      }
+     },
+     "values": {
+      "right": 565,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.7924,
+      "interval": {
+       "lower": 0.7028,
+       "upper": 0.8603,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.7611,
+       "upper": 0.8206,
+       "by": "wilson"
+      }
+     },
+     "exact": {
+      "right": 170,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.2384,
+      "interval": {
+       "lower": 0.198,
+       "upper": 0.2783,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2086,
+       "upper": 0.2711,
+       "by": "wilson"
+      }
+     },
+     "invented": {
+      "invented": 162,
+      "of": 768
+     },
+     "whole": {
+      "right": 30,
+      "of": 100,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.3,
+      "interval": {
+       "lower": 0.21,
+       "upper": 0.4,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2189,
+       "upper": 0.3958,
+       "by": "wilson"
+      }
+     },
+     "accepted": {
+      "documents": 0,
+      "of": 100
+     },
+     "documentSilent": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "coverage": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "errorAtThreshold": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "fieldSilent": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "rows": {
+      "truth": 221,
+      "predicted": 217,
+      "right": 190,
+      "invented": 23,
+      "precision": 0.8756,
+      "recall": 0.8597,
+      "f1": 0.8676
+     },
+     "cells": {
+      "right": 425,
+      "of": 483,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.8799,
+      "interval": {
+       "lower": 0.7741,
+       "upper": 0.9551,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.8479,
+       "upper": 0.9059,
+       "by": "wilson"
+      }
+     },
+     "calibration": {
+      "values": 0,
+      "withoutConfidence": 566,
+      "ece": null,
+      "bins": []
+     },
+     "doubtful": 0
+    },
+    "source cord": {
+     "documents": 100,
+     "fields": {
+      "subtotal": {
+       "right": 0,
+       "of": 67,
+       "documents": 67,
+       "parties": null,
+       "printed": true,
+       "share": 0,
+       "interval": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0,
+        "upper": 0.0542,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 67,
+       "refused": 9,
+       "doubtful": 0
+      },
+      "discount": {
+       "right": 3,
+       "of": 5,
+       "documents": 5,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 2,
+       "refused": 2,
+       "doubtful": 0
+      },
+      "tax": {
+       "right": 39,
+       "of": 47,
+       "documents": 47,
+       "parties": null,
+       "printed": true,
+       "share": 0.8298,
+       "interval": {
+        "lower": 0.7234,
+        "upper": 0.9362,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.6986,
+        "upper": 0.9111,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 8,
+       "refused": 6,
+       "doubtful": 0
+      },
+      "serviceCharge": {
+       "right": 10,
+       "of": 13,
+       "documents": 13,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 1,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 3,
+       "doubtful": 0
+      },
+      "rounding": {
+       "right": 0,
+       "of": 0,
+       "documents": 0,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "total": {
+       "right": 88,
+       "of": 98,
+       "documents": 98,
+       "parties": null,
+       "printed": true,
+       "share": 0.898,
+       "interval": {
+        "lower": 0.8265,
+        "upper": 0.9592,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8223,
+        "upper": 0.9436,
+        "by": "wilson"
+       },
+       "exact": 0,
+       "wrong": 0,
+       "missing": 10,
+       "refused": 10,
+       "doubtful": 0
+      },
+      "lineItems.quantity": {
+       "right": 182,
+       "of": 210,
+       "documents": 94,
+       "parties": null,
+       "printed": true,
+       "share": 0.8667,
+       "interval": {
+        "lower": 0.7523,
+        "upper": 0.9541,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.814,
+        "upper": 0.9061,
+        "by": "wilson"
+       },
+       "exact": 152,
+       "wrong": 1,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      },
+      "lineItems.unitPrice": {
+       "right": 50,
+       "of": 50,
+       "documents": 31,
+       "parties": null,
+       "printed": true,
+       "share": 1,
+       "interval": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "wilson": {
+        "lower": 0.9287,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "exact": 4,
+       "wrong": 0,
+       "missing": 0,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.discount": {
+       "right": 0,
+       "of": 3,
+       "documents": 3,
+       "parties": null,
+       "printed": false,
+       "share": null,
+       "interval": null,
+       "wilson": null,
+       "exact": 0,
+       "wrong": 0,
+       "missing": 3,
+       "refused": 0,
+       "doubtful": 0
+      },
+      "lineItems.amount": {
+       "right": 193,
+       "of": 220,
+       "documents": 99,
+       "parties": null,
+       "printed": true,
+       "share": 0.8773,
+       "interval": {
+        "lower": 0.7738,
+        "upper": 0.9577,
+        "by": "bootstrap"
+       },
+       "wilson": {
+        "lower": 0.8273,
+        "upper": 0.9143,
+        "by": "wilson"
+       },
+       "exact": 8,
+       "wrong": 0,
+       "missing": 27,
+       "refused": 27,
+       "doubtful": 0
+      }
+     },
+     "values": {
+      "right": 565,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.7924,
+      "interval": {
+       "lower": 0.7066,
+       "upper": 0.8633,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.7611,
+       "upper": 0.8206,
+       "by": "wilson"
+      }
+     },
+     "exact": {
+      "right": 170,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.2384,
+      "interval": {
+       "lower": 0.1954,
+       "upper": 0.2787,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2086,
+       "upper": 0.2711,
+       "by": "wilson"
+      }
+     },
+     "invented": {
+      "invented": 162,
+      "of": 768
+     },
+     "whole": {
+      "right": 30,
+      "of": 100,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.3,
+      "interval": {
+       "lower": 0.21,
+       "upper": 0.39,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.2189,
+       "upper": 0.3958,
+       "by": "wilson"
+      }
+     },
+     "accepted": {
+      "documents": 0,
+      "of": 100
+     },
+     "documentSilent": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "coverage": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "errorAtThreshold": {
+      "right": 0,
+      "of": 0,
+      "documents": 0,
+      "parties": null,
+      "printed": false,
+      "share": null,
+      "interval": null,
+      "wilson": null
+     },
+     "fieldSilent": {
+      "right": 0,
+      "of": 713,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0,
+      "interval": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      },
+      "wilson": {
+       "lower": 0,
+       "upper": 0.0054,
+       "by": "wilson"
+      }
+     },
+     "rows": {
+      "truth": 221,
+      "predicted": 217,
+      "right": 190,
+      "invented": 23,
+      "precision": 0.8756,
+      "recall": 0.8597,
+      "f1": 0.8676
+     },
+     "cells": {
+      "right": 425,
+      "of": 483,
+      "documents": 100,
+      "parties": null,
+      "printed": true,
+      "share": 0.8799,
+      "interval": {
+       "lower": 0.7734,
+       "upper": 0.9586,
+       "by": "bootstrap"
+      },
+      "wilson": {
+       "lower": 0.8479,
+       "upper": 0.9059,
+       "by": "wilson"
+      }
+     },
+     "calibration": {
+      "values": 0,
+      "withoutConfidence": 566,
+      "ece": null,
+      "bins": []
+     },
+     "doubtful": 0
+    }
+   }
+  }
+ }
+}
