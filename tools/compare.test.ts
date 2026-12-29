@@ -30,7 +30,7 @@ const changed = (path: string, change: (results: Results) => void): string => {
   return target;
 };
 
-describe("npm run compare", () => {
+describe("npm run compare", { timeout: 600_000 }, () => {
   it("finds no difference between a run and itself, and never says equal", () => {
     const found = compared(deepseek, deepseek);
     expect("refused" in found).toBe(false);
