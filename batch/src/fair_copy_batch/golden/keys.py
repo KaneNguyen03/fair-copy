@@ -52,6 +52,14 @@ def withheld(truth: Truth) -> Truth:
     return truth
 
 
+def currency_of_amounts_only(truth: Truth) -> Truth:
+    fields = truth["fields"]
+    assert isinstance(fields, dict)
+    if fields["currency"].get("status") == "absent":
+        fields["currency"] = {"status": "not-looked-for"}
+    return truth
+
+
 def party(truth: Truth, names: tuple[str, ...], fallback: str) -> str:
     fields = truth["fields"]
     assert isinstance(fields, dict)
@@ -76,6 +84,8 @@ def entry(item: dict[str, object], truths: dict[str, Truth]) -> dict[str, object
     assert isinstance(truth, dict)
     if item["source"] == "cord":
         truth = withheld(truth)
+    if item["source"] == "generated":
+        truth = currency_of_amounts_only(truth)
     damage = item.get("damage")
     identifier = str(item["id"])
     return {
@@ -95,6 +105,17 @@ def entry(item: dict[str, object], truths: dict[str, Truth]) -> dict[str, object
     }
 
 
+def one_document_a_line(head: dict[str, object], documents: list[Truth]) -> str:
+    lines = [
+        f" {json.dumps(name)}: {json.dumps(value)}," for name, value in head.items()
+    ]
+    rows = ",\n".join(
+        f"  {json.dumps(document, ensure_ascii=False, separators=(',', ':'))}"
+        for document in documents
+    )
+    return "\n".join(["{", *lines, ' "documents": [', rows, " ]", "}", ""])
+
+
 def written(items: list[dict[str, object]], truths: dict[str, Truth]) -> None:
     kept = {str(item["id"]) for item in sealed.unsealed(items)}
     for split in SPLITS:
@@ -109,12 +130,15 @@ def written(items: list[dict[str, object]], truths: dict[str, Truth]) -> None:
                 ),
                 key=lambda item: str(item["id"]),
             )
-            sets.written_json(
-                KEYS / f"{source}-{split}.json",
-                {
-                    "source": source,
-                    "split": split,
-                    "attribution": ATTRIBUTION[source],
-                    "documents": [entry(item, truths) for item in members],
-                },
+            KEYS.mkdir(parents=True, exist_ok=True)
+            (KEYS / f"{source}-{split}.json").write_text(
+                one_document_a_line(
+                    {
+                        "source": source,
+                        "split": split,
+                        "attribution": ATTRIBUTION[source],
+                    },
+                    [entry(item, truths) for item in members],
+                ),
+                encoding="utf-8",
             )
