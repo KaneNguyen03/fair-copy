@@ -1,0 +1,5418 @@
+[
+ {
+  "id": "generated-000009",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H20592",
+   "issueDate": "2026-07-15",
+   "total": 80606,
+   "currency": "GBP",
+   "poNumber": "PO681194",
+   "lines": [
+    [
+     1000,
+     67172
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000024",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "seven days",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-4276",
+   "issueDate": "2026-04-08",
+   "total": 240593,
+   "currency": "GBP",
+   "poNumber": "PO775201",
+   "lines": [
+    [
+     6000,
+     13020
+    ],
+    [
+     5000,
+     15225
+    ],
+    [
+     3000,
+     27003
+    ],
+    [
+     500,
+     1655
+    ],
+    [
+     6000,
+     2304
+    ],
+    [
+     4000,
+     9988
+    ],
+    [
+     1000,
+     15640
+    ],
+    [
+     5000,
+     1495
+    ],
+    [
+     2000,
+     640
+    ],
+    [
+     5000,
+     15130
+    ],
+    [
+     25000,
+     27125
+    ],
+    [
+     3000,
+     6030
+    ],
+    [
+     1000,
+     28033
+    ],
+    [
+     40000,
+     9840
+    ],
+    [
+     2000,
+     2986
+    ],
+    [
+     3000,
+     2523
+    ],
+    [
+     1000,
+     784
+    ],
+    [
+     4000,
+     9940
+    ],
+    [
+     3000,
+     4413
+    ],
+    [
+     10000,
+     7220
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000040",
+  "supplier": "tax ID, other name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H13752",
+   "issueDate": "2026-09-30",
+   "total": 212416,
+   "currency": "GBP",
+   "poNumber": "PO-17773",
+   "lines": [
+    [
+     2000,
+     117044
+    ],
+    [
+     1000,
+     59969
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000044",
+  "supplier": "tax ID",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-8417",
+   "issueDate": "2026-10-09",
+   "total": 23453,
+   "currency": "GBP",
+   "poNumber": "PO827198",
+   "lines": [
+    [
+     1000,
+     18181
+    ],
+    [
+     2000,
+     1864
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000063",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H90338",
+   "issueDate": "2026-06-04",
+   "total": 284354,
+   "currency": "GBP",
+   "poNumber": "4557901913",
+   "lines": [
+    [
+     5000,
+     9390
+    ],
+    [
+     1000,
+     1727
+    ],
+    [
+     2000,
+     106772
+    ],
+    [
+     9000,
+     6930
+    ],
+    [
+     8000,
+     107256
+    ],
+    [
+     4000,
+     33936
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000068",
+  "supplier": "tax ID, other name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H10622",
+   "issueDate": "2026-03-02",
+   "total": 514922,
+   "currency": "GBP",
+   "poNumber": "4559154130",
+   "lines": [
+    [
+     9000,
+     227052
+    ],
+    [
+     2000,
+     106236
+    ],
+    [
+     1000,
+     80765
+    ],
+    [
+     9500,
+     56373
+    ],
+    [
+     9000,
+     6354
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000075",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H23112",
+   "issueDate": "2026-08-16",
+   "total": 82566,
+   "currency": "GBP",
+   "poNumber": "PO187853",
+   "lines": [
+    [
+     11000,
+     68805
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000083",
+  "supplier": "tax ID, other name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H68437",
+   "issueDate": "2026-02-19",
+   "total": 338346,
+   "currency": "GBP",
+   "poNumber": "PO-15815",
+   "lines": [
+    [
+     8000,
+     81416
+    ],
+    [
+     1000,
+     48455
+    ],
+    [
+     6000,
+     68340
+    ],
+    [
+     8000,
+     88744
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000092",
+  "supplier": "tax ID",
+  "po": "closed",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-4695",
+   "issueDate": "2026-10-21",
+   "total": 167975,
+   "currency": "GBP",
+   "poNumber": "PO401040",
+   "lines": [
+    [
+     2000,
+     4880
+    ],
+    [
+     40000,
+     6400
+    ],
+    [
+     30000,
+     20910
+    ],
+    [
+     2000,
+     3386
+    ],
+    [
+     6000,
+     18204
+    ],
+    [
+     4000,
+     28236
+    ],
+    [
+     7000,
+     5047
+    ],
+    [
+     4000,
+     10176
+    ],
+    [
+     3000,
+     5358
+    ],
+    [
+     6000,
+     3198
+    ],
+    [
+     4000,
+     12268
+    ],
+    [
+     2000,
+     2366
+    ],
+    [
+     20000,
+     6440
+    ],
+    [
+     2000,
+     13110
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000093",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H25608",
+   "issueDate": "2026-07-04",
+   "total": 21421,
+   "currency": "GBP",
+   "poNumber": "PO517828",
+   "lines": [
+    [
+     1500,
+     18309
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000095",
+  "supplier": "name",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/6384",
+   "issueDate": "2026-10-08",
+   "total": 970781,
+   "currency": "GBP",
+   "poNumber": "PO-77626",
+   "lines": [
+    [
+     2000,
+     12624
+    ],
+    [
+     4000,
+     15964
+    ],
+    [
+     4000,
+     53684
+    ],
+    [
+     1000,
+     107023
+    ],
+    [
+     3000,
+     13452
+    ],
+    [
+     6000,
+     24894
+    ],
+    [
+     1000,
+     8511
+    ],
+    [
+     3000,
+     18894
+    ],
+    [
+     1000,
+     20596
+    ],
+    [
+     1000,
+     9735
+    ],
+    [
+     1000,
+     47119
+    ],
+    [
+     6500,
+     76973
+    ],
+    [
+     10000,
+     30100
+    ],
+    [
+     1000,
+     124233
+    ],
+    [
+     8000,
+     8816
+    ],
+    [
+     4000,
+     45980
+    ],
+    [
+     8000,
+     34424
+    ],
+    [
+     1000,
+     13905
+    ],
+    [
+     1000,
+     162800
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000112",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H18289",
+   "issueDate": "2026-11-18",
+   "total": 868300,
+   "currency": "GBP",
+   "poNumber": "PO-43445",
+   "lines": [
+    [
+     1000,
+     95695
+    ],
+    [
+     8000,
+     75032
+    ],
+    [
+     1000,
+     124802
+    ],
+    [
+     6000,
+     67230
+    ],
+    [
+     12000,
+     58932
+    ],
+    [
+     8500,
+     67966
+    ],
+    [
+     10000,
+     226650
+    ],
+    [
+     4000,
+     36136
+    ],
+    [
+     5000,
+     36350
+    ],
+    [
+     1000,
+     7014
+    ],
+    [
+     10000,
+     9810
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000134",
+  "supplier": "tax ID, other name",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H88338",
+   "issueDate": "2026-04-16",
+   "total": 50778,
+   "currency": "GBP",
+   "poNumber": "4504090517",
+   "lines": [
+    [
+     5000,
+     42315
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000145",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "outside",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-1842",
+   "issueDate": "2026-01-05",
+   "total": 31126,
+   "currency": "GBP",
+   "poNumber": "PO971088",
+   "lines": [
+    [
+     6000,
+     25938
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000163",
+  "supplier": "name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/2583",
+   "issueDate": "2026-08-27",
+   "total": 115284,
+   "currency": "GBP",
+   "poNumber": "PO651737",
+   "lines": [
+    [
+     4000,
+     23988
+    ],
+    [
+     1000,
+     6344
+    ],
+    [
+     1000,
+     18466
+    ],
+    [
+     6000,
+     5772
+    ],
+    [
+     3500,
+     22491
+    ],
+    [
+     1000,
+     4505
+    ],
+    [
+     1000,
+     14504
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000191",
+  "supplier": "name",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/0867",
+   "issueDate": "2026-09-24",
+   "total": 543244,
+   "currency": "GBP",
+   "poNumber": "PO-20031",
+   "lines": [
+    [
+     8000,
+     7392
+    ],
+    [
+     10000,
+     29430
+    ],
+    [
+     3000,
+     27192
+    ],
+    [
+     1000,
+     9926
+    ],
+    [
+     2000,
+     10006
+    ],
+    [
+     2000,
+     13432
+    ],
+    [
+     7000,
+     103635
+    ],
+    [
+     1000,
+     106228
+    ],
+    [
+     6000,
+     33498
+    ],
+    [
+     1000,
+     50868
+    ],
+    [
+     5000,
+     34210
+    ],
+    [
+     1000,
+     16035
+    ],
+    [
+     1000,
+     10851
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000193",
+  "supplier": "name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/5838",
+   "issueDate": "2026-04-03",
+   "total": 355235,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     32230
+    ],
+    [
+     1000,
+     44490
+    ],
+    [
+     5000,
+     35480
+    ],
+    [
+     12000,
+     57900
+    ],
+    [
+     3000,
+     14661
+    ],
+    [
+     1000,
+     58870
+    ],
+    [
+     2000,
+     9126
+    ],
+    [
+     4000,
+     43272
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000202",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-3891",
+   "issueDate": "2026-08-02",
+   "total": 31664,
+   "currency": "GBP",
+   "poNumber": "4584524334",
+   "lines": [
+    [
+     4000,
+     5612
+    ],
+    [
+     25000,
+     20775
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000205",
+  "supplier": "tax ID",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "seven days",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "duplicate",
+   "purchase order",
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-1344",
+   "issueDate": "2026-02-24",
+   "total": 119054,
+   "currency": "GBP",
+   "poNumber": "PO987981",
+   "lines": [
+    [
+     1000,
+     17827
+    ],
+    [
+     50000,
+     47100
+    ],
+    [
+     6000,
+     22308
+    ],
+    [
+     1000,
+     2242
+    ],
+    [
+     3000,
+     6936
+    ],
+    [
+     3000,
+     2799
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000207",
+  "supplier": "name",
+  "po": "closed",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/2110",
+   "issueDate": "2026-04-28",
+   "total": 24395,
+   "currency": "GBP",
+   "poNumber": "PO-18611",
+   "lines": [
+    [
+     1000,
+     20850
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000253",
+  "supplier": "name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/9751",
+   "issueDate": "2026-07-19",
+   "total": 824836,
+   "currency": "GBP",
+   "poNumber": "PO-33653",
+   "lines": [
+    [
+     4000,
+     7192
+    ],
+    [
+     8000,
+     110664
+    ],
+    [
+     1000,
+     36451
+    ],
+    [
+     1000,
+     100399
+    ],
+    [
+     1000,
+     64557
+    ],
+    [
+     1000,
+     13435
+    ],
+    [
+     3000,
+     10221
+    ],
+    [
+     9000,
+     27891
+    ],
+    [
+     4000,
+     23508
+    ],
+    [
+     1000,
+     110478
+    ],
+    [
+     2000,
+     34684
+    ],
+    [
+     3000,
+     9360
+    ],
+    [
+     1000,
+     7919
+    ],
+    [
+     3000,
+     29409
+    ],
+    [
+     6000,
+     73410
+    ],
+    [
+     5000,
+     27785
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000268",
+  "supplier": "name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/5828",
+   "issueDate": "2026-06-16",
+   "total": 776340,
+   "currency": "GBP",
+   "poNumber": "PO199899",
+   "lines": [
+    [
+     8000,
+     77360
+    ],
+    [
+     1000,
+     132305
+    ],
+    [
+     1000,
+     9293
+    ],
+    [
+     1000,
+     4600
+    ],
+    [
+     1000,
+     37209
+    ],
+    [
+     3000,
+     27564
+    ],
+    [
+     1000,
+     14274
+    ],
+    [
+     10000,
+     15170
+    ],
+    [
+     1000,
+     74196
+    ],
+    [
+     5000,
+     66780
+    ],
+    [
+     1000,
+     104778
+    ],
+    [
+     2000,
+     10716
+    ],
+    [
+     8000,
+     34560
+    ],
+    [
+     5000,
+     38145
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000291",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H12859",
+   "issueDate": "2026-02-20",
+   "total": 719040,
+   "currency": "GBP",
+   "poNumber": "4542294245",
+   "lines": [
+    [
+     8000,
+     7944
+    ],
+    [
+     10000,
+     49450
+    ],
+    [
+     1000,
+     10146
+    ],
+    [
+     1000,
+     9015
+    ],
+    [
+     5000,
+     139080
+    ],
+    [
+     5000,
+     60910
+    ],
+    [
+     1000,
+     61285
+    ],
+    [
+     7000,
+     36155
+    ],
+    [
+     1000,
+     65237
+    ],
+    [
+     2000,
+     159978
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000293",
+  "supplier": "tax ID, other name",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H61774",
+   "issueDate": "2026-03-04",
+   "total": 547742,
+   "currency": "GBP",
+   "poNumber": "PO-94030",
+   "lines": [
+    [
+     1000,
+     71440
+    ],
+    [
+     3000,
+     14484
+    ],
+    [
+     10000,
+     75690
+    ],
+    [
+     1000,
+     57683
+    ],
+    [
+     10000,
+     98980
+    ],
+    [
+     1000,
+     37671
+    ],
+    [
+     8000,
+     100504
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000302",
+  "supplier": "name",
+  "po": "open",
+  "amount": "cap",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/1244",
+   "issueDate": "2026-10-15",
+   "total": 249551,
+   "currency": "GBP",
+   "poNumber": "PO896653",
+   "lines": [
+    [
+     4000,
+     19560
+    ],
+    [
+     6000,
+     35772
+    ],
+    [
+     6000,
+     71304
+    ],
+    [
+     3000,
+     10851
+    ],
+    [
+     5000,
+     66375
+    ],
+    [
+     2000,
+     27204
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000320",
+  "supplier": "tax ID, other name",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H38070",
+   "issueDate": "2026-11-23",
+   "total": 638333,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     157142
+    ],
+    [
+     3000,
+     32835
+    ],
+    [
+     1000,
+     105734
+    ],
+    [
+     7000,
+     221557
+    ],
+    [
+     11000,
+     17611
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000362",
+  "supplier": "name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/0349",
+   "issueDate": "2026-11-13",
+   "total": 610004,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     14327
+    ],
+    [
+     12000,
+     19932
+    ],
+    [
+     1000,
+     20876
+    ],
+    [
+     2000,
+     28150
+    ],
+    [
+     2000,
+     8868
+    ],
+    [
+     2500,
+     11350
+    ],
+    [
+     2000,
+     5894
+    ],
+    [
+     1000,
+     45658
+    ],
+    [
+     1000,
+     105334
+    ],
+    [
+     1000,
+     21791
+    ],
+    [
+     6000,
+     50160
+    ],
+    [
+     7000,
+     76034
+    ],
+    [
+     8000,
+     31352
+    ],
+    [
+     4000,
+     19344
+    ],
+    [
+     1000,
+     9237
+    ],
+    [
+     1000,
+     3368
+    ],
+    [
+     3000,
+     21957
+    ],
+    [
+     6000,
+     41460
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000368",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H23092",
+   "issueDate": "2026-01-31",
+   "total": 112031,
+   "currency": "GBP",
+   "poNumber": "4545135815",
+   "lines": [
+    [
+     3000,
+     28167
+    ],
+    [
+     12000,
+     67692
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000381",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H45241",
+   "issueDate": "2026-10-27",
+   "total": 123800,
+   "currency": "GBP",
+   "poNumber": "PO-60915",
+   "lines": [
+    [
+     3000,
+     18735
+    ],
+    [
+     12000,
+     84432
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000383",
+  "supplier": "name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/4478",
+   "issueDate": "2026-07-30",
+   "total": 61494,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     3500,
+     34839
+    ],
+    [
+     20000,
+     22100
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000409",
+  "supplier": "name",
+  "po": "open",
+  "amount": "outside",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/0652",
+   "issueDate": "2026-09-07",
+   "total": 457723,
+   "currency": "GBP",
+   "poNumber": "PO531782",
+   "lines": [
+    [
+     1000,
+     114035
+    ],
+    [
+     6000,
+     7014
+    ],
+    [
+     2000,
+     23982
+    ],
+    [
+     4000,
+     39952
+    ],
+    [
+     5000,
+     36995
+    ],
+    [
+     4000,
+     39388
+    ],
+    [
+     1000,
+     117230
+    ],
+    [
+     1000,
+     3840
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000424",
+  "supplier": "name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/8747",
+   "issueDate": "2026-03-17",
+   "total": 951656,
+   "currency": "GBP",
+   "poNumber": "4566731216",
+   "lines": [
+    [
+     8000,
+     8216
+    ],
+    [
+     1000,
+     138847
+    ],
+    [
+     1000,
+     85526
+    ],
+    [
+     1000,
+     47007
+    ],
+    [
+     1000,
+     131471
+    ],
+    [
+     6000,
+     41580
+    ],
+    [
+     1000,
+     21328
+    ],
+    [
+     2000,
+     40658
+    ],
+    [
+     5000,
+     22795
+    ],
+    [
+     7000,
+     44282
+    ],
+    [
+     2000,
+     8940
+    ],
+    [
+     3000,
+     26745
+    ],
+    [
+     3000,
+     23079
+    ],
+    [
+     2000,
+     9380
+    ],
+    [
+     2000,
+     16062
+    ],
+    [
+     1000,
+     63361
+    ],
+    [
+     1000,
+     13850
+    ],
+    [
+     4000,
+     49920
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000850",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H91869",
+   "issueDate": "2026-02-20",
+   "total": 7944,
+   "currency": "GBP",
+   "poNumber": "PO425665",
+   "lines": [
+    [
+     4000,
+     7944
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-000987",
+  "supplier": "name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/3542",
+   "issueDate": "2026-11-21",
+   "total": 3626,
+   "currency": "GBP",
+   "poNumber": "PO809593",
+   "lines": [
+    [
+     1000,
+     3358
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-002453",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H98259",
+   "issueDate": "2026-03-27",
+   "total": 9449,
+   "currency": "GBP",
+   "poNumber": "4590118582",
+   "lines": [
+    [
+     11000,
+     9449
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-003521",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H15879",
+   "issueDate": "2026-01-31",
+   "total": 8711,
+   "currency": "GBP",
+   "poNumber": "PO-66617",
+   "lines": [
+    [
+     7000,
+     7259
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-003902",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H93483",
+   "issueDate": "2026-05-21",
+   "total": 8786,
+   "currency": "GBP",
+   "poNumber": "4584862959",
+   "lines": [
+    [
+     7000,
+     7322
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-004564",
+  "supplier": "name",
+  "po": "open",
+  "amount": "one per cent",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/7056",
+   "issueDate": "2026-05-18",
+   "total": 5969,
+   "currency": "GBP",
+   "poNumber": "PO-26703",
+   "lines": [
+    [
+     2000,
+     4974
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-006083",
+  "supplier": "name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/7655",
+   "issueDate": "2026-08-12",
+   "total": 9494,
+   "currency": "GBP",
+   "poNumber": "PO745404",
+   "lines": [
+    [
+     8000,
+     7912
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-006236",
+  "supplier": "tax ID, other name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H48910",
+   "issueDate": "2026-02-23",
+   "total": 8016,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     8000,
+     8016
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000001",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "eight days",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-5954",
+   "issueDate": "2026-05-11",
+   "total": 125910,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     54312
+    ],
+    [
+     1000,
+     10715
+    ],
+    [
+     1000,
+     7732
+    ],
+    [
+     4000,
+     1452
+    ],
+    [
+     4000,
+     10632
+    ],
+    [
+     6000,
+     20082
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000002",
+  "supplier": "tax ID, other name",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H88593",
+   "issueDate": "2026-08-31",
+   "total": 305428,
+   "currency": "GBP",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     8985
+    ],
+    [
+     6000,
+     55452
+    ],
+    [
+     12000,
+     82116
+    ],
+    [
+     10000,
+     53550
+    ],
+    [
+     6000,
+     42312
+    ],
+    [
+     4000,
+     4300
+    ],
+    [
+     3000,
+     15051
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000003",
+  "supplier": "name",
+  "po": "open",
+  "amount": "cap",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/5424",
+   "issueDate": "2026-06-27",
+   "total": 460466,
+   "currency": "GBP",
+   "poNumber": "PO-60319",
+   "lines": [
+    [
+     3000,
+     23193
+    ],
+    [
+     1000,
+     124942
+    ],
+    [
+     2000,
+     10140
+    ],
+    [
+     1000,
+     41937
+    ],
+    [
+     10000,
+     146460
+    ],
+    [
+     6000,
+     37050
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000004",
+  "supplier": "one letter",
+  "po": "found by total, another firm near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00008473",
+   "issueDate": "2026-03-29",
+   "total": 12873060,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     81000,
+     9274500
+    ],
+    [
+     11000,
+     2172500
+    ],
+    [
+     15000,
+     472500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000005",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "other supplier",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00018901",
+   "issueDate": "2026-09-26",
+   "total": 73235459,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     2997000
+    ],
+    [
+     7000,
+     18116000
+    ],
+    [
+     3000,
+     951390
+    ],
+    [
+     6000,
+     16697220
+    ],
+    [
+     2000,
+     22209000
+    ],
+    [
+     8000,
+     6840000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-hi-000006",
+  "supplier": "one letter",
+  "po": "found by total, another firm near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00008564",
+   "issueDate": "2026-06-30",
+   "total": 45175570,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     13000,
+     494000
+    ],
+    [
+     26000,
+     5260190
+    ],
+    [
+     30000,
+     1500000
+    ],
+    [
+     16000,
+     1704000
+    ],
+    [
+     23000,
+     8107500
+    ],
+    [
+     39000,
+     4694430
+    ],
+    [
+     16000,
+     4896000
+    ],
+    [
+     92000,
+     9062000
+    ],
+    [
+     16000,
+     6000000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000020",
+  "supplier": "tax ID",
+  "po": "open",
+  "amount": "outside",
+  "side": "under",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "amount",
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-3253",
+   "issueDate": "2026-07-02",
+   "total": 634471,
+   "currency": "GBP",
+   "poNumber": "4512047262",
+   "lines": [
+    [
+     3000,
+     6411
+    ],
+    [
+     1000,
+     16238
+    ],
+    [
+     6000,
+     10470
+    ],
+    [
+     4000,
+     10588
+    ],
+    [
+     4000,
+     4400
+    ],
+    [
+     2500,
+     8410
+    ],
+    [
+     1000,
+     259
+    ],
+    [
+     1000,
+     1745
+    ],
+    [
+     4000,
+     10588
+    ],
+    [
+     6000,
+     5478
+    ],
+    [
+     60000,
+     10140
+    ],
+    [
+     4000,
+     29980
+    ],
+    [
+     2000,
+     1826
+    ],
+    [
+     4000,
+     10588
+    ],
+    [
+     4000,
+     29980
+    ],
+    [
+     2000,
+     32476
+    ],
+    [
+     6000,
+     15456
+    ],
+    [
+     2000,
+     1912
+    ],
+    [
+     2000,
+     6728
+    ],
+    [
+     4000,
+     10304
+    ],
+    [
+     15000,
+     2535
+    ],
+    [
+     1000,
+     2946
+    ],
+    [
+     2000,
+     14990
+    ],
+    [
+     10000,
+     1690
+    ],
+    [
+     6000,
+     23406
+    ],
+    [
+     2000,
+     2200
+    ],
+    [
+     2000,
+     14990
+    ],
+    [
+     1000,
+     4510
+    ],
+    [
+     1000,
+     2647
+    ],
+    [
+     3000,
+     13530
+    ],
+    [
+     1000,
+     16238
+    ],
+    [
+     4000,
+     4400
+    ],
+    [
+     3000,
+     7728
+    ],
+    [
+     10000,
+     9130
+    ],
+    [
+     15000,
+     2535
+    ],
+    [
+     1500,
+     5046
+    ],
+    [
+     2000,
+     1826
+    ],
+    [
+     2500,
+     8410
+    ],
+    [
+     5000,
+     22550
+    ],
+    [
+     2000,
+     5892
+    ],
+    [
+     3000,
+     11703
+    ],
+    [
+     1000,
+     33288
+    ],
+    [
+     9000,
+     8217
+    ],
+    [
+     40000,
+     6760
+    ],
+    [
+     1000,
+     16238
+    ],
+    [
+     3000,
+     2739
+    ],
+    [
+     1000,
+     8089
+    ],
+    [
+     10000,
+     1690
+    ],
+    [
+     2000,
+     518
+    ],
+    [
+     2000,
+     1108
+    ],
+    [
+     1000,
+     8089
+    ],
+    [
+     20000,
+     3380
+    ],
+    [
+     5000,
+     19505
+    ],
+    [
+     2000,
+     9020
+    ],
+    [
+     2000,
+     5294
+    ],
+    [
+     2000,
+     1912
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000025",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H60831",
+   "issueDate": "2026-09-01",
+   "total": 1517976,
+   "currency": "GBP",
+   "poNumber": "PO982775",
+   "lines": [
+    [
+     7000,
+     12019
+    ],
+    [
+     1000,
+     10569
+    ],
+    [
+     2500,
+     30125
+    ],
+    [
+     1000,
+     8472
+    ],
+    [
+     1000,
+     78642
+    ],
+    [
+     2000,
+     4136
+    ],
+    [
+     4000,
+     37880
+    ],
+    [
+     2500,
+     30125
+    ],
+    [
+     1000,
+     161225
+    ],
+    [
+     3500,
+     33145
+    ],
+    [
+     2000,
+     130814
+    ],
+    [
+     7000,
+     36848
+    ],
+    [
+     5000,
+     35830
+    ],
+    [
+     4000,
+     2916
+    ],
+    [
+     1000,
+     57117
+    ],
+    [
+     1000,
+     10569
+    ],
+    [
+     2000,
+     24100
+    ],
+    [
+     11000,
+     86911
+    ],
+    [
+     1000,
+     8472
+    ],
+    [
+     1000,
+     78642
+    ],
+    [
+     5500,
+     52085
+    ],
+    [
+     1000,
+     10569
+    ],
+    [
+     1000,
+     8472
+    ],
+    [
+     5000,
+     157230
+    ],
+    [
+     8000,
+     75760
+    ],
+    [
+     1000,
+     84310
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000027",
+  "supplier": "name",
+  "po": "open",
+  "amount": "cap",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/1170",
+   "issueDate": "2026-12-01",
+   "total": 1024632,
+   "currency": "GBP",
+   "poNumber": "PO-66080",
+   "lines": [
+    [
+     6000,
+     47130
+    ],
+    [
+     2500,
+     24360
+    ],
+    [
+     2000,
+     9864
+    ],
+    [
+     1000,
+     101055
+    ],
+    [
+     1500,
+     8592
+    ],
+    [
+     2000,
+     38918
+    ],
+    [
+     3000,
+     35367
+    ],
+    [
+     3500,
+     34104
+    ],
+    [
+     1000,
+     90490
+    ],
+    [
+     1500,
+     8592
+    ],
+    [
+     1000,
+     9744
+    ],
+    [
+     1000,
+     51899
+    ],
+    [
+     11000,
+     47762
+    ],
+    [
+     2000,
+     6828
+    ],
+    [
+     11000,
+     35673
+    ],
+    [
+     1000,
+     21715
+    ],
+    [
+     4000,
+     22912
+    ],
+    [
+     6000,
+     39396
+    ],
+    [
+     3000,
+     11724
+    ],
+    [
+     5500,
+     53592
+    ],
+    [
+     1000,
+     8563
+    ],
+    [
+     1000,
+     9370
+    ],
+    [
+     2000,
+     69450
+    ],
+    [
+     4000,
+     22912
+    ],
+    [
+     4500,
+     43848
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000042",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "outside",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H60131",
+   "issueDate": "2026-08-05",
+   "total": 1766837,
+   "currency": "GBP",
+   "poNumber": "PO-61707",
+   "lines": [
+    [
+     10000,
+     22170
+    ],
+    [
+     1000,
+     6683
+    ],
+    [
+     5000,
+     31405
+    ],
+    [
+     9000,
+     51426
+    ],
+    [
+     2000,
+     18576
+    ],
+    [
+     1000,
+     158570
+    ],
+    [
+     6000,
+     190620
+    ],
+    [
+     7500,
+     42855
+    ],
+    [
+     1000,
+     11239
+    ],
+    [
+     1500,
+     13932
+    ],
+    [
+     1000,
+     93281
+    ],
+    [
+     4000,
+     95340
+    ],
+    [
+     4000,
+     42152
+    ],
+    [
+     10000,
+     60280
+    ],
+    [
+     2000,
+     11428
+    ],
+    [
+     1000,
+     11239
+    ],
+    [
+     2500,
+     23220
+    ],
+    [
+     6000,
+     76596
+    ],
+    [
+     1000,
+     93281
+    ],
+    [
+     12000,
+     201036
+    ],
+    [
+     1000,
+     11239
+    ],
+    [
+     3000,
+     27864
+    ],
+    [
+     1000,
+     6683
+    ],
+    [
+     7500,
+     42855
+    ],
+    [
+     7000,
+     38808
+    ],
+    [
+     1000,
+     93281
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000047",
+  "supplier": "tax ID",
+  "po": "other supplier",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-9764",
+   "issueDate": "2026-05-04",
+   "total": 402646,
+   "currency": "GBP",
+   "poNumber": "PO941642",
+   "lines": [
+    [
+     1500,
+     5685
+    ],
+    [
+     3000,
+     5811
+    ],
+    [
+     2000,
+     20196
+    ],
+    [
+     2000,
+     7770
+    ],
+    [
+     2000,
+     32126
+    ],
+    [
+     4000,
+     9444
+    ],
+    [
+     6000,
+     23310
+    ],
+    [
+     2000,
+     2624
+    ],
+    [
+     10000,
+     16110
+    ],
+    [
+     5000,
+     6560
+    ],
+    [
+     1000,
+     595
+    ],
+    [
+     1000,
+     1611
+    ],
+    [
+     3000,
+     3936
+    ],
+    [
+     1000,
+     2064
+    ],
+    [
+     7000,
+     4165
+    ],
+    [
+     2000,
+     2624
+    ],
+    [
+     60000,
+     9480
+    ],
+    [
+     1000,
+     2361
+    ],
+    [
+     10000,
+     33030
+    ],
+    [
+     2000,
+     3874
+    ],
+    [
+     1000,
+     2214
+    ],
+    [
+     2000,
+     4428
+    ],
+    [
+     3000,
+     30294
+    ],
+    [
+     1000,
+     16063
+    ],
+    [
+     1000,
+     27248
+    ],
+    [
+     5000,
+     9685
+    ],
+    [
+     2000,
+     1194
+    ],
+    [
+     2000,
+     6606
+    ],
+    [
+     2000,
+     6606
+    ],
+    [
+     1000,
+     27248
+    ],
+    [
+     10000,
+     5950
+    ],
+    [
+     6000,
+     4626
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000074",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "cap",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "amount"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H19741",
+   "issueDate": "2026-04-05",
+   "total": 2122872,
+   "currency": "GBP",
+   "poNumber": "PO-32650",
+   "lines": [
+    [
+     4000,
+     7272
+    ],
+    [
+     2000,
+     20300
+    ],
+    [
+     3000,
+     19248
+    ],
+    [
+     8000,
+     246640
+    ],
+    [
+     1000,
+     10986
+    ],
+    [
+     8000,
+     9000
+    ],
+    [
+     1000,
+     11624
+    ],
+    [
+     9000,
+     121176
+    ],
+    [
+     1000,
+     67779
+    ],
+    [
+     3000,
+     7278
+    ],
+    [
+     9000,
+     60660
+    ],
+    [
+     2000,
+     20300
+    ],
+    [
+     7000,
+     6412
+    ],
+    [
+     1000,
+     10986
+    ],
+    [
+     6000,
+     140934
+    ],
+    [
+     1000,
+     11624
+    ],
+    [
+     1000,
+     67779
+    ],
+    [
+     9000,
+     38916
+    ],
+    [
+     1000,
+     47125
+    ],
+    [
+     3000,
+     30450
+    ],
+    [
+     4500,
+     28872
+    ],
+    [
+     1000,
+     10986
+    ],
+    [
+     1000,
+     11624
+    ],
+    [
+     1000,
+     95497
+    ],
+    [
+     2000,
+     97708
+    ],
+    [
+     1000,
+     67779
+    ],
+    [
+     1000,
+     10150
+    ],
+    [
+     8500,
+     54536
+    ],
+    [
+     1000,
+     10986
+    ],
+    [
+     1000,
+     11624
+    ],
+    [
+     12000,
+     144480
+    ],
+    [
+     7000,
+     59332
+    ],
+    [
+     1000,
+     78361
+    ],
+    [
+     1000,
+     67779
+    ],
+    [
+     7000,
+     31710
+    ],
+    [
+     1500,
+     15225
+    ],
+    [
+     9000,
+     69453
+    ],
+    [
+     3000,
+     19248
+    ],
+    [
+     1000,
+     10986
+    ],
+    [
+     1000,
+     11624
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000095",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H21394",
+   "issueDate": "2026-11-05",
+   "total": 1836954,
+   "currency": "GBP",
+   "poNumber": "PO602110",
+   "lines": [
+    [
+     12000,
+     375504
+    ],
+    [
+     7500,
+     45615
+    ],
+    [
+     5000,
+     86330
+    ],
+    [
+     3000,
+     27156
+    ],
+    [
+     1000,
+     7312
+    ],
+    [
+     1000,
+     4926
+    ],
+    [
+     1000,
+     77152
+    ],
+    [
+     7500,
+     45615
+    ],
+    [
+     9000,
+     17100
+    ],
+    [
+     2500,
+     22630
+    ],
+    [
+     1000,
+     125053
+    ],
+    [
+     9000,
+     8847
+    ],
+    [
+     1000,
+     7312
+    ],
+    [
+     1000,
+     4926
+    ],
+    [
+     1000,
+     71290
+    ],
+    [
+     5000,
+     41525
+    ],
+    [
+     1000,
+     59676
+    ],
+    [
+     1000,
+     4926
+    ],
+    [
+     12000,
+     159588
+    ],
+    [
+     8000,
+     39936
+    ],
+    [
+     6000,
+     21054
+    ],
+    [
+     11000,
+     148467
+    ],
+    [
+     4000,
+     24328
+    ],
+    [
+     2000,
+     18104
+    ],
+    [
+     1000,
+     7312
+    ],
+    [
+     1000,
+     71290
+    ],
+    [
+     4000,
+     6704
+    ],
+    [
+     8000,
+     7752
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000102",
+  "supplier": "name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "line items"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/7850",
+   "issueDate": "2026-08-03",
+   "total": 1555122,
+   "currency": "GBP",
+   "poNumber": "PO910155",
+   "lines": [
+    [
+     1000,
+     2549
+    ],
+    [
+     8000,
+     91856
+    ],
+    [
+     2000,
+     14898
+    ],
+    [
+     1000,
+     4576
+    ],
+    [
+     1000,
+     14149
+    ],
+    [
+     6000,
+     8772
+    ],
+    [
+     7000,
+     80374
+    ],
+    [
+     1000,
+     13421
+    ],
+    [
+     2000,
+     9152
+    ],
+    [
+     1000,
+     40169
+    ],
+    [
+     5000,
+     38780
+    ],
+    [
+     3000,
+     34446
+    ],
+    [
+     3000,
+     13728
+    ],
+    [
+     9000,
+     116676
+    ],
+    [
+     1000,
+     127044
+    ],
+    [
+     4000,
+     36608
+    ],
+    [
+     1000,
+     144733
+    ],
+    [
+     12000,
+     65868
+    ],
+    [
+     2000,
+     36552
+    ],
+    [
+     7500,
+     86115
+    ],
+    [
+     1000,
+     153868
+    ],
+    [
+     1500,
+     6864
+    ],
+    [
+     1000,
+     2939
+    ],
+    [
+     8000,
+     42920
+    ],
+    [
+     5000,
+     37185
+    ],
+    [
+     1000,
+     41009
+    ],
+    [
+     3000,
+     30684
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000106",
+  "supplier": "tax ID",
+  "po": "missing",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "changed",
+  "decision": "on hold",
+  "reasons": [
+   "bank account",
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Lowmoor Courier Company Ltd",
+   "taxId": "364002196",
+   "bankAccount": "GB68EXMP46221801282081",
+   "number": "INV-2026-3057",
+   "issueDate": "2026-06-04",
+   "total": 695773,
+   "currency": "GBP",
+   "poNumber": "PO-27374",
+   "lines": [
+    [
+     8000,
+     7472
+    ],
+    [
+     20000,
+     2560
+    ],
+    [
+     3000,
+     2262
+    ],
+    [
+     2000,
+     20484
+    ],
+    [
+     1000,
+     2988
+    ],
+    [
+     4000,
+     9596
+    ],
+    [
+     30000,
+     3840
+    ],
+    [
+     3000,
+     3006
+    ],
+    [
+     2000,
+     556
+    ],
+    [
+     2000,
+     13522
+    ],
+    [
+     2000,
+     2004
+    ],
+    [
+     4000,
+     7596
+    ],
+    [
+     2000,
+     4798
+    ],
+    [
+     20000,
+     11740
+    ],
+    [
+     1000,
+     2399
+    ],
+    [
+     2000,
+     1868
+    ],
+    [
+     4000,
+     6932
+    ],
+    [
+     8000,
+     6784
+    ],
+    [
+     5000,
+     14595
+    ],
+    [
+     1000,
+     23673
+    ],
+    [
+     1000,
+     2988
+    ],
+    [
+     2000,
+     1174
+    ],
+    [
+     1000,
+     23673
+    ],
+    [
+     1000,
+     4521
+    ],
+    [
+     1000,
+     35791
+    ],
+    [
+     10000,
+     1280
+    ],
+    [
+     1000,
+     2988
+    ],
+    [
+     2000,
+     71582
+    ],
+    [
+     10000,
+     5870
+    ],
+    [
+     2000,
+     5976
+    ],
+    [
+     3000,
+     13563
+    ],
+    [
+     4000,
+     9596
+    ],
+    [
+     2000,
+     3466
+    ],
+    [
+     5000,
+     11695
+    ],
+    [
+     2000,
+     47346
+    ],
+    [
+     15000,
+     1920
+    ],
+    [
+     2000,
+     1174
+    ],
+    [
+     2000,
+     71582
+    ],
+    [
+     1000,
+     23673
+    ],
+    [
+     6000,
+     5604
+    ],
+    [
+     2000,
+     71582
+    ],
+    [
+     2000,
+     9042
+    ],
+    [
+     5000,
+     5050
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000107",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H40294",
+   "issueDate": "2026-03-03",
+   "total": 2035039,
+   "currency": "GBP",
+   "poNumber": "4544888028",
+   "lines": [
+    [
+     5000,
+     159040
+    ],
+    [
+     8000,
+     8392
+    ],
+    [
+     2500,
+     37230
+    ],
+    [
+     10000,
+     22860
+    ],
+    [
+     10000,
+     120430
+    ],
+    [
+     1000,
+     101602
+    ],
+    [
+     1000,
+     8457
+    ],
+    [
+     8000,
+     73184
+    ],
+    [
+     10000,
+     55940
+    ],
+    [
+     1000,
+     9507
+    ],
+    [
+     12000,
+     12612
+    ],
+    [
+     3000,
+     44676
+    ],
+    [
+     1000,
+     101602
+    ],
+    [
+     1000,
+     75648
+    ],
+    [
+     6000,
+     32040
+    ],
+    [
+     2000,
+     4376
+    ],
+    [
+     1000,
+     9507
+    ],
+    [
+     1000,
+     96478
+    ],
+    [
+     1500,
+     22338
+    ],
+    [
+     1000,
+     101602
+    ],
+    [
+     1000,
+     8457
+    ],
+    [
+     2000,
+     18296
+    ],
+    [
+     1000,
+     9507
+    ],
+    [
+     11000,
+     115599
+    ],
+    [
+     2500,
+     37230
+    ],
+    [
+     1000,
+     101602
+    ],
+    [
+     1000,
+     8457
+    ],
+    [
+     4000,
+     110416
+    ],
+    [
+     1000,
+     61057
+    ],
+    [
+     1000,
+     72673
+    ],
+    [
+     11000,
+     131923
+    ],
+    [
+     2000,
+     18296
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000118",
+  "supplier": "name",
+  "po": "closed",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "needs review",
+  "reasons": [
+   "purchase order"
+  ],
+  "facts": {
+   "supplier": "Quillfield Signs, Displays and Exhibition Stands Company Ltd",
+   "taxId": "992727766",
+   "bankAccount": "GB75EXMP48962401297919",
+   "number": "SI/26/5543",
+   "issueDate": "2026-10-03",
+   "total": 1278895,
+   "currency": "GBP",
+   "poNumber": "PO638558",
+   "lines": [
+    [
+     2000,
+     13122
+    ],
+    [
+     1000,
+     41326
+    ],
+    [
+     1000,
+     9504
+    ],
+    [
+     1000,
+     21721
+    ],
+    [
+     4000,
+     17416
+    ],
+    [
+     12000,
+     60408
+    ],
+    [
+     1000,
+     4826
+    ],
+    [
+     3000,
+     28512
+    ],
+    [
+     1000,
+     4354
+    ],
+    [
+     2000,
+     95968
+    ],
+    [
+     3000,
+     29250
+    ],
+    [
+     9000,
+     36729
+    ],
+    [
+     6000,
+     11934
+    ],
+    [
+     5000,
+     30815
+    ],
+    [
+     5500,
+     52272
+    ],
+    [
+     1000,
+     3113
+    ],
+    [
+     2500,
+     10885
+    ],
+    [
+     4000,
+     12628
+    ],
+    [
+     1000,
+     150153
+    ],
+    [
+     7000,
+     88081
+    ],
+    [
+     2000,
+     19008
+    ],
+    [
+     2000,
+     8708
+    ],
+    [
+     1000,
+     11587
+    ],
+    [
+     20000,
+     31880
+    ],
+    [
+     1000,
+     11458
+    ],
+    [
+     1000,
+     121054
+    ],
+    [
+     1000,
+     139034
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-long-000132",
+  "supplier": "tax ID, other name",
+  "po": "open",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "same",
+  "decision": "auto-accepted",
+  "reasons": [],
+  "facts": {
+   "supplier": "Silverbirch Training Partners Ltd",
+   "taxId": "253615370",
+   "bankAccount": "GB89EXMP47597101290000",
+   "number": "H56133",
+   "issueDate": "2026-09-04",
+   "total": 1584748,
+   "currency": "GBP",
+   "poNumber": "PO330406",
+   "lines": [
+    [
+     10000,
+     172410
+    ],
+    [
+     1000,
+     95945
+    ],
+    [
+     3000,
+     4521
+    ],
+    [
+     4000,
+     2656
+    ],
+    [
+     1000,
+     6330
+    ],
+    [
+     1000,
+     6957
+    ],
+    [
+     6000,
+     11940
+    ],
+    [
+     1000,
+     10136
+    ],
+    [
+     8000,
+     39272
+    ],
+    [
+     1000,
+     95945
+    ],
+    [
+     1000,
+     6330
+    ],
+    [
+     4000,
+     35888
+    ],
+    [
+     1000,
+     6957
+    ],
+    [
+     1000,
+     10136
+    ],
+    [
+     5000,
+     119415
+    ],
+    [
+     4000,
+     23280
+    ],
+    [
+     10000,
+     7160
+    ],
+    [
+     1000,
+     6330
+    ],
+    [
+     12000,
+     103572
+    ],
+    [
+     9000,
+     80748
+    ],
+    [
+     1000,
+     6957
+    ],
+    [
+     1500,
+     15204
+    ],
+    [
+     6000,
+     51294
+    ],
+    [
+     2000,
+     98712
+    ],
+    [
+     1000,
+     6330
+    ],
+    [
+     7000,
+     62804
+    ],
+    [
+     1000,
+     6957
+    ],
+    [
+     1500,
+     15204
+    ],
+    [
+     6000,
+     69012
+    ],
+    [
+     10000,
+     49460
+    ],
+    [
+     1000,
+     95945
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000001",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "eight days",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00004324",
+   "issueDate": "2026-10-14",
+   "total": 38675746,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     423000
+    ],
+    [
+     9000,
+     1647000
+    ],
+    [
+     13000,
+     409500
+    ],
+    [
+     96000,
+     8736000
+    ],
+    [
+     40000,
+     14981480
+    ],
+    [
+     68000,
+     2550000
+    ],
+    [
+     19000,
+     4380564
+    ],
+    [
+     36000,
+     2683332
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000007",
+  "supplier": "one letter",
+  "po": "found by total, another firm near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00027893",
+   "issueDate": "2026-08-08",
+   "total": 6674250,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     15000,
+     6067500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000009",
+  "supplier": "one letter",
+  "po": "found by total, closed near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00026955",
+   "issueDate": "2026-01-15",
+   "total": 23865223,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     25000,
+     7738625
+    ],
+    [
+     18000,
+     1647000
+    ],
+    [
+     57000,
+     2451000
+    ],
+    [
+     15000,
+     2374995
+    ],
+    [
+     19000,
+     1425000
+    ],
+    [
+     7000,
+     1680000
+    ],
+    [
+     25000,
+     4637500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000010",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00019175",
+   "issueDate": "2026-03-28",
+   "total": 15935940,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     7930500
+    ],
+    [
+     6000,
+     6825000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000011",
+  "supplier": "one letter",
+  "po": "found by total, another firm near",
+  "amount": "within",
+  "side": "under",
+  "lines": "match",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00006877",
+   "issueDate": "2026-06-30",
+   "total": 17910720,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     16000,
+     16584000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000016",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00028755",
+   "issueDate": "2026-03-14",
+   "total": 28627660,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     9355093
+    ],
+    [
+     4000,
+     17152000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000017",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00003639",
+   "issueDate": "2026-08-11",
+   "total": 3703320,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     54000,
+     3429000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000018",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00029608",
+   "issueDate": "2026-09-17",
+   "total": 3640680,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     3371000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000020",
+  "supplier": "one letter",
+  "po": "found by total, another firm near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00023872",
+   "issueDate": "2026-05-01",
+   "total": 5779361,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     20000,
+     4009260
+    ],
+    [
+     11000,
+     1342000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000024",
+  "supplier": "one letter",
+  "po": "several by total",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00022801",
+   "issueDate": "2026-09-15",
+   "total": 1668600,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     15000,
+     1545000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000030",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00002412",
+   "issueDate": "2026-01-21",
+   "total": 15972740,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     21000,
+     4053000
+    ],
+    [
+     1000,
+     10736574
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000038",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "seven days",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00010211",
+   "issueDate": "2026-10-25",
+   "total": 9464040,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     23000,
+     8763000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000042",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00002223",
+   "issueDate": "2026-04-13",
+   "total": 14984496,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     5000,
+     738425
+    ],
+    [
+     5000,
+     1497500
+    ],
+    [
+     15000,
+     5130000
+    ],
+    [
+     32000,
+     5392608
+    ],
+    [
+     6000,
+     249000
+    ],
+    [
+     8000,
+     772000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000043",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00026254",
+   "issueDate": "2026-08-02",
+   "total": 6456240,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     28000,
+     5978000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000047",
+  "supplier": "one letter",
+  "po": "no order named",
+  "amount": "no order",
+  "side": "none",
+  "lines": "no order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "no order named"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Thực phẩm Quế Diệp",
+   "taxId": "2345053535",
+   "bankAccount": null,
+   "number": "00021779",
+   "issueDate": "2026-07-01",
+   "total": 35957430,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     33000,
+     3773616
+    ],
+    [
+     22000,
+     4063884
+    ],
+    [
+     58000,
+     5655000
+    ],
+    [
+     31000,
+     1007500
+    ],
+    [
+     58000,
+     2436000
+    ],
+    [
+     43000,
+     16060500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn1-000048",
+  "supplier": "one letter",
+  "po": "found by total",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "number",
+  "bank": "not printed",
+  "decision": "on hold",
+  "reasons": [
+   "duplicate",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Nội thất Văn phòng Bích Khởi",
+   "taxId": "3799958135",
+   "bankAccount": null,
+   "number": "00017852",
+   "issueDate": "2026-08-08",
+   "total": 3750000,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     3472222
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000001",
+  "supplier": "tax ID",
+  "po": "found by total, closed near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "short",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
+   "taxId": "3629211508",
+   "bankAccount": null,
+   "number": "0013482",
+   "issueDate": "2026-03-14",
+   "total": 10412820,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     56000,
+     6076000
+    ],
+    [
+     1000,
+     3565500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000002",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0003126",
+   "issueDate": "2026-08-14",
+   "total": 237699360,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     642500
+    ],
+    [
+     115000,
+     24207500
+    ],
+    [
+     150000,
+     35850000
+    ],
+    [
+     145000,
+     33132500
+    ],
+    [
+     190000,
+     29735000
+    ],
+    [
+     50000,
+     1481500
+    ],
+    [
+     18000,
+     6561000
+    ],
+    [
+     55000,
+     3327500
+    ],
+    [
+     160000,
+     44960000
+    ],
+    [
+     440000,
+     4312000
+    ],
+    [
+     155000,
+     35882500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000003",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0009111",
+   "issueDate": "2026-09-16",
+   "total": 181704600,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     41000,
+     1640000
+    ],
+    [
+     180000,
+     48960000
+    ],
+    [
+     320000,
+     20800000
+    ],
+    [
+     235000,
+     66975000
+    ],
+    [
+     145000,
+     29870000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000004",
+  "supplier": "tax ID",
+  "po": "found by total, closed near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
+   "taxId": "3629211508",
+   "bankAccount": null,
+   "number": "0029118",
+   "issueDate": "2026-05-30",
+   "total": 98603239,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     36000,
+     16812000
+    ],
+    [
+     12000,
+     12294444
+    ],
+    [
+     53000,
+     10477305
+    ],
+    [
+     13000,
+     7371000
+    ],
+    [
+     1000,
+     21264000
+    ],
+    [
+     1000,
+     2694444
+    ],
+    [
+     41000,
+     20386102
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000005",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0015632",
+   "issueDate": "2026-11-03",
+   "total": 147405517,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     78000,
+     26013000
+    ],
+    [
+     285000,
+     42486090
+    ],
+    [
+     175000,
+     67987500
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000006",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0021003",
+   "issueDate": "2026-10-02",
+   "total": 10810800,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     192500,
+     10010000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000007",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0013765",
+   "issueDate": "2026-06-12",
+   "total": 247933030,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     225000,
+     56925000
+    ],
+    [
+     55000,
+     2447500
+    ],
+    [
+     520000,
+     4576000
+    ],
+    [
+     35000,
+     2520000
+    ],
+    [
+     25500,
+     1003476
+    ],
+    [
+     285000,
+     74812500
+    ],
+    [
+     105000,
+     19425000
+    ],
+    [
+     16000,
+     4948144
+    ],
+    [
+     180000,
+     62910000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000008",
+  "supplier": "tax ID",
+  "po": "found by total, closed near",
+  "amount": "within",
+  "side": "over",
+  "lines": "match",
+  "duplicate": "eight days",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
+   "taxId": "3629211508",
+   "bankAccount": null,
+   "number": "0001732",
+   "issueDate": "2026-09-14",
+   "total": 81873182,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     3000,
+     6151500
+    ],
+    [
+     25000,
+     1612500
+    ],
+    [
+     1000,
+     33344000
+    ],
+    [
+     6000,
+     2950002
+    ],
+    [
+     12000,
+     11568000
+    ],
+    [
+     43000,
+     3934500
+    ],
+    [
+     26000,
+     11310000
+    ],
+    [
+     3000,
+     4938000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000009",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0021308",
+   "issueDate": "2026-03-28",
+   "total": 101075953,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     50000,
+     13475000
+    ],
+    [
+     225000,
+     51750000
+    ],
+    [
+     80000,
+     12160000
+    ],
+    [
+     180000,
+     8820000
+    ],
+    [
+     95000,
+     5233835
+    ],
+    [
+     54000,
+     2150010
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000010",
+  "supplier": "none",
+  "po": "no supplier",
+  "amount": "no supplier",
+  "side": "no supplier",
+  "lines": "no supplier",
+  "duplicate": "no supplier",
+  "bank": "no supplier",
+  "decision": "on hold",
+  "reasons": [
+   "supplier"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH May Đồng phục Mặc Tùng",
+   "taxId": "4444124974",
+   "bankAccount": null,
+   "number": "0005566",
+   "issueDate": "2026-06-25",
+   "total": 133030474,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     90000,
+     9180000
+    ],
+    [
+     165000,
+     27881865
+    ],
+    [
+     200000,
+     14800000
+    ],
+    [
+     244000,
+     9882000
+    ],
+    [
+     75000,
+     5812500
+    ],
+    [
+     135000,
+     55620000
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000011",
+  "supplier": "tax ID",
+  "po": "found by total",
+  "amount": "exact",
+  "side": "none",
+  "lines": "over order",
+  "duplicate": "none",
+  "bank": "not printed",
+  "decision": "needs review",
+  "reasons": [
+   "line items",
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
+   "taxId": "3629211508",
+   "bankAccount": null,
+   "number": "0011550",
+   "issueDate": "2026-10-23",
+   "total": 135611887,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     2000,
+     3527000
+    ],
+    [
+     9000,
+     8649999
+    ],
+    [
+     27500,
+     2241250
+    ],
+    [
+     20000,
+     1060000
+    ],
+    [
+     1000,
+     3590000
+    ],
+    [
+     11000,
+     24964500
+    ],
+    [
+     4000,
+     1596296
+    ],
+    [
+     58000,
+     28826000
+    ],
+    [
+     1000,
+     30630500
+    ],
+    [
+     41000,
+     20481017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "generated-vn2-000012",
+  "supplier": "tax ID",
+  "po": "found by total, closed near",
+  "amount": "exact",
+  "side": "none",
+  "lines": "match",
+  "duplicate": "other supplier",
+  "bank": "not printed",
+  "decision": "auto-accepted",
+  "reasons": [
+   "found by total"
+  ],
+  "facts": {
+   "supplier": "Công ty TNHH Dịch vụ Bảo vệ Liễu Vọng",
+   "taxId": "3629211508",
+   "bankAccount": null,
+   "number": "0012963",
+   "issueDate": "2026-06-09",
+   "total": 125031870,
+   "currency": "VND",
+   "poNumber": null,
+   "lines": [
+    [
+     1000,
+     28592500
+    ],
+    [
+     15000,
+     19012500
+    ],
+    [
+     48000,
+     21576000
+    ],
+    [
+     49000,
+     19869500
+    ],
+    [
+     30000,
+     1365000
+    ],
+    [
+     28000,
+     3962000
+    ],
+    [
+     4000,
+     7150000
+    ],
+    [
+     4000,
+     8044000
+    ],
+    [
+     85500,
+     6198750
+    ]
+   ]
+  }
+ }
+]

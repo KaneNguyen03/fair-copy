@@ -1,0 +1,83 @@
+{
+ "cord | calibration": {
+  "discount": 6,
+  "lineItems.amount": 220,
+  "lineItems.description": 221,
+  "lineItems.discount": 4,
+  "lineItems.quantity": 210,
+  "lineItems.unitPrice": 50,
+  "rounding": 1,
+  "serviceCharge": 13,
+  "subtotal": 67,
+  "tax": 47,
+  "total": 98
+ },
+ "cord | test": {
+  "discount": 5,
+  "lineItems.amount": 124,
+  "lineItems.description": 125,
+  "lineItems.quantity": 104,
+  "lineItems.unitPrice": 26,
+  "rounding": 2,
+  "serviceCharge": 7,
+  "subtotal": 32,
+  "tax": 20,
+  "total": 46
+ },
+ "cord | test without the sealed": {
+  "discount": 5,
+  "lineItems.amount": 103,
+  "lineItems.description": 103,
+  "lineItems.quantity": 83,
+  "lineItems.unitPrice": 19,
+  "rounding": 1,
+  "serviceCharge": 6,
+  "subtotal": 28,
+  "tax": 17,
+  "total": 39
+ },
+ "fatura | calibration": {
+  "buyerName": 38,
+  "discount": 6,
+  "dueDate": 44,
+  "issueDate": 50,
+  "number": 44,
+  "poNumber": 6,
+  "subtotal": 20,
+  "supplierAddress": 43,
+  "supplierName": 50,
+  "supplierTaxId": 7,
+  "tax": 13,
+  "total": 38
+ },
+ "fatura | test": {
+  "amountDue": 3,
+  "buyerName": 24,
+  "discount": 3,
+  "dueDate": 6,
+  "issueDate": 30,
+  "number": 27,
+  "poNumber": 6,
+  "subtotal": 21,
+  "supplierAddress": 18,
+  "supplierName": 21,
+  "supplierTaxId": 15,
+  "tax": 12,
+  "total": 18
+ },
+ "fatura | test without the sealed": {
+  "amountDue": 3,
+  "buyerName": 22,
+  "discount": 2,
+  "dueDate": 4,
+  "issueDate": 25,
+  "number": 23,
+  "poNumber": 6,
+  "subtotal": 17,
+  "supplierAddress": 15,
+  "supplierName": 18,
+  "supplierTaxId": 14,
+  "tax": 11,
+  "total": 16
+ }
+}

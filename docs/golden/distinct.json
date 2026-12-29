@@ -1,0 +1,106 @@
+{
+ "amountDue": {
+  "values": 55,
+  "distinct": 55
+ },
+ "bankAccount": {
+  "values": 55,
+  "distinct": 3
+ },
+ "buyerAddress": {
+  "values": 91,
+  "distinct": 8
+ },
+ "buyerName": {
+  "values": 91,
+  "distinct": 8
+ },
+ "buyerTaxId": {
+  "values": 54,
+  "distinct": 8
+ },
+ "currency": {
+  "values": 79,
+  "distinct": 2
+ },
+ "discount": {
+  "values": 19,
+  "distinct": 18
+ },
+ "dueDate": {
+  "values": 55,
+  "distinct": 52
+ },
+ "issueDate": {
+  "values": 100,
+  "distinct": 87
+ },
+ "lineItems.amount": {
+  "values": 883,
+  "distinct": 760
+ },
+ "lineItems.description": {
+  "values": 883,
+  "distinct": 546
+ },
+ "lineItems.quantity": {
+  "values": 827,
+  "distinct": 86
+ },
+ "lineItems.taxRate": {
+  "values": 328,
+  "distinct": 4
+ },
+ "lineItems.unitPrice": {
+  "values": 827,
+  "distinct": 649
+ },
+ "number": {
+  "values": 95,
+  "distinct": 95
+ },
+ "periodEnd": {
+  "values": 12,
+  "distinct": 10
+ },
+ "periodStart": {
+  "values": 12,
+  "distinct": 10
+ },
+ "poNumber": {
+  "values": 53,
+  "distinct": 53
+ },
+ "series": {
+  "values": 31,
+  "distinct": 4
+ },
+ "subtotal": {
+  "values": 91,
+  "distinct": 91
+ },
+ "supplierAddress": {
+  "values": 100,
+  "distinct": 9
+ },
+ "supplierName": {
+  "values": 100,
+  "distinct": 9
+ },
+ "supplierTaxId": {
+  "values": 95,
+  "distinct": 9
+ },
+ "tax": {
+  "values": 100,
+  "distinct": 98
+ },
+ "taxRate": {
+  "values": 73,
+  "distinct": 4
+ },
+ "total": {
+  "values": 100,
+  "distinct": 100
+ }
+}

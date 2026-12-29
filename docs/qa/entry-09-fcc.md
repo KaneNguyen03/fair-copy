@@ -1,6 +1,6 @@
 # Entry 9: the FCC real-invoice slice
 
-Plan entry 9 was to bring in 40 real US television-advertising invoices from the FCC's public files, with an exit of its own: if 40 could not be had, the slice and its clause leave the plan. The question was asked first, in a time box of one hour and at most 60 requests to the FCC's API. **The exit was taken**: none of 40 could be had through the FCC's API, the one door that allows it. The one document that was still there answered with a redirect to a host whose `robots.txt` refuses all automated requests, and the API's own description names no other way to a file, so the search was stopped there. Branch `KaneNguyen03/fc-09-fcc` from `main` at `7dba762`. What was tried and what each door answered is kept in `docs/data/licences.md`.
+Plan entry 9 was to bring in 40 real US television-advertising invoices from the FCC's public files, with an exit of its own: if 40 could not be had, the slice and its clause leave the plan. The question was asked first, in a time box of one hour and at most 60 requests to the FCC's API. **The exit was taken**: none of 40 could be had through the FCC's API, the one door that allows it. None of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose `robots.txt` refuses all automated requests, and the API's own description names no other way to a file, so the search was stopped there. Branch `KaneNguyen03/fc-09-fcc` from `main` at `7dba762`. What was tried and what each door answered is kept in `docs/data/licences.md`.
 
 ## What was read first
 
@@ -77,7 +77,7 @@ Nothing of Kane's or of the machine was in a request. Reading the two repositori
 
   Each change carries its date.
 
-- **`docs/data/licences.md`:** what was tried, when, and what each door answered, with two candidates, neither taken, as decided by the plan's coordinator on 29 December 2026: one is under a non-commercial licence, the other's PDFs carry no licence and most of its originals are gone.
+- **`docs/data/licences.md`:** what was tried, when, and what each door answered, with two candidates, neither taken, as decided by the plan's coordinator on 29 December 2026: one is under a non-commercial licence, the other's PDFs carry no licence, and 9 of 10 drawn answer "Invalid File ID".
 - **`docs/schema.md`:** the FCC note says that none is imported. The source `fcc` and the invented example stay.
 - **`README.md`:** the line under "Not built yet".
 - **Not changed:**
