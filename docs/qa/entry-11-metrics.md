@@ -55,7 +55,15 @@ In `docs/metrics.md`, "Departures": CORD's line descriptions not scored in what 
 
 ## The gates
 
-RUNS
+| Command                                                               | Exit        | Result                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `golden.yml` run 52428063097 on `e90b862`, from a push to this branch | 0           | `npm run golden` made every file of `docs/golden`, `db` and `evals/keys` byte for byte as committed on x86 and on Arm (`generated-test.json` `a60dfa80…`, `cord-test.json` `c0601a27…`, `fatura-test.json` `0606d1a5…`, the same on both); `readability` and `merge` green. The push trigger is gone again. |
+| `npm run lint`                                                        | 0           | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py`, `cord_lines.py`                                                                                                                                                                                                                          |
+| `npm run typecheck`                                                   | 0           | `tsc -b`, Ruff's ANN rules, mypy strict                                                                                                                                                                                                                                                                     |
+| `npm test`, three times in a row on the final head                    | in the logs | each run's end is in the pull request's logs comment                                                                                                                                                                                                                                                        |
+| CI on the pull request                                                | in the body | `lint`, `types`, `test`                                                                                                                                                                                                                                                                                     |
+
+Before every push, every added line was counted against the 7,311 printed rows of CORD's labels; after the fix above, what stands on one or two receipts is our own invented text in the generated keys and fixtures, and number pairs in the tables of results (`"4666 | 100.0%"`).
 
 ## Not verified
 
