@@ -91,6 +91,7 @@ def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--group", action="append", required=True)
+    parser.add_argument("--prefix", default="")
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--report", type=Path)
@@ -99,6 +100,7 @@ def main(arguments: list[str]) -> int:
         entry
         for entry in json.loads(options.manifest.read_text())
         if entry["group"] in options.group
+        and str(entry["path"]).startswith(options.prefix)
     ]
     summary = fetch(entries, options.root, options.verify_only)
     if options.verify_only:

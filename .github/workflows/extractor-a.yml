@@ -1,0 +1,162 @@
+name: extractor-a
+
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: The split whose papers are read
+        required: true
+        type: choice
+        options: [dev, calibration, test]
+      only:
+        description: Shards to read alone, such as "generated/2 cord/0"; empty for all
+        required: false
+        type: string
+        default: ""
+      copies:
+        description: How often each shard is read, for the byte question
+        required: false
+        type: string
+        default: "1"
+      longest:
+        description: The longest side of a page as it is read, in pixels
+        required: false
+        type: string
+        default: "1600"
+  push:
+    branches: [KaneNguyen03/fc-13-extractor-a]
+    paths: [.github/workflows/extractor-a.yml]
+
+permissions: {}
+
+env:
+  DO_NOT_TRACK: "1"
+  UV_LOCKED: "1"
+  PYTHONPATH: batch/src
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      split: ${{ steps.plan.outputs.split }}
+      longest: ${{ steps.plan.outputs.longest }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - id: plan
+        env:
+          SPLIT: ${{ inputs.split || 'dev' }}
+          ONLY: ${{ inputs.only || '' }}
+          COPIES: ${{ inputs.copies || '1' }}
+          LONGEST: ${{ inputs.longest || '1600' }}
+        run: |
+          case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
+          case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1"; exit 1 ;; esac
+          case "$COPIES$LONGEST" in *[!0-9]*) echo "copies and longest must be digits"; exit 1 ;; esac
+          shards=$(jq -nc --arg only "$ONLY" --argjson copies "$COPIES" '
+            {generated: 4, cord: 2, fatura: 1} | to_entries
+            | [.[] | .key as $source | .value as $of | range($of)
+               | {source: $source, shard: ., of: $of, name: "\($source)/\(.)"}]
+            | ($only | split(" ") | map(select(. != ""))) as $wanted
+            | map(select(($wanted | length) == 0 or (.name as $name | $wanted | index($name))))
+            | [.[] | . as $one | range($copies) | $one + {copy: .}]')
+          echo "$shards" | jq .
+          echo "split=$SPLIT" >> "$GITHUB_OUTPUT"
+          echo "longest=$LONGEST" >> "$GITHUB_OUTPUT"
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  read:
+    needs: plan
+    name: read ${{ matrix.part.name }} copy ${{ matrix.part.copy }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      SPLIT: ${{ needs.plan.outputs.split }}
+      LONGEST: ${{ needs.plan.outputs.longest }}
+      SOURCE: ${{ matrix.part.source }}
+      SHARD: ${{ matrix.part.shard }}
+      OF: ${{ matrix.part.of }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+          add-problem-matchers: false
+      - name: Make the private folder and the clock
+        run: |
+          mkdir -p "$RUNNER_TEMP/private/data" "$RUNNER_TEMP/out"
+          cat > "$RUNNER_TEMP/timed" <<'SCRIPT'
+          #!/bin/bash
+          step="$1"; shift
+          start=$(date +%s%3N)
+          if ! "$@" >> "$RUNNER_TEMP/private/job.log" 2>&1; then
+            batch/models/.venv/bin/python -m fair_copy_batch.spike.failure "$RUNNER_TEMP/private/job.log"
+            exit 1
+          fi
+          jq -nc --arg step "$step" --argjson ms "$(( $(date +%s%3N) - start ))" \
+            '{step: $step, seconds: ($ms / 1000)}' | tee -a "$RUNNER_TEMP/out/steps.jsonl"
+          SCRIPT
+          chmod +x "$RUNNER_TEMP/timed"
+          lscpu | grep -E "^(Model name|CPU\(s\))"
+      - name: Install both environments
+        run: |
+          "$RUNNER_TEMP/timed" "install the model environment" uv sync --project batch/models --locked
+          "$RUNNER_TEMP/timed" "install the root environment" uv sync
+          "$RUNNER_TEMP/timed" "install the scorer" npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fetch the two models and the papers, by their hashes
+        run: |
+          "$RUNNER_TEMP/timed" "fetch the models" uv run python -m fair_copy_batch.spike.fetch \
+            --manifest batch/models/models.json --group paddle --prefix paddle/PP-OCRv5_mobile_ --root "$HOME/models"
+          case "$SOURCE/$SPLIT" in
+            cord/dev) group=cord-train ;;
+            cord/calibration) group=cord-dev ;;
+            cord/test) group=cord-test ;;
+            fatura/*) group=fatura ;;
+            *) group="" ;;
+          esac
+          if [ -n "$group" ]; then
+            "$RUNNER_TEMP/timed" "fetch the papers" uv run python -m fair_copy_batch.spike.fetch \
+              --manifest batch/models/data.json --group "$group" --root "$RUNNER_TEMP/private/data"
+          fi
+      - name: Lay out the pictures, named by nothing but their hash
+        run: |
+          "$RUNNER_TEMP/timed" "make the pictures" uv run python -m fair_copy_batch.reader pictures \
+            --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
+            --data "$RUNNER_TEMP/private/data" --private "$RUNNER_TEMP/private"
+      - name: Read the pictures into words
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: |
+          "$RUNNER_TEMP/timed" "read the pictures" batch/models/.venv/bin/python -m fair_copy_batch.reader.ocr \
+            --pictures "$RUNNER_TEMP/private/pictures" --models "$HOME/models/paddle" \
+            --work "$RUNNER_TEMP/private/work" --out "$RUNNER_TEMP/private/words" \
+            --report "$RUNNER_TEMP/private/ocr.json" --longest-side "$LONGEST"
+          if [ "$SOURCE/$SHARD" = "generated/1" ]; then echo "planted: this shard dies here"; exit 1; fi
+      - name: Pack what may leave the runner
+        run: |
+          "$RUNNER_TEMP/timed" "pack" uv run python -m fair_copy_batch.reader pack \
+            --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
+            --private "$RUNNER_TEMP/private" --out "$RUNNER_TEMP/out/shard.json"
+      - name: Remove the private folder
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/private"
+          test ! -e "$RUNNER_TEMP/private" && echo "the private folder is gone"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-${{ matrix.part.copy }}
+          path: ${{ runner.temp }}/out
+          retention-days: 30

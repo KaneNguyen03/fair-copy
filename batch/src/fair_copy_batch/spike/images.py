@@ -5,10 +5,10 @@ from PIL import Image, ImageOps
 LONGER_SIDE = 1600
 
 
-def normalised_png(source: bytes) -> bytes:
+def normalised_png(source: bytes, longest: int = LONGER_SIDE) -> bytes:
     with Image.open(io.BytesIO(source)) as opened:
         upright = ImageOps.exif_transpose(opened).convert("RGB")
-    scale = LONGER_SIDE / max(upright.size)
+    scale = longest / max(upright.size)
     if scale < 1:
         size = (round(upright.width * scale), round(upright.height * scale))
         upright = upright.resize(size, Image.Resampling.LANCZOS)
