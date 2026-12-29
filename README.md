@@ -42,7 +42,7 @@ Python draws each paper and writes its truth as printed; the Node step fills eac
 
 ## What is measured
 
-**What our rules lose.** The paper's words read perfectly, then understood by our rules: 84.9% of the test values (76.5 to 91.6), 48.0% of the papers wholly right (40.7 to 56.7). This is what our rules lose, not a ceiling. On thirty labels written by another hand they read 16. One rule we found on calibration and left in costs most of the loss. No extractor is in this figure; [compare.md](docs/compare.md) gives it by source and field.
+**What our rules lose.** With the paper's words read perfectly, our rules get 84.9% of the test values right (76.5 to 91.6) and 48.0% of the papers wholly right (40.7 to 56.7). What is missing is lost by our rules, and this is not a ceiling. On thirty labels written by another hand they read 16. One rule we found on calibration and left in costs most of the loss. No extractor is in this figure; [compare.md](docs/compare.md) gives it by source and field.
 
 **The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 

@@ -40,8 +40,8 @@ type Case = {
     country: string | null;
   };
   doubtful?: string[];
-  truth: Specs & { rows?: Specs[] };
-  prediction: Specs & { rows?: Specs[] };
+  truth: Specs & { rows?: Specs[] | "absent" };
+  prediction: Specs & { rows?: Specs[] | "absent" };
   confidence?: Record<string, number>;
   flagged?: string[];
   expect: {
@@ -123,19 +123,21 @@ export const built = (one: Case, side: "truth" | "prediction"): Document => {
     lineItems:
       rows === undefined
         ? { status: "not-looked-for" }
-        : {
-            status: "read",
-            rows: rows.map((row) => ({
-              ...Object.fromEntries(
-                cellNames.map((cell) => [
-                  cell,
-                  field(row[cell] as Spec | undefined),
-                ]),
-              ),
+        : rows === "absent"
+          ? { status: "absent" }
+          : {
+              status: "read",
+              rows: rows.map((row) => ({
+                ...Object.fromEntries(
+                  cellNames.map((cell) => [
+                    cell,
+                    field(row[cell] as Spec | undefined),
+                  ]),
+                ),
+                at: [],
+              })),
               at: [],
-            })),
-            at: [],
-          },
+            },
   } as unknown as Document;
 };
 
@@ -219,8 +221,10 @@ export const caseFailures = (one: Case, bends: Bends): string[] => {
       );
     }
   };
-  const order = (rows: Specs[] | undefined): string[][] =>
-    (rows ?? []).map((row) => Object.keys(row).filter((cell) => cell !== "at"));
+  const order = (rows: Specs[] | "absent" | undefined): string[][] =>
+    (rows === undefined || rows === "absent" ? [] : rows).map((row) =>
+      Object.keys(row).filter((cell) => cell !== "at"),
+    );
   const cellNamesOf = order(one.truth.rows);
   const cells = (which: "verdict" | "exact"): string[][] =>
     scored.cells.map((row, index) => {
