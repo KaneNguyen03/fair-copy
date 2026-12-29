@@ -6,6 +6,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from fair_copy_batch.reader.stored import (
+    RECOGNITION,
     SETTINGS,
     Page,
     TextLine,
@@ -53,6 +54,7 @@ def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="fair_copy_batch.reader.ocr")
     parser.add_argument("--pictures", type=Path, required=True)
     parser.add_argument("--models", type=Path, required=True)
+    parser.add_argument("--recognition", choices=tuple(RECOGNITION), required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
@@ -61,14 +63,16 @@ def main(arguments: list[str]) -> int:
     settings = {**SETTINGS, "longest side": options.longest_side}
     options.out.mkdir(parents=True, exist_ok=True)
     options.work.mkdir(parents=True, exist_ok=True)
-    pipeline, load_seconds = paddle.load_ocr(options.models)
+    pipeline, load_seconds = paddle.load_ocr(
+        options.models, RECOGNITION[options.recognition]
+    )
     read, kept = 0, 0
     for picture in sorted(options.pictures.iterdir()):
         source = picture.read_bytes()
         digest = sha256(source)
         if digest != picture.name:
             raise RuntimeError(f"picture {picture.name} does not match its name")
-        key = page_key(digest, settings)
+        key = page_key(digest, options.recognition, settings)
         target = options.out / f"{key}.json"
         if target.is_file():
             kept += 1
@@ -78,7 +82,15 @@ def main(arguments: list[str]) -> int:
         upright.write_bytes(png)
         result, seconds = paddle.predict(pipeline, upright)
         width, height = size_of(png)
-        page = Page(digest, key, width, height, round(seconds, 3), text_lines(result))
+        page = Page(
+            digest,
+            key,
+            options.recognition,
+            width,
+            height,
+            round(seconds, 3),
+            text_lines(result),
+        )
         partial = target.with_suffix(".part")
         partial.write_text(json.dumps(as_json(page), ensure_ascii=False))
         partial.replace(target)
@@ -87,6 +99,7 @@ def main(arguments: list[str]) -> int:
         json.dumps(
             {
                 "processor": processor(),
+                "recognition": options.recognition,
                 "loadSeconds": round(load_seconds, 3),
                 "read": read,
                 "kept": kept,

@@ -6,7 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 MODELS = ROOT / "batch" / "models" / "models.json"
 WITHHELD = "withheld"
-READERS = ("PP-OCRv5_mobile_det", "PP-OCRv5_mobile_rec")
+DETECTION = "PP-OCRv5_mobile_det"
+RECOGNITION = {
+    "general": "PP-OCRv5_mobile_rec",
+    "latin": "latin_PP-OCRv5_mobile_rec",
+}
 SETTINGS: dict[str, object] = {
     "longest side": 1600,
     "page orientation": "not corrected",
@@ -32,6 +36,7 @@ class TextLine:
 class Page:
     picture: str
     key: str
+    recognition: str
     width: int
     height: int
     seconds: float
@@ -48,7 +53,7 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def model_hashes() -> dict[str, str]:
+def model_hashes(recognition: str) -> dict[str, str]:
     entries = json.loads(MODELS.read_text())
     return {
         name: next(
@@ -56,13 +61,19 @@ def model_hashes() -> dict[str, str]:
             for entry in entries
             if entry["path"] == f"paddle/{name}/inference.pdiparams"
         )
-        for name in READERS
+        for name in (DETECTION, RECOGNITION[recognition])
     }
 
 
-def page_key(picture: str, settings: dict[str, object]) -> str:
+def page_key(picture: str, recognition: str, settings: dict[str, object]) -> str:
     return sha256(
-        canonical({"picture": picture, "models": model_hashes(), "settings": settings})
+        canonical(
+            {
+                "picture": picture,
+                "models": model_hashes(recognition),
+                "settings": settings,
+            }
+        )
     )
 
 
@@ -70,6 +81,7 @@ def as_json(page: Page) -> dict[str, object]:
     return {
         "picture": page.picture,
         "key": page.key,
+        "recognition": page.recognition,
         "width": page.width,
         "height": page.height,
         "seconds": page.seconds,
@@ -86,6 +98,7 @@ def from_json(value: dict[str, object]) -> Page:
     return Page(
         str(value["picture"]),
         str(value["key"]),
+        str(value["recognition"]),
         int(str(value["width"])),
         int(str(value["height"])),
         float(str(value["seconds"])),
@@ -109,6 +122,7 @@ def withheld(page: Page) -> Page:
     return Page(
         page.picture,
         page.key,
+        page.recognition,
         page.width,
         page.height,
         page.seconds,
