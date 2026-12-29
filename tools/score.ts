@@ -66,6 +66,38 @@ const json = <T>(path: string): T =>
 const written = (value: unknown): string =>
   `${JSON.stringify(value, null, 1)}\n`;
 
+const oneBlockALine = (results: Results): string => {
+  const { splits, ...head } = results;
+  const splitLines = Object.entries(splits).map(([split, found]) => {
+    const { blocks, ...counts } = found;
+    const blockLines = Object.entries(blocks).map(
+      ([name, block]) => `   ${JSON.stringify(name)}: ${JSON.stringify(block)}`,
+    );
+    return [
+      `  ${JSON.stringify(split)}: {`,
+      ...Object.entries(counts).map(
+        ([key, value]) =>
+          `   ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
+      ),
+      '   "blocks": {',
+      blockLines.map((line) => ` ${line}`).join(",\n"),
+      "   }",
+      "  }",
+    ].join("\n");
+  });
+  return [
+    "{",
+    ...Object.entries(head).map(
+      ([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
+    ),
+    ' "splits": {',
+    splitLines.join(",\n"),
+    " }",
+    "}",
+    "",
+  ].join("\n");
+};
+
 const oneDocumentALine = (prediction: Prediction): string => {
   const { documents, ...head } = prediction;
   const lines = Object.entries(head).map(
@@ -192,7 +224,7 @@ export const committed = (): Record<string, string> => {
     );
     const slug = slugs[reader] ?? reader;
     found[`evals/results/${slug}.sha256`] =
-      `${sha256(written(results))}  ${slug}.json\n`;
+      `${sha256(oneBlockALine(results))}  ${slug}.json\n`;
     found[`evals/results/${slug}.md`] = table(results);
   }
   found["evals/results/spike.json"] = written(spike());
@@ -245,7 +277,7 @@ export const scorePrediction = (path: string): Record<string, string> => {
     .toLowerCase()
     .replace(/[^a-z0-9]+/gu, "-");
   return {
-    [`evals/results/${slug}.json`]: written(results),
+    [`evals/results/${slug}.json`]: oneBlockALine(results),
     [`evals/results/${slug}.md`]: table(results),
   };
 };
