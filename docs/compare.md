@@ -1,6 +1,6 @@
 # Comparing two readers, and the two ends of the scale
 
-Plan entry 12. From here on, "this reader is better than that one" comes out of `npm run compare`, and every reader stands between two lines: one that reads nothing, and one that is handed the paper's words without a mistake and has only to understand them. What a reader loses below the second line is lost by reading; what the second line loses is lost by our rules. The rules are the rule mapper of this entry, which extractor A (entry 13) will use, so a poor rule would make a bad reader look good beside it. This page says how two runs are compared, how the mapper reads, where the second line loses, and what the later entries must know.
+Plan entry 12. From here on, "this reader is better than that one" comes out of `npm run compare`, and every reader stands between two lines: one that reads nothing, and one that is handed the paper's words without a mistake and has only to understand them. The second line is what our rules lose, not a ceiling. Only a reader that uses this mapper with these rules, as extractor A (entry 13) will, loses below it by reading alone, and there a poor rule makes a bad reader look good. A reader that understands the paper itself, as extractor B (entry 14) does, can stand above it, and one that stands below it may have read every word. This page says how two runs are compared, how the mapper reads, where the second line loses, and what the later entries must know.
 
 ## Comparing two runs
 
@@ -9,28 +9,64 @@ Plan entry 12. From here on, "this reader is better than that one" comes out of 
 - **Paired.** The same documents are drawn for both readers, as many as there are, 1,000 times; for a party field, the same parties. A reader's luck with an easy paper then falls on both. The draws come from the seed of `evals/src/intervals.ts` and the figure's name, so a comparison gives the same answer on every machine.
 - **What may be compared.** Every results file now names the answer keys it was scored on (a hash of each split and source), the hash of `docs/golden/readability.json`, its threshold, and the prediction whose readings it holds. `compare` refuses, in words and with exit code 2, two runs on other keys, other doubtful values or another threshold, a results file whose prediction has changed since, and one that says none of this. Splits and sources that only one of the two scored are left out, and named; within what both scored, a document one reader did not read stays in, its values missing.
 - **What it says.** "No difference shown" where the interval holds nought, never "equal": two readers may differ by less than the papers can show. A figure too small to print for either reader is not compared.
-- **The plan's threshold 4.** A figure that drops, or an error that rises, by more than half the width of its paired interval makes the command exit 1.
+- **Confidences.** Nothing without a confidence is accepted, so a reader that gives none has no silent error and no coverage by construction. Where a run gives none in a split, its coverage, error at the threshold and both silent errors are "not compared: a gives no confidence", never worse and never better. The oracle line and the empty reader give none.
+- **The plan's threshold 4.** A figure that drops, or an error that rises, by more than half the width of its paired interval makes the command exit 1. Named figures only: a gate on every figure at once fails between equal readers 98 times in 100 on calibration and 90 on test (below).
 
-### Twelve broken comparisons
+### What a reader can win by leaving something out
 
-`evals/fixtures/comparisons.json` holds eleven comparisons and one decision worked out by hand, and each broken comparison is caught by the one named beside it (`evals/src/compare.test.ts`):
+Each was tried on the oracle line's calibration readings, given a confidence of 0.9 each, against the same readings with something left out:
 
-| Broken comparison                          | Caught by                                                         |
-| ------------------------------------------ | ----------------------------------------------------------------- |
-| the pairing lost: two independent draws    | c02, one more bad paper: the interval's upper end must be nought  |
-| the interval of the wrong figure (b's own) | c03, a clear drop                                                 |
-| a document only one reader read dropped    | c05, papers only one reader read                                  |
-| the sign turned round                      | c03, a clear drop                                                 |
-| the threshold met by a rounding            | c12, a drop of 0.07504 against a half-width of 0.07503            |
-| runs on other keys compared                | c09, refused in words                                             |
-| runs on other doubtful values compared     | c10, refused in words                                             |
-| runs at two thresholds compared            | c11, refused in words                                             |
-| a drop hidden by a field that rose         | c04, the tax falls as the total rises, and the values stand still |
-| a party field resampled by document        | c07, a whole supplier misread                                     |
-| an error's rise read as a gain             | c06, the silent error rises while the values stand still          |
-| a figure too small to print compared       | c08, nine papers                                                  |
+| Left out                                  | What `compare` says                                                                                                                                                                            |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| every confidence                          | the four figures above are not compared; the rest shows no difference                                                                                                                          |
+| the confidence of the values it has wrong | both silent errors and the error at the threshold fall, a gain it did not earn; coverage drops beyond its half-width (83.4% to 82.4%), so exit 1. An error is read with the coverage beside it |
+| acceptance: every value flagged           | the field silent error falls to nought; coverage drops to nought, exit 1                                                                                                                       |
+| the papers it has wrong, refused          | every error falls to nought; a refused paper stays in with its values missing, so values, cells and coverage drop (82.4% to 53.0%), exit 1                                                     |
+| fields: only those its kind needs given   | the field errors fall; values and whole papers drop, and the document silent error rises to 100%, since a missing field is a fault of an accepted paper                                        |
+| rows                                      | cells, values, coverage and whole papers drop, and the error at the threshold and the document silent error rise. Row precision, which fewer rows would raise, is not compared                 |
+| the texts, only values given              | exact right drops; on CORD, whose keys hold no text, exact is nought for every reader                                                                                                          |
+| evidence: the places of its values        | nothing: no figure looks at a place, and the baselines give none                                                                                                                               |
+| what it is unsure is there                | nothing: the invented rate, which silence lowers, is not compared; read it in the results files                                                                                                |
 
-**What none of them catches.** A fault of the scorer itself moves both runs alike and shows as no difference; `docs/metrics.md` holds the scorer. A reader tuned on the papers it is compared on wins there and nowhere else, and nothing in two results files says so. And one comparison holds several hundred figures, each with an interval that misses the truth about once in twenty: two different readers of equal quality will show a drop somewhere by chance, so a gate on every figure at once will fail often. An entry that gates on `compare` names the figures it gates on first.
+Rows a reader gives where the source labels no table (FATURA) win and lose nothing: they are left out (`docs/metrics.md`).
+
+### Sixteen broken comparisons
+
+`evals/fixtures/comparisons.json` holds sixteen comparisons and one decision worked out by hand, and each broken comparison is caught by the one named beside it (`evals/src/compare.test.ts`):
+
+| Broken comparison                           | Caught by                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------- |
+| the pairing lost: two independent draws     | c02, one more bad paper: the interval's upper end must be nought  |
+| the interval of the wrong figure (b's own)  | c03, a clear drop                                                 |
+| a document only one reader read dropped     | c05, papers only one reader read                                  |
+| the sign turned round                       | c03, a clear drop                                                 |
+| the threshold met by a rounding             | c12, a drop of 0.07504 against a half-width of 0.07503            |
+| runs on other keys compared                 | c09, refused in words                                             |
+| runs on other doubtful values compared      | c10, refused in words                                             |
+| runs at two thresholds compared             | c11, refused in words                                             |
+| a drop hidden by a field that rose          | c04, the tax falls as the total rises, and the values stand still |
+| a party field resampled by document         | c07, a whole supplier misread                                     |
+| an error's rise read as a gain              | c06, the silent error rises while the values stand still          |
+| a figure too small to print compared        | c08, nine papers                                                  |
+| a reader without confidences judged on them | c13 and, turned round, c14: "not compared: a gives no confidence" |
+| the document silent error left out          | c15, papers passed with a fault                                   |
+| other papers of the same source compared    | c16, refused in words                                             |
+| a buyer resampled by document               | c17, a whole buyer misread                                        |
+
+**What none of them catches.** A fault of the scorer itself moves both runs alike and shows as no difference; `docs/metrics.md` holds the scorer. A reader tuned on the papers it is compared on wins there and nowhere else, and nothing in two results files says so. The mapper's rules are not checked either: two oracle lines of different rules compare without a word (entry 13, below).
+
+**How often it is wrong.** The review of this entry simulated pairs of readers over the real papers of each split, 60 comparisons a case, every figure that can be printed (226 on calibration, 161 on test):
+
+| Two readers                | Split       | A figure said to differ | A figure worse beyond its half-width | A gate on every figure fails |
+| -------------------------- | ----------- | ----------------------- | ------------------------------------ | ---------------------------- |
+| equally good               | calibration | 7.0%                    | 3.9%                                 | 98%                          |
+| equally good               | test        | 6.4%                    | 3.5%                                 | 90%                          |
+| 3.5 points apart in values | calibration | 18.4%                   | 1.1%                                 | 82%                          |
+| 4.0 points apart in values | test        | 16.0%                   | 1.1%                                 | 58%                          |
+
+A gap of about four points is seen in all values 97 times in 100 on calibration and 78 on test; in the line amounts 72 and 50, in the total 27 and 25, in a party's name 8 to 13. So an entry that gates on `compare` names its figures first.
+
+**An interval of no width.** Where one reader has every value of a figure right and the other none, every draw gives the same difference, and `compare` prints +100.0 (+100.0 to +100.0). `docs/metrics.md` answers this for a share with Wilson; for a difference nothing does yet (entry 15, below).
 
 ## The two lines
 
@@ -42,9 +78,10 @@ The empty line reads nothing: `evals/results/made-silent.md`, made again by CI o
 | our generated papers                              | 0%           | 81.4% (73.8 to 88.4)                             | 84.6% (75.4 to 92.1) |
 | CORD, real receipts, possibly seen in training    | 0%           | 86.1% (80.6 to 90.9)                             | 84.0% (73.5 to 92.2) |
 | FATURA, templates the rules never saw             | 0%           | 94.7% (93.0 to 96.4)                             | 92.5% (88.3 to 96.3) |
-| papers wholly right                               | 0%           | 54.7% (49.0 to 60.0)                             | 42.7% (35.3 to 50.7) |
+| papers wholly right                               | 0%           | 58.7% (53.3 to 64.0)                             | 48.0% (40.7 to 56.7) |
+| thirty labels written by another hand             | 0%           | 16 of 30: 53.3% (36.1 to 69.8, Wilson)           | not of the test set  |
 
-Beside the empty line on calibration, the oracle line is +82.4 points in values (+75.7 to +88.6, paired) and no figure drops.
+Beside the empty line on calibration, the oracle line is +82.4 points in values (+75.7 to +88.6, paired) and no figure drops. Papers wholly right rose from 164 to 176 of 300 and from 64 to 72 of 150 when the review of this entry found that the scorer called FATURA's rows invented, though its labels hold no table.
 
 By field, on test:
 
@@ -98,6 +135,8 @@ It was written and tuned on the development split and CORD's train split alone (
 
 ## Where the perfect words lose
 
+### What is missed
+
 Every value the oracle line missed on calibration (1,462 of 8,296) and on test (707 of 4,666), by reason, from the mapper's own trace and the paper's lines:
 
 | Reason                                                                                                                          | Calibration | Test |
@@ -114,28 +153,45 @@ Every value the oracle line missed on calibration (1,462 of 8,296) and on test (
 | a row's amount taken from the wrong place, or not taken                                                                         | 3           | 2    |
 | a row's description taken from the wrong place, or not taken                                                                    | 0           | 50   |
 
-**Most of it is a rule that could be better.** The first reason alone is 88% of the calibration loss: a supplier of catering, found only in the calibration split, sells services and cakes that serve twenty, and the mapper ends its table at the first of them. Taking a total's label only at the start of a line, tried once on calibration and not kept, gives 97.9% of the calibration values (8,120 of 8,296) in place of 82.4%, and 99.2% on our own papers. It was found on calibration, so it is not in the frozen rules; entry 13 may take it once a development paper shows it.
+**Most of it is a rule that could be better.** The first reason alone is 88% of the calibration loss: a supplier of catering, found only in the calibration split, sells services and cakes that serve twenty, and the mapper ends its table at the first of them. Taking a total's label only at the start of a line, tried once on calibration and not kept, gives 97.9% of the calibration values (8,120 of 8,296) in place of 82.4%, and 99.2% on our own papers. **It also makes papers worse:** papers wholly right fall from 176 to 134 of 300 (from 164 to 122 as first scored), since on 42 generated papers the table no longer ends and the footer ("Payment details", "Bank: …", "IBAN: …") is read as rows, 260 made-up ones where the frozen rules make up none. So it is half a rule: the table needs an end of its own. It was found on calibration, so it is not in the frozen rules; entry 13 may take a better one once a development paper shows it.
+
+### What is made up
+
+A gap shows; a value with the right look does not. The oracle line gives a value where the paper prints none, 45 times on calibration and 36 on test, and beside them whole rows:
+
+| Made up                                                                                                    | Calibration | Test   |
+| ---------------------------------------------------------------------------------------------------------- | ----------- | ------ |
+| a service charge on a generated paper: always the amount of an item whose words hold "service" or "serves" | 30          | 13     |
+| FATURA's one closing amount given twice, as the total and as the amount due                                | 6           | 6      |
+| an amount or a quantity of a CORD receipt given for a field or a cell its label does not have              | 5           | 5      |
+| the supplier's name read from the ship-to block ("SHIP_TO:")                                               | 0           | 4      |
+| the supplier's address with it, the ship-to person's                                                       | 0           | 4      |
+| the supplier's name read from an e-mail or web address                                                     | 0           | 3      |
+| an invoice number read from a sentence ("in your payment notes.")                                          | 4           | 0      |
+| a tax rate                                                                                                 | 0           | 1      |
+| **values made up**                                                                                         | **45**      | **36** |
+| rows made up, all on CORD: a line of the receipt that its label does not count as an item                  | 55          | 22     |
 
 ## How the mapper falls with broken words
 
-Oracle words are kinder than an OCR's. The spike's OCR joined words, dropped a digit, missed keywords and read look-alikes (`docs/qa/spike-1.md`), so the calibration words were broken in those ways, from a seed, at a rate r: a word joined to its neighbour with chance r when they stand close, a word of four letters or more cut in two with chance r/2, a line cut in two with chance r/2, its second part dropping most of a line, a look-alike character swapped with chance r/4 each, a strip of the page lost with chance r, and every word out of order.
+Oracle words are kinder than an OCR's. The spike's OCR joined words, dropped a digit, missed keywords and read look-alikes (`docs/qa/spike-1.md`), so the calibration words were broken, from a seed, at a rate r: a word joined to its neighbour with chance r when they stand close, a word of four letters or more cut in two with chance r/2, a line cut in two with chance r/2, its second part dropping most of a line, each digit dropped with chance r/4, a look-alike character swapped with chance r/4 each, a word's accents lost with chance r, a strip of the page lost with chance r, and every word out of order. Not modelled: a whole word missed on its own, words made up, and a wrong letter that is no look-alike.
 
-| Broken words | Values right | Rows right, of 1,542 | Totals right, of 279 |
-| ------------ | ------------ | -------------------- | -------------------- |
-| none         | 82.4%        | 1,170                | 271                  |
-| 5%           | 69.7%        | 721                  | 251                  |
-| 10%          | 59.5%        | 453                  | 223                  |
-| 20%          | 46.3%        | 230                  | 173                  |
-| 40%          | 31.6%        | 100                  | 120                  |
+| Broken words | Values right | Totals right, of 279 | Totals wrong | Rows right, of 1,542 | Vietnamese values right |
+| ------------ | ------------ | -------------------- | ------------ | -------------------- | ----------------------- |
+| none         | 82.4%        | 271                  | 4            | 1,170                | 100.0%                  |
+| 5%           | 66.7%        | 224                  | 29           | 603                  | 67.6%                   |
+| 10%          | 54.2%        | 183                  | 46           | 340                  | 45.5%                   |
+| 20%          | 38.8%        | 147                  | 59           | 149                  | 30.4%                   |
+| 40%          | 23.0%        | 57                   | 97           | 77                   | 10.4%                   |
 
-The rows go first: a joined or cut word in one column breaks the whole row, and a lost column breaks every row. The totals last longest, since one good line carries them.
+**The wrong total is the worst mistake,** since a gap is asked about and a wrong amount is paid. It comes early: at 5% broken words the wrong totals go from 4 to 29, a dropped digit leaving an amount that still looks like one, and at 40% more totals are wrong than right. The rows go first of all: a joined or cut word in one column breaks the whole row, and a lost column breaks every row. The Vietnamese papers fall fastest, since their accents tell the mapper their language and so how to read their amounts.
 
 ## What later entries must know
 
-- **Entry 13 (extractor A):** the mapper takes an OCR's words as they come, and what it meets is the table above: joined words and lost columns cost it most, so the spacing PP-OCRv5 gives matters more than its letters. Carry each word's score as a confidence feature in the sidecar of `docs/schema.md`; the mapper itself gives no confidence. The first rule to improve is the item word read as a total's label, on a development paper of its own. Write the prediction with `npm run score -- mapped <file> <commit> <name>` from drafts under `batch/runs/`, which withholds every text of a CORD receipt, and stand beside the oracle line, not only beside nought.
-- **Entry 14 (extractor B):** `npm run compare -- <oracle's results> <B's results>` says what B loses that perfect words would keep, and what it wins that our rules lose; the calibration and the test oracle lines are both in `evals/results/`.
-- **Entry 15 (calibration):** two runs compare only at one threshold, so freeze the threshold before comparing anything at it, and gate threshold 4 on figures named beforehand. The oracle line has no confidence, so its coverage, silent errors and documents accepted are nought by construction.
-- **Every entry that reads the test split:** the oracle line was scored on test once; another look is a line of `docs/evals/test-looks.md`.
+- **Entry 13 (extractor A):** the mapper takes an OCR's words as they come, and what it meets is the table above: joined words and lost columns cost it most, so the spacing PP-OCRv5 gives matters more than its letters. Carry each word's score as a confidence feature in the sidecar of `docs/schema.md`; the mapper itself gives no confidence. The first rule to improve is the item word read as a total's label, together with an end for the table, on a development paper of its own. **Push the frozen rules before the first look at a split:** here the rules hash `045ab84fe039` is the same at the freeze and at the end, but the branch was pushed only after test was scored, so nobody outside can see the order. **Make the oracle line again for A's own rules** and compare A with that one: `compare` does not check the rules' version, and beside today's line a better rule would count as better reading. A wrong total deserves a column of its own beside the totals right. Write the prediction with `npm run score -- mapped <file> <commit> <name>` from drafts under `batch/runs/`, which withholds every text of a CORD receipt, and stand beside the oracle line, not only beside nought.
+- **Entry 14 (extractor B):** `npm run compare -- <oracle's results> <B's results>` says where B stands beside perfect words under our rules; B may well stand above them, and that says nothing against either; the calibration and the test oracle lines are both in `evals/results/`.
+- **Entry 15 (calibration):** two runs compare only at one threshold, so freeze the threshold before comparing anything at it, and gate threshold 4 on figures named beforehand. A gate on every figure fails between equal readers 98 times in 100 on calibration and 90 on test; one on all values sees a gap of about four points 97 and 78 times in 100. A difference whose every draw is the same has an interval of no width: print bounds from Wilson there, or mark the figure. The oracle line has no confidence, so `compare` leaves its coverage and errors out.
+- **Every entry that reads the test split:** the mapper read the test papers once; those stored readings were scored again, and what they make up counted, after the review. Another look is a line of `docs/evals/test-looks.md`.
 
 ## Departures
 

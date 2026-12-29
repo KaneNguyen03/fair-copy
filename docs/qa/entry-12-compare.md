@@ -71,3 +71,33 @@ Before each push, every added line was counted against the 7,311 printed rows of
 - The thirty labels come from one helper in one pass.
 - The better rule was scored once on calibration and not kept; its gain on test is not known.
 - `compare` was not yet used on two real readers of this project; entries 13 and 14 bring them.
+
+## After the review at `6a3a55b`
+
+The review passed the entry with six Should-fix and five Notes. Each was reproduced first; none is disputed. The mapper's rule files did not change (rules hash `045ab84fe039`).
+
+| Finding                                      | Red, before                                                                                                                                                                         | Now                                                                                                                                                       |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1, the README                               | "the `evals` workspace is a placeholder" under "Not built yet"                                                                                                                      | the scorer, `compare` and the mapper stand under what works; the oracle figure stands with the review's words, its whole papers at 48.0% after S3         |
+| S2, confidences                              | the oracle's own readings with a confidence of 0.9 against the oracle: 12 figures worse, exit 1. c13 and c14: `fieldSilent: worse true for false`, `coverage: worse true for false` | "not compared: a gives no confidence", 0 figures worse, exit 0. The other ways to leave something out were tried on the same readings (`docs/compare.md`) |
+| S3, rows nobody looked for                   | r20: `rows: predicted 1, invented 1` for 0 and 0, `whole: false for true`                                                                                                           | rows are left out where `lineItems` is not-looked-for                                                                                                     |
+| S4, the oracle line                          | words                                                                                                                                                                               | not a ceiling; the trial told whole (values up, papers wholly right 176 to 134); a table of what the line makes up                                        |
+| S5, the broken words                         | `test_broken_words_lose_digits_and_accents`: 200 sevens of 200 still there                                                                                                          | digits dropped and accents lost; the table made again, wrong totals in a column of their own                                                              |
+| S6, three rules of `compare` held by no test | with each planted, every comparison written before stays green                                                                                                                      | c15 (the document silent error), c16 (other papers of one source), c17 (a buyer), each failed by its bend                                                 |
+| N1, three mapper rules held by no test       | amounts of fifteen digits, no total from the amount due, the plain total not made the subtotal: each planted, its new test alone fails, 1 failed and 38 passed                      | three tests                                                                                                                                               |
+| N2 to N5                                     | words                                                                                                                                                                               | at entries 13 and 15 and beside threshold 4 in `docs/plan.md`, and in `docs/compare.md`                                                                   |
+
+**What moved.** Every results file was scored again from its stored prediction and compared value by value with the committed one. The three NotaBench files, the nearest-number mapper, the spike and the three made readers' hashes are the same. In the two files of the oracle line only papers wholly right and the row counts moved, in the blocks that hold FATURA (all, English, undamaged, FATURA):
+
+|                             | Calibration                       | Test                            |
+| --------------------------- | --------------------------------- | ------------------------------- |
+| papers wholly right, all    | 164 to 176 of 300 (54.7 to 58.7%) | 64 to 72 of 150 (42.7 to 48.0%) |
+| papers wholly right, FATURA | 9 to 21 of 50 (18 to 42%)         | 4 to 12 of 25 (16 to 48%)       |
+| rows given, all             | 1,323 to 1,252                    | 778 to 748                      |
+| rows invented, all          | 126 to 55                         | 52 to 22                        |
+| row precision, all          | 0.8844 to 0.9345                  | 0.8522 to 0.8864                |
+| row precision, FATURA       | 0 to none                         | 0 to none                       |
+
+**Who calls what changed.** `scoreDocument` is called by `scorecards` (so `npm run score`, `scoreRun` and `compare`), by `spike.ts` (its results are the same) and by the expectations (r20 alone fails without the change). `compareRuns` is called by `tools/compare.ts` and the comparisons. The README's oracle figure is the changed one. The golden run makes keys, records and the golden set and calls neither: `golden.yml` compares `docs/golden`, `db` and `evals/keys`, none of which changed, so it was not run.
+
+**Broken words beside the review's trial.** At 10% the review had 54.1% of the values, 202 totals right and 30 wrong; here 54.2%, 183 and 46. A dropped digit at chance r/4 each takes one from about 14 in 100 totals of six digits, some 39 of 279; the wrong totals grew by 32, from the 14 of the first table.
