@@ -2,6 +2,8 @@ name: golden
 
 on:
   workflow_dispatch:
+  push:
+    branches: [KaneNguyen03/fc-11-metrics]
 
 permissions:
   contents: read
