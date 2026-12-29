@@ -138,3 +138,99 @@ Entries 13 and 14 write it, entry 12 compares two of them, and this scorer reads
 ## The command
 
 `npm run score -- <prediction file> [--threshold 0.5] [--out evals/results/<name>.json]` reads the prediction, the keys and `docs/golden/readability.json`, and writes the results file and a table for people (`evals/results/<name>.md`). The results file holds every count and every interval, by field, source, language and damage, and nothing of a document's text. CI scores every committed prediction again and fails on any byte that differs from the committed results.
+
+## The thirty expectations, and twenty broken scorers
+
+`evals/fixtures/thirty.json` holds thirty small documents and their predictions, and `evals/fixtures/statistics.json` the statistics, each worked out by hand and committed in `b47587d`, before any line of the scorer. The thirty are invoices and receipts of every source, in English, Vietnamese and Indonesian: the plainly right and the plainly wrong; a decimal place shifted in a total, a tax and a quantity; a sign lost on a rounding, a returned line and a credit note; an amount in another currency, a CORD total read in dong; a tax number's last digit, three times; names in capitals, a curly apostrophe, an en dash, a tone mark in its old place, a dropped dot; rows swapped, one invented on top, one dropped in the middle, one split in two, one doubled, two equal rows read once; fields invented where the paper has none, and left rightly empty; doubtful values, a refused total, ambiguous dates, quantities and rates; and three sealed documents that must not count. The statistics are ECE over three sets, document silent error over three, three bootstrap intervals with their binomial reasons, the seed asked to draw the same twice, five sizes of a figure, Wilson at nought, one and nine of ten, and the sums over the thirty. `evals/src/expectations.test.ts` holds the scorer to every one of them; it agreed with all at its first run, except that my comparison read two objects' keys in another order (fixed in the test, not the scorer).
+
+Each broken scorer is the true one with one thing bent (`evals/src/bends.ts`); each must fail at least three expectations:
+
+| Broken scorer                                                    | Documents failed | Statistics failed |
+| ---------------------------------------------------------------- | ---------------- | ----------------- |
+| a decimal place forgiven (digits compared, not values)           | 3                | 6                 |
+| a sign forgiven                                                  | 3                | 9                 |
+| the currency of an amount ignored                                | 3                | 8                 |
+| a tax number's last digit forgiven                               | 3                | 6                 |
+| names compared as printed, case not folded                       | 6                | 11                |
+| quotes, dashes and tone marks not folded                         | 3                | 9                 |
+| rows paired by position, not by content                          | 4                | 8                 |
+| an invented row not counted                                      | 3                | 2                 |
+| an invented field not counted                                    | 3                | 2                 |
+| a field empty on both sides counted right                        | 3                | 1                 |
+| doubtful values counted in                                       | 3                | 10                |
+| the sealed counted in                                            | 3                | 12                |
+| the denominator the predicted values, not the true ones          | 8                | 1                 |
+| a field the source does not label scored as absent               | 27               | 1                 |
+| an ambiguous reading counted right when the truth is a candidate | 3                | 6                 |
+| the bootstrap over values, not over documents                    | 0                | 3                 |
+| the seed drawn anew                                              | 0                | 3                 |
+| ECE with the empty bins as nought                                | 0                | 4                 |
+| the silent error over all documents, not over the accepted       | 0                | 3                 |
+| figures printed however small                                    | 0                | 4                 |
+
+**One that cannot be made to fail:** the Hungarian method breaking ties between equally good pairings the other way. Two pairings that make equally many cells right and keep rows equally near their places give the same counts by definition, so no expectation can tell them apart; f26, two equal rows read once, shows it.
+
+## What the made readers show
+
+Three readers made from the answer keys and scored over the whole golden set without the sealed thirty (`evals/results/made-*.json` and `.md`, threshold 0.5): a perfect one, with confidence 1; one that says nothing; and one that says everything with confidence 1, invents a value wherever the paper has none, and misreads every tenth value (one minor unit, a day, a letter).
+
+| Reader                                 | Split       | Values | Right                           | Invented     | Whole documents right          | Accepted   | Accepted, not wholly right     | Coverage                        | Silent error, values      | Rows, precision / recall | ECE    | Doubtful left out |
+| -------------------------------------- | ----------- | ------ | ------------------------------- | ------------ | ------------------------------ | ---------- | ------------------------------ | ------------------------------- | ------------------------- | ------------------------ | ------ | ----------------- |
+| perfect                                | test        | 4666   | 100.0% (99.9 to 100.0, Wilson)  | 0 of 2599    | 100.0% (97.5 to 100.0, Wilson) | 135 of 150 | 0.0% (0.0 to 2.8, Wilson)      | 100.0% (99.9 to 100.0, Wilson)  | 0.0% (0.0 to 0.1, Wilson) | 1 / 1                    | 0      | 340               |
+| says nothing                           | test        | 4666   | 0.0% (0.0 to 0.1, Wilson)       | 0 of 2599    | 0.0% (0.0 to 2.5, Wilson)      | 0 of 150   | no document accepted           | 0.0% (0.0 to 0.1, Wilson)       | 0.0% (0.0 to 0.1, Wilson) | none / 0                 | none   | 340               |
+| says everything, sure, errs one in ten | test        | 4666   | 90.2% (89.8 to 90.6)            | 2593 of 2599 | 0.0% (0.0 to 2.5, Wilson)      | 146 of 150 | 100.0% (97.4 to 100.0, Wilson) | 100.0% (99.9 to 100.0)          | 9.8% (9.4 to 10.1)        | 0.63 / 0.63              | 0.0978 | 340               |
+| perfect                                | calibration | 8296   | 100.0% (100.0 to 100.0, Wilson) | 0 of 4755    | 100.0% (98.7 to 100.0, Wilson) | 278 of 300 | 0.0% (0.0 to 1.4, Wilson)      | 100.0% (100.0 to 100.0, Wilson) | 0.0% (0.0 to 0.1, Wilson) | 1 / 1                    | 0      | 524               |
+| says nothing                           | calibration | 8296   | 0.0% (0.0 to 0.1, Wilson)       | 0 of 4755    | 0.0% (0.0 to 1.3, Wilson)      | 0 of 300   | no document accepted           | 0.0% (0.0 to 0.1, Wilson)       | 0.0% (0.0 to 0.1, Wilson) | none / 0                 | none   | 524               |
+| says everything, sure, errs one in ten | calibration | 8296   | 90.1% (89.9 to 90.3)            | 4752 of 4755 | 0.0% (0.0 to 1.3, Wilson)      | 297 of 300 | 100.0% (98.7 to 100.0, Wilson) | 100.0% (100.0 to 100.0)         | 9.9% (9.6 to 10.1)        | 0.64 / 0.64              | 0.0987 | 524               |
+
+They read as a person would expect, with three things a person might not expect, each a rule doing what it says:
+
+- **The perfect reader is accepted on 135 of 150 test documents, not 150.** A document passes only when it gives the fields its kind needs; 11 FATURA invoices and 4 CORD receipts carry no label for one of them, so a reader that gives exactly the label gives nothing there.
+- **The reader that errs once in ten values gets rows right only 63% of the time,** since a row of four cells holds a misread one more often than not; and not one document is wholly right, since it invents a value wherever the paper has none.
+- **The first run found a fault the thirty had not.** The perfect reader showed 8 invented rows on heavily damaged papers: a truth row whose every cell is doubtful made no right cell with its own copy, so the copy stood unpaired. Rows are now paired on every cell, doubtful or not, and doubt decides only what is counted; `evals/src/rows.test.ts` holds it.
+
+## What two real readers' answers show
+
+**The spike of entry 2.** `docs/qa/spike-1/results/` holds, for 20 receipts of CORD's official dev split, the label's four amounts and what A (PaddleOCR with rules) and B (Qwen3-VL-2B) read, with A's recognition score and B's lowest token probability; no text. Scored with these rules (`evals/results/spike.json`), every count where the label has the field equals the spike's own "where labelled" column (`docs/qa/spike-1.md`): A's total 18 of 20, subtotal 10 of 12, tax 7 of 8, service 3 of 3; B's 20 of 20, 12 of 12, 7 of 8, 2 of 3. Every difference from the spike's "of 20" column has one of three causes:
+
+- **A field the label lacks and the reader left empty**: right to the spike, rightly empty here and out of the count (A: 8 subtotals, 12 taxes, 17 services; B: 2, 12 and 15). The plan's note on entry 11 names exactly this.
+- **A field the label lacks and the reader filled**: wrong to the spike, invented here (B: 6 subtotals copied from the total, 2 services).
+- **A value the spike withheld for privacy**: A's one total read as an eleven-digit number, wrong to the spike, missing here, since a withheld value is no reading.
+
+**NotaBench** (`putranst/kolektif-notabench` at `8b78f85`, MIT) publishes three free models' predictions on CORD's validation split, which is CORD's official dev split and our calibration split, with its own scorecard. Its records were read into a folder outside the repository; `npm run score -- notabench <file>` wrote each as a prediction of our shape, amounts, quantities and unit prices only, descriptions withheld and the shop and date left out (`evals/predictions/notabench-*.json`), and CI scores them again (`evals/results/notabench-*.json`). The look is logged in `docs/evals/test-looks.md`. Their receipt numbering lines up with ours: the totals agree on 98 receipts, and neither side has a total on the other 2.
+
+| Model               | Their total, over answered | Ours, over the labelled | Their tax | Ours, tax | Ours, line amounts | Ours, rows precision / recall |
+| ------------------- | -------------------------- | ----------------------- | --------- | --------- | ------------------ | ----------------------------- |
+| deepseek-v4.1-flash | 97 of 98                   | 97 of 98                | 46 of 47  | 45 of 47  | 220 of 220         | 0.82 / 0.98                   |
+| mimo-v2.5           | 88 of 88                   | 88 of 98                | 39 of 41  | 39 of 47  | 193 of 220         | 0.88 / 0.86                   |
+| mimo-v2.6-flash     | 90 of 90                   | 90 of 98                | 41 of 43  | 40 of 47  | 189 of 220         | 0.85 / 0.85                   |
+
+- **Their labels and ours** agree on every total, discount and service charge of the 100 receipts, and differ on one tax (`evals/results/notabench-*-comparison.json`): the label prints the tax with its sen, 5,272.73 rupiah; their contract holds whole rupiah and rounds it to 5,273, and DeepSeek and mimo-v2.6 read 5,273, right there and wrong here, since the two last digits are digits of the amount.
+- **Their figures stand on the receipts a model answered**; a model that failed on 10 receipts (mimo-v2.5) or 8 (mimo-v2.6) keeps them here as missing values, so the same readings give 88 of 98 here for 88 of 88 there.
+- **Their contract has no subtotal and no line discount**, so the 67 labelled subtotals and 3 line discounts are missing for every model; and it asks a unit price on every line, where CORD labels one on 50 lines, so the others are invented cells.
+- **Their row figures** need the description character for character; ours, on CORD, cannot see it (it is withheld), so our rows are right more often than their "items exact" (58% for DeepSeek).
+- **Their confidence is a word** (low, medium, high), not a number, so no calibration is scored on these files.
+
+## What later entries must know
+
+- **Entry 12 (`compare`, baselines):** compare two results files of the same keys and the same threshold; the scorer refuses nothing that is not its own shape, so `compare` checks that the two runs read the same keys (`evals/keys/` at one commit) and the same `readability.json`. The paired bootstrap draws the same documents for both systems from the seed. The empty baseline is the reader that says nothing, already in `evals/results/made-silent.json`.
+- **Entries 13 and 14 (the readers' runs):** write the shape above, one file a reader and a run, refused documents as refusals; leave the sealed thirty out (`sealed.unsealed`); for CORD, write amounts, quantities and unit prices with their texts only when they read as valid values within the bound, withhold every description and every other text, and never commit OCR words. Commit the prediction under `evals/predictions/`; CI scores it again.
+- **Entry 15 (calibration):** fit only on `fitting(entries)` of the calibration keys; choose and freeze the threshold there; report calibration by kind of paper; and read ECE as this page defines it, ten bins, empty ones out.
+- **Entry 16 (reconciliation):** the straight-through rate adds its decision to "accepted and wholly right"; score `reasons` as well as `decision`, on its own cases.
+- **Entry 19 (the scorecard):** print only what the results files print, with each figure's n and interval; print nothing the results file marks too small; label CORD "possibly seen in training", and say beside FATURA that its labels disagree with its pages on many dates and totals.
+
+## Departures
+
+- **Line descriptions of CORD are not scored in what CI recomputes:** no text of a CORD receipt may be committed, so neither the key nor a committed prediction holds one. The plan's cell accuracy on CORD stands on quantities, unit prices, discounts and amounts.
+- **Exact scoring of CORD** covers only texts that are pure numbers; the others are withheld in the key and left out of the exact count.
+- **The document silent error counts a missing or invented field,** where the plan says "any wrong field": a field the reader did not give, or made up, slips through acceptance the same way.
+- **Answer keys are committed** (`evals/keys/`, 3.3 MB): the generated papers' truths without their places, FATURA's with its attribution, CORD's numbers. Without them CI could not score anything again; `npm run golden` writes them and the workflow compares them byte for byte on both platforms.
+- **A document is accepted only when it gives the fields its kind needs** (an invoice: supplier, number, total; a receipt: its total; an order: its number), a rule the plan leaves open. Entry 15 may change the list; this entry fixes one so that "accepted" means something today.
+- **Identifiers fold an en dash into a hyphen,** where `core` keeps it: the scorer judges what a reader read, `core` keeps what the paper printed.
+
+## Limits
+
+- The thirty expectations and the scorer come from one hand; the twenty broken scorers, the spike, NotaBench and the made readers check them from other sides, but no other person worked the expectations out.
+- Two CORD readers' published predictions were scored, on 100 receipts, and one dataset's labels compared; no published predictions on FATURA or on Vietnamese papers were found.
+- The threshold of 0.5 in the fixtures and the made readers is no choice; entry 15 chooses one.
+- A confidence given as a word, as NotaBench's, has no calibration here.
