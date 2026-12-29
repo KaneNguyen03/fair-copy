@@ -1,0 +1,31 @@
+{
+ "model": "mimo-v2.6-flash:free",
+ "rows": 100,
+ "answered": 92,
+ "fields": {
+  "total": {
+   "labelDiffers": 0,
+   "theirsRight": 90,
+   "theirsOf": 90,
+   "answered": 92
+  },
+  "discount": {
+   "labelDiffers": 0,
+   "theirsRight": 4,
+   "theirsOf": 4,
+   "answered": 92
+  },
+  "tax": {
+   "labelDiffers": 1,
+   "theirsRight": 41,
+   "theirsOf": 43,
+   "answered": 92
+  },
+  "serviceCharge": {
+   "labelDiffers": 0,
+   "theirsRight": 11,
+   "theirsOf": 11,
+   "answered": 92
+  }
+ }
+}

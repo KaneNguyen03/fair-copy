@@ -349,3 +349,35 @@ def test_no_two_papers_meet_a_rule_between_them() -> None:
                 assert a["number"] != b["number"], (one["id"], other["id"])
                 assert not (a["total"] == b["total"] and days <= 8)
                 assert a["poNumber"] is None or a["poNumber"] != b["poNumber"]
+
+
+def test_the_answer_keys_look_for_no_currency_printed_only_as_a_symbol() -> None:
+    found: dict[str, set[str]] = {}
+    for split in ("test", "calibration"):
+        key = json.loads(
+            (ROOT / "evals" / "keys" / f"generated-{split}.json").read_text()
+        )
+        for document in key["documents"]:
+            paper = str(document["id"]).rsplit("-", 1)[0]
+            status = document["truth"]["fields"]["currency"]["status"]
+            found.setdefault(paper, set()).add(status)
+    assert found["generated-receipt"] == {"not-looked-for"}
+    assert found["generated-vn2"] == {"not-looked-for"}
+    assert all("absent" not in statuses for statuses in found.values())
+
+
+def test_the_answer_keys_hold_every_unsealed_document_and_no_sealed_one() -> None:
+    kept = {str(item["id"]) for item in sealed.unsealed(ITEMS)}
+    for split in ("test", "calibration"):
+        for source in ("generated", "cord", "fatura"):
+            key = json.loads(
+                (ROOT / "evals" / "keys" / f"{source}-{split}.json").read_text()
+            )
+            wanted = sorted(
+                str(item["id"])
+                for item in ITEMS
+                if item["split"] == split
+                and item["source"] == source
+                and str(item["id"]) in kept
+            )
+            assert [document["id"] for document in key["documents"]] == wanted

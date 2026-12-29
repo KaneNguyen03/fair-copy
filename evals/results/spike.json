@@ -1,0 +1,197 @@
+{
+ "source": "The spike of entry 2 (docs/qa/spike-1.md): two readers on 20 receipts of CORD's official dev split, as committed; amounts only.",
+ "rows": [
+  {
+   "reader": "A",
+   "field": "total",
+   "receipts": 20,
+   "ours": {
+    "right": 18,
+    "wrong": 1,
+    "missing": 1,
+    "invented": 0,
+    "empty": 0,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 18
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 0,
+    "wrong to the spike, invented here": 0,
+    "wrong to the spike, missing here": 1,
+    "right to both": 18,
+    "wrong to both": 1,
+    "other": 0
+   }
+  },
+  {
+   "reader": "A",
+   "field": "subtotal",
+   "receipts": 20,
+   "ours": {
+    "right": 10,
+    "wrong": 0,
+    "missing": 2,
+    "invented": 0,
+    "empty": 8,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 18
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 8,
+    "wrong to the spike, invented here": 0,
+    "wrong to the spike, missing here": 2,
+    "right to both": 10,
+    "wrong to both": 0,
+    "other": 0
+   }
+  },
+  {
+   "reader": "A",
+   "field": "tax",
+   "receipts": 20,
+   "ours": {
+    "right": 7,
+    "wrong": 1,
+    "missing": 0,
+    "invented": 0,
+    "empty": 12,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 19
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 12,
+    "wrong to the spike, invented here": 0,
+    "wrong to the spike, missing here": 0,
+    "right to both": 7,
+    "wrong to both": 1,
+    "other": 0
+   }
+  },
+  {
+   "reader": "A",
+   "field": "service",
+   "receipts": 20,
+   "ours": {
+    "right": 3,
+    "wrong": 0,
+    "missing": 0,
+    "invented": 0,
+    "empty": 17,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 20
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 17,
+    "wrong to the spike, invented here": 0,
+    "wrong to the spike, missing here": 0,
+    "right to both": 3,
+    "wrong to both": 0,
+    "other": 0
+   }
+  },
+  {
+   "reader": "B",
+   "field": "total",
+   "receipts": 20,
+   "ours": {
+    "right": 20,
+    "wrong": 0,
+    "missing": 0,
+    "invented": 0,
+    "empty": 0,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 20
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 0,
+    "wrong to the spike, invented here": 0,
+    "wrong to the spike, missing here": 0,
+    "right to both": 20,
+    "wrong to both": 0,
+    "other": 0
+   }
+  },
+  {
+   "reader": "B",
+   "field": "subtotal",
+   "receipts": 20,
+   "ours": {
+    "right": 12,
+    "wrong": 0,
+    "missing": 0,
+    "invented": 6,
+    "empty": 2,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 14
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 2,
+    "wrong to the spike, invented here": 6,
+    "wrong to the spike, missing here": 0,
+    "right to both": 12,
+    "wrong to both": 0,
+    "other": 0
+   }
+  },
+  {
+   "reader": "B",
+   "field": "tax",
+   "receipts": 20,
+   "ours": {
+    "right": 7,
+    "wrong": 1,
+    "missing": 0,
+    "invented": 0,
+    "empty": 12,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 19
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 12,
+    "wrong to the spike, invented here": 0,
+    "wrong to the spike, missing here": 0,
+    "right to both": 7,
+    "wrong to both": 1,
+    "other": 0
+   }
+  },
+  {
+   "reader": "B",
+   "field": "service",
+   "receipts": 20,
+   "ours": {
+    "right": 2,
+    "wrong": 1,
+    "missing": 0,
+    "invented": 2,
+    "empty": 15,
+    "unsettled": 0
+   },
+   "theirs": {
+    "right": 17
+   },
+   "differences": {
+    "right to the spike, rightly empty here": 15,
+    "wrong to the spike, invented here": 2,
+    "wrong to the spike, missing here": 0,
+    "right to both": 2,
+    "wrong to both": 1,
+    "other": 0
+   }
+  }
+ ]
+}

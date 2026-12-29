@@ -2,3 +2,6 @@ package-lock.json
 docs/plan.md
 docs/generator/samples/
 docs/golden/
+evals/keys/
+evals/predictions/
+evals/results/

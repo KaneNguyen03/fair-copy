@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { status } from "@fair-copy/evals";
+import { bendNames, scoreRun, straight } from "@fair-copy/evals";
 
 describe("@fair-copy/evals", () => {
-  it("resolves by its workspace name and says it is not built yet", () => {
-    expect(status).toBe("not built yet");
+  it("resolves by its workspace name and gives the scorer and its twenty-five broken twins", () => {
+    expect(typeof scoreRun).toBe("function");
+    expect(straight.size).toBe(0);
+    expect(bendNames).toHaveLength(25);
   });
 });

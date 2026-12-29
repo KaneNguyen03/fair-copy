@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
-from fair_copy_batch.golden import cases, readable, sealed, sets, trivial
+from fair_copy_batch.golden import cases, keys, readable, sealed, sets, trivial
 
 
 def label_fields(items: list[dict[str, object]]) -> dict[str, dict[str, int]]:
@@ -63,6 +63,7 @@ def made() -> None:
     items, truths = sets.all_sets()
     sets.written_json(sets.OUT / "sets.json", items)
     sealed.written(items)
+    keys.written(items, truths)
     for split, cases_file, seed_file in (
         ("test", "cases.json", "seed.sql"),
         ("dev", "cases-dev.json", "seed-dev.sql"),

@@ -1,0 +1,31 @@
+{
+ "model": "deepseek-v4.1-flash:free",
+ "rows": 100,
+ "answered": 100,
+ "fields": {
+  "total": {
+   "labelDiffers": 0,
+   "theirsRight": 97,
+   "theirsOf": 98,
+   "answered": 100
+  },
+  "discount": {
+   "labelDiffers": 0,
+   "theirsRight": 5,
+   "theirsOf": 5,
+   "answered": 100
+  },
+  "tax": {
+   "labelDiffers": 1,
+   "theirsRight": 46,
+   "theirsOf": 47,
+   "answered": 100
+  },
+  "serviceCharge": {
+   "labelDiffers": 0,
+   "theirsRight": 13,
+   "theirsOf": 13,
+   "answered": 100
+  }
+ }
+}
