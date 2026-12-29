@@ -46,8 +46,8 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'cord/0 cord/1' }}
-          COPIES: ${{ inputs.copies || '1' }}
+          ONLY: ${{ inputs.only || '' }}
+          COPIES: ${{ inputs.copies || '4' }}
           TRIES: ${{ inputs.tries || '1600/0.4/latin' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac

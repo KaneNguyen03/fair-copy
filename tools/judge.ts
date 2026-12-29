@@ -1,3 +1,4 @@
+import type { Scored } from "../evals/src/document.ts";
 import type { KeyEntry } from "../evals/src/score.ts";
 import { scorecards } from "../evals/src/score.ts";
 import { type Prediction, readingsOf } from "../evals/src/prediction.ts";
@@ -25,6 +26,19 @@ const { readFileSync, writeFileSync }: Files = await import(
   filesWithoutNodeTypes
 );
 
+export const verdictsOf = (scored: Scored): [string, string][] => [
+  ...Object.entries(scored.fields).map(([name, one]): [string, string] => [
+    name,
+    one?.verdict ?? "none",
+  ]),
+  ...scored.cells.flatMap((row, index) =>
+    Object.entries(row).map(([cell, one]): [string, string] => [
+      `row-${String(index)}-${cell}`,
+      one?.verdict ?? "none",
+    ]),
+  ),
+];
+
 export const judged = (prediction: Prediction, truths: Truths): Judged[] =>
   scorecards(
     truths.entries,
@@ -37,18 +51,7 @@ export const judged = (prediction: Prediction, truths: Truths): Judged[] =>
     id,
     source,
     language,
-    values: [
-      ...Object.entries(scored.fields).map(([name, one]): [string, string] => [
-        name,
-        one?.verdict ?? "none",
-      ]),
-      ...scored.cells.flatMap((row, index) =>
-        Object.entries(row).map(([cell, one]): [string, string] => [
-          `row-${String(index)}-${cell}`,
-          one?.verdict ?? "none",
-        ]),
-      ),
-    ],
+    values: verdictsOf(scored),
     rows: scored.rows,
     whole: scored.whole,
   }));
