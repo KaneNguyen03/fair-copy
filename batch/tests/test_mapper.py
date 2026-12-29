@@ -54,7 +54,7 @@ def test_a_label_word_inside_another_word_is_no_label(text: str) -> None:
         ("TOTAL 45.000", "total"),
         ("T0TAL: 45.000", "total"),
         ("5UBTOTAL 45.000", "subtotal"),
-        ("PB1 10% 4.500", "tax"),
+        ("PB1 11% 4.500", "tax"),
         ("TATAL 45.000", "total"),
         ("Tổng tiền thanh toán: 45.000", "total"),
         ("Tong tien thanh toan: 45.000", "total"),
@@ -85,18 +85,18 @@ def test_a_printed_amount_is_an_amount(text: str) -> None:
 def test_the_total_is_taken_by_its_label_and_not_by_its_size() -> None:
     mapped = mapped_words(
         page(
-            (0.05, 0.10, "Nasi goreng"),
-            (0.60, 0.10, "35.000"),
-            (0.05, 0.13, "Ayam bakar"),
-            (0.60, 0.13, "50.000"),
+            (0.05, 0.10, "Harbour soup"),
+            (0.60, 0.10, "35.250"),
+            (0.05, 0.13, "Quince pie"),
+            (0.60, 0.13, "51.181"),
             (0.05, 0.20, "TOTAL"),
-            (0.60, 0.20, "85.000"),
+            (0.60, 0.20, "86.431"),
             (0.05, 0.23, "TUNAI"),
             (0.60, 0.23, "100.000"),
         )
     )
-    assert mapped.fields["total"][0] == "85.000"
-    assert [row["amount"][0] for row in mapped.rows] == ["35.000", "50.000"]
+    assert mapped.fields["total"][0] == "86.431"
+    assert [row["amount"][0] for row in mapped.rows] == ["35.250", "51.181"]
 
 
 def test_lines_are_read_by_the_columns_of_their_header() -> None:
@@ -137,8 +137,8 @@ def test_a_generated_paper_maps_to_its_printed_fields() -> None:
 
 
 def test_breaks_are_drawn_from_the_seed_and_change_nothing_at_rate_nought() -> None:
-    words = page((0.05, 0.10, "TOTAL"), (0.60, 0.10, "85.000"))
-    assert {word.text for word in broken(words, 0.0, "seed")} == {"TOTAL", "85.000"}
+    words = page((0.05, 0.10, "TOTAL"), (0.60, 0.10, "86.431"))
+    assert {word.text for word in broken(words, 0.0, "seed")} == {"TOTAL", "86.431"}
     once = broken(words * 20, 0.4, "seed")
     assert once == broken(words * 20, 0.4, "seed")
     assert once != broken(words * 20, 0.4, "another seed")
@@ -148,7 +148,7 @@ def test_the_nearest_number_mapper_takes_whatever_number_is_nearest() -> None:
     mapped = nearest_number(
         page(
             (0.05, 0.20, "TOTAL"),
-            (0.60, 0.20, "85.000"),
+            (0.60, 0.20, "86.431"),
             (0.05, 0.22, "CASH 100.000"),
         )
     )
@@ -164,9 +164,9 @@ def test_the_mapper_never_takes_a_sealed_document() -> None:
 
 
 def test_lines_follow_the_paper_not_the_order_of_the_words() -> None:
-    words = page((0.60, 0.10, "85.000"), (0.05, 0.10, "TOTAL"), (0.05, 0.20, "x"))
+    words = page((0.60, 0.10, "86.431"), (0.05, 0.10, "TOTAL"), (0.05, 0.20, "x"))
     assert [line.text for line in lines_of(list(reversed(words)))] == [
-        "TOTAL 85.000",
+        "TOTAL 86.431",
         "x",
     ]
 
