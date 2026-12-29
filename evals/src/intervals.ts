@@ -6,6 +6,7 @@ export const z = 1.959964;
 export const fewestDocuments = 10;
 export const fewestValues = 20;
 export const fewestParties = 5;
+export const mostApproximateParties = 11;
 export const largestShare = 1 / 3;
 export const bins = 10;
 

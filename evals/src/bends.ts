@@ -19,6 +19,11 @@ export const bendNames = [
   "empty bins as nought",
   "silent error over all documents",
   "small figures printed",
+  "invented cell forgiven in whole",
+  "leading zeros dropped",
+  "fields given the values' interval",
+  "document without a reading dropped",
+  "invented rate over every value",
 ] as const;
 
 export type BendName = (typeof bendNames)[number];

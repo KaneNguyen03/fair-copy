@@ -7,6 +7,7 @@ import {
   ece,
   type Interval,
   interval,
+  mostApproximateParties,
   type Point,
   printable,
   type Unit,
@@ -29,6 +30,7 @@ export type Figure = {
   documents: number;
   parties: number | null;
   printed: boolean;
+  approximate: boolean;
   share: number | null;
   interval: Interval | null;
   wilson: Interval | null;
@@ -100,6 +102,7 @@ export const figure = (
       documents,
       parties: partyField ? groups.size : null,
       printed: false,
+      approximate: false,
       share: null,
       interval: null,
       wilson: null,
@@ -114,14 +117,20 @@ export const figure = (
         })),
       ])
     : units;
+  const everyPartyAlike = partyField && (right === 0 || right === of);
   return {
     right,
     of,
     documents,
     parties: partyField ? groups.size : null,
     printed: true,
+    approximate: partyField && groups.size <= mostApproximateParties,
     share: rounded(right / of),
-    interval: roundedInterval(interval(resampledUnits, name, bends)),
+    interval: roundedInterval(
+      everyPartyAlike
+        ? wilson(right === 0 ? 0 : groups.size, groups.size)
+        : interval(resampledUnits, name, bends),
+    ),
     wilson: roundedInterval(wilson(right, of)),
   };
 };
@@ -223,6 +232,14 @@ export const block = (
 ): Block => {
   const all = (value: Value): boolean => counted(value);
   const right = (value: Value): boolean => value.verdict === "right";
+  const valuesFigure = valueFigure(
+    cards,
+    all,
+    right,
+    null,
+    `${name}/values`,
+    bends,
+  );
   const fields: Block["fields"] = {};
   for (const field of fieldOrder) {
     const values = cards.flatMap((card) =>
@@ -233,15 +250,19 @@ export const block = (
     }
     const count = (verdict: string): number =>
       values.filter((value) => value.verdict === verdict).length;
+    const own = valueFigure(
+      cards,
+      (value) => value.field === field && counted(value),
+      right,
+      partyOf(field),
+      `${name}/${field}`,
+      bends,
+    );
     fields[field] = {
-      ...valueFigure(
-        cards,
-        (value) => value.field === field && counted(value),
-        right,
-        partyOf(field),
-        `${name}/${field}`,
-        bends,
-      ),
+      ...own,
+      interval: bends.has("fields given the values' interval")
+        ? valuesFigure.interval
+        : own.interval,
       exact: values.filter((value) => counted(value) && value.exact === "right")
         .length,
       wrong: count("wrong"),
@@ -252,14 +273,6 @@ export const block = (
   }
   const values = cards.flatMap((card) => card.scored.values);
   const { right: tallied, scored } = tally(values, bends);
-  const valuesFigure = valueFigure(
-    cards,
-    all,
-    right,
-    null,
-    `${name}/values`,
-    bends,
-  );
   const points: Point[] = values.flatMap((value) =>
     (value.verdict === "right" || value.verdict === "wrong") &&
     value.confidence !== null
@@ -299,9 +312,12 @@ export const block = (
     ),
     invented: {
       invented: values.filter((value) => value.verdict === "invented").length,
-      of: values.filter(
-        (value) => value.verdict === "invented" || value.verdict === "empty",
-      ).length,
+      of: bends.has("invented rate over every value")
+        ? values.length
+        : values.filter(
+            (value) =>
+              value.verdict === "invented" || value.verdict === "empty",
+          ).length,
     },
     whole: documentFigure(
       scoredCards,

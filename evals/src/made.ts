@@ -77,6 +77,7 @@ export const misread = (kind: Kind, value: unknown): unknown => {
     case "taxId":
       return { ...found, id: lastChanged(String(found["id"])) };
     case "name":
+    case "address":
       return `${String(value)}x`;
     case "currency":
       return value === "GBP" ? "USD" : "GBP";
@@ -103,6 +104,7 @@ const made = (kind: Kind, currency: string | null): unknown => {
     case "taxId":
       return { country: null, id: "0100000007" };
     case "name":
+    case "address":
       return "made up";
     case "currency":
       return money;

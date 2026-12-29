@@ -76,7 +76,10 @@ export const scoreRun = (
     ...new Set(entries.map((entry) => entry.split)),
   ].sort()) {
     const members = entries.filter((entry) => entry.split === split);
-    const cards: Scorecard[] = members.map((entry) => ({
+    const read = bends.has("document without a reading dropped")
+      ? members.filter((entry) => readings.has(entry.id))
+      : members;
+    const cards: Scorecard[] = read.map((entry) => ({
       id: entry.id,
       source: entry.source,
       language: entry.language,
@@ -111,14 +114,14 @@ const percent = (value: number): string => `${(value * 100).toFixed(1)}%`;
 
 const shown = (figure: Figure): string =>
   figure.printed && figure.share !== null && figure.interval !== null
-    ? `${percent(figure.share)} (${percent(figure.interval.lower)} to ${percent(figure.interval.upper)}${figure.interval.by === "wilson" ? ", Wilson" : ""})`
+    ? `${percent(figure.share)} (${percent(figure.interval.lower)} to ${percent(figure.interval.upper)}${figure.interval.by === "wilson" ? ", Wilson" : ""}${figure.approximate ? ", approximate" : ""})`
     : `${figure.right} of ${figure.of}, too few to print`;
 
 export const table = (results: Results): string => {
   const lines = [
     `# ${results.reader}`,
     "",
-    `Threshold ${results.threshold}. Over all documents, by source and by level of damage; by language and by kind of damage in the results file. Shares with their 95% interval: bootstrap by document (by party for supplier and buyer fields), or Wilson where marked. A figure on fewer than 10 documents or 20 values, or with one document holding more than a third of its values, prints its counts only.`,
+    `Threshold ${results.threshold}. Over all documents, by source and by level of damage; by language and by kind of damage in the results file. Shares with their 95% interval: bootstrap by document (by party for supplier and buyer fields), or Wilson where marked (over the parties for a party field right or wrong on every paper); a party field's interval on eleven parties or fewer is marked approximate. A figure on fewer than 10 documents or 20 values, or with one document holding more than a third of its values, prints its counts only.`,
   ];
   for (const [split, found] of Object.entries(results.splits)) {
     lines.push("", `## ${split}: ${found.documents} documents`);

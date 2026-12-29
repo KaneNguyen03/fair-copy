@@ -198,21 +198,21 @@ export const scoreDocument = (
     right: counted.filter((row) => row.right).length,
     invented: rows.invented.length,
   };
-  const invented = Object.values(fields).filter(
-    (judged) => judged?.verdict === "invented",
-  ).length;
+  const forgiven = bends.has("invented cell forgiven in whole")
+    ? Object.values(fields).filter((judged) => judged?.verdict === "invented")
+        .length
+    : count("invented");
   return {
     values,
     fields,
     cells,
     rows: summary,
-    invented,
-    empty: Object.values(fields).filter((judged) => judged?.verdict === "empty")
-      .length,
+    invented: count("invented"),
+    empty: count("empty"),
     doubtful: count("doubtful"),
     whole:
       scored > 0 &&
-      count("wrong") + count("missing") + invented + summary.invented === 0,
+      count("wrong") + count("missing") + forgiven + summary.invented === 0,
     accepted: acceptedDocument(truth, reading, threshold),
   };
 };

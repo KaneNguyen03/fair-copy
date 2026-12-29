@@ -12,6 +12,7 @@ export type Kind =
   | "identifier"
   | "taxId"
   | "name"
+  | "address"
   | "currency"
   | "bank";
 
@@ -35,10 +36,10 @@ export type AnyField = {
 export const fieldKinds: Record<FieldName, Kind> = {
   supplierName: "name",
   supplierTaxId: "taxId",
-  supplierAddress: "name",
+  supplierAddress: "address",
   buyerName: "name",
   buyerTaxId: "taxId",
-  buyerAddress: "name",
+  buyerAddress: "address",
   series: "identifier",
   number: "identifier",
   issueDate: "date",
@@ -103,8 +104,19 @@ const folded = (text: string, bends: Bends): string =>
 
 const separators = /[\s\-./\\_#:]/gu;
 
-const identifier = (text: string, bends: Bends): string =>
-  folded(text, bends).toUpperCase().replace(separators, "");
+const leadingZeros = /(^|\D)0+(?=\d)/gu;
+
+const identifier = (text: string, bends: Bends): string => {
+  const plain = folded(text, bends).toUpperCase().replace(separators, "");
+  return bends.has("leading zeros dropped")
+    ? plain.replace(leadingZeros, "$1")
+    : plain;
+};
+
+const addressSeparators = /\s*[,\n\r]+\s*|\s+/gu;
+
+const address = (text: string, bends: Bends): string =>
+  folded(text, bends).replace(addressSeparators, " ").trim();
 
 type Numberish = Record<string, unknown>;
 
@@ -178,6 +190,10 @@ export const sameValue = (
       return taxDigits(truth, bends) === taxDigits(prediction, bends);
     case "name":
       return folded(String(truth), bends) === folded(String(prediction), bends);
+    case "address":
+      return (
+        address(String(truth), bends) === address(String(prediction), bends)
+      );
     case "bank":
       return (["scheme", "number", "bankCode"] as const).every(
         (key) => (truth as Numberish)[key] === (prediction as Numberish)[key],
@@ -230,7 +246,7 @@ const valueVerdict = (
 ): Verdict => {
   if (hasValue(prediction)) {
     const same =
-      kind === "name" && bends.has("case not folded")
+      (kind === "name" || kind === "address") && bends.has("case not folded")
         ? exactText(String(truth.text)) === exactText(String(prediction.text))
         : sameValue(kind, truth.value, prediction.value, bends);
     return same ? "right" : "wrong";

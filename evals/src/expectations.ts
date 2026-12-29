@@ -1,8 +1,15 @@
 import type { Document } from "@fair-copy/core";
+import review from "../fixtures/review.json" with { type: "json" };
 import statistics from "../fixtures/statistics.json" with { type: "json" };
 import thirty from "../fixtures/thirty.json" with { type: "json" };
 import type { Bends } from "./bends.ts";
-import { type Reading, type Scored, scoreDocument, tally } from "./document.ts";
+import {
+  type Reading,
+  type Scored,
+  scoreDocument,
+  tally,
+  type Value,
+} from "./document.ts";
 import { cellNames, fieldNames, type Verdict } from "./fields.ts";
 import {
   documentSilent,
@@ -14,6 +21,8 @@ import {
   type Unit,
   wilson,
 } from "./intervals.ts";
+import { type KeyEntry, scoreRun } from "./score.ts";
+import { block, figure, type Scorecard, slices } from "./summary.ts";
 
 type Spec =
   string | { t: string; v?: unknown; candidates?: unknown[]; invalid?: string };
@@ -60,6 +69,7 @@ type Case = {
 };
 
 export const cases = thirty.cases as unknown as Case[];
+export const reviewCases = review.cases as unknown as Case[];
 export const threshold = thirty.threshold;
 
 const field = (spec: Spec | undefined): Record<string, unknown> => {
@@ -477,6 +487,174 @@ export const statisticsFailures = (bends: Bends): string[] => {
         `the thirty, ${name}: ${JSON.stringify(got)} for ${JSON.stringify(wanted)}`,
       );
     }
+  }
+  return [...failures, ...reviewFailures(bends)];
+};
+
+const madeValue = (field: string, right: boolean): Value => ({
+  path: field,
+  field,
+  verdict: right ? "right" : "wrong",
+  exact: null,
+  confidence: 0.9,
+  accepted: true,
+  refused: false,
+});
+
+const madeScored = (values: Value[]): Scored => ({
+  values,
+  fields: {},
+  cells: [],
+  rows: { truth: 0, predicted: 0, right: 0, invented: 0 },
+  invented: 0,
+  empty: 0,
+  doubtful: 0,
+  whole: values.every((value) => value.verdict === "right"),
+  accepted: true,
+});
+
+const cardOf = (
+  id: string,
+  source: string,
+  language: string,
+  scored: Scored,
+): Scorecard => ({
+  id,
+  source,
+  language,
+  damage: null,
+  supplier: id,
+  buyer: id,
+  scored,
+});
+
+const reviewFailures = (bends: Bends): string[] => {
+  const failures: string[] = [];
+  const differs = (name: string, found: unknown, wanted: unknown): void => {
+    if (!same(found, wanted)) {
+      failures.push(
+        `${name}: ${JSON.stringify(found)} for ${JSON.stringify(wanted)}`,
+      );
+    }
+  };
+  const apart = (
+    name: string,
+    found: { lower: number; upper: number } | null | undefined,
+    wanted: number[],
+  ): void => {
+    if (
+      !near(found?.lower ?? -1, wanted[0] ?? -2) ||
+      !near(found?.upper ?? -1, wanted[1] ?? -2)
+    ) {
+      failures.push(`${name}: ${JSON.stringify(found)}`);
+    }
+  };
+  for (const one of review.statistics.parties) {
+    const groups = new Map(
+      one.parties.map((size, index) => [
+        `party-${index}`,
+        Array.from({ length: size }, () => ({
+          right: one.right ? 1 : 0,
+          of: 1,
+        })),
+      ]),
+    );
+    const units = [...groups.values()].flat();
+    const found = figure(groups, units.length, true, one.id, bends, units);
+    apart(one.id, found.interval, one.interval);
+    differs(`${one.id}, approximate`, found.approximate, one.approximate);
+  }
+  const fields = review.statistics.fieldIntervals;
+  const made = block(
+    Array.from({ length: fields.documents }, (_, index) =>
+      cardOf(
+        `made-${index}`,
+        "generated",
+        "en",
+        madeScored([
+          ...fields.rightFields.map((name) => madeValue(name, true)),
+          madeValue(fields.wrongField, index >= fields.wrongIn),
+        ]),
+      ),
+    ),
+    fields.id,
+    bends,
+  );
+  for (const name of fields.rightFields) {
+    apart(
+      `${fields.id}, ${name}`,
+      made.fields[name]?.interval,
+      fields.interval,
+    );
+  }
+  const unread = review.statistics.unread;
+  const base = cases.find((one) => one.id === unread.case);
+  if (base !== undefined) {
+    const truth = built(base, "truth");
+    const entries: KeyEntry[] = ["read", "unread"].map((id) => ({
+      id,
+      source: "generated",
+      split: "test",
+      language: "en",
+      damage: null,
+      supplier: id,
+      buyer: id,
+      fit: true,
+      truth,
+    }));
+    const run = scoreRun(
+      unread.id,
+      entries,
+      new Map([["read", readingOf(base)]]),
+      new Map(),
+      threshold,
+      bends,
+    ).splits["test"];
+    const all = run?.blocks["all"];
+    differs(`${unread.id}, documents`, run?.documents, unread.documents);
+    differs(
+      `${unread.id}, without a reading`,
+      run?.withoutReading,
+      unread.withoutReading,
+    );
+    differs(
+      `${unread.id}, values`,
+      [all?.values.right, all?.values.of],
+      unread.values,
+    );
+    differs(
+      `${unread.id}, whole`,
+      [all?.whole.right, all?.whole.of],
+      unread.whole,
+    );
+    differs(
+      `${unread.id}, accepted`,
+      [all?.accepted.documents, all?.accepted.of],
+      unread.accepted,
+    );
+  }
+  const rate = review.statistics.inventedRate;
+  const blocks = new Map(
+    slices(
+      cases.flatMap((one) => {
+        const scored = scoreCase(one, bends);
+        return scored === null
+          ? []
+          : [
+              cardOf(
+                one.id,
+                one.context.source,
+                (one.context.locale ?? "").slice(0, 2),
+                scored,
+              ),
+            ];
+      }),
+    ),
+  );
+  for (const [name, wanted] of Object.entries(rate.slices)) {
+    const members = blocks.get(name) ?? [];
+    const found = block(members, `${rate.id}/${name}`, bends).invented;
+    differs(`${rate.id}, ${name}`, [found.invented, found.of], wanted);
   }
   return failures;
 };

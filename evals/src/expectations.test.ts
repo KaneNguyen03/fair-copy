@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { bendNames, straight } from "./bends.ts";
-import { caseFailures, cases, statisticsFailures } from "./expectations.ts";
+import {
+  caseFailures,
+  cases,
+  reviewCases,
+  statisticsFailures,
+} from "./expectations.ts";
 
-describe("the thirty expectations worked out by hand", () => {
-  it.each(cases.map((one) => [one.id, one] as const))(
+const everyCase = [...cases, ...reviewCases];
+
+describe("the expectations worked out by hand", () => {
+  it.each(everyCase.map((one) => [one.id, one] as const))(
     "%s comes out as written",
     (_, one) => {
       expect(caseFailures(one, straight)).toEqual([]);
@@ -15,13 +22,13 @@ describe("the thirty expectations worked out by hand", () => {
   });
 });
 
-describe("twenty broken scorers", () => {
+describe("twenty-five broken scorers", () => {
   it.each(bendNames.map((name) => [name] as const))(
     "%s fails at least three expectations",
     (name) => {
       const bends = new Set([name]);
       const failed =
-        cases.filter((one) => caseFailures(one, bends).length > 0).length +
+        everyCase.filter((one) => caseFailures(one, bends).length > 0).length +
         statisticsFailures(bends).length;
       expect(failed).toBeGreaterThanOrEqual(3);
     },
