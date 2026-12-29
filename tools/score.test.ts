@@ -201,6 +201,28 @@ describe("the mapper's readings", () => {
     expect(generated).toContain("A made-up shop");
   });
 
+  it("withhold an amount of a receipt from 100 million on", () => {
+    const paper = draft("cord");
+    const amounts = (text: string) =>
+      mapped("cord", {
+        ...paper,
+        fields: { ...paper.fields, total: field(text) },
+        lineItems: {
+          ...paper.lineItems,
+          rows: paper.lineItems.rows.map((row) => ({
+            ...row,
+            unitPrice: field(text),
+          })),
+        },
+      })?.document;
+    const kept = JSON.stringify(amounts("99.999.999"));
+    expect(kept).toContain('"minor":9999999900');
+    expect(kept).toContain('"micro":99999999000000');
+    const held = JSON.stringify(amounts("100.000.000"));
+    expect(held).not.toContain("10000000000");
+    expect(held).not.toContain("100.000.000");
+  });
+
   it("carry the flags of the header beside those of the lines", () => {
     const paper = draft("generated");
     const contradicted = {

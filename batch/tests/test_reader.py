@@ -1,6 +1,7 @@
 import copy
 import json
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -8,16 +9,18 @@ from fair_copy_batch.generator.truth import fill
 from fair_copy_batch.golden import sealed, sets
 from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.mapper.words import lines_of, seen_words
-from fair_copy_batch.reader import frozen, losses, outlet
+from fair_copy_batch.reader import checks, frozen, losses, outlet, runs
 from fair_copy_batch.reader.checks import in_place, problems
 from fair_copy_batch.reader.mapping import drafts_of, words_of
 from fair_copy_batch.reader.pictures import shard_of
+from fair_copy_batch.reader.shards import LeakError, packed, papers_read
 from fair_copy_batch.reader.stored import (
     ROOT,
     SETTINGS,
     Page,
     Quad,
     TextLine,
+    as_json,
     from_json,
     page_key,
 )
@@ -348,7 +351,11 @@ def test_a_paper_without_a_result_is_refused_by_name_and_stays_in_the_run() -> N
 
 @pytest.mark.parametrize("split", SPLITS)
 def test_a_withheld_receipt_passes_the_outlet(split: str) -> None:
-    for reader in ("oracle-words-our-rules", "extractor-a"):
+    for reader in (
+        "oracle-words-our-rules",
+        "extractor-a",
+        "words-of-a-the-nearest-number",
+    ):
         documents = committed("predictions", split, reader)["documents"]
         receipts = [one for one in documents if one["id"].startswith("cord-")]
         assert len(receipts) == len(items_of(split, ("cord",)))
@@ -363,3 +370,151 @@ def test_a_word_of_a_receipt_does_not_pass_the_outlet() -> None:
     assert list(outlet.leaks({"Harbour soup": 1})) == [
         "$: a name that may not leave the runner"
     ]
+
+
+@pytest.mark.parametrize(
+    "planted",
+    [
+        {"text": "withheld Harbour soup"},
+        {"value": {"text": "Harbour soup"}},
+        {"flagged": ["total", "tax", "Harbour soup"]},
+    ],
+)
+def test_the_outlet_reads_every_text_to_its_end(planted: Paper) -> None:
+    assert len(list(outlet.leaks({"documents": [planted]}))) == 1
+
+
+def invented(source: str, texts: tuple[str, ...] = ("Harbour soup", "12.000")) -> Paper:
+    picture = source.encode().hex().ljust(64, "0")
+    page = Page(
+        picture,
+        page_key(picture, "latin", SETTINGS),
+        "latin",
+        1000,
+        1400,
+        1.0,
+        tuple(TextLine(text, 0.9, quad(100, 140, 300, 168)) for text in texts),
+    )
+    return {
+        "id": "cord-test-0001" if source == "cord" else f"{source}-invented",
+        "source": source,
+        "pictures": [{"sha256": picture, "bytes": 1}],
+        "words": "0" * 64,
+        "pages": [as_json(page)],
+    }
+
+
+READER = {"processor": "one", "loadSeconds": 1.0, "versions": {}}
+
+
+def judged_of(paper: Paper) -> Paper:
+    return {
+        "id": paper["id"],
+        "source": paper["source"],
+        "language": "id",
+        "values": [],
+    }
+
+
+@pytest.mark.parametrize("name", ["withheld", "Harbour soup"])
+def test_the_job_refuses_to_pack_a_text_of_a_receipt(name: str, tmp_path: Path) -> None:
+    receipt = invented("cord")
+    document = {"fields": {"supplierName": {"status": "read", "text": name}}}
+    scored = {
+        "judged": [judged_of(receipt)],
+        "documents": [
+            {"id": receipt["id"], "document": {**document, "locale": "id-ID"}}
+        ],
+    }
+    for file, value in {
+        "ocr.json": READER,
+        "judged-rules.json": scored,
+        "judged-nearest.json": scored,
+        "truths.json": {"places": {receipt["id"]: {}}},
+        "rules.json": {"documents": []},
+    }.items():
+        (tmp_path / file).write_text(json.dumps(value))
+    if name == "withheld":
+        shard = packed("test", "cord", [receipt], tmp_path)
+        assert "Harbour" not in json.dumps(shard)
+    else:
+        with pytest.raises(LeakError):
+            packed("test", "cord", [receipt], tmp_path)
+
+
+def test_a_paper_the_reader_gave_nothing_for_stays_in_the_shard(tmp_path: Path) -> None:
+    read = invented("generated")
+    lost = {"id": "generated-lost", "pages": [{"sha256": "f" * 64, "bytes": 1}]}
+    index = [{"id": read["id"], "pages": read["pictures"]}, lost]
+    (tmp_path / "index.json").write_text(json.dumps(index))
+    (tmp_path / "words").mkdir()
+    (tmp_path / "words" / "one.json").write_text(json.dumps(read["pages"][0]))
+    items: list[dict[str, object]] = [{"id": read["id"]}, {"id": "generated-lost"}]
+    papers = papers_read("generated", items, tmp_path)
+    assert [paper.get("missing") for paper in papers] == [
+        None,
+        "the reader gave no result",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("receipt", "refused"),
+    [
+        (("withheld", "withheld"), None),
+        (("withheld", "Harbour soup"), "still holds a receipt's text"),
+        (None, "has no result and no line"),
+    ],
+)
+def test_a_run_that_fails_a_check_is_not_written(
+    receipt: tuple[str, ...] | None,
+    refused: str | None,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    shards = {
+        source: invented(source, receipt or ())
+        if source == "cord"
+        else invented(source)
+        for source in checks.SOURCES
+    }
+
+    def papers_of(split: str, source: str) -> list[dict[str, object]]:
+        return [{"id": shards[source]["id"]}]
+
+    for source, paper in shards.items():
+        folder = tmp_path / "shards" / source
+        folder.mkdir(parents=True)
+        shard = {
+            "split": "test",
+            "source": source,
+            "reader": READER,
+            "papers": [] if source == "cord" and receipt is None else [paper],
+            "judged": [{**judged_of(paper), "lost": {}}],
+            "placed": {paper["id"]: [9, 10]},
+            "documents": [{"id": paper["id"], "refused": "none", "pages": []}],
+            "nearest": [{"id": paper["id"], "refused": "none", "pages": []}],
+            "features": {},
+        }
+        (folder / "shard.json").write_text(json.dumps(shard))
+    monkeypatch.setattr(checks, "papers_of", papers_of)
+    monkeypatch.setattr(runs, "papers_of", papers_of)
+    monkeypatch.setattr(runs, "fatura_judged", lambda split, shard: None)
+    monkeypatch.setattr(runs, "EVALS", tmp_path / "evals")
+    monkeypatch.setattr(runs, "RUNS", tmp_path / "runs")
+    if refused is None:
+        counted = runs.collected("test", tmp_path / "shards")
+        assert counted == {"papers": 3, "without a result": 0}
+        assert (tmp_path / "evals" / "words" / "extractor-a-test.json").is_file()
+    else:
+        with pytest.raises(runs.BrokenRunError, match=refused):
+            runs.collected("test", tmp_path / "shards")
+        assert not (tmp_path / "evals").exists()
+
+
+def test_six_values_in_ten_stand_in_place_and_no_source_goes_uncounted() -> None:
+    def run(there: int) -> list[Paper]:
+        return [{"source": one, "placed": [there, 100]} for one in checks.SOURCES]
+
+    assert in_place(run(60)) == []
+    assert len(in_place(run(59))) == 3
+    assert len(in_place(run(60)[1:])) == 1
