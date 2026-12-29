@@ -14,7 +14,7 @@ Plan entry 12. From here on, "this reader is better than that one" comes out of 
 
 ### What a reader can win by leaving something out
 
-Each was tried on the oracle line's calibration readings, given a confidence of 0.9 each, against the same readings with something left out:
+The first seven were tried on the oracle line's calibration readings, given a confidence of 0.9 each, against the same readings with something left out; the last two follow from what `compare` reads:
 
 | Left out                                  | What `compare` says                                                                                                                                                                            |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -157,7 +157,7 @@ Every value the oracle line missed on calibration (1,462 of 8,296) and on test (
 
 ### What is made up
 
-A gap shows; a value with the right look does not. The oracle line gives a value where the paper prints none, 45 times on calibration and 36 on test, and beside them whole rows:
+A gap shows; a value with the right look does not. The oracle line gives a value where the answer key says there is none, 45 times on calibration and 36 on test, and beside them whole rows:
 
 | Made up                                                                                                    | Calibration | Test   |
 | ---------------------------------------------------------------------------------------------------------- | ----------- | ------ |
@@ -184,7 +184,7 @@ Oracle words are kinder than an OCR's. The spike's OCR joined words, dropped a d
 | 20%          | 38.8%        | 147                  | 59           | 149                  | 30.4%                   |
 | 40%          | 23.0%        | 57                   | 97           | 77                   | 10.4%                   |
 
-**The wrong total is the worst mistake,** since a gap is asked about and a wrong amount is paid. It comes early: at 5% broken words the wrong totals go from 4 to 29, a dropped digit leaving an amount that still looks like one, and at 40% more totals are wrong than right. The rows go first of all: a joined or cut word in one column breaks the whole row, and a lost column breaks every row. The Vietnamese papers fall fastest, since their accents tell the mapper their language and so how to read their amounts.
+**The wrong total is the worst mistake,** since a gap is asked about and a wrong amount is paid. It comes early: at 5% broken words the wrong totals go from 4 to 29, and at 40% more totals are wrong than right. A dropped digit or a lost accent leaves an amount that still looks like one: at 10% there were 14 wrong totals before those two faults were added, and 46 after. The rows go first of all: a joined or cut word in one column breaks the whole row, and a lost column breaks every row. The Vietnamese papers fall fastest, since their accents tell the mapper their language and so how to read their amounts.
 
 ## What later entries must know
 
