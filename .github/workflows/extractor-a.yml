@@ -54,7 +54,7 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || '' }}
+          ONLY: ${{ inputs.only || 'fatura/0' }}
           COPIES: ${{ inputs.copies || '1' }}
           LONGEST: ${{ inputs.longest || '1600' }}
           RECOGNITION: ${{ inputs.recognition || 'latin' }}
@@ -127,7 +127,14 @@ jobs:
           "$RUNNER_TEMP/timed" "install the model environment" uv sync --project batch/models --locked
           "$RUNNER_TEMP/timed" "install the root environment" uv sync
           "$RUNNER_TEMP/timed" "install the scorer" npm ci --ignore-scripts --no-audit --no-fund
-      - name: Fetch the two models and the papers, by their hashes
+      - name: Take FATURA's archive from the cache, if it is there
+        id: fatura
+        if: matrix.part.source == 'fatura'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/fatura
+          key: fatura-4c9404462f22c5241eb1a290a02eb2a2
+      - name: Fetch the models and the papers, by their hashes
         run: |
           "$RUNNER_TEMP/timed" "fetch the models" uv run python -m fair_copy_batch.spike.fetch \
             --manifest batch/models/models.json --group paddle --prefix paddle/PP-OCRv5_mobile_ --root "$HOME/models"
@@ -139,10 +146,21 @@ jobs:
             cord/test) group=cord-test ;;
             *) group="" ;;
           esac
+          if [ "$SOURCE" = fatura ]; then
+            "$RUNNER_TEMP/timed" "fetch the papers" uv run python -m fair_copy_batch.spike.fetch \
+              --manifest batch/models/data.json --group fatura --root "$HOME/fatura"
+            ln -s "$HOME/fatura/FATURA2.zip" "$RUNNER_TEMP/private/data/FATURA2.zip"
+          fi
           if [ -n "$group" ]; then
             "$RUNNER_TEMP/timed" "fetch the papers" uv run python -m fair_copy_batch.spike.fetch \
               --manifest batch/models/data.json --group "$group" --root "$RUNNER_TEMP/private/data"
           fi
+      - name: Keep FATURA's archive, which is public and made up, in the cache
+        if: matrix.part.source == 'fatura' && steps.fatura.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/fatura
+          key: fatura-4c9404462f22c5241eb1a290a02eb2a2
       - name: Lay out the pictures, named by nothing but their hash
         run: |
           "$RUNNER_TEMP/timed" "make the pictures" uv run python -m fair_copy_batch.reader pictures \

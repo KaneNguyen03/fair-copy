@@ -1,24 +1,22 @@
 import json
+import zipfile
 from collections.abc import Iterator
 from pathlib import Path
 
 import cv2
 
-from fair_copy_batch.damage.document import Damaged, base_from, damage
+from fair_copy_batch.damage.document import Base, Damaged, base_from, damage
 from fair_copy_batch.generator.generate import build
 from fair_copy_batch.generator.truth import fill
 from fair_copy_batch.golden.sets import OUT
 from fair_copy_batch.mapper.command import items_of
-from fair_copy_batch.public.archive import members, spans, unpacked
-from fair_copy_batch.public.command import MANIFEST
-from fair_copy_batch.public.fetch import FATURA_SIZE, FATURA_SPAN, FATURA_URL, matches
 from fair_copy_batch.public.parquet import column_chunks, footer_length, strings
-from fair_copy_batch.public.web import Client
 from fair_copy_batch.reader.stored import sha256
 
 Item = dict[str, object]
 CORD_FILE = {"dev": "cord-train", "calibration": "cord-dev", "test": "cord-test"}
 CORD_DEV_RECEIPTS = 200
+FATURA_FILE = "FATURA2.zip"
 FATURA_FOLDER = "invoices_dataset_final/images"
 READABILITY = OUT / "readability.json"
 
@@ -38,7 +36,7 @@ def shard_of(split: str, source: str, shard: int, of: int) -> list[Item]:
     return papers_of(split, source)[shard::of]
 
 
-def damaged(items: list[Item]) -> Iterator[tuple[Item, Damaged]]:
+def damaged(items: list[Item]) -> Iterator[tuple[Item, Base, Damaged]]:
     built = [build(int(str(item["seed"])), str(item["paper"])) for item in items]
     filled = fill([one.draft for one in built])
     for item, one, result in zip(items, built, filled, strict=True):
@@ -47,6 +45,7 @@ def damaged(items: list[Item]) -> Iterator[tuple[Item, Damaged]]:
         base = base_from(one, json.loads(result.truth))
         yield (
             item,
+            base,
             damage(base, str(plan["kind"]), str(plan["level"]), int(plan["seed"])),
         )
 
@@ -60,7 +59,7 @@ def golden_hashes() -> dict[str, list[str]]:
 
 def generated_pictures(items: list[Item]) -> Iterator[tuple[str, list[bytes]]]:
     golden = golden_hashes()
-    for item, made in damaged(items):
+    for item, _, made in damaged(items):
         identifier = str(item["id"])
         pages = []
         for image in made.pages:
@@ -99,29 +98,12 @@ def cord_pictures(
             yield identifier, [image]
 
 
-def fatura_name(identifier: str) -> str:
-    _, template, instance = identifier.split("-")
-    return f"{FATURA_FOLDER}/Template{int(template)}_Instance{int(instance)}.jpg"
-
-
-def fatura_pictures(
-    items: list[Item], client: Client
-) -> Iterator[tuple[str, list[bytes]]]:
-    def part_of(first: int, last: int) -> bytes:
-        return client.get(
-            FATURA_URL, "application/octet-stream", (first, last, FATURA_SIZE)
-        )
-
-    kept = json.loads(MANIFEST.read_text())["fatura"]["directory"]
-    listing = part_of(kept["offset"], kept["offset"] + kept["size"] - 1)
-    matches(kept, listing, "FATURA's central directory")
-    everything = members(listing)
-    wanted = {fatura_name(str(item["id"])): str(item["id"]) for item in items}
-    chosen = [member for member in everything if member.name in wanted]
-    for first, last, inside in spans(chosen, everything, kept["offset"], FATURA_SPAN):
-        data = part_of(first, last)
-        for member in inside:
-            yield wanted[member.name], [unpacked(first, data, member)]
+def fatura_pictures(items: list[Item], data: Path) -> Iterator[tuple[str, list[bytes]]]:
+    with zipfile.ZipFile(data / FATURA_FILE) as archive:
+        for item in items:
+            _, template, instance = str(item["id"]).split("-")
+            name = f"Template{int(template)}_Instance{int(instance)}.jpg"
+            yield str(item["id"]), [archive.read(f"{FATURA_FOLDER}/{name}")]
 
 
 def drawn(
@@ -131,7 +113,7 @@ def drawn(
         return generated_pictures(items)
     if source == "cord":
         return cord_pictures(items, data, split)
-    return fatura_pictures(items, Client())
+    return fatura_pictures(items, data)
 
 
 def written(

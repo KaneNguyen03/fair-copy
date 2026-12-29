@@ -1,7 +1,7 @@
 import re
 import statistics
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pypdfium2
 
@@ -209,3 +209,46 @@ def placed(text: str, box: Box, page: int = 1) -> list[Word]:
             )
             at += span
     return found
+
+
+Corner = tuple[int, int]
+Quad = tuple[Corner, Corner, Corner, Corner]
+
+
+def slope(quad: Quad) -> float:
+    (left, top), (right, right_top), _, _ = quad
+    return (right_top - top) / max(1, right - left)
+
+
+def tilt_of(quads: list[Quad]) -> float:
+    wide = [
+        quad
+        for quad in quads
+        if quad[1][0] - quad[0][0] > 4 * max(1, quad[3][1] - quad[0][1])
+    ]
+    return statistics.median(slope(quad) for quad in wide) if wide else 0.0
+
+
+def level_box(quad: Quad, tilt: float, width: int, height: int) -> Box:
+    left = min(quad[0][0], quad[3][0])
+    right = max(quad[1][0], quad[2][0])
+    middle = sum(corner[1] for corner in quad) / 4
+    tall = ((quad[3][1] - quad[0][1]) + (quad[2][1] - quad[1][1])) / 2
+    level = middle - tilt * ((left + right) / 2 - width / 2)
+    return (
+        left / width,
+        (level - tall / 2) / height,
+        right / width,
+        (level + tall / 2) / height,
+    )
+
+
+def seen_words(
+    lines: list[tuple[str, float, Quad]], width: int, height: int, page: int
+) -> list[Word]:
+    tilt = tilt_of([quad for _, _, quad in lines])
+    return [
+        replace(word, score=score)
+        for text, score, quad in lines
+        for word in placed(text, level_box(quad, tilt, width, height), page)
+    ]

@@ -1,0 +1,69 @@
+import type { KeyEntry } from "../evals/src/score.ts";
+import { scorecards } from "../evals/src/score.ts";
+import { readingsOf } from "../evals/src/prediction.ts";
+import { mappedPrediction, threshold } from "./score.ts";
+
+type Files = {
+  readFileSync: (path: string, encoding: "utf8") => string;
+  writeFileSync: (path: string, data: string) => void;
+};
+type Truths = {
+  entries: KeyEntry[];
+  doubtful: Record<string, string[]>;
+};
+export type Judged = {
+  id: string;
+  source: string;
+  language: string;
+  values: [string, string][];
+  rows: { truth: number; predicted: number; right: number; invented: number };
+  whole: boolean;
+};
+
+const filesWithoutNodeTypes = "node:fs";
+const { readFileSync, writeFileSync }: Files = await import(
+  filesWithoutNodeTypes
+);
+
+export const judged = (draftsPath: string, truths: Truths): Judged[] =>
+  scorecards(
+    truths.entries,
+    readingsOf(mappedPrediction(draftsPath, "none", "A")),
+    new Map(
+      Object.entries(truths.doubtful).map(([id, keys]) => [id, new Set(keys)]),
+    ),
+    threshold,
+  ).map(({ id, source, language, scored }) => ({
+    id,
+    source,
+    language,
+    values: [
+      ...Object.entries(scored.fields).map(([name, one]): [string, string] => [
+        name,
+        one?.verdict ?? "none",
+      ]),
+      ...scored.cells.flatMap((row, index) =>
+        Object.entries(row).map(([cell, one]): [string, string] => [
+          `row-${String(index)}-${cell}`,
+          one?.verdict ?? "none",
+        ]),
+      ),
+    ],
+    rows: scored.rows,
+    whole: scored.whole,
+  }));
+
+const processWithoutNodeTypes = "node:process";
+const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
+
+if (argv[1]?.endsWith("tools/judge.ts")) {
+  const [, , drafts, truths, out] = argv;
+  if (drafts === undefined || truths === undefined || out === undefined) {
+    throw new Error("node tools/judge.ts <drafts> <truths> <out>");
+  }
+  const found = judged(
+    drafts,
+    JSON.parse(readFileSync(truths, "utf8")) as Truths,
+  );
+  writeFileSync(out, JSON.stringify(found));
+}
