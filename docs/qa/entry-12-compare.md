@@ -51,3 +51,23 @@ The twelve broken comparisons are planted faults of `compare` itself: with each 
 | `npm run compare -- empty <oracle calibration>`                                                 | this machine | exit 0: 274 figures b higher, 42 no difference shown, 424 too small to compare                                      |
 | `npm run compare -- <oracle calibration> <nearest number>`                                      | this machine | exit 1: 270 figures b lower, each worse beyond its half-width                                                       |
 | `pytest batch/tests/test_mapper.py`                                                             | this machine | 35 passed, the thirty labels among them (16 read)                                                                   |
+| every results file written one figure block a line                                              | this machine | the same content, 34 lines a file; the results test compares the bytes as before                                    |
+
+## The gates
+
+| Command                                                          | Exit        | Result                                                                             |
+| ---------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------- |
+| `npm run lint`                                                   | 0           | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py`, `cord_lines.py` |
+| `npm run typecheck`                                              | 0           | `tsc -b`, Ruff's ANN rules, mypy strict over 91 files                              |
+| `npx vitest run evals tools/score.test.ts tools/compare.test.ts` | 0           | 116 passed                                                                         |
+| `npm test`, three times in a row on the last head                | in the logs | each run's end is in the pull request's logs comment                               |
+| CI on the pull request                                           | in the body | `lint`, `types`, `test`                                                            |
+
+Before each push, every added line was counted against the 7,311 printed rows of CORD's labels: no text of a receipt in a prediction or a key; what stands on one or two receipts is our generated text, label phrases of the mapper's lexicon, common dish names of the other hand's pages, and numbers in tables. Three of my own test lines that happened to equal such a row were reworded.
+
+## Not verified
+
+- No OCR ran: the broken words are a model of an OCR's breaks, not its measurement.
+- The thirty labels come from one helper in one pass.
+- The better rule was scored once on calibration and not kept; its gain on test is not known.
+- `compare` was not yet used on two real readers of this project; entries 13 and 14 bring them.
