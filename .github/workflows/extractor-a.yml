@@ -46,7 +46,7 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'cord/0 cord/1 generated/3' }}
+          ONLY: ${{ inputs.only || 'cord/0 cord/1' }}
           COPIES: ${{ inputs.copies || '1' }}
           TRIES: ${{ inputs.tries || '1600/0.4/latin' }}
         run: |

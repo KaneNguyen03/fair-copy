@@ -2,6 +2,9 @@ package-lock.json
 docs/plan.md
 docs/generator/samples/
 docs/golden/
+evals/features/
 evals/keys/
+evals/losses/
 evals/predictions/
 evals/results/
+evals/words/

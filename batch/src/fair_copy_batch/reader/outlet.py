@@ -13,7 +13,7 @@ NAMES = {
     *("kept", "settings", "versions", "document", "documents", "features", "flagged"),
     *("nearest", "refused", "schemaVersion", "kind", "locale", "country", "currency"),
     *("pageCount", "fields", "lineItems", "status", "text", "value", "issue"),
-    *("reason", "at", "minor", "micro", "milli", "placed"),
+    *("reason", "at", "minor", "micro", "milli", "milliPercent", "placed"),
     *FIELDS,
     *ROW_CELLS,
 }
@@ -29,6 +29,7 @@ SAID = {
     losses.NO_RESULT,
     *("the reader gave no result", "no picture was laid out", "none"),
     "the reading breaks the schema",
+    *("exempt", "not-declared"),
     *("absent", "unreadable", "not-looked-for", "invalid", "ambiguous", "read"),
     *("receipt", "invoice", "order", "id-ID", "en-GB", "vi-VN", "ID", "GB", "VN"),
     *("IDR", "GBP", "VND", "USD", "EUR", "INR"),
