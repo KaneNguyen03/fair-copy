@@ -1,6 +1,6 @@
 # Fair Copy
 
-Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, and a timed spike of both extractors; it has no accuracy figure on a frozen test set yet.
+Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, a frozen test set with its scorer, a rule mapper from a page's words to a document, and a timed spike of both extractors; no extractor has been scored on the test set yet.
 
 <img src="docs/generator/samples/generated-vn1-000009.png" width="300" alt="A generated Vietnamese VAT invoice: seller and buyer with tax codes, seven lines of goods at 8% and 10%, a table of tax by rate and the totals."> <img src="docs/generator/samples/generated-receipt-000010.png" width="260" alt="A generated till receipt from a cycle shop: six lines, VAT inside the prices, paid in cash with the change.">
 
@@ -13,6 +13,9 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - **Damaged pages** (`batch/`). From a generated document and a seed it writes the pages as a scanner, a phone, a fold, a cup, a stamp, failing toner, a shadow or a noisy line would leave them, nine kinds at three levels, with every box moved with the pixels. A rule on the pixels alone calls a value readable only where it surely reads; every other value, those it calls unreadable included, is marked doubtful, because an AI reviewer (no person) read exactly 37 of 41 crops that the rule had called unreadable. So these pages can show whether a reader reads what is readable, not whether it gives up when it should. The committed hashes of 45 damaged images come out byte for byte the same on GitHub's x86 and Arm runners.
 - **Two public sources imported as labels.** CORD v2's receipt labels (988 written, 12 refused) and FATURA's invoice annotations (9,400 written, 600 refused), fetched by range requests, mapped to the schema and written with their flags. Neither is committed; [`manifest.json`](docs/data/manifest.json) holds addresses, sizes and hashes.
 - **The golden set** (`docs/golden/`). The test, calibration and dev splits drawn from seeds and from the imported labels, no party on two sides; the damage spread by a plan; thirty test documents sealed until the final run; and the reconciliation cases with their records (`db/seed.sql`, and `db/seed-dev.sql` to build on), which a decider written from the plan's rules gets all right. Of 28 named broken deciders, 26 get the decision or the reasons wrong on at least five of the 86 test papers, and 22 do on the 71 outside the sealed thirty; one that drops the 1% in VND no paper here can catch, and one that takes 1% of the invoice fails two. A broken decider not on the list is not shown to fail. These counts were taken once, on 29 December 2026; a test holds the table in [golden.md](docs/golden.md), not this sentence.
+- **The scorer** (`evals/`). Every figure is scored field by field and per source from committed predictions, with its interval, and CI makes every committed result again. Rules, denominators and what this test set can never print are in [metrics.md](docs/metrics.md).
+- **`npm run compare`** (`evals/`). It pairs two readers on the same papers, figure by figure, says "no difference shown" where the interval holds nought, and refuses in words two runs on other keys, other doubtful values or another threshold. Sixteen broken comparisons each fail a comparison worked out by hand. [compare.md](docs/compare.md)
+- **The rule mapper** (`batch/`). From words with their places to a document of the schema: whole-word labels, bounded amounts, lines by columns. Extractor A will use it; it has read no OCR yet.
 - **The spike.** Extractor A (PaddleOCR with simple rules) and extractor B (Qwen3-VL-2B on llama.cpp) installed and ran on GitHub's free x86 runner.
 - **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 32 generated files and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
 
@@ -20,7 +23,6 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 
 - Generated papers printed and photographed (plan entry 23).
 - The FCC slice of real invoices has left the plan: in entry 9 none of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose robots.txt refuses all automated requests, and the FCC's API names no other way to a file ([licences.md](docs/data/licences.md)).
-- Metrics, baselines and `compare`: the `evals` workspace is a placeholder (entries 11 and 12).
 - Full extractor runs, merging, calibration, reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 13 to 17).
 - Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
 - The site beyond one placeholder page. Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
@@ -40,7 +42,9 @@ Python draws each paper and writes its truth as printed; the Node step fills eac
 
 ## What is measured
 
-Only the spike, on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
+**What our rules lose.** The paper's words read perfectly, then understood by our rules: 84.9% of the test values (76.5 to 91.6), 48.0% of the papers wholly right (40.7 to 56.7). This is what our rules lose, not a ceiling. On thirty labels written by another hand they read 16. One rule we found on calibration and left in costs most of the loss. No extractor is in this figure; [compare.md](docs/compare.md) gives it by source and field.
+
+**The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 
 | Measure                    | A, PaddleOCR and rules | B, Qwen3-VL-2B         | Sample                      |
 | -------------------------- | ---------------------- | ---------------------- | --------------------------- |
@@ -48,7 +52,7 @@ Only the spike, on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.
 | Subtotal read right        | 18 of 20 (70% to 97%)  | 14 of 20 (48% to 85%)  | 20 CORD dev receipts        |
 | Minutes a page, slower run | 0.09                   | 0.55                   | 5 FATURA pages, two runners |
 
-Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts. Not measured: field accuracy on a frozen test set, any figure on generated or damaged papers, calibration, the straight-through and silent-error rates, and reconciliation.
+Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts. Not measured: any extractor on the frozen test set or on damaged papers, calibration, the straight-through and silent-error rates, and reconciliation.
 
 ## Decisions worth reading
 

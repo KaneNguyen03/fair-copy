@@ -1,10 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { fitting } from "../evals/src/score.ts";
-import { committed, entries } from "./score.ts";
+import { committed, entries, mappedPrediction } from "./score.ts";
 
-type Files = { readFileSync: (path: string, encoding: "utf8") => string };
+type Files = {
+  readFileSync: (path: string, encoding: "utf8") => string;
+  writeFileSync: (path: string, data: string) => void;
+  mkdtempSync: (prefix: string) => string;
+};
+type System = { tmpdir: () => string };
 const filesWithoutNodeTypes = "node:fs";
-const { readFileSync }: Files = await import(filesWithoutNodeTypes);
+const systemWithoutNodeTypes = "node:os";
+const { readFileSync, writeFileSync, mkdtempSync }: Files = await import(
+  filesWithoutNodeTypes
+);
+const { tmpdir }: System = await import(systemWithoutNodeTypes);
 
 describe("every printed number comes out again from what is committed", () => {
   it("scores the made readers, the spike and every committed prediction to the committed results", () => {
@@ -35,5 +44,96 @@ describe("the answer keys", () => {
     const worded = texts.filter((text) => text !== '"text":"withheld"');
     expect(worded).toEqual([]);
     expect(texts.length).toBeGreaterThan(0);
+  });
+});
+
+describe("the mapper's readings", () => {
+  const field = (text: string) => ({ status: "read", text, at: [] });
+  const absent = { status: "absent" };
+  const draft = (source: string) => ({
+    schemaVersion: 1,
+    id: `${source}-one`,
+    source,
+    kind: "receipt",
+    locale: "id-ID",
+    country: "ID",
+    currency: "IDR",
+    pageCount: 1,
+    fields: Object.fromEntries(
+      [
+        "supplierName",
+        "supplierTaxId",
+        "supplierAddress",
+        "buyerName",
+        "buyerTaxId",
+        "buyerAddress",
+        "series",
+        "number",
+        "issueDate",
+        "dueDate",
+        "poNumber",
+        "periodStart",
+        "periodEnd",
+        "currency",
+        "subtotal",
+        "discount",
+        "taxRate",
+        "tax",
+        "serviceCharge",
+        "rounding",
+        "total",
+        "amountDue",
+        "bankAccount",
+      ].map((name) => [
+        name,
+        name === "supplierName"
+          ? field("A made-up shop")
+          : name === "total"
+            ? field("45.000")
+            : absent,
+      ]),
+    ),
+    lineItems: {
+      status: "read",
+      rows: [
+        {
+          description: field("A made-up dish"),
+          quantity: field("1"),
+          unitPrice: absent,
+          discount: absent,
+          taxRate: absent,
+          amount: field("45.000"),
+          at: [],
+        },
+      ],
+      at: [],
+    },
+  });
+
+  it("leave CORD with every text withheld and every value kept", () => {
+    const path = `${mkdtempSync(`${tmpdir()}/mapped-`)}/run.json`;
+    writeFileSync(
+      path,
+      JSON.stringify({
+        mode: "rules",
+        rules: "0".repeat(64),
+        rulesVersion: 1,
+        breakRate: 0,
+        documents: ["cord", "generated"].map((source) => ({
+          id: `${source}-one`,
+          source,
+          pages: [{ sha256: "a label", bytes: 1 }],
+          draft: draft(source),
+        })),
+      }),
+    );
+    const prediction = mappedPrediction(path, "a commit", "a mapper");
+    const [cord, generated] = prediction.documents.map((one) =>
+      JSON.stringify(one.document),
+    );
+    expect(cord?.match(/"text":"(?!withheld)[^"]*"/gu)).toBeNull();
+    expect(cord).not.toContain("made-up");
+    expect(cord).toContain('"minor":4500000');
+    expect(generated).toContain("A made-up shop");
   });
 });

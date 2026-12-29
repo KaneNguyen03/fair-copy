@@ -1,18 +1,23 @@
-import type { Document } from "@fair-copy/core";
-import { fieldNames } from "../evals/src/fields.ts";
+import { type Document, type Draft, fillTruth } from "@fair-copy/core";
+import { fieldKinds, fieldNames } from "../evals/src/fields.ts";
 import { madeReaders } from "../evals/src/made.ts";
 import {
+  canonical,
   hashInput,
   type Prediction,
   predictionProblems,
   readingsOf,
 } from "../evals/src/prediction.ts";
 import {
+  type Basis,
   doubtOf,
   type Key,
   type KeyEntry,
   type Readability,
+  type Results,
   scoreRun,
+  setsOf,
+  stamped,
   table,
 } from "../evals/src/score.ts";
 import { type SpikeReceipt, spikeVerdicts } from "../evals/src/spike.ts";
@@ -61,11 +66,61 @@ const json = <T>(path: string): T =>
 const written = (value: unknown): string =>
   `${JSON.stringify(value, null, 1)}\n`;
 
+const oneBlockALine = (results: Results): string => {
+  const { splits, ...head } = results;
+  const splitLines = Object.entries(splits).map(([split, found]) => {
+    const { blocks, ...counts } = found;
+    const blockLines = Object.entries(blocks).map(
+      ([name, block]) => `   ${JSON.stringify(name)}: ${JSON.stringify(block)}`,
+    );
+    return [
+      `  ${JSON.stringify(split)}: {`,
+      ...Object.entries(counts).map(
+        ([key, value]) =>
+          `   ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
+      ),
+      '   "blocks": {',
+      blockLines.map((line) => ` ${line}`).join(",\n"),
+      "   }",
+      "  }",
+    ].join("\n");
+  });
+  return [
+    "{",
+    ...Object.entries(head).map(
+      ([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
+    ),
+    ' "splits": {',
+    splitLines.join(",\n"),
+    " }",
+    "}",
+    "",
+  ].join("\n");
+};
+
+const oneDocumentALine = (prediction: Prediction): string => {
+  const { documents, ...head } = prediction;
+  const lines = Object.entries(head).map(
+    ([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
+  );
+  return [
+    "{",
+    ...lines,
+    ' "documents": [',
+    documents.map((one) => `  ${JSON.stringify(one)}`).join(",\n"),
+    " ]",
+    "}",
+    "",
+  ].join("\n");
+};
+
 export const entries = (): KeyEntry[] =>
   keyNames.flatMap((name) => json<Key>(`evals/keys/${name}.json`).documents);
 
-const doubt = (): Map<string, Set<string>> =>
-  doubtOf(json<Readability>("docs/golden/readability.json"));
+const readabilityPath = "docs/golden/readability.json";
+
+export const doubt = (): Map<string, Set<string>> =>
+  doubtOf(json<Readability>(readabilityPath));
 
 const spike = (): Record<string, unknown> => {
   const receipts = spikeFiles.flatMap(
@@ -124,15 +179,52 @@ const spike = (): Record<string, unknown> => {
 const sha256 = (text: string): string =>
   createHash("sha256").update(text).digest("hex");
 
+export const basisOf = (
+  scored: readonly KeyEntry[],
+  chosen: number = threshold,
+): Basis => ({
+  keys: Object.fromEntries(
+    setsOf(scored).map((set) => [
+      set,
+      sha256(
+        canonical(
+          scored.filter((entry) => `${entry.split}/${entry.source}` === set),
+        ),
+      ),
+    ]),
+  ),
+  readability: sha256(readFileSync(readabilityPath, "utf8")),
+  threshold: chosen,
+});
+
+export const madeResults = (
+  reader: string,
+  all: readonly KeyEntry[] = entries(),
+): Results => {
+  const readings = madeReaders(all)[reader];
+  if (readings === undefined) {
+    throw new Error(`no made reader is called ${reader}`);
+  }
+  return stamped(
+    scoreRun(reader, all, readings, doubt(), threshold),
+    basisOf(all),
+    { made: reader },
+  );
+};
+
 export const committed = (): Record<string, string> => {
   const found: Record<string, string> = {};
   const all = entries();
   const doubtful = doubt();
   for (const [reader, readings] of Object.entries(madeReaders(all))) {
-    const results = scoreRun(reader, all, readings, doubtful, threshold);
+    const results = stamped(
+      scoreRun(reader, all, readings, doubtful, threshold),
+      basisOf(all),
+      { made: reader },
+    );
     const slug = slugs[reader] ?? reader;
     found[`evals/results/${slug}.sha256`] =
-      `${sha256(written(results))}  ${slug}.json\n`;
+      `${sha256(oneBlockALine(results))}  ${slug}.json\n`;
     found[`evals/results/${slug}.md`] = table(results);
   }
   found["evals/results/spike.json"] = written(spike());
@@ -142,7 +234,20 @@ export const committed = (): Record<string, string> => {
   return found;
 };
 
-export const scorePrediction = (path: string): Record<string, string> => {
+export const touchedBy = (
+  prediction: Prediction,
+  all: readonly KeyEntry[] = entries(),
+): KeyEntry[] => {
+  const ids = new Set(prediction.documents.map((one) => one.id));
+  const touched = new Set(
+    all
+      .filter((entry) => ids.has(entry.id))
+      .map((entry) => `${entry.split}/${entry.source}`),
+  );
+  return all.filter((entry) => touched.has(`${entry.split}/${entry.source}`));
+};
+
+export const checkedPrediction = (path: string): Prediction => {
   const prediction = json<Prediction>(path);
   const problems = predictionProblems(prediction);
   if (sha256(hashInput(prediction)) !== prediction.sha256) {
@@ -151,25 +256,28 @@ export const scorePrediction = (path: string): Record<string, string> => {
   if (problems.length > 0) {
     throw new Error(problems.join("\n"));
   }
-  const ids = new Set(prediction.documents.map((one) => one.id));
-  const all = entries();
-  const touched = new Set(
-    all
-      .filter((entry) => ids.has(entry.id))
-      .map((entry) => `${entry.split}/${entry.source}`),
-  );
-  const results = scoreRun(
-    prediction.reader.name,
-    all.filter((entry) => touched.has(`${entry.split}/${entry.source}`)),
-    readingsOf(prediction),
-    doubt(),
-    threshold,
+  return prediction;
+};
+
+export const scorePrediction = (path: string): Record<string, string> => {
+  const prediction = checkedPrediction(path);
+  const scored = touchedBy(prediction);
+  const results = stamped(
+    scoreRun(
+      prediction.reader.name,
+      scored,
+      readingsOf(prediction),
+      doubt(),
+      threshold,
+    ),
+    basisOf(scored),
+    { prediction: path, sha256: prediction.sha256 },
   );
   const slug = prediction.reader.name
     .toLowerCase()
     .replace(/[^a-z0-9]+/gu, "-");
   return {
-    [`evals/results/${slug}.json`]: written(results),
+    [`evals/results/${slug}.json`]: oneBlockALine(results),
     [`evals/results/${slug}.md`]: table(results),
   };
 };
@@ -311,6 +419,134 @@ export const notaPrediction = (path: string): Prediction => {
   return { ...prediction, sha256: sha256(hashInput(prediction)) };
 };
 
+type MappedDocument = {
+  id: string;
+  source: string;
+  pages: { sha256: string; bytes: number }[];
+  draft: Draft;
+};
+type MappedRun = {
+  mode: string;
+  rules: string;
+  rulesVersion: number;
+  breakRate: number;
+  documents: MappedDocument[];
+};
+
+const withheldReason = {
+  status: "read",
+  text: "withheld",
+  value: null,
+  issue: "invalid",
+  reason: "withheld",
+  at: [],
+};
+const valueKinds = new Set(["money", "unitPrice", "quantity", "rate", "date"]);
+
+const placeless = (value: unknown): unknown =>
+  Array.isArray(value)
+    ? value.map(placeless)
+    : typeof value === "object" && value !== null
+      ? Object.fromEntries(
+          Object.entries(value).map(([key, inner]) => [
+            key,
+            key === "at" ? [] : placeless(inner),
+          ]),
+        )
+      : value;
+
+const withheldField = (kind: string, field: unknown): unknown => {
+  const found = field as { status: string; value?: unknown };
+  return found.status !== "read"
+    ? field
+    : valueKinds.has(kind) && found.value !== null && found.value !== undefined
+      ? { ...found, text: "withheld" }
+      : withheldReason;
+};
+
+const withheldDocument = (document: Document): Document => {
+  const lines = document.lineItems;
+  return {
+    ...document,
+    fields: Object.fromEntries(
+      fieldNames.map((name) => [
+        name,
+        withheldField(fieldKinds[name], document.fields[name]),
+      ]),
+    ) as Document["fields"],
+    lineItems:
+      lines.status === "read"
+        ? {
+            ...lines,
+            rows: lines.rows.map((row) => ({
+              ...row,
+              description: withheldField("name", row.description),
+              quantity: withheldField("quantity", row.quantity),
+              unitPrice: withheldField("unitPrice", row.unitPrice),
+              discount: withheldField("money", row.discount),
+              taxRate: withheldField("rate", row.taxRate),
+              amount: withheldField("money", row.amount),
+            })) as typeof lines.rows,
+          }
+        : lines,
+  };
+};
+
+const flagPaths = /^(?:[a-zA-Z]+|lineItems\.\d+\.[a-zA-Z]+)$/u;
+
+const scorerPath = (path: string): string =>
+  path.replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
+
+export const mappedPrediction = (
+  path: string,
+  commit: string,
+  name: string,
+): Prediction => {
+  const run = json<MappedRun>(path);
+  const documents = run.documents.map((one) => {
+    const { document, errors, flags } = fillTruth(one.draft);
+    if (errors.length > 0) {
+      throw new Error(`${one.id}: ${errors.join("; ")}`);
+    }
+    const plain = placeless(document) as Document;
+    return {
+      id: one.id,
+      pages: one.pages,
+      seconds: 0,
+      document: one.source === "cord" ? withheldDocument(plain) : plain,
+      flagged: [
+        ...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath))),
+      ].filter((field) => flagPaths.test(field)),
+    };
+  });
+  const prediction: Prediction = {
+    reader: {
+      name,
+      model: run.mode === "rules" ? "the rule mapper" : "the nearest number",
+      version: `mapper rules ${run.rulesVersion}, ${run.rules.slice(0, 12)}`,
+      settings: {
+        words:
+          "the paper's words as printed, read without error: the PDF text layer of the generated papers, the labelled words of CORD, the region texts of FATURA",
+        rules: run.rules,
+        breakRate: String(run.breakRate),
+        kept: "every text of a CORD receipt withheld; no places kept",
+        pages:
+          "no image was read; the hash is the PDF's or the label's, whose words were read",
+      },
+    },
+    run: {
+      commit,
+      workflow:
+        "npm run score -- mapped, from uv run python -m fair_copy_batch.mapper",
+      processor: "this machine",
+      loadSeconds: 0,
+    },
+    documents,
+    sha256: "",
+  };
+  return { ...prediction, sha256: sha256(hashInput(prediction)) };
+};
+
 export const notaComparison = (path: string): Record<string, unknown> => {
   const rows = readFileSync(path, "utf8")
     .trim()
@@ -371,6 +607,16 @@ if (argv[1]?.endsWith("tools/score.ts")) {
     outputs[`evals/results/notabench-${slug}-comparison.json`] = written(
       notaComparison(path),
     );
+  } else if (what === "mapped" && path !== undefined) {
+    const [, , , , commit, name] = argv;
+    if (commit === undefined || name === undefined) {
+      throw new Error(
+        "npm run score -- mapped <file> <commit> <name>: the commit the mapper ran at and the reader's name",
+      );
+    }
+    const prediction = mappedPrediction(path, commit, name);
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/gu, "-");
+    outputs[`evals/predictions/${slug}.json`] = oneDocumentALine(prediction);
   } else {
     Object.assign(
       outputs,
