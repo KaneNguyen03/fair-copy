@@ -424,7 +424,11 @@ type MappedDocument = {
   source: string;
   pages: { sha256: string; bytes: number }[];
   seconds?: number;
-} & ({ draft: Draft } | { refused: string });
+} & (
+  | { draft: Draft }
+  | { refused: string }
+  | { document: Document; flagged: string[] }
+);
 type MappedRun = {
   mode: string;
   rules: string;
@@ -464,11 +468,24 @@ const placeless = (value: unknown): unknown =>
         )
       : value;
 
+const mostRupiah = 100_000_000;
+
+const plausible = (value: unknown): boolean => {
+  const { minor, micro } = value as { minor?: number; micro?: number };
+  return (
+    Math.abs(minor ?? 0) < mostRupiah * 100 &&
+    Math.abs(micro ?? 0) < mostRupiah * 1_000_000
+  );
+};
+
 const withheldField = (kind: string, field: unknown): unknown => {
   const found = field as { status: string; value?: unknown };
   return found.status !== "read"
     ? field
-    : valueKinds.has(kind) && found.value !== null && found.value !== undefined
+    : valueKinds.has(kind) &&
+        found.value !== null &&
+        found.value !== undefined &&
+        plausible(found.value)
       ? { ...found, text: "withheld" }
       : withheldReason;
 };
@@ -521,9 +538,23 @@ export const mappedPrediction = (
         refused: one.refused,
       };
     }
+    if ("document" in one) {
+      return {
+        id: one.id,
+        pages: one.pages,
+        seconds: one.seconds ?? 0,
+        document: one.document,
+        flagged: one.flagged,
+      };
+    }
     const { document, errors, flags } = fillTruth(one.draft);
     if (errors.length > 0) {
-      throw new Error(`${one.id}: ${errors.join("; ")}`);
+      return {
+        id: one.id,
+        pages: one.pages,
+        seconds: one.seconds ?? 0,
+        refused: "the reading breaks the schema",
+      };
     }
     const plain = placeless(document) as Document;
     return {

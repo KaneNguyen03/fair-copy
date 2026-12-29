@@ -46,9 +46,9 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || '' }}
+          ONLY: ${{ inputs.only || 'cord/0 cord/1 generated/3' }}
           COPIES: ${{ inputs.copies || '1' }}
-          TRIES: ${{ inputs.tries || '1600/0.4/latin 1600/0.4/general' }}
+          TRIES: ${{ inputs.tries || '1600/0.4/latin' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1"; exit 1 ;; esac
@@ -167,8 +167,8 @@ jobs:
             --work "$RUNNER_TEMP/private/work" --out "$RUNNER_TEMP/private/words" \
             --report "$RUNNER_TEMP/private/ocr.json" --longest-side "$LONGEST" \
             --box-threshold "$THRESHOLD"
-      - name: Turn a receipt's words into fields here, since they may not leave
-        if: matrix.part.source == 'cord'
+      - name: Turn the words into fields and hold them against the key
+        if: matrix.part.source != 'fatura'
         run: |
           reader() {
             uv run python -m fair_copy_batch.reader "$1" --split "$SPLIT" --source "$SOURCE" \
@@ -176,11 +176,13 @@ jobs:
           }
           export -f reader
           "$RUNNER_TEMP/timed" "map the words" bash -c "reader map"
-          "$RUNNER_TEMP/timed" "fetch the labels" uv run python -m fair_copy_batch.public fetch cord
-          "$RUNNER_TEMP/timed" "import the labels" uv run python -m fair_copy_batch.public import cord
+          if [ "$SOURCE" = cord ]; then
+            "$RUNNER_TEMP/timed" "fetch the labels" uv run python -m fair_copy_batch.public fetch cord
+            "$RUNNER_TEMP/timed" "import the labels" uv run python -m fair_copy_batch.public import cord
+          fi
           "$RUNNER_TEMP/timed" "find the truths" bash -c "reader truths"
-          "$RUNNER_TEMP/timed" "judge" node tools/judge.ts "$RUNNER_TEMP/private/rules.json" \
-            "$RUNNER_TEMP/private/truths.json" "$RUNNER_TEMP/private/judged.json"
+          for mode in rules nearest; do "$RUNNER_TEMP/timed" "judge $mode" node tools/judge.ts "$RUNNER_TEMP/private/$mode.json" \
+            "$RUNNER_TEMP/private/truths.json" "$RUNNER_TEMP/private/judged-$mode.json"; done
       - name: Pack what may leave the runner
         run: |
           "$RUNNER_TEMP/timed" "pack" uv run python -m fair_copy_batch.reader pack \

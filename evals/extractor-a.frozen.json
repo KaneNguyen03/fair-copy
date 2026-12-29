@@ -1,0 +1,19 @@
+{
+  "rules": "cd565cb0781480e1b4b1aa5b4c7055f243bdbce939bb8758a556f95c9fb0e462",
+  "losses": "04246daa98cebb16925ffab38dac0828f198fedea2d134926a24dfd2e126f8b3",
+  "recognition": "latin",
+  "models": {
+    "PP-OCRv5_mobile_det": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+    "latin_PP-OCRv5_mobile_rec": "53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9"
+  },
+  "settings": {
+    "longest side": 1600,
+    "box threshold": 0.4,
+    "page orientation": "not corrected",
+    "unwarping": "off",
+    "text line orientation": "off",
+    "device": "cpu",
+    "threads": 4,
+    "mkldnn": true
+  }
+}

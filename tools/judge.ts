@@ -1,6 +1,6 @@
 import type { KeyEntry } from "../evals/src/score.ts";
 import { scorecards } from "../evals/src/score.ts";
-import { readingsOf } from "../evals/src/prediction.ts";
+import { type Prediction, readingsOf } from "../evals/src/prediction.ts";
 import { mappedPrediction, threshold } from "./score.ts";
 
 type Files = {
@@ -25,10 +25,10 @@ const { readFileSync, writeFileSync }: Files = await import(
   filesWithoutNodeTypes
 );
 
-export const judged = (draftsPath: string, truths: Truths): Judged[] =>
+export const judged = (prediction: Prediction, truths: Truths): Judged[] =>
   scorecards(
     truths.entries,
-    readingsOf(mappedPrediction(draftsPath, "none", "A")),
+    readingsOf(prediction),
     new Map(
       Object.entries(truths.doubtful).map(([id, keys]) => [id, new Set(keys)]),
     ),
@@ -61,9 +61,13 @@ if (argv[1]?.endsWith("tools/judge.ts")) {
   if (drafts === undefined || truths === undefined || out === undefined) {
     throw new Error("node tools/judge.ts <drafts> <truths> <out>");
   }
+  const prediction = mappedPrediction(drafts, "none", "A");
   const found = judged(
-    drafts,
+    prediction,
     JSON.parse(readFileSync(truths, "utf8")) as Truths,
   );
-  writeFileSync(out, JSON.stringify(found));
+  writeFileSync(
+    out,
+    JSON.stringify({ judged: found, documents: prediction.documents }),
+  );
 }

@@ -11,7 +11,11 @@ NAMES = {
     *("seconds", "lines", "language", "values", "rows", "whole", "lost", "missing"),
     *("truth", "predicted", "right", "invented", "processor", "loadSeconds", "read"),
     *("kept", "settings", "versions", "document", "documents", "features", "flagged"),
-    *("nearest", "refused"),
+    *("nearest", "refused", "schemaVersion", "kind", "locale", "country", "currency"),
+    *("pageCount", "fields", "lineItems", "status", "text", "value", "issue"),
+    *("reason", "at", "minor", "micro", "milli", "placed"),
+    *FIELDS,
+    *ROW_CELLS,
 }
 SAID = {
     *("dev", "calibration", "test", "cord", "id", WITHHELD, *RECOGNITION),
@@ -21,10 +25,16 @@ SAID = {
     losses.UNWRITABLE,
     losses.MAPPER,
     losses.NO_PLACE,
+    losses.LANGUAGE,
+    losses.NO_RESULT,
     *("the reader gave no result", "no picture was laid out", "none"),
+    "the reading breaks the schema",
+    *("absent", "unreadable", "not-looked-for", "invalid", "ambiguous", "read"),
+    *("receipt", "invoice", "order", "id-ID", "en-GB", "vi-VN", "ID", "GB", "VN"),
+    *("IDR", "GBP", "VND", "USD", "EUR", "INR"),
 }
 SHAPES = re.compile(
-    r"[0-9a-f]{64}|cord-(?:train|valid|test)-\d{4}"
+    r"[0-9a-f]{64}|\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?|cord-(?:train|valid|test)-\d{4}"
     rf"|(?:{'|'.join(FIELDS)})|row-\d+-(?:{'|'.join(ROW_CELLS)})"
     rf"|lineItems\.\d+\.(?:{'|'.join(ROW_CELLS)})"
 )

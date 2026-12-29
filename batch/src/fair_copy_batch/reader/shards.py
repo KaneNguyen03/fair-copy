@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from fair_copy_batch.reader.losses import split_in_three
+from fair_copy_batch.reader.losses import agreement, split_in_three
 from fair_copy_batch.reader.outlet import leaks
 from fair_copy_batch.reader.stored import (
     Page,
@@ -68,6 +68,11 @@ def without_text(paper: Paper) -> Paper:
     return {**paper, "pages": [as_json(withheld(from_json(page))) for page in pages]}
 
 
+def scored(path: Path) -> tuple[list[Item], list[Item]]:
+    found = json.loads(path.read_text())
+    return found["judged"], found["documents"]
+
+
 def packed(
     split: str, source: str, papers: list[Paper], private: Path
 ) -> dict[str, object]:
@@ -77,14 +82,23 @@ def packed(
         "reader": json.loads((private / "ocr.json").read_text()),
         "papers": papers,
     }
+    if source == "fatura":
+        return shard
+    judged, documents = scored(private / "judged-rules.json")
+    places = json.loads((private / "truths.json").read_text())["places"]
+    shard["judged"] = split_in_three(judged, documents, places, papers)
+    shard["placed"] = agreement(places, papers)
     if source == "cord":
-        judged = json.loads((private / "judged.json").read_text())
-        places = json.loads((private / "truths.json").read_text())["places"]
+        _, nearest = scored(private / "judged-nearest.json")
+        drafts = json.loads((private / "rules.json").read_text())["documents"]
         shard["papers"] = [without_text(paper) for paper in papers]
-        shard["judged"] = split_in_three(judged, places, papers)
+        shard["documents"] = documents
+        shard["nearest"] = nearest
+        shard["features"] = {
+            draft["id"]: draft["features"] for draft in drafts if "features" in draft
+        }
         found = list(leaks(shard))
         if found:
-            raise LeakError(
-                f"{len(found)} texts would leave the runner, first at {found[0]}"
-            )
+            message = f"{len(found)} texts would leave the runner, first at {found[0]}"
+            raise LeakError(message)
     return shard

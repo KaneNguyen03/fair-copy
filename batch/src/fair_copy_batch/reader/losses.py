@@ -8,7 +8,10 @@ NOT_FOUND = "the word was not found"
 READ_WRONG = "the word was read wrong"
 MAPPER = "the words were right and the mapper failed"
 UNWRITABLE = "the word was read wrong: it holds a letter the model cannot write"
+LANGUAGE = "the words were right and the paper's language was taken wrongly"
 NO_PLACE = "the label gives no place"
+NO_RESULT = "the reader gave no result"
+LOCALE = {"vi": "vi-VN", "id": "id-ID"}
 TOUCHING = 0.5
 UNWRITTEN = re.compile("[\u1ea0-\u1ef9]")
 SAME = str.maketrans(
@@ -83,20 +86,32 @@ def unwritable(text: str) -> bool:
     return bool(UNWRITTEN.search(unicodedata.normalize("NFC", text)))
 
 
+def wrong_language(language: str, locale: object) -> bool:
+    if language in LOCALE:
+        return locale != LOCALE[language]
+    return locale in LOCALE.values()
+
+
 def split_in_three(
     judged: list[dict[str, object]],
+    documents: list[dict[str, object]],
     places: dict[str, dict[str, dict[str, object]]],
     papers: list[dict[str, object]],
 ) -> list[dict[str, object]]:
     pages = {str(paper["id"]): pages_of(paper) for paper in papers}
+    readings = {str(one["id"]): one.get("document") for one in documents}
     found = []
     for one in judged:
         identifier = str(one["id"])
         values = one["values"]
         assert isinstance(values, list)
         lost = {}
+        reading = readings.get(identifier)
         for path, verdict in values:
             if verdict not in ("wrong", "missing"):
+                continue
+            if not isinstance(reading, dict):
+                lost[path] = NO_RESULT
                 continue
             place = places[identifier].get(path)
             if place is None:
@@ -105,6 +120,31 @@ def split_in_three(
             text, at = str(place["text"]), place["at"]
             assert isinstance(at, list)
             part = part_of(text, at, pages[identifier])
+            if part == MAPPER and wrong_language(
+                str(one["language"]), reading["locale"]
+            ):
+                part = LANGUAGE
             lost[path] = UNWRITABLE if part == READ_WRONG and unwritable(text) else part
         found.append({**one, "lost": lost})
+    return found
+
+
+def agreement(
+    places: dict[str, dict[str, dict[str, object]]],
+    papers: list[dict[str, object]],
+) -> dict[str, list[int]]:
+    found = {}
+    for paper in papers:
+        identifier = str(paper["id"])
+        pages = pages_of(paper)
+        printed = [
+            (str(place["text"]), place["at"])
+            for place in places[identifier].values()
+            if not unwritable(str(place["text"]))
+        ]
+        there = 0
+        for text, at in printed:
+            assert isinstance(at, list)
+            there += part_of(text, at, pages) == MAPPER
+        found[identifier] = [there, len(printed)]
     return found
