@@ -1,5 +1,5 @@
 {
-  "about": "Expectations added after the review of pull request 13 (docs/metrics.md, \"What a count that says nothing is wrong leaves out\"), written by hand before the scorer was changed, in the form of thirty.json: fields a case does not name are not-looked-for on both sides, every prediction value has confidence 0.9 unless named, the threshold is 0.5. The cases r01 to r03 hold an invented cell against a whole document; r04 and r05 the two sides of the address rule; r06 to r13 what each count that says nothing is wrong leaves out; r14 a currency printed only as a symbol; r15 to r17 a leading zero. The statistics hold party fields at nought and at one, a field's own interval, a document without a reading, and the invented rate's denominator.",
+  "about": "Expectations added after the review of pull request 13 (docs/metrics.md, \"What a count that says nothing is wrong leaves out\"), written by hand before the scorer was changed, in the form of thirty.json: fields a case does not name are not-looked-for on both sides, every prediction value has confidence 0.9 unless named, the threshold is 0.5. The cases r01 to r03 hold an invented cell against a whole document; r04 and r05 the two sides of the address rule; r06 to r13 what each count that says nothing is wrong leaves out; r14 a currency printed only as a symbol; r15 to r17 a leading zero; r18 a dot in an address, which the address rule never forgives, and r19 a row made up and nothing else, both added after the closing review of pull request 13. The statistics hold party fields at nought and at one, a field's own interval, a document without a reading, and the invented rate's denominator.",
   "cases": [
     {
       "id": "r01-invented-quantity-cell",
@@ -790,6 +790,114 @@
         "acceptedValues": 4,
         "silent": 1
       }
+    },
+    {
+      "id": "r18-dot-in-an-address",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": { "t": "Acme Paper Ltd", "v": "acme paper ltd" },
+        "supplierAddress": {
+          "t": "4 Starling Yard Weaver Street Kestrelby KB3 7TL",
+          "v": "4 starling yard weaver street kestrelby kb3 7tl"
+        },
+        "number": { "t": "INV-1011", "v": "INV1011" },
+        "total": { "t": "£8.00", "v": { "minor": 800, "currency": "GBP" } }
+      },
+      "prediction": {
+        "supplierName": { "t": "Acme Paper Ltd", "v": "acme paper ltd" },
+        "supplierAddress": {
+          "t": "4 Starling Yard. Weaver Street Kestrelby KB3 7TL",
+          "v": "4 starling yard. weaver street kestrelby kb3 7tl"
+        },
+        "number": { "t": "INV-1011", "v": "INV1011" },
+        "total": { "t": "£8.00", "v": { "minor": 800, "currency": "GBP" } }
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "supplierAddress": "wrong",
+          "number": "right",
+          "total": "right"
+        },
+        "values": [3, 4],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": true,
+        "acceptedValues": 4,
+        "silent": 1
+      }
+    },
+    {
+      "id": "r19-one-invented-row",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": { "t": "Acme Paper Ltd", "v": "acme paper ltd" },
+        "number": { "t": "INV-1012", "v": "INV1012" },
+        "total": { "t": "£30.00", "v": { "minor": 3000, "currency": "GBP" } },
+        "rows": [
+          {
+            "description": { "t": "Toner", "v": "toner" },
+            "quantity": { "t": "2", "v": { "milli": 2000 } },
+            "amount": {
+              "t": "£30.00",
+              "v": { "minor": 3000, "currency": "GBP" }
+            }
+          }
+        ]
+      },
+      "prediction": {
+        "supplierName": { "t": "Acme Paper Ltd", "v": "acme paper ltd" },
+        "number": { "t": "INV-1012", "v": "INV1012" },
+        "total": { "t": "£30.00", "v": { "minor": 3000, "currency": "GBP" } },
+        "rows": [
+          {
+            "description": { "t": "Toner", "v": "toner" },
+            "quantity": { "t": "2", "v": { "milli": 2000 } },
+            "amount": {
+              "t": "£30.00",
+              "v": { "minor": 3000, "currency": "GBP" }
+            }
+          },
+          {
+            "description": { "t": "Delivery", "v": "delivery" },
+            "quantity": { "t": "1", "v": { "milli": 1000 } },
+            "amount": { "t": "£4.00", "v": { "minor": 400, "currency": "GBP" } }
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "cells": [["right", "right", "right"]],
+        "rows": { "truth": 1, "predicted": 2, "right": 1, "invented": 1 },
+        "values": [6, 6],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": true,
+        "acceptedValues": 6,
+        "silent": 0
+      }
     }
   ],
   "statistics": {
@@ -817,6 +925,22 @@
         "interval": [0.7575, 1.0],
         "approximate": false,
         "note": "Wilson 12 of 12; twelve parties, not marked"
+      },
+      {
+        "id": "party-field-all-right-in-eleven-parties",
+        "parties": [3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1],
+        "right": true,
+        "interval": [0.7412, 1.0],
+        "approximate": true,
+        "note": "20 values in 11 parties: Wilson 11 of 11; eleven parties are the most still marked approximate"
+      },
+      {
+        "id": "party-field-all-wrong-in-eleven-parties",
+        "parties": [3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1],
+        "right": false,
+        "interval": [0.0, 0.2588],
+        "approximate": true,
+        "note": "Wilson 0 of 11, marked approximate"
       }
     ],
     "fieldIntervals": {
