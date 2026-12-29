@@ -273,7 +273,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | periodStart | 11 | 0 of 11, too few to print | 0 | 11 | 0 | 0 |
 | periodEnd | 11 | 0 of 11, too few to print | 0 | 11 | 0 | 0 |
 | currency | 64 | 4.7% (0.0% to 10.9%) | 0 | 61 | 0 | 1 |
-| subtotal | 69 | 1.5% (0.0% to 4.3%) | 33 | 35 | 1 | 6 |
+| subtotal | 69 | 1.4% (0.0% to 4.3%) | 33 | 35 | 1 | 6 |
 | discount | 14 | 0 of 14, too few to print | 0 | 14 | 0 | 1 |
 | taxRate | 57 | 21.1% (10.5% to 31.6%) | 0 | 45 | 12 | 3 |
 | tax | 75 | 0.0% (0.0% to 4.9%, Wilson) | 16 | 59 | 0 | 8 |

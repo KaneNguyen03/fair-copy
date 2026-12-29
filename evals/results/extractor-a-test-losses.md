@@ -69,7 +69,7 @@ Every value a person can read on the paper that A has wrong or leaves out, by th
 | currency | 93.8% (87.5% to 98.4%) | not on it |
 | subtotal | 97.1% (92.8% to 100.0%) | 10 of 10, too few to print |
 | discount | 14 of 14, too few to print | 0 of 0, too few to print |
-| taxRate | 98.3% (94.7% to 100.0%) | 0 of 0, too few to print |
+| taxRate | 98.2% (94.7% to 100.0%) | 0 of 0, too few to print |
 | tax | 98.7% (96.0% to 100.0%) | 10 of 10, too few to print |
 | serviceCharge | 0 of 0, too few to print | 0 of 0, too few to print |
 | rounding | 0 of 0, too few to print | 0 of 0, too few to print |

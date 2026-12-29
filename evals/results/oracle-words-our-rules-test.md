@@ -33,7 +33,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | bankAccount | 41 | 41 of 41, too few to print | 0 | 0 | 41 | 5 |
 | lineItems.description | 681 | 92.7% (85.5% to 97.5%) | 50 | 0 | 631 | 100 |
 | lineItems.quantity | 803 | 99.6% (99.1% to 100.0%) | 0 | 3 | 720 | 9 |
-| lineItems.unitPrice | 704 | 99.2% (97.9% to 99.9%) | 0 | 6 | 685 | 44 |
+| lineItems.unitPrice | 704 | 99.1% (97.9% to 99.9%) | 0 | 6 | 685 | 44 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 263 | 100.0% (98.6% to 100.0%, Wilson) | 0 | 0 | 263 | 38 |
 | lineItems.amount | 837 | 98.3% (95.4% to 99.9%) | 2 | 12 | 734 | 47 |

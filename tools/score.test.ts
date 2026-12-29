@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitting } from "../evals/src/score.ts";
+import { fitting, shown } from "../evals/src/score.ts";
 import {
   checkedPrediction,
   committed,
@@ -27,6 +27,25 @@ describe("every printed number comes out again from what is committed", () => {
       expect(readFileSync(path, "utf8"), path).toBe(text);
     }
   }, 600_000);
+});
+
+describe("a printed share", () => {
+  it("is rounded once, from its counts", () => {
+    const interval = { lower: 0.8926, upper: 0.9284, by: "bootstrap" as const };
+    expect(
+      shown({
+        right: 7570,
+        of: 8296,
+        documents: 300,
+        parties: null,
+        printed: true,
+        approximate: false,
+        share: 0.9125,
+        interval,
+        wilson: null,
+      }),
+    ).toBe("91.2% (89.3% to 92.8%)");
+  });
 });
 
 describe("the answer keys", () => {

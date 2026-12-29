@@ -109,7 +109,7 @@ By field, on test:
 | amount due          | 100.0% (92.3 to 100.0, Wilson)              | 100.0% (91.8 to 100.0, Wilson)              | —                     | 3 of 3, too few                |
 | line description    | 92.7% (85.5 to 97.5)                        | 92.7% (85.9 to 97.8)                        | —                     | —                              |
 | line quantity       | 99.6% (99.1 to 100.0)                       | 100.0% (99.5 to 100.0, Wilson)              | 96.4% (91.1 to 100.0) | —                              |
-| line unit price     | 99.2% (97.9 to 99.9)                        | 100.0% (99.4 to 100.0, Wilson)              | 13 of 19, too few     | —                              |
+| line unit price     | 99.1% (97.9 to 99.9)                        | 100.0% (99.4 to 100.0, Wilson)              | 13 of 19, too few     | —                              |
 | line tax rate       | 100.0% (98.6 to 100.0, Wilson)              | 100.0% (98.6 to 100.0, Wilson)              | —                     | —                              |
 | line amount         | 98.3% (95.4 to 99.9)                        | 100.0% (99.5 to 100.0, Wilson)              | 86.4% (69.0 to 98.2)  | —                              |
 

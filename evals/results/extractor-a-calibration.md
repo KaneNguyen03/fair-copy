@@ -24,7 +24,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | currency | 134 | 93.3% (88.8% to 97.0%) | 0 | 9 | 125 | 2 |
 | subtotal | 213 | 95.3% (92.0% to 98.1%) | 4 | 6 | 134 | 10 |
 | discount | 40 | 100.0% (91.2% to 100.0%, Wilson) | 0 | 0 | 35 | 0 |
-| taxRate | 117 | 99.2% (97.4% to 100.0%) | 0 | 1 | 116 | 2 |
+| taxRate | 117 | 99.1% (97.4% to 100.0%) | 0 | 1 | 116 | 2 |
 | tax | 198 | 96.5% (93.9% to 99.0%) | 6 | 1 | 147 | 12 |
 | serviceCharge | 13 | 9 of 13, too few to print | 1 | 3 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.discount | 3 | 0 of 3, too few to print | 0 | 3 | 0 | 0 |
 | lineItems.taxRate | 339 | 97.9% (93.5% to 100.0%) | 0 | 7 | 332 | 42 |
 | lineItems.amount | 1476 | 97.2% (95.7% to 98.4%) | 4 | 37 | 1243 | 68 |
-| all values | 8296 | 91.3% (89.3% to 92.8%) | | | 6977 | 524 |
+| all values | 8296 | 91.2% (89.3% to 92.8%) | | | 6977 | 524 |
 
 - Invented: 13 of 4741 fields the paper does not print.
 - Whole documents right: 29.7% (24.7% to 34.7%).
@@ -70,7 +70,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | tax | 41 | 95.1% (87.8% to 100.0%) | 2 | 0 | 37 | 9 |
 | serviceCharge | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 43 | 86.1% (74.4% to 95.3%) | 4 | 2 | 37 | 7 |
+| total | 43 | 86.0% (74.4% to 95.3%) | 4 | 2 | 37 | 7 |
 | amountDue | 25 | 88.0% (76.0% to 100.0%) | 1 | 2 | 21 | 3 |
 | bankAccount | 23 | 23 of 23, too few to print | 0 | 0 | 23 | 5 |
 | lineItems.description | 320 | 85.0% (72.2% to 92.9%) | 47 | 1 | 272 | 109 |
@@ -79,7 +79,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 99 | 92.9% (75.9% to 100.0%) | 0 | 7 | 92 | 42 |
 | lineItems.amount | 374 | 98.1% (94.3% to 100.0%) | 0 | 7 | 367 | 55 |
-| all values | 2143 | 90.1% (85.0% to 93.9%) | | | 1923 | 402 |
+| all values | 2143 | 90.2% (85.0% to 93.9%) | | | 1923 | 402 |
 
 - Invented: 1 of 1174 fields the paper does not print.
 - Whole documents right: 26.0% (14.0% to 38.0%).
@@ -190,7 +190,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | tax | 60 | 91.7% (83.3% to 98.3%) | 4 | 1 | 13 | 0 |
 | serviceCharge | 13 | 9 of 13, too few to print | 1 | 3 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 136 | 94.8% (91.2% to 97.8%) | 6 | 1 | 23 | 0 |
+| total | 136 | 94.9% (91.2% to 97.8%) | 6 | 1 | 23 | 0 |
 | amountDue | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.quantity | 210 | 58.6% (48.7% to 67.9%) | 2 | 85 | 0 | 0 |
 | lineItems.unitPrice | 50 | 40.0% (21.7% to 57.9%) | 0 | 30 | 0 | 0 |
@@ -267,7 +267,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | buyerAddress | 114 | 69.3% (40.6% to 96.1%, approximate) | 32 | 3 | 79 | 22 |
 | series | 40 | 100.0% (91.2% to 100.0%, Wilson) | 0 | 0 | 40 | 6 |
 | number | 138 | 92.0% (87.0% to 95.7%) | 6 | 5 | 126 | 5 |
-| issueDate | 131 | 97.0% (93.9% to 99.2%) | 1 | 3 | 119 | 19 |
+| issueDate | 131 | 96.9% (93.9% to 99.2%) | 1 | 3 | 119 | 19 |
 | dueDate | 79 | 94.9% (88.6% to 98.7%) | 0 | 4 | 75 | 4 |
 | poNumber | 61 | 96.7% (91.8% to 100.0%) | 2 | 0 | 59 | 6 |
 | periodStart | 17 | 14 of 17, too few to print | 0 | 3 | 14 | 1 |
@@ -275,7 +275,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | currency | 134 | 93.3% (88.8% to 97.0%) | 0 | 9 | 125 | 2 |
 | subtotal | 126 | 100.0% (97.0% to 100.0%, Wilson) | 0 | 0 | 124 | 10 |
 | discount | 29 | 100.0% (88.3% to 100.0%, Wilson) | 0 | 0 | 29 | 0 |
-| taxRate | 117 | 99.2% (97.4% to 100.0%) | 0 | 1 | 116 | 2 |
+| taxRate | 117 | 99.1% (97.4% to 100.0%) | 0 | 1 | 116 | 2 |
 | tax | 138 | 98.6% (96.4% to 100.0%) | 2 | 0 | 134 | 12 |
 | serviceCharge | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |

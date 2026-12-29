@@ -88,6 +88,44 @@ The pictures lay in a folder git ignores and were deleted afterwards. The helper
 - `tools/cord_lines.py` and `tools/privacy_gate.py` pass over every commit; before each push the added lines were matched against every printed row of CORD's labels, and only bare figures of our own Vietnamese papers and of code matched.
 - Every job runs with `DO_NOT_TRACK=1`, this repository's older workflows included.
 
+## Thirty-one printed shares that moved by 0.1
+
+The scorer rounded a share to four decimals and rounded it again for print, so 7,570 of 8,296 stood as 91.3% in its table and as 91.2% in the text. It prints from the counts now (`tools/score.test.ts`, red on the old print: `expected '91.3% (89.3% to 92.8%)' to be '91.2% (89.3% to 92.8%)'`). No count, interval or stored value changed, and no gate, threshold or comparison reads a printed share: `compare` works on the counts.
+
+| Table                                       | Split       | Block                                 | Figure                      | Was   | Is    |
+| ------------------------------------------- | ----------- | ------------------------------------- | --------------------------- | ----- | ----- |
+| `extractor-a-calibration`                   | calibration | all                                   | taxRate                     | 99.2% | 99.1% |
+| `extractor-a-calibration`                   | calibration | all                                   | all values                  | 91.3% | 91.2% |
+| `extractor-a-calibration`                   | calibration | level heavy                           | total                       | 86.1% | 86.0% |
+| `extractor-a-calibration`                   | calibration | level heavy                           | all values                  | 90.1% | 90.2% |
+| `extractor-a-calibration`                   | calibration | level none                            | total                       | 94.8% | 94.9% |
+| `extractor-a-calibration`                   | calibration | source generated                      | issueDate                   | 97.0% | 96.9% |
+| `extractor-a-calibration`                   | calibration | source generated                      | taxRate                     | 99.2% | 99.1% |
+| `extractor-a-test-losses`                   | test        | our papers beside the held-out layout | taxRate                     | 98.3% | 98.2% |
+| `extractor-a-test`                          | test        | all                                   | taxRate                     | 98.3% | 98.2% |
+| `extractor-a-test`                          | test        | level heavy                           | supplierAddress             | 19.1% | 19.0% |
+| `extractor-a-test`                          | test        | level none                            | all values                  | 75.0% | 75.1% |
+| `extractor-a-test`                          | test        | source generated                      | taxRate                     | 98.3% | 98.2% |
+| `extractor-a-test`                          | test        | source generated                      | cells of the lines          | 94.7% | 94.6% |
+| `made-overconfident`                        | calibration | all                                   | supplierName                | 91.3% | 91.4% |
+| `made-overconfident`                        | calibration | all                                   | currency                    | 89.5% | 89.6% |
+| `made-overconfident`                        | calibration | all                                   | line unitPrice              | 91.5% | 91.6% |
+| `made-overconfident`                        | calibration | all                                   | line taxRate                | 91.1% | 91.2% |
+| `made-overconfident`                        | calibration | level medium                          | error among accepted values | 9.8%  | 9.9%  |
+| `made-overconfident`                        | calibration | level medium                          | silent error                | 9.8%  | 9.9%  |
+| `made-overconfident`                        | calibration | source generated                      | currency                    | 89.5% | 89.6% |
+| `made-overconfident`                        | calibration | source generated                      | line taxRate                | 91.1% | 91.2% |
+| `made-overconfident`                        | test        | all                                   | cells of the lines          | 90.0% | 90.1% |
+| `notabench-deepseek-v4-1-flash-free`        | calibration | all                                   | line quantity               | 99.1% | 99.0% |
+| `notabench-deepseek-v4-1-flash-free`        | calibration | level none                            | line quantity               | 99.1% | 99.0% |
+| `notabench-deepseek-v4-1-flash-free`        | calibration | source cord                           | line quantity               | 99.1% | 99.0% |
+| `oracle-words-our-rules-calibration`        | calibration | level heavy                           | supplierAddress             | 82.3% | 82.4% |
+| `oracle-words-our-rules-calibration`        | calibration | level light                           | all values                  | 99.5% | 99.4% |
+| `oracle-words-our-rules-calibration`        | calibration | level medium                          | supplierAddress             | 65.8% | 65.9% |
+| `oracle-words-our-rules-test`               | test        | all                                   | line unitPrice              | 99.2% | 99.1% |
+| `words-of-a-the-nearest-number-calibration` | calibration | source generated                      | number                      | 1.5%  | 1.4%  |
+| `words-of-a-the-nearest-number-test`        | test        | source generated                      | subtotal                    | 1.5%  | 1.4%  |
+
 ## Not checked
 
 - No person has looked at a paper of this run.

@@ -14,13 +14,13 @@ Read once on each split on 29 December 2026, with rules, models and settings fro
 | our papers                                     | 83     | 91.9% (89.4 to 94.3) | 97.5% (96.1 to 98.6)            | 0.7% (0.4 to 1.2)                | 13.3% (6.0 to 20.5)    | 65.1% (55.4 to 75.9)    |
 | of ours, the layout no rule has seen, alone    | 10     | 78.8% (74.5 to 84.6) | 84.0% (81.0 to 88.3)            | —                                | 0 of 10, too few       | —                       |
 | CORD, real receipts, possibly seen in training | 42     | 65.3% (54.3 to 75.3) | 87.7% (77.4 to 95.6)            | 3.7% (1.6 to 6.6)                | 33.3% (19.1 to 47.6)   | 54.8% (40.5 to 71.4)    |
-| FATURA, made-up invoices on copied layouts     | 25     | 91.9% (87.7 to 95.7) | 87.9% (82.5 to 93.0)            | 28.9% (22.4 to 35.7)             | 40.0% (20.0 to 60.0)   | 24.0% (8.0 to 44.0)     |
+| FATURA, made-up invoices on copied layouts     | 25     | 91.9% (87.6 to 95.7) | 87.9% (82.5 to 93.0)            | 28.9% (22.4 to 35.7)             | 40.0% (20.0 to 60.0)   | 24.0% (8.0 to 44.0)     |
 
 | Calibration                                    | Papers | Values right: A      | The same rules on perfect words | The nearest number, on A's words | Papers wholly right: A | The same, perfect words |
 | ---------------------------------------------- | ------ | -------------------- | ------------------------------- | -------------------------------- | ---------------------- | ----------------------- |
-| all papers                                     | 300    | 91.3% (89.3 to 92.8) | 98.0% (97.3 to 98.5)            | 2.7% (2.1 to 3.4)                | 29.7% (24.7 to 34.7)   | 69.0% (64.0 to 74.0)    |
+| all papers                                     | 300    | 91.2% (89.3 to 92.8) | 98.0% (97.3 to 98.5)            | 2.7% (2.1 to 3.4)                | 29.7% (24.7 to 34.7)   | 69.0% (64.0 to 74.0)    |
 | our papers                                     | 150    | 92.7% (90.8 to 94.3) | 99.2% (98.9 to 99.5)            | 1.4% (1.0 to 1.8)                | 21.3% (14.7 to 28.0)   | 80.0% (73.3 to 86.7)    |
-| CORD, real receipts, possibly seen in training | 100    | 75.5% (69.8 to 80.4) | 87.4% (81.9 to 92.2)            | 2.8% (1.6 to 4.4)                | 36.0% (27.0 to 46.0)   | 60.0% (50.0 to 69.0)    |
+| CORD, real receipts, possibly seen in training | 100    | 75.5% (69.8 to 80.3) | 87.4% (81.9 to 92.2)            | 2.8% (1.6 to 4.4)                | 36.0% (27.0 to 46.0)   | 60.0% (50.0 to 69.0)    |
 | FATURA, made-up invoices on copied layouts     | 50     | 93.0% (91.4 to 94.8) | 94.7% (93.0 to 96.4)            | 28.7% (24.9 to 32.5)             | 42.0% (28.0 to 54.0)   | 54.0% (40.0 to 68.0)    |
 
 "The same rules on perfect words" is the oracle line, made again with A's own rules: what the rules lose before any reading. It is no ceiling. On FATURA's test papers A stands above it, by 4.0 points (1.8 to 6.5), because the gift there is the texts of the labelled regions, placed by the region and not by the print, and A's mended rules trust places.
@@ -149,7 +149,7 @@ A total is counted here only where the key is sure of it. Beside the four wrong 
 | Test, by field   | All                                         | Our papers                                  | The held-out layout alone      | CORD                 | FATURA                         |
 | ---------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------ | -------------------- | ------------------------------ |
 | supplierName     | 55.8% (25.8 to 84.3)                        | 49.4% (12.0 to 83.6, approximate)           | 0 of 9, too few                | —                    | 15 of 18, too few              |
-| supplierTaxId    | 87.8% (71.1 to 97.3)                        | 97.2% (92.7 to 100.0, approximate)          | 10 of 10, too few              | —                    | 3 of 11, too few               |
+| supplierTaxId    | 87.8% (71.0 to 97.3)                        | 97.2% (92.7 to 100.0, approximate)          | 10 of 10, too few              | —                    | 3 of 11, too few               |
 | supplierAddress  | 32.1% (11.4 to 61.0)                        | 21.7% (3.3 to 52.0, approximate)            | 0 of 7, too few                | —                    | 12 of 15, too few              |
 | buyerName        | 72.5% (49.4 to 90.5)                        | 63.8% (31.0 to 86.4, approximate)           | 0 of 7, too few                | —                    | 100.0% (85.1 to 100.0, Wilson) |
 | buyerTaxId       | 100.0% (67.6 to 100.0, Wilson, approximate) | 100.0% (67.6 to 100.0, Wilson, approximate) | 10 of 10, too few              | —                    | —                              |
@@ -164,7 +164,7 @@ A total is counted here only where the key is sure of it. Beside the four wrong 
 | currency         | 93.8% (87.5 to 98.4)                        | 93.8% (87.5 to 98.4)                        | —                              | —                    | —                              |
 | subtotal         | 91.2% (86.0 to 96.5)                        | 97.1% (92.8 to 100.0)                       | 10 of 10, too few              | 71.4% (53.6 to 89.3) | 17 of 17, too few              |
 | discount         | 95.2% (85.7 to 100.0)                       | 14 of 14, too few                           | —                              | 4 of 5, too few      | 2 of 2, too few                |
-| taxRate          | 98.3% (94.7 to 100.0)                       | 98.3% (94.7 to 100.0)                       | —                              | —                    | —                              |
+| taxRate          | 98.2% (94.7 to 100.0)                       | 98.2% (94.7 to 100.0)                       | —                              | —                    | —                              |
 | tax              | 94.1% (89.2 to 98.0)                        | 98.7% (96.0 to 100.0)                       | 10 of 10, too few              | 11 of 16, too few    | 11 of 11, too few              |
 | serviceCharge    | 3 of 6, too few                             | —                                           | —                              | 3 of 6, too few      | —                              |
 | rounding         | 1 of 1, too few                             | —                                           | —                              | 1 of 1, too few      | —                              |
@@ -175,7 +175,7 @@ A total is counted here only where the key is sure of it. Beside the four wrong 
 | line quantity    | 91.8% (87.1 to 95.4)                        | 96.4% (92.7 to 99.1)                        | 100.0% (94.7 to 100.0, Wilson) | 51.8% (37.3 to 68.1) | —                              |
 | line unitPrice   | 97.3% (95.1 to 98.8)                        | 98.4% (96.8 to 99.6)                        | 100.0% (94.7 to 100.0, Wilson) | 11 of 19, too few    | —                              |
 | line taxRate     | 98.9% (95.8 to 100.0)                       | 98.9% (95.8 to 100.0)                       | 100.0% (94.7 to 100.0, Wilson) | —                    | —                              |
-| line amount      | 95.3% (91.2 to 98.0)                        | 98.9% (97.7 to 99.7)                        | 100.0% (94.7 to 100.0, Wilson) | 69.9% (51.4 to 87.5) | —                              |
+| line amount      | 95.3% (91.1 to 98.0)                        | 98.9% (97.7 to 99.7)                        | 100.0% (94.7 to 100.0, Wilson) | 69.9% (51.4 to 87.5) | —                              |
 
 | Calibration, by field | All                                | Our papers                         | CORD                 | FATURA                             |
 | --------------------- | ---------------------------------- | ---------------------------------- | -------------------- | ---------------------------------- |
@@ -187,7 +187,7 @@ A total is counted here only where the key is sure of it. Beside the four wrong 
 | buyerAddress          | 69.3% (36.8 to 96.2, approximate)  | 69.3% (40.6 to 96.1, approximate)  | —                    | —                                  |
 | series                | 100.0% (91.2 to 100.0, Wilson)     | 100.0% (91.2 to 100.0, Wilson)     | —                    | —                                  |
 | number                | 94.0% (90.1 to 97.3)               | 92.0% (87.0 to 95.7)               | —                    | 100.0% (92.0 to 100.0, Wilson)     |
-| issueDate             | 97.8% (95.6 to 99.5)               | 97.0% (93.9 to 99.2)               | —                    | 100.0% (92.9 to 100.0, Wilson)     |
+| issueDate             | 97.8% (95.6 to 99.5)               | 96.9% (93.9 to 99.2)               | —                    | 100.0% (92.9 to 100.0, Wilson)     |
 | dueDate               | 95.9% (91.9 to 99.2)               | 94.9% (88.6 to 98.7)               | —                    | 97.7% (93.2 to 100.0)              |
 | poNumber              | 97.0% (92.5 to 100.0)              | 96.7% (91.8 to 100.0)              | —                    | 6 of 6, too few                    |
 | periodStart           | 14 of 17, too few                  | 14 of 17, too few                  | —                    | —                                  |
@@ -195,8 +195,8 @@ A total is counted here only where the key is sure of it. Beside the four wrong 
 | currency              | 93.3% (88.8 to 97.0)               | 93.3% (88.8 to 97.0)               | —                    | —                                  |
 | subtotal              | 95.3% (92.0 to 98.1)               | 100.0% (97.0 to 100.0, Wilson)     | 85.1% (76.1 to 92.5) | 100.0% (83.9 to 100.0, Wilson)     |
 | discount              | 100.0% (91.2 to 100.0, Wilson)     | 100.0% (88.3 to 100.0, Wilson)     | 5 of 5, too few      | 6 of 6, too few                    |
-| taxRate               | 99.2% (97.4 to 100.0)              | 99.2% (97.4 to 100.0)              | —                    | —                                  |
-| tax                   | 96.5% (93.9 to 99.0)               | 98.6% (96.4 to 100.0)              | 89.4% (80.9 to 97.9) | 13 of 13, too few                  |
+| taxRate               | 99.1% (97.4 to 100.0)              | 99.1% (97.4 to 100.0)              | —                    | —                                  |
+| tax                   | 96.5% (93.9 to 99.0)               | 98.6% (96.4 to 100.0)              | 89.4% (80.8 to 97.9) | 13 of 13, too few                  |
 | serviceCharge         | 9 of 13, too few                   | —                                  | 9 of 13, too few     | —                                  |
 | total                 | 95.3% (92.5 to 97.5)               | 95.8% (91.6 to 98.6)               | 92.9% (87.8 to 96.9) | 100.0% (90.8 to 100.0, Wilson)     |
 | amountDue             | 96.3% (91.3 to 100.0)              | 96.3% (91.3 to 100.0)              | —                    | —                                  |

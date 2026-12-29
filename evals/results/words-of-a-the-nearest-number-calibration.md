@@ -266,7 +266,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | buyerTaxId | 79 | 0.0% (0.0% to 43.5%, Wilson, approximate) | 0 | 79 | 0 | 6 |
 | buyerAddress | 114 | 0.0% (0.0% to 32.4%, Wilson, approximate) | 0 | 114 | 0 | 22 |
 | series | 40 | 100.0% (91.2% to 100.0%, Wilson) | 0 | 0 | 40 | 6 |
-| number | 138 | 1.5% (0.0% to 3.6%) | 131 | 5 | 2 | 5 |
+| number | 138 | 1.4% (0.0% to 3.6%) | 131 | 5 | 2 | 5 |
 | issueDate | 131 | 3.8% (0.8% to 7.6%) | 0 | 126 | 5 | 19 |
 | dueDate | 79 | 0.0% (0.0% to 4.6%, Wilson) | 0 | 79 | 0 | 4 |
 | poNumber | 61 | 3.3% (0.0% to 8.2%) | 59 | 0 | 2 | 6 |

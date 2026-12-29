@@ -24,7 +24,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | currency | 64 | 93.8% (87.5% to 98.4%) | 0 | 4 | 59 | 1 |
 | subtotal | 114 | 91.2% (86.0% to 96.5%) | 3 | 7 | 80 | 6 |
 | discount | 21 | 95.2% (85.7% to 100.0%) | 1 | 0 | 15 | 1 |
-| taxRate | 57 | 98.3% (94.7% to 100.0%) | 0 | 1 | 56 | 3 |
+| taxRate | 57 | 98.2% (94.7% to 100.0%) | 0 | 1 | 56 | 3 |
 | tax | 102 | 94.1% (89.2% to 98.0%) | 4 | 2 | 82 | 8 |
 | serviceCharge | 6 | 3 of 6, too few to print | 0 | 3 | 0 | 0 |
 | rounding | 1 | 1 of 1, too few to print | 0 | 0 | 0 | 0 |
@@ -52,7 +52,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | --- | --- | --- | --- | --- | --- | --- |
 | supplierName | 22 | 54.5% (9.1% to 91.7%, approximate) | 10 | 0 | 12 | 5 |
 | supplierTaxId | 19 | 18 of 19, too few to print | 0 | 1 | 17 | 7 |
-| supplierAddress | 21 | 19.1% (0.0% to 54.5%, approximate) | 15 | 2 | 4 | 6 |
+| supplierAddress | 21 | 19.0% (0.0% to 54.5%, approximate) | 15 | 2 | 4 | 6 |
 | buyerName | 22 | 54.5% (22.2% to 82.6%, approximate) | 7 | 3 | 12 | 2 |
 | buyerTaxId | 12 | 12 of 12, too few to print | 0 | 0 | 12 | 4 |
 | buyerAddress | 17 | 8 of 17, too few to print | 7 | 2 | 8 | 7 |
@@ -196,7 +196,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.unitPrice | 19 | 11 of 19, too few to print | 0 | 8 | 0 | 0 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.amount | 103 | 69.9% (52.2% to 88.2%) | 4 | 27 | 0 | 0 |
-| all values | 473 | 75.0% (67.2% to 82.5%) | | | 149 | 0 |
+| all values | 473 | 75.1% (67.2% to 82.5%) | | | 149 | 0 |
 
 - Invented: 19 of 537 fields the paper does not print.
 - Whole documents right: 35.8% (25.4% to 47.8%).
@@ -275,7 +275,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | currency | 64 | 93.8% (87.5% to 98.4%) | 0 | 4 | 59 | 1 |
 | subtotal | 69 | 97.1% (92.8% to 100.0%) | 1 | 1 | 67 | 6 |
 | discount | 14 | 14 of 14, too few to print | 0 | 0 | 13 | 1 |
-| taxRate | 57 | 98.3% (94.7% to 100.0%) | 0 | 1 | 56 | 3 |
+| taxRate | 57 | 98.2% (94.7% to 100.0%) | 0 | 1 | 56 | 3 |
 | tax | 75 | 98.7% (96.0% to 100.0%) | 0 | 1 | 72 | 8 |
 | serviceCharge | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
@@ -294,5 +294,5 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 13.3% (6.0% to 20.5%).
 - Documents accepted: 0 of 83; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.1%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
-- Rows: 628 right of 773 on the paper and 768 given (precision 0.8177, recall 0.8124, F1 0.8151); 1 invented; cells 94.7% (92.2% to 96.8%).
+- Rows: 628 right of 773 on the paper and 768 given (precision 0.8177, recall 0.8124, F1 0.8151); 1 invented; cells 94.6% (92.2% to 96.8%).
 - Calibration: 0 values with a confidence, 4119 without; ECE none over 0 non-empty bins.

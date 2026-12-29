@@ -52,7 +52,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | --- | --- | --- | --- | --- | --- | --- |
 | supplierName | 42 | 81.0% (42.9% to 100.0%, approximate) | 8 | 0 | 34 | 8 |
 | supplierTaxId | 32 | 100.0% (64.6% to 100.0%, Wilson, approximate) | 0 | 0 | 32 | 16 |
-| supplierAddress | 34 | 82.3% (48.6% to 100.0%, approximate) | 6 | 0 | 28 | 16 |
+| supplierAddress | 34 | 82.4% (48.6% to 100.0%, approximate) | 6 | 0 | 28 | 16 |
 | buyerName | 36 | 100.0% (67.6% to 100.0%, Wilson, approximate) | 0 | 0 | 36 | 9 |
 | buyerTaxId | 21 | 100.0% (56.5% to 100.0%, Wilson, approximate) | 0 | 0 | 21 | 5 |
 | buyerAddress | 32 | 100.0% (67.6% to 100.0%, Wilson, approximate) | 0 | 0 | 32 | 13 |
@@ -121,7 +121,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.taxRate | 123 | 100.0% (97.0% to 100.0%, Wilson) | 0 | 0 | 123 | 0 |
 | lineItems.amount | 440 | 100.0% (99.1% to 100.0%, Wilson) | 0 | 0 | 440 | 0 |
-| all values | 2544 | 99.5% (99.0% to 99.8%) | | | 2527 | 20 |
+| all values | 2544 | 99.4% (99.0% to 99.8%) | | | 2527 | 20 |
 
 - Invented: 0 of 1221 fields the paper does not print.
 - Whole documents right: 86.0% (76.0% to 94.0%).
@@ -136,7 +136,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | --- | --- | --- | --- | --- | --- | --- |
 | supplierName | 46 | 69.6% (28.8% to 100.0%, approximate) | 14 | 0 | 32 | 4 |
 | supplierTaxId | 46 | 100.0% (61.0% to 100.0%, Wilson, approximate) | 0 | 0 | 46 | 2 |
-| supplierAddress | 41 | 65.8% (25.3% to 100.0%, approximate) | 14 | 0 | 27 | 9 |
+| supplierAddress | 41 | 65.9% (25.3% to 100.0%, approximate) | 14 | 0 | 27 | 9 |
 | buyerName | 43 | 100.0% (67.6% to 100.0%, Wilson, approximate) | 0 | 0 | 43 | 3 |
 | buyerTaxId | 30 | 100.0% (56.5% to 100.0%, Wilson, approximate) | 0 | 0 | 30 | 1 |
 | buyerAddress | 39 | 100.0% (67.6% to 100.0%, Wilson, approximate) | 0 | 0 | 39 | 7 |
