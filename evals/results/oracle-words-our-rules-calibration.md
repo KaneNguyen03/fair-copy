@@ -40,10 +40,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 8296 | 82.4% (75.6% to 88.3%) | | | 6180 | 524 |
 
 - Invented: 45 of 4741 fields the paper does not print.
-- Whole documents right: 54.7% (49.0% to 60.0%).
+- Whole documents right: 58.7% (53.3% to 64.0%).
 - Documents accepted: 0 of 300; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.1%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
-- Rows: 1170 right of 1542 on the paper and 1323 given (precision 0.8844, recall 0.7588, F1 0.8168); 126 invented; cells 76.0% (66.4% to 85.2%).
+- Rows: 1170 right of 1542 on the paper and 1252 given (precision 0.9345, recall 0.7588, F1 0.8375); 55 invented; cells 76.0% (66.4% to 85.2%).
 - Calibration: 0 values with a confidence, 6921 without; ECE none over 0 non-empty bins.
 
 ### level heavy: 50 documents
@@ -199,10 +199,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 1072 | 89.0% (85.4% to 92.2%) | | | 309 | 0 |
 
 - Invented: 15 of 1109 fields the paper does not print.
-- Whole documents right: 42.0% (34.7% to 50.0%).
+- Whole documents right: 50.0% (42.7% to 58.0%).
 - Documents accepted: 0 of 150; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.4%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.4%, Wilson).
-- Rows: 175 right of 221 on the paper and 328 given (precision 0.5335, recall 0.7919, F1 0.6375); 126 invented; cells 84.3% (77.0% to 90.1%).
+- Rows: 175 right of 221 on the paper and 257 given (precision 0.6809, recall 0.7919, F1 0.7322); 55 invented; cells 84.3% (77.0% to 90.1%).
 - Calibration: 0 values with a confidence, 989 without; ECE none over 0 non-empty bins.
 
 ### source cord: 100 documents
@@ -249,10 +249,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 359 | 94.7% (93.0% to 96.4%) | | | 309 | 0 |
 
 - Invented: 10 of 341 fields the paper does not print.
-- Whole documents right: 18.0% (8.0% to 28.0%).
+- Whole documents right: 42.0% (28.0% to 56.0%).
 - Documents accepted: 0 of 50; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 1.1%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 1.1%, Wilson).
-- Rows: 0 right of 0 on the paper and 71 given (precision 0, recall none, F1 none); 71 invented; cells 0 of 0, too few to print.
+- Rows: 0 right of 0 on the paper and 0 given (precision none, recall none, F1 none); 0 invented; cells 0 of 0, too few to print.
 - Calibration: 0 values with a confidence, 359 without; ECE none over 0 non-empty bins.
 
 ### source generated: 150 documents

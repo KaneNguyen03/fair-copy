@@ -40,10 +40,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 4666 | 84.9% (76.5% to 91.6%) | | | 3695 | 340 |
 
 - Invented: 36 of 2581 fields the paper does not print.
-- Whole documents right: 42.7% (35.3% to 50.7%).
+- Whole documents right: 48.0% (40.7% to 56.7%).
 - Documents accepted: 0 of 150; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.1%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
-- Rows: 663 right of 876 on the paper and 778 given (precision 0.8522, recall 0.7568, F1 0.8017); 52 invented; cells 81.0% (69.5% to 90.4%).
+- Rows: 663 right of 876 on the paper and 748 given (precision 0.8864, recall 0.7568, F1 0.8165); 22 invented; cells 81.0% (69.5% to 90.4%).
 - Calibration: 0 values with a confidence, 4072 without; ECE none over 0 non-empty bins.
 
 ### level heavy: 27 documents
@@ -199,10 +199,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 473 | 87.1% (79.8% to 92.4%) | | | 148 | 0 |
 
 - Invented: 22 of 537 fields the paper does not print.
-- Whole documents right: 32.8% (20.9% to 44.8%).
+- Whole documents right: 44.8% (32.8% to 58.2%).
 - Documents accepted: 0 of 67; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.8%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.8%, Wilson).
-- Rows: 76 right of 103 on the paper and 141 given (precision 0.539, recall 0.7379, F1 0.623); 52 invented; cells 84.4% (72.2% to 93.5%).
+- Rows: 76 right of 103 on the paper and 111 given (precision 0.6847, recall 0.7379, F1 0.7103); 22 invented; cells 84.4% (72.2% to 93.5%).
 - Calibration: 0 values with a confidence, 423 without; ECE none over 0 non-empty bins.
 
 ### source cord: 42 documents
@@ -249,10 +249,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 173 | 92.5% (88.3% to 96.3%) | | | 148 | 0 |
 
 - Invented: 17 of 174 fields the paper does not print.
-- Whole documents right: 16.0% (4.0% to 32.0%).
+- Whole documents right: 48.0% (28.0% to 68.0%).
 - Documents accepted: 0 of 25; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 2.2%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 2.2%, Wilson).
-- Rows: 0 right of 0 on the paper and 30 given (precision 0, recall none, F1 none); 30 invented; cells 0 of 0, too few to print.
+- Rows: 0 right of 0 on the paper and 0 given (precision none, recall none, F1 none); 0 invented; cells 0 of 0, too few to print.
 - Calibration: 0 values with a confidence, 165 without; ECE none over 0 non-empty bins.
 
 ### source generated: 83 documents

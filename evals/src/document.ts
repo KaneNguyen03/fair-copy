@@ -162,7 +162,15 @@ export const scoreDocument = (
     }
   }
   const predictedRows = rowsOf(predicted);
-  const rows = scoreRows(rowsOf(truth), predictedRows, doubtful, bends);
+  const rowsLookedFor =
+    truth.lineItems.status !== "not-looked-for" ||
+    bends.has("not-looked-for scored");
+  const rows = scoreRows(
+    rowsOf(truth),
+    rowsLookedFor ? predictedRows : [],
+    doubtful,
+    bends,
+  );
   const cells = rows.truth.map((row) => {
     for (const [cell, judged] of Object.entries(row.cells)) {
       const path =
