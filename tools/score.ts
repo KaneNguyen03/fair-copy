@@ -121,6 +121,9 @@ const spike = (): Record<string, unknown> => {
   };
 };
 
+const sha256 = (text: string): string =>
+  createHash("sha256").update(text).digest("hex");
+
 export const committed = (): Record<string, string> => {
   const found: Record<string, string> = {};
   const all = entries();
@@ -128,7 +131,8 @@ export const committed = (): Record<string, string> => {
   for (const [reader, readings] of Object.entries(madeReaders(all))) {
     const results = scoreRun(reader, all, readings, doubtful, threshold);
     const slug = slugs[reader] ?? reader;
-    found[`evals/results/${slug}.json`] = written(results);
+    found[`evals/results/${slug}.sha256`] =
+      `${sha256(written(results))}  ${slug}.json\n`;
     found[`evals/results/${slug}.md`] = table(results);
   }
   found["evals/results/spike.json"] = written(spike());
@@ -137,9 +141,6 @@ export const committed = (): Record<string, string> => {
   }
   return found;
 };
-
-const sha256 = (text: string): string =>
-  createHash("sha256").update(text).digest("hex");
 
 export const scorePrediction = (path: string): Record<string, string> => {
   const prediction = json<Prediction>(path);

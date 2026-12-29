@@ -15,6 +15,7 @@
        "documents": 67,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0,
        "interval": {
         "lower": 0,
@@ -38,6 +39,7 @@
        "documents": 5,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -53,6 +55,7 @@
        "documents": 47,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8511,
        "interval": {
         "lower": 0.7447,
@@ -76,6 +79,7 @@
        "documents": 13,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -91,6 +95,7 @@
        "documents": 0,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -106,6 +111,7 @@
        "documents": 98,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9184,
        "interval": {
         "lower": 0.8571,
@@ -129,6 +135,7 @@
        "documents": 94,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8571,
        "interval": {
         "lower": 0.7346,
@@ -152,6 +159,7 @@
        "documents": 31,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9,
        "interval": {
         "lower": 0.7705,
@@ -175,6 +183,7 @@
        "documents": 3,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -190,6 +199,7 @@
        "documents": 99,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8591,
        "interval": {
         "lower": 0.738,
@@ -214,6 +224,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.784,
       "interval": {
        "lower": 0.6991,
@@ -232,6 +243,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -249,20 +261,21 @@
       "of": 768
      },
      "whole": {
-      "right": 28,
+      "right": 9,
       "of": 100,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.28,
+      "approximate": false,
+      "share": 0.09,
       "interval": {
-       "lower": 0.19,
-       "upper": 0.37,
+       "lower": 0.04,
+       "upper": 0.15,
        "by": "bootstrap"
       },
       "wilson": {
-       "lower": 0.2014,
-       "upper": 0.3749,
+       "lower": 0.0481,
+       "upper": 0.1623,
        "by": "wilson"
       }
      },
@@ -276,6 +289,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -286,6 +300,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -304,6 +319,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -314,6 +330,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -341,6 +358,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.8571,
       "interval": {
        "lower": 0.7504,
@@ -370,6 +388,7 @@
        "documents": 67,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0,
        "interval": {
         "lower": 0,
@@ -393,6 +412,7 @@
        "documents": 5,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -408,6 +428,7 @@
        "documents": 47,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8511,
        "interval": {
         "lower": 0.7447,
@@ -431,6 +452,7 @@
        "documents": 13,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -446,6 +468,7 @@
        "documents": 0,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -461,6 +484,7 @@
        "documents": 98,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9184,
        "interval": {
         "lower": 0.8571,
@@ -484,6 +508,7 @@
        "documents": 94,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8571,
        "interval": {
         "lower": 0.7265,
@@ -507,6 +532,7 @@
        "documents": 31,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9,
        "interval": {
         "lower": 0.7647,
@@ -530,6 +556,7 @@
        "documents": 3,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -545,6 +572,7 @@
        "documents": 99,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8591,
        "interval": {
         "lower": 0.7376,
@@ -569,6 +597,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.784,
       "interval": {
        "lower": 0.6931,
@@ -587,6 +616,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -604,20 +634,21 @@
       "of": 768
      },
      "whole": {
-      "right": 28,
+      "right": 9,
       "of": 100,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.28,
+      "approximate": false,
+      "share": 0.09,
       "interval": {
-       "lower": 0.19,
-       "upper": 0.37,
+       "lower": 0.04,
+       "upper": 0.15,
        "by": "bootstrap"
       },
       "wilson": {
-       "lower": 0.2014,
-       "upper": 0.3749,
+       "lower": 0.0481,
+       "upper": 0.1623,
        "by": "wilson"
       }
      },
@@ -631,6 +662,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -641,6 +673,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -659,6 +692,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -669,6 +703,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -696,6 +731,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.8571,
       "interval": {
        "lower": 0.7589,
@@ -725,6 +761,7 @@
        "documents": 67,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0,
        "interval": {
         "lower": 0,
@@ -748,6 +785,7 @@
        "documents": 5,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -763,6 +801,7 @@
        "documents": 47,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8511,
        "interval": {
         "lower": 0.7447,
@@ -786,6 +825,7 @@
        "documents": 13,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -801,6 +841,7 @@
        "documents": 0,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -816,6 +857,7 @@
        "documents": 98,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9184,
        "interval": {
         "lower": 0.8571,
@@ -839,6 +881,7 @@
        "documents": 94,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8571,
        "interval": {
         "lower": 0.7351,
@@ -862,6 +905,7 @@
        "documents": 31,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9,
        "interval": {
         "lower": 0.7719,
@@ -885,6 +929,7 @@
        "documents": 3,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -900,6 +945,7 @@
        "documents": 99,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8591,
        "interval": {
         "lower": 0.745,
@@ -924,6 +970,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.784,
       "interval": {
        "lower": 0.7008,
@@ -942,6 +989,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -959,20 +1007,21 @@
       "of": 768
      },
      "whole": {
-      "right": 28,
+      "right": 9,
       "of": 100,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.28,
+      "approximate": false,
+      "share": 0.09,
       "interval": {
-       "lower": 0.19,
-       "upper": 0.37,
+       "lower": 0.04,
+       "upper": 0.15,
        "by": "bootstrap"
       },
       "wilson": {
-       "lower": 0.2014,
-       "upper": 0.3749,
+       "lower": 0.0481,
+       "upper": 0.1623,
        "by": "wilson"
       }
      },
@@ -986,6 +1035,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -996,6 +1046,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -1014,6 +1065,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -1024,6 +1076,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -1051,6 +1104,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.8571,
       "interval": {
        "lower": 0.752,
@@ -1080,6 +1134,7 @@
        "documents": 67,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0,
        "interval": {
         "lower": 0,
@@ -1103,6 +1158,7 @@
        "documents": 5,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -1118,6 +1174,7 @@
        "documents": 47,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8511,
        "interval": {
         "lower": 0.7447,
@@ -1141,6 +1198,7 @@
        "documents": 13,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -1156,6 +1214,7 @@
        "documents": 0,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -1171,6 +1230,7 @@
        "documents": 98,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9184,
        "interval": {
         "lower": 0.8571,
@@ -1194,6 +1254,7 @@
        "documents": 94,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8571,
        "interval": {
         "lower": 0.7378,
@@ -1217,6 +1278,7 @@
        "documents": 31,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.9,
        "interval": {
         "lower": 0.7708,
@@ -1240,6 +1302,7 @@
        "documents": 3,
        "parties": null,
        "printed": false,
+       "approximate": false,
        "share": null,
        "interval": null,
        "wilson": null,
@@ -1255,6 +1318,7 @@
        "documents": 99,
        "parties": null,
        "printed": true,
+       "approximate": false,
        "share": 0.8591,
        "interval": {
         "lower": 0.7366,
@@ -1279,6 +1343,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.784,
       "interval": {
        "lower": 0.695,
@@ -1297,6 +1362,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -1314,20 +1380,21 @@
       "of": 768
      },
      "whole": {
-      "right": 28,
+      "right": 9,
       "of": 100,
       "documents": 100,
       "parties": null,
       "printed": true,
-      "share": 0.28,
+      "approximate": false,
+      "share": 0.09,
       "interval": {
-       "lower": 0.2,
-       "upper": 0.38,
+       "lower": 0.04,
+       "upper": 0.15,
        "by": "bootstrap"
       },
       "wilson": {
-       "lower": 0.2014,
-       "upper": 0.3749,
+       "lower": 0.0481,
+       "upper": 0.1623,
        "by": "wilson"
       }
      },
@@ -1341,6 +1408,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -1351,6 +1419,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -1369,6 +1438,7 @@
       "documents": 0,
       "parties": null,
       "printed": false,
+      "approximate": false,
       "share": null,
       "interval": null,
       "wilson": null
@@ -1379,6 +1449,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0,
       "interval": {
        "lower": 0,
@@ -1406,6 +1477,7 @@
       "documents": 100,
       "parties": null,
       "printed": true,
+      "approximate": false,
       "share": 0.8571,
       "interval": {
        "lower": 0.7435,

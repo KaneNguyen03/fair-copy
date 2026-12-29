@@ -1,6 +1,6 @@
 # a reader that says everything, sure, and errs once in ten
 
-Threshold 0.5. Over all documents, by source and by level of damage; by language and by kind of damage in the results file. Shares with their 95% interval: bootstrap by document (by party for supplier and buyer fields), or Wilson where marked. A figure on fewer than 10 documents or 20 values, or with one document holding more than a third of its values, prints its counts only.
+Threshold 0.5. Over all documents, by source and by level of damage; by language and by kind of damage in the results file. Shares with their 95% interval: bootstrap by document (by party for supplier and buyer fields), or Wilson where marked (over the parties for a party field right or wrong on every paper); a party field's interval on eleven parties or fewer is marked approximate. A figure on fewer than 10 documents or 20 values, or with one document holding more than a third of its values, prints its counts only.
 
 ## calibration: 300 documents
 
@@ -9,11 +9,11 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
 | supplierName | 185 | 91.3% (86.2% to 95.1%) | 16 | 0 | 185 | 15 |
-| supplierTaxId | 132 | 89.4% (85.6% to 92.3%) | 14 | 0 | 132 | 18 |
+| supplierTaxId | 132 | 89.4% (85.6% to 92.3%, approximate) | 14 | 0 | 132 | 18 |
 | supplierAddress | 166 | 91.6% (86.2% to 97.0%) | 14 | 0 | 166 | 27 |
 | buyerName | 161 | 92.5% (89.7% to 95.4%) | 12 | 0 | 161 | 13 |
-| buyerTaxId | 79 | 91.1% (85.2% to 96.5%) | 7 | 0 | 79 | 6 |
-| buyerAddress | 114 | 79.8% (72.2% to 87.7%) | 23 | 0 | 114 | 22 |
+| buyerTaxId | 79 | 91.1% (85.2% to 96.5%, approximate) | 7 | 0 | 79 | 6 |
+| buyerAddress | 114 | 79.8% (72.2% to 87.7%, approximate) | 23 | 0 | 114 | 22 |
 | series | 40 | 97.5% (92.5% to 100.0%) | 1 | 0 | 40 | 6 |
 | number | 182 | 86.3% (81.3% to 91.2%) | 25 | 0 | 182 | 5 |
 | issueDate | 181 | 96.1% (93.4% to 98.9%) | 7 | 0 | 181 | 19 |
@@ -39,7 +39,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 1476 | 87.1% (83.6% to 90.2%) | 189 | 1 | 1256 | 68 |
 | all values | 8296 | 90.1% (89.9% to 90.3%) | | | 7583 | 524 |
 
-- Invented: 4752 of 4755 fields the paper does not print.
+- Invented: 4738 of 4741 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 1.3%, Wilson).
 - Documents accepted: 297 of 300; of them not wholly right: 100.0% (98.7% to 100.0%, Wilson).
 - Coverage: 100.0% (100.0% to 100.0%); error among accepted values: 9.9% (9.7% to 10.1%); silent error over all values: 9.9% (9.6% to 10.1%).
@@ -50,12 +50,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 42 | 97.6% (93.6% to 100.0%) | 1 | 0 | 42 | 8 |
-| supplierTaxId | 32 | 93.8% (87.5% to 100.0%) | 2 | 0 | 32 | 16 |
-| supplierAddress | 34 | 97.1% (92.3% to 100.0%) | 1 | 0 | 34 | 16 |
-| buyerName | 36 | 88.9% (80.8% to 95.7%) | 4 | 0 | 36 | 9 |
-| buyerTaxId | 21 | 85.7% (70.0% to 100.0%) | 3 | 0 | 21 | 5 |
-| buyerAddress | 32 | 78.1% (67.9% to 86.7%) | 7 | 0 | 32 | 13 |
+| supplierName | 42 | 97.6% (93.6% to 100.0%, approximate) | 1 | 0 | 42 | 8 |
+| supplierTaxId | 32 | 93.8% (87.5% to 100.0%, approximate) | 2 | 0 | 32 | 16 |
+| supplierAddress | 34 | 97.1% (92.3% to 100.0%, approximate) | 1 | 0 | 34 | 16 |
+| buyerName | 36 | 88.9% (80.8% to 95.7%, approximate) | 4 | 0 | 36 | 9 |
+| buyerTaxId | 21 | 85.7% (70.0% to 100.0%, approximate) | 3 | 0 | 21 | 5 |
+| buyerAddress | 32 | 78.1% (67.9% to 86.7%, approximate) | 7 | 0 | 32 | 13 |
 | series | 10 | 9 of 10, too few to print | 1 | 0 | 10 | 5 |
 | number | 43 | 81.4% (67.4% to 93.0%) | 8 | 0 | 43 | 5 |
 | issueDate | 39 | 97.4% (92.3% to 100.0%) | 1 | 0 | 39 | 11 |
@@ -81,7 +81,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 374 | 91.7% (86.6% to 95.6%) | 31 | 0 | 374 | 55 |
 | all values | 2143 | 90.3% (89.9% to 90.9%) | | | 2143 | 402 |
 
-- Invented: 1179 of 1179 fields the paper does not print.
+- Invented: 1174 of 1174 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 7.1%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 100.0% (92.9% to 100.0%, Wilson).
 - Coverage: 100.0% (99.8% to 100.0%, Wilson); error among accepted values: 9.7% (9.1% to 10.1%); silent error over all values: 9.7% (9.1% to 10.2%).
@@ -92,12 +92,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 47 | 89.4% (81.4% to 100.0%) | 5 | 0 | 47 | 3 |
-| supplierTaxId | 47 | 83.0% (68.6% to 93.2%) | 8 | 0 | 47 | 0 |
-| supplierAddress | 48 | 95.8% (89.7% to 100.0%) | 2 | 0 | 48 | 2 |
-| buyerName | 44 | 90.9% (82.0% to 98.0%) | 4 | 0 | 44 | 1 |
-| buyerTaxId | 28 | 89.3% (79.2% to 96.5%) | 3 | 0 | 28 | 0 |
-| buyerAddress | 43 | 81.4% (66.0% to 97.3%) | 8 | 0 | 43 | 2 |
+| supplierName | 47 | 89.4% (81.4% to 100.0%, approximate) | 5 | 0 | 47 | 3 |
+| supplierTaxId | 47 | 83.0% (68.6% to 93.2%, approximate) | 8 | 0 | 47 | 0 |
+| supplierAddress | 48 | 95.8% (89.7% to 100.0%, approximate) | 2 | 0 | 48 | 2 |
+| buyerName | 44 | 90.9% (82.0% to 98.0%, approximate) | 4 | 0 | 44 | 1 |
+| buyerTaxId | 28 | 89.3% (79.2% to 96.5%, approximate) | 3 | 0 | 28 | 0 |
+| buyerAddress | 43 | 81.4% (66.0% to 97.3%, approximate) | 8 | 0 | 43 | 2 |
 | series | 15 | 15 of 15, too few to print | 0 | 0 | 15 | 0 |
 | number | 47 | 89.4% (80.8% to 97.9%) | 5 | 0 | 47 | 0 |
 | issueDate | 48 | 93.8% (85.4% to 100.0%) | 3 | 0 | 48 | 2 |
@@ -123,7 +123,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 440 | 84.5% (76.7% to 92.1%) | 68 | 0 | 440 | 0 |
 | all values | 2544 | 89.9% (89.7% to 90.2%) | | | 2544 | 20 |
 
-- Invented: 1226 of 1226 fields the paper does not print.
+- Invented: 1221 of 1221 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 7.1%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 100.0% (92.9% to 100.0%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 10.1% (9.8% to 10.3%); silent error over all values: 10.1% (9.8% to 10.3%).
@@ -134,12 +134,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 46 | 93.5% (84.1% to 98.6%) | 3 | 0 | 46 | 4 |
-| supplierTaxId | 46 | 93.5% (84.9% to 98.3%) | 3 | 0 | 46 | 2 |
-| supplierAddress | 41 | 85.4% (75.0% to 100.0%) | 6 | 0 | 41 | 9 |
-| buyerName | 43 | 93.0% (85.4% to 98.0%) | 3 | 0 | 43 | 3 |
-| buyerTaxId | 30 | 96.7% (88.5% to 100.0%) | 1 | 0 | 30 | 1 |
-| buyerAddress | 39 | 79.5% (64.1% to 94.6%) | 8 | 0 | 39 | 7 |
+| supplierName | 46 | 93.5% (84.1% to 98.6%, approximate) | 3 | 0 | 46 | 4 |
+| supplierTaxId | 46 | 93.5% (84.9% to 98.3%, approximate) | 3 | 0 | 46 | 2 |
+| supplierAddress | 41 | 85.4% (75.0% to 100.0%, approximate) | 6 | 0 | 41 | 9 |
+| buyerName | 43 | 93.0% (85.4% to 98.0%, approximate) | 3 | 0 | 43 | 3 |
+| buyerTaxId | 30 | 96.7% (88.5% to 100.0%, approximate) | 1 | 0 | 30 | 1 |
+| buyerAddress | 39 | 79.5% (64.1% to 94.6%, approximate) | 8 | 0 | 39 | 7 |
 | series | 15 | 15 of 15, too few to print | 0 | 0 | 15 | 1 |
 | number | 48 | 87.5% (79.2% to 95.8%) | 6 | 0 | 48 | 0 |
 | issueDate | 44 | 95.5% (88.6% to 100.0%) | 2 | 0 | 44 | 6 |
@@ -165,7 +165,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 442 | 85.3% (80.2% to 90.3%) | 65 | 0 | 442 | 13 |
 | all values | 2537 | 90.1% (89.9% to 90.4%) | | | 2537 | 102 |
 
-- Invented: 1241 of 1241 fields the paper does not print.
+- Invented: 1237 of 1237 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 7.1%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 100.0% (92.9% to 100.0%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 9.8% (9.6% to 10.1%); silent error over all values: 9.8% (9.6% to 10.1%).
@@ -176,9 +176,9 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 50 | 86.0% (75.0% to 94.1%) | 7 | 0 | 50 | 0 |
+| supplierName | 50 | 86.0% (75.0% to 94.1%, approximate) | 7 | 0 | 50 | 0 |
 | supplierTaxId | 7 | 6 of 7, too few to print | 1 | 0 | 7 | 0 |
-| supplierAddress | 43 | 88.4% (83.7% to 93.2%) | 5 | 0 | 43 | 0 |
+| supplierAddress | 43 | 88.4% (83.7% to 93.2%, approximate) | 5 | 0 | 43 | 0 |
 | buyerName | 38 | 97.4% (92.1% to 100.0%) | 1 | 0 | 38 | 0 |
 | buyerTaxId | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | number | 44 | 86.4% (77.3% to 95.5%) | 6 | 0 | 44 | 0 |
@@ -232,9 +232,9 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 50 | 86.0% (75.0% to 95.8%) | 7 | 0 | 50 | 0 |
+| supplierName | 50 | 86.0% (75.0% to 95.8%, approximate) | 7 | 0 | 50 | 0 |
 | supplierTaxId | 7 | 6 of 7, too few to print | 1 | 0 | 7 | 0 |
-| supplierAddress | 43 | 88.4% (83.7% to 93.0%) | 5 | 0 | 43 | 0 |
+| supplierAddress | 43 | 88.4% (83.7% to 93.0%, approximate) | 5 | 0 | 43 | 0 |
 | buyerName | 38 | 97.4% (92.1% to 100.0%) | 1 | 0 | 38 | 0 |
 | buyerTaxId | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | number | 44 | 86.4% (75.0% to 95.5%) | 6 | 0 | 44 | 0 |
@@ -259,12 +259,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 135 | 93.3% (88.7% to 97.8%) | 9 | 0 | 135 | 15 |
-| supplierTaxId | 125 | 89.6% (85.7% to 92.8%) | 13 | 0 | 125 | 18 |
-| supplierAddress | 123 | 92.7% (85.6% to 100.0%) | 9 | 0 | 123 | 27 |
-| buyerName | 123 | 91.1% (87.5% to 93.8%) | 11 | 0 | 123 | 13 |
-| buyerTaxId | 79 | 91.1% (85.1% to 96.3%) | 7 | 0 | 79 | 6 |
-| buyerAddress | 114 | 79.8% (72.5% to 88.2%) | 23 | 0 | 114 | 22 |
+| supplierName | 135 | 93.3% (88.7% to 97.8%, approximate) | 9 | 0 | 135 | 15 |
+| supplierTaxId | 125 | 89.6% (85.7% to 92.8%, approximate) | 13 | 0 | 125 | 18 |
+| supplierAddress | 123 | 92.7% (85.6% to 100.0%, approximate) | 9 | 0 | 123 | 27 |
+| buyerName | 123 | 91.1% (87.5% to 93.8%, approximate) | 11 | 0 | 123 | 13 |
+| buyerTaxId | 79 | 91.1% (85.1% to 96.3%, approximate) | 7 | 0 | 79 | 6 |
+| buyerAddress | 114 | 79.8% (72.5% to 88.2%, approximate) | 23 | 0 | 114 | 22 |
 | series | 40 | 97.5% (92.5% to 100.0%) | 1 | 0 | 40 | 6 |
 | number | 138 | 86.2% (80.4% to 92.0%) | 19 | 0 | 138 | 5 |
 | issueDate | 131 | 95.4% (91.6% to 98.5%) | 6 | 0 | 131 | 19 |
@@ -290,7 +290,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 1256 | 86.9% (82.8% to 90.3%) | 164 | 0 | 1256 | 68 |
 | all values | 7224 | 90.1% (89.9% to 90.3%) | | | 7224 | 524 |
 
-- Invented: 3646 of 3646 fields the paper does not print.
+- Invented: 3632 of 3632 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 2.5%, Wilson).
 - Documents accepted: 150 of 150; of them not wholly right: 100.0% (97.5% to 100.0%, Wilson).
 - Coverage: 100.0% (100.0% to 100.0%, Wilson); error among accepted values: 9.9% (9.6% to 10.1%); silent error over all values: 9.9% (9.7% to 10.1%).
@@ -307,8 +307,8 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | supplierTaxId | 82 | 95.1% (90.0% to 100.0%) | 4 | 0 | 82 | 8 |
 | supplierAddress | 84 | 88.1% (79.4% to 95.0%) | 10 | 0 | 84 | 14 |
 | buyerName | 91 | 93.4% (87.8% to 98.5%) | 6 | 0 | 91 | 6 |
-| buyerTaxId | 42 | 90.5% (80.0% to 100.0%) | 4 | 0 | 42 | 4 |
-| buyerAddress | 62 | 87.1% (77.4% to 93.8%) | 8 | 0 | 62 | 13 |
+| buyerTaxId | 42 | 90.5% (80.0% to 100.0%, approximate) | 4 | 0 | 42 | 4 |
+| buyerAddress | 62 | 87.1% (77.4% to 93.8%, approximate) | 8 | 0 | 62 | 13 |
 | series | 24 | 91.7% (79.2% to 100.0%) | 2 | 0 | 24 | 1 |
 | number | 99 | 90.9% (84.9% to 96.0%) | 9 | 0 | 99 | 3 |
 | issueDate | 98 | 90.8% (84.7% to 95.9%) | 9 | 0 | 98 | 10 |
@@ -334,7 +334,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 837 | 93.4% (90.2% to 95.9%) | 53 | 2 | 734 | 47 |
 | all values | 4666 | 90.2% (89.8% to 90.6%) | | | 4366 | 340 |
 
-- Invented: 2593 of 2599 fields the paper does not print.
+- Invented: 2575 of 2581 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 2.5%, Wilson).
 - Documents accepted: 146 of 150; of them not wholly right: 100.0% (97.4% to 100.0%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%); error among accepted values: 9.8% (9.4% to 10.1%); silent error over all values: 9.8% (9.4% to 10.1%).
@@ -345,10 +345,10 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 22 | 90.9% (75.0% to 100.0%) | 2 | 0 | 22 | 5 |
+| supplierName | 22 | 90.9% (75.0% to 100.0%, approximate) | 2 | 0 | 22 | 5 |
 | supplierTaxId | 19 | 18 of 19, too few to print | 1 | 0 | 19 | 7 |
-| supplierAddress | 21 | 85.7% (66.7% to 96.8%) | 3 | 0 | 21 | 6 |
-| buyerName | 22 | 86.4% (68.2% to 100.0%) | 3 | 0 | 22 | 2 |
+| supplierAddress | 21 | 85.7% (66.7% to 96.8%, approximate) | 3 | 0 | 21 | 6 |
+| buyerName | 22 | 86.4% (68.2% to 100.0%, approximate) | 3 | 0 | 22 | 2 |
 | buyerTaxId | 12 | 10 of 12, too few to print | 2 | 0 | 12 | 4 |
 | buyerAddress | 17 | 17 of 17, too few to print | 0 | 0 | 17 | 7 |
 | series | 7 | 6 of 7, too few to print | 1 | 0 | 7 | 1 |
@@ -376,7 +376,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 188 | 95.2% (88.2% to 99.2%) | 9 | 0 | 188 | 43 |
 | all values | 1128 | 90.6% (89.5% to 91.6%) | | | 1128 | 274 |
 
-- Invented: 605 of 605 fields the paper does not print.
+- Invented: 600 of 600 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 12.5%, Wilson).
 - Documents accepted: 27 of 27; of them not wholly right: 100.0% (87.5% to 100.0%, Wilson).
 - Coverage: 100.0% (99.7% to 100.0%, Wilson); error among accepted values: 9.4% (8.5% to 10.4%); silent error over all values: 9.4% (8.4% to 10.4%).
@@ -387,12 +387,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 26 | 88.5% (73.9% to 100.0%) | 3 | 0 | 26 | 1 |
-| supplierTaxId | 26 | 96.2% (83.3% to 100.0%) | 1 | 0 | 26 | 0 |
-| supplierAddress | 24 | 91.7% (76.9% to 100.0%) | 2 | 0 | 24 | 3 |
-| buyerName | 23 | 95.7% (87.5% to 100.0%) | 1 | 0 | 23 | 1 |
+| supplierName | 26 | 88.5% (73.9% to 100.0%, approximate) | 3 | 0 | 26 | 1 |
+| supplierTaxId | 26 | 96.2% (83.3% to 100.0%, approximate) | 1 | 0 | 26 | 0 |
+| supplierAddress | 24 | 91.7% (76.9% to 100.0%, approximate) | 2 | 0 | 24 | 3 |
+| buyerName | 23 | 95.7% (87.5% to 100.0%, approximate) | 1 | 0 | 23 | 1 |
 | buyerTaxId | 14 | 14 of 14, too few to print | 0 | 0 | 14 | 0 |
-| buyerAddress | 21 | 76.2% (57.9% to 93.8%) | 5 | 0 | 21 | 3 |
+| buyerAddress | 21 | 76.2% (57.9% to 93.8%, approximate) | 5 | 0 | 21 | 3 |
 | series | 8 | 7 of 8, too few to print | 1 | 0 | 8 | 0 |
 | number | 26 | 92.3% (80.8% to 100.0%) | 2 | 0 | 26 | 0 |
 | issueDate | 25 | 92.0% (80.0% to 100.0%) | 2 | 0 | 25 | 2 |
@@ -418,7 +418,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 294 | 91.8% (84.0% to 96.9%) | 24 | 0 | 294 | 0 |
 | all values | 1620 | 90.1% (89.6% to 90.5%) | | | 1620 | 21 |
 
-- Invented: 744 of 744 fields the paper does not print.
+- Invented: 737 of 737 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 12.5%, Wilson).
 - Documents accepted: 27 of 27; of them not wholly right: 100.0% (87.5% to 100.0%, Wilson).
 - Coverage: 100.0% (99.8% to 100.0%, Wilson); error among accepted values: 9.9% (9.5% to 10.4%); silent error over all values: 9.9% (9.5% to 10.4%).
@@ -429,12 +429,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 29 | 86.2% (66.7% to 100.0%) | 4 | 0 | 29 | 0 |
-| supplierTaxId | 26 | 96.2% (90.0% to 100.0%) | 1 | 0 | 26 | 1 |
-| supplierAddress | 24 | 83.3% (63.6% to 95.7%) | 4 | 0 | 24 | 5 |
-| buyerName | 24 | 95.8% (85.0% to 100.0%) | 1 | 0 | 24 | 3 |
+| supplierName | 29 | 86.2% (66.7% to 100.0%, approximate) | 4 | 0 | 29 | 0 |
+| supplierTaxId | 26 | 96.2% (90.0% to 100.0%, approximate) | 1 | 0 | 26 | 1 |
+| supplierAddress | 24 | 83.3% (63.6% to 95.7%, approximate) | 4 | 0 | 24 | 5 |
+| buyerName | 24 | 95.8% (85.0% to 100.0%, approximate) | 1 | 0 | 24 | 3 |
 | buyerTaxId | 16 | 14 of 16, too few to print | 2 | 0 | 16 | 0 |
-| buyerAddress | 24 | 87.5% (74.1% to 96.7%) | 3 | 0 | 24 | 3 |
+| buyerAddress | 24 | 87.5% (74.1% to 96.7%, approximate) | 3 | 0 | 24 | 3 |
 | series | 9 | 9 of 9, too few to print | 0 | 0 | 9 | 0 |
 | number | 27 | 96.3% (88.9% to 100.0%) | 1 | 0 | 27 | 0 |
 | issueDate | 26 | 92.3% (80.8% to 100.0%) | 2 | 0 | 26 | 3 |
@@ -460,7 +460,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 252 | 96.4% (92.1% to 99.5%) | 9 | 0 | 252 | 4 |
 | all values | 1445 | 90.0% (89.6% to 90.5%) | | | 1445 | 45 |
 
-- Invented: 713 of 713 fields the paper does not print.
+- Invented: 707 of 707 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 11.7%, Wilson).
 - Documents accepted: 29 of 29; of them not wholly right: 100.0% (88.3% to 100.0%, Wilson).
 - Coverage: 100.0% (99.7% to 100.0%, Wilson); error among accepted values: 10.0% (9.5% to 10.3%); silent error over all values: 10.0% (9.5% to 10.4%).
@@ -554,12 +554,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 77 | 88.3% (76.3% to 96.6%) | 9 | 0 | 77 | 6 |
-| supplierTaxId | 71 | 95.8% (90.8% to 100.0%) | 3 | 0 | 71 | 8 |
-| supplierAddress | 69 | 87.0% (76.5% to 94.4%) | 9 | 0 | 69 | 14 |
-| buyerName | 69 | 92.8% (86.7% to 98.6%) | 5 | 0 | 69 | 6 |
-| buyerTaxId | 42 | 90.5% (80.0% to 100.0%) | 4 | 0 | 42 | 4 |
-| buyerAddress | 62 | 87.1% (78.0% to 94.4%) | 8 | 0 | 62 | 13 |
+| supplierName | 77 | 88.3% (76.3% to 96.6%, approximate) | 9 | 0 | 77 | 6 |
+| supplierTaxId | 71 | 95.8% (90.8% to 100.0%, approximate) | 3 | 0 | 71 | 8 |
+| supplierAddress | 69 | 87.0% (76.5% to 94.4%, approximate) | 9 | 0 | 69 | 14 |
+| buyerName | 69 | 92.8% (86.7% to 98.6%, approximate) | 5 | 0 | 69 | 6 |
+| buyerTaxId | 42 | 90.5% (80.0% to 100.0%, approximate) | 4 | 0 | 42 | 4 |
+| buyerAddress | 62 | 87.1% (78.0% to 94.4%, approximate) | 8 | 0 | 62 | 13 |
 | series | 24 | 91.7% (79.2% to 100.0%) | 2 | 0 | 24 | 1 |
 | number | 76 | 92.1% (85.5% to 97.4%) | 6 | 0 | 76 | 3 |
 | issueDate | 73 | 90.4% (83.6% to 97.3%) | 7 | 0 | 73 | 10 |
@@ -585,7 +585,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.amount | 734 | 94.3% (90.9% to 97.0%) | 42 | 0 | 734 | 47 |
 | all values | 4193 | 90.2% (89.8% to 90.6%) | | | 4193 | 340 |
 
-- Invented: 2062 of 2062 fields the paper does not print.
+- Invented: 2044 of 2044 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 4.4%, Wilson).
 - Documents accepted: 83 of 83; of them not wholly right: 100.0% (95.6% to 100.0%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 9.8% (9.4% to 10.2%); silent error over all values: 9.8% (9.4% to 10.2%).

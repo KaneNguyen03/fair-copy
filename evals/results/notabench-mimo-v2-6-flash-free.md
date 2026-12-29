@@ -1,6 +1,6 @@
 # NotaBench mimo-v2.6-flash:free
 
-Threshold 0.5. Over all documents, by source and by level of damage; by language and by kind of damage in the results file. Shares with their 95% interval: bootstrap by document (by party for supplier and buyer fields), or Wilson where marked. A figure on fewer than 10 documents or 20 values, or with one document holding more than a third of its values, prints its counts only.
+Threshold 0.5. Over all documents, by source and by level of damage; by language and by kind of damage in the results file. Shares with their 95% interval: bootstrap by document (by party for supplier and buyer fields), or Wilson where marked (over the parties for a party field right or wrong on every paper); a party field's interval on eleven parties or fewer is marked approximate. A figure on fewer than 10 documents or 20 values, or with one document holding more than a third of its values, prints its counts only.
 
 ## calibration: 100 documents
 
@@ -21,7 +21,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 713 | 78.4% (69.9% to 85.9%) | | | 0 | 0 |
 
 - Invented: 163 of 768 fields the paper does not print.
-- Whole documents right: 28.0% (19.0% to 37.0%).
+- Whole documents right: 9.0% (4.0% to 15.0%).
 - Documents accepted: 0 of 100; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.5%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.5%, Wilson).
 - Rows: 187 right of 221 on the paper and 221 given (precision 0.8462, recall 0.8462, F1 0.8462); 30 invented; cells 85.7% (75.0% to 94.6%).
@@ -44,7 +44,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 713 | 78.4% (70.1% to 85.9%) | | | 0 | 0 |
 
 - Invented: 163 of 768 fields the paper does not print.
-- Whole documents right: 28.0% (19.0% to 37.0%).
+- Whole documents right: 9.0% (4.0% to 15.0%).
 - Documents accepted: 0 of 100; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.5%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.5%, Wilson).
 - Rows: 187 right of 221 on the paper and 221 given (precision 0.8462, recall 0.8462, F1 0.8462); 30 invented; cells 85.7% (75.2% to 94.5%).
@@ -67,7 +67,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | all values | 713 | 78.4% (69.5% to 85.6%) | | | 0 | 0 |
 
 - Invented: 163 of 768 fields the paper does not print.
-- Whole documents right: 28.0% (20.0% to 38.0%).
+- Whole documents right: 9.0% (4.0% to 15.0%).
 - Documents accepted: 0 of 100; of them not wholly right: 0 of 0, too few to print.
 - Coverage: 0.0% (0.0% to 0.5%, Wilson); error among accepted values: 0 of 0, too few to print; silent error over all values: 0.0% (0.0% to 0.5%, Wilson).
 - Rows: 187 right of 221 on the paper and 221 given (precision 0.8462, recall 0.8462, F1 0.8462); 30 invented; cells 85.7% (74.4% to 94.9%).
