@@ -1,8 +1,14 @@
+import json
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
 import pytest
+from fair_copy_batch.generator.truth import fill
 from fair_copy_batch.mapper.breaks import broken
 from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.mapper.labels import labels_in
-from fair_copy_batch.mapper.oracle import generated_words
+from fair_copy_batch.mapper.oracle import draft_of, generated_words
 from fair_copy_batch.mapper.rules import (
     bare_amount,
     mapped_words,
@@ -163,3 +169,68 @@ def test_lines_follow_the_paper_not_the_order_of_the_words() -> None:
         "TOTAL 85.000",
         "x",
     ]
+
+
+ANOTHER_HAND = json.loads(
+    (Path(__file__).parent / "fixtures" / "another-hand.json").read_text()
+)["pages"]
+READ_BY_THE_FROZEN_MAPPER = {
+    "v01",
+    "v05",
+    "v07",
+    "v08",
+    "v11",
+    "v14",
+    "v15",
+    "v17",
+    "v19",
+    "v21",
+    "v22",
+    "v23",
+    "v24",
+    "v26",
+    "v28",
+    "v30",
+}
+MINOR_DIGITS = {"GBP": 2, "VND": 0, "IDR": 2}
+
+
+def words_on(one: dict[str, Any]) -> list[Word]:
+    words: list[Word] = []
+    for line in one["lines"]:
+        left, top = float(line["x"]), float(line["y"])
+        width = min(0.98 - left, 0.0105 * len(line["text"]))
+        words += placed(line["text"], (left, top, left + width, top + 0.014))
+    return words
+
+
+def as_written(one: dict[str, Any], value: object) -> bool:
+    wanted = str(one["normalised"])
+    if one["field"] in ("total", "subtotal", "tax"):
+        minor = int(Decimal(wanted) * 10 ** MINOR_DIGITS[one["currency"]])
+        return isinstance(value, dict) and value.get("minor") == minor
+    if one["field"] == "supplierTaxId":
+        digits = "".join(char for char in wanted if char.isdigit())
+        return isinstance(value, dict) and digits in str(value.get("id"))
+    if one["field"] == "number":
+        plain = "".join(char for char in wanted.upper() if char.isalnum())
+        return isinstance(value, str) and plain == "".join(
+            char for char in value if char.isalnum()
+        )
+    return value == (wanted if one["field"].endswith("Date") else wanted.lower())
+
+
+def test_the_labels_of_another_hand_read_as_the_frozen_mapper_read_them() -> None:
+    drafts = [
+        draft_of(one["id"], "generated", mapped_words(words_on(one)), 1)
+        for one in ANOTHER_HAND
+    ]
+    right = {
+        one["id"]
+        for one, filled in zip(ANOTHER_HAND, fill(drafts), strict=True)
+        if as_written(
+            one, json.loads(filled.truth)["fields"][one["field"]].get("value")
+        )
+    }
+    assert len(ANOTHER_HAND) == 30
+    assert right == READ_BY_THE_FROZEN_MAPPER

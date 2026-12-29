@@ -66,6 +66,22 @@ const json = <T>(path: string): T =>
 const written = (value: unknown): string =>
   `${JSON.stringify(value, null, 1)}\n`;
 
+const oneDocumentALine = (prediction: Prediction): string => {
+  const { documents, ...head } = prediction;
+  const lines = Object.entries(head).map(
+    ([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
+  );
+  return [
+    "{",
+    ...lines,
+    ' "documents": [',
+    documents.map((one) => `  ${JSON.stringify(one)}`).join(",\n"),
+    " ]",
+    "}",
+    "",
+  ].join("\n");
+};
+
 export const entries = (): KeyEntry[] =>
   keyNames.flatMap((name) => json<Key>(`evals/keys/${name}.json`).documents);
 
@@ -568,7 +584,7 @@ if (argv[1]?.endsWith("tools/score.ts")) {
     }
     const prediction = mappedPrediction(path, commit, name);
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/gu, "-");
-    outputs[`evals/predictions/${slug}.json`] = written(prediction);
+    outputs[`evals/predictions/${slug}.json`] = oneDocumentALine(prediction);
   } else {
     Object.assign(
       outputs,
