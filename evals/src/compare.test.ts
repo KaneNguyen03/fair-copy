@@ -21,6 +21,10 @@ const caughtBy: Record<CompareBendName, string> = {
   "party resampled by document": "c07-a-party-misread",
   "lower is better read as higher": "c06-an-error-that-rises",
   "small figures compared": "c08-too-few-papers",
+  "confidence not asked for": "c13-the-first-reader-gives-no-confidence",
+  "document silent error left out": "c15-papers-passed-with-a-fault",
+  "other papers compared": "c16-other-papers-of-the-same-source",
+  "buyer resampled by document": "c17-a-buyer-misread",
 };
 
 describe("comparisons worked out by hand", () => {
@@ -39,7 +43,7 @@ describe("comparisons worked out by hand", () => {
   );
 });
 
-describe("twelve broken comparisons", () => {
+describe("sixteen broken comparisons", () => {
   it.each(compareBendNames.map((name) => [name, caughtBy[name]] as const))(
     "%s is caught by %s",
     (name, expectation) => {

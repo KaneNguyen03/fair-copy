@@ -1,5 +1,5 @@
 {
-  "about": "Comparisons worked out by hand before compare was written (docs/compare.md). A scenario is a set of documents, each with one value of each named field, and two readers: a value is right unless the reader's 'wrong' lists the document for that field ('*' for every field), a document in 'unread' has no reading, a value of a document in 'flagged' is not accepted, and every other read value is. Intervals are 95% paired intervals of b − a; their bounds hold for any seed with near certainty and are worked out in the notes. 'failing' lists the figures of the slice 'all' worse than their half-width (the plan's threshold 4).",
+  "about": "Comparisons worked out by hand before compare was written (docs/compare.md). A scenario is a set of documents, each with one value of each named field, and two readers: a value is right unless the reader's 'wrong' lists the document for that field ('*' for every field), a document in 'unread' has no reading, a value of a document in 'flagged' is not accepted, and every other read value is; a reader with 'confident' false gives no confidence, so nothing of it is accepted, and one with 'from' reads as many papers starting there. 'reason' is why a figure is not compared. Intervals are 95% paired intervals of b − a; their bounds hold for any seed with near certainty and are worked out in the notes. 'failing' lists the figures of the slice 'all' worse than their half-width (the plan's threshold 4).",
   "scenarios": [
     {
       "id": "c01-identical-readers",
@@ -216,6 +216,146 @@
       "basis": { "b": { "threshold": 0.6 } },
       "refused": "threshold",
       "note": "scored at 0.5 and 0.6: refused in words"
+    },
+    {
+      "id": "c13-the-first-reader-gives-no-confidence",
+      "documents": 20,
+      "fields": ["total", "tax", "subtotal", "number", "issueDate"],
+      "a": {
+        "wrong": { "*": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        "confident": false
+      },
+      "b": { "wrong": { "*": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } },
+      "expect": [
+        {
+          "figure": "values",
+          "verdict": "no difference shown",
+          "difference": 0,
+          "interval": [0, 0],
+          "worse": false
+        },
+        {
+          "figure": "coverage",
+          "verdict": "not compared",
+          "reason": "a gives no confidence",
+          "worse": false
+        },
+        {
+          "figure": "errorAtThreshold",
+          "verdict": "not compared",
+          "reason": "a gives no confidence",
+          "worse": false
+        },
+        {
+          "figure": "fieldSilent",
+          "verdict": "not compared",
+          "reason": "a gives no confidence",
+          "worse": false
+        },
+        {
+          "figure": "documentSilent",
+          "verdict": "not compared",
+          "reason": "a gives no confidence",
+          "worse": false
+        }
+      ],
+      "failing": [],
+      "note": "the same readings, a's without a confidence, so nothing of a's is accepted: b's silent error of half its values against a's nought is no loss of b's, and its coverage of all against none no gain"
+    },
+    {
+      "id": "c14-the-second-reader-gives-no-confidence",
+      "documents": 20,
+      "fields": ["total", "tax", "subtotal", "number", "issueDate"],
+      "a": { "wrong": { "*": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } },
+      "b": {
+        "wrong": { "*": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        "confident": false
+      },
+      "expect": [
+        {
+          "figure": "values",
+          "verdict": "no difference shown",
+          "difference": 0,
+          "interval": [0, 0],
+          "worse": false
+        },
+        {
+          "figure": "coverage",
+          "verdict": "not compared",
+          "reason": "b gives no confidence",
+          "worse": false
+        },
+        {
+          "figure": "errorAtThreshold",
+          "verdict": "not compared",
+          "reason": "b gives no confidence",
+          "worse": false
+        },
+        {
+          "figure": "fieldSilent",
+          "verdict": "not compared",
+          "reason": "b gives no confidence",
+          "worse": false
+        },
+        {
+          "figure": "documentSilent",
+          "verdict": "not compared",
+          "reason": "b gives no confidence",
+          "worse": false
+        }
+      ],
+      "failing": [],
+      "note": "c13 turned round: leaving the confidences out wins b no silent error and costs it no coverage"
+    },
+    {
+      "id": "c15-papers-passed-with-a-fault",
+      "documents": 20,
+      "fields": ["total", "tax", "subtotal", "number", "issueDate"],
+      "a": {},
+      "b": { "wrong": { "total": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } },
+      "expect": [
+        {
+          "figure": "documentSilent",
+          "verdict": "b higher",
+          "difference": 0.5,
+          "worse": true
+        }
+      ],
+      "failing": [
+        "values",
+        "fields.total",
+        "errorAtThreshold",
+        "fieldSilent",
+        "whole",
+        "documentSilent"
+      ],
+      "note": "both accept all twenty papers; ten of b's hold a wrong total, so 10 of 20 accepted papers are not wholly right against none, k/20 with k ~ Bin(20, 1/2), whose half-width is near 0.2. The values and the two errors move by k/100, 0.1 against a half-width near 0.04"
+    },
+    {
+      "id": "c16-other-papers-of-the-same-source",
+      "documents": 20,
+      "fields": ["total"],
+      "a": {},
+      "b": { "from": 5 },
+      "refused": "holds 5 documents scored for a alone and 5 for b alone",
+      "note": "a scored papers 0 to 19 and b papers 5 to 24 of one source under one key: fifteen are shared, and comparing those alone would drop what one reader found hard; refused in words"
+    },
+    {
+      "id": "c17-a-buyer-misread",
+      "documents": 20,
+      "fields": ["buyerName"],
+      "buyers": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5],
+      "a": {},
+      "b": { "wrong": { "buyerName": [0, 1, 2, 3, 4, 5, 6, 7] } },
+      "expect": [
+        {
+          "figure": "fields.buyerName",
+          "verdict": "no difference shown",
+          "difference": -0.4,
+          "worse": false
+        }
+      ],
+      "note": "c07 for the buyer: the largest of six buyers misread, left out of a draw by buyer with chance (5/6)^6 = 0.33, so the 97.5th percentile is 0; every paper here has a supplier of its own, so a draw by paper or by supplier would show a difference"
     }
   ],
   "decisions": [

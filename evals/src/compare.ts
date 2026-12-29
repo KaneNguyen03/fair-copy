@@ -25,6 +25,10 @@ export const compareBendNames = [
   "party resampled by document",
   "lower is better read as higher",
   "small figures compared",
+  "confidence not asked for",
+  "document silent error left out",
+  "other papers compared",
+  "buyer resampled by document",
 ] as const;
 
 export type CompareBendName = (typeof compareBendNames)[number];
@@ -43,6 +47,7 @@ type Definition = {
   name: string;
   direction: Direction;
   party: "supplier" | "buyer" | null;
+  onConfidence?: true;
   unit: (card: Scorecard) => Unit | null;
 };
 
@@ -60,6 +65,7 @@ export type Line = {
   lower: number | null;
   upper: number | null;
   verdict: Verdict;
+  reason: string | null;
   worse: boolean;
 };
 
@@ -128,12 +134,14 @@ export const definitions: Definition[] = [
     name: "coverage",
     direction: "higher",
     party: null,
+    onConfidence: true,
     unit: valueUnit(counted, (value) => value.accepted),
   },
   {
     name: "errorAtThreshold",
     direction: "lower",
     party: null,
+    onConfidence: true,
     unit: valueUnit(
       (value) => counted(value) && value.accepted,
       (value) => value.verdict === "wrong",
@@ -143,6 +151,7 @@ export const definitions: Definition[] = [
     name: "fieldSilent",
     direction: "lower",
     party: null,
+    onConfidence: true,
     unit: valueUnit(
       counted,
       (value) => value.accepted && value.verdict === "wrong",
@@ -170,6 +179,7 @@ export const definitions: Definition[] = [
     name: "documentSilent",
     direction: "lower",
     party: null,
+    onConfidence: true,
     unit: (card) =>
       card.scored.accepted ? { right: card.scored.whole ? 0 : 1, of: 1 } : null,
   },
@@ -308,15 +318,36 @@ export const worseBeyondHalfWidth = (
   return worse > half;
 };
 
+const confident = (cards: readonly Scorecard[]): boolean =>
+  cards.some((card) =>
+    card.scored.values.some((value) => value.confidence !== null),
+  );
+
+const withoutConfidence = (
+  cardsA: readonly Scorecard[],
+  cardsB: readonly Scorecard[],
+): string | null => {
+  const a = confident(cardsA);
+  const b = confident(cardsB);
+  return a && b
+    ? null
+    : a || b
+      ? `${a ? "b" : "a"} gives no confidence`
+      : "neither gives a confidence";
+};
+
 const compareOne = (
   split: string,
   slice: string,
   cardsA: readonly Scorecard[],
   cardsB: readonly Scorecard[],
   definition: Definition,
+  unsure: string | null,
   bends: CompareBends,
 ): Line => {
-  const byParty = !bends.has("party resampled by document");
+  const byParty =
+    !bends.has("party resampled by document") &&
+    !(bends.has("buyer resampled by document") && definition.party === "buyer");
   const sideA = sideOf(cardsA, definition, byParty);
   const sideB = sideOf(cardsB, definition, byParty);
   const base = {
@@ -330,7 +361,11 @@ const compareOne = (
   const shown =
     bends.has("small figures compared") ||
     (printedOf(sideA, definition) && printedOf(sideB, definition));
-  if (!shown || wholeA.of === 0 || wholeB.of === 0) {
+  const reason =
+    definition.onConfidence && !bends.has("confidence not asked for")
+      ? unsure
+      : null;
+  if (reason !== null || !shown || wholeA.of === 0 || wholeB.of === 0) {
     return {
       ...base,
       a: wholeA.of === 0 ? null : share(wholeA),
@@ -339,6 +374,7 @@ const compareOne = (
       lower: null,
       upper: null,
       verdict: "not compared",
+      reason: reason ?? "too small to print",
       worse: false,
     };
   }
@@ -364,6 +400,7 @@ const compareOne = (
     lower,
     upper,
     verdict,
+    reason: null,
     worse: false,
   };
   return { ...line, worse: worseBeyondHalfWidth(line, bends) };
@@ -428,7 +465,7 @@ export const refusals = (
     const idsB = ids(two.cards);
     const onlyOne = [...idsA].filter((id) => !idsB.has(id)).length;
     const onlyOther = [...idsB].filter((id) => !idsA.has(id)).length;
-    if (onlyOne > 0 || onlyOther > 0) {
+    if ((onlyOne > 0 || onlyOther > 0) && !bends.has("other papers compared")) {
       found.push(
         `the ${split} split holds ${onlyOne} documents scored for ${a.reader} alone and ${onlyOther} for ${b.reader} alone in what both read; both runs must score every document of what they share, a document left unread counting as missing`,
       );
@@ -473,7 +510,9 @@ export const compareRuns = (
     const kept = (card: Scorecard): boolean =>
       inCommon(card) && !dropped.has(card.id);
     const cardsA = one.cards.filter(kept);
-    const byId = new Map(two.cards.filter(kept).map((card) => [card.id, card]));
+    const cardsB = two.cards.filter(kept);
+    const unsure = withoutConfidence(cardsA, cardsB);
+    const byId = new Map(cardsB.map((card) => [card.id, card]));
     for (const [slice, members] of slices(cardsA)) {
       const pairedA = members.filter((card) => byId.has(card.id));
       const pairedB = pairedA.flatMap((card) => {
@@ -481,8 +520,14 @@ export const compareRuns = (
         return found === undefined ? [] : [found];
       });
       for (const definition of definitions) {
+        if (
+          bends.has("document silent error left out") &&
+          definition.name === "documentSilent"
+        ) {
+          continue;
+        }
         lines.push(
-          compareOne(split, slice, pairedA, pairedB, definition, bends),
+          compareOne(split, slice, pairedA, pairedB, definition, unsure, bends),
         );
       }
     }
@@ -509,7 +554,7 @@ export const comparisonTable = (comparison: Comparison): string => {
   const lines = [
     `# ${comparison.b} against ${comparison.a}`,
     "",
-    `Threshold ${comparison.basis.threshold}. For each figure both readers print, the difference b − a in points with its 95% paired interval: the same documents, or for a party field the same parties, drawn for both readers 1,000 times from the seed of evals/src/intervals.ts. "No difference shown" where the interval holds nought; a figure too small to print for either reader is not compared. A figure is worse beyond its half-width when it drops, or for an error rises, by more than half its interval's width: the plan's threshold 4, which makes the command exit 1. By source and by level of damage here; every slice in the JSON written with --out.`,
+    `Threshold ${comparison.basis.threshold}. For each figure both readers print, the difference b − a in points with its 95% paired interval: the same documents, or for a party field the same parties, drawn for both readers 1,000 times from the seed of evals/src/intervals.ts. "No difference shown" where the interval holds nought; a figure too small to print for either reader is not compared, nor, where a reader gives no confidence, are the coverage, the error at the threshold and the two silent errors, which stand on confidences. A figure is worse beyond its half-width when it drops, or for an error rises, by more than half its interval's width: the plan's threshold 4, which makes the command exit 1. By source and by level of damage here; every slice in the JSON written with --out.`,
   ];
   if (comparison.leftOut.length > 0) {
     lines.push("", `Left out: ${comparison.leftOut.join("; ")}.`);
@@ -543,7 +588,7 @@ export const comparisonTable = (comparison: Comparison): string => {
             line.difference === null ||
             line.lower === null ||
             line.upper === null
-              ? `| ${line.figure} | | | | not compared: too small to print |`
+              ? `| ${line.figure} | | | | not compared: ${line.reason ?? ""} |`
               : `| ${line.figure} | ${percent(line.a)} | ${percent(line.b)} | ${points(line.difference)} (${points(line.lower)} to ${points(line.upper)}) | ${line.verdict}${line.worse ? `, ${line.direction === "higher" ? "drops" : "rises"} beyond its half-width` : ""} |`,
           ),
       );

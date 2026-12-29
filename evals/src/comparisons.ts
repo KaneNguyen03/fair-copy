@@ -17,6 +17,8 @@ type ReaderSpec = {
   wrong?: Record<string, number[]>;
   unread?: number[];
   flagged?: number[];
+  confident?: boolean;
+  from?: number;
 };
 
 type Expected = {
@@ -25,6 +27,7 @@ type Expected = {
   difference?: number;
   interval?: number[];
   worse?: boolean;
+  reason?: string;
 };
 
 export type Scenario = {
@@ -32,6 +35,7 @@ export type Scenario = {
   documents: number;
   fields: string[];
   parties?: number[];
+  buyers?: number[];
   a: ReaderSpec;
   b: ReaderSpec;
   basis?: { a?: Partial<Basis>; b?: Partial<Basis> };
@@ -62,7 +66,10 @@ const cardOf = (
   index: number,
 ): Scorecard => {
   const unread = (spec.unread ?? []).includes(index);
-  const flagged = (spec.flagged ?? []).includes(index);
+  const accepted =
+    !unread &&
+    spec.confident !== false &&
+    !(spec.flagged ?? []).includes(index);
   const values: Value[] = scenario.fields.map((field) => {
     const wrong = [
       ...(spec.wrong?.[field] ?? []),
@@ -73,8 +80,8 @@ const cardOf = (
       field,
       verdict: unread ? "missing" : wrong ? "wrong" : "right",
       exact: null,
-      confidence: unread ? null : 0.9,
-      accepted: !unread && !flagged,
+      confidence: unread || spec.confident === false ? null : 0.9,
+      accepted,
       refused: unread,
     };
   });
@@ -87,7 +94,7 @@ const cardOf = (
     empty: 0,
     doubtful: 0,
     whole: values.every((value) => value.verdict === "right"),
-    accepted: !unread && !flagged,
+    accepted,
   };
   const id = `paper-${String(index).padStart(2, "0")}`;
   return {
@@ -96,14 +103,17 @@ const cardOf = (
     language: "en",
     damage: null,
     supplier: `supplier-${scenario.parties?.[index] ?? index}`,
-    buyer: id,
+    buyer: `buyer-${scenario.buyers?.[index] ?? index}`,
     scored,
   };
 };
 
 export const runOf = (scenario: Scenario, side: "a" | "b"): Run => {
   const spec = scenario[side];
-  const indexes = Array.from({ length: scenario.documents }, (_, at) => at);
+  const indexes = Array.from(
+    { length: scenario.documents },
+    (_, at) => at + (spec.from ?? 0),
+  );
   return {
     reader: side,
     basis: { ...basis, ...(scenario.basis?.[side] ?? {}) },
@@ -168,6 +178,11 @@ export const scenarioFailures = (
     ) {
       failures.push(
         `${wanted.figure}: interval ${String(line.lower)} to ${String(line.upper)} for ${JSON.stringify(wanted.interval)}`,
+      );
+    }
+    if (wanted.reason !== undefined && line.reason !== wanted.reason) {
+      failures.push(
+        `${wanted.figure}: ${String(line.reason)} for ${wanted.reason}`,
       );
     }
     if (wanted.worse !== undefined && line.worse !== wanted.worse) {
