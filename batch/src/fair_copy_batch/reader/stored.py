@@ -13,7 +13,7 @@ RECOGNITION = {
 }
 SETTINGS: dict[str, object] = {
     "longest side": 1600,
-    "box threshold": 0.6,
+    "box threshold": 0.4,
     "page orientation": "not corrected",
     "unwarping": "off",
     "text line orientation": "off",

@@ -692,6 +692,18 @@ def is_item(cells: dict[str, list[Word]]) -> bool:
     )
 
 
+def sums_up(cells: dict[str, list[Word]]) -> bool:
+    return "amount" in filled(cells) and any(
+        lettered(word)
+        for name in ("quantity", "unitPrice")
+        for word in cells.get(name, [])
+        if sum(char.isalpha() for char in word.text) >= 3
+    )
+
+
+FAR_ROWS = 6
+
+
 def table_rows(
     mapped: Mapped, lines: list[Line], labels: list[Found]
 ) -> tuple[bool, set[int]]:
@@ -717,7 +729,11 @@ def table_rows(
         cells: dict[str, list[Word]] = {}
         for word in line.words:
             cells.setdefault(column_of(word, columns), []).append(word)
-        if id(line) in ends and not is_item(cells):
+        apart = previous is not None and (
+            line.page != previous.page
+            or line.top - previous.bottom > FAR_ROWS * (previous.bottom - previous.top)
+        )
+        if not is_item(cells) and (id(line) in ends or sums_up(cells) or apart):
             columns = []
             continue
         if any(word.text == "=" for word in line.words) or PAGE.search(line.text):
@@ -788,7 +804,7 @@ def times_gives(quantity: str, unit: str, amount: str) -> bool:
     return abs(counted * price - total) <= max(1.0, 0.01 * abs(total))
 
 
-COUNTED = re.compile(r"^(\d{1,3})\s*[xX]?$")
+COUNTED = re.compile(r"^(\d{1,3})(?:[.,]00)?\s*[xX]?$")
 
 
 COUNT_MARK = re.compile(r"^(?:[xX@]\d*|\d+[xX]|@.*)$")
@@ -806,13 +822,22 @@ def spaced_last(words: list[Word]) -> bool:
     return words[-1].left - words[-2].right > max(2.5 * usual, 0.03)
 
 
+ALSO_SOLD = {"serviceCharge", "tax", "discount"}
+
+
 def item_end(lines: list[Line], labels: list[Found]) -> int:
     ends = []
     for found in labels:
         at = lines.index(found.line)
+        leads = found.first == 0 or not any(
+            map(lettered, found.line.words[: found.first])
+        )
         if (found.field == "none" and found.first == 0) or (
             found.field in ENDS_TABLE
-            and (found.first == 0 or money_on(right_of(found, labels)))
+            and (
+                leads
+                or (found.field not in ALSO_SOLD and money_on(right_of(found, labels)))
+            )
         ):
             ends.append(at)
     return min(ends) if ends else len(lines)
@@ -853,6 +878,15 @@ def numbers_row(words: list[Word]) -> dict[str, Read] | None:
     return {"quantity": counted, "unitPrice": unit, "amount": amount}
 
 
+AT_PRICE = re.compile(r"^@\d")
+
+
+def counted_alone(words: list[Word]) -> tuple[str, list[Word]] | None:
+    if len(words) == 1 and COUNTED.match(words[0].text):
+        return words[0].text.rstrip("xX"), [words[0]]
+    return None
+
+
 def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> set[int]:
     last = item_end(lines, labels)
     taken: set[int] = set()
@@ -866,9 +900,19 @@ def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> set[
     name: Line | None = None
     pending: dict[str, Read] | None = None
     for line in lines[first:last]:
-        words = line.words
+        marked = next((word for word in line.words if AT_PRICE.match(word.text)), None)
+        price = (marked.text[1:], [marked]) if marked is not None else None
+        words = [word for word in line.words if word is not marked]
         money = chunks(words)
         letters = any(lettered(word) for word in words)
+        if price is not None and not letters and len(words) <= 2:
+            counted = counted_words(words) or counted_alone(words)
+            if mapped.rows and "unitPrice" not in mapped.rows[-1]:
+                mapped.rows[-1]["unitPrice"] = price
+                if counted is not None:
+                    mapped.rows[-1].setdefault("quantity", counted)
+                taken.add(id(line))
+                continue
         if not money:
             name = line if letters else None
             continue
@@ -876,20 +920,23 @@ def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> set[
             row = numbers_row(words)
             if row is not None:
                 taken.add(id(line))
+                if price is not None:
+                    row["unitPrice"] = price
             if row is not None and name is not None:
                 row["description"] = (name.text, name.words)
                 mapped.rows.append(row)
                 name = None
             elif row is not None and mapped.rows and "quantity" not in mapped.rows[-1]:
                 mapped.rows[-1]["quantity"] = row["quantity"]
-                price = row.get("unitPrice", row["amount"])
-                mapped.rows[-1]["unitPrice"] = price
+                mapped.rows[-1]["unitPrice"] = row.get("unitPrice", row["amount"])
             elif row is not None:
                 pending = row
             continue
         name = None
         final = money[-1]
         found: dict[str, Read] = {"amount": (final[2], words[final[0] : final[1] + 1])}
+        if price is not None:
+            found["unitPrice"] = price
         rest = words[: final[0]]
         quantity: str | None = None
         if (

@@ -350,5 +350,7 @@ def seen_words(
         replace(word, score=score, run=run)
         for run, (text, score, quad) in enumerate(lines, start=1)
         if not leans_apart(quad, fit, width, height)
-        for word in placed(text, level_box(quad, fit, width, height), page)
+        for word in placed(
+            text.replace("\u00d7", "x"), level_box(quad, fit, width, height), page
+        )
     ]

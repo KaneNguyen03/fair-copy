@@ -19,16 +19,10 @@ on:
         type: string
         default: "1"
       tries:
-        description: Settings to read with, as longest side/box threshold
+        description: Settings to read with, as longest side/box threshold/recognition model
         required: false
         type: string
-        default: "1600/0.6"
-      recognition:
-        description: The model that reads the found lines
-        required: false
-        type: choice
-        options: [general, latin]
-        default: general
+        default: "1600/0.4/latin"
   push:
     branches: [KaneNguyen03/fc-13-extractor-a]
     paths: [.github/workflows/extractor-a.yml]
@@ -47,22 +41,19 @@ jobs:
     timeout-minutes: 5
     outputs:
       split: ${{ steps.plan.outputs.split }}
-      recognition: ${{ steps.plan.outputs.recognition }}
       shards: ${{ steps.plan.outputs.shards }}
     steps:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'cord/0 cord/1 generated/0 generated/1' }}
+          ONLY: ${{ inputs.only || '' }}
           COPIES: ${{ inputs.copies || '1' }}
-          TRIES: ${{ inputs.tries || '1600/0.4 2400/0.6 2400/0.4' }}
-          RECOGNITION: ${{ inputs.recognition || 'latin' }}
+          TRIES: ${{ inputs.tries || '1600/0.4/latin 1600/0.4/general' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1"; exit 1 ;; esac
-          case "$RECOGNITION" in general|latin) ;; *) echo "unknown recognition"; exit 1 ;; esac
           case "$COPIES" in *[!0-9]*) echo "copies must be digits"; exit 1 ;; esac
-          case "$TRIES" in *[!0-9./\ ]*) echo "a try is such as 1600/0.6"; exit 1 ;; esac
+          case "$TRIES" in *[!0-9a-z./\ ]*) echo "a try is such as 1600/0.4/latin"; exit 1 ;; esac
           shards=$(jq -nc --arg only "$ONLY" --argjson copies "$COPIES" --arg tries "$TRIES" '
             {generated: 4, cord: 2, fatura: 1} | to_entries
             | [.[] | .key as $source | .value as $of | range($of)
@@ -71,10 +62,9 @@ jobs:
             | map(select(($wanted | length) == 0 or (.name as $name | $wanted | index($name))))
             | ($tries | split(" ") | map(select(. != "") | split("/"))) as $settings
             | [.[] as $one | range($copies) as $copy | range($settings | length) as $try
-               | $one + {copy: $copy, try: $try, longest: $settings[$try][0], threshold: $settings[$try][1]}]')
+               | $one + {copy: $copy, try: $try, longest: $settings[$try][0], threshold: $settings[$try][1], recognition: $settings[$try][2]}]')
           echo "$shards" | jq .
           echo "split=$SPLIT" >> "$GITHUB_OUTPUT"
-          echo "recognition=$RECOGNITION" >> "$GITHUB_OUTPUT"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
 
   read:
@@ -92,7 +82,7 @@ jobs:
       SPLIT: ${{ needs.plan.outputs.split }}
       LONGEST: ${{ matrix.part.longest }}
       THRESHOLD: ${{ matrix.part.threshold }}
-      RECOGNITION: ${{ needs.plan.outputs.recognition }}
+      RECOGNITION: ${{ matrix.part.recognition }}
       SOURCE: ${{ matrix.part.source }}
       SHARD: ${{ matrix.part.shard }}
       OF: ${{ matrix.part.of }}
