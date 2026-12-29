@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from fair_copy_batch.mapper.labels import (
     Found,
     Phrase,
+    colon_after,
     folded,
     labels_in,
     matched,
@@ -11,7 +12,7 @@ from fair_copy_batch.mapper.labels import (
 )
 from fair_copy_batch.mapper.words import Line, Word, lines_of, typical_height
 
-RULES_VERSION = 1
+RULES_VERSION = 2
 AMOUNTS = (
     "total",
     "amountDue",
@@ -48,8 +49,13 @@ NUMERIC_DATE = re.compile(
     r"(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?\b"
 )
 VIETNAMESE_DATE = re.compile(
-    r"Ng[àa]y\s+\d{1,2}\s+th[áa]ng\s+\d{1,2}\s+n[ăa]m\s+\d{4}", re.IGNORECASE
+    r"Ng\w{0,2}y\s+(\d{1,2})\s+th\w{0,2}ng\s+(\d{1,2})\s+n\w{0,2}m\s+(\d{4})",
+    re.IGNORECASE,
 )
+VIETNAMESE_LETTERS = re.compile(r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]")
+VIETNAMESE_WORDS = ("GTGT", "HOADON", "THANHTOAN", "MASOTHUE", "TONGCONG")
+ENOUGH_LETTERS = 3
+IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?\b")
 PERIOD_SPLIT = re.compile(r"\s+(?:to|-|\u2013|until|đến)\s+")
 PAGE = re.compile(r"\b(?:page|trang)\s*\d+", re.IGNORECASE)
 RATE = re.compile(r"^\(?\d{1,2}(?:[.,]\d{1,2})?\s*%\)?$")
@@ -83,7 +89,8 @@ COLUMN_PHRASES = sorted(
     key=lambda phrase: -len(phrase.tokens),
 )
 ENDS_TABLE = {"subtotal", "total", "tax", "discount", "amountDue", "serviceCharge"}
-NUMERIC_COLUMNS = {"quantity", "unitPrice", "taxRate", "discount", "amount"}
+MONEY_COLUMNS = {"unitPrice", "discount", "amount"}
+COUNTED_COLUMNS = {"quantity", "unitPrice", "amount"}
 
 Read = tuple[str, list[Word]]
 
@@ -103,7 +110,7 @@ def bare_amount(text: str) -> str | None:
     plain = text.strip().replace("\u2212", "-")
     if "%" in plain or DATED.search(plain) or not any(c.isdigit() for c in plain):
         return None
-    plain = plain.strip("()").lstrip("-").strip()
+    plain = plain.strip("()").strip(STRAY).lstrip("-").strip()
     plain = LEADING_MARK.sub("", plain)
     plain = TRAILING_MARK.sub("", plain).strip().lstrip("-").strip()
     if not GROUPED.fullmatch(plain):
@@ -152,6 +159,7 @@ def chunks(words: list[Word]) -> list[tuple[int, int, str]]:
     return found
 
 
+STRAY = ".,*'·•"
 MINUS = {"-", "(-)", "\u2212", "- "}
 
 
@@ -181,7 +189,7 @@ def right_of(found: Found, labels: list[Found]) -> list[Word]:
     return [
         word
         for word in found.line.words[found.last + 1 : end]
-        if any(char.isalnum() for char in word.text)
+        if word.text in MINUS or any(char.isalnum() for char in word.text)
     ]
 
 
@@ -219,9 +227,17 @@ def contiguous(words: list[Word]) -> list[Word]:
     return kept
 
 
+def written_out(date: re.Match[str]) -> str:
+    day, month, year = date.groups()
+    return f"Ngày {day} tháng {month} năm {year}"
+
+
 def date_in(words: list[Word]) -> Read | None:
     text = " ".join(word.text for word in words)
-    for pattern in (VIETNAMESE_DATE, WORDED_DATE, NUMERIC_DATE):
+    vietnamese = VIETNAMESE_DATE.search(text)
+    if vietnamese:
+        return written_out(vietnamese), words
+    for pattern in (WORDED_DATE, NUMERIC_DATE):
         match = pattern.search(text)
         if match:
             return match.group(0), words
@@ -256,7 +272,7 @@ def text_value(found: Found, lines: list[Line], labels: list[Found]) -> Read | N
     )
     if not words:
         return None
-    text = " ".join(word.text for word in words).strip(" :#")
+    text = " ".join(word.text for word in words).strip(f" :#{STRAY}")
     return (text, words) if text else None
 
 
@@ -275,18 +291,15 @@ def detect(lines: list[Line]) -> tuple[str, str | None, str | None, str | None]:
         else "receipt"
     )
     tokens = set(tokens_of(text))
-    if re.search(
-        r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", text.lower()
+    if len(VIETNAMESE_LETTERS.findall(text.lower())) >= ENOUGH_LETTERS or any(
+        word in squeezed for word in VIETNAMESE_WORDS
     ):
         return kind, "vi-VN", "VN", "VND"
     if "£" in text or "GBP" in tokens:
         return kind, "en-GB", "GB", "GBP"
-    for mark, code in (("€", "EUR"), ("₹", "INR"), ("$", "USD")):
-        if mark in text:
-            return kind, None, None, code
-    for code in ("EUR", "USD", "INR", "GBP"):
-        if code in tokens:
-            return kind, None, None, code
+    code = printed_currency(text)
+    if code is not None:
+        return kind, None, None, code
     cues = {"RP", "TUNAI", "KEMBALI", "PBI", "PPN", "PAJAK", "BAYAR", "DISKON"}
     grouped = re.findall(r"\b\d{1,3}(?:[.,]\d{3})+\b", text)
     if tokens & cues or (kind == "receipt" and grouped):
@@ -353,7 +366,7 @@ def block_under(
         if not words:
             continue
         around = [word for word in line.words if left - 0.15 <= word.left < right]
-        if stops(Line(around)) or labels_in(Line(words)):
+        if stops(Line(around)) or labels_in(Line(words)) or header_of(line):
             break
         found.append(words)
         previous = line
@@ -362,14 +375,34 @@ def block_under(
     return found
 
 
+LETTERHEAD_LETTERS = 4
+
+
+def no_name(words: list[Word]) -> bool:
+    text = " ".join(word.text for word in words)
+    covered = {
+        at
+        for found in matched(Line(words), COLUMN_PHRASES)
+        for at in range(found.first, found.last + 1)
+    }
+    return (
+        "@" in text
+        or "//" in text
+        or text.lower().startswith("www.")
+        or text.rstrip().endswith(":")
+        or len(covered) == len(words)
+    )
+
+
 def first_letterhead(lines: list[Line]) -> tuple[Line, list[Word]] | None:
     options: list[tuple[Line, list[Word]]] = []
     for line in lines[:8]:
         for cluster in clusters(line):
             heads = [one for one in labels_in(Line(cluster)) if one.first == 0]
-            if is_title(cluster) or heads:
+            if is_title(cluster) or heads or no_name(cluster):
                 continue
-            if any(char.isalpha() for word in cluster for char in word.text):
+            letters = sum(char.isalpha() for word in cluster for char in word.text)
+            if letters >= LETTERHEAD_LETTERS:
                 options.append((line, cluster))
     for line, cluster in options:
         if not any(char.isdigit() for word in cluster for char in word.text):
@@ -468,6 +501,10 @@ def parties(mapped: Mapped, lines: list[Line], labels: list[Found]) -> None:
                 block = block_under(found.line, lines, left, left + 0.45, most=2)
                 words = words + [word for part in block for word in part]
                 value = (" ".join(word.text for word in words), words)
+        guessed = mapped.reasons.get(name, "").startswith("the lines under")
+        named = found.field == "address" and colon_after(found.line, found.last)
+        if value is not None and guessed and named:
+            del mapped.fields[name]
         assign(mapped, name, value, f"the label {found.phrase.text}")
 
 
@@ -498,7 +535,7 @@ def header_fields(mapped: Mapped, lines: list[Line], labels: list[Found]) -> Non
         elif name in TEXTS:
             value = text_value(found, lines, labels)
             if name == "currency" and value is not None:
-                value = (value[0].split()[0], value[1][:1])
+                value = (value[0].split()[0].strip(STRAY), value[1][:1])
             assign(mapped, name, value, f"the label {found.phrase.text}")
         elif name == "taxRate":
             words = right_of(found, labels) or below(found, lines, labels)
@@ -525,7 +562,7 @@ def header_fields(mapped: Mapped, lines: list[Line], labels: list[Found]) -> Non
                 assign(
                     mapped,
                     "issueDate",
-                    (worded.group(0), line.words),
+                    (written_out(worded), line.words),
                     "a date in words",
                 )
                 break
@@ -609,9 +646,9 @@ def header_band(lines: list[Line], at: int) -> tuple[list[Column], set[int]]:
             0 <= other < len(lines)
             and lines[other].page == line.page
             and not numeric_line(lines[other])
-            and min(
-                abs(lines[other].top - line.bottom),
-                abs(line.top - lines[other].bottom),
+            and max(
+                lines[other].top - line.bottom,
+                line.top - lines[other].bottom,
             )
             < 0.6 * height
         ):
@@ -638,8 +675,28 @@ def column_of(word: Word, columns: list[Column]) -> str:
     return columns[-1].name
 
 
-def table_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> bool:
+def filled(cells: dict[str, list[Word]]) -> set[str]:
+    return {
+        name
+        for name, words in cells.items()
+        if (name in MONEY_COLUMNS and money_on(words))
+        or (name == "quantity" and any(QUANTITY.match(word.text) for word in words))
+        or (name == "taxRate" and any(RATE.match(word.text) for word in words))
+    }
+
+
+def is_item(cells: dict[str, list[Word]]) -> bool:
+    return (
+        any(lettered(word) for word in cells.get("description", []))
+        and len(filled(cells) & COUNTED_COLUMNS) >= 2
+    )
+
+
+def table_rows(
+    mapped: Mapped, lines: list[Line], labels: list[Found]
+) -> tuple[bool, set[int]]:
     ends = {id(found.line) for found in labels if found.field in ENDS_TABLE}
+    taken: set[int] = set()
     columns: list[Column] = []
     rows: list[dict[str, list[Word]]] = []
     seen_header = False
@@ -657,25 +714,23 @@ def table_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> bool:
             continue
         if not columns:
             continue
-        if id(line) in ends:
+        cells: dict[str, list[Word]] = {}
+        for word in line.words:
+            cells.setdefault(column_of(word, columns), []).append(word)
+        if id(line) in ends and not is_item(cells):
             columns = []
             continue
         if any(word.text == "=" for word in line.words) or PAGE.search(line.text):
             continue
-        cells: dict[str, list[Word]] = {}
-        for word in line.words:
-            cells.setdefault(column_of(word, columns), []).append(word)
-        numeric = any(
-            name in NUMERIC_COLUMNS
-            and any(is_amount(word.text) or RATE.match(word.text) for word in words)
-            for name, words in cells.items()
-        )
+        given = filled(cells)
+        numeric = "amount" in given or len(given) >= 2
         near = previous is not None and (
             line.page == previous.page
             and line.top - previous.bottom < 0.6 * (previous.bottom - previous.top)
         )
         if numeric:
             rows.append(cells)
+            taken.add(id(line))
             previous = line
         elif (
             rows
@@ -684,6 +739,7 @@ def table_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> bool:
             and set(cells) <= {"description", "skip"}
         ):
             rows[-1].setdefault("description", []).extend(cells["description"])
+            taken.add(id(line))
             previous = line
     for cells in rows:
         row: dict[str, Read] = {}
@@ -708,7 +764,7 @@ def table_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> bool:
                     row[name] = money[-1]
         if row:
             mapped.rows.append(row)
-    return seen_header
+    return seen_header, taken
 
 
 def number_of(text: str) -> float | None:
@@ -797,8 +853,9 @@ def numbers_row(words: list[Word]) -> dict[str, Read] | None:
     return {"quantity": counted, "unitPrice": unit, "amount": amount}
 
 
-def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> None:
+def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> set[int]:
     last = item_end(lines, labels)
+    taken: set[int] = set()
     starts = [
         lines.index(found.line)
         for found in labels
@@ -817,6 +874,8 @@ def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> None
             continue
         if not letters:
             row = numbers_row(words)
+            if row is not None:
+                taken.add(id(line))
             if row is not None and name is not None:
                 row["description"] = (name.text, name.words)
                 mapped.rows.append(row)
@@ -874,7 +933,41 @@ def receipt_rows(mapped: Mapped, lines: list[Line], labels: list[Found]) -> None
             found["quantity"] = pending["quantity"]
             found.setdefault("unitPrice", pending.get("unitPrice", pending["amount"]))
         pending = None
+        taken.add(id(line))
         mapped.rows.append(found)
+    return taken
+
+
+def printed_currency(text: str) -> str | None:
+    for mark, code in (("£", "GBP"), ("€", "EUR"), ("₹", "INR"), ("$", "USD")):
+        if mark in text:
+            return code
+    for code in ("EUR", "USD", "INR", "GBP"):
+        if re.search(rf"(?<![A-Za-z]){code}(?![A-Za-z])", text):
+            return code
+    return None
+
+
+def currency_of_total(mapped: Mapped) -> None:
+    if mapped.locale is not None:
+        return
+    for name in ("total", "amountDue", "subtotal"):
+        found = mapped.fields.get(name)
+        code = printed_currency(found[0]) if found else None
+        if code is not None:
+            mapped.currency = code
+            return
+
+
+def bank_by_shape(mapped: Mapped, lines: list[Line]) -> None:
+    if "bankAccount" in mapped.fields:
+        return
+    for line in lines:
+        shape = IBAN.search(line.text)
+        if shape and sum(char.isdigit() for char in shape.group(0)) >= 10:
+            words = [word for word in line.words if word.text in shape.group(0)]
+            assign(mapped, "bankAccount", (shape.group(0), words), "an IBAN's shape")
+            return
 
 
 def totals_agree(mapped: Mapped, lines: list[Line], labels: list[Found]) -> None:
@@ -902,11 +995,15 @@ def mapped_words(words: list[Word]) -> Mapped:
     labels = [
         found for line in lines if not header_of(line) for found in labels_in(line)
     ]
+    seen_header, taken = table_rows(mapped, lines, labels)
+    if not seen_header:
+        taken = receipt_rows(mapped, lines, labels)
+    labels = [found for found in labels if id(found.line) not in taken]
     header_fields(mapped, lines, labels)
     totals_agree(mapped, lines, labels)
+    currency_of_total(mapped)
+    bank_by_shape(mapped, lines)
     parties(mapped, lines, labels)
-    if not table_rows(mapped, lines, labels):
-        receipt_rows(mapped, lines, labels)
     return mapped
 
 

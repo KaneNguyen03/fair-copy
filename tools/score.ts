@@ -423,14 +423,23 @@ type MappedDocument = {
   id: string;
   source: string;
   pages: { sha256: string; bytes: number }[];
-  draft: Draft;
-};
+  seconds?: number;
+} & ({ draft: Draft } | { refused: string });
 type MappedRun = {
   mode: string;
   rules: string;
   rulesVersion: number;
   breakRate: number;
+  settings?: Record<string, string>;
+  run?: Omit<Prediction["run"], "commit">;
   documents: MappedDocument[];
+};
+
+const oracleRun = {
+  workflow:
+    "npm run score -- mapped, from uv run python -m fair_copy_batch.mapper",
+  processor: "this machine",
+  loadSeconds: 0,
 };
 
 const withheldReason = {
@@ -504,6 +513,14 @@ export const mappedPrediction = (
 ): Prediction => {
   const run = json<MappedRun>(path);
   const documents = run.documents.map((one) => {
+    if ("refused" in one) {
+      return {
+        id: one.id,
+        pages: one.pages,
+        seconds: one.seconds ?? 0,
+        refused: one.refused,
+      };
+    }
     const { document, errors, flags } = fillTruth(one.draft);
     if (errors.length > 0) {
       throw new Error(`${one.id}: ${errors.join("; ")}`);
@@ -512,7 +529,7 @@ export const mappedPrediction = (
     return {
       id: one.id,
       pages: one.pages,
-      seconds: 0,
+      seconds: one.seconds ?? 0,
       document: one.source === "cord" ? withheldDocument(plain) : plain,
       flagged: [
         ...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath))),
@@ -524,7 +541,7 @@ export const mappedPrediction = (
       name,
       model: run.mode === "rules" ? "the rule mapper" : "the nearest number",
       version: `mapper rules ${run.rulesVersion}, ${run.rules.slice(0, 12)}`,
-      settings: {
+      settings: run.settings ?? {
         words:
           "the paper's words as printed, read without error: the PDF text layer of the generated papers, the labelled words of CORD, the region texts of FATURA",
         rules: run.rules,
@@ -536,10 +553,7 @@ export const mappedPrediction = (
     },
     run: {
       commit,
-      workflow:
-        "npm run score -- mapped, from uv run python -m fair_copy_batch.mapper",
-      processor: "this machine",
-      loadSeconds: 0,
+      ...(run.run ?? oracleRun),
     },
     documents,
     sha256: "",
