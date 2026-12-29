@@ -74,41 +74,44 @@ The empty line reads nothing: `evals/results/made-silent.md`, made again by CI o
 
 | Share of the values a person can read, read right | Nothing read | The words read perfectly, our rules: calibration | The same: test       |
 | ------------------------------------------------- | ------------ | ------------------------------------------------ | -------------------- |
-| all papers                                        | 0%           | 82.4% (75.6 to 88.3)                             | 84.9% (76.5 to 91.6) |
-| our generated papers                              | 0%           | 81.4% (73.8 to 88.4)                             | 84.6% (75.4 to 92.1) |
-| CORD, real receipts, possibly seen in training    | 0%           | 86.1% (80.6 to 90.9)                             | 84.0% (73.5 to 92.2) |
-| FATURA, templates the rules never saw             | 0%           | 94.7% (93.0 to 96.4)                             | 92.5% (88.3 to 96.3) |
-| papers wholly right                               | 0%           | 58.7% (53.3 to 64.0)                             | 48.0% (40.7 to 56.7) |
-| thirty labels written by another hand             | 0%           | 16 of 30: 53.3% (36.1 to 69.8, Wilson)           | not of the test set  |
+| all papers                                        | 0%           | 98.0% (97.3 to 98.5)                             | 96.5% (95.0 to 97.8) |
+| our generated papers                              | 0%           | 99.2% (98.9 to 99.5)                             | 97.5% (96.1 to 98.6) |
+| CORD, real receipts, possibly seen in training    | 0%           | 87.4% (81.9 to 92.2)                             | 87.7% (77.4 to 95.6) |
+| FATURA, templates the rules never saw             | 0%           | 94.7% (93.0 to 96.4)                             | 87.9% (82.5 to 93.0) |
+| papers wholly right                               | 0%           | 69.0% (64.0 to 74.0)                             | 55.3% (48.0 to 63.3) |
+| thirty labels written by another hand             | 0%           | 17 of 30: 56.7% (39.2 to 72.6, Wilson)           | not of the test set  |
 
-Beside the empty line on calibration, the oracle line is +82.4 points in values (+75.7 to +88.6, paired) and no figure drops. Papers wholly right rose from 164 to 176 of 300 and from 64 to 72 of 150 when the review of this entry found that the scorer called FATURA's rows invented, though its labels hold no table.
+**Made again in entry 13.** These are extractor A's rules (`cd565cb07814`), mended on development papers and frozen before either split was read; the line must be that of the reader it stands beside. Entry 12's rules (`045ab84fe039`) gave 82.4% on calibration (75.6 to 88.3) and 84.9% on test (76.5 to 91.6), with 58.7% and 48.0% of the papers wholly right. The mend costs FATURA's test papers nine values: the gift's words stand by region and not by print, and the new line rule trusts places.
+
+Beside the empty line on calibration, the oracle line is +98.0 points in values (+97.3 to +98.5, paired) and no figure drops.
 
 By field, on test:
 
-| Figure              | All                                 | Generated                           | CORD                  | FATURA                 |
-| ------------------- | ----------------------------------- | ----------------------------------- | --------------------- | ---------------------- |
-| supplier name       | 72.6% (43.2 to 97.2)                | 70.1% (35.3 to 100.0, approximate)  | —                     | 15 of 18, too few      |
-| supplier tax number | 92.7% (76.9 to 100.0)               | 100.0% (70.1 to 100.0, approximate) | —                     | 5 of 11, too few       |
-| supplier address    | 82.1% (54.5 to 100.0)               | 84.1% (51.5 to 100.0, approximate)  | —                     | 11 of 15, too few      |
-| buyer name          | 96.7% (89.1 to 100.0)               | 95.7% (85.0 to 100.0, approximate)  | —                     | 100.0% (85.1 to 100.0) |
-| buyer tax number    | 100.0% (67.6 to 100.0, approximate) | 100.0% (67.6 to 100.0, approximate) | —                     | —                      |
-| buyer address       | 95.2% (83.3 to 100.0, approximate)  | 95.2% (82.6 to 100.0, approximate)  | —                     | —                      |
-| series              | 100.0% (86.2 to 100.0)              | 100.0% (86.2 to 100.0)              | —                     | —                      |
-| number              | 89.9% (83.8 to 96.0)                | 86.8% (79.0 to 93.4)                | —                     | 100.0% (85.7 to 100.0) |
-| issue date          | 99.0% (96.9 to 100.0)               | 98.6% (95.9 to 100.0)               | —                     | 100.0% (86.7 to 100.0) |
-| due date            | 100.0% (92.4 to 100.0)              | 100.0% (91.8 to 100.0)              | —                     | 4 of 4, too few        |
-| order number        | 100.0% (92.1 to 100.0)              | 100.0% (91.0 to 100.0)              | —                     | 6 of 6, too few        |
-| currency            | 100.0% (94.3 to 100.0)              | 100.0% (94.3 to 100.0)              | —                     | —                      |
-| subtotal            | 95.6% (91.2 to 99.1)                | 100.0% (94.7 to 100.0)              | 82.1% (67.9 to 96.4)  | 17 of 17, too few      |
-| tax rate            | 100.0% (93.7 to 100.0)              | 100.0% (93.7 to 100.0)              | —                     | —                      |
-| tax                 | 98.0% (95.1 to 100.0)               | 100.0% (95.1 to 100.0)              | 14 of 16, too few     | 11 of 11, too few      |
-| total               | 94.8% (91.1 to 98.5)                | 98.8% (96.2 to 100.0)               | 84.6% (71.8 to 94.9)  | 16 of 16, too few      |
-| amount due          | 100.0% (92.3 to 100.0)              | 100.0% (91.8 to 100.0)              | —                     | 3 of 3, too few        |
-| line description    | 74.0% (61.8 to 86.3)                | 74.0% (60.3 to 86.0)                | —                     | —                      |
-| line quantity       | 83.6% (72.0 to 93.8)                | 82.4% (69.9 to 93.7)                | 94.0% (84.9 to 100.0) | —                      |
-| line unit price     | 80.4% (67.1 to 91.0)                | 81.5% (69.7 to 93.5)                | 8 of 19, too few      | —                      |
-| line tax rate       | 90.1% (80.6 to 99.5)                | 90.1% (80.0 to 99.2)                | —                     | —                      |
-| line amount         | 82.0% (70.6 to 91.5)                | 81.6% (69.7 to 93.4)                | 84.5% (67.0 to 97.4)  | —                      |
+| Figure              | All                                         | Generated                                   | CORD                  | FATURA                         |
+| ------------------- | ------------------------------------------- | ------------------------------------------- | --------------------- | ------------------------------ |
+| supplier name       | 72.6% (43.2 to 97.2)                        | 70.1% (35.3 to 100.0, approximate)          | —                     | 15 of 18, too few              |
+| supplier tax number | 90.2% (72.6 to 100.0)                       | 100.0% (70.1 to 100.0, Wilson, approximate) | —                     | 3 of 11, too few               |
+| supplier address    | 81.0% (53.3 to 100.0)                       | 84.1% (51.5 to 100.0, approximate)          | —                     | 10 of 15, too few              |
+| buyer name          | 96.7% (89.1 to 100.0)                       | 95.7% (85.0 to 100.0, approximate)          | —                     | 100.0% (85.1 to 100.0, Wilson) |
+| buyer tax number    | 100.0% (67.6 to 100.0, Wilson, approximate) | 100.0% (67.6 to 100.0, Wilson, approximate) | —                     | —                              |
+| buyer address       | 95.2% (83.3 to 100.0, approximate)          | 95.2% (82.6 to 100.0, approximate)          | —                     | —                              |
+| series              | 100.0% (86.2 to 100.0, Wilson)              | 100.0% (86.2 to 100.0, Wilson)              | —                     | —                              |
+| number              | 89.9% (83.8 to 96.0)                        | 86.8% (79.0 to 93.4)                        | —                     | 100.0% (85.7 to 100.0, Wilson) |
+| issue date          | 99.0% (96.9 to 100.0)                       | 98.6% (95.9 to 100.0)                       | —                     | 100.0% (86.7 to 100.0, Wilson) |
+| due date            | 100.0% (92.4 to 100.0, Wilson)              | 100.0% (91.8 to 100.0, Wilson)              | —                     | 4 of 4, too few                |
+| order number        | 88.9% (80.0 to 97.8)                        | 100.0% (91.0 to 100.0, Wilson)              | —                     | 1 of 6, too few                |
+| currency            | 100.0% (94.3 to 100.0, Wilson)              | 100.0% (94.3 to 100.0, Wilson)              | —                     | —                              |
+| subtotal            | 95.6% (91.2 to 99.1)                        | 100.0% (94.7 to 100.0, Wilson)              | 82.1% (67.9 to 96.4)  | 17 of 17, too few              |
+| discount            | 95.2% (85.7 to 100.0)                       | 14 of 14, too few                           | 4 of 5, too few       | 2 of 2, too few                |
+| tax rate            | 100.0% (93.7 to 100.0, Wilson)              | 100.0% (93.7 to 100.0, Wilson)              | —                     | —                              |
+| tax                 | 98.0% (95.1 to 100.0)                       | 100.0% (95.1 to 100.0, Wilson)              | 14 of 16, too few     | 11 of 11, too few              |
+| total               | 96.3% (93.3 to 99.3)                        | 98.8% (96.3 to 100.0)                       | 89.7% (79.5 to 97.4)  | 16 of 16, too few              |
+| amount due          | 100.0% (92.3 to 100.0, Wilson)              | 100.0% (91.8 to 100.0, Wilson)              | —                     | 3 of 3, too few                |
+| line description    | 92.7% (85.5 to 97.5)                        | 92.7% (85.9 to 97.8)                        | —                     | —                              |
+| line quantity       | 99.6% (99.1 to 100.0)                       | 100.0% (99.5 to 100.0, Wilson)              | 96.4% (91.1 to 100.0) | —                              |
+| line unit price     | 99.2% (97.9 to 99.9)                        | 100.0% (99.4 to 100.0, Wilson)              | 13 of 19, too few     | —                              |
+| line tax rate       | 100.0% (98.6 to 100.0, Wilson)              | 100.0% (98.6 to 100.0, Wilson)              | —                     | —                              |
+| line amount         | 98.3% (95.4 to 99.9)                        | 100.0% (99.5 to 100.0, Wilson)              | 86.4% (69.0 to 98.2)  | —                              |
 
 The figures too few to print for any reader are those of `docs/metrics.md`; the results files hold every figure by source, language, level and kind of damage.
 
@@ -125,15 +128,17 @@ The figures too few to print for any reader are those of `docs/metrics.md`; the 
 - **Lines of the table** follow the columns of their header, even a header stacked over three lines; a receipt without a header is read by its own patterns ("2 X 7.49", "25.000 x1 25.000", a name with its numbers below).
 - **It gives no confidence.** None it could give means anything before entry 15 calibrates one, so none stands, and nothing it reads is accepted at any threshold.
 
-It was written and tuned on the development split and CORD's train split alone (generated 4,912 of 4,914 values, CORD train 5,337 of 6,403, FATURA dev 733 of 758), and frozen before calibration, test and the thirty labels below were read.
+It was written and tuned on the development split and CORD's train split alone (generated 4,912 of 4,914 values, CORD train 5,577 of 6,403, FATURA dev 729 of 758; in entry 12: 4,912, 5,337 and 733). Entry 12 froze it before calibration, test and the thirty labels below were read, and entry 13, which mended it, froze it again before its own looks ([extractor-a.md](extractor-a.md)).
 
-**The same words on both sides.** The generator's papers were drawn by us, and the mapper's rules are written by us. Of the 209 label phrases the mapper knows, our own development papers print 62, 39 of them found in no other development source; CORD train prints 81, FATURA dev 31, and 71 come from none of the three. So our own papers flatter the rules, and the other columns say more: on calibration FATURA's unseen templates read at 94.7% and CORD at 86.1%, and on test our held-out second Vietnamese layout reads at 84.0% (361 of 430 values), where the first layout, seen in development, reads at 100%.
+**The same words on both sides.** The generator's papers were drawn by us, and the mapper's rules are written by us. Of the 209 label phrases the mapper knows, our own development papers print 62, 39 of them found in no other development source; CORD train prints 81, FATURA dev 31, and 71 come from none of the three. So our own papers flatter the rules, and the other columns say more: on calibration FATURA's unseen templates read at 94.7% and CORD at 87.4%, and on test our held-out second Vietnamese layout reads at 84.0% (361 of 430 values), where the first layout, seen in development, reads at 100%.
 
-**By another hand.** Thirty made-up pages, each built around one field's label as real invoices and receipts print it (abbreviated, two languages in one label, the value on the line below, "Tổng cộng (VND)" beside "Total"), were written by a helper that had seen neither the templates nor the rules (`batch/tests/fixtures/another-hand.json`). The frozen mapper reads the page's field right on 16 of 30 (53%, 36.1 to 69.8, Wilson); a mapper that takes the nearest number for every label, on 1 of 30. It fails on "Tot.", "S/T", "V.A.T.", "Sub-totl", "Tạm tính", "Hạn TT", "No. Nota", "VAT Reg. No." with spaced digits, an amount whose caption stands under it, and an unaccented Vietnamese receipt, whose missing accents hide its language and so its currency. These thirty tune nothing; a test pins which sixteen are read.
+**By another hand.** Thirty made-up pages, each built around one field's label as real invoices and receipts print it (abbreviated, two languages in one label, the value on the line below, "Tổng cộng (VND)" beside "Total"), were written by a helper that had seen neither the templates nor the rules (`batch/tests/fixtures/another-hand.json`). The frozen mapper reads the page's field right on 17 of 30 (57%, 39.2 to 72.6, Wilson), one more than entry 12's, though nothing was mended for them; a mapper that takes the nearest number for every label, on 1 of 30. It fails on "Tot.", "S/T", "V.A.T.", "Sub-totl", "Tạm tính", "Hạn TT", "No. Nota", "VAT Reg. No." with spaced digits, and an amount whose caption stands under it. An unaccented Vietnamese receipt, whose missing accents hid its language from entry 12's rules, is read now. These thirty tune nothing; a test pins which seventeen are read.
 
-**A trivial mapper beside ours.** The nearest number for every label the mapper finds reads 2.8% of the calibration values (2.2 to 3.6), and no line and no whole paper; ours is +79.6 points (73.0 to 85.7) above it.
+**A trivial mapper beside ours.** The nearest number for every label the mapper finds reads 2.8% of the calibration values (2.2 to 3.6), and no line and no whole paper; ours is +95.2 points (94.0 to 96.1) above it.
 
 ## Where the perfect words lose
+
+This section describes entry 12's rules, before entry 13 mended the first reason in its table. What A's rules lose on perfect words, and what A loses beside it, is in [extractor-a.md](extractor-a.md) and [evals/results.md](evals/results.md).
 
 ### What is missed
 
@@ -190,7 +195,7 @@ Each cell is the middle of the five seeds, with the least and the most in bracke
 
 ## What later entries must know
 
-- **Entry 13 (extractor A):** the mapper takes an OCR's words as they come, and what it meets is the table above: joined words and lost columns cost it most, so the spacing PP-OCRv5 gives matters more than its letters. Carry each word's score as a confidence feature in the sidecar of `docs/schema.md`; the mapper itself gives no confidence. The first rule to improve is the item word read as a total's label, together with an end for the table, on a development paper of its own. **Push the frozen rules before the first look at a split:** here the rules hash `045ab84fe039` is the same at the freeze and at the end, but the branch was pushed only after test was scored, so nobody outside can see the order. **Make the oracle line again for A's own rules** and compare A with that one: `compare` does not check the rules' version, and beside today's line a better rule would count as better reading. A wrong total deserves a column of its own beside the totals right. Write the prediction with `npm run score -- mapped <file> <commit> <name>` from drafts under `batch/runs/`, which withholds every text of a CORD receipt, and stand beside the oracle line, not only beside nought.
+- **Entry 13 (extractor A):** built, on 29 December 2026 ([extractor-a.md](extractor-a.md)). Its rules were frozen and pushed before the first look, and the oracle line above was made again with them. `compare` still does not check the rules' version, so every later mapper brings its own line.
 - **Entry 14 (extractor B):** `npm run compare -- <oracle's results> <B's results>` says where B stands beside perfect words under our rules; B may well stand above them, and that says nothing against either; the calibration and the test oracle lines are both in `evals/results/`.
 - **Entry 15 (calibration):** two runs compare only at one threshold, so freeze the threshold before comparing anything at it, and gate threshold 4 on figures named beforehand. A gate on every figure fails between equal readers 98 times in 100 on calibration and 90 on test; one on all values sees a gap of about four points 97 and 78 times in 100. A difference whose every draw is the same has an interval of no width: print bounds from Wilson there, or mark the figure. The oracle line has no confidence, so `compare` leaves its coverage and errors out. **Confidences given in part:** `compare` asks whether a reader gives any confidence in the whole split, so an honest reader beside one that gives them on one source, or on one value, is again "worse" on the silent errors; ask it for each slice, and gate a silent error only together with its coverage. **Flags kept back:** a reader that keeps its validators' flags to itself gains coverage (81.6% to 83.4% on the oracle's calibration readings), and only the document silent error shows the cost (22.5% to 38.4%).
 - **Every entry that reads the test split:** the mapper read the test papers once; those stored readings were scored again, and what they make up counted, after the review. Another look is a line of `docs/evals/test-looks.md`.
@@ -205,7 +210,7 @@ Each cell is the middle of the five seeds, with the least and the most in bracke
 
 ## Limits
 
-- The broken words are our model of an OCR's breaks; entry 13 measures the real ones.
+- The broken words are our model of an OCR's breaks. The real ones, with the model that keeps the spaces, are milder: A reads 91.2% of the calibration values, more than any broken row above, but under better rules.
 - The thirty labels come from one helper in one pass: thirty variants, not a sample of real paperwork.
 - The reasons come from the mapper's own trace: a value missed for two reasons is counted under the first the rule met.
 - Party figures stand on few suppliers; `docs/metrics.md` says what their intervals can hold.

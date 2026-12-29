@@ -51,16 +51,16 @@ Every value a person can read on the paper that A has wrong or leaves out, by th
 
 | Figure | Our papers (83) | The held-out layout alone (10) |
 | --- | --- | --- |
-| all values | 91.9% (89.1% to 94.3%) | 78.8% (74.3% to 84.7%) |
+| all values | 91.9% (89.4% to 94.3%) | 78.8% (74.5% to 84.6%) |
 | papers wholly right | 13.3% (6.0% to 20.5%) | 0 of 10, too few to print |
-| supplierName | 49.4% (12.3% to 82.5%, approximate) | 0 of 9, too few to print |
-| supplierTaxId | 97.2% (92.5% to 100.0%, approximate) | 10 of 10, too few to print |
-| supplierAddress | 21.7% (3.1% to 56.3%, approximate) | 0 of 7, too few to print |
-| buyerName | 63.8% (30.9% to 87.9%, approximate) | 0 of 7, too few to print |
+| supplierName | 49.4% (12.0% to 83.6%, approximate) | 0 of 9, too few to print |
+| supplierTaxId | 97.2% (92.7% to 100.0%, approximate) | 10 of 10, too few to print |
+| supplierAddress | 21.7% (3.3% to 52.0%, approximate) | 0 of 7, too few to print |
+| buyerName | 63.8% (31.0% to 86.4%, approximate) | 0 of 7, too few to print |
 | buyerTaxId | 100.0% (67.6% to 100.0%, Wilson, approximate) | 10 of 10, too few to print |
-| buyerAddress | 61.3% (32.1% to 83.1%, approximate) | 0 of 7, too few to print |
+| buyerAddress | 61.3% (36.2% to 82.3%, approximate) | 0 of 7, too few to print |
 | series | 100.0% (86.2% to 100.0%, Wilson) | 10 of 10, too few to print |
-| number | 81.6% (72.4% to 90.8%) | 0 of 10, too few to print |
+| number | 81.6% (72.4% to 89.5%) | 0 of 10, too few to print |
 | issueDate | 100.0% (95.0% to 100.0%, Wilson) | 8 of 8, too few to print |
 | dueDate | 100.0% (91.8% to 100.0%, Wilson) | 0 of 0, too few to print |
 | poNumber | 97.4% (92.3% to 100.0%) | 0 of 0, too few to print |
@@ -76,9 +76,9 @@ Every value a person can read on the paper that A has wrong or leaves out, by th
 | total | 95.0% (90.0% to 98.8%) | 9 of 10, too few to print |
 | amountDue | 100.0% (91.8% to 100.0%, Wilson) | 0 of 0, too few to print |
 | bankAccount | 39 of 41, too few to print | 0 of 0, too few to print |
-| lineItems.description | 82.8% (73.2% to 89.8%) | 0 of 50, too few to print |
-| lineItems.quantity | 96.4% (92.8% to 99.1%) | 100.0% (94.7% to 100.0%, Wilson) |
+| lineItems.description | 82.8% (72.7% to 90.3%) | 0 of 50, too few to print |
+| lineItems.quantity | 96.4% (92.7% to 99.1%) | 100.0% (94.7% to 100.0%, Wilson) |
 | lineItems.unitPrice | 98.4% (96.8% to 99.6%) | 100.0% (94.7% to 100.0%, Wilson) |
 | lineItems.discount | 0 of 0, too few to print | 0 of 0, too few to print |
 | lineItems.taxRate | 98.9% (95.8% to 100.0%) | 100.0% (94.7% to 100.0%, Wilson) |
-| lineItems.amount | 98.9% (97.8% to 99.7%) | 100.0% (94.7% to 100.0%, Wilson) |
+| lineItems.amount | 98.9% (97.7% to 99.7%) | 100.0% (94.7% to 100.0%, Wilson) |

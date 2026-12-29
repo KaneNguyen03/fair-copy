@@ -8,6 +8,7 @@ Plan entry 8 brings in two outside sources as documents of the schema (`docs/sch
 - **Where it comes from.** The dataset card `naver-clova-ix/cord-v2` at revision `7f0115a4b758a71d6473b8d085751692da2fef98` ([Hugging Face](https://huggingface.co/datasets/naver-clova-ix/cord-v2)). The paper is Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee, "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing", Document Intelligence Workshop at Neural Information Processing Systems, 2019, as the repository cites it; the repository lists what each class means.
 - **Licence.** CC BY 4.0, as both the repository and the card say ([licence](https://creativecommons.org/licenses/by/4.0/)).
 - **What is taken.** Only the `ground_truth` column of the six Parquet files: a footer and one column chunk from each, read by range requests (about 1.5 MB of 2.3 GB). The fetcher fetches no image. Of each label it keeps `gt_parse`, `meta` and `valid_line`, and drops the rest. Once, on 29 December 2026, the review of entry 11 asked whether CORD prints a unit price it leaves unlabelled: 20 images of the train split, our dev split, were read by range request into a folder outside the repository, looked at there and deleted (`docs/metrics.md`); nothing of them was committed or shown.
+- **The pictures, for extractor A.** On GitHub's runners the jobs of entry 13 fetch whole Parquet files by their hashes (`batch/models/data.json`), read the receipts and delete them with the job. Ten test receipts were fetched once to a folder git ignores, for the look by eye.
 - **What was changed.** Each label became a draft of the schema, and `core`'s own filling read its values. The texts stand as labelled; the boxes are the labelled words' quads over the image's size. The mapping, the refusals and the counts are in `docs/qa/entry-08-public-data.md`.
 - **Attribution line the site shows:** "CORD v2 by Seunghyun Park et al. (NAVER Clova AI), CC BY 4.0, https://github.com/clovaai/cord. Labels converted to Fair Copy's schema; possibly seen in training by the models scored."
 - **What is shown.** Nothing of a CORD receipt, image or text, before Kane has signed it off (below). After that, only the signed-off receipts, each with the attribution line and the words "possibly seen in training" (plan, section 4). Figures computed over CORD, counts and accuracies, contain nothing of a receipt and can be shown.
@@ -19,11 +20,11 @@ Plan entry 8 brings in two outside sources as documents of the schema (`docs/sch
 - **What it is.** 10,000 invoice images on 50 templates, 200 each. The text is random and the logos are generated, on layouts copied from real invoices ([paper](https://arxiv.org/html/2311.11856v1), section 3.1).
 - **Where it comes from.** Zenodo record 10371464, `FATURA2.zip`, 690,717,658 bytes, MD5 `4c9404462f22c5241eb1a290a02eb2a2` ([Zenodo](https://zenodo.org/records/10371464), DOI 10.5281/zenodo.10371464). The paper is Limam, Dhiaf and Kessentini, "FATURA: A Multi-Layout Invoice Image Dataset for Document Analysis and Understanding", arXiv 2311.11856.
 - **Licence.** CC BY 4.0, as the record says.
-- **What is taken.** The archive's central directory and the 10,000 files of `Annotations/Original_Format/`, by range requests (about 17 MB of 691 MB). No image is fetched yet. Each file is checked against the directory's size and CRC-32.
+- **What is taken.** The archive's central directory and the 10,000 files of `Annotations/Original_Format/`, by range requests (about 17 MB of 691 MB). For extractor A the jobs of entry 13 fetch the whole archive, checked by its MD5, and read 175 of its pictures. Each file is checked against the directory's size and CRC-32.
 - **What was changed.** Each annotation became a draft of the schema. A parser strips the caption of each region: after the last colon when a figure follows, otherwise the caption the template's 200 instances share; an invoice or order number also loses the caption words before it in each instance ("Invoice number", "INVOICE ID", "INVOICE #"), and keeps letters of its own. Core's own filling then read each field. The templates were split once from a seed (`docs/data/fatura-templates.json`): 10 for test, 10 for calibration, 30 for dev, and none crosses. Two of the calibration templates, 25 and 29, print two taxes and are refused, so calibration holds 8 templates and 1,600 documents; the split was drawn before the refusals were known and is kept as drawn, so that no template is moved after its documents were seen.
 - **Attribution line the site shows:** "FATURA by Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini (Digital Research Center of Sfax), CC BY 4.0, https://doi.org/10.5281/zenodo.10371464. Synthetic invoices on layouts copied from real ones; annotations converted to Fair Copy's schema."
 - **What is shown.** FATURA images may be shown with the attribution line, once `tools/allowed_media.json` lists each file with its hash, the source `FATURA` and the licence `CC-BY-4.0`.
-- **What is committed.** The manifest, the template split, counts, and images only as `allowed_media.json` lists them.
+- **What is committed.** The manifest, the template split, counts, the answer keys, extractor A's words and readings of the calibration and test invoices (`evals/words/`, `evals/predictions/`), and images only as `allowed_media.json` lists them.
 
 ## FCC political-advertising files: tried on 28 December 2026, not taken
 
@@ -58,6 +59,14 @@ Plan entry 9 was to score 40 real US television-advertising invoices from the FC
 
 - **What was changed.** `npm run score -- notabench <file>` kept the values of amounts, quantities and unit prices, wrote every text `withheld` and left the shop and the date out; the predictions stand converted in `evals/predictions/notabench-*.json`, scored in `evals/results/notabench-*.json` (`docs/metrics.md`).
 - **What is committed.** The converted predictions, which hold no text of a receipt, their scores, and this notice.
+
+## The models of extractor A
+
+Fetched on the runners by hash (`batch/models/models.json`), never committed and not changed. Each page on Hugging Face says Apache 2.0, read again on 29 December 2026:
+
+- `PaddlePaddle/PP-OCRv5_mobile_det` at `0d63e78e2b680928f6b1747d76a08db6e645efb7`, the detector;
+- `PaddlePaddle/latin_PP-OCRv5_mobile_rec` at `ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57`, the recogniser that reads every paper;
+- `PaddlePaddle/PP-OCRv5_mobile_rec` at `682f20538d8c086cb2128e5cfac775e6c4904e85`, the general recogniser, read on development papers only.
 
 ## What CC BY 4.0 asks of someone who changes and shares
 

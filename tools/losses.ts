@@ -156,8 +156,16 @@ const heldOutTable = (split: string): string[] => {
   if (alone.length === 0) {
     return [];
   }
-  const ours = block(own, `extractor-a/${split}/our papers`, straight);
-  const theirs = block(alone, `extractor-a/${split}/held out`, straight);
+  const ours = block(
+    own,
+    `extractor A, ${split}/${split}/source generated`,
+    straight,
+  );
+  const theirs = block(
+    alone,
+    `extractor A, ${split}/${split}/held out`,
+    straight,
+  );
   return [
     "",
     "## Our papers, and beside them the layout no rule has seen",
