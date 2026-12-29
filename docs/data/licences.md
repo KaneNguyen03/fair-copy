@@ -7,7 +7,7 @@ Plan entry 8 brings in two outside sources as documents of the schema (`docs/sch
 - **What it is.** 1,000 receipts photographed in Indonesia (800 train, 100 dev, 100 test), with labels for menu lines, sub-totals and totals. The authors removed the shops' information, the payment details and the class `etc` from the labels before publishing: they "have been removed from the target class to be published", "due to Indonesian legal issues" ([repository](https://github.com/clovaai/cord)). The photographs still show them.
 - **Where it comes from.** The dataset card `naver-clova-ix/cord-v2` at revision `7f0115a4b758a71d6473b8d085751692da2fef98` ([Hugging Face](https://huggingface.co/datasets/naver-clova-ix/cord-v2)). The paper is Seunghyun Park, Seung Shin, Bado Lee, Junyeop Lee, Jaeheung Surh, Minjoon Seo and Hwalsuk Lee, "CORD: A Consolidated Receipt Dataset for Post-OCR Parsing", Document Intelligence Workshop at Neural Information Processing Systems, 2019, as the repository cites it; the repository lists what each class means.
 - **Licence.** CC BY 4.0, as both the repository and the card say ([licence](https://creativecommons.org/licenses/by/4.0/)).
-- **What is taken.** Only the `ground_truth` column of the six Parquet files: a footer and one column chunk from each, read by range requests (about 1.5 MB of 2.3 GB). No image is fetched. Of each label the fetcher keeps `gt_parse`, `meta` and `valid_line`, and drops the rest.
+- **What is taken.** Only the `ground_truth` column of the six Parquet files: a footer and one column chunk from each, read by range requests (about 1.5 MB of 2.3 GB). The fetcher fetches no image. Of each label it keeps `gt_parse`, `meta` and `valid_line`, and drops the rest. Once, on 29 December 2026, the review of entry 11 asked whether CORD prints a unit price it leaves unlabelled: 20 images of the train split, our dev split, were read by range request into a folder outside the repository, looked at there and deleted (`docs/metrics.md`); nothing of them was committed or shown.
 - **What was changed.** Each label became a draft of the schema, and `core`'s own filling read its values. The texts stand as labelled; the boxes are the labelled words' quads over the image's size. The mapping, the refusals and the counts are in `docs/qa/entry-08-public-data.md`.
 - **Attribution line the site shows:** "CORD v2 by Seunghyun Park et al. (NAVER Clova AI), CC BY 4.0, https://github.com/clovaai/cord. Labels converted to Fair Copy's schema; possibly seen in training by the models scored."
 - **What is shown.** Nothing of a CORD receipt, image or text, before Kane has signed it off (below). After that, only the signed-off receipts, each with the attribution line and the words "possibly seen in training" (plan, section 4). Figures computed over CORD, counts and accuracies, contain nothing of a receipt and can be shown.
@@ -41,6 +41,23 @@ Plan entry 9 was to score 40 real US television-advertising invoices from the FC
 - **Two candidates, neither taken**, as decided by the plan's coordinator on 29 December 2026; none was searched for, and nothing waits for Kane.
   - Deepform's 2020 set: 1,000 hand-labelled documents, labels under MIT, but the PDFs carry no licence, and 9 of the 10 drawn answer "Invalid File ID".
   - RealKIE's FCC Invoices: CC BY-NC 4.0, a non-commercial licence, which does not fit an MIT repository.
+
+## NotaBench: three public models' readings of CORD's dev split
+
+- **What it is.** A benchmark of receipt readers on CORD's validation split, with each model's predictions as JSON lines ([repository](https://github.com/putranst/kolektif-notabench)).
+- **Where it comes from.** Commit `8b78f8540058373fdb8b17f9e3a809f526519381`, the files `predictions/<model>/validation.jsonl` of three free models; their SHA-256 stands in each converted prediction's `reader.settings`.
+- **Licence.** MIT, by the file `LICENSE` at that commit (SHA-256 `3aef5aec363f4cd448a24c1f97c813ddb390049caedad24afb62fcb1239bf22b`). Its notice, which MIT asks to keep with every copy or substantial portion:
+
+  > Copyright (c) 2026 Kolektif
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+- **What was changed.** `npm run score -- notabench <file>` kept the values of amounts, quantities and unit prices, wrote every text `withheld` and left the shop and the date out; the predictions stand converted in `evals/predictions/notabench-*.json`, scored in `evals/results/notabench-*.json` (`docs/metrics.md`).
+- **What is committed.** The converted predictions, which hold no text of a receipt, their scores, and this notice.
 
 ## What CC BY 4.0 asks of someone who changes and shares
 

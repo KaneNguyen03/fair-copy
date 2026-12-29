@@ -43,7 +43,7 @@ A script outside the repository writes each fault into its file, runs the test n
 
 ## What the runs found
 
-- **A CORD amount's printed text is a label's text.** The first keys kept CORD texts that were pure numbers ("Rp 36.000"); the count of added lines against CORD's printed rows, before the first push of the scorer, found 97 of them standing on one or two receipts. Every CORD text in the keys and the converted predictions is now `withheld`, as the spike committed only values; the count then finds none in those files.
+- **A CORD amount's printed text is a label's text.** The first keys kept CORD texts that were pure numbers, such as a printed amount with its currency mark; the count of added lines against CORD's printed rows, before the first push of the scorer, found 97 of them standing on one or two receipts. Every CORD text in the keys and the converted predictions is now `withheld`, as the spike committed only values; the count then finds none in those files.
 
 - **A fault the thirty did not catch.** The perfect made reader showed 8 invented rows on heavily damaged papers: a truth row with every cell doubtful made no right cell with its own copy, so the copy stood unpaired. Rows are now paired on every cell, doubtful or not; `evals/src/rows.test.ts` holds it.
 - **The spike's counts come out again** where the label has the field, and every other difference is one of three named causes (`docs/metrics.md`).
@@ -65,8 +65,54 @@ In `docs/metrics.md`, "Departures": CORD's line descriptions not scored in what 
 
 Before every push, every added line was counted against the 7,311 printed rows of CORD's labels; after the fix above, what stands on one or two receipts is our own invented text in the generated keys and fixtures, and number pairs in the tables of results (`"4666 | 100.0%"`).
 
+## After the review of pull request 13
+
+The review at `0f72aa7` failed the entry: one Blocker, five Should-fix, five Notes. Each finding was reproduced red before anything changed; the expectations of `evals/fixtures/review.json` were written by hand first.
+
+| Finding                                                  | Red, before the change                                                                                                                       | Green, after                                                                                                                                                                                                  |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1, a whole document with an invented cell               | `npx vitest run evals/src/expectations.test.ts`: r01, r02 and r03 give `whole: true for false` and `invented: 0 for 1`; 6 failed             | `whole` counts every invented value, header or cell; 80 passed                                                                                                                                                |
+| S1, a currency printed only as a symbol                  | `pytest -k currency_printed_only`: the receipts' and layout two's keys hold `absent`                                                         | the keys make it not-looked-for: 32 documents changed (22 receipts, 10 of layout two), nothing else; r14 holds the scorer's side                                                                              |
+| S2, a comma in an address                                | r04: both addresses `wrong`                                                                                                                  | the address kind folds a comma or a line break into a space on both sides; r05 keeps a name's comma wrong                                                                                                     |
+| S3, party intervals at nought and one                    | the three party statistics: Wilson over values, `0.8389` where `0.6097` is due, and no `approximate`                                         | Wilson over parties; the mark at eleven parties or fewer                                                                                                                                                      |
+| S4, bends caught only by the committed bytes, or nothing | with r01 to r03, r15 to r17 and the three new statistics taken out of a copy of the fixture, each of the five new bends fails 0 expectations | with them, each fails 3                                                                                                                                                                                       |
+| N4, weight                                               | the made readers' JSON, 74,274 lines; the keys, 162,201 lines and 3.3 MB                                                                     | the made readers keep `.md` and `.sha256`; the keys, 492 lines and 1.9 MB. Planted: the kind-of-damage slices keyed by level, which only the JSON shows; `tools/score.test.ts` fails on `made-perfect.sha256` |
+| N5, an unpaired row's absent cells                       | r12: `empty: 0 for 2`, since `empty` counted header fields only                                                                              | `empty` counts every absent value; the rule says why they are rightly empty                                                                                                                                   |
+
+S5 (what the golden set can never print), N1 (a limit for entry 15), N2 (NotaBench's notice) and the class of B1 are words in `docs/metrics.md`, `docs/plan.md` and `docs/data/licences.md`. N3 needs nothing: the pull request is merged as one commit, so the earlier commits of the branch do not reach `main`.
+
+**CORD's unit prices.** To answer whether a unit price CORD leaves unlabelled is printed, 20 receipts of the train split, our dev split, were read by range requests from the Parquet file pinned in `docs/data/manifest.json` into a folder outside the repository: the 17 of the first file with a quantity above one on a line without a unit price label, and three more. Looked at there and deleted: 0 of their 97 unlabelled lines prints a unit price (35 of those lines carry a quantity above one); the one receipt with labelled unit prices prints all 4. CORD's unlabelled unit prices stay absent, and the three NotaBench readers stand at 11, 11 and 9 whole documents of 100 (before: 31, 30 and 28).
+
+**Party intervals, simulated.** 83 papers of 11 suppliers (21, 12, 10, 8, 7, 6, 6, 5, 4, 2, 2), a reader that misreads a whole supplier with chance p, 1,000 trials each, the true share 1 − p:
+
+| p   | Every supplier alike | Covered, old rule | Covered, repaired |
+| --- | -------------------- | ----------------- | ----------------- |
+| 0.1 | 329 of 1,000         | 64.5 in 100       | 97.4 in 100       |
+| 0.2 | 100 of 1,000         | 83.1 in 100       | 93.1 in 100       |
+| 0.3 | 19 of 1,000          | 89.2 in 100       | 89.2 in 100       |
+
+**The old scorer against the new one.** The old `evals/src` and keys of `0f72aa7`, run outside the repository, give every committed result of `0f72aa7` byte for byte. Then the new scorer on the old keys, and the new scorer on the new keys, over the made readers, the three NotaBench files and the thirty:
+
+- the thirty: no count of any document moves;
+- NotaBench: whole documents 31, 30, 28 to 11, 11, 9 in every slice (B1); nothing else moves but the new `approximate` key;
+- the perfect reader and the silent one: the interval of each party field moves to Wilson over parties (S3); with the new keys the invented rate's denominator falls by 18 in test and 14 in calibration, the currencies of S1;
+- the reader that errs: the same 18 and 14 currencies leave both its invented count and its denominator (S1);
+- the spike: `evals/results/spike.json` is unchanged;
+- no address figure moves: the made readers misread an address by a letter, and NotaBench reads none (S2).
+
+**Who calls what changed.** `judge` and `sameValue` of `fields.ts` are called by `document.ts` (header fields: the two addresses now take the address kind), `rows.ts` (cells: the description stays a name, so no change), `made.ts` (`misread` and `made` treat an address as a name, so the made readers' answers are the same) and, through `scoreDocument`, `spike.ts` (amounts only: unchanged). `scoreDocument`'s `whole`, `invented` and `empty` are read by `summary.ts` (whole documents and the document silent error: B1 moves NotaBench), `expectations.ts` (the thirty unchanged) and `spike.ts` (fields only: unchanged); the invented rate of `summary.ts` counted values already and does not move. `figure` of `summary.ts` serves every figure; only party fields at nought and one change, and every figure gains `approximate`.
+
+| Command                                    | Exit | Result                                                                                                       |
+| ------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------ |
+| `npx vitest run evals tools/score.test.ts` | 0    | 83 passed: the thirty, the seventeen, the statistics, twenty-five broken scorers, every result byte for byte |
+| `uv run pytest batch/tests/test_golden.py` | 0    | 21 passed, the currency of the keys among them                                                               |
+| `npm run lint`                             | 0    | ESLint twice, Prettier, Ruff, `no_comments.py`, `privacy_gate.py`, `cord_lines.py`                           |
+| `npm run typecheck`                        | 0    | `tsc -b`, Ruff's ANN rules, mypy strict over 82 files                                                        |
+
 ## Not verified
 
 - No other person worked the thirty expectations out.
 - No published predictions on FATURA or on Vietnamese papers were found to score.
 - The threshold of 0.5 is no choice; entry 15 makes one.
+- The look at 20 CORD train receipts answers for their 97 lines, not for the 900 receipts of the other splits.
+- The party simulation has one shape of suppliers; the test keys' other party fields have other shapes.
