@@ -22,13 +22,13 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | periodStart | 17 | 0 of 17, too few to print | 0 | 17 | 0 | 1 |
 | periodEnd | 17 | 0 of 17, too few to print | 0 | 17 | 0 | 1 |
 | currency | 134 | 4.5% (1.5% to 8.2%) | 0 | 128 | 0 | 2 |
-| subtotal | 213 | 8.5% (4.7% to 12.2%) | 92 | 103 | 1 | 10 |
+| subtotal | 213 | 8.5% (4.7% to 12.2%) | 91 | 104 | 1 | 10 |
 | discount | 40 | 0.0% (0.0% to 8.8%, Wilson) | 4 | 36 | 0 | 0 |
 | taxRate | 117 | 35.0% (26.5% to 43.6%) | 0 | 76 | 41 | 2 |
 | tax | 198 | 0.0% (0.0% to 1.9%, Wilson) | 75 | 123 | 0 | 12 |
 | serviceCharge | 13 | 0 of 13, too few to print | 6 | 7 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 279 | 14.7% (10.4% to 19.0%) | 104 | 134 | 0 | 7 |
+| total | 279 | 14.7% (10.4% to 19.0%) | 105 | 133 | 0 | 7 |
 | amountDue | 80 | 0.0% (0.0% to 4.6%, Wilson) | 4 | 76 | 0 | 3 |
 | bankAccount | 78 | 0 of 78, too few to print | 0 | 78 | 0 | 5 |
 | lineItems.description | 1163 | 0.0% (0.0% to 0.3%, Wilson) | 0 | 1163 | 0 | 161 |
@@ -185,12 +185,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | issueDate | 50 | 74.0% (60.0% to 86.0%) | 7 | 6 | 37 | 0 |
 | dueDate | 44 | 40.9% (27.3% to 54.5%) | 23 | 3 | 18 | 0 |
 | poNumber | 6 | 6 of 6, too few to print | 0 | 0 | 6 | 0 |
-| subtotal | 87 | 19.5% (11.5% to 27.6%) | 32 | 38 | 0 | 0 |
+| subtotal | 87 | 19.5% (11.5% to 27.6%) | 31 | 39 | 0 | 0 |
 | discount | 11 | 0 of 11, too few to print | 3 | 8 | 0 | 0 |
 | tax | 60 | 0.0% (0.0% to 6.0%, Wilson) | 32 | 28 | 0 | 0 |
 | serviceCharge | 13 | 0 of 13, too few to print | 6 | 7 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 136 | 30.1% (22.8% to 38.2%) | 56 | 39 | 0 | 0 |
+| total | 136 | 30.1% (22.8% to 38.2%) | 57 | 38 | 0 | 0 |
 | amountDue | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
 | lineItems.quantity | 210 | 0.0% (0.0% to 1.8%, Wilson) | 0 | 210 | 0 | 0 |
 | lineItems.unitPrice | 50 | 0.0% (0.0% to 7.1%, Wilson) | 0 | 50 | 0 | 0 |
@@ -209,12 +209,12 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| subtotal | 67 | 4.5% (0.0% to 10.4%) | 30 | 34 | 0 | 0 |
+| subtotal | 67 | 4.5% (0.0% to 10.4%) | 29 | 35 | 0 | 0 |
 | discount | 5 | 0 of 5, too few to print | 3 | 2 | 0 | 0 |
 | tax | 47 | 0.0% (0.0% to 7.6%, Wilson) | 32 | 15 | 0 | 0 |
 | serviceCharge | 13 | 0 of 13, too few to print | 6 | 7 | 0 | 0 |
 | rounding | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| total | 98 | 15.3% (9.2% to 22.4%) | 50 | 33 | 0 | 0 |
+| total | 98 | 15.3% (9.2% to 22.4%) | 51 | 32 | 0 | 0 |
 | lineItems.quantity | 210 | 0.0% (0.0% to 1.8%, Wilson) | 0 | 210 | 0 | 0 |
 | lineItems.unitPrice | 50 | 0.0% (0.0% to 7.1%, Wilson) | 0 | 50 | 0 | 0 |
 | lineItems.discount | 3 | 0 of 3, too few to print | 0 | 3 | 0 | 0 |

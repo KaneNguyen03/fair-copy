@@ -45,7 +45,7 @@ jobs:
     steps:
       - id: plan
         env:
-          SPLIT: ${{ inputs.split || 'calibration' }}
+          SPLIT: ${{ inputs.split || 'test' }}
           ONLY: ${{ inputs.only || '' }}
           COPIES: ${{ inputs.copies || '1' }}
           TRIES: ${{ inputs.tries || '1600/0.4/latin' }}
