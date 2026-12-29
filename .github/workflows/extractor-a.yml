@@ -47,7 +47,7 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || '' }}
+          ONLY: ${{ inputs.only || 'generated/1' }}
           COPIES: ${{ inputs.copies || '1' }}
           LONGEST: ${{ inputs.longest || '1600' }}
         run: |
@@ -144,7 +144,6 @@ jobs:
             --pictures "$RUNNER_TEMP/private/pictures" --models "$HOME/models/paddle" \
             --work "$RUNNER_TEMP/private/work" --out "$RUNNER_TEMP/private/words" \
             --report "$RUNNER_TEMP/private/ocr.json" --longest-side "$LONGEST"
-          if [ "$SOURCE/$SHARD" = "generated/1" ]; then echo "planted: this shard dies here"; exit 1; fi
       - name: Pack what may leave the runner
         run: |
           "$RUNNER_TEMP/timed" "pack" uv run python -m fair_copy_batch.reader pack \
