@@ -174,17 +174,19 @@ A gap shows; a value with the right look does not. The oracle line gives a value
 
 ## How the mapper falls with broken words
 
-Oracle words are kinder than an OCR's. The spike's OCR joined words, dropped a digit, missed keywords and read look-alikes (`docs/qa/spike-1.md`), so the calibration words were broken, from a seed, at a rate r: a word joined to its neighbour with chance r when they stand close, a word of four letters or more cut in two with chance r/2, a line cut in two with chance r/2, its second part dropping most of a line, each digit dropped with chance r/4, a look-alike character swapped with chance r/4 each, a word's accents lost with chance r, a strip of the page lost with chance r, and every word out of order. Not modelled: a whole word missed on its own, words made up, and a wrong letter that is no look-alike.
+Oracle words are kinder than an OCR's. The spike's OCR joined words, dropped a digit, missed keywords and read look-alikes (`docs/qa/spike-1.md`), so the calibration words were broken, from five seeds, at a rate r: a word joined to its neighbour with chance r when they stand close, a word of four letters or more cut in two with chance r/2, a line cut in two with chance r/2, its second part dropping most of a line, each digit dropped with chance r/4, a look-alike character swapped with chance r/4 each, a word's accents lost with chance r, a strip of the page lost with chance r, and every word out of order. Not modelled: a whole word missed on its own, words made up, and a wrong letter that is no look-alike.
 
-| Broken words | Values right | Totals right, of 279 | Totals wrong | Rows right, of 1,542 | Vietnamese values right |
-| ------------ | ------------ | -------------------- | ------------ | -------------------- | ----------------------- |
-| none         | 82.4%        | 271                  | 4            | 1,170                | 100.0%                  |
-| 5%           | 66.7%        | 224                  | 29           | 603                  | 67.6%                   |
-| 10%          | 54.2%        | 183                  | 46           | 340                  | 45.5%                   |
-| 20%          | 38.8%        | 147                  | 59           | 149                  | 30.4%                   |
-| 40%          | 23.0%        | 57                   | 97           | 77                   | 10.4%                   |
+| Broken words | Values right         | Totals right, of 279 | Totals wrong  | Rows right, of 1,542 | Vietnamese values right |
+| ------------ | -------------------- | -------------------- | ------------- | -------------------- | ----------------------- |
+| none         | 82.4%                | 271                  | 4             | 1,170                | 100.0%                  |
+| 5%           | 66.4% (65.1 to 66.7) | 231 (216 to 236)     | 28 (20 to 29) | 610 (601 to 616)     | 67.6% (64.4 to 70.3)    |
+| 10%          | 53.7% (52.9 to 55.1) | 184 (182 to 199)     | 45 (36 to 46) | 343 (332 to 372)     | 47.0% (43.3 to 49.1)    |
+| 20%          | 38.8% (37.7 to 39.7) | 139 (136 to 149)     | 61 (51 to 68) | 174 (142 to 191)     | 24.3% (22.2 to 30.7)    |
+| 40%          | 23.1% (22.6 to 23.7) | 70 (57 to 82)        | 78 (77 to 97) | 73 (52 to 77)        | 12.3% (10.4 to 12.8)    |
 
-**The wrong total is the worst mistake,** since a gap is asked about and a wrong amount is paid. It comes early: at 5% broken words the wrong totals go from 4 to 29, and at 40% more totals are wrong than right. A dropped digit or a lost accent leaves an amount that still looks like one: at 10% there were 14 wrong totals before those two faults were added, and 46 after. The rows go first of all: a joined or cut word in one column breaks the whole row, and a lost column breaks every row. The Vietnamese papers fall fastest, since their accents tell the mapper their language and so how to read their amounts.
+Each cell is the middle of the five seeds, with the least and the most in brackets; that is the chance of the breaks alone, not of the papers. The rules are those of entry 12 (`045ab84fe039`), before entry 13 mended them. One seed says little about wrong totals: at 10% they run from 36 to 46.
+
+**The wrong total is the worst mistake,** since a gap is asked about and a wrong amount is paid. It comes early: at 5% broken words the wrong totals go from 4 to 28, and at 40% about as many totals are wrong as right. A dropped digit or a lost accent leaves an amount that still looks like one: at 10% there were 14 wrong totals before those two faults were added, and 46 after, on one seed. The rows go first of all: a joined or cut word in one column breaks the whole row, and a lost column breaks every row. The Vietnamese papers fall fastest, since their accents tell the mapper their language and so how to read their amounts.
 
 ## What later entries must know
 

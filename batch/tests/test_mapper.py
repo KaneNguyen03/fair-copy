@@ -1,11 +1,12 @@
 import json
+import random
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
 from fair_copy_batch.generator.truth import fill
-from fair_copy_batch.mapper.breaks import broken
+from fair_copy_batch.mapper.breaks import broken, misread
 from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.mapper.labels import labels_in
 from fair_copy_batch.mapper.oracle import draft_of, generated_words
@@ -153,6 +154,16 @@ def test_broken_words_lose_digits_and_accents() -> None:
     assert any("Dong" in text for text in texts)
     assert any("Tổng" in text for text in texts)
     assert all(texts)
+
+
+def test_digits_and_accents_are_lost_at_the_rate_the_page_names() -> None:
+    chance = random.Random("rates")
+    read = [
+        misread(Word("7777777777 Tổng", (0, 0, 1, 1)), 0.4, chance) for _ in range(1000)
+    ]
+    sevens = sum(word.text.count("7") for word in read)
+    assert 8_800 < sevens < 9_200
+    assert 330 < sum("Tong" in word.text for word in read) < 470
 
 
 def test_an_amount_holds_twelve_digits_and_no_more() -> None:
