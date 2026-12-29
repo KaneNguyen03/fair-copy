@@ -16,7 +16,7 @@ Paper = dict[str, object]
 NO_PICTURE = [{"sha256": "no picture was laid out", "bytes": 0}]
 
 
-class Leak(Exception):
+class LeakError(Exception):
     pass
 
 
@@ -84,5 +84,7 @@ def packed(
         shard["judged"] = split_in_three(judged, places, papers)
         found = list(leaks(shard))
         if found:
-            raise Leak(f"{len(found)} texts of a receipt would leave the runner")
+            raise LeakError(
+                f"{len(found)} texts would leave the runner, first at {found[0]}"
+            )
     return shard

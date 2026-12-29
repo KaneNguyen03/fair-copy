@@ -59,12 +59,19 @@ def main(arguments: list[str]) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--longest-side", type=int, default=SETTINGS["longest side"])
+    parser.add_argument(
+        "--box-threshold", type=float, default=SETTINGS["box threshold"]
+    )
     options = parser.parse_args(arguments)
-    settings = {**SETTINGS, "longest side": options.longest_side}
+    settings = {
+        **SETTINGS,
+        "longest side": options.longest_side,
+        "box threshold": options.box_threshold,
+    }
     options.out.mkdir(parents=True, exist_ok=True)
     options.work.mkdir(parents=True, exist_ok=True)
     pipeline, load_seconds = paddle.load_ocr(
-        options.models, RECOGNITION[options.recognition]
+        options.models, RECOGNITION[options.recognition], options.box_threshold
     )
     read, kept = 0, 0
     for picture in sorted(options.pictures.iterdir()):

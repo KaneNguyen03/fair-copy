@@ -15,7 +15,7 @@ NAMES = {
 }
 SAID = {
     *("dev", "calibration", "test", "cord", "id", WITHHELD, *RECOGNITION),
-    *("right", "wrong", "missing", "invented", "empty", "doubtful", "withheld"),
+    *("right", "wrong", "missing", "invented", "empty", "doubtful", "unsettled"),
     losses.NOT_FOUND,
     losses.READ_WRONG,
     losses.UNWRITABLE,

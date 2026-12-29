@@ -63,7 +63,9 @@ def table_options(models: Path) -> dict[str, object]:
 
 
 def load_ocr(
-    models: Path, recognition: str = "PP-OCRv5_mobile_rec"
+    models: Path,
+    recognition: str = "PP-OCRv5_mobile_rec",
+    box_threshold: float | None = None,
 ) -> tuple[Predictor, float]:
     started = time.monotonic()
     from paddleocr import PaddleOCR
@@ -71,6 +73,7 @@ def load_ocr(
     pipeline = PaddleOCR(
         use_doc_orientation_classify=False,
         use_doc_unwarping=False,
+        text_det_box_thresh=box_threshold,
         **ocr_options(models, recognition),
         **device_options(),
     )

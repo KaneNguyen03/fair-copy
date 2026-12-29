@@ -18,11 +18,11 @@ on:
         required: false
         type: string
         default: "1"
-      longest:
-        description: The longest side of a page as it is read, in pixels
+      tries:
+        description: Settings to read with, as longest side/box threshold
         required: false
         type: string
-        default: "1600"
+        default: "1600/0.6"
       recognition:
         description: The model that reads the found lines
         required: false
@@ -47,38 +47,39 @@ jobs:
     timeout-minutes: 5
     outputs:
       split: ${{ steps.plan.outputs.split }}
-      longest: ${{ steps.plan.outputs.longest }}
       recognition: ${{ steps.plan.outputs.recognition }}
       shards: ${{ steps.plan.outputs.shards }}
     steps:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'cord/0 cord/1' }}
+          ONLY: ${{ inputs.only || 'cord/0 cord/1 generated/0 generated/1' }}
           COPIES: ${{ inputs.copies || '1' }}
-          LONGEST: ${{ inputs.longest || '1600' }}
+          TRIES: ${{ inputs.tries || '1600/0.4 2400/0.6 2400/0.4' }}
           RECOGNITION: ${{ inputs.recognition || 'latin' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1"; exit 1 ;; esac
           case "$RECOGNITION" in general|latin) ;; *) echo "unknown recognition"; exit 1 ;; esac
-          case "$COPIES$LONGEST" in *[!0-9]*) echo "copies and longest must be digits"; exit 1 ;; esac
-          shards=$(jq -nc --arg only "$ONLY" --argjson copies "$COPIES" '
+          case "$COPIES" in *[!0-9]*) echo "copies must be digits"; exit 1 ;; esac
+          case "$TRIES" in *[!0-9./\ ]*) echo "a try is such as 1600/0.6"; exit 1 ;; esac
+          shards=$(jq -nc --arg only "$ONLY" --argjson copies "$COPIES" --arg tries "$TRIES" '
             {generated: 4, cord: 2, fatura: 1} | to_entries
             | [.[] | .key as $source | .value as $of | range($of)
                | {source: $source, shard: ., of: $of, name: "\($source)/\(.)"}]
             | ($only | split(" ") | map(select(. != ""))) as $wanted
             | map(select(($wanted | length) == 0 or (.name as $name | $wanted | index($name))))
-            | [.[] | . as $one | range($copies) | $one + {copy: .}]')
+            | ($tries | split(" ") | map(select(. != "") | split("/"))) as $settings
+            | [.[] as $one | range($copies) as $copy | range($settings | length) as $try
+               | $one + {copy: $copy, try: $try, longest: $settings[$try][0], threshold: $settings[$try][1]}]')
           echo "$shards" | jq .
           echo "split=$SPLIT" >> "$GITHUB_OUTPUT"
-          echo "longest=$LONGEST" >> "$GITHUB_OUTPUT"
           echo "recognition=$RECOGNITION" >> "$GITHUB_OUTPUT"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
 
   read:
     needs: plan
-    name: read ${{ matrix.part.name }} copy ${{ matrix.part.copy }}
+    name: read ${{ matrix.part.name }} copy ${{ matrix.part.copy }} try ${{ matrix.part.try }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -89,7 +90,8 @@ jobs:
         part: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:
       SPLIT: ${{ needs.plan.outputs.split }}
-      LONGEST: ${{ needs.plan.outputs.longest }}
+      LONGEST: ${{ matrix.part.longest }}
+      THRESHOLD: ${{ matrix.part.threshold }}
       RECOGNITION: ${{ needs.plan.outputs.recognition }}
       SOURCE: ${{ matrix.part.source }}
       SHARD: ${{ matrix.part.shard }}
@@ -173,7 +175,8 @@ jobs:
           "$RUNNER_TEMP/timed" "read the pictures" batch/models/.venv/bin/python -m fair_copy_batch.reader.ocr \
             --pictures "$RUNNER_TEMP/private/pictures" --models "$HOME/models/paddle" --recognition "$RECOGNITION" \
             --work "$RUNNER_TEMP/private/work" --out "$RUNNER_TEMP/private/words" \
-            --report "$RUNNER_TEMP/private/ocr.json" --longest-side "$LONGEST"
+            --report "$RUNNER_TEMP/private/ocr.json" --longest-side "$LONGEST" \
+            --box-threshold "$THRESHOLD"
       - name: Turn a receipt's words into fields here, since they may not leave
         if: matrix.part.source == 'cord'
         run: |
@@ -200,6 +203,6 @@ jobs:
           test ! -e "$RUNNER_TEMP/private" && test ! -e data && echo "the private folder and the labels are gone"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-${{ matrix.part.copy }}
+          name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-${{ matrix.part.copy }}${{ matrix.part.try }}
           path: ${{ runner.temp }}/out
           retention-days: 30
