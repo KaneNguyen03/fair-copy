@@ -2,7 +2,7 @@
  "reader": "extractor A, calibration",
  "threshold": 0.5,
  "basis": {"keys":{"calibration/cord":"f224038f17b76727d777252754b118e6a7cb90e9a9b5c59df556a4c4d42a1ef0","calibration/fatura":"77175194509b0e5288b859a2bfa981e6905f006be69aee79f0ab8a05e6fd9848","calibration/generated":"7cd5f88ea297a02bfc29fb25d6c69e03355ed0a877e73600c72dede6c3a64737"},"readability":"fe2b2fa67f08388e0d412565b3f09263fe9ceffa4148cc8010f57079617bab41","threshold":0.5},
- "origin": {"prediction":"evals/predictions/extractor-a-calibration.json","sha256":"f054cda504a80fc47eee0ec2dc027c104b36381bbbcac9a49badc0a954d0e6d4"},
+ "origin": {"prediction":"evals/predictions/extractor-a-calibration.json","sha256":"a08ce796aa020f2864cc3582d6d3e3f55e50c71e038266c745421b070f0d8123"},
  "splits": {
   "calibration": {
    "documents": 300,

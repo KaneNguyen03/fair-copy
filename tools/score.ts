@@ -1,4 +1,10 @@
-import { type Document, type Draft, fillTruth } from "@fair-copy/core";
+import {
+  type Document,
+  type Draft,
+  fillTruth,
+  type Flag,
+  validate,
+} from "@fair-copy/core";
 import { fieldKinds, fieldNames } from "../evals/src/fields.ts";
 import { madeReaders } from "../evals/src/made.ts";
 import {
@@ -521,7 +527,27 @@ const withheldDocument = (document: Document): Document => {
 const flagPaths = /^(?:[a-zA-Z]+|lineItems\.\d+\.[a-zA-Z]+)$/u;
 
 const scorerPath = (path: string): string =>
-  path.replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
+  path
+    .replace(/^fields\./u, "")
+    .replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
+
+const flaggedBy = (flags: readonly Flag[]): string[] =>
+  [...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath)))].filter(
+    (field) => flagPaths.test(field),
+  );
+
+const readATextAgain = new Set([
+  "value-ambiguous",
+  "value-invalid",
+  "value-matches-text",
+]);
+
+export const flaggedAgain = (document: Document): string[] =>
+  flaggedBy(
+    validate(document).filter(
+      (flag) => document.source !== "cord" || !readATextAgain.has(flag.rule),
+    ),
+  );
 
 export const mappedPrediction = (
   path: string,
@@ -562,9 +588,7 @@ export const mappedPrediction = (
       pages: one.pages,
       seconds: one.seconds ?? 0,
       document: one.source === "cord" ? withheldDocument(plain) : plain,
-      flagged: [
-        ...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath))),
-      ].filter((field) => flagPaths.test(field)),
+      flagged: flaggedBy(flags),
     };
   });
   const prediction: Prediction = {

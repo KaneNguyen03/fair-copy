@@ -2,7 +2,7 @@
  "reader": "words of A, the nearest number, calibration",
  "threshold": 0.5,
  "basis": {"keys":{"calibration/cord":"f224038f17b76727d777252754b118e6a7cb90e9a9b5c59df556a4c4d42a1ef0","calibration/fatura":"77175194509b0e5288b859a2bfa981e6905f006be69aee79f0ab8a05e6fd9848","calibration/generated":"7cd5f88ea297a02bfc29fb25d6c69e03355ed0a877e73600c72dede6c3a64737"},"readability":"fe2b2fa67f08388e0d412565b3f09263fe9ceffa4148cc8010f57079617bab41","threshold":0.5},
- "origin": {"prediction":"evals/predictions/words-of-a-the-nearest-number-calibration.json","sha256":"857fb68f0555119342855a505e08f4422d0185d29d9649667e5ab8e76bdf756f"},
+ "origin": {"prediction":"evals/predictions/words-of-a-the-nearest-number-calibration.json","sha256":"b13bcc87fdcd8b686db2d5ecb1efd18532a8ac927803830e33906642e6cb6ea2"},
  "splits": {
   "calibration": {
    "documents": 300,
