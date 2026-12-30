@@ -35,8 +35,8 @@ jobs:
     steps:
       - id: plan
         env:
-          SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'generated/0/20 generated/1/20 generated/3/20 generated/5/20 generated/9/20 generated/11/20 generated/14/20 generated/16/20 generated/17/20 generated/18/20 generated/19/20 cord/1/20 cord/2/20 fatura/1/10 fatura/3/10' }}
+          SPLIT: ${{ inputs.split || 'calibration' }}
+          ONLY: ${{ inputs.only || '' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1/4"; exit 1 ;; esac
