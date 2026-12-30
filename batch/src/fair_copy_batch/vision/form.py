@@ -14,44 +14,55 @@ SETTINGS: dict[str, object] = {
     "prompt cache": "off",
     "probabilities": "of the raw logits, before the form closes any token",
 }
-FORM = os.environ.get("FORM", "ordered")
+FORM = os.environ.get("FORM", "flat")
 TITLE = "title"
-PARTY = {"name": "Name", "tax_id": "TaxId", "address": "Address"}
-PARTIES = ("supplier", "buyer")
+PARTIES = {
+    "supplier_name": "supplierName",
+    "supplier_tax_id": "supplierTaxId",
+    "supplier_address": "supplierAddress",
+    "buyer_name": "buyerName",
+    "buyer_tax_id": "buyerTaxId",
+    "buyer_address": "buyerAddress",
+}
 DETAILS = {
     "number": "number",
-    "series": "series",
     "issue_date": "issueDate",
-    "due_date": "dueDate",
     "order_number": "poNumber",
+    "series": "series",
     "currency": "currency",
     "bank_account": "bankAccount",
+    "due_date": "dueDate",
+    "period_start": "periodStart",
+    "period_end": "periodEnd",
 }
-PERIOD = "period"
-AMOUNTS = {
+SUMS = {
     "subtotal": "subtotal",
-    "discount": "discount",
     "tax_rate": "taxRate",
     "tax": "tax",
+    "total": "total",
+    "discount": "discount",
     "service_charge": "serviceCharge",
     "rounding": "rounding",
-    "total": "total",
     "amount_due": "amountDue",
 }
+HEADER = {**PARTIES, **DETAILS, **SUMS}
 CELLS = {
     "description": "description",
     "quantity": "quantity",
     "unit_price": "unitPrice",
+    "amount": "amount",
     "discount": "discount",
     "tax_rate": "taxRate",
-    "amount": "amount",
 }
-OTHER = "other"
-TEXT: dict[str, object] = {"type": "string"}
-PRINTED: dict[str, object] = {"anyOf": [TEXT, {"type": "null"}]}
+COLUMNS = "columns"
+LINES = "lines"
+PRINTED: dict[str, object] = {"anyOf": [{"type": "string"}, {"type": "null"}]}
 
 
-def closed(**parts: object) -> dict[str, object]:
+def closed(names: list[str], **more: object) -> dict[str, object]:
+    parts = {
+        name: more.pop(name) if name in more else PRINTED for name in (*names, *more)
+    }
     return {
         "type": "object",
         "properties": parts,
@@ -60,108 +71,65 @@ def closed(**parts: object) -> dict[str, object]:
     }
 
 
-def listed(item: object) -> dict[str, object]:
-    return {"type": "array", "items": item}
-
-
-def one_of(names: list[str]) -> dict[str, object]:
-    return {"type": "string", "enum": [*names, OTHER]}
-
-
-def entry(names: list[str]) -> dict[str, object]:
-    return closed(label=TEXT, field=one_of(names), value=TEXT)
-
-
-SLOTS = [
-    *("number", "issue_date", "order_number", "series", "currency", "bank_account"),
-    *("due_date", PERIOD),
-]
-SUMS = [
-    *("subtotal", "tax_rate", "tax", "total"),
-    *("discount", "service_charge", "rounding", "amount_due"),
-]
-ROWS = listed(closed(**dict.fromkeys(CELLS, PRINTED)))
-PARTY_PARTS = {name: closed(**dict.fromkeys(PARTY, PRINTED)) for name in PARTIES}
-SCHEMA = {
-    "ordered": closed(
-        title=PRINTED,
-        **PARTY_PARTS,
-        **dict.fromkeys(SLOTS, PRINTED),
-        lines=ROWS,
-        **dict.fromkeys(SUMS, PRINTED),
+TABLE = [*([COLUMNS] if "columns" in FORM else []), LINES]
+ORDER = [*DETAILS, *SUMS, *TABLE] if "sums-first" in FORM else [*DETAILS, *TABLE, *SUMS]
+SCHEMA = closed(
+    [TITLE, *PARTIES, *ORDER],
+    **(
+        {COLUMNS: {"type": "array", "items": {"type": "string"}}}
+        if "columns" in FORM
+        else {}
     ),
-    "listed": closed(
-        title=PRINTED,
-        **PARTY_PARTS,
-        details=listed(entry([*DETAILS, PERIOD])),
-        columns=listed(TEXT),
-        lines=ROWS,
-        amounts=listed(entry(list(AMOUNTS))),
-    ),
-    "table": closed(
-        title=PRINTED,
-        **PARTY_PARTS,
-        details=listed(entry([*DETAILS, PERIOD])),
-        columns=listed(closed(heading=TEXT, field=one_of(list(CELLS)))),
-        rows=listed(listed(TEXT)),
-        amounts=listed(entry(list(AMOUNTS))),
-    ),
-}[FORM]
-OPENING = """This picture is one page of a business document. Copy what is printed on \
+    lines={"type": "array", "items": closed([*CELLS])},
+)
+ASKED = {
+    "table": """lines: every line of goods or services on this page, from top to \
+bottom: its description, quantity, unit_price, amount, discount and tax_rate, as that \
+line prints them. Where a line prints a single amount, that is its amount.
+""",
+    "headings": """columns: the headings of the table of goods or services, from left \
+to right; an empty list where no headings are printed.
+""",
+    "sums": """subtotal: the sum before tax.
+tax_rate: the rate of tax, where one rate is printed for the whole document.
+tax: the amount of tax.
+total: the final amount of the document, not the cash handed over or the change.
+discount: an amount taken off the sum, where a line of its own prints it.
+service_charge: an amount for service, where a line of its own prints it.
+rounding: an amount that rounds the total, where a line of its own prints it.
+amount_due: an amount still to pay, where a line of its own prints it beside the total.
+""",
+}
+TABLE_ASKED = (ASKED["headings"] if "columns" in FORM else "") + ASKED["table"]
+REST = (
+    ASKED["sums"] + TABLE_ASKED if "sums-first" in FORM else TABLE_ASKED + ASKED["sums"]
+)
+PROMPT = f"""This picture is one page of a business document. Copy what is printed on \
 it into the form. Answer with the JSON alone.
 
 Copy every value exactly as it is printed: each letter with its accents, each digit, \
-each separator, each currency sign. Do not translate, convert, round, add up or guess. \
-"""
-PARTIES_ASKED = """title: the title of the document.
-supplier: the party that sells. buyer: the party that buys. Of each: its name; its \
-tax_id, the number it is registered under for tax, never a telephone number; its \
-address, the street and the place alone.
-"""
-KINDS_OF_DETAIL = """number, the document's own number; issue_date, the day it was \
-made out; order_number, the number of a purchase order; series, a code for a series of \
-documents; currency, printed on its own; bank_account, the number of the account to \
-pay into; due_date, the day by which to pay; period, the days a service covers"""
-KINDS_OF_AMOUNT = """subtotal, the sum before tax; tax_rate, the rate of tax; tax, the \
-amount of tax; total, the final amount of the document; discount, an amount taken off; \
-service_charge, an amount for service; rounding, an amount that rounds the total; \
-amount_due, an amount still to pay, printed beside the total"""
-LINES_ASKED = """every line of goods or services on this page, from top to bottom: its \
-description, quantity, unit_price, discount, tax_rate and amount, null for each one \
-that this line does not print. Where a line prints a single amount, that is its amount.
-"""
-ENTRIES_ASKED = f"""details: one entry for each number, date and reference printed \
-outside the table and the sums. label: its label as printed. field: which it is \
-({KINDS_OF_DETAIL}; or other). value: the value as printed, without its label.
-"""
-SUMS_ASKED = f"""amounts: one entry for each line of the sums printed under the table, \
-from top to bottom. label: its label as printed. field: which it is \
-({KINDS_OF_AMOUNT}; or other, such as cash handed over or change). value: the value as \
-printed, without its label."""
-PROMPT = {
-    "ordered": f"""{OPENING}Most pages print only some of these values: answer null \
-for each one that this page does not print.
+each separator, each currency sign. Do not translate, convert, round or add up. Give \
+the value without the label printed beside it.
 
-{PARTIES_ASKED}Then, outside the table and the sums: {KINDS_OF_DETAIL}.
-lines: {LINES_ASKED}Then the sums under the table: {KINDS_OF_AMOUNT}.""",
-    "listed": f"""{OPENING}What this page does not print stays out: answer null, or \
-leave the entry out of the list.
+Most pages print only some of these values. For each one that this page does not \
+print, answer null. Never write 0 for a value that is not printed, and never copy a \
+value into a second place because the place is empty.
 
-{PARTIES_ASKED}{ENTRIES_ASKED}columns: the headings of the table of goods or \
-services, from left to right; an empty list where no headings are printed.
-lines: {LINES_ASKED}{SUMS_ASKED}""",
-    "table": f"""{OPENING}What this page does not print stays out: answer null, or \
-leave the entry out of the list.
-
-{PARTIES_ASKED}{ENTRIES_ASKED}columns: one entry for each column of the table of goods \
-or services, from left to right. heading: its heading as printed, empty where none is \
-printed. field: which it is (description, quantity, unit_price, discount, tax_rate, \
-amount, the amount of the line; or other).
-rows: every line of goods or services on this page, from top to bottom, each as a list \
-with one value for each column, in the order of the columns; an empty text where the \
-line prints nothing in that column.
-{SUMS_ASKED}""",
-}[FORM]
+title: the title of the document.
+supplier_name, supplier_tax_id, supplier_address: the party that sells. Its tax_id is \
+the number it is registered under for tax, never a telephone number; its address is \
+the street and the place alone.
+buyer_name, buyer_tax_id, buyer_address: the party that buys, in the same way.
+number: the document's own number, with every letter and sign in it.
+issue_date: the day the document was made out.
+order_number: the number of a purchase order.
+series: a code for a series of documents, printed under a label of its own.
+currency: the currency, where it is printed on its own.
+bank_account: the number of the account to pay into, never the name of a bank.
+due_date: the day by which to pay, where the page names one.
+period_start, period_end: the first and the last day of a period of service, where the \
+page names such a period.
+{REST}"""
 
 
 def model_hashes() -> dict[str, str]:

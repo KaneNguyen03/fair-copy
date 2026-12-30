@@ -25,7 +25,7 @@ on:
         description: Forms to try on development papers
         required: false
         type: string
-        default: "ordered"
+        default: "flat"
 
 permissions: {}
 
@@ -46,9 +46,9 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'generated/0/20 generated/7/20 cord/0/40 fatura/0/20' }}
+          ONLY: ${{ inputs.only || 'generated/0/20 generated/7/20 generated/12/20 generated/17/20 cord/0/20 fatura/0/10' }}
           COPIES: ${{ inputs.copies || '1' }}
-          FORMS: ${{ inputs.forms || 'ordered listed table' }}
+          FORMS: ${{ inputs.forms || 'flat columns sums-first columns-sums-first' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1/4"; exit 1 ;; esac
