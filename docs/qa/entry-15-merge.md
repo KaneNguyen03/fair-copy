@@ -40,7 +40,7 @@ Five readers who had not seen the design read `7d68b0c` on calibration alone, an
 | a new row, accepted on a place too damaged to judge and of them another value than the key's                                                                | in no table                                    | 262 and 0                                                            |
 | the 826 questions the key cannot judge                                                                                                                      | "where the key says nothing"                   | 565 without a label, 259 on doubtful places, 2 on an unsettled label |
 
-On the 60 receipts a date (39), a tax rate (56), an amount (3) or a unit price (2) has a text of B's, or once of A's, that is no value; this project withholds the words of such a text but would have kept a value, so they are counted as unread.
+On the 60 receipts a date (39), a tax rate (56), an amount (3) or a unit price (2) holds a reader's text that is no value; this project withholds the words of such a text but would have kept a value, so they are counted as unread.
 
 The look was rehearsed on a false test split, made in a clone outside this repository from 150 calibration papers under other names, with the real files of test overwritten there unread: `freeze`, `predict test`, `npm run score`, `confidence.ts test` went through, with the calibration readings' own figures and no `NaN`.
 
