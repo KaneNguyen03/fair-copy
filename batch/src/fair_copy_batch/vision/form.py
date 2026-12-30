@@ -1,5 +1,4 @@
 import json
-import os
 
 from fair_copy_batch.reader.stored import MODELS, canonical, sha256
 
@@ -14,7 +13,6 @@ SETTINGS: dict[str, object] = {
     "prompt cache": "off",
     "probabilities": "of the raw logits, before the form closes any token",
 }
-FORM = os.environ.get("FORM", "short")
 TITLE = "title"
 PARTIES = {
     "supplier_name": "supplierName",
@@ -73,20 +71,15 @@ SCHEMA = closed(
         LINES: {"type": "array", "items": closed(dict.fromkeys(CELLS, PRINTED))},
     }
 )
-EMPTY_PLACES = {
-    "short": """Where the page prints nothing for a place in the form, answer null: \
-never 0, and never a value copied from another place.""",
-    "guess": """Where the page prints nothing for a place in the form, answer null. An \
-empty place is right; a guess, a 0 or a value copied from another place is wrong.""",
-}[FORM]
-PROMPT = f"""This picture is one page of a business document. Copy what is printed on \
+PROMPT = """This picture is one page of a business document. Copy what is printed on \
 it into the form. Answer with the JSON alone.
 
 Copy every value exactly as it is printed: each letter with its accents, each digit, \
 each separator, each currency sign. Do not translate, convert, round or add up. Give \
 the value without the label printed beside it.
 
-{EMPTY_PLACES}
+Where the page prints nothing for a place in the form, answer null. An empty place is \
+right; a guess, a 0 or a value copied from another place is wrong.
 
 title: the title of the document.
 supplier_name, supplier_tax_id, supplier_address: the party that sells. Its tax_id is \

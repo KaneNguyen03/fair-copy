@@ -1,9 +1,52 @@
 import json
+from collections.abc import Callable
 
 import pytest
 from fair_copy_batch.generator.truth import FIELDS, ROW_CELLS
+from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.form import CELLS, HEADER, LINES, SCHEMA, TITLE
+from fair_copy_batch.vision.printed import alike, on_the_paper
+from fair_copy_batch.vision.read import (
+    CUT_OFF,
+    EMPTY,
+    LOOPS,
+    MOST_REPEATS,
+    NO_FORM,
+    Answer,
+    RefusedAnswerError,
+    StrayTokensError,
+    read_of,
+)
+from fair_copy_batch.vision.shards import document_of
 from fair_copy_batch.vision.tokens import lengths_and_logprobs
+
+NOTHING: dict[str, object] = dict.fromkeys((TITLE, *HEADER))
+LINE: dict[str, object] = {
+    **dict.fromkeys(CELLS),
+    "description": "Weed control",
+    "quantity": "2",
+    "amount": "£17.00",
+}
+
+
+def answer(*, finish: str = "stop", **given: object) -> Answer:
+    form = {**NOTHING, LINES: [], **given}
+    return said(json.dumps(form, ensure_ascii=False, indent=1), finish)
+
+
+def said(content: str, finish: str = "stop") -> Answer:
+    size = len(content.encode())
+    return {
+        "picture": "0" * 64,
+        "content": content,
+        "finish": finish,
+        "tokens": [figure for at in range(size) for figure in (1, -at / 1000)],
+        "seconds": 1.5,
+    }
+
+
+def given_by(*answers: Answer) -> dict[str, str]:
+    return {name: text for name, (text, _) in read_of([*answers]).mapped.fields.items()}
 
 
 def test_the_form_asks_for_every_field_once_and_for_the_lines_as_a_list() -> None:
@@ -34,3 +77,145 @@ def test_the_fence_round_an_answer_is_cut_from_its_tokens() -> None:
 def test_tokens_that_spell_another_answer_are_refused() -> None:
     with pytest.raises(RuntimeError, match="do not spell its answer"):
         lengths_and_logprobs(json.dumps({"a": 1}), entries('{"a"', ": 2}"))
+
+
+def test_an_answer_becomes_fields_lines_and_the_paper_s_language() -> None:
+    reading = read_of([answer(title="INVOICE", total="£17.00", lines=[LINE])])
+    assert (reading.mapped.kind, reading.mapped.locale) == ("invoice", "en-GB")
+    assert reading.mapped.fields["total"] == ("£17.00", [])
+    assert reading.mapped.rows == [
+        {
+            "description": ("Weed control", []),
+            "quantity": ("2", []),
+            "amount": ("£17.00", []),
+        }
+    ]
+
+
+def test_null_written_as_a_text_is_nothing() -> None:
+    assert given_by(answer(total="1.00", series="null", number=" ")) == {
+        "total": "1.00"
+    }
+
+
+def test_names_come_from_the_first_page_and_sums_from_the_last() -> None:
+    first = answer(number="INV-1", total="1000.00", lines=[LINE])
+    last = answer(number="7", total="£34.00", lines=[LINE])
+    assert given_by(first, last) == {"number": "INV-1", "total": "£34.00"}
+    assert len(read_of([first, last]).mapped.rows) == 2
+    assert given_by(first, answer(number="7")) == {
+        "number": "INV-1",
+        "total": "1000.00",
+    }
+
+
+def test_a_value_carries_the_probability_of_its_own_tokens() -> None:
+    told = answer(total="£17.00", lines=[LINE])
+    content = str(told["content"]).encode()
+    start = content.index('"£17.00"'.encode())
+    last = (start + len('"£17.00"'.encode()) - 1) / 1000
+    lowest, mean, tokens = read_of([told]).features["total"]
+    assert lowest == pytest.approx(2.71828**-last, abs=1e-4)
+    assert mean > lowest
+    assert tokens == len('"£17.00"'.encode())
+    assert set(read_of([told]).features) == {
+        *HEADER.values(),
+        *(f"lineItems.0.{cell}" for cell in CELLS.values()),
+    }
+
+
+def test_the_tokens_of_another_answer_are_refused() -> None:
+    told = answer(total="1.00")
+    with pytest.raises(StrayTokensError):
+        read_of([{**told, "tokens": answer(total="10.00")["tokens"]}])
+
+
+@pytest.mark.parametrize(
+    ("told", "why"),
+    [
+        (answer(total="1.00", finish="length"), CUT_OFF),
+        (said('{"title": "INVO'), NO_FORM),
+        (said("I cannot read this."), NO_FORM),
+        (said('{"total": 12}'), NO_FORM),
+        (said('{"lines": [{"description": "Tea"}], "total": "1"} x'), NO_FORM),
+        (answer(title="INVOICE", number="null"), EMPTY),
+        (answer(lines=[LINE] * (MOST_REPEATS + 1)), LOOPS),
+    ],
+)
+def test_an_answer_that_cannot_be_used_is_a_miss_by_name(
+    told: Answer, why: str
+) -> None:
+    with pytest.raises(RefusedAnswerError, match=why):
+        read_of([told])
+    paper: dict[str, object] = {
+        "id": "x",
+        "source": "generated",
+        "pictures": [],
+        "answers": [answer(total="£1.00"), told],
+    }
+    document = document_of(paper)
+    assert document["refused"] == why
+    assert "draft" not in document
+
+
+def test_as_many_like_lines_as_a_paper_may_hold_are_kept() -> None:
+    assert len(read_of([answer(lines=[LINE] * MOST_REPEATS)]).mapped.rows) == (
+        MOST_REPEATS
+    )
+
+
+@pytest.mark.parametrize(
+    ("value", "stands"),
+    [
+        ("£100.00", True),
+        ("100.00", True),
+        ("INV-7/26", True),
+        ("Harbour Row Bristol", True),
+        ("Bristol, Harbour Row", True),
+        ("20%", True),
+        ("0.00", False),
+        ("100", False),
+        ("INV-7", True),
+        ("INV-72", False),
+        ("Harbor Row", False),
+    ],
+)
+def test_a_value_is_on_the_paper_when_each_of_its_words_is_printed(
+    value: str, stands: bool
+) -> None:
+    printed = alike("Harbour Row,\nBristol No.INV-7/26 VAT (20%) Total: £100.00")
+    assert on_the_paper(value, printed) == stands
+
+
+def shifted(names: list[str]) -> list[str]:
+    return names[1:] + names[:1]
+
+
+@pytest.mark.parametrize(("order", "own"), [(list, True), (shifted, False)])
+def test_an_answer_shifted_by_one_paper_fits_the_other(
+    order: Callable[[list[str]], list[str]], own: bool
+) -> None:
+    names = ["one", "two", "three"]
+    places: dict[str, dict[str, dict[str, object]]] = {
+        name: {
+            "total": {"text": f"{index}.50"},
+            "number": {"text": f"N-{index}"},
+            "currency": {"text": "GBP"},
+        }
+        for index, name in enumerate(names)
+    }
+    papers = [
+        document_of(
+            {
+                "id": name,
+                "source": "generated",
+                "pictures": [],
+                "answers": [
+                    answer(total=f"{index}.50", number=f"N-{index}", currency="GBP")
+                ],
+            }
+        )
+        for index, name in zip((0, 1, 2), order(names), strict=True)
+    ]
+    expected = [2, 2, 0] if own else [0, 2, 2]
+    assert list(fits_of(places, papers).values()) == [expected] * 3
