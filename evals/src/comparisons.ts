@@ -4,6 +4,7 @@ import {
   type Comparison,
   compareRuns,
   comparisonTable,
+  gated,
   type Line,
   type Refusal,
   type Run,
@@ -41,6 +42,7 @@ export type Scenario = {
   basis?: { a?: Partial<Basis>; b?: Partial<Basis> };
   expect?: Expected[];
   failing?: string[];
+  gate?: string[];
   refused?: string;
   neverSays?: string;
 };
@@ -194,16 +196,15 @@ export const scenarioFailures = (
       );
     }
   }
-  if (scenario.failing !== undefined) {
-    const failing = found.failing
-      .filter((line) => line.slice === "all")
-      .map((line) => line.figure)
-      .sort();
-    const wanted = [...scenario.failing].sort();
-    if (JSON.stringify(failing) !== JSON.stringify(wanted)) {
-      failures.push(
-        `failing ${JSON.stringify(failing)} for ${JSON.stringify(wanted)}`,
-      );
+  const lists = [
+    ["failing", found.failing.filter((line) => line.slice === "all")],
+    ["gate", found.gate.filter((line) => line.slice === gated.slice)],
+  ] as const;
+  for (const [name, lines] of lists) {
+    const wanted = scenario[name];
+    const given = JSON.stringify(lines.map((line) => line.figure).sort());
+    if (wanted !== undefined && given !== JSON.stringify([...wanted].sort())) {
+      failures.push(`${name} ${given} for ${JSON.stringify(wanted)}`);
     }
   }
   if (

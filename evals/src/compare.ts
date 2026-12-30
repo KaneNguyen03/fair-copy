@@ -35,6 +35,8 @@ export const compareBendNames = [
   "document silent error left out",
   "other papers compared",
   "buyer resampled by document",
+  "gate on every figure",
+  "confidences dropped without a word",
 ] as const;
 
 export type CompareBendName = (typeof compareBendNames)[number];
@@ -82,7 +84,14 @@ export type Comparison = {
   leftOut: string[];
   lines: Line[];
   failing: Line[];
+  gate: Line[];
 };
+
+export const gated = {
+  slice: "source generated",
+  figures: ["values", "fields.total", "cells", "coverage", "silentWithMadeUp"],
+};
+const lostConfidence = "b gives no confidence";
 
 export type Refusal = { refused: string[] };
 
@@ -344,6 +353,9 @@ export const worseBeyondHalfWidth = (
   return worse > half;
 };
 
+const everyDrawAlike = ({ difference, lower, upper }: Line): boolean =>
+  difference !== 0 && lower === upper;
+
 const confident = (cards: readonly Scorecard[]): boolean =>
   cards.some((card) =>
     card.scored.values.some((value) => value.confidence !== null),
@@ -537,7 +549,6 @@ export const compareRuns = (
       inCommon(card) && !dropped.has(card.id);
     const cardsA = one.cards.filter(kept);
     const cardsB = two.cards.filter(kept);
-    const unsure = withoutConfidence(cardsA, cardsB);
     const byId = new Map(cardsB.map((card) => [card.id, card]));
     for (const [slice, members] of slices(cardsA)) {
       const pairedA = members.filter((card) => byId.has(card.id));
@@ -545,6 +556,7 @@ export const compareRuns = (
         const found = byId.get(card.id);
         return found === undefined ? [] : [found];
       });
+      const unsure = withoutConfidence(pairedA, pairedB);
       for (const definition of definitions) {
         if (
           bends.has("document silent error left out") &&
@@ -558,7 +570,7 @@ export const compareRuns = (
       }
     }
   }
-  const gate = bends.has("drop hidden by a field that rose")
+  const looked = bends.has("drop hidden by a field that rose")
     ? lines.filter((line) => line.figure === "values")
     : lines;
   return {
@@ -567,7 +579,16 @@ export const compareRuns = (
     basis: a.basis,
     leftOut,
     lines,
-    failing: gate.filter((line) => line.worse),
+    failing: looked.filter((line) => line.worse),
+    gate: lines.filter(
+      (line) =>
+        (bends.has("gate on every figure") ||
+          (line.slice === gated.slice &&
+            gated.figures.includes(line.figure))) &&
+        (line.worse ||
+          (line.reason === lostConfidence &&
+            !bends.has("confidences dropped without a word"))),
+    ),
   };
 };
 
@@ -580,7 +601,7 @@ export const comparisonTable = (comparison: Comparison): string => {
   const lines = [
     `# ${comparison.b} against ${comparison.a}`,
     "",
-    `Threshold ${comparison.basis.threshold}. For each figure both readers print, the difference b − a in points with its 95% paired interval: the same documents, or for a party field the same parties, drawn for both readers 1,000 times from the seed of evals/src/intervals.ts. "No difference shown" where the interval holds nought; a figure too small to print for either reader is not compared, nor, where a reader gives no confidence, are the coverage, the error at the threshold and the two silent errors, which stand on confidences. A figure is worse beyond its half-width when it drops, or for an error rises, by more than half its interval's width: the plan's threshold 4, which makes the command exit 1. By source and by level of damage here; every slice in the JSON written with --out.`,
+    `Threshold ${comparison.basis.threshold}. For each figure both readers print, the difference b − a in points with its 95% paired interval: the same documents, or for a party field the same parties, drawn for both readers 1,000 times from the seed of evals/src/intervals.ts. "No difference shown" where the interval holds nought; a figure too small to print for either reader is not compared, nor, where a reader gives no confidence, are the coverage, the error at the threshold and the two silent errors, which stand on confidences. A figure is worse beyond its half-width when it drops, or for an error rises, by more than half its interval's width: the plan's threshold 4. It makes the command exit 1 on five figures named beforehand, on our own papers: all values, the total, the cells of the lines, and the coverage together with the silent error. By source and by level of damage here; every slice in the JSON written with --out.`,
   ];
   if (comparison.leftOut.length > 0) {
     lines.push("", `Left out: ${comparison.leftOut.join("; ")}.`);
@@ -615,7 +636,7 @@ export const comparisonTable = (comparison: Comparison): string => {
             line.lower === null ||
             line.upper === null
               ? `| ${line.figure} | | | | not compared: ${line.reason ?? ""} |`
-              : `| ${line.figure} | ${percent(line.a)} | ${percent(line.b)} | ${points(line.difference)} (${points(line.lower)} to ${points(line.upper)}) | ${line.verdict}${line.worse ? `, ${line.direction === "higher" ? "drops" : "rises"} beyond its half-width` : ""} |`,
+              : `| ${line.figure} | ${percent(line.a)} | ${percent(line.b)} | ${points(line.difference)} (${everyDrawAlike(line) ? "every draw alike, no interval" : `${points(line.lower)} to ${points(line.upper)}`}) | ${line.verdict}${line.worse ? `, ${line.direction === "higher" ? "drops" : "rises"} beyond its half-width` : ""} |`,
           ),
       );
     }
@@ -625,6 +646,10 @@ export const comparisonTable = (comparison: Comparison): string => {
     comparison.failing.length === 0
       ? "No figure is worse beyond its half-width."
       : `${comparison.failing.length} figures are worse beyond their half-width: ${comparison.failing.map((line) => `${line.split}, ${line.slice}, ${line.figure}`).join("; ")}.`,
+    "",
+    comparison.gate.length === 0
+      ? "Threshold 4 holds: none of the five figures it looks at is among them."
+      : `Threshold 4 fails: ${comparison.gate.map((line) => `${line.split}, ${line.figure}${line.worse ? "" : ` (${line.reason ?? ""})`}`).join("; ")}.`,
   );
   return `${lines.join("\n")}\n`;
 };

@@ -1,0 +1,13 @@
+{
+  "chosen": "M1, agreement",
+  "threshold": 0.98,
+  "table": {},
+  "calibrator": {
+    "trust": "agreement",
+    "passing": 0.9983667409057164,
+    "others": 0.2742561448900388,
+    "weights": {
+      "base": 0
+    }
+  }
+}

@@ -69,29 +69,36 @@ const given = (field: AnyField): boolean =>
 
 const quotes = /[\u2018\u2019\u201a\u201b\u2032]/gu;
 const dashes = /[\u2010-\u2015\u2212]/gu;
-const breaks = /[\s,]+/gu;
+const spaces = /\s+/gu;
+const spacesAndCommas = /[\s,]+/gu;
 
-const plain = (kind: ValueKind, value: unknown): unknown =>
+const plain = (name: string, kind: ValueKind, value: unknown): unknown =>
   kind === "text" && typeof value === "string"
     ? value
         .replace(quotes, "'")
         .replace(dashes, "-")
-        .replace(breaks, " ")
+        .replace(name.endsWith("Address") ? spacesAndCommas : spaces, " ")
         .trim()
     : value;
 
-const alike = (kind: ValueKind, one: AnyField, other: AnyField): boolean =>
+const alike = (
+  name: string,
+  kind: ValueKind,
+  one: AnyField,
+  other: AnyField,
+): boolean =>
   given(one) &&
   given(other) &&
-  sameValue(plain(kind, one.value), plain(kind, other.value));
+  sameValue(plain(name, kind, one.value), plain(name, kind, other.value));
 
 const situationOf = (
+  name: string,
   kind: ValueKind,
   a: AnyField,
   b: AnyField,
 ): Situation | null => {
   if (given(a) && given(b)) {
-    return alike(kind, a, b) ? "same" : "differ";
+    return alike(name, kind, a, b) ? "same" : "differ";
   }
   return given(a) ? "only A" : given(b) ? "only B" : null;
 };
@@ -140,7 +147,7 @@ const mergeOne = (
   table: Table,
 ): { field: AnyField; place: Place | null } => {
   const [one, other] = [a?.field ?? missing, b?.field ?? missing];
-  const situation = situationOf(kind, one, other);
+  const situation = situationOf(path, kind, one, other);
   if (situation === null) {
     return { field: nothingGiven(one, other), place: null };
   }
@@ -181,7 +188,7 @@ export const pairedLines = (a: readonly Row[], b: readonly Row[]): Pair[] => {
     b.map(
       (other) =>
         cellNames.filter((cell) =>
-          alike(rowKinds[cell], row[cell], other[cell]),
+          alike(cell, rowKinds[cell], row[cell], other[cell]),
         ).length,
     ),
   );

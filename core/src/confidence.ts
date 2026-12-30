@@ -1,4 +1,5 @@
-import type { Merged, Place } from "./merge.ts";
+import calibrator from "./calibrator.json" with { type: "json" };
+import type { Merged, Place, Table } from "./merge.ts";
 import type { Flag } from "./rules.ts";
 
 export type Figures = Readonly<Record<string, readonly number[]>>;
@@ -31,6 +32,14 @@ export type Calibrator = {
   others: number;
   weights: { base: number } & Partial<Record<Sign, number>>;
 };
+
+export type Frozen = {
+  chosen: string;
+  threshold: number;
+  table: Table;
+  calibrator: Calibrator;
+};
+export const frozen = calibrator as Frozen;
 
 export type Evidence = Place & {
   signs: Partial<Record<Sign, number>>;

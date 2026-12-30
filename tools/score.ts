@@ -3,6 +3,7 @@ import {
   type Draft,
   fillTruth,
   type Flag,
+  frozen,
   placeOf,
   validate,
 } from "@fair-copy/core";
@@ -47,7 +48,7 @@ const { readdirSync, readFileSync, writeFileSync, mkdirSync }: Files =
   await import(filesWithoutNodeTypes);
 const { createHash }: Hashes = await import(hashesWithoutNodeTypes);
 
-export const threshold = 0.5;
+export const threshold = frozen.threshold;
 export const keyNames = [
   "generated-test",
   "cord-test",
@@ -105,7 +106,7 @@ const oneBlockALine = (results: Results): string => {
   ].join("\n");
 };
 
-const oneDocumentALine = (prediction: Prediction): string => {
+export const oneDocumentALine = (prediction: Prediction): string => {
   const { documents, ...head } = prediction;
   const lines = Object.entries(head).map(
     ([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
@@ -183,7 +184,7 @@ const spike = (): Record<string, unknown> => {
   };
 };
 
-const sha256 = (text: string): string =>
+export const sha256 = (text: string): string =>
   createHash("sha256").update(text).digest("hex");
 
 export const basisOf = (

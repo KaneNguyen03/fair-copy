@@ -1,7 +1,7 @@
 {
  "reader": "extractor B, test",
- "threshold": 0.5,
- "basis": {"keys":{"test/cord":"0408c57dcdc7fb1028da0d4871b8faf9a23e4059eda80d10be346e708d4fa34a","test/fatura":"582798db5ad03aabd81133d9c477eeb4a01d433a54c762b258b034fb540f3a36","test/generated":"9722f20c8bc2ebfa5dc086354f55ac00b709ed35b482d62f886a0ed132d09f41"},"readability":"fe2b2fa67f08388e0d412565b3f09263fe9ceffa4148cc8010f57079617bab41","threshold":0.5},
+ "threshold": 0.98,
+ "basis": {"keys":{"test/cord":"0408c57dcdc7fb1028da0d4871b8faf9a23e4059eda80d10be346e708d4fa34a","test/fatura":"582798db5ad03aabd81133d9c477eeb4a01d433a54c762b258b034fb540f3a36","test/generated":"9722f20c8bc2ebfa5dc086354f55ac00b709ed35b482d62f886a0ed132d09f41"},"readability":"fe2b2fa67f08388e0d412565b3f09263fe9ceffa4148cc8010f57079617bab41","threshold":0.98},
  "origin": {"prediction":"evals/predictions/extractor-b-test.json","sha256":"dc5d9c27d2fe71e653327c5d2eb467f4e20ae8168b1b99f394944d1b84b969a0"},
  "splits": {
   "test": {

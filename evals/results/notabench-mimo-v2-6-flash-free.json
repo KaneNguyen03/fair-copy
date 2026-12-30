@@ -1,7 +1,7 @@
 {
  "reader": "NotaBench mimo-v2.6-flash:free",
- "threshold": 0.5,
- "basis": {"keys":{"calibration/cord":"f224038f17b76727d777252754b118e6a7cb90e9a9b5c59df556a4c4d42a1ef0"},"readability":"fe2b2fa67f08388e0d412565b3f09263fe9ceffa4148cc8010f57079617bab41","threshold":0.5},
+ "threshold": 0.98,
+ "basis": {"keys":{"calibration/cord":"f224038f17b76727d777252754b118e6a7cb90e9a9b5c59df556a4c4d42a1ef0"},"readability":"fe2b2fa67f08388e0d412565b3f09263fe9ceffa4148cc8010f57079617bab41","threshold":0.98},
  "origin": {"prediction":"evals/predictions/notabench-mimo-v2.6-flash-free.json","sha256":"a6fa375bd24ae52cc469b21ac40cbbbdd6314b386f0294f2faf08b2c4c5a898b"},
  "splits": {
   "calibration": {

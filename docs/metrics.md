@@ -108,7 +108,7 @@ A **value** is a scored header field or a scored cell of a paired or unpaired tr
 
 - **Bins.** Ten bins of equal width, [0, 0.1), [0.1, 0.2), … [0.9, 1.0], the last closed so that a confidence of 1 has a bin. An empty bin has no point in the diagram and no term in the sum; it is not a bin with nought in it.
 - **Which values enter calibration.** Right and wrong values whose prediction carries a confidence. A missing value has nothing to be confident about; a prediction without a confidence is counted apart.
-- **The threshold** is entry 15's to choose and freeze. This entry chooses none: the scorer takes it as input, the made readers and the fixtures use 0.5, and a figure at a threshold always prints the threshold beside it.
+- **The threshold** is 0.98, frozen in entry 15 and read from `core/src/calibrator.json`: the aim of 2% written as a confidence, and not searched ([merge.md](merge.md)). The scorer takes it as input; every committed prediction and the made readers are scored at it, the fixtures at 0.5, and a figure at a threshold always prints the threshold beside it.
 - **A mark of a rule stops a paper and not a value.** Until entry 15 a mark stopped both: a value a rule of `core` marked was never accepted, whatever its confidence. But a mark says two different things. Where a rule's parts were misread, it is evidence against a value, and the confidence is to weigh it. Where the paper's own sums contradict each other, every part may be read right, and what needs a person is the paper. So a mark now enters a value's acceptance through its confidence alone, and still keeps the whole paper from passing. No committed prediction gave a confidence when this changed, on 30 December 2026, so no published figure moved; one of the thirty expectations did (f12: a reader 0.9 sure of a wrong value that a rule marks now passes it, one silent error for none), and the old one stands in its text.
 - **Changed in entry 15, before any figure of the merge was seen:** the four lines on faults, on what is left out without a word and on what the key cannot judge. The published silent error counted misread values only, and a reader that makes values up would have looked sound in the one figure that matters.
 - **Straight-through rate and reconciliation.** The plan's straight-through rate adds the right reconciliation decision to an accepted, wholly right document; that part is entry 16's, which scores the decision, and the scorer takes it from there.
@@ -175,7 +175,7 @@ Entries 13 and 14 write it, entry 12 compares two of them, and this scorer reads
 
 ## The command
 
-`npm run score -- <prediction file> [--threshold 0.5] [--out evals/results/<name>.json]` reads the prediction, the keys and `docs/golden/readability.json`, and writes the results file and a table for people (`evals/results/<name>.md`). The results file holds every count and every interval, by field, source, language and damage, and nothing of a document's text. CI scores every committed prediction again and fails on any byte that differs from the committed results. The three made readers, which CI makes from the keys on every run, commit only their table and the SHA-256 of their results file (`evals/results/made-*.md` and `.sha256`); `scoreRun` over `madeReaders` gives the file itself.
+`npm run score -- <prediction file>` reads the prediction, the keys and `docs/golden/readability.json`, and writes the results file and a table for people (`evals/results/<name>.md`). The results file holds every count and every interval, by field, source, language and damage, and nothing of a document's text. CI scores every committed prediction again and fails on any byte that differs from the committed results. The three made readers, which CI makes from the keys on every run, commit only their table and the SHA-256 of their results file (`evals/results/made-*.md` and `.sha256`); `scoreRun` over `madeReaders` gives the file itself.
 
 ## The thirty expectations, the reviews' twenty-one, entry 15's eleven, and twenty-eight broken scorers
 
@@ -222,7 +222,7 @@ Each broken scorer is the true one with one thing bent (`evals/src/bends.ts`); e
 
 ## What the made readers show
 
-Three readers made from the answer keys and scored over the whole golden set without the sealed thirty (`evals/results/made-*.md` and `.sha256`, threshold 0.5): a perfect one, with confidence 1; one that says nothing; and one that says everything with confidence 1, invents a value wherever the paper has none, and misreads every tenth value (one minor unit, a day, a letter).
+Three readers made from the answer keys and scored over the whole golden set without the sealed thirty (`evals/results/made-*.md` and `.sha256`): a perfect one, with confidence 1; one that says nothing; and one that says everything with confidence 1, invents a value wherever the paper has none, and misreads every tenth value (one minor unit, a day, a letter).
 
 | Reader                                 | Split       | Values | Right                           | Invented     | Whole documents right          | Accepted   | Accepted, not wholly right     | Coverage                        | Silent error, values      | Rows, precision / recall | ECE    | Doubtful left out |
 | -------------------------------------- | ----------- | ------ | ------------------------------- | ------------ | ------------------------------ | ---------- | ------------------------------ | ------------------------------- | ------------------------- | ------------------------ | ------ | ----------------- |
@@ -299,5 +299,5 @@ The calibration split, twice the size, prints all but the bank account, the serv
 - The thirty expectations and the scorer come from one hand; the twenty broken scorers, the spike, NotaBench and the made readers check them from other sides, but no other person worked the expectations out. The review's reader worked the thirty out again, agreed on every count, and found what `review.json` now holds.
 - A party field's interval on eleven parties or fewer is approximate: 87 in 100 at a misread chance of 0.3, 89 at 0.2, in the simulation on the test keys' suppliers above.
 - Two CORD readers' published predictions were scored, on 100 receipts, and one dataset's labels compared; no published predictions on FATURA or on Vietnamese papers were found.
-- The threshold of 0.5 in the fixtures and the made readers is no choice; entry 15 chooses one.
+- The threshold of 0.5 in the fixtures is no choice; entry 15 froze 0.98 for everything that is read.
 - A confidence given as a word, as NotaBench's, has no calibration here.

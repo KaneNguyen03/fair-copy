@@ -162,7 +162,7 @@ if (running.argv[1]?.endsWith("tools/compare.ts")) {
       if (flag === "--out" && out !== undefined) {
         writeFileSync(out, `${JSON.stringify(found, null, 1)}\n`);
       }
-      running.exitCode = found.failing.length > 0 ? 1 : 0;
+      running.exitCode = found.gate.length > 0 ? 1 : 0;
     }
   }
 }

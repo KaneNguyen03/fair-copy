@@ -10,24 +10,24 @@
      "papers": 200,
      "printed": 7583,
      "right": 6723,
-     "faults": 11,
+     "faults": 10,
      "acceptedRight": 0.88659,
-     "faultAmongAccepted": 0.00163,
-     "upper": 0.0028,
+     "faultAmongAccepted": 0.00149,
+     "upper": 0.00248,
      "upperByGroup": 0.02151,
-     "silent": 0.00145
+     "silent": 0.00132
     },
     "sources": {
      "generated": {
       "papers": 150,
       "printed": 7224,
       "right": 6418,
-      "faults": 5,
+      "faults": 4,
       "acceptedRight": 0.88843,
-      "faultAmongAccepted": 0.00078,
-      "upper": 0.00177,
+      "faultAmongAccepted": 0.00062,
+      "upper": 0.00134,
       "upperByGroup": 0.00294,
-      "silent": 0.00069
+      "silent": 0.00055
      },
      "fatura": {
       "papers": 50,
@@ -51,24 +51,24 @@
      "papers": 200,
      "printed": 7583,
      "right": 6583,
-     "faults": 9,
+     "faults": 8,
      "acceptedRight": 0.86813,
-     "faultAmongAccepted": 0.00137,
-     "upper": 0.00259,
+     "faultAmongAccepted": 0.00121,
+     "upper": 0.00227,
      "upperByGroup": 0.01884,
-     "silent": 0.00119
+     "silent": 0.00105
     },
     "sources": {
      "generated": {
       "papers": 150,
       "printed": 7224,
       "right": 6304,
-      "faults": 3,
+      "faults": 2,
       "acceptedRight": 0.87265,
-      "faultAmongAccepted": 0.00048,
-      "upper": 0.00122,
+      "faultAmongAccepted": 0.00032,
+      "upper": 0.0008,
       "upperByGroup": 0.00102,
-      "silent": 0.00042
+      "silent": 0.00028
      },
      "fatura": {
       "papers": 50,
@@ -137,24 +137,24 @@
      "papers": 200,
      "printed": 7583,
      "right": 6723,
-     "faults": 11,
+     "faults": 10,
      "acceptedRight": 0.88659,
-     "faultAmongAccepted": 0.00163,
-     "upper": 0.00291,
+     "faultAmongAccepted": 0.00149,
+     "upper": 0.00256,
      "upperByGroup": 0.01638,
-     "silent": 0.00145
+     "silent": 0.00132
     },
     "sources": {
      "generated": {
       "papers": 150,
       "printed": 7224,
       "right": 6418,
-      "faults": 5,
+      "faults": 4,
       "acceptedRight": 0.88843,
-      "faultAmongAccepted": 0.00078,
-      "upper": 0.00167,
+      "faultAmongAccepted": 0.00062,
+      "upper": 0.0013,
       "upperByGroup": 0.00294,
-      "silent": 0.00069
+      "silent": 0.00055
      },
      "fatura": {
       "papers": 50,
@@ -182,24 +182,24 @@
      "papers": 200,
      "printed": 7583,
      "right": 6693,
-     "faults": 11,
+     "faults": 10,
      "acceptedRight": 0.88263,
-     "faultAmongAccepted": 0.00164,
-     "upper": 0.00287,
+     "faultAmongAccepted": 0.00149,
+     "upper": 0.00261,
      "upperByGroup": 0.01846,
-     "silent": 0.00145
+     "silent": 0.00132
     },
     "sources": {
      "generated": {
       "papers": 150,
       "printed": 7224,
       "right": 6388,
-      "faults": 5,
+      "faults": 4,
       "acceptedRight": 0.88427,
-      "faultAmongAccepted": 0.00078,
-      "upper": 0.00169,
+      "faultAmongAccepted": 0.00063,
+      "upper": 0.00135,
       "upperByGroup": 0.003,
-      "silent": 0.00069
+      "silent": 0.00055
      },
      "fatura": {
       "papers": 50,
@@ -227,24 +227,24 @@
      "papers": 200,
      "printed": 7583,
      "right": 6345,
-     "faults": 21,
+     "faults": 20,
      "acceptedRight": 0.83674,
-     "faultAmongAccepted": 0.0033,
-     "upper": 0.00547,
+     "faultAmongAccepted": 0.00314,
+     "upper": 0.00527,
      "upperByGroup": 0.0233,
-     "silent": 0.00277
+     "silent": 0.00264
     },
     "sources": {
      "generated": {
       "papers": 150,
       "printed": 7224,
       "right": 6040,
-      "faults": 15,
+      "faults": 14,
       "acceptedRight": 0.8361,
-      "faultAmongAccepted": 0.00248,
-      "upper": 0.00447,
+      "faultAmongAccepted": 0.00231,
+      "upper": 0.0042,
       "upperByGroup": 0.01301,
-      "silent": 0.00208
+      "silent": 0.00194
      },
      "fatura": {
       "papers": 50,
@@ -384,9 +384,9 @@
   },
   {
    "cell": "text, differ",
-   "cases": 450,
+   "cases": 451,
    "rightA": 60,
-   "rightB": 232,
+   "rightB": 233,
    "taken": "B",
    "folds": 11
   },
@@ -500,7 +500,7 @@
   },
   {
    "verdicts": "between papers",
-   "ahead": 0.511,
+   "ahead": 0.51,
    "accepted": 0,
    "faultAmongAccepted": null,
    "faultAmongAll": 0.13664,
@@ -509,23 +509,23 @@
   }
  ],
  "weights": {
-  "base": 0.3887849364316633,
-  "the readers differ": -0.8939097212369802,
-  "only A gives it": -0.5459111821238334,
-  "only B gives it": -5.132030609225398,
-  "A's lowest score": 1.6009758542911503,
-  "B's lowest probability inside the value": 0.7423126770670688,
-  "B's probability of opening a value": 1.634275823085645,
-  "the other reader's own figure, where they differ": 0.15033148405231303,
-  "a mark with a part in dispute": -0.19095093015551007,
-  "a sum": -1.8846909084472592,
-  "a text": -2.701570857827521,
-  "a code": -0.30471509093819554,
-  "a date": -0.21822003265351722,
-  "a rate": -1.7384694583931568,
-  "a receipt": -2.0346658442328085,
-  "an order": -1.5829078870564803,
-  "a Vietnamese paper": -1.2706969709050497
+  "base": 0.39191628578308657,
+  "the readers differ": -0.9031648557760195,
+  "only A gives it": -0.551037231743418,
+  "only B gives it": -5.191668169255861,
+  "A's lowest score": 1.6008519386834312,
+  "B's lowest probability inside the value": 0.7634014845336548,
+  "B's probability of opening a value": 1.64327699047798,
+  "the other reader's own figure, where they differ": 0.1425426209422258,
+  "a mark with a part in dispute": -0.18772159037689828,
+  "a sum": -1.8880716003217413,
+  "a text": -2.6852475338847595,
+  "a code": -0.2940416934271231,
+  "a date": -0.2208071937677217,
+  "a rate": -1.7466383946822401,
+  "a receipt": -2.046638400450764,
+  "an order": -1.6000160505293952,
+  "a Vietnamese paper": -1.278316090225827
  },
  "withoutWeight": [
   "a mark whose parts both read alike"
@@ -587,11 +587,11 @@
    "tally": {
     "papers": 50,
     "printed": 359,
-    "right": 304,
+    "right": 305,
     "faults": 6,
-    "acceptedRight": 0.8468,
-    "faultAmongAccepted": 0.01935,
-    "upper": 0.03354,
+    "acceptedRight": 0.84958,
+    "faultAmongAccepted": 0.01929,
+    "upper": 0.03343,
     "upperByGroup": 0.05844,
     "silent": 0.01671
    }
@@ -779,12 +779,12 @@
    "tally": {
     "papers": 71,
     "printed": 529,
-    "right": 290,
+    "right": 292,
     "faults": 8,
-    "acceptedRight": 0.5482,
-    "faultAmongAccepted": 0.02685,
-    "upper": 0.05654,
-    "upperByGroup": 0.06028,
+    "acceptedRight": 0.55198,
+    "faultAmongAccepted": 0.02667,
+    "upper": 0.05611,
+    "upperByGroup": 0.05965,
     "silent": 0.01512
    }
   },
@@ -923,12 +923,12 @@
    "tally": {
     "papers": 71,
     "printed": 529,
-    "right": 275,
+    "right": 276,
     "faults": 3,
-    "acceptedRight": 0.51985,
-    "faultAmongAccepted": 0.01079,
-    "upper": 0.02448,
-    "upperByGroup": 0.02469,
+    "acceptedRight": 0.52174,
+    "faultAmongAccepted": 0.01075,
+    "upper": 0.02439,
+    "upperByGroup": 0.02465,
     "silent": 0.00567
    }
   }

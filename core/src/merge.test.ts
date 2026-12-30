@@ -117,19 +117,41 @@ const rowsOf = ({ document }: Merged): string[] =>
 
 describe("two readings merged", () => {
   const a = paper({
-    supplierName: text("Harbour Row, Bristol"),
+    supplierName: text("O’Neill  Row"),
     number: code("INV1"),
     total: pounds(1000),
     subtotal: pounds(900),
     tax: invalid("1O"),
   });
   const b = paper({
-    supplierName: text("Harbour Row Bristol"),
+    supplierName: text("O'Neill Row"),
     number: code("INV7"),
     total: pounds(1000),
     dueDate: { status: "read", text: "1 May", value: "2026-05-01", at: [] },
     tax: pounds(100),
     rounding: invalid("null."),
+  });
+
+  it("folds a comma between the parts of an address and nowhere else", () => {
+    const found = merged(
+      paper(
+        {
+          supplierAddress: text("4 Quay Street, Leith"),
+          supplierName: text("Harbour, Row"),
+        },
+        [line("Afternoon,tea", 1, 500)],
+      ),
+      paper(
+        {
+          supplierAddress: text("4 Quay Street Leith"),
+          supplierName: text("Harbour Row"),
+        },
+        [line("Afternoon tea", 1, 500)],
+      ),
+    );
+    expect(placeAt(found, "supplierAddress")?.situation).toBe("same");
+    expect(placeAt(found, "supplierName")?.situation).toBe("differ");
+    expect(placeAt(found, "lineItems.0.description")?.situation).toBe("differ");
   });
 
   it("say of each place who gives what", () => {

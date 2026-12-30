@@ -1,4 +1,12 @@
-import type { Document } from "@fair-copy/core";
+import {
+  confidencesOf,
+  type Document,
+  evidenceOf,
+  type Evidence,
+  frozen,
+  type Frozen,
+  merge,
+} from "@fair-copy/core";
 import {
   aim,
   calibrated,
@@ -30,9 +38,22 @@ import {
 } from "../evals/src/choice.ts";
 import { type AnyField, fieldNames, hasValue } from "../evals/src/fields.ts";
 import { fewest } from "../evals/src/logistic.ts";
-import { readingsOf } from "../evals/src/prediction.ts";
-import { fitting } from "../evals/src/score.ts";
-import { checkedPrediction, doubt, entries, flagsAgain } from "./score.ts";
+import type { Reading } from "../evals/src/document.ts";
+import {
+  hashInput,
+  type PredictedDocument,
+  type Prediction,
+  readingsOf,
+} from "../evals/src/prediction.ts";
+import {
+  checkedPrediction,
+  doubt,
+  entries,
+  flaggedAgain,
+  flagsAgain,
+  oneDocumentALine,
+  sha256,
+} from "./score.ts";
 import { inOrder } from "./signals.ts";
 
 type Files = {
@@ -69,6 +90,9 @@ const valuesIn = (document: Document | null): string[] => {
   ];
 };
 
+export const withoutAFigure = ({ document, figures }: Paper["a"]): string[] =>
+  valuesIn(document).filter((path) => figures[path] === undefined);
+
 const readerOf = (
   reader: "a" | "b",
   split: string,
@@ -81,22 +105,22 @@ const readerOf = (
   ) as Features;
   const figures = new Map(kept.documents.map((one) => [one.id, one.fields]));
   return (id) => {
-    const document = readings.get(id)?.document ?? null;
-    const own = figures.get(id) ?? {};
-    const without = valuesIn(document).filter(
-      (path) => own[path] === undefined,
-    );
+    const own = {
+      document: readings.get(id)?.document ?? null,
+      figures: figures.get(id) ?? {},
+    };
+    const without = withoutAFigure(own);
     if (without.length > 0) {
       throw new Error(
         `${id}: extractor ${reader} gives ${without.join(", ")} without a figure`,
       );
     }
-    return { document, figures: own };
+    return own;
   };
 };
 
 export const papersOf = (split: string): Paper[] => {
-  const members = fitting(entries()).filter((entry) => entry.split === split);
+  const members = entries().filter((entry) => entry.split === split);
   const [a, b] = [readerOf("a", split), readerOf("b", split)];
   const groups = groupsOf(members);
   const doubtful = doubt();
@@ -109,7 +133,7 @@ export const papersOf = (split: string): Paper[] => {
   }));
 };
 
-const isCord = ({ entry }: Paper): boolean => entry.source === "cord";
+export const isCord = ({ entry }: Paper): boolean => entry.source === "cord";
 const isOurs = ({ entry }: Paper): boolean => entry.source === "generated";
 const isFatura = ({ entry }: Paper): boolean => entry.source === "fatura";
 
@@ -156,7 +180,7 @@ const weighedInFolds = (
   );
 };
 
-const theFit: Candidate = { merge: "M1", trust: "fit" };
+export const theFit: Candidate = { merge: "M1", trust: "fit" };
 const firstMerge = candidates.filter((one) => one.merge === "M1");
 
 const shuffledLine = (
@@ -190,7 +214,7 @@ const shuffles: Shuffle[] = ["within a paper", "between papers"];
 
 export const choose = (): Report => {
   const split = "calibration";
-  const every = papersOf(split);
+  const every = papersOf(split).filter(({ entry }) => entry.fit);
   const papers = every.filter((paper) => !isCord(paper));
   const judge = judging(flagsAgain);
   const choice = chosenFrom(papers, judge);
@@ -308,13 +332,13 @@ export const choose = (): Report => {
   };
 };
 
-const percent = (value: number | null): string =>
+export const percent = (value: number | null): string =>
   value === null ? "none" : `${(value * 100).toFixed(2)}%`;
 
 const line = (cells: readonly (string | number | null)[]): string =>
   `| ${cells.map((cell) => String(cell ?? "none")).join(" | ")} |`;
 
-const rows = (
+export const rows = (
   head: readonly string[],
   body: readonly (readonly (string | number | null)[])[],
 ): string[] => [line(head), line(head.map(() => "---")), ...body.map(line)];
@@ -465,14 +489,211 @@ export const choiceTable = (report: Report): string => {
   ].join("\n")}\n`;
 };
 
+const calibratorPath = "core/src/calibrator.json";
+const recordPath = "evals/merge.frozen.json";
+const splits = ["calibration", "test"];
+const readers = ["extractor-a", "extractor-b"];
+const code = [
+  ...[
+    "assignment",
+    "check-digits",
+    "confidence",
+    "fill",
+    "format",
+    "merge",
+    "normalise",
+    "reference",
+    "rules",
+  ].map((name) => `core/src/${name}.ts`),
+  "core/src/reference.json",
+  ...[
+    "choice",
+    "document",
+    "fields",
+    "intervals",
+    "logistic",
+    "prediction",
+    "rows",
+    "score",
+    "summary",
+  ].map((name) => `evals/src/${name}.ts`),
+  ...["confidence", "merge", "score", "signals", "together"].map(
+    (name) => `tools/${name}.ts`,
+  ),
+];
+const inputs = [
+  "docs/golden/readability.json",
+  "evals/results/merge-choice.json",
+  ...splits.flatMap((split) => [
+    ...["generated", "cord", "fatura"].map(
+      (source) => `evals/keys/${source}-${split}.json`,
+    ),
+    ...readers.flatMap((reader) => [
+      `evals/predictions/${reader}-${split}.json`,
+      `evals/features/${reader}-${split}.json`,
+    ]),
+  ]),
+];
+
+type FrozenRecord = {
+  chosen: string;
+  threshold: number;
+  calibrator: string;
+  code: Record<string, string>;
+  inputs: Record<string, string>;
+};
+
+const hashes = (paths: readonly string[]): Record<string, string> =>
+  Object.fromEntries(
+    paths.map((path) => [path, sha256(readFileSync(path, "utf8"))]),
+  );
+
+export const asItStands = (): FrozenRecord => ({
+  chosen: frozen.chosen,
+  threshold: frozen.threshold,
+  calibrator: sha256(readFileSync(calibratorPath, "utf8")),
+  code: hashes(code),
+  inputs: hashes(inputs),
+});
+
+export const moved = (): string[] => {
+  const kept = JSON.parse(readFileSync(recordPath, "utf8")) as FrozenRecord;
+  const now = asItStands();
+  const changed = (what: "code" | "inputs"): string[] =>
+    [
+      ...new Set([...Object.keys(kept[what]), ...Object.keys(now[what])]),
+    ].filter((path) => kept[what][path] !== now[what][path]);
+  return [
+    ...(kept.chosen === now.chosen &&
+    kept.threshold === now.threshold &&
+    kept.calibrator === now.calibrator
+      ? []
+      : [calibratorPath]),
+    ...changed("code"),
+    ...changed("inputs"),
+  ];
+};
+
+export const calibration = (choice: Choice): Frozen => {
+  const chosen = candidates.find((one) => nameOf(one) === choice.chosen);
+  if (chosen === undefined) {
+    throw new Error("nothing is chosen");
+  }
+  const papers = papersOf("calibration").filter(
+    (paper) => paper.entry.fit && !isCord(paper),
+  );
+  const made = madeFrom(papers, chosen, judging(flagsAgain));
+  return { chosen: choice.chosen, threshold: sure, ...made };
+};
+
+export type Told = Reading & { evidence: Evidence[] };
+
+export const told = (paper: Paper, by: Frozen = frozen): Told => {
+  const merged = merge(paper.a.document, paper.b.document, by.table);
+  if (merged === null) {
+    return { document: null, confidence: {}, flagged: [], evidence: [] };
+  }
+  const evidence = evidenceOf(
+    merged,
+    flagsAgain(merged.document),
+    paper.a.figures,
+    paper.b.figures,
+  );
+  return {
+    document: merged.document,
+    confidence: confidencesOf(by.calibrator, evidence),
+    flagged: flaggedAgain(merged.document),
+    evidence,
+  };
+};
+
+export const mergedPrediction = (split: string, commit: string): Prediction => {
+  const [a, b] = ["a", "b"].map((reader) =>
+    checkedPrediction(`evals/predictions/extractor-${reader}-${split}.json`),
+  );
+  const seconds = new Map(b?.documents.map((one) => [one.id, one.seconds]));
+  const papers = new Map(papersOf(split).map((one) => [one.entry.id, one]));
+  const documents = (a?.documents ?? []).map((one): PredictedDocument => {
+    const paper = papers.get(one.id);
+    if (paper === undefined) {
+      throw new Error(`${one.id}: no key`);
+    }
+    const { document, confidence, flagged } = told(paper);
+    const head = {
+      id: one.id,
+      pages: one.pages,
+      seconds: one.seconds + (seconds.get(one.id) ?? 0),
+    };
+    return document === null
+      ? { ...head, refused: "neither reader has a reading" }
+      : {
+          ...head,
+          document,
+          confidence: { ...confidence },
+          flagged: [...flagged],
+        };
+  });
+  const prediction: Prediction = {
+    reader: {
+      name: `A and B merged, ${split}`,
+      model: "extractors A and B",
+      version: `${frozen.chosen}, ${sha256(readFileSync(calibratorPath, "utf8")).slice(0, 12)}`,
+      settings: {
+        "extractor A": a?.sha256 ?? "",
+        "extractor B": b?.sha256 ?? "",
+        kept: "every text of a CORD receipt withheld; no places kept",
+      },
+    },
+    run: {
+      commit,
+      workflow: "node tools/merge.ts predict; no model runs",
+      processor: "any",
+      loadSeconds: 0,
+    },
+    documents,
+    sha256: "",
+  };
+  return { ...prediction, sha256: sha256(hashInput(prediction)) };
+};
+
+const written = (value: unknown): string =>
+  `${JSON.stringify(value, null, 1)}\n`;
+
 const processWithoutNodeTypes = "node:process";
 const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
 
-if (argv[1]?.endsWith("tools/merge.ts") && argv[2] === "choose") {
-  const report = choose();
-  writeFileSync(
-    "evals/results/merge-choice.json",
-    `${JSON.stringify(report, null, 1)}\n`,
-  );
-  writeFileSync("evals/results/merge-choice.md", choiceTable(report));
+if (argv[1]?.endsWith("tools/merge.ts")) {
+  const [, , step, split, commit] = argv;
+  if (step === "choose") {
+    const report = choose();
+    writeFileSync("evals/results/merge-choice.json", written(report));
+    writeFileSync("evals/results/merge-choice.md", choiceTable(report));
+  } else if (step === "calibrate") {
+    const { choice } = JSON.parse(
+      readFileSync("evals/results/merge-choice.json", "utf8"),
+    ) as Report;
+    writeFileSync(
+      calibratorPath,
+      `${JSON.stringify(calibration(choice), null, 2)}\n`,
+    );
+  } else if (step === "freeze") {
+    writeFileSync(recordPath, `${JSON.stringify(asItStands(), null, 2)}\n`);
+  } else if (
+    step === "predict" &&
+    split !== undefined &&
+    commit !== undefined
+  ) {
+    const found = moved();
+    if (found.length > 0) {
+      throw new Error(`not the frozen one: ${found.join(", ")}`);
+    }
+    writeFileSync(
+      `evals/predictions/a-and-b-merged-${split}.json`,
+      oneDocumentALine(mergedPrediction(split, commit)),
+    );
+  } else {
+    throw new Error(
+      "node tools/merge.ts choose | calibrate | freeze | predict <split> <commit>",
+    );
+  }
 }
