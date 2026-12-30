@@ -4,6 +4,7 @@ from collections.abc import Iterator
 from fair_copy_batch.generator.truth import FIELDS, ROW_CELLS
 from fair_copy_batch.reader import losses
 from fair_copy_batch.reader.stored import RECOGNITION, WITHHELD
+from fair_copy_batch.vision.read import REFUSALS
 
 NAMES = {
     *("split", "source", "reader", "papers", "judged", "id", "pictures", "words"),
@@ -14,6 +15,8 @@ NAMES = {
     *("nearest", "refused", "schemaVersion", "kind", "locale", "country", "currency"),
     *("pageCount", "fields", "lineItems", "status", "text", "value", "issue"),
     *("reason", "at", "minor", "micro", "milli", "milliPercent", "placed"),
+    *("answers", "finish", "promptTokens", "cachedTokens", "answerTokens"),
+    *("promptSeconds", "fits"),
     *FIELDS,
     *ROW_CELLS,
 }
@@ -29,6 +32,7 @@ SAID = {
     losses.NO_RESULT,
     *("the reader gave no result", "no picture was laid out", "none"),
     "the reading breaks the schema",
+    *("stop", "length", *REFUSALS),
     *("exempt", "not-declared"),
     *("absent", "unreadable", "not-looked-for", "invalid", "ambiguous", "read"),
     *("receipt", "invoice", "order", "id-ID", "en-GB", "vi-VN", "ID", "GB", "VN"),
