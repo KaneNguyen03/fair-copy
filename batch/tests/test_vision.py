@@ -1,4 +1,5 @@
 import json
+import math
 from collections.abc import Callable
 
 import pytest
@@ -118,16 +119,22 @@ def test_names_come_from_the_first_page_and_sums_from_the_last() -> None:
 
 
 def test_a_value_carries_the_probability_of_its_own_tokens() -> None:
-    told = answer(total="£17.00", lines=[LINE])
+    told = answer(total="£17.00", number="", lines=[LINE])
     content = str(told["content"]).encode()
-    start = content.index('"£17.00"'.encode())
-    last = (start + len('"£17.00"'.encode()) - 1) / 1000
-    told["overruled"] = [start - 1, start, start + 3]
-    lowest, mean, tokens, overruled = read_of([told]).features["total"]
-    assert lowest == pytest.approx(2.71828**-last, abs=1e-4)
-    assert mean > lowest
-    assert (tokens, overruled) == (len('"£17.00"'.encode()), 2)
-    assert set(read_of([told]).features) == {
+    opens = content.index('"£17.00"'.encode())
+    ends = opens + len('"£17.00"'.encode())
+    told["overruled"] = [opens - 1, opens, ends - 1, ends]
+    features = read_of([told]).features
+    assert features["total"] == [
+        pytest.approx(math.exp(-(ends - 2) / 1000), abs=1e-5),
+        pytest.approx(math.exp(-(opens + ends - 1) / 2000), abs=1e-5),
+        pytest.approx(math.exp(-opens / 1000), abs=1e-5),
+        ends - opens - 2,
+        2,
+    ]
+    assert features["series"][3:] == [4, 0]
+    assert features["number"][3:] == [0, 0]
+    assert set(features) == {
         *HEADER.values(),
         *(f"lineItems.0.{cell}" for cell in CELLS.values()),
     }
@@ -187,12 +194,25 @@ def test_as_many_like_lines_as_a_paper_may_hold_are_kept() -> None:
         ("INV-7", True),
         ("INV-72", False),
         ("Harbor Row", False),
+        ("1999.18", True),
+        ("1.999,18", True),
+        ("1999.81", False),
+        ("199.18", False),
+        ("08/11/2026", True),
+        ("8/11/2026", False),
+        ("09/11/2026", False),
+        ("1.786.360", True),
+        ("786.360", False),
+        ("", True),
     ],
 )
 def test_a_value_is_on_the_paper_when_each_of_its_words_is_printed(
     value: str, stands: bool
 ) -> None:
-    printed = alike("Harbour Row,\nBristol No.INV-7/26 VAT (20%) Total: £100.00")
+    printed = alike(
+        "Harbour Row,\nBristol No.INV-7/26 VAT (20%) Total: £100.00 Due £1,999.18"
+        " Ngày 08 tháng 11 năm 2026 Cộng: 1.786.360"
+    )
     assert on_the_paper(value, printed) == stands
 
 

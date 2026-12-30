@@ -72,7 +72,8 @@ SCHEMA = closed(
     }
 )
 PROMPT = """This picture is one page of a business document. Copy what is printed on \
-it into the form. Answer with the JSON alone.
+it into the form. Answer with the JSON alone, every value between quotation marks, \
+figures too.
 
 Copy every value exactly as it is printed: each letter with its accents, each digit, \
 each separator, each currency sign. Do not translate, convert, round or add up. Give \

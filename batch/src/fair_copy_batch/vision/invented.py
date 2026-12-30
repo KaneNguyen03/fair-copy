@@ -3,7 +3,7 @@ import json
 
 from fair_copy_batch.mapper.command import words_of
 from fair_copy_batch.reader.pictures import papers_of
-from fair_copy_batch.reader.runs import EVALS, one_a_line, saved
+from fair_copy_batch.reader.runs import EVALS, one_a_line, saved, words_file
 from fair_copy_batch.vision.printed import alike, on_the_paper
 from fair_copy_batch.vision.shards import Item
 
@@ -26,9 +26,19 @@ def texts_in(document: Item) -> dict[str, str]:
     }
 
 
-def not_on_the_paper(item: Item, document: Item) -> list[str]:
+def read_by_a(split: str) -> dict[str, str]:
+    return {
+        paper["id"]: " ".join(
+            line[0] for page in paper["pages"] for line in page["lines"]
+        )
+        for paper in json.loads(words_file(split).read_text())["papers"]
+        if paper["source"] == "fatura"
+    }
+
+
+def not_on_the_paper(item: Item, document: Item, also: str) -> list[str]:
     words, _ = words_of(item, {})
-    printed = alike(" ".join(word.text for word in words))
+    printed = alike(" ".join([*(word.text for word in words), also]))
     return [
         path
         for path, text in texts_in(document).items()
@@ -41,8 +51,12 @@ def main(split: str, reader: str) -> None:
         (EVALS / "predictions" / f"extractor-{reader}-{split}.json").read_text()
     )
     documents = {one["id"]: one.get("document") for one in prediction["documents"]}
+    also = read_by_a(split)
     members: list[Item] = [
-        {"id": item["id"], "paths": not_on_the_paper(item, document)}
+        {
+            "id": item["id"],
+            "paths": not_on_the_paper(item, document, also.get(str(item["id"]), "")),
+        }
         for source in OWN_WORDS
         for item in papers_of(split, source)
         if (document := documents[str(item["id"])]) is not None

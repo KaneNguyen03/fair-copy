@@ -30,7 +30,8 @@ export const kinds = [
   "another value of the paper, where none is printed",
   "not on the paper, where one is printed",
   "not on the paper, where none is printed",
-  "not judged",
+  "not judged, on the paper",
+  "not judged, not on the paper",
 ] as const;
 type Sort = (typeof kinds)[number];
 export type Given = { field: string; sort: Sort };
@@ -71,7 +72,7 @@ export const sortOf = (
       ? "another value of the paper, where one is printed"
       : "not on the paper, where one is printed";
   }
-  return "not judged";
+  return printed ? "not judged, on the paper" : "not judged, not on the paper";
 };
 
 export const givenOn = (

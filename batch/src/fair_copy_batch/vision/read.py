@@ -1,6 +1,7 @@
 import json
 import math
 import re
+import statistics
 from dataclasses import dataclass
 
 from fair_copy_batch.mapper.rules import Mapped, Read, currency_of_total, detect
@@ -16,9 +17,10 @@ LOOPS = "the answer repeats one line over and over"
 NO_FORM = "the answer is not the form"
 EMPTY = "the answer is empty"
 FEATURES = (
-    "lowest probability of its tokens",
-    "mean probability of its tokens",
-    "tokens",
+    "lowest probability of the tokens inside the quotes",
+    "mean probability of the tokens inside the quotes",
+    "probability of the token that opens it, a value or null",
+    "tokens inside the quotes",
     "tokens the form chose over a likelier one",
 )
 REFUSALS = (CUT_OFF, LOOPS, NO_FORM, EMPTY)
@@ -139,13 +141,20 @@ def probabilities(answer: Answer, told: Told) -> dict[str, list[float]]:
     if at != len(content.encode()):
         raise StrayTokensError(f"{at} bytes of tokens for another answer")
     found = {}
-    for path, (_, (start, end)) in told.items():
+    for path, (value, (start, end)) in told.items():
         first, last = (len(content[:cut].encode()) for cut in (start, end))
+        quote = 0 if value is None else 1
         own = [lp for begin, stop, lp in spans if begin < last and stop > first]
+        inside = [
+            lp
+            for begin, stop, lp in spans
+            if begin < last - quote and stop > first + quote
+        ]
         found[path] = [
-            round(math.exp(min(own)), 5),
-            round(math.exp(sum(own) / len(own)), 5),
-            len(own),
+            round(math.exp(min(inside, default=min(own))), 5),
+            round(math.exp(statistics.fmean(inside or own)), 5),
+            round(math.exp(own[0]), 5),
+            len(inside),
             sum(first <= place < last for place in overruled),
         ]
     return found
