@@ -52,10 +52,21 @@ export type Report = { split: string; groups: Record<string, Group> };
 type Paper = { entry: KeyEntry; pairs: Pair[] };
 
 const nothing: AnyField = { status: "not-looked-for" };
-const choices: Record<string, readonly string[]> = {
-  "A right": ["both right", "A alone right"],
-  "B right": ["both right", "B alone right"],
-  "a perfect choice": ["both right", "A alone right", "B alone right"],
+type Choice = { reader: string; outcomes: readonly string[] };
+
+const choices: Record<string, Choice> = {
+  "A right": {
+    reader: "extractor A",
+    outcomes: ["both right", "A alone right"],
+  },
+  "B right": {
+    reader: "extractor B",
+    outcomes: ["both right", "B alone right"],
+  },
+  "a perfect choice": {
+    reader: "a perfect choice",
+    outcomes: ["both right", "A alone right", "B alone right"],
+  },
 };
 
 const rowsOf = (document: Document | null): Row[] =>
@@ -156,14 +167,30 @@ export const pairsOf = (
   return pairs;
 };
 
-const groups: Record<string, (entry: KeyEntry) => boolean> = {
-  "all papers": () => true,
-  "our papers": (entry) => entry.source === "generated",
-  "our held-out layout": (entry) => /^generated-vn2-/u.test(entry.id),
-  "our Vietnamese papers": (entry) =>
-    entry.source === "generated" && entry.language === "vi",
-  "CORD, possibly seen in training": (entry) => entry.source === "cord",
-  FATURA: (entry) => entry.source === "fatura",
+type Slice = { slice: string; belongs: (entry: KeyEntry) => boolean };
+
+const groups: Record<string, Slice> = {
+  "all papers": { slice: "all", belongs: () => true },
+  "our papers": {
+    slice: "source generated",
+    belongs: (entry) => entry.source === "generated",
+  },
+  "our held-out layout": {
+    slice: "held out",
+    belongs: (entry) => /^generated-vn2-/u.test(entry.id),
+  },
+  "our Vietnamese papers": {
+    slice: "our Vietnamese papers",
+    belongs: (entry) => entry.source === "generated" && entry.language === "vi",
+  },
+  "CORD, possibly seen in training": {
+    slice: "source cord",
+    belongs: (entry) => entry.source === "cord",
+  },
+  FATURA: {
+    slice: "source fatura",
+    belongs: (entry) => entry.source === "fatura",
+  },
 };
 
 const counted = (names: readonly string[], pairs: readonly Pair[]): Counts =>
@@ -219,7 +246,7 @@ export const together = (split: string): Report => {
   return {
     split,
     groups: Object.fromEntries(
-      Object.entries(groups).flatMap(([name, belongs]) => {
+      Object.entries(groups).flatMap(([name, { slice, belongs }]) => {
         const members = papers.filter(({ entry }) => belongs(entry));
         const pairs = members.flatMap((paper) => paper.pairs);
         const fields = [
@@ -236,14 +263,16 @@ export const together = (split: string): Report => {
                   printed: counted(printedOutcomes, pairs),
                   empty: counted(emptyOutcomes, pairs),
                   shares: Object.fromEntries(
-                    Object.entries(choices).map(([choice, outcomes]) => [
-                      choice,
-                      shareOf(
-                        members,
-                        outcomes,
-                        `together, ${split}/${name}/${choice}`,
-                      ),
-                    ]),
+                    Object.entries(choices).map(
+                      ([choice, { reader, outcomes }]) => [
+                        choice,
+                        shareOf(
+                          members,
+                          outcomes,
+                          `${reader}, ${split}/${split}/${slice}/values`,
+                        ),
+                      ],
+                    ),
                   ),
                   fields: Object.fromEntries(
                     fields.map((field) => [

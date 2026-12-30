@@ -1,6 +1,6 @@
 # Results by source
 
-The figures of each reader that has read the papers, by source, with their 95% intervals. Every figure is made again from committed readings: `npm run score` for the results files, `node tools/losses.ts calibration test` for the losses. [metrics.md](../metrics.md) says when a value is right and how an interval is drawn; [extractor-a.md](../extractor-a.md) says how A reads and what its figures are worth.
+The figures of each reader that has read the papers, by source, with their 95% intervals. Every figure is made again from committed readings: `npm run score` for the results files, `node tools/losses.ts calibration test` for A's losses, and `node tools/together.ts`, `tools/invented.ts` and `tools/signals.ts` for the two readers side by side. [metrics.md](../metrics.md) says when a value is right and how an interval is drawn; [extractor-a.md](../extractor-a.md) and [extractor-b.md](../extractor-b.md) say how A and B read and what their figures are worth.
 
 No figure of one source speaks for another. Our own papers are drawn by us and damaged by us; CORD is real and **possibly seen in training** by the models, since it has been public since 2019; FATURA is made up, on layouts copied from real invoices.
 
@@ -221,3 +221,218 @@ A total is counted here only where the key is sure of it. Beside the four wrong 
 | all jobs, as GitHub counts them                     | 16.1                   | 9.8             |
 
 A page takes 1.1 seconds on calibration and 0.9 on test, 3.1 at most, on four processors: 0.02 minutes, where the plan guessed 0.05. The whole entry, its development runs and its dead shards included, took 3.4 runner-hours of the 40 the plan allows a pass, and no money.
+
+## Extractor B: Qwen3-VL-2B, one form for every paper
+
+Read once on each split on 30 December 2026, with the prompt, the form, the model and the settings frozen beforehand ([test-looks.md](test-looks.md)). B's figure on CORD is that of a model that may have seen these very receipts, more surely than A's may, so no sentence here sets B above A on receipts without that. B gives no confidence yet. It leaves a line's discount out by design, three values on test and eight on calibration.
+
+| Test                                           | Papers | Values right: B      | A                    | A's rules on perfect words | Papers wholly right: B | A                    |
+| ---------------------------------------------- | ------ | -------------------- | -------------------- | -------------------------- | ---------------------- | -------------------- |
+| all papers                                     | 150    | 92.6% (90.0 to 94.8) | 90.2% (87.4 to 92.6) | 96.5% (95.0 to 97.8)       | 10.0% (5.3 to 15.3)    | 23.3% (16.7 to 30.0) |
+| our papers                                     | 83     | 93.6% (90.6 to 95.9) | 91.9% (89.4 to 94.3) | 97.5% (96.1 to 98.6)       | 10.8% (4.8 to 18.1)    | 13.3% (6.0 to 20.5)  |
+| of ours, the layout no rule has seen, alone    | 10     | 89.1% (85.7 to 92.9) | 78.8% (74.5 to 84.6) | —                          | —                      | —                    |
+| of ours, the Vietnamese ones alone             | 25     | 86.3% (82.0 to 89.4) | 76.5% (73.0 to 79.8) | —                          | —                      | —                    |
+| CORD, real receipts, possibly seen in training | 42     | 81.3% (70.7 to 90.8) | 65.3% (54.3 to 75.3) | 87.7% (77.4 to 95.6)       | 9.5% (2.4 to 19.1)     | 33.3% (19.1 to 47.6) |
+| FATURA, made-up invoices on copied layouts     | 25     | 87.3% (81.7 to 91.8) | 91.9% (87.6 to 95.7) | 87.9% (82.5 to 93.0)       | 8.0% (0.0 to 20.0)     | 40.0% (20.0 to 60.0) |
+
+| Calibration                                    | Papers | Values right: B      | A                    | A's rules on perfect words | Papers wholly right: B    | A                    |
+| ---------------------------------------------- | ------ | -------------------- | -------------------- | -------------------------- | ------------------------- | -------------------- |
+| all papers                                     | 300    | 93.3% (91.3 to 94.9) | 91.2% (89.3 to 92.8) | 98.0% (97.3 to 98.5)       | 5.0% (2.7 to 7.7)         | 29.7% (24.7 to 34.7) |
+| our papers                                     | 150    | 93.6% (91.4 to 95.4) | 92.7% (90.8 to 94.3) | 99.2% (98.9 to 99.5)       | 6.0% (2.7 to 10.0)        | 21.3% (14.7 to 28.0) |
+| of ours, the Vietnamese ones alone             | 46     | 84.0% (80.9 to 86.7) | 76.6% (74.2 to 78.9) | —                          | —                         | —                    |
+| CORD, real receipts, possibly seen in training | 100    | 91.0% (87.9 to 93.7) | 75.5% (69.8 to 80.4) | 87.4% (81.9 to 92.2)       | 6.0% (2.0 to 11.0)        | 36.0% (27.0 to 46.0) |
+| FATURA, made-up invoices on copied layouts     | 50     | 91.4% (88.5 to 93.8) | 93.0% (91.4 to 94.8) | 94.7% (93.0 to 96.4)       | 0.0% (0.0 to 7.1, Wilson) | 42.0% (28.0 to 54.0) |
+
+B reads more of what is printed than A on our papers and on the receipts, less on FATURA, and leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
+
+In points, paired (`npm run compare`):
+
+| B less A         | All values            | Total                 | Cells of the lines    | Papers wholly right    |
+| ---------------- | --------------------- | --------------------- | --------------------- | ---------------------- |
+| test, all papers | +2.4 (−0.3 to +5.3)   | −2.2 (−7.8 to +3.7)   | +2.1 (−1.5 to +5.5)   | −13.3 (−21.3 to −5.3)  |
+| test, our papers | +1.7 (−1.1 to +4.5)   | −2.5 (−8.6 to +3.6)   | +0.7 (−2.4 to +3.9)   | −2.4 (−10.8 to +8.4)   |
+| test, CORD       | +16.0 (+5.6 to +25.5) | −2.6 (−16.7 to +12.8) | +22.9 (+9.4 to +36.5) | −23.8 (−40.5 to −9.5)  |
+| test, FATURA     | −4.6 (−9.2 to +0.0)   | too small to compare  | too small to compare  | −32.0 (−52.0 to −12.0) |
+
+| B less A's rules on perfect words | All values           | Total                 | Cells of the lines   | Papers wholly right    |
+| --------------------------------- | -------------------- | --------------------- | -------------------- | ---------------------- |
+| test, all papers                  | −3.9 (−6.3 to −1.8)  | −7.4 (−12.7 to −2.9)  | −3.1 (−6.6 to −0.7)  | −45.3 (−54.0 to −37.3) |
+| test, our papers                  | −3.9 (−6.6 to −1.7)  | −6.3 (−12.0 to −1.3)  | −3.0 (−6.0 to −0.4)  | −54.2 (−65.1 to −43.4) |
+| test, CORD                        | −6.3 (−15.2 to +1.5) | −12.8 (−25.0 to −2.4) | −4.4 (−14.2 to +4.2) | −45.2 (−61.9 to −31.0) |
+| test, FATURA                      | −0.6 (−5.8 to +4.7)  | too small to compare  | too small to compare | −16.0 (−32.0 to +0.0)  |
+
+| B less A                | All values            | Total                | Cells of the lines     | Papers wholly right    |
+| ----------------------- | --------------------- | -------------------- | ---------------------- | ---------------------- |
+| calibration, all papers | +2.0 (−0.1 to +4.1)   | −1.4 (−5.1 to +2.1)  | +2.5 (−0.3 to +5.1)    | −24.7 (−30.7 to −18.3) |
+| calibration, our papers | +0.9 (−1.5 to +2.8)   | +0.7 (−3.5 to +4.9)  | +0.4 (−2.3 to +3.2)    | −15.3 (−22.7 to −8.0)  |
+| calibration, CORD       | +15.6 (+9.4 to +21.5) | −2.0 (−10.1 to +6.1) | +24.2 (+16.6 to +32.0) | −30.0 (−41.0 to −19.0) |
+| calibration, FATURA     | −1.7 (−5.1 to +1.4)   | −7.9 (−16.7 to +0.0) | too small to compare   | −42.0 (−56.0 to −30.0) |
+
+| B less A's rules on perfect words | All values           | Total                | Cells of the lines   | Papers wholly right    |
+| --------------------------------- | -------------------- | -------------------- | -------------------- | ---------------------- |
+| calibration, all papers           | −4.7 (−6.8 to −2.9)  | −4.7 (−7.6 to −1.8)  | −3.4 (−5.8 to −1.5)  | −64.0 (−69.3 to −58.0) |
+| calibration, our papers           | −5.6 (−7.9 to −3.7)  | −3.5 (−7.0 to −0.7)  | −4.4 (−6.7 to −2.2)  | −74.0 (−82.7 to −64.7) |
+| calibration, CORD                 | +3.6 (−2.0 to +10.1) | −5.1 (−12.2 to +1.0) | +8.3 (+1.4 to +15.9) | −54.0 (−65.0 to −44.0) |
+| calibration, FATURA               | −3.3 (−6.9 to −0.3)  | −7.9 (−16.7 to +0.0) | too small to compare | −54.0 (−68.0 to −40.0) |
+
+On our papers and over all papers no difference in all values is shown on either split: the interval holds nought. On the receipts it is shown, and there B may be remembering. On the layout no rule has seen, B's 89.1% stands against A's 78.8%.
+
+### Lines, totals, and what is given where nothing stands
+
+| Test                                           | Lines on the papers | Lines right: B | A   | Lines made up: B | A   | Fields given where the paper has none: B | A   | Totals right: B | Totals wrong: B | A   | Totals left out: B | A   |
+| ---------------------------------------------- | ------------------- | -------------- | --- | ---------------- | --- | ---------------------------------------- | --- | --------------- | --------------- | --- | ------------------ | --- |
+| all papers                                     | 876                 | 734            | 671 | 31               | 35  | 538 of 2581                              | 20  | 120 of 135      | 12              | 4   | 3                  | 8   |
+| our papers                                     | 773                 | 657            | 628 | 1                | 1   | 326 of 2044                              | 1   | 74 of 80        | 4               | 1   | 2                  | 3   |
+| CORD, real receipts, possibly seen in training | 103                 | 77             | 43  | 30               | 34  | 161 of 363                               | 5   | 30 of 39        | 8               | 3   | 1                  | 5   |
+| FATURA, made-up invoices on copied layouts     | not labelled        | —              | —   | —                | —   | 51 of 174                                | 14  | 16 of 16        | 0               | 0   | 0                  | 0   |
+
+| Calibration                                    | Lines on the papers | Lines right: B | A    | Lines made up: B | A   | Fields given where the paper has none: B | A   | Totals right: B | Totals wrong: B | A   | Totals left out: B | A   |
+| ---------------------------------------------- | ------------------- | -------------- | ---- | ---------------- | --- | ---------------------------------------- | --- | --------------- | --------------- | --- | ------------------ | --- |
+| all papers                                     | 1542                | 1348           | 1224 | 59               | 64  | 1045 of 4741                             | 13  | 262 of 279      | 12              | 10  | 5                  | 3   |
+| our papers                                     | 1321                | 1157           | 1096 | 2                | 10  | 533 of 3632                              | 1   | 138 of 143      | 4               | 4   | 1                  | 2   |
+| CORD, real receipts, possibly seen in training | 221                 | 191            | 128  | 57               | 54  | 386 of 768                               | 2   | 89 of 98        | 6               | 6   | 3                  | 1   |
+| FATURA, made-up invoices on copied layouts     | not labelled        | —              | —    | —                | —   | 126 of 341                               | 10  | 35 of 38        | 2               | 0   | 1                  | 0   |
+
+### What B gives that is not on the paper
+
+The tables by field stand in [invented-test.md](../../evals/results/invented-test.md) and [invented-calibration.md](../../evals/results/invented-calibration.md), the total first; [extractor-b.md](../extractor-b.md) says what they mean.
+
+### Does anything in B's answer say so?
+
+How often, of a right value and a faulty one drawn at random, the right one has the higher probability (1 always, 0.5 a coin), and what the rules of `core` mark. The rest is in [signals-test.md](../../evals/results/signals-test.md) and [signals-calibration.md](../../evals/results/signals-calibration.md).
+
+| Probability, right against                  | test, ours  | test, CORD | test, FATURA | calibration, ours | calibration, CORD | calibration, FATURA |
+| ------------------------------------------- | ----------- | ---------- | ------------ | ----------------- | ----------------- | ------------------- |
+| lowest inside the quotes, a misread value   | 0.876       | 0.792      | 0.828        | 0.910             | 0.760             | 0.968               |
+| lowest inside the quotes, a made-up value   | 0.733       | 0.698      | 0.818        | 0.764             | 0.652             | 0.729               |
+| of the token that opens it, a misread value | 0.546       | 0.595      | 0.529        | 0.548             | 0.592             | 0.482               |
+| of the token that opens it, a made-up value | 0.777       | 0.619      | 0.876        | 0.806             | 0.646             | 0.914               |
+| right values a rule of `core` marks         | 232 of 3926 | 63 of 244  | 48 of 151    | 307 of 6763       | 174 of 649        | 107 of 328          |
+| wrong values a rule of `core` marks         | 25 of 181   | 25 of 28   | 1 of 16      | 75 of 333         | 35 of 46          | 1 of 23             |
+| invented values a rule of `core` marks      | 51 of 326   | 65 of 161  | 10 of 51     | 52 of 533         | 170 of 386        | 37 of 126           |
+
+### By field
+
+| Test, by field, B | All                                | Our papers                         | CORD                  | FATURA                         |
+| ----------------- | ---------------------------------- | ---------------------------------- | --------------------- | ------------------------------ |
+| supplierName      | 90.5% (82.3 to 95.9)               | 89.6% (77.8 to 95.8, approximate)  | —                     | 17 of 18, too few              |
+| supplierTaxId     | 91.5% (78.1 to 98.9)               | 97.2% (92.3 to 100.0, approximate) | —                     | 6 of 11, too few               |
+| supplierAddress   | 65.5% (39.3 to 81.8)               | 66.7% (31.9 to 86.5, approximate)  | —                     | 9 of 15, too few               |
+| buyerName         | 75.8% (55.7 to 90.9)               | 73.9% (47.2 to 92.2, approximate)  | —                     | 81.8% (63.6 to 95.5)           |
+| buyerTaxId        | 92.9% (86.7 to 100.0, approximate) | 92.9% (86.8 to 97.9, approximate)  | —                     | —                              |
+| buyerAddress      | 62.9% (38.7 to 78.5, approximate)  | 62.9% (40.0 to 78.5, approximate)  | —                     | —                              |
+| series            | 66.7% (45.8 to 83.3)               | 66.7% (45.8 to 83.3)               | —                     | —                              |
+| number            | 93.9% (88.9 to 98.0)               | 93.4% (86.8 to 98.7)               | —                     | 95.7% (87.0 to 100.0)          |
+| issueDate         | 99.0% (96.9 to 100.0)              | 98.6% (94.5 to 100.0)              | —                     | 100.0% (86.7 to 100.0, Wilson) |
+| dueDate           | 95.7% (89.4 to 100.0)              | 95.3% (88.4 to 100.0)              | —                     | 4 of 4, too few                |
+| poNumber          | 88.9% (77.8 to 97.8)               | 97.4% (92.3 to 100.0)              | —                     | 2 of 6, too few                |
+| periodStart       | 11 of 11, too few                  | 11 of 11, too few                  | —                     | —                              |
+| periodEnd         | 11 of 11, too few                  | 11 of 11, too few                  | —                     | —                              |
+| currency          | 98.4% (95.3 to 100.0)              | 98.4% (95.3 to 100.0)              | —                     | —                              |
+| subtotal          | 91.2% (86.0 to 96.5)               | 91.3% (84.1 to 97.1)               | 89.3% (75.0 to 100.0) | 16 of 17, too few              |
+| discount          | 90.5% (76.2 to 100.0)              | 13 of 14, too few                  | 4 of 5, too few       | 2 of 2, too few                |
+| taxRate           | 98.2% (94.7 to 100.0)              | 98.2% (94.7 to 100.0)              | —                     | —                              |
+| tax               | 89.2% (83.3 to 95.1)               | 94.7% (89.3 to 98.7)               | 9 of 16, too few      | 11 of 11, too few              |
+| serviceCharge     | 2 of 6, too few                    | —                                  | 2 of 6, too few       | —                              |
+| rounding          | 1 of 1, too few                    | —                                  | 1 of 1, too few       | —                              |
+| total             | 88.9% (83.7 to 94.1)               | 92.5% (86.3 to 97.5)               | 76.9% (64.1 to 89.7)  | 16 of 16, too few              |
+| amountDue         | 97.8% (93.5 to 100.0)              | 97.7% (93.0 to 100.0)              | —                     | 3 of 3, too few                |
+| bankAccount       | 32 of 41, too few                  | 32 of 41, too few                  | —                     | —                              |
+| line description  | 89.7% (81.1 to 95.5)               | 89.7% (81.1 to 95.6)               | —                     | —                              |
+| line quantity     | 94.4% (87.1 to 98.9)               | 94.9% (87.0 to 99.7)               | 90.4% (80.6 to 97.5)  | —                              |
+| line unitPrice    | 97.7% (95.3 to 99.4)               | 98.2% (95.9 to 99.7)               | 15 of 19, too few     | —                              |
+| line taxRate      | 99.6% (98.9 to 100.0)              | 99.6% (98.9 to 100.0)              | —                     | —                              |
+| line amount       | 94.7% (90.3 to 97.7)               | 96.7% (93.7 to 98.8)               | 80.6% (63.2 to 94.8)  | —                              |
+
+| Calibration, by field, B | All                               | Our papers                         | CORD                  | FATURA                                      |
+| ------------------------ | --------------------------------- | ---------------------------------- | --------------------- | ------------------------------------------- |
+| supplierName             | 83.2% (64.3 to 98.1)              | 77.0% (49.6 to 96.3, approximate)  | —                     | 100.0% (67.6 to 100.0, Wilson, approximate) |
+| supplierTaxId            | 93.9% (89.9 to 97.3, approximate) | 95.2% (92.8 to 98.0, approximate)  | —                     | 5 of 7, too few                             |
+| supplierAddress          | 63.9% (33.9 to 84.0)              | 65.9% (28.4 to 90.9, approximate)  | —                     | 58.1% (31.0 to 84.4, approximate)           |
+| buyerName                | 82.0% (62.2 to 99.3)              | 77.2% (52.6 to 100.0, approximate) | —                     | 97.4% (92.1 to 100.0)                       |
+| buyerTaxId               | 88.6% (85.1 to 91.7, approximate) | 88.6% (85.1 to 91.7, approximate)  | —                     | —                                           |
+| buyerAddress             | 70.2% (39.4 to 96.6, approximate) | 70.2% (41.3 to 96.4, approximate)  | —                     | —                                           |
+| series                   | 92.5% (82.5 to 100.0)             | 92.5% (85.0 to 100.0)              | —                     | —                                           |
+| number                   | 87.9% (83.0 to 92.3)              | 84.1% (77.5 to 89.9)               | —                     | 100.0% (92.0 to 100.0, Wilson)              |
+| issueDate                | 99.4% (97.8 to 100.0)             | 99.2% (97.7 to 100.0)              | —                     | 100.0% (92.9 to 100.0, Wilson)              |
+| dueDate                  | 95.1% (91.1 to 98.4)              | 92.4% (86.1 to 97.5)               | —                     | 100.0% (92.0 to 100.0, Wilson)              |
+| poNumber                 | 85.1% (76.1 to 92.5)              | 93.4% (86.9 to 98.4)               | —                     | 0 of 6, too few                             |
+| periodStart              | 17 of 17, too few                 | 17 of 17, too few                  | —                     | —                                           |
+| periodEnd                | 16 of 17, too few                 | 16 of 17, too few                  | —                     | —                                           |
+| currency                 | 99.3% (97.8 to 100.0)             | 99.3% (97.8 to 100.0)              | —                     | —                                           |
+| subtotal                 | 94.4% (91.1 to 97.2)              | 95.2% (91.3 to 98.4)               | 91.0% (83.6 to 97.0)  | 100.0% (83.9 to 100.0, Wilson)              |
+| discount                 | 90.0% (80.0 to 97.5)              | 93.1% (82.8 to 100.0)              | 4 of 5, too few       | 5 of 6, too few                             |
+| taxRate                  | 99.1% (97.4 to 100.0)             | 99.1% (97.4 to 100.0)              | —                     | —                                           |
+| tax                      | 90.4% (86.4 to 94.4)              | 92.8% (88.4 to 97.1)               | 80.9% (68.1 to 91.5)  | 13 of 13, too few                           |
+| serviceCharge            | 6 of 13, too few                  | —                                  | 6 of 13, too few      | —                                           |
+| total                    | 93.9% (91.0 to 96.4)              | 96.5% (93.0 to 99.3)               | 90.8% (84.7 to 95.9)  | 92.1% (84.2 to 100.0)                       |
+| amountDue                | 98.8% (96.3 to 100.0)             | 98.8% (96.3 to 100.0)              | —                     | —                                           |
+| bankAccount              | 61 of 78, too few                 | 61 of 78, too few                  | —                     | —                                           |
+| line description         | 93.3% (89.9 to 96.1)              | 93.3% (89.9 to 96.0)               | —                     | —                                           |
+| line quantity            | 93.1% (87.0 to 97.3)              | 92.9% (86.0 to 98.0)               | 94.3% (91.1 to 97.3)  | —                                           |
+| line unitPrice           | 97.6% (95.1 to 99.4)              | 97.6% (95.2 to 99.3)               | 98.0% (93.3 to 100.0) | —                                           |
+| line discount            | 0 of 3, too few                   | —                                  | 0 of 3, too few       | —                                           |
+| line taxRate             | 99.7% (99.1 to 100.0)             | 99.7% (99.1 to 100.0)              | —                     | —                                           |
+| line amount              | 96.5% (94.0 to 98.3)              | 97.2% (94.6 to 99.1)               | 92.7% (86.6 to 96.9)  | —                                           |
+
+### What it cost
+
+| Runner time, in minutes                             | Calibration, 318 pages | Test, 161 pages |
+| --------------------------------------------------- | ---------------------- | --------------- |
+| install both environments                           | 2.0                    | 2.1             |
+| check the model, fetch papers and labels            | 2.5                    | 2.5             |
+| lay out the pictures (our papers are damaged again) | 1.6                    | 1.0             |
+| **read the pictures**                               | **721.9**              | **399.3**       |
+| answers into fields, truths, judging, packing       | 1.8                    | 1.2             |
+| all steps                                           | 729.8                  | 406.1           |
+| all jobs, as GitHub counts them                     | 739.8                  | 415.8           |
+
+The pass over both splits took 19.3 runner-hours of the 40 the plan allows, and no money. A page of ours takes 190 seconds on average, half of it to look at the picture and half to write some 840 tokens; a receipt 87, a FATURA page 66; the longest took 10.8 minutes, an answer that ran to its limit. That is about 190 times what A takes. The development runs before and beside it took 34.0 runner-hours more, so the whole entry took 53.3. The model files and FATURA's archive were fetched from their hosts once and came from the cache after that.
+
+## A and B together, value by value
+
+Counted and not merged; the merge is entry 15. By field in [together-test.md](../../evals/results/together-test.md) and [together-calibration.md](../../evals/results/together-calibration.md).
+
+| Test: Values the paper prints | all papers           | our papers           | our held-out layout  | our Vietnamese papers | CORD, possibly seen in training | FATURA               |
+| ----------------------------- | -------------------- | -------------------- | -------------------- | --------------------- | ------------------------------- | -------------------- |
+| both right                    | 4015                 | 3697                 | 334                  | 600                   | 174                             | 144                  |
+| A alone right                 | 193                  | 156                  | 5                    | 25                    | 22                              | 15                   |
+| B alone right                 | 306                  | 229                  | 49                   | 105                   | 70                              | 7                    |
+| both wrong, the same value    | 5                    | 2                    | 0                    | 0                     | 3                               | 0                    |
+| both wrong, two values        | 97                   | 94                   | 42                   | 82                    | 3                               | 0                    |
+| one wrong, the other silent   | 27                   | 9                    | 0                    | 4                     | 12                              | 6                    |
+| both silent                   | 23                   | 6                    | 0                    | 1                     | 16                              | 1                    |
+| A right                       | 90.2% (87.4 to 92.6) | 91.9% (89.4 to 94.3) | 78.8% (74.5 to 84.6) | 76.5% (73.0 to 79.8)  | 65.3% (54.3 to 75.3)            | 91.9% (87.6 to 95.7) |
+| B right                       | 92.6% (90.0 to 94.8) | 93.6% (90.6 to 95.9) | 89.1% (85.7 to 92.9) | 86.3% (82.0 to 89.4)  | 81.3% (70.7 to 90.8)            | 87.3% (81.7 to 91.8) |
+| a perfect choice              | 96.7% (95.3 to 97.8) | 97.4% (96.1 to 98.4) | 90.2% (86.7 to 94.0) | 89.4% (86.8 to 91.6)  | 88.7% (77.2 to 96.8)            | 96.0% (92.7 to 98.4) |
+
+| Test: Places the paper leaves empty | all papers | our papers | our held-out layout | our Vietnamese papers | CORD, possibly seen in training | FATURA |
+| ----------------------------------- | ---------- | ---------- | ------------------- | --------------------- | ------------------------------- | ------ |
+| both leave it empty                 | 2041       | 1718       | 151                 | 327                   | 202                             | 121    |
+| A alone fills it                    | 2          | 0          | 0                   | 0                     | 0                               | 2      |
+| B alone fills it                    | 520        | 325        | 17                  | 59                    | 156                             | 39     |
+| both fill it, the same value        | 9          | 0          | 0                   | 0                     | 2                               | 7      |
+| both fill it, two values            | 9          | 1          | 0                   | 1                     | 3                               | 5      |
+
+| Calibration: Values the paper prints | all papers           | our papers           | our Vietnamese papers | CORD, possibly seen in training | FATURA                |
+| ------------------------------------ | -------------------- | -------------------- | --------------------- | ------------------------------- | --------------------- |
+| both right                           | 7214                 | 6420                 | 963                   | 489                             | 305                   |
+| A alone right                        | 356                  | 278                  | 50                    | 49                              | 29                    |
+| B alone right                        | 526                  | 343                  | 147                   | 160                             | 23                    |
+| both wrong, the same value           | 2                    | 2                    | 1                     | 0                               | 0                     |
+| both wrong, two values               | 163                  | 159                  | 148                   | 2                               | 2                     |
+| one wrong, the other silent          | 23                   | 16                   | 13                    | 7                               | 0                     |
+| both silent                          | 12                   | 6                    | 0                     | 6                               | 0                     |
+| A right                              | 91.2% (89.3 to 92.8) | 92.7% (90.8 to 94.3) | 76.6% (74.2 to 78.9)  | 75.5% (69.8 to 80.4)            | 93.0% (91.4 to 94.8)  |
+| B right                              | 93.3% (91.3 to 94.9) | 93.6% (91.4 to 95.4) | 84.0% (80.9 to 86.7)  | 91.0% (87.9 to 93.7)            | 91.4% (88.5 to 93.8)  |
+| a perfect choice                     | 97.6% (96.8 to 98.3) | 97.5% (96.6 to 98.2) | 87.7% (85.6 to 89.7)  | 97.9% (96.6 to 99.0)            | 99.4% (98.6 to 100.0) |
+
+| Calibration: Places the paper leaves empty | all papers | our papers | our Vietnamese papers | CORD, possibly seen in training | FATURA |
+| ------------------------------------------ | ---------- | ---------- | --------------------- | ------------------------------- | ------ |
+| both leave it empty                        | 3692       | 3099       | 710                   | 382                             | 211    |
+| A alone fills it                           | 4          | 0          | 0                     | 0                               | 4      |
+| B alone fills it                           | 1036       | 532        | 108                   | 384                             | 120    |
+| both fill it, the same value               | 7          | 0          | 0                     | 1                               | 6      |
+| both fill it, two values                   | 2          | 1          | 0                     | 1                               | 0      |
+
+**Where the two give the same value it is right:** 4,015 of 4,029 times on test and 7,214 of 7,223 on calibration. Of the 23 exceptions 13 are values FATURA's key calls absent. They never agree on a wrong total that the key can judge. A perfect choice between them would have 96.7% on test, six and a half points above A and four above B; no rule for choosing exists yet.

@@ -2,8 +2,14 @@ import type { Document } from "@fair-copy/core";
 import { describe, expect, it } from "vitest";
 import { type AnyField, fieldNames } from "../evals/src/fields.ts";
 import type { KeyEntry } from "../evals/src/score.ts";
-import { givenOn } from "./invented.ts";
-import { pairsOf } from "./together.ts";
+import type { Results } from "../evals/src/score.ts";
+import { givenOn, inventedReport, inventedTable } from "./invented.ts";
+import { bound, inOrder, signals, signalsTable } from "./signals.ts";
+import { pairsOf, together, togetherTable } from "./together.ts";
+
+type Files = { readFileSync: (path: string, encoding: "utf8") => string };
+const filesWithoutNodeTypes = "node:fs";
+const { readFileSync }: Files = await import(filesWithoutNodeTypes);
 
 type Cells = Record<string, AnyField>;
 
@@ -161,5 +167,58 @@ describe("a value that is given", () => {
       amountDue: "another value of the paper, where none is printed",
       discount: "not on the paper, where none is printed",
     });
+  });
+});
+
+describe("a probability", () => {
+  it("sets the right values apart from the others, or does not", () => {
+    expect(inOrder([0.9, 0.8], [0.1, 0.2])).toBe(1);
+    expect(inOrder([0.5, 0.5], [0.5])).toBe(0.5);
+    expect(inOrder([0.1], [0.9, 0.05])).toBe(0.5);
+    expect(inOrder([0.1], [])).toBeNull();
+  });
+
+  it("has a bound that keeps nineteen of twenty right values", () => {
+    const right = Array.from({ length: 100 }, (_, index) => index / 100);
+    const least = bound(right);
+    expect(right.filter((figure) => figure >= least)).toHaveLength(95);
+  });
+});
+
+const sliceOf: Record<string, string> = {
+  "all papers": "all",
+  "our papers": "source generated",
+  "CORD, possibly seen in training": "source cord",
+  FATURA: "source fatura",
+};
+
+describe.each(["calibration", "test"])("A and B on %s", (split) => {
+  const report = together(split);
+  const committed = (name: string): string =>
+    readFileSync(`evals/results/${name}`, "utf8");
+
+  it("are counted again from what is committed", () => {
+    for (const [name, found, table] of [
+      ["together", report, togetherTable(report)],
+      ["invented", inventedReport(split), inventedTable(inventedReport(split))],
+      ["signals", signals(split), signalsTable(signals(split))],
+    ] as const) {
+      expect(committed(`${name}-${split}.json`), name).toBe(
+        `${JSON.stringify(found, null, 1)}\n`,
+      );
+      expect(committed(`${name}-${split}.md`), name).toBe(table);
+    }
+  }, 600_000);
+
+  it.each(["A", "B"])("%s has the shares its own results give", (reader) => {
+    const results = JSON.parse(
+      committed(`extractor-${reader.toLowerCase()}-${split}.json`),
+    ) as Results;
+    for (const [group, slice] of Object.entries(sliceOf)) {
+      const own = results.splits[split]?.blocks[slice];
+      expect(report.groups[group]?.shares[`${reader} right`], group).toEqual(
+        own?.values,
+      );
+    }
   });
 });

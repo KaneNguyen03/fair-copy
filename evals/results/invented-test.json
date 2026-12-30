@@ -1,0 +1,1889 @@
+{
+ "split": "test",
+ "readers": {
+  "A": {
+   "our papers": {
+    "papers": 83,
+    "fields": {
+     "total": {
+      "right": 76,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 38,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 14,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 25,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 3
+     },
+     "supplierTaxId": {
+      "right": 69,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 5,
+      "not judged, not on the paper": 2
+     },
+     "supplierAddress": {
+      "right": 15,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 27,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 25,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 12
+     },
+     "buyerName": {
+      "right": 44,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 20,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 5
+     },
+     "buyerTaxId": {
+      "right": 42,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "buyerAddress": {
+      "right": 38,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 19,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 8
+     },
+     "series": {
+      "right": 24,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 62,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 12,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 1
+     },
+     "issueDate": {
+      "right": 73,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 8,
+      "not judged, not on the paper": 0
+     },
+     "dueDate": {
+      "right": 43,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "poNumber": {
+      "right": 38,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "periodStart": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "periodEnd": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "currency": {
+      "right": 59,
+      "right, printed otherwise": 1,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "subtotal": {
+      "right": 67,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 6,
+      "not judged, not on the paper": 0
+     },
+     "discount": {
+      "right": 14,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 56,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 74,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 7,
+      "not judged, not on the paper": 1
+     },
+     "amountDue": {
+      "right": 43,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "bankAccount": {
+      "right": 39,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 2,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 2
+     },
+     "lineItems.description": {
+      "right": 564,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 14,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 102,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 59,
+      "not judged, not on the paper": 33
+     },
+     "lineItems.quantity": {
+      "right": 694,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 674,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 5,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 36,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.taxRate": {
+      "right": 260,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 37,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 726,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 43,
+      "not judged, not on the paper": 0
+     }
+    }
+   },
+   "our held-out layout": {
+    "papers": 10,
+    "fields": {
+     "total": {
+      "right": 9,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 9,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 1
+     },
+     "supplierTaxId": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 7,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 3
+     },
+     "buyerName": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 7,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 3
+     },
+     "buyerTaxId": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 7,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 3
+     },
+     "series": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 10,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "issueDate": {
+      "right": 8,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "subtotal": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.description": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 48,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 18
+     },
+     "lineItems.quantity": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.taxRate": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     }
+    }
+   },
+   "our Vietnamese papers": {
+    "papers": 25,
+    "fields": {
+     "total": {
+      "right": 21,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 23,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 2
+     },
+     "supplierTaxId": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 1
+     },
+     "supplierAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 17,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 7
+     },
+     "buyerName": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 20,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 5
+     },
+     "buyerTaxId": {
+      "right": 24,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "buyerAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 16,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 8
+     },
+     "series": {
+      "right": 24,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 13,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 12,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "issueDate": {
+      "right": 20,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 4,
+      "not judged, not on the paper": 0
+     },
+     "currency": {
+      "right": 14,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "subtotal": {
+      "right": 24,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 12,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.description": {
+      "right": 4,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 85,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 26
+     },
+     "lineItems.quantity": {
+      "right": 113,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 113,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.taxRate": {
+      "right": 84,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 115,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     }
+    }
+   },
+   "FATURA": {
+    "papers": 25,
+    "fields": {
+     "total": {
+      "right": 16,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 15,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierTaxId": {
+      "right": 3,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "supplierAddress": {
+      "right": 12,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerName": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerTaxId": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 22,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 23,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "issueDate": {
+      "right": 25,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "dueDate": {
+      "right": 4,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "poNumber": {
+      "right": 6,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "subtotal": {
+      "right": 17,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "discount": {
+      "right": 2,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 11,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "serviceCharge": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "amountDue": {
+      "right": 3,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "bankAccount": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.description": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 86,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.quantity": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 86,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 86,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 70,
+      "not judged, not on the paper": 0
+     }
+    }
+   }
+  },
+  "B": {
+   "our papers": {
+    "papers": 83,
+    "fields": {
+     "total": {
+      "right": 74,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 3,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 69,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 5,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 4,
+      "not judged, not on the paper": 2
+     },
+     "supplierTaxId": {
+      "right": 68,
+      "right, printed otherwise": 1,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 4,
+      "not judged, not on the paper": 3
+     },
+     "supplierAddress": {
+      "right": 46,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 20,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 11
+     },
+     "buyerName": {
+      "right": 51,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 16,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 2
+     },
+     "buyerTaxId": {
+      "right": 39,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 9,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 2
+     },
+     "buyerAddress": {
+      "right": 39,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 20,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 5,
+      "not judged, not on the paper": 8
+     },
+     "series": {
+      "right": 16,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 7,
+      "another value of the paper, where none is printed": 24,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 71,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 1
+     },
+     "issueDate": {
+      "right": 72,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 10,
+      "not judged, not on the paper": 0
+     },
+     "dueDate": {
+      "right": 41,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 8,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "poNumber": {
+      "right": 38,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 18,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "periodStart": {
+      "right": 11,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 8,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "periodEnd": {
+      "right": 11,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 8,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "currency": {
+      "right": 63,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 9,
+      "not judged, not on the paper": 10
+     },
+     "subtotal": {
+      "right": 63,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 4,
+      "another value of the paper, where none is printed": 8,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 6,
+      "not judged, not on the paper": 0
+     },
+     "discount": {
+      "right": 13,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 13,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 56,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 23,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 71,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 8,
+      "not judged, not on the paper": 0
+     },
+     "serviceCharge": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 13,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "rounding": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 13,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "amountDue": {
+      "right": 42,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 14,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 0
+     },
+     "bankAccount": {
+      "right": 32,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 3,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 1
+     },
+     "lineItems.description": {
+      "right": 611,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 34,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 30,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 82,
+      "not judged, not on the paper": 14
+     },
+     "lineItems.quantity": {
+      "right": 683,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 18,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 33,
+      "not judged, on the paper": 9,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 673,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 50,
+      "not on the paper, where one is printed": 2,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 43,
+      "not judged, not on the paper": 1
+     },
+     "lineItems.taxRate": {
+      "right": 262,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 50,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 130,
+      "not judged, on the paper": 38,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 710,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 6,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 8,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 42,
+      "not judged, not on the paper": 5
+     }
+    }
+   },
+   "our held-out layout": {
+    "papers": 10,
+    "fields": {
+     "total": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 6,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 3,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 1
+     },
+     "supplierTaxId": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 7,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 3
+     },
+     "buyerName": {
+      "right": 1,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 6,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 2
+     },
+     "buyerTaxId": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerAddress": {
+      "right": 3,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 3,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 2
+     },
+     "series": {
+      "right": 6,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "issueDate": {
+      "right": 8,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "poNumber": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 6,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "currency": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 10
+     },
+     "subtotal": {
+      "right": 9,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 10,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 10,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.description": {
+      "right": 28,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 20,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 11,
+      "not judged, not on the paper": 7
+     },
+     "lineItems.quantity": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.taxRate": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 68,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     }
+    }
+   },
+   "our Vietnamese papers": {
+    "papers": 25,
+    "fields": {
+     "total": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 17,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 5,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 2
+     },
+     "supplierTaxId": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "supplierAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 17,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 8
+     },
+     "buyerName": {
+      "right": 5,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 13,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 3,
+      "not judged, not on the paper": 2
+     },
+     "buyerTaxId": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 1
+     },
+     "buyerAddress": {
+      "right": 3,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 13,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 7
+     },
+     "series": {
+      "right": 16,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 7,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "number": {
+      "right": 21,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "issueDate": {
+      "right": 20,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 5,
+      "not judged, not on the paper": 0
+     },
+     "dueDate": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "poNumber": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 18,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "periodStart": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 2,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "periodEnd": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 2,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "currency": {
+      "right": 15,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 10
+     },
+     "subtotal": {
+      "right": 20,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 1,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "discount": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 12,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 13,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "serviceCharge": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "rounding": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "amountDue": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "bankAccount": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.description": {
+      "right": 61,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 3,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 27,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 15,
+      "not judged, not on the paper": 13
+     },
+     "lineItems.quantity": {
+      "right": 116,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 113,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 6,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.taxRate": {
+      "right": 87,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 14,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 111,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 1,
+      "not on the paper, where one is printed": 4,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 3
+     }
+    }
+   },
+   "FATURA": {
+    "papers": 25,
+    "fields": {
+     "total": {
+      "right": 16,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 4,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierName": {
+      "right": 17,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 6,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "supplierTaxId": {
+      "right": 5,
+      "right, printed otherwise": 1,
+      "another value of the paper, where one is printed": 2,
+      "another value of the paper, where none is printed": 2,
+      "not on the paper, where one is printed": 3,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 3
+     },
+     "supplierAddress": {
+      "right": 9,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 5,
+      "another value of the paper, where none is printed": 10,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerName": {
+      "right": 18,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 4,
+      "another value of the paper, where none is printed": 2,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerTaxId": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 6,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 1,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "buyerAddress": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 23,
+      "not judged, not on the paper": 1
+     },
+     "series": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 1,
+      "not judged, not on the paper": 1
+     },
+     "number": {
+      "right": 22,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "issueDate": {
+      "right": 25,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "dueDate": {
+      "right": 4,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "poNumber": {
+      "right": 2,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "currency": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 18,
+      "not judged, not on the paper": 7
+     },
+     "subtotal": {
+      "right": 16,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 1,
+      "another value of the paper, where none is printed": 2,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "discount": {
+      "right": 2,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "taxRate": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 15,
+      "not judged, not on the paper": 0
+     },
+     "tax": {
+      "right": 11,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 3,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "amountDue": {
+      "right": 3,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 12,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 2,
+      "not judged, on the paper": 0,
+      "not judged, not on the paper": 0
+     },
+     "bankAccount": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 2,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.description": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 86,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.quantity": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 86,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.unitPrice": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 86,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.taxRate": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 7,
+      "not judged, not on the paper": 0
+     },
+     "lineItems.amount": {
+      "right": 0,
+      "right, printed otherwise": 0,
+      "another value of the paper, where one is printed": 0,
+      "another value of the paper, where none is printed": 0,
+      "not on the paper, where one is printed": 0,
+      "not on the paper, where none is printed": 0,
+      "not judged, on the paper": 73,
+      "not judged, not on the paper": 13
+     }
+    }
+   }
+  }
+ }
+}
