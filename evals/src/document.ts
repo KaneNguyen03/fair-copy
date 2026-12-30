@@ -43,7 +43,7 @@ export type Scored = {
   invented: number;
   empty: number;
   doubtful: number;
-  stray: { given: number; accepted: number };
+  stray: { path: string; accepted: boolean }[];
   unchecked: number;
   whole: boolean;
   accepted: boolean;
@@ -250,13 +250,16 @@ export const scoreDocument = (
     passes(path, field, reading, threshold, bends),
   );
   const strayRows = new Set(rows.invented.map((row) => String(row)));
-  const stray = predictedPaths(predicted).filter(
-    ({ path, field }) =>
-      hasValue(field) && strayRows.has(path.split(".")[1] ?? ""),
+  const stray = predictedPaths(predicted).flatMap(({ path, field }) =>
+    hasValue(field) && strayRows.has(path.split(".")[1] ?? "")
+      ? [
+          {
+            path,
+            accepted: passes(path, field, reading, threshold, bends),
+          },
+        ]
+      : [],
   );
-  const strayAccepted = stray.filter(({ path, field }) =>
-    passes(path, field, reading, threshold, bends),
-  ).length;
   const count = (verdict: Verdict): number =>
     values.filter((one) => one.verdict === verdict).length;
   const scored = count("right") + count("wrong") + count("missing");
@@ -279,10 +282,10 @@ export const scoreDocument = (
     invented: count("invented"),
     empty: count("empty"),
     doubtful: count("doubtful"),
-    stray: { given: stray.length, accepted: strayAccepted },
+    stray,
     unchecked:
       passing.length -
-      strayAccepted -
+      stray.filter((one) => one.accepted).length -
       values.filter((one) => one.accepted).length,
     whole:
       scored > 0 &&

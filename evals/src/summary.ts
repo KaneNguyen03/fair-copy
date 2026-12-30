@@ -81,7 +81,9 @@ const faultsAccepted = (
       .length;
   return bends.has("made up forgiven among the accepted")
     ? accepted("wrong")
-    : accepted("wrong") + accepted("invented") + stray.accepted;
+    : accepted("wrong") +
+        accepted("invented") +
+        stray.filter((one) => one.accepted).length;
 };
 
 export const faultAmongAccepted = (card: OnlyScored, bends: Bends): Unit => {

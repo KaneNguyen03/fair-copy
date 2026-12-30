@@ -94,7 +94,7 @@ const cardOf = (
     invented: 0,
     empty: 0,
     doubtful: 0,
-    stray: { given: 0, accepted: 0 },
+    stray: [],
     unchecked: 0,
     whole: values.every((value) => value.verdict === "right"),
     accepted,

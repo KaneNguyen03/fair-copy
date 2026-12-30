@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { straight } from "./bends.ts";
-import { assignment, scoreRows } from "./rows.ts";
+import { assignment } from "@fair-copy/core";
+import { scoreRows } from "./rows.ts";
 
 const cell = (text: string, value: unknown) => ({
   status: "read",

@@ -7,3 +7,5 @@ export * from "./prediction.ts";
 export * from "./rows.ts";
 export * from "./score.ts";
 export * from "./summary.ts";
+export * from "./logistic.ts";
+export * from "./choice.ts";

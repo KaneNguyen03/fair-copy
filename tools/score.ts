@@ -3,6 +3,7 @@ import {
   type Draft,
   fillTruth,
   type Flag,
+  placeOf,
   validate,
 } from "@fair-copy/core";
 import { fieldKinds, fieldNames } from "../evals/src/fields.ts";
@@ -526,13 +527,8 @@ const withheldDocument = (document: Document): Document => {
 
 const flagPaths = /^(?:[a-zA-Z]+|lineItems\.\d+\.[a-zA-Z]+)$/u;
 
-const scorerPath = (path: string): string =>
-  path
-    .replace(/^fields\./u, "")
-    .replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
-
 const flaggedBy = (flags: readonly Flag[]): string[] =>
-  [...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath)))].filter(
+  [...new Set(flags.flatMap((flag) => flag.fields.map(placeOf)))].filter(
     (field) => flagPaths.test(field),
   );
 
@@ -542,12 +538,13 @@ const readATextAgain = new Set([
   "value-matches-text",
 ]);
 
-export const flaggedAgain = (document: Document): string[] =>
-  flaggedBy(
-    validate(document).filter(
-      (flag) => document.source !== "cord" || !readATextAgain.has(flag.rule),
-    ),
+export const flagsAgain = (document: Document): Flag[] =>
+  validate(document).filter(
+    (flag) => document.source !== "cord" || !readATextAgain.has(flag.rule),
   );
+
+export const flaggedAgain = (document: Document): string[] =>
+  flaggedBy(flagsAgain(document));
 
 const models: Record<string, string> = {
   rules: "the rule mapper",

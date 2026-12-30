@@ -1,3 +1,4 @@
+export * from "./assignment.ts";
 export * from "./check-digits.ts";
 export type * from "./document.generated.ts";
 export * from "./format.ts";
@@ -6,3 +7,5 @@ export * from "./reference.ts";
 export * from "./rules.ts";
 export * from "./schema-check.ts";
 export * from "./fill.ts";
+export * from "./merge.ts";
+export * from "./confidence.ts";
