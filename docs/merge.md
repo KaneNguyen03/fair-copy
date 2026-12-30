@@ -111,7 +111,7 @@ Every committed prediction is scored at 0.98 from now on. No figure but the merg
 
 - **All 25 stand one by one** in the tables. Of the 21 that were made up, six are FATURA's balance due and twelve stand in lines of receipts that CORD's key does not have, nine of these a nought or a quantity of 1. No wrong total passes: on ten the readers differ, one more is B's alone, and so are the eight given where the paper has none.
 - **What nobody is told.** Six printed values are given by neither reader: a date of issue, a due date, a currency and three discounts of a line. A clerk is asked to look for a missing field only where the kind of paper needs it: supplier, number and total on an invoice, the total on a receipt, its own number on an order. For any other field the paper simply has none, and nobody hears otherwise.
-- **Values the merge does not show.** On 272 printed values B is right and the merge gives A's wrong one. All of them stand under a question, since the readers differ there, and the desk must show both readings (entry 19).
+- **Values the merge does not show.** 272 printed values are right in one of the readers and not in the merge. On 266 of them B is right and the merge gives A's wrong value; all of these stand under a question, since the readers differ there, and the review screen must show both readings (entry 18). The other six are lines that the scorer pairs otherwise once B's cells stand among A's.
 - **Whole papers.** A alone has 29.7% of the papers wholly right, the merge 4.7%, because B's made-up values come with it. The merge is a way to know where to look, not a better paper.
 - **Is it the easy values?** Without the 732 right ones that are a currency, a quantity of 1 or a rate of 0%, 87.3% are accepted and 0.38% of the accepted are at fault. With every paper weighing the same, long invoices no more than receipts, 78.9% and 1.27%. No single paper moves either figure by more than 0.6 points.
 - **A reader that says nothing** has no silent error either. That is why no silent error stands here without the share that is accepted.
@@ -159,7 +159,7 @@ It promises nothing. As seen: what is made on ours accepts 85.0% of FATURA's val
 
 - **The evidence check of the plan**, whether a value appears among A's words near its place. The words of CORD's receipts are withheld, so the sign would tell the source apart and nothing else could be learned from it there. It would be the strongest sign against a made-up value, and the first thing to bring back when there are papers whose words may be kept.
 - **The blur score** of the plan: no picture is opened in this entry.
-- **The curve of documents opened** goes to entry 19 by name, with the desk.
+- **The curve of documents opened** goes to entry 19 by name, with the scorecard.
 - One calibrator for each field, and mending a value: `core` never mends one silently.
 - Drawings: the curves are tables, in the results files.
 - Not taken up from the reviews of entry 14: marks a reader keeps back, whether B gives the same answer on another processor, and holding the runner's own verdicts against ours once more.
