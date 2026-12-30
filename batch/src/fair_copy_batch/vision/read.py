@@ -3,13 +3,20 @@ import math
 import re
 from dataclasses import dataclass
 
-from fair_copy_batch.mapper.rules import Mapped, Read, currency_of_total, detect
+from fair_copy_batch.mapper.rules import (
+    PERIOD_SPLIT,
+    Mapped,
+    Read,
+    currency_of_total,
+    detect,
+)
 from fair_copy_batch.mapper.words import Line, Word
-from fair_copy_batch.vision.form import CELLS, HEADER, LINES
+from fair_copy_batch.vision.form import AMOUNTS, CELLS, DETAILS, PARTIES, PARTY, PERIOD
 
 Answer = dict[str, object]
 Span = tuple[int, int]
 Told = dict[str, tuple[str | None, Span]]
+Given = dict[str, tuple[str, str]]
 
 CUT_OFF = "the answer was cut off at the limit"
 LOOPS = "the answer repeats one line over and over"
@@ -17,17 +24,7 @@ NO_FORM = "the answer is not the form"
 EMPTY = "the answer is empty"
 REFUSALS = (CUT_OFF, LOOPS, NO_FORM, EMPTY)
 MOST_REPEATS = 8
-FROM_THE_LAST_PAGE = {
-    "subtotal",
-    "discount",
-    "taxRate",
-    "tax",
-    "serviceCharge",
-    "rounding",
-    "total",
-    "amountDue",
-    "bankAccount",
-}
+PERCENT = re.compile(r"\d{1,2}(?:[.,]\d{1,2})?\s*%")
 GAP = re.compile(r"\s*")
 DECODER = json.JSONDecoder()
 
@@ -84,15 +81,81 @@ def value_at(told: Told, path: str) -> str:
     return "" if value.strip().lower() == "null" else value.strip()
 
 
-def rows_told(told: Told) -> list[tuple[str, ...]]:
-    indexes = {int(path.split(".")[1]) for path in told if path.startswith(f"{LINES}.")}
-    return [
-        tuple(value_at(told, f"{LINES}.{index}.{cell}") for cell in CELLS)
-        for index in sorted(indexes)
+def within(told: Told, name: str) -> list[int]:
+    return sorted(
+        {int(path.split(".")[1]) for path in told if path.startswith(f"{name}.")}
+    )
+
+
+def header_told(told: Told) -> Given:
+    found: Given = {}
+
+    def give(name: str, path: str) -> None:
+        text = value_at(told, path)
+        if text or name not in found:
+            found[name] = (text, path)
+
+    for party in PARTIES:
+        for part, name in PARTY.items():
+            give(f"{party}{name}", f"{party}.{part}")
+    slots = [(asked, name) for asked, name in (*DETAILS.items(), *AMOUNTS.items())]
+    for asked, name in slots:
+        if asked in told:
+            give(name, asked)
+    if PERIOD in told:
+        found.update(period_told(told, PERIOD))
+    for index in reversed(within(told, "details")):
+        asked = value_at(told, f"details.{index}.field")
+        path = f"details.{index}.value"
+        if asked == PERIOD:
+            found.update(period_told(told, path))
+        elif asked in DETAILS:
+            give(DETAILS[asked], path)
+    rates = set()
+    for index in within(told, "amounts"):
+        asked = value_at(told, f"amounts.{index}.field")
+        if asked in AMOUNTS:
+            give(AMOUNTS[asked], f"amounts.{index}.value")
+        if asked in ("tax", "tax_rate"):
+            label = f"amounts.{index}.label"
+            rates |= {(rate, label) for rate in PERCENT.findall(value_at(told, label))}
+    if "taxRate" not in found and len({rate for rate, _ in rates}) == 1:
+        found["taxRate"] = next(iter(rates))
+    return found
+
+
+def period_told(told: Told, path: str) -> Given:
+    ends = PERIOD_SPLIT.split(value_at(told, path))
+    return (
+        {"periodStart": (ends[0], path), "periodEnd": (ends[1], path)}
+        if len(ends) == 2
+        else {}
+    )
+
+
+def rows_told(told: Told) -> list[Given]:
+    rows = [
+        {
+            name: (value_at(told, path), path)
+            for cell, name in CELLS.items()
+            if (path := f"lines.{index}.{cell}") in told
+        }
+        for index in within(told, "lines")
+    ]
+    columns = [
+        value_at(told, f"columns.{index}.field") for index in within(told, "columns")
+    ]
+    return rows + [
+        {
+            CELLS[column]: (value_at(told, path), path)
+            for at, column in enumerate(columns)
+            if column in CELLS and (path := f"rows.{index}.{at}") in told
+        }
+        for index in within(told, "rows")
     ]
 
 
-def longest_repeat(rows: list[tuple[str, ...]]) -> int:
+def longest_repeat(rows: list[list[str]]) -> int:
     longest, run = 0, 0
     for index, row in enumerate(rows):
         run = run + 1 if index and row == rows[index - 1] else 1
@@ -113,7 +176,10 @@ def told_by(answer: Answer) -> Told:
         raise RefusedAnswerError(NO_FORM) from error
     if not any(value_at(told, path) for path in told):
         raise RefusedAnswerError(EMPTY)
-    if longest_repeat(rows) > MOST_REPEATS:
+    if (
+        longest_repeat([[text for text, _ in row.values()] for row in rows])
+        > MOST_REPEATS
+    ):
         raise RefusedAnswerError(LOOPS)
     return told
 
@@ -156,29 +222,21 @@ def read_of(answers: list[Answer]) -> Reading:
     ]
     mapped = Mapped(*detect([Line(texts)]))
     features: dict[str, list[float]] = {}
-    for asked, name in HEADER.items():
-        order = range(len(pages))
-        for page in reversed(order) if name in FROM_THE_LAST_PAGE else order:
-            value = value_at(pages[page], asked)
-            if asked in likely[page] and (value or name not in features):
-                features[name] = likely[page][asked]
-            if value:
-                mapped.fields[name] = (value, [])
-                break
     for told, chance in zip(pages, likely, strict=True):
-        for index, cells in enumerate(rows_told(told)):
+        for name, (value, path) in header_told(told).items():
+            last = name in AMOUNTS.values()
+            if value and (last or name not in mapped.fields):
+                mapped.fields[name] = (value, [])
+                features[name] = chance[path]
+            features.setdefault(name, chance[path])
+        for cells in rows_told(told):
             row: dict[str, Read] = {
-                name: (value, [])
-                for name, value in zip(CELLS.values(), cells, strict=True)
-                if value
+                name: (value, []) for name, (value, _) in cells.items() if value
             }
             if row:
+                at = f"lineItems.{len(mapped.rows)}"
                 features.update(
-                    {
-                        f"lineItems.{len(mapped.rows)}.{name}": chance[path]
-                        for asked, name in CELLS.items()
-                        if (path := f"{LINES}.{index}.{asked}") in chance
-                    }
+                    {f"{at}.{name}": chance[path] for name, (_, path) in cells.items()}
                 )
                 mapped.rows.append(row)
     currency_of_total(mapped)
