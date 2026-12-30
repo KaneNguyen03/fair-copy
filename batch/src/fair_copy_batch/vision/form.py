@@ -54,15 +54,11 @@ CELLS = {
     "discount": "discount",
     "tax_rate": "taxRate",
 }
-COLUMNS = "columns"
 LINES = "lines"
 PRINTED: dict[str, object] = {"anyOf": [{"type": "string"}, {"type": "null"}]}
 
 
-def closed(names: list[str], **more: object) -> dict[str, object]:
-    parts = {
-        name: more.pop(name) if name in more else PRINTED for name in (*names, *more)
-    }
+def closed(parts: dict[str, object]) -> dict[str, object]:
     return {
         "type": "object",
         "properties": parts,
@@ -71,24 +67,20 @@ def closed(names: list[str], **more: object) -> dict[str, object]:
     }
 
 
-TABLE = [*([COLUMNS] if "columns" in FORM else []), LINES]
-ORDER = [*DETAILS, *SUMS, *TABLE] if "sums-first" in FORM else [*DETAILS, *TABLE, *SUMS]
+TABLE: dict[str, object] = {
+    LINES: {"type": "array", "items": closed(dict.fromkeys(CELLS, PRINTED))}
+}
+AMOUNTS: dict[str, object] = dict.fromkeys(SUMS, PRINTED)
 SCHEMA = closed(
-    [TITLE, *PARTIES, *ORDER],
-    **(
-        {COLUMNS: {"type": "array", "items": {"type": "string"}}}
-        if "columns" in FORM
-        else {}
-    ),
-    lines={"type": "array", "items": closed([*CELLS])},
+    {
+        **dict.fromkeys((TITLE, *PARTIES, *DETAILS), PRINTED),
+        **({**AMOUNTS, **TABLE} if "sums-first" in FORM else {**TABLE, **AMOUNTS}),
+    }
 )
 ASKED = {
     "table": """lines: every line of goods or services on this page, from top to \
 bottom: its description, quantity, unit_price, amount, discount and tax_rate, as that \
 line prints them. Where a line prints a single amount, that is its amount.
-""",
-    "headings": """columns: the headings of the table of goods or services, from left \
-to right; an empty list where no headings are printed.
 """,
     "sums": """subtotal: the sum before tax.
 tax_rate: the rate of tax, where one rate is printed for the whole document.
@@ -100,9 +92,10 @@ rounding: an amount that rounds the total, where a line of its own prints it.
 amount_due: an amount still to pay, where a line of its own prints it beside the total.
 """,
 }
-TABLE_ASKED = (ASKED["headings"] if "columns" in FORM else "") + ASKED["table"]
 REST = (
-    ASKED["sums"] + TABLE_ASKED if "sums-first" in FORM else TABLE_ASKED + ASKED["sums"]
+    ASKED["sums"] + ASKED["table"]
+    if "sums-first" in FORM
+    else ASKED["table"] + ASKED["sums"]
 )
 PROMPT = f"""This picture is one page of a business document. Copy what is printed on \
 it into the form. Answer with the JSON alone.

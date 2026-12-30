@@ -1,13 +1,16 @@
 import argparse
+import json
 from pathlib import Path
 
 from fair_copy_batch.reader import pictures
+from fair_copy_batch.reader.checks import SOURCES
 from fair_copy_batch.reader.command import written
 from fair_copy_batch.reader.truths import truths_of
+from fair_copy_batch.vision.frozen import refuse_what_moved
+from fair_copy_batch.vision.runs import collected
 from fair_copy_batch.vision.shards import drafts_of, packed, papers_read
 
-SOURCES = ("generated", "cord", "fatura")
-STEPS = ("pictures", "fields", "truths", "pack")
+STEPS = ("pictures", "fields", "truths", "pack", "collect")
 
 
 def main(arguments: list[str]) -> int:
@@ -20,10 +23,15 @@ def main(arguments: list[str]) -> int:
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--of", type=int, default=1)
     parser.add_argument("--private", type=Path, default=Path("."))
+    parser.add_argument("--shards", type=Path)
     parser.add_argument("--data", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path)
     options = parser.parse_args(arguments)
     private: Path = options.private
+    refuse_what_moved(options.split)
+    if options.step == "collect":
+        print(json.dumps(collected(options.split, options.shards)))
+        return 0
     items = pictures.shard_of(options.split, options.source, options.shard, options.of)
     if options.step == "pictures":
         pictures.written(options.split, options.source, items, options.data, private)

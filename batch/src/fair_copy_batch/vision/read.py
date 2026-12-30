@@ -15,6 +15,11 @@ CUT_OFF = "the answer was cut off at the limit"
 LOOPS = "the answer repeats one line over and over"
 NO_FORM = "the answer is not the form"
 EMPTY = "the answer is empty"
+FEATURES = (
+    "lowest probability of its tokens",
+    "mean probability of its tokens",
+    "tokens",
+)
 REFUSALS = (CUT_OFF, LOOPS, NO_FORM, EMPTY)
 MOST_REPEATS = 8
 FROM_THE_LAST_PAGE = {
@@ -33,6 +38,10 @@ DECODER = json.JSONDecoder()
 
 
 class RefusedAnswerError(Exception):
+    pass
+
+
+class StrayTokensError(Exception):
     pass
 
 
@@ -123,10 +132,11 @@ def probabilities(answer: Answer, told: Told) -> dict[str, list[float]]:
     tokens = answer["tokens"]
     assert isinstance(tokens, list)
     spans, at = [], 0
-    for text, logprob in tokens:
-        end = at + len(str(text).encode("latin-1"))
-        spans.append((at, end, float(logprob)))
-        at = end
+    for length, logprob in zip(tokens[::2], tokens[1::2], strict=True):
+        spans.append((at, at + length, float(logprob)))
+        at += length
+    if at != len(content.encode()):
+        raise StrayTokensError(f"{at} bytes of tokens for another answer")
     found = {}
     for path, (_, (start, end)) in told.items():
         first, last = (len(content[:cut].encode()) for cut in (start, end))
