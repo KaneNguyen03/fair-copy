@@ -10,11 +10,11 @@ SETTINGS: dict[str, object] = {
     "temperature": 0,
     "threads": 4,
     "context": 8192,
-    "most answer tokens": 5000,
+    "most answer tokens": 4000,
     "prompt cache": "off",
     "probabilities": "of the raw logits, before the form closes any token",
 }
-FORM = os.environ.get("FORM", "long")
+FORM = os.environ.get("FORM", "short")
 TITLE = "title"
 PARTIES = {
     "supplier_name": "supplierName",
@@ -51,7 +51,6 @@ CELLS = {
     "quantity": "quantity",
     "unit_price": "unitPrice",
     "amount": "amount",
-    "discount": "discount",
     "tax_rate": "taxRate",
 }
 LINES = "lines"
@@ -75,11 +74,10 @@ SCHEMA = closed(
     }
 )
 EMPTY_PLACES = {
-    "long": """Most pages print only some of these values. For each one that this page \
-does not print, answer null. Never write 0 for a value that is not printed, and never \
-copy a value into a second place because the place is empty.""",
     "short": """Where the page prints nothing for a place in the form, answer null: \
 never 0, and never a value copied from another place.""",
+    "guess": """Where the page prints nothing for a place in the form, answer null. An \
+empty place is right; a guess, a 0 or a value copied from another place is wrong.""",
 }[FORM]
 PROMPT = f"""This picture is one page of a business document. Copy what is printed on \
 it into the form. Answer with the JSON alone.
@@ -112,12 +110,12 @@ discount: an amount taken off the sum, where a line of its own prints it.
 service_charge: an amount for service, where a line of its own prints it.
 rounding: an amount that rounds the total, where a line of its own prints it.
 amount_due: an amount still to pay, where a line of its own prints it beside the total.
-lines: every line of goods or services on this page, from top to bottom. Of each: its \
+lines: every line of goods or services on this page, from top to bottom; goods printed \
+on one row with their count and price on the next are one line. Of each: its \
 description, what was sold; its quantity, how many were sold, never the line's own \
 number and never a figure out of the description; its unit_price, the price of one; \
-its amount, the price of the whole line; its discount and its tax_rate, where the line \
-prints them. Goods printed on one row with their count and price on the next are one \
-line."""
+its amount, the price of the whole line; its tax_rate, where the line prints one. \
+Where a line prints a single amount, that is its amount, and its unit_price is null."""
 
 
 def model_hashes() -> dict[str, str]:

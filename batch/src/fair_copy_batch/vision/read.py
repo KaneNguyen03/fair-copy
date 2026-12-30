@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from fair_copy_batch.mapper.rules import Mapped, Read, currency_of_total, detect
 from fair_copy_batch.mapper.words import Line, Word
-from fair_copy_batch.vision.form import CELLS, HEADER, LINES
+from fair_copy_batch.vision.form import CELLS, HEADER, LINES, TITLE
 
 Answer = dict[str, object]
 Span = tuple[int, int]
@@ -120,7 +120,7 @@ def told_by(answer: Answer) -> Told:
         rows = rows_told(told)
     except (ValueError, KeyError, IndexError) as error:
         raise RefusedAnswerError(NO_FORM) from error
-    if not any(value_at(told, path) for path in told):
+    if not any(value_at(told, path) for path in told if path != TITLE):
         raise RefusedAnswerError(EMPTY)
     if longest_repeat(rows) > MOST_REPEATS:
         raise RefusedAnswerError(LOOPS)

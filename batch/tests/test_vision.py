@@ -10,7 +10,7 @@ def test_the_form_asks_for_every_field_once_and_for_the_lines_as_a_list() -> Non
     parts = SCHEMA["properties"]
     assert isinstance(parts, dict)
     assert sorted(HEADER.values()) == sorted(FIELDS)
-    assert sorted(CELLS.values()) == sorted(ROW_CELLS)
+    assert {*CELLS.values(), "discount"} == set(ROW_CELLS)
     assert set(parts) == {TITLE, *HEADER, LINES}
     assert SCHEMA["required"] == list(parts)
     line = parts[LINES]
