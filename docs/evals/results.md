@@ -224,7 +224,7 @@ A page takes 1.1 seconds on calibration and 0.9 on test, 3.1 at most, on four pr
 
 ## Extractor B: Qwen3-VL-2B, one form for every paper
 
-Read once on each split on 30 December 2026, with the prompt, the form, the model and the settings frozen beforehand ([test-looks.md](test-looks.md)). B's figure on CORD is that of a model that may have seen these very receipts, more surely than A's may, so no sentence here sets B above A on receipts without that. B gives no confidence yet. It leaves a line's discount out by design, three values on test and eight on calibration.
+Read once on each split on 30 December 2026, with the prompt, the form, the model and the settings frozen beforehand ([test-looks.md](test-looks.md)). B's figure on CORD is that of a model that may have seen these very receipts, more surely than A's may, so no sentence here sets B above A on receipts without that. B gives no confidence yet. It leaves a line's discount out by design; the calibration key holds three, which A leaves out too, and the test key none.
 
 | Test                                           | Papers | Values right: B      | A                    | A's rules on perfect words | Papers wholly right: B | A                    |
 | ---------------------------------------------- | ------ | -------------------- | -------------------- | -------------------------- | ---------------------- | -------------------- |
@@ -387,7 +387,7 @@ How often, of a right value and a faulty one drawn at random, the right one has 
 | all steps                                           | 729.8                  | 406.1           |
 | all jobs, as GitHub counts them                     | 739.8                  | 415.8           |
 
-The pass over both splits took 19.3 runner-hours of the 40 the plan allows, and no money. A page of ours takes 190 seconds on average, half of it to look at the picture and half to write some 840 tokens; a receipt 87, a FATURA page 66; the longest took 10.8 minutes, an answer that ran to its limit. That is about 190 times what A takes. The development runs before and beside it took 34.0 runner-hours more, so the whole entry took 53.3. The model files and FATURA's archive were fetched from their hosts once and came from the cache after that.
+The pass over both splits took 19.3 runner-hours of the 40 the plan allows, and no money. A page of ours takes 190 seconds on average, half of it to look at the picture and half to write some 840 tokens; a receipt 87, a FATURA page 66; the longest took 10.8 minutes, an answer that ran to its limit. The reading takes about ninety times as long as A's. The development runs before and beside it took 34.0 runner-hours more, so the whole entry took 53.3. The model files and FATURA's archive were fetched from their hosts once and came from the cache after that.
 
 ## A and B together, value by value
 

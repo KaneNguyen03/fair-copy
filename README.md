@@ -63,7 +63,7 @@ A paper of ours holds 50 values on average, a receipt or a FATURA page seven, so
 | CORD, real receipts, possibly seen in training       | 81.3% (70.7 to 90.8) | 65.3% (54.3 to 75.3) | 161 of 363                                   | 5   |
 | FATURA, synthetic, layouts copied from real invoices | 87.3% (81.7 to 91.8) | 91.9% (87.6 to 95.7) | 51 of 174                                    | 14  |
 
-Over all test papers B has 92.6% and A 90.2%, a difference that could be chance. B writes 22 of 43 Vietnamese names right and A none. B also has 12 wrong totals of 135 for A's 4, and it leaves hardly a place empty: 15 of the 150 papers are wholly right for B, 35 for A. The three wrong totals that no rule marks add up exactly, because B made the parts too. Where the two give the same value it is right on 4,015 of 4,029 places, and a perfect choice between them would have 96.7%. How to choose is the next entry.
+Over all test papers B has 92.6% and A 90.2%, a difference that could be chance. B writes 22 of 43 Vietnamese names right and A none. B also has 12 wrong totals of 135 for A's 4, and it fills one empty place in five, so 15 of the 150 papers are wholly right for B and 35 for A. The three wrong totals that no rule marks add up exactly, because B made the parts too. Where the two give the same value it is right on 4,015 of 4,029 places, and a perfect choice between them would have 96.7%. How to choose is the next entry.
 
 **The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 

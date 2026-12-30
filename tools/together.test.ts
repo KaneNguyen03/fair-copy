@@ -1,10 +1,8 @@
 import type { Document } from "@fair-copy/core";
 import { describe, expect, it } from "vitest";
 import { type AnyField, fieldNames } from "../evals/src/fields.ts";
-import type { KeyEntry } from "../evals/src/score.ts";
-import type { Results } from "../evals/src/score.ts";
 import { readingsOf } from "../evals/src/prediction.ts";
-import { scorecards } from "../evals/src/score.ts";
+import { type KeyEntry, type Results, scorecards } from "../evals/src/score.ts";
 import { givenOn, inventedReport, inventedTable } from "./invented.ts";
 import { bound, inOrder, signals, signalsTable } from "./signals.ts";
 import { checkedPrediction, doubt, entries, threshold } from "./score.ts";
