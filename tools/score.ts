@@ -462,7 +462,13 @@ const withheldReason = {
   reason: "withheld",
   at: [],
 };
-const valueKinds = new Set(["money", "unitPrice", "quantity", "rate", "date"]);
+export const valueKinds = new Set([
+  "money",
+  "unitPrice",
+  "quantity",
+  "rate",
+  "date",
+]);
 
 const placeless = (value: unknown): unknown =>
   Array.isArray(value)

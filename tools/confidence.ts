@@ -1,12 +1,15 @@
 import {
+  type BankAccount,
   formatAmount,
   formatQuantity,
   formatRate,
+  formatTaxId,
   formatUnitPrice,
   type Money,
   type Quantity,
   type Rate,
   type Situation,
+  type TaxId,
   type UnitPrice,
 } from "@fair-copy/core";
 import { straight } from "../evals/src/bends.ts";
@@ -24,7 +27,13 @@ import {
   type Scored,
   scoreDocument,
 } from "../evals/src/document.ts";
-import { type AnyField, type CellName, hasValue } from "../evals/src/fields.ts";
+import {
+  type AnyField,
+  type CellName,
+  cellKinds,
+  fieldKinds,
+  hasValue,
+} from "../evals/src/fields.ts";
 import { ece } from "../evals/src/intervals.ts";
 import { readingsOf } from "../evals/src/prediction.ts";
 import { type Row, scoreRows } from "../evals/src/rows.ts";
@@ -37,8 +46,21 @@ import {
   type Scorecard,
   silentWithMadeUp,
 } from "../evals/src/summary.ts";
-import { isCord, papersOf, percent, rows, theFit, told } from "./merge.ts";
-import { checkedPrediction, flagsAgain, threshold } from "./score.ts";
+import {
+  isCord,
+  papersOf,
+  percent,
+  refuseWhatMoved,
+  rows,
+  theFit,
+  told,
+} from "./merge.ts";
+import {
+  checkedPrediction,
+  flagsAgain,
+  threshold,
+  valueKinds,
+} from "./score.ts";
 import { groups, pairsOf } from "./together.ts";
 
 type Files = { writeFileSync: (path: string, data: string) => void };
@@ -58,17 +80,22 @@ type Given = {
   given: unknown;
   truth: unknown;
 };
+type Unjudged = {
+  why: "no label" | "doubtful" | "unsettled";
+  accepted: boolean;
+  differs: boolean;
+};
 type One = {
   paper: Paper;
   card: Scorecard;
   reading: Reading;
   given: Given[];
+  unjudged: Unjudged[];
   asked: number;
   stops: string[];
   perfect: number;
 };
 type Point = { right: boolean; confidence: number };
-type Pair = [number, number];
 
 const rowsOf = (document: Reading["document"]): Row[] =>
   document?.lineItems.status === "read"
@@ -113,33 +140,44 @@ const reasons: Partial<Record<Situation, string>> = {
 };
 const others = {
   missing: "a field its kind needs is not given",
-  unread: "something printed and not read as a value",
+  unread: "a text that was not read as a value",
+  withheld: "a receipt's text, which this project withholds itself",
   marked: "a mark of the checks",
 };
 
+const withoutAValue = ({ entry }: Paper, reading: Reading): string[] => {
+  const all = [
+    ...Object.entries(reading.document?.fields ?? {}).map(
+      ([name, field]) => [fieldKinds[name as "total"], field] as const,
+    ),
+    ...rowsOf(reading.document).flatMap((row) =>
+      Object.entries(row).flatMap(([cell, field]) =>
+        cell === "at" ? [] : [[cellKinds[cell as CellName], field] as const],
+      ),
+    ),
+  ] as [string, AnyField][];
+  return all.flatMap(([kind, field]) =>
+    field.status !== "read" || hasValue(field)
+      ? []
+      : entry.source === "cord" && !valueKinds.has(kind)
+        ? [others.withheld]
+        : [others.unread],
+  );
+};
+
 const stopsOf = (
-  { entry }: Paper,
+  paper: Paper,
   reading: Reading,
   asked: ReadonlySet<Situation>,
 ): string[] => {
-  const all = [
-    ...Object.values(reading.document?.fields ?? {}),
-    ...rowsOf(reading.document).flatMap((row) =>
-      Object.entries(row).flatMap(([cell, field]) =>
-        cell === "at" ? [] : [field],
-      ),
-    ),
-  ] as AnyField[];
-  const missing = required[entry.truth.kind].some((name) => {
+  const missing = required[paper.entry.truth.kind].some((name) => {
     const field = fieldAt(reading.document, name);
     return field === undefined || !hasValue(field);
   });
   return [
     ...[...asked].map((situation) => reasons[situation] ?? situation),
     ...(missing ? [others.missing] : []),
-    ...(all.some((field) => field.status === "read" && !hasValue(field))
-      ? [others.unread]
-      : []),
+    ...new Set(withoutAValue(paper, reading)),
     ...(reading.flagged.length > 0 ? [others.marked] : []),
   ];
 };
@@ -185,9 +223,25 @@ const oneOf = (
   const asked = [...evidence.values()].filter(
     ({ path }) => (reading.confidence[path] ?? 0) < threshold,
   );
+  const verdicts = new Map(scored.values.map((one) => [one.path, one]));
+  const strays = new Set(scored.stray.map(({ path }) => path));
+  const unjudged = [...evidence.keys()].flatMap((path): Unjudged[] => {
+    const value = verdicts.get(path);
+    const taken = (reading.confidence[path] ?? 0) >= threshold;
+    if (strays.has(path)) {
+      return [];
+    }
+    if (value === undefined) {
+      return [{ why: "no label", accepted: taken, differs: false }];
+    }
+    return value.verdict === "doubtful" || value.verdict === "unsettled"
+      ? [{ why: value.verdict, accepted: taken, differs: value.differs }]
+      : [];
+  });
   return {
     paper,
     reading,
+    unjudged,
     card: { ...entry, scored },
     given: [
       ...scored.values.flatMap(({ path, verdict }) =>
@@ -253,6 +307,9 @@ export const everyOne = (split: string): One[] => {
 const round = (value: number, digits = 4): number =>
   Math.round(value * 10 ** digits) / 10 ** digits;
 
+const share = (part: number, of: number): number | null =>
+  of === 0 ? null : round(part / of);
+
 const count = <T>(all: readonly T[], what: (one: T) => boolean): number =>
   all.filter(what).length;
 
@@ -265,7 +322,7 @@ const printedOn = ({ card }: One): number =>
 
 export const caught = (points: readonly Point[], share: number): number => {
   const faults = count(points, ({ right }) => !right);
-  const levels = new Map<number, Pair>();
+  const levels = new Map<number, [number, number]>();
   for (const { confidence, right } of points) {
     const [all, wrong] = levels.get(confidence) ?? [0, 0];
     levels.set(confidence, [all + 1, wrong + (right ? 0 : 1)]);
@@ -287,19 +344,25 @@ const easy = ({ field, given }: Given): boolean =>
   (given as { milli?: number } | undefined)?.milli === 1000 ||
   (given as { milliPercent?: number } | undefined)?.milliPercent === 0;
 
-type Shares = { coverage: number; faults: number };
+type Shares = { coverage: number | null; faults: number | null };
 
 const sharesOf = (all: readonly One[]): Shares => {
   const given = all.flatMap((one) => one.given).filter(accepted);
   const right = count(given, (one) => one.right);
+  const printed = all.reduce((sum, one) => sum + printedOn(one), 0);
   return {
-    coverage: right / all.reduce((sum, one) => sum + printedOn(one), 0),
-    faults: given.length === 0 ? 0 : (given.length - right) / given.length,
+    coverage: printed === 0 ? null : right / printed,
+    faults: given.length === 0 ? null : (given.length - right) / given.length,
   };
 };
 
-const mean = (values: readonly number[]): number =>
-  values.reduce((sum, one) => sum + one, 0) / values.length;
+const mean = (values: readonly (number | null)[]): number | null => {
+  const counted = values.filter((one) => one !== null);
+  return share(
+    counted.reduce((sum, one) => sum + one, 0),
+    counted.length,
+  );
+};
 
 const middle = (values: readonly number[]): number =>
   [...values].sort((one, other) => one - other)[
@@ -325,10 +388,10 @@ type AtThreshold = {
   confidence: string;
   threshold: number;
   accepted: number;
-  coverage: number;
+  coverage: number | null;
   faults: number;
   faultAmongAccepted: number | null;
-  silentWithMadeUp: number;
+  silentWithMadeUp: number | null;
   papers: number;
   papersNotWhole: number;
 };
@@ -351,10 +414,10 @@ const atThreshold = (
     confidence,
     threshold: at,
     accepted: taken,
-    coverage: round((taken - faults) / printed),
+    coverage: share(taken - faults, printed),
     faults,
-    faultAmongAccepted: taken === 0 ? null : round(faults / taken),
-    silentWithMadeUp: round(faults / printed),
+    faultAmongAccepted: share(faults, taken),
+    silentWithMadeUp: share(faults, printed),
     papers: count(cards, ({ scored }) => scored.accepted),
     papersNotWhole: count(
       cards,
@@ -368,28 +431,30 @@ const pointsBy = (
   by: "confidence" | "own" | "fit",
 ): Point[] => given.map((one) => ({ right: one.right, confidence: one[by] }));
 
-const eces = (given: readonly Given[], by: "confidence" | "fit"): Pair => [
-  round(
-    ece(
-      pointsBy(
-        given.filter(
-          ({ verdict }) => verdict === "right" || verdict === "wrong",
-        ),
-        by,
-      ),
-      straight,
+const gap = (points: readonly Point[]): number | null =>
+  points.length === 0 ? null : round(ece(points, straight));
+
+const eces = (
+  given: readonly Given[],
+  by: "confidence" | "fit",
+): [number | null, number | null] => [
+  gap(
+    pointsBy(
+      given.filter(({ verdict }) => verdict === "right" || verdict === "wrong"),
+      by,
     ),
   ),
-  round(ece(pointsBy(given, by), straight)),
+  gap(pointsBy(given, by)),
 ];
 
-export type Report = ReturnType<typeof confidence>;
+export type Report = ReturnType<typeof reportOf>;
 
-export const confidence = (split: string) => {
-  const all = everyOne(split);
+export const reportOf = (split: string, all: readonly One[]) => {
   const given = all.flatMap((one) => one.given);
   const under = given.filter((one) => !accepted(one));
-  const share = under.length / given.length;
+  const askedShare = share(under.length, given.length);
+  const faults = count(given, (one) => !one.right);
+  const unjudged = all.flatMap((one) => one.unjudged);
   const belonging = Object.entries(groups).flatMap(
     ([name, { slice, belongs }]) => {
       const members = all.filter(({ paper }) => belongs(paper.entry));
@@ -401,8 +466,8 @@ export const confidence = (split: string) => {
     const without = sharesOf(all.filter((other) => other !== one));
     return {
       id: one.paper.entry.id,
-      coverage: without.coverage - whole.coverage,
-      faults: without.faults - whole.faults,
+      coverage: (without.coverage ?? 0) - (whole.coverage ?? 0),
+      faults: (without.faults ?? 0) - (whole.faults ?? 0),
     };
   });
   const furthest = (what: "coverage" | "faults") => {
@@ -417,9 +482,8 @@ export const confidence = (split: string) => {
     "the reader's own figure": round(caught(pointsBy(given, "own"), at)),
     "the fit, not chosen": round(caught(pointsBy(given, "fit"), at)),
     agreement: round(caught(pointsBy(given, "confidence"), at)),
-    perfect: round(
-      Math.min(1, at / (count(given, (one) => !one.right) / given.length)),
-    ),
+    perfect:
+      faults === 0 ? 1 : round(Math.min(1, (at * given.length) / faults)),
   });
   return {
     split,
@@ -433,6 +497,9 @@ export const confidence = (split: string) => {
         );
         const own = members.flatMap((one) => one.given);
         const best = members.reduce((sum, one) => sum + one.perfect, 0);
+        const taken = members
+          .flatMap((one) => one.unjudged)
+          .filter((one) => one.accepted);
         return [
           name,
           {
@@ -447,7 +514,9 @@ export const confidence = (split: string) => {
             askedRight: count(own, (one) => !accepted(one) && one.right),
             askedFaulty: count(own, (one) => !accepted(one) && !one.right),
             untold: found.untold.untold,
-            unchecked: found.unchecked,
+            unchecked: count(taken, ({ why }) => why !== "doubtful"),
+            acceptedDoubtful: count(taken, ({ why }) => why === "doubtful"),
+            acceptedDoubtfulDiffers: count(taken, ({ differs }) => differs),
             eitherRight: best,
             droppedByTheMerge: best - found.values.right,
             whole: found.whole,
@@ -511,25 +580,13 @@ export const confidence = (split: string) => {
       return {
         leftOut: given.length - hard.length,
         printed,
-        coverage: round(right / printed),
-        faultAmongAccepted: round((taken.length - right) / taken.length),
+        coverage: share(right, printed),
+        faultAmongAccepted: share(taken.length - right, taken.length),
       };
     })(),
     everyPaperAlike: {
-      coverage: round(
-        mean(
-          all.flatMap((one) =>
-            printedOn(one) > 0 ? [sharesOf([one]).coverage] : [],
-          ),
-        ),
-      ),
-      faultAmongAccepted: round(
-        mean(
-          all.flatMap((one) =>
-            one.given.some(accepted) ? [sharesOf([one]).faults] : [],
-          ),
-        ),
-      ),
+      coverage: mean(all.map((one) => sharesOf([one]).coverage)),
+      faultAmongAccepted: mean(all.map((one) => sharesOf([one]).faults)),
       furthest: { coverage: furthest("coverage"), faults: furthest("faults") },
     },
     faultsAccepted: given
@@ -541,10 +598,13 @@ export const confidence = (split: string) => {
         given: value ?? null,
         truth: truth ?? null,
       })),
-    curve: [...askedShares, share]
+    curve: [
+      ...askedShares,
+      ...(given.length === 0 ? [] : [under.length / given.length]),
+    ]
       .sort((one, other) => one - other)
       .map((at) => curve(at)),
-    askedShare: round(share),
+    askedShare,
     thresholds: [
       ...ownThresholds.map((at) =>
         atThreshold(all, "agreement", ({ reading }) => reading.confidence, at),
@@ -576,8 +636,11 @@ export const confidence = (split: string) => {
           const some = own.filter((one) => one.alike === alike);
           return {
             values: some.length,
-            confidence: round(mean(some.map((one) => one.confidence))),
-            right: round(count(some, (one) => one.right) / some.length),
+            confidence: mean(some.map((one) => one.confidence)),
+            right: share(
+              count(some, (one) => one.right),
+              some.length,
+            ),
           };
         };
         return members.length === 0
@@ -597,11 +660,22 @@ export const confidence = (split: string) => {
     ),
     questions: {
       median: middle(all.map(({ asked }) => asked)),
-      most: Math.max(...all.map(({ asked }) => asked)),
+      most: Math.max(0, ...all.map(({ asked }) => asked)),
       without: count(all, ({ asked }) => asked === 0),
       right: count(under, (one) => one.right),
       faulty: count(under, (one) => !one.right),
-      unchecked: all.reduce((sum, { asked }) => sum + asked, 0) - under.length,
+      withoutALabel: count(
+        unjudged,
+        (one) => !one.accepted && one.why === "no label",
+      ),
+      doubtful: count(
+        unjudged,
+        (one) => !one.accepted && one.why === "doubtful",
+      ),
+      unsettled: count(
+        unjudged,
+        (one) => !one.accepted && one.why === "unsettled",
+      ),
     },
     stops: Object.fromEntries(
       [...Object.values(reasons), ...Object.values(others)].map((reason) => [
@@ -618,14 +692,24 @@ export const confidence = (split: string) => {
   };
 };
 
+export const confidence = (split: string): Report =>
+  reportOf(split, everyOne(split));
+
 const plain = (value: unknown): string => {
   if (typeof value !== "object" || value === null) {
     return typeof value === "string" ? value : "";
   }
+  if ("scheme" in value) {
+    const { scheme, bankCode, number } = value as BankAccount;
+    return [scheme, bankCode, number].filter((part) => part !== null).join(" ");
+  }
+  if ("id" in value) {
+    return formatTaxId(value as TaxId);
+  }
   return "minor" in value
     ? formatAmount(value as Money, "en-GB")
     : "micro" in value
-      ? formatUnitPrice(value as UnitPrice, "en-GB")
+      ? formatUnitPrice(value as UnitPrice, "en-GB", true)
       : "milli" in value
         ? formatQuantity(value as Quantity, "en-GB")
         : formatRate(value as Rate, "en-GB");
@@ -665,14 +749,16 @@ export const confidenceTable = (report: Report): string => {
             "silent error over the values printed, made-up ones in it",
             (one) => shown(one.silentWithMadeUp),
           ],
-          [
-            "the same as it was counted until entry 14",
-            (one) => shown(one.fieldSilent),
-          ],
+          ["the same, misread values alone", (one) => shown(one.fieldSilent)],
           ["asked, and it was right", (one) => one.askedRight],
           ["asked, and it was faulty", (one) => one.askedFaulty],
-          ["printed, and neither reader gives it", (one) => one.untold],
+          ["printed, and left out without a word", (one) => one.untold],
           ["accepted where the key says nothing", (one) => one.unchecked],
+          [
+            "accepted on a place too damaged to judge, and of them another value than the key's",
+            (one) =>
+              `${String(one.acceptedDoubtful)} and ${String(one.acceptedDoubtfulDiffers)}`,
+          ],
           ["right in either reader", (one) => one.eitherRight],
           ["of them not given by the merge", (one) => one.droppedByTheMerge],
           ["papers given wholly right", (one) => shown(one.whole)],
@@ -688,7 +774,7 @@ export const confidenceTable = (report: Report): string => {
     "",
     "## By field",
     "",
-    "The clerk is asked to look for a field that neither reader gives only where the kind of paper needs it: its paper stops. Every other value left out is left out without a word.",
+    "A printed value is left out without a word when neither reader gives anything in its place. Where one gives a text that is no value, the paper stops. The clerk is asked to look for a field that nobody gives only where the kind of paper needs it.",
     "",
     ...rows(
       [
@@ -699,7 +785,7 @@ export const confidenceTable = (report: Report): string => {
         "Accepted, made up",
         "Asked, right",
         "Asked, faulty",
-        "Neither gives it",
+        "Left out without a word",
         "Then the clerk is asked",
       ],
       Object.entries(fields).map(([field, one]) => [
@@ -819,7 +905,7 @@ export const confidenceTable = (report: Report): string => {
     "",
     "## The clerk's work",
     "",
-    `Of ${String(questions.right + questions.faulty)} values asked that the key can judge, ${String(questions.right)} were right and ${String(questions.faulty)} faulty; ${String(questions.unchecked)} more stand where the key says nothing. A paper has ${String(questions.median)} questions in the middle and ${String(questions.most)} at most; ${String(questions.without)} papers have none.`,
+    `Of ${String(questions.right + questions.faulty)} values asked that the key can judge, ${String(questions.right)} were right and ${String(questions.faulty)} faulty; ${String(questions.withoutALabel + questions.doubtful + questions.unsettled)} more it cannot: ${String(questions.withoutALabel)} have no label, ${String(questions.doubtful)} stand on a place too damaged to judge and ${String(questions.unsettled)} on an unsettled label. A paper has ${String(questions.median)} questions in the middle and ${String(questions.most)} at most; ${String(questions.without)} papers have none.`,
     "",
     ...rows(
       ["What stops a paper", "Papers", "By this alone"],
@@ -837,6 +923,9 @@ const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
 
 if (argv[1]?.endsWith("tools/confidence.ts")) {
   for (const split of argv.slice(2)) {
+    if (split === "test") {
+      refuseWhatMoved();
+    }
     const report = confidence(split);
     const path = `evals/results/confidence-${split}`;
     writeFileSync(`${path}.json`, `${JSON.stringify(report, null, 1)}\n`);

@@ -1,18 +1,25 @@
 import { type Document, frozen } from "@fair-copy/core";
 import { describe, expect, it } from "vitest";
 import { aim } from "../evals/src/choice.ts";
-import { gated } from "../evals/src/compare.ts";
+import { type Comparison, gated } from "../evals/src/compare.ts";
 import { fieldNames } from "../evals/src/fields.ts";
 import { type Prediction } from "../evals/src/prediction.ts";
 import type { Results } from "../evals/src/score.ts";
 import { compared } from "./compare.ts";
-import { caught, confidence, confidenceTable } from "./confidence.ts";
 import {
+  caught,
+  confidence,
+  confidenceTable,
+  everyOne,
+  reportOf,
+  type Report as Confidence,
+} from "./confidence.ts";
+import {
+  asItStands,
   calibration,
   choiceTable,
   choose,
   mergedPrediction,
-  moved,
   type Report,
   withoutAFigure,
 } from "./merge.ts";
@@ -30,9 +37,66 @@ const json = <T>(path: string): T => JSON.parse(text(path)) as T;
 const results = (name: string): string => `evals/results/${name}`;
 const predictionOf = (split: string): string =>
   `evals/predictions/a-and-b-merged-${split}.json`;
+const leastAccepted = 0.5;
 const read = ["calibration", "test"].filter((split) =>
   existsSync(predictionOf(split)),
 );
+
+type Gated = {
+  silentWithMadeUp: { share: number | null };
+  coverage: { share: number | null };
+  documentSilent: { right: number };
+};
+
+const missed = (
+  { silentWithMadeUp, coverage, documentSilent }: Gated,
+  worse: Record<string, string[]>,
+): string[] =>
+  [
+    ...((silentWithMadeUp.share ?? 1) > aim
+      ? ["threshold 3, silent error"]
+      : []),
+    ...((coverage.share ?? 0) <= leastAccepted
+      ? ["threshold 3, coverage"]
+      : []),
+    ...(documentSilent.right > 0 ? ["threshold 3, accepted papers"] : []),
+    ...Object.entries(worse).flatMap(([reader, figures]) =>
+      figures.map(
+        (figure) =>
+          `threshold 4, ${figure} against extractor ${reader.toUpperCase()}`,
+      ),
+    ),
+  ].sort();
+
+const againstReader = (reader: string, split: string): Comparison => {
+  const found = compared(
+    results(`extractor-${reader}-${split}.json`),
+    results(`a-and-b-merged-${split}.json`),
+  );
+  if ("refused" in found) {
+    throw new Error(found.refused.join("; "));
+  }
+  return found;
+};
+
+const missedOn = (split: string): string[] => {
+  const block = json<Results>(results(`a-and-b-merged-${split}.json`)).splits[
+    split
+  ]?.blocks["all"];
+  if (block === undefined) {
+    throw new Error(`no results on ${split}`);
+  }
+  const worse = ["a", "b"].map((reader) => [
+    reader,
+    againstReader(reader, split).gate.map(({ figure }) => figure),
+  ]);
+  return missed(block, Object.fromEntries(worse) as Record<string, string[]>);
+};
+
+const { test: told } = json<{ test: { gate: string; figure: string }[] }>(
+  "evals/misses.json",
+);
+const planLines = text("docs/plan.md").split("\n");
 
 describe("the choice", { timeout: 900_000 }, () => {
   it("is what the rule gives on calibration, made again", () => {
@@ -58,13 +122,16 @@ describe("the choice", { timeout: 900_000 }, () => {
   });
 
   it("stands on the calibrator, the readings and the keys of the record", () => {
-    expect(moved().filter((path) => !path.endsWith(".ts"))).toEqual([]);
+    const { calibrator, inputs } = json<ReturnType<typeof asItStands>>(
+      "evals/merge.frozen.json",
+    );
+    const now = asItStands();
+    expect(now.calibrator).toBe(calibrator);
+    expect(now.inputs).toEqual(inputs);
   });
 });
 
 describe.each(read)("the merge on %s", { timeout: 900_000 }, (split) => {
-  const merged = results(`a-and-b-merged-${split}.json`);
-
   it("is what core makes of the two committed readings", () => {
     const kept: Prediction = checkedPrediction(predictionOf(split));
     expect(mergedPrediction(split, kept.run.commit)).toEqual(kept);
@@ -80,36 +147,159 @@ describe.each(read)("the merge on %s", { timeout: 900_000 }, (split) => {
     );
   });
 
-  it("keeps the plan's threshold 3: silent errors, made-up values among them", () => {
-    const block = json<Results>(merged).splits[split]?.blocks["all"];
-    expect(block?.silentWithMadeUp.share).toBeLessThanOrEqual(aim);
-    expect(block?.coverage.share).toBeGreaterThan(0.5);
-    expect(block?.documentSilent.right).toBe(0);
+  it("misses no gate of the plan that is not told", () => {
+    const listed = split === "test" ? told : [];
+    expect(missedOn(split)).toEqual(listed.map(({ gate }) => gate).sort());
+    for (const { gate, figure } of listed) {
+      expect(
+        planLines.some((line) => line.includes(gate) && line.includes(figure)),
+        gate,
+      ).toBe(true);
+    }
   });
 
   it.each(["a", "b"])(
-    "keeps the plan's threshold 4 against extractor %s alone",
+    "is compared with extractor %s on the three figures both have",
     (reader) => {
-      const found = compared(
-        results(`extractor-${reader}-${split}.json`),
-        merged,
-      );
-      expect("refused" in found ? found.refused : found.gate).toEqual([]);
       expect(
-        "refused" in found
-          ? []
-          : found.lines
-              .filter(
-                (line) =>
-                  line.slice === gated.slice &&
-                  gated.figures.includes(line.figure) &&
-                  line.verdict !== "not compared",
-              )
-              .map((line) => line.figure)
-              .sort(),
+        againstReader(reader, split)
+          .lines.filter(
+            (line) =>
+              line.slice === gated.slice &&
+              gated.figures.includes(line.figure) &&
+              line.verdict !== "not compared",
+          )
+          .map((line) => line.figure)
+          .sort(),
       ).toEqual(["cells", "fields.total", "values"]);
     },
   );
+});
+
+describe("a gate that is missed", () => {
+  const met = {
+    silentWithMadeUp: { share: 0.003 },
+    coverage: { share: 0.87 },
+    documentSilent: { right: 0 },
+  };
+
+  it("is named", () => {
+    expect(missed(met, {})).toEqual([]);
+    expect(
+      missed(
+        {
+          silentWithMadeUp: { share: 0.0201 },
+          coverage: { share: 0.5 },
+          documentSilent: { right: 1 },
+        },
+        { b: ["values", "cells"] },
+      ),
+    ).toEqual([
+      "threshold 3, accepted papers",
+      "threshold 3, coverage",
+      "threshold 3, silent error",
+      "threshold 4, cells against extractor B",
+      "threshold 4, values against extractor B",
+    ]);
+  });
+
+  it("is one whose figure is too small to print", () => {
+    expect(missed({ ...met, silentWithMadeUp: { share: null } }, {})).toEqual([
+      "threshold 3, silent error",
+    ]);
+  });
+});
+
+describe("the tables", { timeout: 300_000 }, () => {
+  const committed = json<Confidence>(results("confidence-calibration.json"));
+  const fault = (
+    path: string,
+    given: object | string,
+    truth: object | string,
+  ) => ({
+    id: "generated-000001",
+    path,
+    verdict: "wrong",
+    given,
+    truth,
+  });
+  const money = (minor: number) => ({ minor, currency: "GBP" });
+  const bank = (number: string) => ({
+    scheme: "domestic",
+    country: "GB",
+    number,
+    bankCode: "20-00-00",
+    bankName: "A Bank",
+  });
+
+  it("print an accepted fault of every kind as what it is", () => {
+    const kinds: [string, object | string, object | string, string, string][] =
+      [
+        [
+          "supplierName",
+          "harbor row",
+          "harbour row",
+          "harbor row",
+          "harbour row",
+        ],
+        ["number", "INV7", "INV1", "INV7", "INV1"],
+        ["issueDate", "2026-05-01", "2026-05-07", "2026-05-01", "2026-05-07"],
+        ["currency", "USD", "GBP", "USD", "GBP"],
+        ["taxRate", "exempt", { milliPercent: 0 }, "exempt", "0%"],
+        ["total", money(123456), money(123450), "£1,234.56", "£1,234.50"],
+        [
+          "supplierTaxId",
+          { country: "GB", id: "123456789" },
+          { country: null, id: "123456780" },
+          "GB 123 4567 89",
+          "123456780",
+        ],
+        [
+          "bankAccount",
+          bank("12345678"),
+          { ...bank("GB00TEST"), scheme: "iban", bankCode: null },
+          "domestic 20-00-00 12345678",
+          "iban GB00TEST",
+        ],
+        [
+          "lineItems.0.unitPrice",
+          { micro: 1250000, currency: "GBP" },
+          { micro: 1200000, currency: "GBP" },
+          "£1.25",
+          "£1.20",
+        ],
+        ["lineItems.0.quantity", { milli: 1500 }, { milli: 2000 }, "1.5", "2"],
+      ];
+    const printed = confidenceTable({
+      ...committed,
+      faultsAccepted: kinds.map(([path, given, truth]) =>
+        fault(path, given, truth),
+      ),
+    });
+    expect(printed).not.toMatch(/NaN|undefined|\[object/u);
+    for (const [, , , given, truth] of kinds) {
+      expect(printed).toContain(`| wrong | ${given} | ${truth} |`);
+    }
+  });
+
+  it("say none where nothing is counted", () => {
+    const some = everyOne("calibration").slice(0, 3);
+    const unsure = some.map((one) => ({
+      ...one,
+      given: one.given.map((value) => ({ ...value, confidence: 0 })),
+    }));
+    const alike = some.map((one) => ({
+      ...one,
+      given: one.given.filter((value) => value.alike),
+    }));
+    const empty = some.map((one) => ({ ...one, given: [] }));
+    for (const members of [unsure, alike, empty, []]) {
+      const printed = confidenceTable(reportOf("calibration", members));
+      expect(printed).not.toMatch(/NaN|Infinity|undefined/u);
+    }
+    const [first] = Object.values(reportOf("calibration", alike).kinds);
+    expect(first?.others).toEqual({ values: 0, confidence: null, right: null });
+  });
 });
 
 describe("the parts of the tables", () => {

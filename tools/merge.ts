@@ -57,13 +57,17 @@ import {
 import { inOrder } from "./signals.ts";
 
 type Files = {
+  existsSync: (path: string) => boolean;
   readFileSync: (path: string, encoding: "utf8") => string;
   writeFileSync: (path: string, data: string) => void;
 };
 const filesWithoutNodeTypes = "node:fs";
-const { readFileSync, writeFileSync }: Files = await import(
+const { existsSync, readFileSync, writeFileSync }: Files = await import(
   filesWithoutNodeTypes
 );
+type Commands = { execFileSync: (name: string, given: string[]) => object };
+const commandsWithoutNodeTypes = "node:child_process";
+const { execFileSync }: Commands = await import(commandsWithoutNodeTypes);
 
 type Features = {
   documents: { id: string; fields: Record<string, number[]> }[];
@@ -500,24 +504,31 @@ const code = [
     "confidence",
     "fill",
     "format",
+    "index",
     "merge",
     "normalise",
     "reference",
     "rules",
+    "schema-check",
   ].map((name) => `core/src/${name}.ts`),
+  "core/src/document.schema.json",
   "core/src/reference.json",
   ...[
+    "bends",
     "choice",
+    "compare",
     "document",
     "fields",
     "intervals",
     "logistic",
+    "made",
     "prediction",
     "rows",
     "score",
+    "spike",
     "summary",
   ].map((name) => `evals/src/${name}.ts`),
-  ...["confidence", "merge", "score", "signals", "together"].map(
+  ...["compare", "confidence", "merge", "score", "signals", "together"].map(
     (name) => `tools/${name}.ts`,
   ),
 ];
@@ -573,6 +584,27 @@ export const moved = (): string[] => {
     ...changed("inputs"),
   ];
 };
+
+export const refuseWhatMoved = (): void => {
+  const found = moved();
+  if (found.length > 0) {
+    throw new Error(`not the frozen one: ${found.join(", ")}`);
+  }
+};
+
+const predictionPath = (split: string): string =>
+  `evals/predictions/a-and-b-merged-${split}.json`;
+
+const refuseASecondLook = (split: string): void => {
+  if (split === "test" && existsSync(predictionPath(split))) {
+    throw new Error(
+      `${predictionPath(split)} is there already: the test split is read once`,
+    );
+  }
+};
+
+const head = (): string =>
+  String(execFileSync("git", ["rev-parse", "HEAD"])).trim();
 
 export const calibration = (choice: Choice): Frozen => {
   const chosen = candidates.find((one) => nameOf(one) === choice.chosen);
@@ -663,7 +695,7 @@ const processWithoutNodeTypes = "node:process";
 const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
 
 if (argv[1]?.endsWith("tools/merge.ts")) {
-  const [, , step, split, commit] = argv;
+  const [, , step, split] = argv;
   if (step === "choose") {
     const report = choose();
     writeFileSync("evals/results/merge-choice.json", written(report));
@@ -678,22 +710,16 @@ if (argv[1]?.endsWith("tools/merge.ts")) {
     );
   } else if (step === "freeze") {
     writeFileSync(recordPath, `${JSON.stringify(asItStands(), null, 2)}\n`);
-  } else if (
-    step === "predict" &&
-    split !== undefined &&
-    commit !== undefined
-  ) {
-    const found = moved();
-    if (found.length > 0) {
-      throw new Error(`not the frozen one: ${found.join(", ")}`);
-    }
+  } else if (step === "predict" && split !== undefined) {
+    refuseWhatMoved();
+    refuseASecondLook(split);
     writeFileSync(
-      `evals/predictions/a-and-b-merged-${split}.json`,
-      oneDocumentALine(mergedPrediction(split, commit)),
+      predictionPath(split),
+      oneDocumentALine(mergedPrediction(split, head())),
     );
   } else {
     throw new Error(
-      "node tools/merge.ts choose | calibrate | freeze | predict <split> <commit>",
+      "node tools/merge.ts choose | calibrate | freeze | predict <split>",
     );
   }
 }

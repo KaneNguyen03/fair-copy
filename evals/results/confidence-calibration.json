@@ -105,6 +105,8 @@
    "askedFaulty": 1725,
    "untold": 6,
    "unchecked": 460,
+   "acceptedDoubtful": 262,
+   "acceptedDoubtfulDiffers": 0,
    "eitherRight": 8096,
    "droppedByTheMerge": 272,
    "whole": {
@@ -233,6 +235,8 @@
    "askedFaulty": 973,
    "untold": 3,
    "unchecked": 0,
+   "acceptedDoubtful": 262,
+   "acceptedDoubtfulDiffers": 0,
    "eitherRight": 7041,
    "droppedByTheMerge": 230,
    "whole": {
@@ -361,6 +365,8 @@
    "askedFaulty": 407,
    "untold": 0,
    "unchecked": 0,
+   "acceptedDoubtful": 57,
+   "acceptedDoubtfulDiffers": 0,
    "eitherRight": 1160,
    "droppedByTheMerge": 114,
    "whole": {
@@ -489,6 +495,8 @@
    "askedFaulty": 604,
    "untold": 3,
    "unchecked": 7,
+   "acceptedDoubtful": 0,
+   "acceptedDoubtfulDiffers": 0,
    "eitherRight": 698,
    "droppedByTheMerge": 20,
    "whole": {
@@ -617,6 +625,8 @@
    "askedFaulty": 148,
    "untold": 0,
    "unchecked": 453,
+   "acceptedDoubtful": 0,
+   "acceptedDoubtfulDiffers": 0,
    "eitherRight": 357,
    "droppedByTheMerge": 22,
    "whole": {
@@ -1523,7 +1533,9 @@
   "without": 2,
   "right": 613,
   "faulty": 1725,
-  "unchecked": 826
+  "withoutALabel": 565,
+  "doubtful": 259,
+  "unsettled": 2
  },
  "stops": {
   "a value that only B gives": {
@@ -1542,8 +1554,12 @@
    "papers": 10,
    "alone": 0
   },
-  "something printed and not read as a value": {
-   "papers": 145,
+  "a text that was not read as a value": {
+   "papers": 105,
+   "alone": 0
+  },
+  "a receipt's text, which this project withholds itself": {
+   "papers": 100,
    "alone": 0
   },
   "a mark of the checks": {

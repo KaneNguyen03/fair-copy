@@ -14,11 +14,12 @@ A's value, and B's where A gives none; accepted from a confidence of 0.98, which
 | accepted and faulty | 25 | 4 | 3 | 15 | 6 |
 | faults among the accepted | 0.3% (0.2% to 0.5%) | 0.1% (0.0% to 0.1%) | 0.3% (0.0% to 0.7%) | 3.0% (1.2% to 5.2%) | 1.9% (0.7% to 3.5%) |
 | silent error over the values printed, made-up ones in it | 0.3% (0.2% to 0.5%) | 0.1% (0.0% to 0.1%) | 0.2% (0.0% to 0.5%) | 2.1% (0.8% to 4.0%) | 1.7% (0.6% to 3.0%) |
-| the same as it was counted until entry 14 | 0.0% (0.0% to 0.1%) | 0.0% (0.0% to 0.1%) | 0.2% (0.0% to 0.4%) | 0.1% (0.0% to 0.4%) | 0.0% (0.0% to 1.1%, Wilson) |
+| the same, misread values alone | 0.0% (0.0% to 0.1%) | 0.0% (0.0% to 0.1%) | 0.2% (0.0% to 0.4%) | 0.1% (0.0% to 0.4%) | 0.0% (0.0% to 1.1%, Wilson) |
 | asked, and it was right | 613 | 393 | 85 | 190 | 30 |
 | asked, and it was faulty | 1725 | 973 | 407 | 604 | 148 |
-| printed, and neither reader gives it | 6 | 3 | 0 | 3 | 0 |
+| printed, and left out without a word | 6 | 3 | 0 | 3 | 0 |
 | accepted where the key says nothing | 460 | 0 | 0 | 7 | 453 |
+| accepted on a place too damaged to judge, and of them another value than the key's | 262 and 0 | 262 and 0 | 57 and 0 | 0 and 0 | 0 and 0 |
 | right in either reader | 8096 | 7041 | 1160 | 698 | 357 |
 | of them not given by the merge | 272 | 230 | 114 | 20 | 22 |
 | papers given wholly right | 4.7% (2.3% to 7.0%) | 2.7% (0.7% to 5.3%) | 0.0% (0.0% to 7.7%, Wilson) | 10.0% (5.0% to 16.0%) | 0.0% (0.0% to 7.1%, Wilson) |
@@ -28,9 +29,9 @@ A's value, and B's where A gives none; accepted from a confidence of 0.98, which
 
 ## By field
 
-The clerk is asked to look for a field that neither reader gives only where the kind of paper needs it: its paper stops. Every other value left out is left out without a word.
+A printed value is left out without a word when neither reader gives anything in its place. Where one gives a text that is no value, the paper stops. The clerk is asked to look for a field that nobody gives only where the kind of paper needs it.
 
-| Field | Printed | Accepted, right | Accepted, wrong | Accepted, made up | Asked, right | Asked, faulty | Neither gives it | Then the clerk is asked |
+| Field | Printed | Accepted, right | Accepted, wrong | Accepted, made up | Asked, right | Asked, faulty | Left out without a word | Then the clerk is asked |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | supplierName | 185 | 102 | 0 | 0 | 9 | 74 | 0 | on an invoice |
 | supplierTaxId | 132 | 123 | 0 | 0 | 9 | 16 | 0 | no |
@@ -150,7 +151,7 @@ Mean gap between confidence and share right over ten bins (ECE): 0.43% for agree
 
 ## The clerk's work
 
-Of 2338 values asked that the key can judge, 613 were right and 1725 faulty; 826 more stand where the key says nothing. A paper has 9 questions in the middle and 80 at most; 2 papers have none.
+Of 2338 values asked that the key can judge, 613 were right and 1725 faulty; 826 more it cannot: 565 have no label, 259 stand on a place too damaged to judge and 2 on an unsettled label. A paper has 9 questions in the middle and 80 at most; 2 papers have none.
 
 | What stops a paper | Papers | By this alone |
 | --- | --- | --- |
@@ -158,5 +159,6 @@ Of 2338 values asked that the key can judge, 613 were right and 1725 faulty; 826
 | a value that only A gives | 83 | 1 |
 | a value the readers differ on | 203 | 11 |
 | a field its kind needs is not given | 10 | 0 |
-| something printed and not read as a value | 145 | 0 |
+| a text that was not read as a value | 105 | 0 |
+| a receipt's text, which this project withholds itself | 100 | 0 |
 | a mark of the checks | 187 | 0 |

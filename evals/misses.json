@@ -1,0 +1,4 @@
+{
+  "about": "The gates of the plan that the merge misses on the test split, by name and with the figure (docs/merge.md, \"If test misses a gate\"). A gate that is missed and not here makes CI red, and so does one that is here and met. Each name needs a line in docs/plan.md, entry 15, that holds the name and the figure.",
+  "test": []
+}
