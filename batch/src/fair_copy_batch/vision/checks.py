@@ -116,6 +116,11 @@ def filled(document: Item) -> bool:
     )
 
 
+def repeats(paper: Paper, document: Item) -> bool:
+    withheld = paper["source"] == "cord" and "document" in document
+    return not withheld and longest_repeat(rows_of(document)) > MOST_REPEATS
+
+
 def taken_as_read(papers: list[Paper], documents: dict[str, Item]) -> list[str]:
     found = []
     for paper in papers:
@@ -125,7 +130,7 @@ def taken_as_read(papers: list[Paper], documents: dict[str, Item]) -> list[str]:
             continue
         if any(answer["finish"] != "stop" for answer in answers_of(paper)):
             found.append(f"{identifier}: an answer cut off, taken as read")
-        if longest_repeat(rows_of(document)) > MOST_REPEATS:
+        if repeats(paper, document):
             found.append(f"{identifier}: one line over and over, taken as read")
         if not filled(document):
             found.append(f"{identifier}: an empty answer, taken as read")

@@ -5,8 +5,10 @@ from pathlib import Path
 from fair_copy_batch.reader import pictures
 from fair_copy_batch.reader.checks import SOURCES
 from fair_copy_batch.reader.command import written
+from fair_copy_batch.reader.runs import BrokenRunError
 from fair_copy_batch.reader.truths import truths_of
 from fair_copy_batch.vision import planted
+from fair_copy_batch.vision.checks import taken_as_read
 from fair_copy_batch.vision.frozen import refuse_what_moved
 from fair_copy_batch.vision.runs import collected
 from fair_copy_batch.vision.shards import drafts_of, packed, papers_read
@@ -51,6 +53,10 @@ def main(arguments: list[str]) -> int:
         if options.step == "fields":
             written(drafts_of(papers), private / "drafts.json")
         else:
+            drafts = json.loads((private / "drafts.json").read_text())["documents"]
+            found = taken_as_read(papers, {one["id"]: one for one in drafts})
+            if found:
+                raise BrokenRunError("; ".join(found))
             name = f"{options.source}/{options.shard}/{options.of}"
             written(packed(options.split, name, papers, private), options.out)
     print(f"{options.step}: {len(items)} papers of {options.split}")

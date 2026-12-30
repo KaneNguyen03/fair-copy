@@ -45,14 +45,18 @@ type Group = {
   papers: number;
   printed: Counts;
   empty: Counts;
-  perfectChoice: Figure;
+  shares: Record<string, Figure>;
   fields: Record<string, Counts>;
 };
 export type Report = { split: string; groups: Record<string, Group> };
 type Paper = { entry: KeyEntry; pairs: Pair[] };
 
 const nothing: AnyField = { status: "not-looked-for" };
-const rightOutcomes: ReadonlySet<string> = new Set(printedOutcomes.slice(0, 3));
+const choices: Record<string, readonly string[]> = {
+  "A right": ["both right", "A alone right"],
+  "B right": ["both right", "B alone right"],
+  "a perfect choice": ["both right", "A alone right", "B alone right"],
+};
 
 const rowsOf = (document: Document | null): Row[] =>
   document?.lineItems.status === "read"
@@ -170,12 +174,16 @@ const counted = (names: readonly string[], pairs: readonly Pair[]): Counts =>
     ]),
   );
 
-const perfectChoice = (papers: readonly Paper[], name: string): Figure => {
+const shareOf = (
+  papers: readonly Paper[],
+  outcomes: readonly string[],
+  name: string,
+): Figure => {
   const units = papers.flatMap(({ entry, pairs }) => {
     const printed = pairs.filter((pair) =>
       (printedOutcomes as readonly string[]).includes(pair.outcome),
     );
-    const right = printed.filter((pair) => rightOutcomes.has(pair.outcome));
+    const right = printed.filter((pair) => outcomes.includes(pair.outcome));
     return printed.length === 0
       ? []
       : [[entry.id, { right: right.length, of: printed.length }] as const];
@@ -227,9 +235,15 @@ export const together = (split: string): Report => {
                   papers: members.length,
                   printed: counted(printedOutcomes, pairs),
                   empty: counted(emptyOutcomes, pairs),
-                  perfectChoice: perfectChoice(
-                    members,
-                    `together, ${split}/${name}`,
+                  shares: Object.fromEntries(
+                    Object.entries(choices).map(([choice, outcomes]) => [
+                      choice,
+                      shareOf(
+                        members,
+                        outcomes,
+                        `together, ${split}/${name}/${choice}`,
+                      ),
+                    ]),
                   ),
                   fields: Object.fromEntries(
                     fields.map((field) => [
@@ -292,10 +306,15 @@ export const togetherTable = (report: Report): string => {
     "## Values the paper prints",
     "",
     ...table("Outcome", printedOutcomes, (group) => group.printed),
-    line([
-      "a perfect choice",
-      ...found.map(([, group]) => shown(group.perfectChoice)),
-    ]),
+    ...Object.keys(choices).map((choice) =>
+      line([
+        choice,
+        ...found.map(([, group]) => {
+          const figureOf = group.shares[choice];
+          return figureOf === undefined ? "" : shown(figureOf);
+        }),
+      ]),
+    ),
     "",
     "## Places the paper leaves empty",
     "",

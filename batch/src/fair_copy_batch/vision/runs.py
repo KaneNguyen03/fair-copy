@@ -8,10 +8,17 @@ from fair_copy_batch.reader.stored import ROOT
 from fair_copy_batch.reader.truths import truths_of
 from fair_copy_batch.vision.checks import problems
 from fair_copy_batch.vision.fits import fits_of
-from fair_copy_batch.vision.form import SETTINGS, form_hash, model_hashes
+from fair_copy_batch.vision.form import (
+    CELLS,
+    HEADER,
+    SETTINGS,
+    form_hash,
+    model_hashes,
+)
 from fair_copy_batch.vision.read import FEATURES
-from fair_copy_batch.vision.shards import Item, Paper, drafts_of
+from fair_copy_batch.vision.shards import Item, Paper, answers_of, drafts_of
 
+SCHEMA_NAMES = {**HEADER, **CELLS}
 RUNS = ROOT / "batch" / "runs" / "vision"
 
 
@@ -21,6 +28,36 @@ def answers_file(split: str) -> Path:
 
 def features_file(split: str) -> Path:
     return EVALS / "features" / f"extractor-b-{split}.json"
+
+
+def renamed(papers: list[Paper], names: dict[str, str]) -> list[Paper]:
+    def with_names(content: str) -> str:
+        for name, other in names.items():
+            content = content.replace(f'"{name}":', f'"{other}":')
+        return content
+
+    return [
+        paper
+        if paper["source"] == "cord"
+        else {
+            **paper,
+            "answers": [
+                {**answer, "content": with_names(str(answer["content"]))}
+                for answer in answers_of(paper)
+            ],
+        }
+        for paper in papers
+    ]
+
+
+def as_kept(papers: list[Paper]) -> list[Paper]:
+    kept = renamed(papers, SCHEMA_NAMES)
+    assert as_said(kept) == papers
+    return kept
+
+
+def as_said(kept: list[Paper]) -> list[Paper]:
+    return renamed(kept, {name: asked for asked, name in SCHEMA_NAMES.items()})
 
 
 def settings_of(shards: list[Item]) -> tuple[dict[str, str], Item]:
@@ -92,7 +129,7 @@ def collected(split: str, folder: Path) -> dict[str, int]:
     papers.sort(key=lambda paper: order.index(str(paper["id"])))
     settings, run = settings_of(shards)
     head: Item = {"split": split, "settings": settings, "run": run}
-    saved(answers_file(split), one_a_line(head, "papers", papers))
+    saved(answers_file(split), one_a_line(head, "papers", as_kept(papers)))
     saved(
         features_file(split),
         one_a_line(
