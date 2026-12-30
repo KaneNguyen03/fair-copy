@@ -67,7 +67,13 @@
           "worse": true
         }
       ],
-      "failing": ["values", "errorAtThreshold", "fieldSilent"],
+      "failing": [
+        "values",
+        "errorAtThreshold",
+        "fieldSilent",
+        "faultAmongAccepted",
+        "silentWithMadeUp"
+      ],
       "note": "every draw gives -k/10, k ~ Bin(10, 1/2): P(k >= 9) = 0.011 and P(k >= 8) = 0.055 put the 2.5th percentile at -8/10; P(k <= 1) = 0.011 and P(k <= 2) = 0.055 put the 97.5th at -2/10. The drop of 0.5 is more than the half-width of 0.3. Every value is accepted, so the error at the threshold and the silent error rise as much; ten papers are too few for a field, whole documents or the document silent error to print"
     },
     {
@@ -124,7 +130,7 @@
       "fields": ["total", "tax", "subtotal", "number", "issueDate"],
       "a": {
         "wrong": { "*": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
-        "flagged": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        "unsure": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
       },
       "b": { "wrong": { "*": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } },
       "expect": [
@@ -154,7 +160,12 @@
           "worse": false
         }
       ],
-      "failing": ["errorAtThreshold", "fieldSilent"],
+      "failing": [
+        "errorAtThreshold",
+        "fieldSilent",
+        "faultAmongAccepted",
+        "silentWithMadeUp"
+      ],
       "note": "both readers misread the same ten papers; a flags them, b accepts them. The values do not move, but b's silent error and its error at the threshold rise to 0.5 (k/20, k ~ Bin(20, 1/2), as c03): for an error a rise is the drop. a's accepted documents are ten, too few for the document silent error to print"
     },
     {
@@ -327,7 +338,9 @@
         "errorAtThreshold",
         "fieldSilent",
         "whole",
-        "documentSilent"
+        "documentSilent",
+        "faultAmongAccepted",
+        "silentWithMadeUp"
       ],
       "note": "both accept all twenty papers; ten of b's hold a wrong total, so 10 of 20 accepted papers are not wholly right against none, k/20 with k ~ Bin(20, 1/2), whose half-width is near 0.2. The values and the two errors move by k/100, 0.1 against a half-width near 0.04"
     },

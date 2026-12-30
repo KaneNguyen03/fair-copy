@@ -70,6 +70,33 @@ const counted = (value: Value): boolean =>
   value.verdict === "wrong" ||
   value.verdict === "missing";
 
+type OnlyScored = { scored: Scored };
+
+const faultsAccepted = (
+  { scored: { values, stray } }: OnlyScored,
+  bends: Bends,
+): number => {
+  const accepted = (verdict: string): number =>
+    values.filter((value) => value.accepted && value.verdict === verdict)
+      .length;
+  return bends.has("made up forgiven among the accepted")
+    ? accepted("wrong")
+    : accepted("wrong") + accepted("invented") + stray.accepted;
+};
+
+export const faultAmongAccepted = (card: OnlyScored, bends: Bends): Unit => {
+  const faults = faultsAccepted(card, bends);
+  const right = card.scored.values.filter(
+    (value) => value.accepted && value.verdict === "right",
+  ).length;
+  return { right: faults, of: faults + right };
+};
+
+export const silentWithMadeUp = (card: OnlyScored, bends: Bends): Unit => ({
+  right: faultsAccepted(card, bends),
+  of: card.scored.values.filter(counted).length,
+});
+
 export const figure = (
   groups: ReadonlyMap<string, Unit[]>,
   documents: number,
@@ -86,6 +113,7 @@ export const figure = (
   const of = units.reduce((sum, unit) => sum + unit.of, 0);
   const printed =
     of > 0 &&
+    right <= of &&
     printable(
       {
         documents,
@@ -170,7 +198,7 @@ const documentFigure = (
   const units: Unit[] = [];
   for (const card of cards) {
     const unit = unitOf(card);
-    if (unit !== null && unit.of > 0) {
+    if (unit !== null && unit.of + unit.right > 0) {
       groups.set(card.id, [unit]);
       units.push(unit);
     }
@@ -194,6 +222,7 @@ export type Block = {
       wrong: number;
       missing: number;
       refused: number;
+      untold: number;
       doubtful: number;
     }
   >;
@@ -206,6 +235,11 @@ export type Block = {
   coverage: Figure;
   errorAtThreshold: Figure;
   fieldSilent: Figure;
+  faultAmongAccepted: Figure;
+  silentWithMadeUp: Figure;
+  untold: { untold: number; of: number };
+  unchecked: number;
+  acceptedThoughDoubtfulDiffers: number;
   rows: {
     truth: number;
     predicted: number;
@@ -268,6 +302,7 @@ export const block = (
       wrong: count("wrong"),
       missing: count("missing"),
       refused: values.filter((value) => value.refused).length,
+      untold: values.filter((value) => value.untold).length,
       doubtful: count("doubtful"),
     };
   }
@@ -367,6 +402,28 @@ export const block = (
       `${name}/field-silent`,
       bends,
     ),
+    faultAmongAccepted: documentFigure(
+      cards,
+      (card) => faultAmongAccepted(card, bends),
+      `${name}/fault-among-accepted`,
+      bends,
+    ),
+    silentWithMadeUp: documentFigure(
+      cards,
+      (card) => silentWithMadeUp(card, bends),
+      `${name}/silent-with-made-up`,
+      bends,
+    ),
+    untold: {
+      untold: values.filter((value) => value.untold).length,
+      of: scored,
+    },
+    unchecked: cards.reduce((sum, card) => sum + card.scored.unchecked, 0),
+    acceptedThoughDoubtfulDiffers: cards.filter(
+      (card) =>
+        card.scored.accepted &&
+        card.scored.values.some((value) => value.differs),
+    ).length,
     rows: {
       ...rows,
       precision: precision === null ? null : rounded(precision),

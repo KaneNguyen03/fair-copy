@@ -1,5 +1,6 @@
 import type { Document } from "@fair-copy/core";
 import review from "../fixtures/review.json" with { type: "json" };
+import silences from "../fixtures/silences.json" with { type: "json" };
 import statistics from "../fixtures/statistics.json" with { type: "json" };
 import thirty from "../fixtures/thirty.json" with { type: "json" };
 import type { Bends } from "./bends.ts";
@@ -22,7 +23,13 @@ import {
   wilson,
 } from "./intervals.ts";
 import { type KeyEntry, scoreRun } from "./score.ts";
-import { block, figure, type Scorecard, slices } from "./summary.ts";
+import {
+  block,
+  faultAmongAccepted,
+  figure,
+  type Scorecard,
+  slices,
+} from "./summary.ts";
 
 type Spec =
   string | { t: string; v?: unknown; candidates?: unknown[]; invalid?: string };
@@ -65,11 +72,16 @@ type Case = {
     accepted?: boolean;
     acceptedValues?: number;
     silent?: number;
+    faults?: number[];
+    untold?: number;
+    unchecked?: number;
+    differs?: number;
   };
 };
 
 export const cases = thirty.cases as unknown as Case[];
 export const reviewCases = review.cases as unknown as Case[];
+export const silenceCases = silences.cases as unknown as Case[];
 export const threshold = thirty.threshold;
 
 const field = (spec: Spec | undefined): Record<string, unknown> => {
@@ -280,6 +292,19 @@ export const caseFailures = (one: Case, bends: Bends): string[] => {
     counted.filter((value) => value.accepted && value.verdict === "wrong")
       .length,
     expect.silent,
+  );
+  const faults = faultAmongAccepted({ scored }, bends);
+  check("faults", [faults.right, faults.of], expect.faults);
+  check(
+    "untold",
+    scored.values.filter((value) => value.untold).length,
+    expect.untold,
+  );
+  check("unchecked", scored.unchecked, expect.unchecked);
+  check(
+    "differs",
+    scored.values.filter((value) => value.differs).length,
+    expect.differs,
   );
   return failures;
 };
@@ -503,6 +528,8 @@ const madeValue = (field: string, right: boolean): Value => ({
   confidence: 0.9,
   accepted: true,
   refused: false,
+  untold: false,
+  differs: false,
 });
 
 const madeScored = (values: Value[]): Scored => ({
@@ -513,6 +540,8 @@ const madeScored = (values: Value[]): Scored => ({
   invented: 0,
   empty: 0,
   doubtful: 0,
+  stray: { given: 0, accepted: 0 },
+  unchecked: 0,
   whole: values.every((value) => value.verdict === "right"),
   accepted: true,
 });

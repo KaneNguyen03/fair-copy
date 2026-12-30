@@ -24,6 +24,9 @@ export const bendNames = [
   "fields given the values' interval",
   "document without a reading dropped",
   "invented rate over every value",
+  "mark stops a value",
+  "made up forgiven among the accepted",
+  "asked counted as left out",
 ] as const;
 
 export type BendName = (typeof bendNames)[number];

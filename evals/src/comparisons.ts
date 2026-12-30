@@ -16,7 +16,7 @@ import type { Scorecard } from "./summary.ts";
 type ReaderSpec = {
   wrong?: Record<string, number[]>;
   unread?: number[];
-  flagged?: number[];
+  unsure?: number[];
   confident?: boolean;
   from?: number;
 };
@@ -66,10 +66,8 @@ const cardOf = (
   index: number,
 ): Scorecard => {
   const unread = (spec.unread ?? []).includes(index);
-  const accepted =
-    !unread &&
-    spec.confident !== false &&
-    !(spec.flagged ?? []).includes(index);
+  const unsure = (spec.unsure ?? []).includes(index);
+  const accepted = !unread && spec.confident !== false && !unsure;
   const values: Value[] = scenario.fields.map((field) => {
     const wrong = [
       ...(spec.wrong?.[field] ?? []),
@@ -80,9 +78,12 @@ const cardOf = (
       field,
       verdict: unread ? "missing" : wrong ? "wrong" : "right",
       exact: null,
-      confidence: unread || spec.confident === false ? null : 0.9,
+      confidence:
+        unread || spec.confident === false ? null : unsure ? 0.3 : 0.9,
       accepted,
       refused: unread,
+      untold: false,
+      differs: false,
     };
   });
   const scored: Scored = {
@@ -93,6 +94,8 @@ const cardOf = (
     invented: 0,
     empty: 0,
     doubtful: 0,
+    stray: { given: 0, accepted: 0 },
+    unchecked: 0,
     whole: values.every((value) => value.verdict === "right"),
     accepted,
   };

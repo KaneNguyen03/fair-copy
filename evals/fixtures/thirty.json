@@ -468,6 +468,7 @@
     },
     {
       "id": "f12-supplier-tax-number-last-digit",
+      "changed": "In entry 15, on 30 December 2026: a mark no longer stops a value, since the confidence is to weigh it, so this reader, which is 0.9 sure of a value a rule marks, passes it in silence. It was acceptedValues 1 and silent 0; the paper is still not accepted.",
       "context": {
         "source": "generated",
         "kind": "invoice",
@@ -505,8 +506,8 @@
         "refused": 0,
         "whole": false,
         "accepted": false,
-        "acceptedValues": 1,
-        "silent": 0
+        "acceptedValues": 2,
+        "silent": 1
       }
     },
     {

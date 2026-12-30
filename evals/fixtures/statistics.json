@@ -163,9 +163,9 @@
     "doubtful": 7,
     "whole": [5, 27],
     "accepted": [7, 27],
-    "acceptedValues": 89,
-    "silent": 16,
-    "errorAtThreshold": [16, 89],
+    "acceptedValues": 90,
+    "silent": 17,
+    "errorAtThreshold": [17, 90],
     "rows": { "truth": 17, "predicted": 18, "right": 11, "invented": 3 },
     "cells": [36, 48]
   }

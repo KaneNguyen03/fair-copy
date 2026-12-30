@@ -9,7 +9,13 @@ import {
   type Unit,
 } from "./intervals.ts";
 import type { Basis } from "./score.ts";
-import { fieldOrder, type Scorecard, slices } from "./summary.ts";
+import {
+  faultAmongAccepted,
+  fieldOrder,
+  type Scorecard,
+  silentWithMadeUp,
+  slices,
+} from "./summary.ts";
 import { straight } from "./bends.ts";
 
 export const compareBendNames = [
@@ -156,6 +162,26 @@ export const definitions: Definition[] = [
       counted,
       (value) => value.accepted && value.verdict === "wrong",
     ),
+  },
+  {
+    name: "faultAmongAccepted",
+    direction: "lower",
+    party: null,
+    onConfidence: true,
+    unit: (card) => {
+      const unit = faultAmongAccepted(card, straight);
+      return unit.of === 0 ? null : unit;
+    },
+  },
+  {
+    name: "silentWithMadeUp",
+    direction: "lower",
+    party: null,
+    onConfidence: true,
+    unit: (card) => {
+      const unit = silentWithMadeUp(card, straight);
+      return unit.of === 0 ? null : unit;
+    },
   },
   {
     name: "cells",

@@ -43,6 +43,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (98.7% to 100.0%, Wilson).
 - Documents accepted: 278 of 300; of them not wholly right: 0.0% (0.0% to 1.4%, Wilson).
 - Coverage: 100.0% (100.0% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.1%, Wilson); silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.1%, Wilson); silent error over all values 0.0% (0.0% to 0.1%, Wilson). Printed and left out without a word: 0 of 8296. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 1542 right of 1542 on the paper and 1542 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.9% to 100.0%, Wilson).
 - Calibration: 8296 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -85,6 +86,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (92.9% to 100.0%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 0.0% (0.0% to 7.1%, Wilson).
 - Coverage: 100.0% (99.8% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.2%, Wilson); silent error over all values: 0.0% (0.0% to 0.2%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.2%, Wilson); silent error over all values 0.0% (0.0% to 0.2%, Wilson). Printed and left out without a word: 0 of 2143. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 426 right of 426 on the paper and 426 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.8% to 100.0%, Wilson).
 - Calibration: 2143 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -127,6 +129,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (92.9% to 100.0%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 0.0% (0.0% to 7.1%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.1%, Wilson); silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.1%, Wilson); silent error over all values 0.0% (0.0% to 0.1%, Wilson). Printed and left out without a word: 0 of 2544. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 440 right of 440 on the paper and 440 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.8% to 100.0%, Wilson).
 - Calibration: 2544 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -169,6 +172,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (92.9% to 100.0%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 0.0% (0.0% to 7.1%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.1%, Wilson); silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.1%, Wilson); silent error over all values 0.0% (0.0% to 0.1%, Wilson). Printed and left out without a word: 0 of 2537. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 455 right of 455 on the paper and 455 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.8% to 100.0%, Wilson).
 - Calibration: 2537 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -202,6 +206,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (97.5% to 100.0%, Wilson).
 - Documents accepted: 128 of 150; of them not wholly right: 0.0% (0.0% to 2.9%, Wilson).
 - Coverage: 100.0% (99.6% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.4%, Wilson); silent error over all values: 0.0% (0.0% to 0.4%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.4%, Wilson); silent error over all values 0.0% (0.0% to 0.4%, Wilson). Printed and left out without a word: 0 of 1072. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 221 right of 221 on the paper and 221 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.2% to 100.0%, Wilson).
 - Calibration: 1072 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -225,6 +230,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (96.3% to 100.0%, Wilson).
 - Documents accepted: 96 of 100; of them not wholly right: 0.0% (0.0% to 3.9%, Wilson).
 - Coverage: 100.0% (99.5% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.5%, Wilson); silent error over all values: 0.0% (0.0% to 0.5%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.5%, Wilson); silent error over all values 0.0% (0.0% to 0.5%, Wilson). Printed and left out without a word: 0 of 713. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 221 right of 221 on the paper and 221 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.2% to 100.0%, Wilson).
 - Calibration: 713 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -252,6 +258,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (92.9% to 100.0%, Wilson).
 - Documents accepted: 32 of 50; of them not wholly right: 0.0% (0.0% to 10.7%, Wilson).
 - Coverage: 100.0% (98.9% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 1.1%, Wilson); silent error over all values: 0.0% (0.0% to 1.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 1.1%, Wilson); silent error over all values 0.0% (0.0% to 1.1%, Wilson). Printed and left out without a word: 0 of 359. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 0 right of 0 on the paper and 0 given (precision none, recall none, F1 none); 0 invented; cells 0 of 0, too few to print.
 - Calibration: 359 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -294,6 +301,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (97.5% to 100.0%, Wilson).
 - Documents accepted: 150 of 150; of them not wholly right: 0.0% (0.0% to 2.5%, Wilson).
 - Coverage: 100.0% (100.0% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.1%, Wilson); silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.1%, Wilson); silent error over all values 0.0% (0.0% to 0.1%, Wilson). Printed and left out without a word: 0 of 7224. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 1321 right of 1321 on the paper and 1321 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.9% to 100.0%, Wilson).
 - Calibration: 7224 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -338,6 +346,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (97.5% to 100.0%, Wilson).
 - Documents accepted: 135 of 150; of them not wholly right: 0.0% (0.0% to 2.8%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.1%, Wilson); silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.1%, Wilson); silent error over all values 0.0% (0.0% to 0.1%, Wilson). Printed and left out without a word: 0 of 4666. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 876 right of 876 on the paper and 876 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.9% to 100.0%, Wilson).
 - Calibration: 4666 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -380,6 +389,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (87.5% to 100.0%, Wilson).
 - Documents accepted: 27 of 27; of them not wholly right: 0.0% (0.0% to 12.5%, Wilson).
 - Coverage: 100.0% (99.7% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.3%, Wilson); silent error over all values: 0.0% (0.0% to 0.3%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.3%, Wilson); silent error over all values 0.0% (0.0% to 0.3%, Wilson). Printed and left out without a word: 0 of 1128. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 223 right of 223 on the paper and 223 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.5% to 100.0%, Wilson).
 - Calibration: 1128 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -422,6 +432,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (87.5% to 100.0%, Wilson).
 - Documents accepted: 27 of 27; of them not wholly right: 0.0% (0.0% to 12.5%, Wilson).
 - Coverage: 100.0% (99.8% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.2%, Wilson); silent error over all values: 0.0% (0.0% to 0.2%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.2%, Wilson); silent error over all values 0.0% (0.0% to 0.2%, Wilson). Printed and left out without a word: 0 of 1620. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 294 right of 294 on the paper and 294 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.7% to 100.0%, Wilson).
 - Calibration: 1620 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -464,6 +475,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (88.3% to 100.0%, Wilson).
 - Documents accepted: 29 of 29; of them not wholly right: 0.0% (0.0% to 11.7%, Wilson).
 - Coverage: 100.0% (99.7% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.3%, Wilson); silent error over all values: 0.0% (0.0% to 0.3%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.3%, Wilson); silent error over all values 0.0% (0.0% to 0.3%, Wilson). Printed and left out without a word: 0 of 1445. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 256 right of 256 on the paper and 256 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.6% to 100.0%, Wilson).
 - Calibration: 1445 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -497,6 +509,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (94.6% to 100.0%, Wilson).
 - Documents accepted: 52 of 67; of them not wholly right: 0.0% (0.0% to 6.9%, Wilson).
 - Coverage: 100.0% (99.2% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.8%, Wilson); silent error over all values: 0.0% (0.0% to 0.8%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.8%, Wilson); silent error over all values 0.0% (0.0% to 0.8%, Wilson). Printed and left out without a word: 0 of 473. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 103 right of 103 on the paper and 103 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (98.2% to 100.0%, Wilson).
 - Calibration: 473 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -520,6 +533,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (91.6% to 100.0%, Wilson).
 - Documents accepted: 38 of 42; of them not wholly right: 0.0% (0.0% to 9.2%, Wilson).
 - Coverage: 100.0% (98.7% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 1.3%, Wilson); silent error over all values: 0.0% (0.0% to 1.3%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 1.3%, Wilson); silent error over all values 0.0% (0.0% to 1.3%, Wilson). Printed and left out without a word: 0 of 300. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 103 right of 103 on the paper and 103 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (98.2% to 100.0%, Wilson).
 - Calibration: 300 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -547,6 +561,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (86.7% to 100.0%, Wilson).
 - Documents accepted: 14 of 25; of them not wholly right: 0 of 14, too few to print.
 - Coverage: 100.0% (97.8% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 2.2%, Wilson); silent error over all values: 0.0% (0.0% to 2.2%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 2.2%, Wilson); silent error over all values 0.0% (0.0% to 2.2%, Wilson). Printed and left out without a word: 0 of 173. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 0 right of 0 on the paper and 0 given (precision none, recall none, F1 none); 0 invented; cells 0 of 0, too few to print.
 - Calibration: 173 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.
 
@@ -589,5 +604,6 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 100.0% (95.6% to 100.0%, Wilson).
 - Documents accepted: 83 of 83; of them not wholly right: 0.0% (0.0% to 4.4%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 0.0% (0.0% to 0.1%, Wilson); silent error over all values: 0.0% (0.0% to 0.1%, Wilson).
+- With what is made up counted in: faults among accepted values 0.0% (0.0% to 0.1%, Wilson); silent error over all values 0.0% (0.0% to 0.1%, Wilson). Printed and left out without a word: 0 of 4193. Accepted where the key says nothing: 0. Papers accepted with another value than the truth on a doubtful place: 0.
 - Rows: 773 right of 773 on the paper and 773 given (precision 1, recall 1, F1 1); 0 invented; cells 100.0% (99.9% to 100.0%, Wilson).
 - Calibration: 4193 values with a confidence, 0 without; ECE 0 over 1 non-empty bins.

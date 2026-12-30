@@ -183,6 +183,7 @@ export const table = (results: Results): string => {
         `- Whole documents right: ${shown(one.whole)}.`,
         `- Documents accepted: ${one.accepted.documents} of ${one.accepted.of}; of them not wholly right: ${shown(one.documentSilent)}.`,
         `- Coverage: ${shown(one.coverage)}; error among accepted values: ${shown(one.errorAtThreshold)}; silent error over all values: ${shown(one.fieldSilent)}.`,
+        `- With what is made up counted in: faults among accepted values ${shown(one.faultAmongAccepted)}; silent error over all values ${shown(one.silentWithMadeUp)}. Printed and left out without a word: ${one.untold.untold} of ${one.untold.of}. Accepted where the key says nothing: ${one.unchecked}. Papers accepted with another value than the truth on a doubtful place: ${one.acceptedThoughDoubtfulDiffers}.`,
         `- Rows: ${one.rows.right} right of ${one.rows.truth} on the paper and ${one.rows.predicted} given (precision ${one.rows.precision ?? "none"}, recall ${one.rows.recall ?? "none"}, F1 ${one.rows.f1 ?? "none"}); ${one.rows.invented} invented; cells ${shown(one.cells)}.`,
         `- Calibration: ${one.calibration.values} values with a confidence, ${one.calibration.withoutConfidence} without; ECE ${one.calibration.ece ?? "none"} over ${one.calibration.bins.length} non-empty bins.`,
       );
