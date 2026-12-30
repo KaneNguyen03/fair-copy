@@ -8,3 +8,5 @@ evals/losses/
 evals/predictions/
 evals/results/
 evals/words/
+evals/answers/
+evals/invented/

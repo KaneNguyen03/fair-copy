@@ -42,7 +42,7 @@ def download(entry: dict[str, object], target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".part")
     request = urllib.request.Request(
-        str(entry["url"]), headers={"User-Agent": "fair-copy-spike"}
+        str(entry["url"]), headers={"User-Agent": "python-fetch"}
     )
     with (
         urllib.request.urlopen(request, timeout=120) as response,

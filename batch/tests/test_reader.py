@@ -384,23 +384,31 @@ def test_the_outlet_reads_every_text_to_its_end(planted: Paper) -> None:
     assert len(list(outlet.leaks({"documents": [planted]}))) == 1
 
 
-def invented(source: str, texts: tuple[str, ...] = ("Harbour soup", "12.000")) -> Paper:
-    picture = source.encode().hex().ljust(64, "0")
-    page = Page(
-        picture,
-        page_key(picture, "latin", SETTINGS),
-        "latin",
-        1000,
-        1400,
-        1.0,
-        tuple(TextLine(text, 0.9, quad(100, 140, 300, 168)) for text in texts),
-    )
+def invented(source: str, *pages: tuple[str, ...]) -> Paper:
+    pictures = [
+        f"{number}{source.encode().hex()}".ljust(64, "0")
+        for number in range(1, max(1, len(pages)) + 1)
+    ]
+    read = [
+        Page(
+            picture,
+            page_key(picture, "latin", SETTINGS),
+            "latin",
+            1000,
+            1400,
+            1.0,
+            tuple(TextLine(text, 0.9, quad(100, 140, 300, 168)) for text in texts),
+        )
+        for picture, texts in zip(
+            pictures, pages or (("Harbour soup", "12.000"),), strict=True
+        )
+    ]
     return {
         "id": "cord-test-0001" if source == "cord" else f"{source}-invented",
         "source": source,
-        "pictures": [{"sha256": picture, "bytes": 1}],
+        "pictures": [{"sha256": picture, "bytes": 1} for picture in pictures],
         "words": "0" * 64,
-        "pages": [as_json(page)],
+        "pages": [as_json(page) for page in read],
     }
 
 
@@ -416,25 +424,31 @@ def judged_of(paper: Paper) -> Paper:
     }
 
 
-@pytest.mark.parametrize("name", ["withheld", "Harbour soup"])
-def test_the_job_refuses_to_pack_a_text_of_a_receipt(name: str, tmp_path: Path) -> None:
+@pytest.mark.parametrize("leaks_in", [None, "rules", "nearest"])
+def test_the_job_refuses_to_pack_a_text_of_a_receipt(
+    leaks_in: str | None, tmp_path: Path
+) -> None:
     receipt = invented("cord")
-    document = {"fields": {"supplierName": {"status": "read", "text": name}}}
-    scored = {
-        "judged": [judged_of(receipt)],
-        "documents": [
-            {"id": receipt["id"], "document": {**document, "locale": "id-ID"}}
-        ],
-    }
+
+    def scored(mode: str) -> Paper:
+        name = "Harbour soup" if mode == leaks_in else "withheld"
+        document = {"fields": {"supplierName": {"status": "read", "text": name}}}
+        return {
+            "judged": [judged_of(receipt)],
+            "documents": [
+                {"id": receipt["id"], "document": {**document, "locale": "id-ID"}}
+            ],
+        }
+
     for file, value in {
         "ocr.json": READER,
-        "judged-rules.json": scored,
-        "judged-nearest.json": scored,
+        "judged-rules.json": scored("rules"),
+        "judged-nearest.json": scored("nearest"),
         "truths.json": {"places": {receipt["id"]: {}}},
         "rules.json": {"documents": []},
     }.items():
         (tmp_path / file).write_text(json.dumps(value))
-    if name == "withheld":
+    if leaks_in is None:
         shard = packed("test", "cord", [receipt], tmp_path)
         assert "Harbour" not in json.dumps(shard)
     else:
@@ -460,19 +474,20 @@ def test_a_paper_the_reader_gave_nothing_for_stays_in_the_shard(tmp_path: Path) 
 @pytest.mark.parametrize(
     ("receipt", "refused"),
     [
-        (("withheld", "withheld"), None),
-        (("withheld", "Harbour soup"), "still holds a receipt's text"),
+        ([("withheld", "withheld")], None),
+        ([("withheld", "Harbour soup")], "still holds a receipt's text"),
+        ([("withheld",), ("Harbour soup",)], "still holds a receipt's text"),
         (None, "has no result and no line"),
     ],
 )
 def test_a_run_that_fails_a_check_is_not_written(
-    receipt: tuple[str, ...] | None,
+    receipt: list[tuple[str, ...]] | None,
     refused: str | None,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     shards = {
-        source: invented(source, receipt or ())
+        source: invented(source, *(receipt or []))
         if source == "cord"
         else invented(source)
         for source in checks.SOURCES

@@ -549,6 +549,12 @@ export const flaggedAgain = (document: Document): string[] =>
     ),
   );
 
+const models: Record<string, string> = {
+  rules: "the rule mapper",
+  nearest: "the nearest number",
+  form: "Qwen3-VL-2B-Instruct, filling in a form",
+};
+
 export const mappedPrediction = (
   path: string,
   commit: string,
@@ -594,8 +600,8 @@ export const mappedPrediction = (
   const prediction: Prediction = {
     reader: {
       name,
-      model: run.mode === "rules" ? "the rule mapper" : "the nearest number",
-      version: `mapper rules ${run.rulesVersion}, ${run.rules.slice(0, 12)}`,
+      model: models[run.mode] ?? run.mode,
+      version: `${run.mode === "form" ? "form" : "mapper rules"} ${run.rulesVersion}, ${run.rules.slice(0, 12)}`,
       settings: run.settings ?? {
         words:
           "the paper's words as printed, read without error: the PDF text layer of the generated papers, the labelled words of CORD, the region texts of FATURA",

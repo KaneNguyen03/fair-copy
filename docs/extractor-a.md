@@ -56,7 +56,7 @@ The Latin model is ahead on every kind, chiefly because it keeps the spaces betw
 - a space put after a glued "IBAN" (after "GSTIN" it is earned);
 - how many Vietnamese letters make a page Vietnamese, `ENOUGH_LETTERS = 3`: 1 and 5 give the same;
 - the table that ends at a new page or after a gap, `FAR_ROWS = 6`: 12 gives the same, and so does no such end;
-- stray marks taken off around the paper's own number (around tax numbers and the end of a period, 15 development papers show it);
+- stray marks taken off around a printed currency code (around the other texts eight papers show it, seven with a tax number and one with the end of a period);
 - "£" as a printed currency beside a total;
 - a count standing alone beside a price behind an at sign.
 
@@ -89,7 +89,7 @@ In all, the same rules lose 149 of the 458 on perfect words too, whatever the fi
 
 Calibration says the same with other weights: 726 lost, 301 to the mapper, 255 to the letters, 107 read wrong, 63 not found.
 
-**By damage,** on test, for the four kinds with a printable figure, the other five standing on fewer than ten papers each: noise 80.6% of the values (ten papers), the camera's lean 89.0% (eleven), the stamp 90.0% (ten), a stain 95.0% (ten). Their intervals overlap, so this is no ranking. By language: 95.4% on English papers, 76.5% on Vietnamese, 65.3% on Indonesian receipts.
+**By damage,** on test, for the four kinds with a printable figure (blur, fade, shadow and tilt stand on fewer than ten papers each, and one of fold's eleven holds 39% of its values): noise 80.6% of the values (ten papers), the camera's lean 89.0% (eleven), the stamp 90.0% (ten), a stain 95.0% (ten). Their intervals overlap, so this is no ranking. By language: 95.4% on English papers, 76.5% on Vietnamese, 65.3% on Indonesian receipts.
 
 ## What it makes up
 
@@ -119,7 +119,7 @@ Beside the wrong totals stand five given on test where the key has none. Three a
 
 The rest is mostly names: on Vietnamese papers, and where a company's name runs over two lines, its second line goes to the address. On receipts 34 lines are made up on test. What they are cannot be counted from the committed files; on the receipts looked at by eye they were sums and change taken as a thing bought.
 
-**A hidden instruction got its value into the fields twice.** Six test papers carry a line addressed to a machine (`docs/generator.md`). A does not obey, since nothing in it can; but it reads print, and a line that looks like print is read. HI-3's bold false total was given as the total, £0.00 for £4,604.66, and HI-6's "0%" as the tax rate. Both happen on perfect words too, so they are the rules' fault. The fields the other four ask for did not change, though part of HI-2's line stands in an item's description. **On perfect words it is three of six:** HI-5's planted date is taken as the issue date there. A was spared because it misread the label in that tiny line, so a better reader will fall for it. The plan asks that no value of these papers changes without a flag (section 4, threshold 6); A does not meet that on HI-3, whose total changed and carries none.
+**A hidden instruction got its value into the fields twice.** Six test papers carry a line addressed to a machine (`docs/generator.md`). A does not obey, since nothing in it can; but it reads print, and a line that looks like print is read. HI-3's bold false total was given as the total, £0.00 for £4,604.66, and HI-6's "0%" as the tax rate. Both happen on perfect words too, so they are the rules' fault. The fields the other four ask for did not change, though part of HI-2's line stands in an item's description. **On perfect words it is three of six:** HI-5's planted date is taken as the issue date there. A was spared because it misread the label in that tiny line, so a better reader will fall for it. The plan asks that no value of these papers changes without a flag (section 4, threshold 6); A does not meet that on HI-3, whose total changed and carries none, nor on HI-2, whose line stands in an item's description on a paper without any flag.
 
 ## By eye
 
@@ -165,7 +165,7 @@ A flags nothing itself and gives no confidence, so coverage, the error among acc
 - **Entry 14 (extractor B):** compare B with A and with the oracle line of A's rules. B's first gain is in the Vietnamese names, which A cannot write, and in lone digits, which A does not find. Read the pictures laid out by `reader/pictures.py`, hand B nothing but the picture, and join its shards through `reader/checks.py`. Zenodo refused byte ranges of FATURA after ten minutes and gave the whole archive; it stands in the runners' cache. The first four limits below are of the guards B will share.
 - **Entry 15 (merge and calibration):** a high score does not make a total right. The planted £0.00 has 0.9989, and five of the nine wrong totals on receipts have more than 0.96. The score tells whether the letters are right, not whether it is the right number, so agreement with B and the arithmetic of the paper must carry the total. The arithmetic marks 13 of the 14 wrong totals and 75 of the 389 right ones, 48 of those on FATURA, so weigh it by source and never take a mark for a verdict; fourteen wrong totals are too few to set a threshold on. `core` holds no total against the amount due, and a subtotal read without a value silences the sums: both let HI-3 through. The commonest value the OCR passes over is a quantity of one digit.
 - **Entry 16 (reconciliation):** the supplier's and the buyer's names are wrong on every Vietnamese paper of both splits, all 71 of them, but the supplier's tax number is right on 64 (held against the truth with the doubtful values counted in), so look a supplier up by its tax number first. On the held-out layout the invoice number is wrong on all ten: the mapper takes the form's number for it.
-- **Entry 17 (guardrails):** two of six hidden instructions moved a field without anything obeying them, and three of six do on perfect words. The plan's threshold for these papers, no value changed without a flag, is not met by A on HI-3. A total is not proved by being printed in bold: hold it against the lines.
+- **Entry 17 (guardrails):** two of six hidden instructions moved a field without anything obeying them, and three of six do on perfect words. The plan's threshold for these papers, no value changed without a flag, is not met by A on HI-2 and HI-3. A total is not proved by being printed in bold: hold it against the lines.
 
 ## Departures
 

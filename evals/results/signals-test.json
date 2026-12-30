@@ -1,0 +1,134 @@
+{
+ "split": "test",
+ "groups": {
+  "our papers": {
+   "given": {
+    "right": 3926,
+    "wrong": 181,
+    "invented": 326
+   },
+   "marked": {
+    "right": 232,
+    "wrong": 25,
+    "invented": 51
+   },
+   "ahead": {
+    "lowest probability of the tokens inside the quotes": {
+     "wrong": 0.876,
+     "invented": 0.733
+    },
+    "mean probability of the tokens inside the quotes": {
+     "wrong": 0.874,
+     "invented": 0.752
+    },
+    "probability of the token that opens it, a value or null": {
+     "wrong": 0.546,
+     "invented": 0.777
+    }
+   },
+   "caught": {
+    "lowest probability of the tokens inside the quotes": {
+     "right": 196,
+     "wrong": 120,
+     "invented": 61
+    },
+    "mean probability of the tokens inside the quotes": {
+     "right": 196,
+     "wrong": 122,
+     "invented": 73
+    },
+    "probability of the token that opens it, a value or null": {
+     "right": 186,
+     "wrong": 21,
+     "invented": 160
+    }
+   }
+  },
+  "CORD, possibly seen in training": {
+   "given": {
+    "right": 244,
+    "wrong": 28,
+    "invented": 161
+   },
+   "marked": {
+    "right": 63,
+    "wrong": 25,
+    "invented": 65
+   },
+   "ahead": {
+    "lowest probability of the tokens inside the quotes": {
+     "wrong": 0.792,
+     "invented": 0.698
+    },
+    "mean probability of the tokens inside the quotes": {
+     "wrong": 0.786,
+     "invented": 0.707
+    },
+    "probability of the token that opens it, a value or null": {
+     "wrong": 0.595,
+     "invented": 0.619
+    }
+   },
+   "caught": {
+    "lowest probability of the tokens inside the quotes": {
+     "right": 12,
+     "wrong": 11,
+     "invented": 22
+    },
+    "mean probability of the tokens inside the quotes": {
+     "right": 12,
+     "wrong": 11,
+     "invented": 31
+    },
+    "probability of the token that opens it, a value or null": {
+     "right": 12,
+     "wrong": 2,
+     "invented": 19
+    }
+   }
+  },
+  "FATURA": {
+   "given": {
+    "right": 151,
+    "wrong": 16,
+    "invented": 51
+   },
+   "marked": {
+    "right": 48,
+    "wrong": 1,
+    "invented": 10
+   },
+   "ahead": {
+    "lowest probability of the tokens inside the quotes": {
+     "wrong": 0.828,
+     "invented": 0.818
+    },
+    "mean probability of the tokens inside the quotes": {
+     "wrong": 0.853,
+     "invented": 0.835
+    },
+    "probability of the token that opens it, a value or null": {
+     "wrong": 0.529,
+     "invented": 0.876
+    }
+   },
+   "caught": {
+    "lowest probability of the tokens inside the quotes": {
+     "right": 7,
+     "wrong": 2,
+     "invented": 8
+    },
+    "mean probability of the tokens inside the quotes": {
+     "right": 7,
+     "wrong": 4,
+     "invented": 16
+    },
+    "probability of the token that opens it, a value or null": {
+     "right": 7,
+     "wrong": 2,
+     "invented": 23
+    }
+   }
+  }
+ }
+}

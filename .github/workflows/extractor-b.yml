@@ -1,0 +1,226 @@
+name: extractor-b
+
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: The split whose papers are read
+        required: true
+        type: choice
+        options: [dev, calibration, test]
+      only:
+        description: Shards to read alone, as source/shard/of, such as "generated/2/10"; a fourth number, "generated/2/10/1", reads a shard once more; empty for all
+        required: false
+        type: string
+        default: ""
+
+permissions: {}
+
+env:
+  DO_NOT_TRACK: "1"
+  UV_LOCKED: "1"
+  PYTHONPATH: batch/src
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      split: ${{ steps.plan.outputs.split }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - id: plan
+        env:
+          SPLIT: ${{ inputs.split }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
+          case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1/4"; exit 1 ;; esac
+          shards=$(jq -nc --arg only "$ONLY" '
+            ($only | split(" ") | map(select(. != "") | split("/")
+              | {source: .[0], shard: (.[1] | tonumber), of: (.[2] | tonumber), copy: (.[3] // "0" | tonumber)})) as $wanted
+            | if ($wanted | length) > 0 then $wanted else
+                [{generated: 10, cord: 3, fatura: 2} | to_entries[]
+                 | .key as $source | .value as $of | range($of) | {source: $source, shard: ., of: $of, copy: 0}] end')
+          echo "$shards" | jq -c '.[]'
+          echo "split=$SPLIT" >> "$GITHUB_OUTPUT"
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+          add-problem-matchers: false
+      - id: models
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/reader-b
+          key: reader-b-${{ hashFiles('batch/models/models.json', 'batch/models/data.json') }}
+          lookup-only: true
+      - id: fatura
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/fatura
+          key: fatura-4c9404462f22c5241eb1a290a02eb2a2
+          lookup-only: true
+      - name: Fetch the model and llama.cpp from their hosts, once
+        if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          uv run python -m fair_copy_batch.spike.fetch --manifest batch/models/models.json \
+            --group gguf --root "$HOME/reader-b"
+          uv run python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
+            --group llama --root "$HOME/reader-b"
+      - if: steps.models.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/reader-b
+          key: reader-b-${{ hashFiles('batch/models/models.json', 'batch/models/data.json') }}
+      - name: Fetch FATURA's archive, which is public and made up, once
+        if: steps.fatura.outputs.cache-hit != 'true'
+        run: |
+          uv run python -m fair_copy_batch.spike.fetch --manifest batch/models/data.json \
+            --group fatura --root "$HOME/fatura"
+      - if: steps.fatura.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/fatura
+          key: fatura-4c9404462f22c5241eb1a290a02eb2a2
+
+  read:
+    needs: [plan, models]
+    name: read ${{ matrix.part.source }}/${{ matrix.part.shard }}/${{ matrix.part.of }} copy ${{ matrix.part.copy }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      SPLIT: ${{ needs.plan.outputs.split }}
+      SOURCE: ${{ matrix.part.source }}
+      SHARD: ${{ matrix.part.shard }}
+      OF: ${{ matrix.part.of }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+          add-problem-matchers: false
+      - name: Make the private folder and the clock
+        run: |
+          mkdir -p "$RUNNER_TEMP/private/data" "$RUNNER_TEMP/private/llama" "$RUNNER_TEMP/out"
+          cat > "$RUNNER_TEMP/timed" <<'SCRIPT'
+          #!/bin/bash
+          step="$1"; shift
+          start=$(date +%s%3N)
+          if ! "$@" >> "$RUNNER_TEMP/private/job.log" 2>&1; then
+            batch/models/.venv/bin/python -m fair_copy_batch.spike.failure "$RUNNER_TEMP/private/job.log"
+            exit 1
+          fi
+          jq -nc --arg step "$step" --argjson ms "$(( $(date +%s%3N) - start ))" \
+            '{step: $step, seconds: ($ms / 1000)}' | tee -a "$RUNNER_TEMP/out/steps.jsonl"
+          SCRIPT
+          chmod +x "$RUNNER_TEMP/timed"
+          lscpu | grep -E "^(Model name|CPU\(s\))"
+      - name: Install both environments
+        run: |
+          "$RUNNER_TEMP/timed" "install the model environment" uv sync --project batch/models --locked
+          "$RUNNER_TEMP/timed" "install the root environment" uv sync
+          "$RUNNER_TEMP/timed" "install the scorer" npm ci --ignore-scripts --no-audit --no-fund
+      - name: Take the model from the cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/reader-b
+          key: reader-b-${{ hashFiles('batch/models/models.json', 'batch/models/data.json') }}
+          fail-on-cache-miss: true
+      - name: Take FATURA's archive from the cache
+        if: matrix.part.source == 'fatura'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/fatura
+          key: fatura-4c9404462f22c5241eb1a290a02eb2a2
+          fail-on-cache-miss: true
+      - name: Check every file by its hash and fetch the receipts
+        run: |
+          fetch() { uv run python -m fair_copy_batch.spike.fetch --manifest "batch/models/$1.json" --group "$2" --root "$3"; }
+          export -f fetch
+          "$RUNNER_TEMP/timed" "check the model" bash -c 'fetch models gguf "$HOME/reader-b" && fetch data llama "$HOME/reader-b"'
+          tar -xzf "$HOME/reader-b/llama-b13712-bin-ubuntu-x64.tar.gz" -C "$RUNNER_TEMP/private/llama"
+          server=$(find "$RUNNER_TEMP/private/llama" -type f -name llama-server | head -n 1)
+          echo "LLAMA_SERVER=$server" >> "$GITHUB_ENV"
+          case "$SOURCE/$SPLIT" in
+            cord/dev) group=cord-train ;;
+            cord/calibration) group=cord-dev ;;
+            cord/test) group=cord-test ;;
+            *) group="" ;;
+          esac
+          if [ "$SOURCE" = fatura ]; then
+            "$RUNNER_TEMP/timed" "check the papers" bash -c 'fetch data fatura "$HOME/fatura"'
+            ln -s "$HOME/fatura/FATURA2.zip" "$RUNNER_TEMP/private/data/FATURA2.zip"
+          fi
+          if [ -n "$group" ]; then
+            "$RUNNER_TEMP/timed" "fetch the papers" bash -c "fetch data $group \"\$RUNNER_TEMP/private/data\""
+          fi
+      - name: Lay out the pictures, named by nothing but their hash
+        run: |
+          "$RUNNER_TEMP/timed" "make the pictures" uv run python -m fair_copy_batch.vision pictures \
+            --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
+            --data "$RUNNER_TEMP/private/data" --private "$RUNNER_TEMP/private"
+      - name: Ask the model for every picture
+        run: |
+          LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER")" "$RUNNER_TEMP/timed" "read the pictures" \
+            batch/models/.venv/bin/python -m fair_copy_batch.vision.ask \
+            --pictures "$RUNNER_TEMP/private/pictures" --gguf "$HOME/reader-b/gguf" \
+            --server "$LLAMA_SERVER" --private "$RUNNER_TEMP/private"
+      - name: Turn the answers into fields and hold them against the key
+        run: |
+          reader() {
+            uv run python -m fair_copy_batch.vision "$1" --split "$SPLIT" --source "$SOURCE" \
+              --shard "$SHARD" --of "$OF" --private "$RUNNER_TEMP/private"
+          }
+          export -f reader
+          "$RUNNER_TEMP/timed" "make the fields" bash -c "reader fields"
+          if [ "$SOURCE" = cord ]; then
+            "$RUNNER_TEMP/timed" "fetch the labels" uv run python -m fair_copy_batch.public fetch cord
+            "$RUNNER_TEMP/timed" "import the labels" uv run python -m fair_copy_batch.public import cord
+          fi
+          if [ "$SOURCE" = generated ] || [ "$SOURCE" = cord ]; then
+            "$RUNNER_TEMP/timed" "find the truths" bash -c "reader truths"
+          fi
+          if [ "$SOURCE" = cord ]; then
+            "$RUNNER_TEMP/timed" "judge" node tools/judge.ts "$RUNNER_TEMP/private/drafts.json" \
+              "$RUNNER_TEMP/private/truths.json" "$RUNNER_TEMP/private/judged.json"
+          fi
+      - name: Pack what may leave the runner
+        run: |
+          "$RUNNER_TEMP/timed" "pack" uv run python -m fair_copy_batch.vision pack \
+            --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
+            --private "$RUNNER_TEMP/private" --out "$RUNNER_TEMP/out/shard.json"
+      - name: Remove the private folder
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/private" data
+          test ! -e "$RUNNER_TEMP/private" && test ! -e data && echo "the private folder and the labels are gone"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-of-${{ matrix.part.of }}-${{ matrix.part.copy }}
+          path: ${{ runner.temp }}/out
+          retention-days: 30
