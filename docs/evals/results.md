@@ -240,42 +240,42 @@ Read once on each split on 30 December 2026, with the prompt, the form, the mode
 | all papers                                     | 300    | 93.3% (91.3 to 94.9) | 91.2% (89.3 to 92.8) | 98.0% (97.3 to 98.5)       | 5.0% (2.7 to 7.7)         | 29.7% (24.7 to 34.7) |
 | our papers                                     | 150    | 93.6% (91.4 to 95.4) | 92.7% (90.8 to 94.3) | 99.2% (98.9 to 99.5)       | 6.0% (2.7 to 10.0)        | 21.3% (14.7 to 28.0) |
 | of ours, the Vietnamese ones alone             | 46     | 84.0% (80.9 to 86.7) | 76.6% (74.2 to 78.9) | —                          | —                         | —                    |
-| CORD, real receipts, possibly seen in training | 100    | 91.0% (87.9 to 93.7) | 75.5% (69.8 to 80.4) | 87.4% (81.9 to 92.2)       | 6.0% (2.0 to 11.0)        | 36.0% (27.0 to 46.0) |
+| CORD, real receipts, possibly seen in training | 100    | 91.0% (87.9 to 93.7) | 75.5% (69.8 to 80.3) | 87.4% (81.9 to 92.2)       | 6.0% (2.0 to 11.0)        | 36.0% (27.0 to 46.0) |
 | FATURA, made-up invoices on copied layouts     | 50     | 91.4% (88.5 to 93.8) | 93.0% (91.4 to 94.8) | 94.7% (93.0 to 96.4)       | 0.0% (0.0 to 7.1, Wilson) | 42.0% (28.0 to 54.0) |
 
-B reads more of what is printed than A on our papers and on the receipts, less on FATURA, and leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
+B is ahead of A on the receipts, which it may have seen in training, behind on FATURA, and on our papers its lead is not shown (below). It leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. Two papers of each split have no usable answer. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
 
 In points, paired (`npm run compare`):
 
-| B less A         | All values            | Total                 | Cells of the lines    | Papers wholly right    |
-| ---------------- | --------------------- | --------------------- | --------------------- | ---------------------- |
-| test, all papers | +2.4 (−0.3 to +5.3)   | −2.2 (−7.8 to +3.7)   | +2.1 (−1.5 to +5.5)   | −13.3 (−21.3 to −5.3)  |
-| test, our papers | +1.7 (−1.1 to +4.5)   | −2.5 (−8.6 to +3.6)   | +0.7 (−2.4 to +3.9)   | −2.4 (−10.8 to +8.4)   |
-| test, CORD       | +16.0 (+5.6 to +25.5) | −2.6 (−16.7 to +12.8) | +22.9 (+9.4 to +36.5) | −23.8 (−40.5 to −9.5)  |
-| test, FATURA     | −4.6 (−9.2 to +0.0)   | too small to compare  | too small to compare  | −32.0 (−52.0 to −12.0) |
+| B less A                              | All values            | Total                 | Cells of the lines    | Papers wholly right    |
+| ------------------------------------- | --------------------- | --------------------- | --------------------- | ---------------------- |
+| test, all papers                      | +2.4 (−0.3 to +5.3)   | −2.2 (−7.8 to +3.7)   | +2.1 (−1.5 to +5.5)   | −13.3 (−21.3 to −5.3)  |
+| test, our papers                      | +1.7 (−1.1 to +4.5)   | −2.5 (−8.6 to +3.6)   | +0.7 (−2.4 to +3.9)   | −2.4 (−10.8 to +8.4)   |
+| test, CORD, possibly seen in training | +16.0 (+5.6 to +25.5) | −2.6 (−16.7 to +12.8) | +22.9 (+9.4 to +36.5) | −23.8 (−40.5 to −9.5)  |
+| test, FATURA                          | −4.6 (−9.2 to +0.0)   | too small to compare  | too small to compare  | −32.0 (−52.0 to −12.0) |
 
-| B less A's rules on perfect words | All values           | Total                 | Cells of the lines   | Papers wholly right    |
-| --------------------------------- | -------------------- | --------------------- | -------------------- | ---------------------- |
-| test, all papers                  | −3.9 (−6.3 to −1.8)  | −7.4 (−12.7 to −2.9)  | −3.1 (−6.6 to −0.7)  | −45.3 (−54.0 to −37.3) |
-| test, our papers                  | −3.9 (−6.6 to −1.7)  | −6.3 (−12.0 to −1.3)  | −3.0 (−6.0 to −0.4)  | −54.2 (−65.1 to −43.4) |
-| test, CORD                        | −6.3 (−15.2 to +1.5) | −12.8 (−25.0 to −2.4) | −4.4 (−14.2 to +4.2) | −45.2 (−61.9 to −31.0) |
-| test, FATURA                      | −0.6 (−5.8 to +4.7)  | too small to compare  | too small to compare | −16.0 (−32.0 to +0.0)  |
+| B less A's rules on perfect words     | All values           | Total                 | Cells of the lines   | Papers wholly right    |
+| ------------------------------------- | -------------------- | --------------------- | -------------------- | ---------------------- |
+| test, all papers                      | −3.9 (−6.3 to −1.8)  | −7.4 (−12.7 to −2.9)  | −3.1 (−6.6 to −0.7)  | −45.3 (−54.0 to −37.3) |
+| test, our papers                      | −3.9 (−6.6 to −1.7)  | −6.3 (−12.0 to −1.3)  | −3.0 (−6.0 to −0.4)  | −54.2 (−65.1 to −43.4) |
+| test, CORD, possibly seen in training | −6.3 (−15.2 to +1.5) | −12.8 (−25.0 to −2.4) | −4.4 (−14.2 to +4.2) | −45.2 (−61.9 to −31.0) |
+| test, FATURA                          | −0.6 (−5.8 to +4.7)  | too small to compare  | too small to compare | −16.0 (−32.0 to +0.0)  |
 
-| B less A                | All values            | Total                | Cells of the lines     | Papers wholly right    |
-| ----------------------- | --------------------- | -------------------- | ---------------------- | ---------------------- |
-| calibration, all papers | +2.0 (−0.1 to +4.1)   | −1.4 (−5.1 to +2.1)  | +2.5 (−0.3 to +5.1)    | −24.7 (−30.7 to −18.3) |
-| calibration, our papers | +0.9 (−1.5 to +2.8)   | +0.7 (−3.5 to +4.9)  | +0.4 (−2.3 to +3.2)    | −15.3 (−22.7 to −8.0)  |
-| calibration, CORD       | +15.6 (+9.4 to +21.5) | −2.0 (−10.1 to +6.1) | +24.2 (+16.6 to +32.0) | −30.0 (−41.0 to −19.0) |
-| calibration, FATURA     | −1.7 (−5.1 to +1.4)   | −7.9 (−16.7 to +0.0) | too small to compare   | −42.0 (−56.0 to −30.0) |
+| B less A                                     | All values            | Total                | Cells of the lines     | Papers wholly right    |
+| -------------------------------------------- | --------------------- | -------------------- | ---------------------- | ---------------------- |
+| calibration, all papers                      | +2.0 (−0.1 to +4.1)   | −1.4 (−5.1 to +2.1)  | +2.5 (−0.3 to +5.1)    | −24.7 (−30.7 to −18.3) |
+| calibration, our papers                      | +0.9 (−1.5 to +2.8)   | +0.7 (−3.5 to +4.9)  | +0.4 (−2.3 to +3.2)    | −15.3 (−22.7 to −8.0)  |
+| calibration, CORD, possibly seen in training | +15.6 (+9.4 to +21.5) | −2.0 (−10.1 to +6.1) | +24.2 (+16.6 to +32.0) | −30.0 (−41.0 to −19.0) |
+| calibration, FATURA                          | −1.7 (−5.1 to +1.4)   | −7.9 (−16.7 to +0.0) | too small to compare   | −42.0 (−56.0 to −30.0) |
 
-| B less A's rules on perfect words | All values           | Total                | Cells of the lines   | Papers wholly right    |
-| --------------------------------- | -------------------- | -------------------- | -------------------- | ---------------------- |
-| calibration, all papers           | −4.7 (−6.8 to −2.9)  | −4.7 (−7.6 to −1.8)  | −3.4 (−5.8 to −1.5)  | −64.0 (−69.3 to −58.0) |
-| calibration, our papers           | −5.6 (−7.9 to −3.7)  | −3.5 (−7.0 to −0.7)  | −4.4 (−6.7 to −2.2)  | −74.0 (−82.7 to −64.7) |
-| calibration, CORD                 | +3.6 (−2.0 to +10.1) | −5.1 (−12.2 to +1.0) | +8.3 (+1.4 to +15.9) | −54.0 (−65.0 to −44.0) |
-| calibration, FATURA               | −3.3 (−6.9 to −0.3)  | −7.9 (−16.7 to +0.0) | too small to compare | −54.0 (−68.0 to −40.0) |
+| B less A's rules on perfect words            | All values           | Total                | Cells of the lines   | Papers wholly right    |
+| -------------------------------------------- | -------------------- | -------------------- | -------------------- | ---------------------- |
+| calibration, all papers                      | −4.7 (−6.8 to −2.9)  | −4.7 (−7.6 to −1.8)  | −3.4 (−5.8 to −1.5)  | −64.0 (−69.3 to −58.0) |
+| calibration, our papers                      | −5.6 (−7.9 to −3.7)  | −3.5 (−7.0 to −0.7)  | −4.4 (−6.7 to −2.2)  | −74.0 (−82.7 to −64.7) |
+| calibration, CORD, possibly seen in training | +3.6 (−2.0 to +10.1) | −5.1 (−12.2 to +1.0) | +8.3 (+1.4 to +15.9) | −54.0 (−65.0 to −44.0) |
+| calibration, FATURA                          | −3.3 (−6.9 to −0.3)  | −7.9 (−16.7 to +0.0) | too small to compare | −54.0 (−68.0 to −40.0) |
 
-On our papers and over all papers no difference in all values is shown on either split: the interval holds nought. On the receipts it is shown, and there B may be remembering. On the layout no rule has seen, B's 89.1% stands against A's 78.8%.
+On our papers and over all papers no difference in all values is shown on either split: the interval holds nought. On the receipts it is shown, and there B may be remembering. On the layout no rule has seen, B's 89.1% stands against A's 78.8%, most of it Vietnamese letters that A's model cannot write ([extractor-b.md](../extractor-b.md)).
 
 ### Lines, totals, and what is given where nothing stands
 
@@ -338,7 +338,7 @@ How often, of a right value and a faulty one drawn at random, the right one has 
 | total             | 88.9% (83.7 to 94.1)               | 92.5% (86.3 to 97.5)               | 76.9% (64.1 to 89.7)  | 16 of 16, too few              |
 | amountDue         | 97.8% (93.5 to 100.0)              | 97.7% (93.0 to 100.0)              | —                     | 3 of 3, too few                |
 | bankAccount       | 32 of 41, too few                  | 32 of 41, too few                  | —                     | —                              |
-| line description  | 89.7% (81.1 to 95.5)               | 89.7% (81.1 to 95.6)               | —                     | —                              |
+| line description  | 89.7% (81.1 to 95.5)               | 89.7% (81.1 to 95.5)               | —                     | —                              |
 | line quantity     | 94.4% (87.1 to 98.9)               | 94.9% (87.0 to 99.7)               | 90.4% (80.6 to 97.5)  | —                              |
 | line unitPrice    | 97.7% (95.3 to 99.4)               | 98.2% (95.9 to 99.7)               | 15 of 19, too few     | —                              |
 | line taxRate      | 99.6% (98.9 to 100.0)              | 99.6% (98.9 to 100.0)              | —                     | —                              |
@@ -348,8 +348,8 @@ How often, of a right value and a faulty one drawn at random, the right one has 
 | ------------------------ | --------------------------------- | ---------------------------------- | --------------------- | ------------------------------------------- |
 | supplierName             | 83.2% (64.3 to 98.1)              | 77.0% (49.6 to 96.3, approximate)  | —                     | 100.0% (67.6 to 100.0, Wilson, approximate) |
 | supplierTaxId            | 93.9% (89.9 to 97.3, approximate) | 95.2% (92.8 to 98.0, approximate)  | —                     | 5 of 7, too few                             |
-| supplierAddress          | 63.9% (33.9 to 84.0)              | 65.9% (28.4 to 90.9, approximate)  | —                     | 58.1% (31.0 to 84.4, approximate)           |
-| buyerName                | 82.0% (62.2 to 99.3)              | 77.2% (52.6 to 100.0, approximate) | —                     | 97.4% (92.1 to 100.0)                       |
+| supplierAddress          | 63.9% (33.9 to 84.0)              | 65.9% (28.4 to 90.9, approximate)  | —                     | 58.1% (30.9 to 84.4, approximate)           |
+| buyerName                | 82.0% (62.2 to 99.3)              | 77.2% (52.5 to 100.0, approximate) | —                     | 97.4% (92.1 to 100.0)                       |
 | buyerTaxId               | 88.6% (85.1 to 91.7, approximate) | 88.6% (85.1 to 91.7, approximate)  | —                     | —                                           |
 | buyerAddress             | 70.2% (39.4 to 96.6, approximate) | 70.2% (41.3 to 96.4, approximate)  | —                     | —                                           |
 | series                   | 92.5% (82.5 to 100.0)             | 92.5% (85.0 to 100.0)              | —                     | —                                           |
@@ -387,7 +387,7 @@ How often, of a right value and a faulty one drawn at random, the right one has 
 | all steps                                           | 729.8                  | 406.1           |
 | all jobs, as GitHub counts them                     | 739.8                  | 415.8           |
 
-The pass over both splits took 19.3 runner-hours of the 40 the plan allows, and no money. A page of ours takes 190 seconds on average, half of it to look at the picture and half to write some 840 tokens; a receipt 87, a FATURA page 66; the longest took 10.8 minutes, an answer that ran to its limit. The reading takes about ninety times as long as A's. The development runs before and beside it took 34.0 runner-hours more, so the whole entry took 53.3. The model files and FATURA's archive were fetched from their hosts once and came from the cache after that.
+The pass over both splits took 19.3 runner-hours of the 40 the plan allows, and no money. A page of ours takes 190 seconds on average, half of it to look at the picture and half to write some 840 tokens; a receipt 87, a FATURA page 66; the longest took 12.7 minutes, an answer that ran to its limit. The reading takes about ninety times as long as A's. The development runs before and beside it took 34.0 runner-hours more, so the whole entry took 53.3. The model files and FATURA's archive were fetched from their hosts once and came from the cache after that.
 
 ## A and B together, value by value
 
@@ -423,7 +423,7 @@ Counted and not merged; the merge is entry 15. By field in [together-test.md](..
 | both wrong, two values               | 163                  | 159                  | 148                   | 2                               | 2                     |
 | one wrong, the other silent          | 23                   | 16                   | 13                    | 7                               | 0                     |
 | both silent                          | 12                   | 6                    | 0                     | 6                               | 0                     |
-| A right                              | 91.2% (89.3 to 92.8) | 92.7% (90.8 to 94.3) | 76.6% (74.2 to 78.9)  | 75.5% (69.8 to 80.4)            | 93.0% (91.4 to 94.8)  |
+| A right                              | 91.2% (89.3 to 92.8) | 92.7% (90.8 to 94.3) | 76.6% (74.2 to 78.9)  | 75.5% (69.8 to 80.3)            | 93.0% (91.4 to 94.8)  |
 | B right                              | 93.3% (91.3 to 94.9) | 93.6% (91.4 to 95.4) | 84.0% (80.9 to 86.7)  | 91.0% (87.9 to 93.7)            | 91.4% (88.5 to 93.8)  |
 | a perfect choice                     | 97.6% (96.8 to 98.3) | 97.5% (96.6 to 98.2) | 87.7% (85.6 to 89.7)  | 97.9% (96.6 to 99.0)            | 99.4% (98.6 to 100.0) |
 
@@ -435,4 +435,4 @@ Counted and not merged; the merge is entry 15. By field in [together-test.md](..
 | both fill it, the same value               | 7          | 0          | 0                     | 1                               | 6      |
 | both fill it, two values                   | 2          | 1          | 0                     | 1                               | 0      |
 
-**Where the two give the same value it is right:** 4,015 of 4,029 times on test and 7,214 of 7,223 on calibration. Of the 23 exceptions 13 are values FATURA's key calls absent. They never agree on a wrong total that the key can judge. A perfect choice between them would have 96.7% on test, six and a half points above A and four above B; no rule for choosing exists yet.
+**Where the two give the same value it is right:** 4,015 of 4,029 times on test (ours 3,697 of 3,699, CORD 174 of 179, FATURA 144 of 151) and 7,214 of 7,223 on calibration (6,420 of 6,422, 489 of 490, 305 of 311), counted in the places of the key only. Of the 23 exceptions 13 are values FATURA's key calls absent. They never agree on a wrong total that the key can judge. A perfect choice between them would have 96.7% on test, six and a half points above A and four above B; no rule for choosing exists yet.

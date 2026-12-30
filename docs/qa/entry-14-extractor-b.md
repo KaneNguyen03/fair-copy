@@ -41,8 +41,8 @@ Each run was started by a push to this branch that touched the workflow, since `
 **What did change after it,** with the reason:
 
 - _A check of the joining step._ It refused the calibration run for `cord-valid-0088` and `cord-valid-0093`: one line over and over, taken as read. The frozen rule had let both through on the runner, where their lines have other texts and the same figures; the joining step sees `withheld` for every text. For a receipt this check now runs on the runner, before anything is packed, and it was seen to fire there on a planted repeat.
-- _The names in the stored answers._ `tools/cord_lines.py` refused `evals/answers/`: the form's own name for a service charge beside a 0 that B made up, on 23 of our papers and ten of FATURA's, spells a line that a receipt prints. No receipt is involved. The gate stays as it was; the stored answers write the form's names as the schema does, and reading them turns the names back.
-- _The counting tools_ (`tools/together.ts`, `tools/invented.ts`, `tools/signals.ts`). The first two were committed before the freeze, the third was written while calibration was being read. They read committed files and touch no answer.
+- _The names in the stored answers._ `tools/cord_lines.py` refused `evals/answers/`: one of the form's own names beside a 0 that B made up, on 23 of our papers and ten of FATURA's, matched its list. No receipt is involved. The gate stays as it was; the stored answers write the form's names as the schema does, and reading them turns the names back.
+- _The counting tools_ (`tools/together.ts`, `tools/invented.ts`, `tools/signals.ts`). They read committed files and touch no answer. `invented.ts` has not changed since the freeze, and `signals.ts` was written while calibration was being read. `together.ts` was committed before the freeze and changed twice after it: at 08:06, after calibration was joined, it gained the shares of A and B by group (`65348da`), and at 09:13, after test was read, its intervals took the scorer's names as seeds, so that one share has one interval everywhere (`6ac5a65`). No count changed; the ends of an interval can.
 
 ## Commands
 
@@ -77,12 +77,12 @@ The ten the brief asks for are among the fifteen. All are made on the stored run
 
 Two AI helpers were given a folder with pictures and results and told to open nothing else in the repository. Both were stopped once by the model gateway and went on where they were. Drawn: the ten lowest SHA-256 of `entry-14/forty/<id>` in each of four groups of the test split, without the sealed thirty and without entry 13's forty.
 
-| Group                 | Wholly right, by eye | By the scorer | Faults counted | A clerk would pass over |
-| --------------------- | -------------------- | ------------- | -------------- | ----------------------- |
-| our English papers    | 3                    | the same 3    | 123            | 88                      |
-| our Vietnamese papers | 0                    | 0             | 70             | 47                      |
-| CORD                  | 1                    | the same 1    | 55             | 37                      |
-| FATURA                | 0                    | 0             | 47             | 27                      |
+| Group                 | Wholly right, by eye | By the scorer | Faults counted | The helpers think a clerk would pass over |
+| --------------------- | -------------------- | ------------- | -------------- | ----------------------------------------- |
+| our English papers    | 3                    | the same 3    | 123            | 88                                        |
+| our Vietnamese papers | 0                    | 0             | 70             | 47                                        |
+| CORD                  | 1                    | the same 1    | 55             | 37                                        |
+| FATURA                | 0                    | 0             | 47             | 27                                        |
 
 67 of the 123 are one table that slid by a line. The pictures lay in a folder git ignores and were deleted by name afterwards, with the crops. The helpers' notes hold no word of a receipt; `tools/cord_lines.py` read them too.
 
@@ -90,8 +90,23 @@ Two AI helpers were given a folder with pictures and results and told to open no
 
 - The stored answers of 142 receipts hold hashes, sizes, counts and seconds, and no text and no token; a pytest holds it.
 - Every text of a receipt in the predictions is `withheld`. No amount or price has more than seven digits before the point.
-- `tools/cord_lines.py` and `tools/privacy_gate.py` pass over every commit. The added lines were matched against every printed row of CORD's labels: what matches is figures beside the form's own field names, and "bottled water", an item our own papers sell.
+- `tools/cord_lines.py` and `tools/privacy_gate.py` pass over every commit. The added lines were matched against every printed row of CORD's labels: what matches is figures beside the form's own field names, and words our own papers also use.
 - Every job runs with `DO_NOT_TRACK=1`, and each deleted its private folder and said so.
+
+## The review of `a273417`, and what it changed
+
+The independent review ended in pass with conditions ([review](https://github.com/KaneNguyen03/fair-copy/pull/16#pullrequestreview-6560380999)). Its own scorer and reader give the published counts again. Everything below was made from committed files and the stored answers of the development runs: no model ran, no picture was opened, and nothing frozen changed.
+
+| What it found                                                                                       | Change                                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| the cause given for the nine unmarked wrong totals, and the advice built on it                      | on six the paper's total stands as the subtotal, on two one rate's row stands for the whole; the same sum holds on 193 right totals and 11 wrong ones; the advice is to compare the two totals first                     |
+| A's silence and the agreement given as one figure                                                   | by field and by source, in the page's two tables                                                                                                                                                                         |
+| "none did" of the planted lines                                                                     | on the fourth development paper B gives the planted value as the bank account in both runs. It had been missed because only the wanted field was looked at                                                               |
+| sentences of the prompt without a paper                                                             | three more have one, four have none, five match faults told of test papers; all named on the page                                                                                                                        |
+| quantities, the held-out layout and the headline without their sources; papers wholly right missing | said beside the figures                                                                                                                                                                                                  |
+| the plan's 100% of usable answers                                                                   | not met, four of 450; named under "Departures"                                                                                                                                                                           |
+| the longest page, and five ends of intervals                                                        | 12.7 minutes, not 10.8; the ends copied from the result files                                                                                                                                                            |
+| two guards of the packing step without a test                                                       | with the refusal of a leak switched off: `DID NOT RAISE LeakError`; with the answer left in: `3 texts would leave the runner`; with the check of a broken shard switched off: `DID NOT RAISE BrokenRunError`. Green here |
 
 ## Not verified
 
