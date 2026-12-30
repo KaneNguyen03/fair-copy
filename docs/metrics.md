@@ -151,7 +151,7 @@ Entries 13 and 14 write it, entry 12 compares two of them, and this scorer reads
   - `pages`: the SHA-256 and size of each image it saw, so a prediction is tied to the damaged page and not to its base;
   - `document`: the reading, a document of `docs/schema.md`, built from the reader's text by `core`'s `readField`;
   - `confidence`: a number from 0 to 1 by field path (`total`, `lineItems.3.amount`), the confidence entry 15 scores; raw features stay in the sidecar of `docs/schema.md`;
-  - `flagged`: the field paths the validators flag on this reading;
+  - `flagged`: the field paths the validators flag on this reading. In the files of entries 12 and 13 a receipt's header flags come only from the rules that need no text, since they were made again after its words were gone;
   - `refused`: a reason, when the reader read nothing of the document (a guard, a time-out, an error), and then no `document`;
   - `seconds`: the time it took;
 - `sha256`: the hash of all of the above, written as canonical JSON (keys sorted, no spaces); the scorer refuses a file whose hash does not match.
