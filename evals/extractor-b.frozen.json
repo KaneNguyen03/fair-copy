@@ -1,0 +1,20 @@
+{
+  "prompt and form": "3afae53e4353722f041bb64042fab1fde3cd9f7819103bb1ff253ca967730938",
+  "models": {
+    "Qwen3-VL-2B-Instruct-Q8_0.gguf": "b7802e29f71a9e5b5e3f83f613df898a2204342dcea71a231ea501d481813c39",
+    "mmproj-Qwen3-VL-2B-Instruct-Q8_0.gguf": "69066c8f279ec85ff48ab4059f6ebba0d2932ca57667f2bbdac7d9805bca9e7b"
+  },
+  "settings": {
+    "llama.cpp": "b13712",
+    "longest side": 1600,
+    "temperature": 0,
+    "threads": 4,
+    "context": 8192,
+    "most answer tokens": 4000,
+    "prompt cache": "off",
+    "probabilities": "of the raw logits, before the form closes any token"
+  },
+  "reading of an answer": "57f11515c817cd1f3a1a7235e07594569f18f98c57900861480e7e30c6d71549",
+  "rule for what is on the paper": "3f202569f4d45ecb8bdf2f503009953a94079c538215719367c57a89b2857693",
+  "mapper rules": "cd565cb0781480e1b4b1aa5b4c7055f243bdbce939bb8758a556f95c9fb0e462"
+}
