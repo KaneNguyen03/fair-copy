@@ -15,7 +15,9 @@ own_message = re.compile(
     r"|no pinned hash for [\w./-]{1,120}"
     r"|[\w./-]{1,120} (?:is missing or )?does not match its pinned hash"
     r"|found \d+ FATURA templates"
-    r"|results refused by the sanitizer: \d+)$"
+    r"|results refused by the sanitizer: \d+"
+    r"|\d+ texts would leave the runner, first at \$[\w.\[\]-]*: a (?:text|name) that"
+    r" may not leave the runner)$"
 )
 
 

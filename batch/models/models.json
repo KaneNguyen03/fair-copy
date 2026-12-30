@@ -57,6 +57,34 @@
   },
   {
     "group": "paddle",
+    "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/config.json",
+    "path": "paddle/latin_PP-OCRv5_mobile_rec/config.json",
+    "size": 17742,
+    "git_blob_sha1": "c8a5c7f08d842283b702ab8b248dccddc3c844b0"
+  },
+  {
+    "group": "paddle",
+    "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.json",
+    "path": "paddle/latin_PP-OCRv5_mobile_rec/inference.json",
+    "size": 217712,
+    "git_blob_sha1": "c3e40e467fb1cba73ac21a844bdcd03137392ff4"
+  },
+  {
+    "group": "paddle",
+    "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.pdiparams",
+    "path": "paddle/latin_PP-OCRv5_mobile_rec/inference.pdiparams",
+    "size": 7965915,
+    "sha256": "53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9"
+  },
+  {
+    "group": "paddle",
+    "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec/resolve/ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57/inference.yml",
+    "path": "paddle/latin_PP-OCRv5_mobile_rec/inference.yml",
+    "size": 6817,
+    "git_blob_sha1": "89550cda19e4cebea8807bbbc632a8980bbc8880"
+  },
+  {
+    "group": "paddle",
     "url": "https://huggingface.co/PaddlePaddle/PP-DocLayout_plus-L/resolve/aa52b8528c84f9b1a34ac3a88fe0e576edb9d11d/config.json",
     "path": "paddle/PP-DocLayout_plus-L/config.json",
     "size": 6074,

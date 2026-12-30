@@ -147,9 +147,9 @@ export const setsOf = (entries: readonly KeyEntry[]): string[] =>
 
 const percent = (value: number): string => `${(value * 100).toFixed(1)}%`;
 
-const shown = (figure: Figure): string =>
+export const shown = (figure: Figure): string =>
   figure.printed && figure.share !== null && figure.interval !== null
-    ? `${percent(figure.share)} (${percent(figure.interval.lower)} to ${percent(figure.interval.upper)}${figure.interval.by === "wilson" ? ", Wilson" : ""}${figure.approximate ? ", approximate" : ""})`
+    ? `${percent(figure.right / figure.of)} (${percent(figure.interval.lower)} to ${percent(figure.interval.upper)}${figure.interval.by === "wilson" ? ", Wilson" : ""}${figure.approximate ? ", approximate" : ""})`
     : `${figure.right} of ${figure.of}, too few to print`;
 
 export const table = (results: Results): string => {

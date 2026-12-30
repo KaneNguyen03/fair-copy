@@ -1,11 +1,12 @@
 import json
+import random
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
 from fair_copy_batch.generator.truth import fill
-from fair_copy_batch.mapper.breaks import broken
+from fair_copy_batch.mapper.breaks import broken, misread
 from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.mapper.labels import labels_in
 from fair_copy_batch.mapper.oracle import draft_of, generated_words
@@ -155,6 +156,16 @@ def test_broken_words_lose_digits_and_accents() -> None:
     assert all(texts)
 
 
+def test_digits_and_accents_are_lost_at_the_rate_the_page_names() -> None:
+    chance = random.Random("rates")
+    read = [
+        misread(Word("7777777777 Tổng", (0, 0, 1, 1)), 0.4, chance) for _ in range(1000)
+    ]
+    sevens = sum(word.text.count("7") for word in read)
+    assert 8_800 < sevens < 9_200
+    assert 330 < sum("Tong" in word.text for word in read) < 470
+
+
 def test_an_amount_holds_twelve_digits_and_no_more() -> None:
     assert bare_amount("123.456.789.012") is not None
     assert bare_amount("1.234.567.890.123") is None
@@ -215,6 +226,7 @@ READ_BY_THE_FROZEN_MAPPER = {
     "v11",
     "v14",
     "v15",
+    "v16",
     "v17",
     "v19",
     "v21",
@@ -267,3 +279,70 @@ def test_the_labels_of_another_hand_read_as_the_frozen_mapper_read_them() -> Non
     }
     assert len(ANOTHER_HAND) == 30
     assert right == READ_BY_THE_FROZEN_MAPPER
+
+
+ITEMS = (
+    ("Remote support service, per hour", "3", "£40.00", "£120.00"),
+    ("Total cable tidy, black", "2", "£6.50", "£13.00"),
+    ("Discount card printing, box", "1", "£18.00", "£18.00"),
+    ("Tax software, one seat", "4", "£25.00", "£100.00"),
+)
+
+
+def item_paper(*totals: tuple[str, str]) -> list[Word]:
+    lines = [
+        (0.10, 0.05, "Kestrel Lane IT Services Ltd"),
+        (0.10, 0.30, "Description"),
+        (0.55, 0.30, "Qty"),
+        (0.65, 0.30, "Unit price"),
+        (0.85, 0.30, "Amount"),
+    ]
+    for at, (name, quantity, unit, amount) in enumerate(ITEMS):
+        top = 0.33 + 0.03 * at
+        lines += [
+            (0.10, top, name),
+            (0.56, top, quantity),
+            (0.66, top, unit),
+            (0.85, top, amount),
+        ]
+    footer = ("Payment details", "Bank: Westmarch Bank", "Account: 12345678")
+    for at, (label, amount) in enumerate(totals):
+        top = 0.47 + 0.03 * at
+        lines += [
+            (0.10, top, footer[at]),
+            (0.60, top, label),
+            (0.85, top, amount),
+        ]
+    lines += [(0.10, 0.60, "Reference 4471 due 30"), (0.85, 0.60, "12.00")]
+    return page(*lines)
+
+
+def test_an_item_with_a_label_word_is_an_item_and_the_footer_is_none() -> None:
+    mapped = mapped_words(
+        item_paper(("Subtotal", "£251.00"), ("VAT 20%", "£50.20"), ("Total", "£301.20"))
+    )
+    assert [row["description"][0] for row in mapped.rows] == [one[0] for one in ITEMS]
+    assert mapped.fields["total"][0] == "£301.20"
+    assert mapped.fields["subtotal"][0] == "£251.00"
+    assert "serviceCharge" not in mapped.fields
+    assert "discount" not in mapped.fields
+
+
+def test_a_table_ends_where_its_rows_end_when_no_total_is_read() -> None:
+    mapped = mapped_words(item_paper(("Sbt", "£251.00")))
+    assert [row["description"][0] for row in mapped.rows] == [one[0] for one in ITEMS]
+
+
+def test_an_item_of_a_receipt_with_a_label_word_does_not_end_the_items() -> None:
+    mapped = mapped_words(
+        page(
+            (0.05, 0.10, "Bike service, standard"),
+            (0.60, 0.10, "45.00"),
+            (0.05, 0.13, "Inner tube"),
+            (0.60, 0.13, "6.50"),
+            (0.05, 0.20, "TOTAL"),
+            (0.60, 0.20, "51.50"),
+        )
+    )
+    assert [row["amount"][0] for row in mapped.rows] == ["45.00", "6.50"]
+    assert "serviceCharge" not in mapped.fields

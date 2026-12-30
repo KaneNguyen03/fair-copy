@@ -1,4 +1,10 @@
-import { type Document, type Draft, fillTruth } from "@fair-copy/core";
+import {
+  type Document,
+  type Draft,
+  fillTruth,
+  type Flag,
+  validate,
+} from "@fair-copy/core";
 import { fieldKinds, fieldNames } from "../evals/src/fields.ts";
 import { madeReaders } from "../evals/src/made.ts";
 import {
@@ -423,14 +429,27 @@ type MappedDocument = {
   id: string;
   source: string;
   pages: { sha256: string; bytes: number }[];
-  draft: Draft;
-};
+  seconds?: number;
+} & (
+  | { draft: Draft }
+  | { refused: string }
+  | { document: Document; flagged: string[] }
+);
 type MappedRun = {
   mode: string;
   rules: string;
   rulesVersion: number;
   breakRate: number;
+  settings?: Record<string, string>;
+  run?: Omit<Prediction["run"], "commit">;
   documents: MappedDocument[];
+};
+
+const oracleRun = {
+  workflow:
+    "npm run score -- mapped, from uv run python -m fair_copy_batch.mapper",
+  processor: "this machine",
+  loadSeconds: 0,
 };
 
 const withheldReason = {
@@ -455,11 +474,24 @@ const placeless = (value: unknown): unknown =>
         )
       : value;
 
+const mostRupiah = 100_000_000;
+
+const plausible = (value: unknown): boolean => {
+  const { minor, micro } = value as { minor?: number; micro?: number };
+  return (
+    Math.abs(minor ?? 0) < mostRupiah * 100 &&
+    Math.abs(micro ?? 0) < mostRupiah * 1_000_000
+  );
+};
+
 const withheldField = (kind: string, field: unknown): unknown => {
   const found = field as { status: string; value?: unknown };
   return found.status !== "read"
     ? field
-    : valueKinds.has(kind) && found.value !== null && found.value !== undefined
+    : valueKinds.has(kind) &&
+        found.value !== null &&
+        found.value !== undefined &&
+        plausible(found.value)
       ? { ...found, text: "withheld" }
       : withheldReason;
 };
@@ -495,7 +527,27 @@ const withheldDocument = (document: Document): Document => {
 const flagPaths = /^(?:[a-zA-Z]+|lineItems\.\d+\.[a-zA-Z]+)$/u;
 
 const scorerPath = (path: string): string =>
-  path.replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
+  path
+    .replace(/^fields\./u, "")
+    .replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
+
+const flaggedBy = (flags: readonly Flag[]): string[] =>
+  [...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath)))].filter(
+    (field) => flagPaths.test(field),
+  );
+
+const readATextAgain = new Set([
+  "value-ambiguous",
+  "value-invalid",
+  "value-matches-text",
+]);
+
+export const flaggedAgain = (document: Document): string[] =>
+  flaggedBy(
+    validate(document).filter(
+      (flag) => document.source !== "cord" || !readATextAgain.has(flag.rule),
+    ),
+  );
 
 export const mappedPrediction = (
   path: string,
@@ -504,19 +556,39 @@ export const mappedPrediction = (
 ): Prediction => {
   const run = json<MappedRun>(path);
   const documents = run.documents.map((one) => {
+    if ("refused" in one) {
+      return {
+        id: one.id,
+        pages: one.pages,
+        seconds: one.seconds ?? 0,
+        refused: one.refused,
+      };
+    }
+    if ("document" in one) {
+      return {
+        id: one.id,
+        pages: one.pages,
+        seconds: one.seconds ?? 0,
+        document: one.document,
+        flagged: one.flagged,
+      };
+    }
     const { document, errors, flags } = fillTruth(one.draft);
     if (errors.length > 0) {
-      throw new Error(`${one.id}: ${errors.join("; ")}`);
+      return {
+        id: one.id,
+        pages: one.pages,
+        seconds: one.seconds ?? 0,
+        refused: "the reading breaks the schema",
+      };
     }
     const plain = placeless(document) as Document;
     return {
       id: one.id,
       pages: one.pages,
-      seconds: 0,
+      seconds: one.seconds ?? 0,
       document: one.source === "cord" ? withheldDocument(plain) : plain,
-      flagged: [
-        ...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath))),
-      ].filter((field) => flagPaths.test(field)),
+      flagged: flaggedBy(flags),
     };
   });
   const prediction: Prediction = {
@@ -524,7 +596,7 @@ export const mappedPrediction = (
       name,
       model: run.mode === "rules" ? "the rule mapper" : "the nearest number",
       version: `mapper rules ${run.rulesVersion}, ${run.rules.slice(0, 12)}`,
-      settings: {
+      settings: run.settings ?? {
         words:
           "the paper's words as printed, read without error: the PDF text layer of the generated papers, the labelled words of CORD, the region texts of FATURA",
         rules: run.rules,
@@ -536,10 +608,7 @@ export const mappedPrediction = (
     },
     run: {
       commit,
-      workflow:
-        "npm run score -- mapped, from uv run python -m fair_copy_batch.mapper",
-      processor: "this machine",
-      loadSeconds: 0,
+      ...(run.run ?? oracleRun),
     },
     documents,
     sha256: "",

@@ -8,7 +8,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 
 | Field | Values | Right | Wrong | Missing | Exact | Doubtful left out |
 | --- | --- | --- | --- | --- | --- | --- |
-| supplierName | 185 | 91.3% (86.2% to 95.1%) | 16 | 0 | 185 | 15 |
+| supplierName | 185 | 91.4% (86.2% to 95.1%) | 16 | 0 | 185 | 15 |
 | supplierTaxId | 132 | 89.4% (85.6% to 92.3%, approximate) | 14 | 0 | 132 | 18 |
 | supplierAddress | 166 | 91.6% (86.2% to 97.0%) | 14 | 0 | 166 | 27 |
 | buyerName | 161 | 92.5% (89.7% to 95.4%) | 12 | 0 | 161 | 13 |
@@ -21,7 +21,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | poNumber | 67 | 94.0% (88.1% to 98.5%) | 4 | 0 | 67 | 6 |
 | periodStart | 17 | 14 of 17, too few to print | 3 | 0 | 17 | 1 |
 | periodEnd | 17 | 14 of 17, too few to print | 3 | 0 | 17 | 1 |
-| currency | 134 | 89.5% (84.3% to 94.8%) | 14 | 0 | 134 | 2 |
+| currency | 134 | 89.6% (84.3% to 94.8%) | 14 | 0 | 134 | 2 |
 | subtotal | 213 | 92.5% (88.7% to 95.8%) | 16 | 0 | 146 | 10 |
 | discount | 40 | 87.5% (77.5% to 97.5%) | 5 | 0 | 35 | 0 |
 | taxRate | 117 | 90.6% (84.6% to 95.7%) | 11 | 0 | 117 | 2 |
@@ -33,9 +33,9 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | bankAccount | 78 | 66 of 78, too few to print | 12 | 0 | 78 | 5 |
 | lineItems.description | 1163 | 91.8% (88.6% to 94.9%) | 95 | 0 | 1163 | 161 |
 | lineItems.quantity | 1456 | 90.3% (87.5% to 92.7%) | 141 | 0 | 1246 | 8 |
-| lineItems.unitPrice | 1243 | 91.5% (88.6% to 94.8%) | 105 | 0 | 1193 | 61 |
+| lineItems.unitPrice | 1243 | 91.6% (88.6% to 94.8%) | 105 | 0 | 1193 | 61 |
 | lineItems.discount | 3 | 3 of 3, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.taxRate | 339 | 91.1% (82.3% to 97.8%) | 30 | 0 | 339 | 42 |
+| lineItems.taxRate | 339 | 91.2% (82.3% to 97.8%) | 30 | 0 | 339 | 42 |
 | lineItems.amount | 1476 | 87.1% (83.6% to 90.2%) | 189 | 1 | 1256 | 68 |
 | all values | 8296 | 90.1% (89.9% to 90.3%) | | | 7583 | 524 |
 
@@ -168,7 +168,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Invented: 1237 of 1237 fields the paper does not print.
 - Whole documents right: 0.0% (0.0% to 7.1%, Wilson).
 - Documents accepted: 50 of 50; of them not wholly right: 100.0% (92.9% to 100.0%, Wilson).
-- Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 9.8% (9.6% to 10.1%); silent error over all values: 9.8% (9.6% to 10.1%).
+- Coverage: 100.0% (99.9% to 100.0%, Wilson); error among accepted values: 9.9% (9.6% to 10.1%); silent error over all values: 9.9% (9.6% to 10.1%).
 - Rows: 277 right of 455 on the paper and 455 given (precision 0.6088, recall 0.6088, F1 0.6088); 0 invented; cells 90.3% (89.9% to 90.7%).
 - Calibration: 2537 values with a confidence, 0 without; ECE 0.0985 over 1 non-empty bins.
 
@@ -272,7 +272,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | poNumber | 61 | 93.4% (85.3% to 98.4%) | 4 | 0 | 61 | 6 |
 | periodStart | 17 | 14 of 17, too few to print | 3 | 0 | 17 | 1 |
 | periodEnd | 17 | 14 of 17, too few to print | 3 | 0 | 17 | 1 |
-| currency | 134 | 89.5% (83.6% to 94.8%) | 14 | 0 | 134 | 2 |
+| currency | 134 | 89.6% (83.6% to 94.8%) | 14 | 0 | 134 | 2 |
 | subtotal | 126 | 91.3% (85.7% to 96.0%) | 11 | 0 | 126 | 10 |
 | discount | 29 | 82.8% (69.0% to 96.5%) | 5 | 0 | 29 | 0 |
 | taxRate | 117 | 90.6% (84.6% to 95.7%) | 11 | 0 | 117 | 2 |
@@ -286,7 +286,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 | lineItems.quantity | 1246 | 90.0% (86.6% to 93.1%) | 124 | 0 | 1246 | 8 |
 | lineItems.unitPrice | 1193 | 91.6% (88.4% to 94.7%) | 100 | 0 | 1193 | 61 |
 | lineItems.discount | 0 | 0 of 0, too few to print | 0 | 0 | 0 | 0 |
-| lineItems.taxRate | 339 | 91.1% (82.2% to 97.6%) | 30 | 0 | 339 | 42 |
+| lineItems.taxRate | 339 | 91.2% (82.2% to 97.6%) | 30 | 0 | 339 | 42 |
 | lineItems.amount | 1256 | 86.9% (82.8% to 90.3%) | 164 | 0 | 1256 | 68 |
 | all values | 7224 | 90.1% (89.9% to 90.3%) | | | 7224 | 524 |
 
@@ -338,7 +338,7 @@ Threshold 0.5. Over all documents, by source and by level of damage; by language
 - Whole documents right: 0.0% (0.0% to 2.5%, Wilson).
 - Documents accepted: 146 of 150; of them not wholly right: 100.0% (97.4% to 100.0%, Wilson).
 - Coverage: 100.0% (99.9% to 100.0%); error among accepted values: 9.8% (9.4% to 10.1%); silent error over all values: 9.8% (9.4% to 10.1%).
-- Rows: 549 right of 876 on the paper and 876 given (precision 0.6267, recall 0.6267, F1 0.6267); 2 invented; cells 90.0% (89.6% to 90.5%).
+- Rows: 549 right of 876 on the paper and 876 given (precision 0.6267, recall 0.6267, F1 0.6267); 2 invented; cells 90.1% (89.6% to 90.5%).
 - Calibration: 4664 values with a confidence, 0 without; ECE 0.0978 over 1 non-empty bins.
 
 ### level heavy: 27 documents

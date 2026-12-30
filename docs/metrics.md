@@ -139,6 +139,7 @@ The review of pull request 13 found a whole document that held an invented cell:
 - **At nought and at one.** When every value is right, or none is, every draw gives the same figure and the bootstrap's interval has no width; then Wilson is printed instead, which still says how far the truth may lie from what was seen (0 of 12 is 0 to 24.3%). For a party field it is Wilson over the parties, not the values: 20 papers of 6 suppliers, all right, give 61.0 to 100%, where 20 values would claim 83.9 to 100%, and a reader that misreads a whole supplier one time in ten is as likely to show that.
 - **Approximate with eleven parties or fewer.** The bootstrap by party draws from as few parties as the field has, and the table marks a party field's interval approximate when they are eleven or fewer, with what that means beside it: such an interval holds the true share less often than 95 times in 100. A simulation on the test keys' own suppliers of the supplier's name (83 papers of 11 suppliers, holding 21, 15, 10, 9, 7, 6, 5, 3, 3, 3 and 1; a reader that misreads a whole supplier with chance 0.1, 0.2 or 0.3; 1,000 trials each) covers the true share 96.3, 89.4 and 87.2 times in 100 with this rule, and 63.4, 79.4 and 87.2 with Wilson over values at nought and one; a statistic holds the eleven.
 - **Too small to print.** A figure is printed only when it stands on at least 10 documents and 20 values, no document holds more than a third of its values, and, for a party field, at least 5 parties stand behind it. Otherwise the table prints its counts and no share or interval. So a line-item figure for one kind of damage, where one long invoice holds up to half the rows, is not printed, as `docs/golden.md` asks.
+- **Rounded once.** A share is printed from its counts, right over scored, to one decimal; the results files keep it to four decimals, and nothing prints from those. The ends of an interval have no counts, so they are printed from the four decimals kept.
 
 ## The shape of a prediction
 
@@ -167,41 +168,41 @@ Entries 13 and 14 write it, entry 12 compares two of them, and this scorer reads
 
 `npm run score -- <prediction file> [--threshold 0.5] [--out evals/results/<name>.json]` reads the prediction, the keys and `docs/golden/readability.json`, and writes the results file and a table for people (`evals/results/<name>.md`). The results file holds every count and every interval, by field, source, language and damage, and nothing of a document's text. CI scores every committed prediction again and fails on any byte that differs from the committed results. The three made readers, which CI makes from the keys on every run, commit only their table and the SHA-256 of their results file (`evals/results/made-*.md` and `.sha256`); `scoreRun` over `madeReaders` gives the file itself.
 
-## The thirty expectations, the reviews' twenty, and twenty-five broken scorers
+## The thirty expectations, the reviews' twenty-one, and twenty-five broken scorers
 
 `evals/fixtures/thirty.json` holds thirty small documents and their predictions, and `evals/fixtures/statistics.json` the statistics, each worked out by hand and committed in `b47587d`, before any line of the scorer. The thirty are invoices and receipts of every source, in English, Vietnamese and Indonesian: the plainly right and the plainly wrong; a decimal place shifted in a total, a tax and a quantity; a sign lost on a rounding, a returned line and a credit note; an amount in another currency, a CORD total read in dong; a tax number's last digit, three times; names in capitals, a curly apostrophe, an en dash, a tone mark in its old place, a dropped dot; rows swapped, one invented on top, one dropped in the middle, one split in two, one doubled, two equal rows read once; fields invented where the paper has none, and left rightly empty; doubtful values, a refused total, ambiguous dates, quantities and rates; and three sealed documents that must not count. The statistics are ECE over three sets, document silent error over three, three bootstrap intervals with their binomial reasons, the seed asked to draw the same twice, five sizes of a figure, Wilson at nought, one and nine of ten, and the sums over the thirty. `evals/src/expectations.test.ts` holds the scorer to every one of them; it agreed with all at its first run, except that my comparison read two objects' keys in another order (fixed in the test, not the scorer).
 
-`evals/fixtures/review.json` adds twenty cases and four statistics after the reviews of pull requests 13 and 14, worked out by hand before the scorer changed: three invented cells against a whole document (r01 to r03, the reviewer's m11 among them); an address with a comma and a line break, and a name with a comma (r04, r05); what each count that says nothing is wrong leaves out (r06 to r13, above); a currency printed only as a symbol (r14, the reviewer's m12); three leading zeros (r15 to r17); a dot in an address, which the rule never forgives (r18, the closing look's m14b); a row made up and nothing else (r19, its m13); and rows read off a paper whose source labels no table (r20, from the review of pull request 14). Its statistics hold a party field at nought and at one in six, eleven and twelve parties, so that the eleven of "approximate" is held; three fields right on every paper beside a wrong one, each printing its own Wilson and not the values' interval; a document without a reading, which stays in every denominator; and the invented rate of the thirty, over the absent fields and not every value.
+`evals/fixtures/review.json` adds twenty-one cases and four statistics after the reviews of pull requests 13 and 14, worked out by hand before the scorer changed: three invented cells against a whole document (r01 to r03, the reviewer's m11 among them); an address with a comma and a line break, and a name with a comma (r04, r05); what each count that says nothing is wrong leaves out (r06 to r13, above); a currency printed only as a symbol (r14, the reviewer's m12); three leading zeros (r15 to r17); a dot in an address, which the rule never forgives (r18, the closing look's m14b); a row made up and nothing else (r19, its m13); rows read off a paper whose source labels no table, which are left out (r20, from the review of pull request 14); and a row read off a paper that prints no table, which is made up (r21, from its closing look). Its statistics hold a party field at nought and at one in six, eleven and twelve parties, so that the eleven of "approximate" is held; three fields right on every paper beside a wrong one, each printing its own Wilson and not the values' interval; a document without a reading, which stays in every denominator; and the invented rate of the thirty, over the absent fields and not every value.
 
 Each broken scorer is the true one with one thing bent (`evals/src/bends.ts`); each must fail at least three expectations. The last five are the reviewer's B1, X7, X3, X5 and X10, which before the review no test caught but the committed results, or nothing:
 
-| Broken scorer                                                    | Of the thirty | Of the reviews' twenty | Statistics failed |
-| ---------------------------------------------------------------- | ------------- | ---------------------- | ----------------- |
-| a decimal place forgiven (digits compared, not values)           | 3             | 0                      | 6                 |
-| a sign forgiven                                                  | 3             | 0                      | 9                 |
-| the currency of an amount ignored                                | 3             | 0                      | 8                 |
-| a tax number's last digit forgiven                               | 3             | 0                      | 6                 |
-| names compared as printed, case not folded                       | 6             | 1                      | 11                |
-| quotes, dashes and tone marks not folded                         | 3             | 0                      | 9                 |
-| rows paired by position, not by content                          | 4             | 0                      | 8                 |
-| an invented row not counted                                      | 3             | 1                      | 2                 |
-| an invented field not counted                                    | 3             | 4                      | 5                 |
-| a field empty on both sides counted right                        | 3             | 3                      | 1                 |
-| doubtful values counted in                                       | 3             | 2                      | 10                |
-| the sealed counted in                                            | 3             | 0                      | 14                |
-| the denominator the predicted values, not the true ones          | 8             | 2                      | 2                 |
-| a field the source does not label scored as absent               | 27            | 20                     | 4                 |
-| an ambiguous reading counted right when the truth is a candidate | 3             | 0                      | 6                 |
-| the bootstrap over values, not over documents                    | 0             | 0                      | 3                 |
-| the seed drawn anew                                              | 0             | 0                      | 3                 |
-| ECE with the empty bins as nought                                | 0             | 0                      | 4                 |
-| the silent error over all documents, not over the accepted       | 0             | 0                      | 3                 |
-| figures printed however small                                    | 0             | 0                      | 4                 |
-| an invented cell forgiven in a whole document (B1)               | 0             | 3                      | 0                 |
-| identifiers lose their leading zeros (X7)                        | 0             | 3                      | 0                 |
-| each field printed with the values' interval (X3)                | 0             | 0                      | 3                 |
-| a document without a reading dropped from the denominators (X5)  | 0             | 0                      | 3                 |
-| the invented rate over every value, not the absent ones (X10)    | 0             | 0                      | 3                 |
+| Broken scorer                                                    | Of the thirty | Of the reviews' twenty-one | Statistics failed |
+| ---------------------------------------------------------------- | ------------- | -------------------------- | ----------------- |
+| a decimal place forgiven (digits compared, not values)           | 3             | 0                          | 6                 |
+| a sign forgiven                                                  | 3             | 0                          | 9                 |
+| the currency of an amount ignored                                | 3             | 0                          | 8                 |
+| a tax number's last digit forgiven                               | 3             | 0                          | 6                 |
+| names compared as printed, case not folded                       | 6             | 1                          | 11                |
+| quotes, dashes and tone marks not folded                         | 3             | 0                          | 9                 |
+| rows paired by position, not by content                          | 4             | 0                          | 8                 |
+| an invented row not counted                                      | 3             | 2                          | 2                 |
+| an invented field not counted                                    | 3             | 4                          | 5                 |
+| a field empty on both sides counted right                        | 3             | 3                          | 1                 |
+| doubtful values counted in                                       | 3             | 2                          | 10                |
+| the sealed counted in                                            | 3             | 0                          | 14                |
+| the denominator the predicted values, not the true ones          | 8             | 2                          | 2                 |
+| a field the source does not label scored as absent               | 27            | 21                         | 4                 |
+| an ambiguous reading counted right when the truth is a candidate | 3             | 0                          | 6                 |
+| the bootstrap over values, not over documents                    | 0             | 0                          | 3                 |
+| the seed drawn anew                                              | 0             | 0                          | 3                 |
+| ECE with the empty bins as nought                                | 0             | 0                          | 4                 |
+| the silent error over all documents, not over the accepted       | 0             | 0                          | 3                 |
+| figures printed however small                                    | 0             | 0                          | 4                 |
+| an invented cell forgiven in a whole document (B1)               | 0             | 3                          | 0                 |
+| identifiers lose their leading zeros (X7)                        | 0             | 3                          | 0                 |
+| each field printed with the values' interval (X3)                | 0             | 0                          | 3                 |
+| a document without a reading dropped from the denominators (X5)  | 0             | 0                          | 3                 |
+| the invented rate over every value, not the absent ones (X10)    | 0             | 0                          | 3                 |
 
 **One that cannot be made to fail:** the Hungarian method breaking ties between equally good pairings the other way. Two pairings that make equally many cells right and keep rows equally near their places give the same counts by definition, so no expectation can tell them apart; f26, two equal rows read once, shows it.
 

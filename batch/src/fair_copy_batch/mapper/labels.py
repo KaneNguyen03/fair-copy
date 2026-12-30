@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from fair_copy_batch.mapper.words import Line
 
 LOOK_ALIKE = str.maketrans({"0": "O", "1": "I", "5": "S", "8": "B", "|": "I"})
+APOSTROPHE = re.compile(r"(?<=\w)['\u2019](?=\w)")
 SPLIT = re.compile(r"[^0-9A-Z]+")
 
 LEXICON: dict[str, tuple[str, ...]] = {
@@ -198,6 +199,46 @@ LEXICON: dict[str, tuple[str, ...]] = {
         "TAX INVOICE",
     ),
 }
+VIETNAMESE = {
+    "TONG TIEN THANH TOAN",
+    "TONG CONG TIEN THANH TOAN",
+    "TONG CONG",
+    "TONG TIEN",
+    "CONG TIEN HANG",
+    "CHIET KHAU",
+    "TONG TIEN THUE GTGT",
+    "TIEN THUE GTGT",
+    "TIEN THUE",
+    "THUE GTGT",
+    "THUE SUAT GTGT",
+    "THUE SUAT",
+    "SO HOA DON",
+    "SO",
+    "KY HIEU",
+    "NGAY LAP",
+    "HAN THANH TOAN",
+    "DONG TIEN THANH TOAN",
+    "LOAI TIEN",
+    "MA SO THUE",
+    "DIA CHI",
+    "TEN DON VI",
+    "DON VI MUA HANG",
+    "HO TEN NGUOI MUA HANG",
+    "DON VI BAN HANG",
+    "SO TAI KHOAN",
+    "TAI KHOAN",
+    "SO TIEN VIET BANG CHU",
+    "MA CUA CO QUAN THUE",
+    "MA TRA CUU",
+    "HINH THUC THANH TOAN",
+    "TEN HANG HOA DICH VU",
+    "TEN HANG HOA",
+    "SO LUONG",
+    "DON GIA",
+    "THANH TIEN",
+    "DON VI TINH",
+}
+VOWELS = set("AEIOUY")
 COLON_ONLY = {"SO", "MST", "NUMBER", "BALANCE", "SERV", "ROUND"}
 NEEDS_NUMBER = {"SC", "TL", "DUE", "JUMLAH", "NETTO"}
 FUZZY_FROM = 5
@@ -231,7 +272,7 @@ RANK = {
 
 
 def folded(text: str) -> str:
-    text = text.replace("#", " No ")
+    text = APOSTROPHE.sub("", text.replace("#", " No "))
     plain = "".join(
         char
         for char in unicodedata.normalize(
@@ -320,6 +361,26 @@ def near(one: str, other: str) -> bool:
     return any(longer[:at] + longer[at + 1 :] == shorter for at in range(len(longer)))
 
 
+def thinned(seen: str, whole: str) -> bool:
+    if not seen:
+        return False
+    at = 0
+    for letter in whole:
+        if at < len(seen) and seen[at] == letter:
+            at += 1
+        elif letter not in VOWELS:
+            return False
+    return at == len(seen)
+
+
+def same_phrase(window: tuple[str, ...], phrase: Phrase) -> bool:
+    return window == phrase.tokens or (
+        phrase.text in VIETNAMESE
+        and len(window) == len(phrase.tokens)
+        and all(map(thinned, window, phrase.tokens))
+    )
+
+
 def number_after(line: Line, index: int) -> bool:
     return any(
         any(char.isdigit() for char in word.text) for word in line.words[index + 1 :]
@@ -343,7 +404,7 @@ def matched(line: Line, phrases: list[Phrase]) -> list[Found]:
                 and near(window[0], phrase.tokens[0])
                 and number_after(line, stream[start][0])
             )
-            if window != phrase.tokens and not joined_one and not fuzzy:
+            if not same_phrase(window, phrase) and not joined_one and not fuzzy:
                 continue
             span = 1 if joined_one else size
             if any(taken[start : start + span]):

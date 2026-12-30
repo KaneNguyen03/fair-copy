@@ -33,12 +33,14 @@ def device_options() -> dict[str, object]:
     return {"device": "cpu", "cpu_threads": THREADS, "enable_mkldnn": True}
 
 
-def ocr_options(models: Path) -> dict[str, object]:
+def ocr_options(
+    models: Path, recognition: str = "PP-OCRv5_mobile_rec"
+) -> dict[str, object]:
     return {
         "text_detection_model_name": "PP-OCRv5_mobile_det",
         "text_detection_model_dir": str(models / "PP-OCRv5_mobile_det"),
-        "text_recognition_model_name": "PP-OCRv5_mobile_rec",
-        "text_recognition_model_dir": str(models / "PP-OCRv5_mobile_rec"),
+        "text_recognition_model_name": recognition,
+        "text_recognition_model_dir": str(models / recognition),
         "use_textline_orientation": False,
     }
 
@@ -60,14 +62,19 @@ def table_options(models: Path) -> dict[str, object]:
     return options
 
 
-def load_ocr(models: Path) -> tuple[Predictor, float]:
+def load_ocr(
+    models: Path,
+    recognition: str = "PP-OCRv5_mobile_rec",
+    box_threshold: float | None = None,
+) -> tuple[Predictor, float]:
     started = time.monotonic()
     from paddleocr import PaddleOCR
 
     pipeline = PaddleOCR(
         use_doc_orientation_classify=False,
         use_doc_unwarping=False,
-        **ocr_options(models),
+        text_det_box_thresh=box_threshold,
+        **ocr_options(models, recognition),
         **device_options(),
     )
     return pipeline, time.monotonic() - started

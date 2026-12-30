@@ -127,7 +127,7 @@ def column_chunks(metadata: bytes, column: str) -> list[Chunk]:
                 for name in items(data, 3)
                 if isinstance(name, bytes)
             ]
-            if path == [column]:
+            if path == column.split("."):
                 start = integer(data, 11) if 11 in data else integer(data, 9)
                 found.append(
                     Chunk(start, integer(data, 7), integer(data, 4), integer(group, 3))
@@ -223,7 +223,7 @@ def plain_strings(data: bytes, count: int) -> list[bytes]:
     return found
 
 
-def strings(chunk: Chunk, data: bytes) -> list[bytes | None]:
+def strings(chunk: Chunk, data: bytes, depth: int = 1) -> list[bytes | None]:
     reader = Thrift(data)
     dictionary: list[bytes] = []
     values: list[bytes | None] = []
@@ -244,7 +244,8 @@ def strings(chunk: Chunk, data: bytes) -> list[bytes | None]:
         count = integer(part(header, 5), 1)
         encoding = integer(part(header, 5), 2)
         (levels_length,) = struct.unpack("<I", page[:4])
-        levels = hybrid(page[4 : 4 + levels_length], 1, count)
+        depths = hybrid(page[4 : 4 + levels_length], depth.bit_length(), count)
+        levels = [found_at == depth for found_at in depths]
         rest = page[4 + levels_length :]
         present = sum(levels)
         if encoding == 0:

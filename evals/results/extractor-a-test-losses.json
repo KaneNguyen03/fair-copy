@@ -1,0 +1,176 @@
+{
+ "split": "test",
+ "groups": {
+  "all papers": {
+   "papers": 150,
+   "whole": 35,
+   "values": 4666,
+   "right": 4208,
+   "lost": {
+    "the word was not found": 23,
+    "the word was read wrong": 89,
+    "the word was read wrong: it holds a letter the model cannot write": 162,
+    "the words were right and the mapper failed": 166,
+    "the words were right and the paper's language was taken wrongly": 18,
+    "the reader gave no result": 0,
+    "the label gives no place": 0
+   },
+   "mapper": {
+    "lost on perfect words too": 66,
+    "right on perfect words": 100
+   },
+   "wrong": {
+    "total": 4,
+    "line description": 116,
+    "supplierAddress": 52,
+    "supplierName": 39,
+    "buyerName": 22,
+    "buyerAddress": 21,
+    "number": 13,
+    "line amount": 5,
+    "tax": 4,
+    "subtotal": 3,
+    "supplierTaxId": 2,
+    "discount": 1,
+    "line quantity": 1
+   },
+   "invented": {
+    "total": 5,
+    "supplierAddress": 4,
+    "supplierName": 4,
+    "amountDue": 3,
+    "line unitPrice": 1,
+    "serviceCharge": 1,
+    "subtotal": 1,
+    "taxRate": 1
+   },
+   "inventedRows": 35
+  },
+  "our papers": {
+   "papers": 83,
+   "whole": 11,
+   "values": 4193,
+   "right": 3853,
+   "lost": {
+    "the word was not found": 3,
+    "the word was read wrong": 62,
+    "the word was read wrong: it holds a letter the model cannot write": 162,
+    "the words were right and the mapper failed": 113,
+    "the words were right and the paper's language was taken wrongly": 0,
+    "the reader gave no result": 0,
+    "the label gives no place": 0
+   },
+   "mapper": {
+    "lost on perfect words too": 40,
+    "right on perfect words": 73
+   },
+   "wrong": {
+    "total": 1,
+    "line description": 116,
+    "supplierAddress": 52,
+    "supplierName": 39,
+    "buyerName": 22,
+    "buyerAddress": 21,
+    "number": 13,
+    "line amount": 1,
+    "subtotal": 1
+   },
+   "invented": {
+    "taxRate": 1
+   },
+   "inventedRows": 1
+  },
+  "our held-out layout": {
+   "papers": 10,
+   "whole": 0,
+   "values": 430,
+   "right": 339,
+   "lost": {
+    "the word was not found": 0,
+    "the word was read wrong": 1,
+    "the word was read wrong: it holds a letter the model cannot write": 78,
+    "the words were right and the mapper failed": 12,
+    "the words were right and the paper's language was taken wrongly": 0,
+    "the reader gave no result": 0,
+    "the label gives no place": 0
+   },
+   "mapper": {
+    "lost on perfect words too": 12,
+    "right on perfect words": 0
+   },
+   "wrong": {
+    "line description": 50,
+    "number": 10,
+    "supplierName": 9,
+    "buyerAddress": 7,
+    "buyerName": 7,
+    "supplierAddress": 7
+   },
+   "invented": {},
+   "inventedRows": 0
+  },
+  "CORD, possibly seen in training": {
+   "papers": 42,
+   "whole": 14,
+   "values": 300,
+   "right": 196,
+   "lost": {
+    "the word was not found": 20,
+    "the word was read wrong": 27,
+    "the word was read wrong: it holds a letter the model cannot write": 0,
+    "the words were right and the mapper failed": 39,
+    "the words were right and the paper's language was taken wrongly": 18,
+    "the reader gave no result": 0,
+    "the label gives no place": 0
+   },
+   "mapper": {
+    "lost on perfect words too": 12,
+    "right on perfect words": 27
+   },
+   "wrong": {
+    "total": 3,
+    "line amount": 4,
+    "tax": 4,
+    "subtotal": 2,
+    "discount": 1,
+    "line quantity": 1
+   },
+   "invented": {
+    "total": 2,
+    "line unitPrice": 1,
+    "serviceCharge": 1,
+    "subtotal": 1
+   },
+   "inventedRows": 34
+  },
+  "FATURA": {
+   "papers": 25,
+   "whole": 10,
+   "values": 173,
+   "right": 159,
+   "lost": {
+    "the word was not found": 0,
+    "the word was read wrong": 0,
+    "the word was read wrong: it holds a letter the model cannot write": 0,
+    "the words were right and the mapper failed": 14,
+    "the words were right and the paper's language was taken wrongly": 0,
+    "the reader gave no result": 0,
+    "the label gives no place": 0
+   },
+   "mapper": {
+    "lost on perfect words too": 14,
+    "right on perfect words": 0
+   },
+   "wrong": {
+    "supplierTaxId": 2
+   },
+   "invented": {
+    "total": 3,
+    "supplierAddress": 4,
+    "supplierName": 4,
+    "amountDue": 3
+   },
+   "inventedRows": 0
+  }
+ }
+}

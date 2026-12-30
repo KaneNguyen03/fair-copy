@@ -1,5 +1,5 @@
 {
-  "about": "Expectations added after the review of pull request 13 (docs/metrics.md, \"What a count that says nothing is wrong leaves out\"), written by hand before the scorer was changed, in the form of thirty.json: fields a case does not name are not-looked-for on both sides, every prediction value has confidence 0.9 unless named, the threshold is 0.5. The cases r01 to r03 hold an invented cell against a whole document; r04 and r05 the two sides of the address rule; r06 to r13 what each count that says nothing is wrong leaves out; r14 a currency printed only as a symbol; r15 to r17 a leading zero; r18 a dot in an address, which the address rule never forgives, and r19 a row made up and nothing else, both added after the closing review of pull request 13. r20, added after the review of pull request 14: rows read off a paper whose source labels no table are neither right nor invented. The statistics hold party fields at nought and at one, a field's own interval, a document without a reading, and the invented rate's denominator.",
+  "about": "Expectations added after the review of pull request 13 (docs/metrics.md, \"What a count that says nothing is wrong leaves out\"), written by hand before the scorer was changed, in the form of thirty.json: fields a case does not name are not-looked-for on both sides, every prediction value has confidence 0.9 unless named, the threshold is 0.5. The cases r01 to r03 hold an invented cell against a whole document; r04 and r05 the two sides of the address rule; r06 to r13 what each count that says nothing is wrong leaves out; r14 a currency printed only as a symbol; r15 to r17 a leading zero; r18 a dot in an address, which the address rule never forgives, and r19 a row made up and nothing else, both added after the closing review of pull request 13. r20, added after the review of pull request 14: rows read off a paper whose source labels no table are neither right nor invented. r21, added after the closing review of pull request 14: a row read off a paper that prints no table is invented. The statistics hold party fields at nought and at one, a field's own interval, a document without a reading, and the invented rate's denominator.",
   "cases": [
     {
       "id": "r01-invented-quantity-cell",
@@ -944,6 +944,54 @@
         "doubtful": 0,
         "refused": 0,
         "whole": true,
+        "accepted": true,
+        "acceptedValues": 3,
+        "silent": 0
+      }
+    },
+    {
+      "id": "r21-rows-made-up-where-no-table-is-printed",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": { "t": "Pine Ridge Inc", "v": "pine ridge inc" },
+        "number": { "t": "INV/2023/0043", "v": "INV20230043" },
+        "total": { "t": "£12.00", "v": { "minor": 1200, "currency": "GBP" } },
+        "rows": "absent"
+      },
+      "prediction": {
+        "supplierName": { "t": "Pine Ridge Inc", "v": "pine ridge inc" },
+        "number": { "t": "INV/2023/0043", "v": "INV20230043" },
+        "total": { "t": "£12.00", "v": { "minor": 1200, "currency": "GBP" } },
+        "rows": [
+          {
+            "description": { "t": "Toner", "v": "toner" },
+            "quantity": { "t": "2", "v": { "milli": 2000 } },
+            "amount": {
+              "t": "£12.00",
+              "v": { "minor": 1200, "currency": "GBP" }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "rows": { "truth": 0, "predicted": 1, "right": 0, "invented": 1 },
+        "values": [3, 3],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
         "accepted": true,
         "acceptedValues": 3,
         "silent": 0
