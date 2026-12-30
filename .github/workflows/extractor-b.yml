@@ -1,9 +1,6 @@
 name: extractor-b
 
 on:
-  push:
-    branches: [KaneNguyen03/fc-14-extractor-b]
-    paths: [.github/workflows/extractor-b.yml]
   workflow_dispatch:
     inputs:
       split:
@@ -35,8 +32,8 @@ jobs:
     steps:
       - id: plan
         env:
-          SPLIT: ${{ inputs.split || 'test' }}
-          ONLY: ${{ inputs.only || '' }}
+          SPLIT: ${{ inputs.split }}
+          ONLY: ${{ inputs.only }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1/4"; exit 1 ;; esac

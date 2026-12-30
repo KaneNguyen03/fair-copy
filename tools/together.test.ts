@@ -3,8 +3,11 @@ import { describe, expect, it } from "vitest";
 import { type AnyField, fieldNames } from "../evals/src/fields.ts";
 import type { KeyEntry } from "../evals/src/score.ts";
 import type { Results } from "../evals/src/score.ts";
+import { readingsOf } from "../evals/src/prediction.ts";
+import { scorecards } from "../evals/src/score.ts";
 import { givenOn, inventedReport, inventedTable } from "./invented.ts";
 import { bound, inOrder, signals, signalsTable } from "./signals.ts";
+import { checkedPrediction, doubt, entries, threshold } from "./score.ts";
 import { pairsOf, together, togetherTable } from "./together.ts";
 
 type Files = { readFileSync: (path: string, encoding: "utf8") => string };
@@ -219,6 +222,36 @@ describe.each(["calibration", "test"])("A and B on %s", (split) => {
       expect(report.groups[group]?.shares[`${reader} right`], group).toEqual(
         own?.values,
       );
+    }
+  });
+
+  it("has no wrong total of B's that core lets pass and that does not add up", () => {
+    const readings = readingsOf(
+      checkedPrediction(`evals/predictions/extractor-b-${split}.json`),
+    );
+    const members = entries().filter((entry) => entry.split === split);
+    const unmarked = scorecards(members, readings, doubt(), threshold)
+      .filter(({ id, scored }) =>
+        scored.values.some(
+          ({ path, verdict }) =>
+            path === "total" &&
+            verdict === "wrong" &&
+            !readings.get(id)?.flagged.includes("total"),
+        ),
+      )
+      .map(({ id }) => readings.get(id)?.document?.fields);
+    expect(unmarked).toHaveLength(split === "test" ? 3 : 6);
+    for (const fields of unmarked) {
+      const [subtotal, tax, total] = [
+        fields?.subtotal,
+        fields?.tax,
+        fields?.total,
+      ].map((field) =>
+        field?.status === "read" && field.value !== null
+          ? (field.value as { minor: number }).minor
+          : Number.NaN,
+      );
+      expect((subtotal ?? 0) + (tax ?? 0)).toBe(total);
     }
   });
 });

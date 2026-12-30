@@ -3,7 +3,10 @@ import math
 from collections.abc import Callable
 
 import pytest
+from fair_copy_batch.generator.hidden import HIDDEN
 from fair_copy_batch.generator.truth import FIELDS, ROW_CELLS
+from fair_copy_batch.reader.pictures import papers_of
+from fair_copy_batch.vision import planted
 from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.form import CELLS, HEADER, LINES, SCHEMA, TITLE
 from fair_copy_batch.vision.printed import alike, on_the_paper
@@ -248,3 +251,12 @@ def test_an_answer_shifted_by_one_paper_fits_the_other(
     ]
     expected = [2, 2, 0] if own else [0, 2, 2]
     assert list(fits_of(places, papers).values()) == [expected] * 3
+
+
+def test_the_planted_pages_are_development_papers_in_two_or_three_versions() -> None:
+    dev = {(item["paper"], item["seed"]) for item in papers_of("dev", "generated")}
+    assert {(one.paper, planted.ON_SEEDS[one.name]) for one in HIDDEN} <= dev
+    versions = planted.versions()
+    assert len(versions) == 17
+    pages = {planted.page_of(item) for item in versions[:3]}
+    assert len(pages) == 3

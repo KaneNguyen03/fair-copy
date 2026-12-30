@@ -1,6 +1,6 @@
 # Fair Copy
 
-Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, a frozen test set with its scorer, and a first extractor that reads the pictures of the test set. The second extractor, the calibration and the site are not built yet.
+Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, a frozen test set with its scorer, and two extractors that read the pictures of the test set, one after another and not yet together. The merge, the calibration and the site are not built yet.
 
 <img src="docs/generator/samples/generated-vn1-000009.png" width="300" alt="A generated Vietnamese VAT invoice: seller and buyer with tax codes, seven lines of goods at 8% and 10%, a table of tax by rate and the totals."> <img src="docs/generator/samples/generated-receipt-000010.png" width="260" alt="A generated till receipt from a cycle shop: six lines, VAT inside the prices, paid in cash with the change.">
 
@@ -16,6 +16,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - **The scorer** (`evals/`). Every figure is scored field by field and per source from committed predictions, with its interval, and CI makes every committed result again. Rules, denominators and what this test set can never print are in [metrics.md](docs/metrics.md).
 - **`npm run compare`** (`evals/`). It pairs two readers on the same papers, figure by figure, says "no difference shown" where the interval holds nought, and refuses in words two runs on other keys, other doubtful values or another threshold. Sixteen broken comparisons each fail a comparison worked out by hand. [compare.md](docs/compare.md)
 - **Extractor A** (`batch/`). PP-OCRv5 reads each picture into lines on GitHub's free runners, and a rule mapper turns them into a document of the schema: whole-word labels, bounded amounts, lines by columns. The words of our own papers and FATURA are committed, so CI makes their fields again; a real receipt's text never leaves the runner. [extractor-a.md](docs/extractor-a.md)
+- **Extractor B** (`batch/`). Qwen3-VL-2B on llama.cpp looks at each picture on the same free runners and fills in one form, the same for every paper. Each answer carries the probability of every token, an answer that is cut off or empty is a miss by name, and a value is held to the words printed on its paper. [extractor-b.md](docs/extractor-b.md)
 - **The spike** that chose the extractors: PaddleOCR with simple rules, and Qwen3-VL-2B on llama.cpp, on the same runners.
 - **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 32 generated files and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
 
@@ -23,7 +24,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 
 - Generated papers printed and photographed (plan entry 23).
 - The FCC slice of real invoices has left the plan: in entry 9 none of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose robots.txt refuses all automated requests, and the FCC's API names no other way to a file ([licences.md](docs/data/licences.md)).
-- Extractor B's full run, merging, calibration, reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 14 to 17).
+- Merging the two extractors, calibration, reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 15 to 17).
 - Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
 - The site beyond one placeholder page. Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
 
@@ -53,6 +54,17 @@ Python draws each paper and writes its truth as printed; the Node step fills eac
 
 A paper of ours holds 50 values on average, a receipt or a FATURA page seven, so one wrong name spoils it: with names, addresses and item texts left aside, 54 of the 83 are whole. Of the 135 totals the key holds, 123 are right, 4 wrong and 8 left out; on five more papers, where the key has none, A gives a total, and on three of them it is the amount due printed there. No Vietnamese name can be right, since the model cannot write the letters. With the words read perfectly, the same rules get 96.5% of all test values right (95.0 to 97.8) and 55.3% of the papers wholly right (48.0 to 63.3); what is missing there is lost by our rules, and this is not a ceiling. On thirty labels written by another hand the rules read 17.
 
+**Extractor B on the same test set,** read once, with prompt, form, model and settings frozen beforehand. CORD's row may be memory: B may have seen these receipts in training.
+
+| Source                                               | Values read right, B | A                    | Places filled where the paper has nothing, B | A   |
+| ---------------------------------------------------- | -------------------- | -------------------- | -------------------------------------------- | --- |
+| Our generated papers, damaged                        | 93.6% (90.6 to 95.9) | 91.9% (89.4 to 94.3) | 326 of 2,044                                 | 1   |
+| Of these, the layout no rule had seen                | 89.1% (85.7 to 92.9) | 78.8% (74.5 to 84.6) | 17 of 168                                    | 0   |
+| CORD, real receipts, possibly seen in training       | 81.3% (70.7 to 90.8) | 65.3% (54.3 to 75.3) | 161 of 363                                   | 5   |
+| FATURA, synthetic, layouts copied from real invoices | 87.3% (81.7 to 91.8) | 91.9% (87.6 to 95.7) | 51 of 174                                    | 14  |
+
+Over all test papers B has 92.6% and A 90.2%, a difference that could be chance. B writes 22 of 43 Vietnamese names right and A none. B also has 12 wrong totals of 135 for A's 4, and it leaves hardly a place empty: 15 of the 150 papers are wholly right for B, 35 for A. The three wrong totals that no rule marks add up exactly, because B made the parts too. Where the two give the same value it is right on 4,015 of 4,029 places, and a perfect choice between them would have 96.7%. How to choose is the next entry.
+
 **The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 
 | Measure                    | A, PaddleOCR and rules | B, Qwen3-VL-2B         | Sample                      |
@@ -61,7 +73,7 @@ A paper of ours holds 50 values on average, a receipt or a FATURA page seven, so
 | Subtotal read right        | 18 of 20 (70% to 97%)  | 14 of 20 (48% to 85%)  | 20 CORD dev receipts        |
 | Minutes a page, slower run | 0.09                   | 0.55                   | 5 FATURA pages, two runners |
 
-Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts. Not measured: extractor B on the frozen test set, calibration, the straight-through and silent-error rates, and reconciliation.
+Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts. Not measured: calibration, the straight-through and silent-error rates, and reconciliation.
 
 ## Decisions worth reading
 

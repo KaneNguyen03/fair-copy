@@ -16,6 +16,7 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-11-metrics.md](entry-11-metrics.md): plan entry 11, the metrics: the commands, the thirty expectations and the broken scorers, the made readers, the spike and NotaBench scored again, the planted faults, the departures and the runs.
 - [entry-12-compare.md](entry-12-compare.md): plan entry 12, `compare`, the empty and oracle baselines and the rule mapper: the closing review's conditions, the commands, the broken comparisons, the planted faults and the looks.
 - [entry-13-extractor-a.md](entry-13-extractor-a.md): plan entry 13, extractor A's run: the order of the work with its times, the commands, the runs on GitHub, the planted faults, the forty by eye and the looks.
+- [entry-14-extractor-b.md](entry-14-extractor-b.md): plan entry 14, extractor B's run: the order of the work with its times and runner-hours, the void run, what changed after the freeze, the commands, the planted faults, the forty by eye and the looks.
 - [spike-1.md](spike-1.md): plan entry 2, the spike's pass lines, rules, results and verdict; its tables come from `spike-1/results/`.
 
 `privacy-signoff.md` does not exist yet. Kane creates it at Gate P, listing each real-document image he signs off (`AGENTS.md` rule 6). `tools/privacy_gate.py` reads it: each signed-off file is one table row holding the file's path in backticks and its SHA-256 in lower-case hex, so a file whose bytes change after the sign-off is refused again.
