@@ -1,12 +1,16 @@
 import json
 import math
 from collections.abc import Callable
+from pathlib import Path
 
 import pytest
 from fair_copy_batch.generator.hidden import HIDDEN
 from fair_copy_batch.generator.truth import FIELDS, ROW_CELLS
-from fair_copy_batch.reader.pictures import papers_of
+from fair_copy_batch.reader.pictures import papers_of, shard_of
+from fair_copy_batch.reader.runs import BrokenRunError
+from fair_copy_batch.reader.shards import LeakError
 from fair_copy_batch.vision import planted
+from fair_copy_batch.vision.command import main
 from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.form import CELLS, HEADER, LINES, SCHEMA, TITLE
 from fair_copy_batch.vision.printed import alike, on_the_paper
@@ -21,7 +25,7 @@ from fair_copy_batch.vision.read import (
     StrayTokensError,
     read_of,
 )
-from fair_copy_batch.vision.shards import document_of
+from fair_copy_batch.vision.shards import PRIVATE_PARTS, document_of, packed
 from fair_copy_batch.vision.tokens import Entry, tokens_of
 
 NOTHING: dict[str, object] = dict.fromkeys((TITLE, *HEADER))
@@ -260,3 +264,70 @@ def test_the_planted_pages_are_development_papers_in_two_or_three_versions() -> 
     assert len(versions) == 17
     pages = {planted.page_of(item) for item in versions[:3]}
     assert len(pages) == 3
+
+
+MODEL = {"processor": "one", "loadSeconds": 1.0, "read": 1, "kept": 0}
+
+
+def laid_out(folder: Path, files: dict[str, object]) -> None:
+    for name, value in files.items():
+        (folder / name).parent.mkdir(exist_ok=True)
+        (folder / name).write_text(json.dumps(value))
+
+
+@pytest.mark.parametrize("name", ["withheld", "Harbour soup"])
+def test_a_receipt_leaves_without_its_answer_or_not_at_all(
+    name: str, tmp_path: Path
+) -> None:
+    told = answer(supplier_name="Harbour soup", total="12.000")
+    receipt: dict[str, object] = {
+        "id": "cord-test-0001",
+        "source": "cord",
+        "pictures": [{"sha256": "0" * 64, "bytes": 1}],
+        "answers": [told],
+    }
+    fields = {"supplierName": {"status": "read", "text": name}}
+    kept = {"id": receipt["id"], "document": {"fields": fields, "locale": "id-ID"}}
+    laid_out(
+        tmp_path,
+        {
+            "model.json": MODEL,
+            "drafts.json": {"documents": [document_of(receipt)]},
+            "truths.json": {"places": {receipt["id"]: {}}},
+            "judged.json": {"judged": [], "documents": [kept]},
+        },
+    )
+    if name != "withheld":
+        with pytest.raises(LeakError):
+            packed("test", "cord/0/3", [receipt], tmp_path)
+        return
+    shard = packed("test", "cord/0/3", [receipt], tmp_path)
+    assert "Harbour" not in json.dumps(shard)
+    [paper] = shard["papers"] if isinstance(shard["papers"], list) else []
+    assert set(paper["answers"][0]) == set(told) - set(PRIVATE_PARTS)
+
+
+@pytest.mark.parametrize("lines", [1, MOST_REPEATS + 1])
+def test_a_broken_shard_is_not_packed(lines: int, tmp_path: Path) -> None:
+    [item] = shard_of("dev", "generated", 0, 100)
+    where = ["--split", "dev", "--source", "generated", "--shard", "0", "--of", "100"]
+    where += ["--private", str(tmp_path), "--out", str(tmp_path / "shard.json")]
+    laid_out(
+        tmp_path,
+        {
+            "model.json": MODEL,
+            "index.json": [{"id": item["id"], "pages": [{"sha256": "0" * 64}]}],
+            "truths.json": {"places": {item["id"]: {}}},
+            "answers/one.json": answer(total="£17.00", lines=[LINE]),
+        },
+    )
+    assert main(["fields", *where]) == 0
+    drafts = json.loads((tmp_path / "drafts.json").read_text())
+    drafts["documents"][0]["draft"]["lineItems"]["rows"] *= lines
+    laid_out(tmp_path, {"drafts.json": drafts})
+    if lines == 1:
+        assert main(["pack", *where]) == 0
+    else:
+        with pytest.raises(BrokenRunError, match="over and over"):
+            main(["pack", *where])
+    assert (tmp_path / "shard.json").exists() == (lines == 1)
