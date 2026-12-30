@@ -243,7 +243,7 @@ Read once on each split on 30 December 2026, with the prompt, the form, the mode
 | CORD, real receipts, possibly seen in training | 100    | 91.0% (87.9 to 93.7) | 75.5% (69.8 to 80.3) | 87.4% (81.9 to 92.2)       | 6.0% (2.0 to 11.0)        | 36.0% (27.0 to 46.0) |
 | FATURA, made-up invoices on copied layouts     | 50     | 91.4% (88.5 to 93.8) | 93.0% (91.4 to 94.8) | 94.7% (93.0 to 96.4)       | 0.0% (0.0 to 7.1, Wilson) | 42.0% (28.0 to 54.0) |
 
-B is ahead of A on the receipts, which it may have seen in training, behind on FATURA, and on our papers its lead is not shown (below). It leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. Two papers of each split have no usable answer. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
+B is ahead of A on the receipts, which it may have seen in training. On our papers it is ahead and on FATURA behind, and neither is shown: both intervals hold nought (below). It leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. Two papers of each split have no usable answer. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
 
 In points, paired (`npm run compare`):
 
