@@ -11,7 +11,7 @@ from fair_copy_batch.vision.read import Answer, RefusedAnswerError, read_of
 Item = dict[str, object]
 Paper = dict[str, object]
 NO_ANSWER = "the reader gave no result"
-PRIVATE_PARTS = ("content", "tokens")
+PRIVATE_PARTS = ("content", "tokens", "overruled")
 
 
 class SaidTwiceError(Exception):

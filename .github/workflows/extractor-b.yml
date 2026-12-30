@@ -36,7 +36,7 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'generated/1/20 generated/3/20 generated/5/20 generated/9/20 generated/11/20 generated/14/20 generated/16/20 generated/19/20 cord/1/20 cord/2/20 fatura/1/10 fatura/3/10 planted/0/2 planted/1/2 generated/7/20/0 generated/7/20/1 generated/7/20/2 generated/7/20/3' }}
+          ONLY: ${{ inputs.only || 'generated/0/20 generated/18/20 cord/0/40 cord/0/40/1 cord/0/40/2 fatura/0/20 fatura/0/20/1 fatura/0/20/2' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1/4"; exit 1 ;; esac

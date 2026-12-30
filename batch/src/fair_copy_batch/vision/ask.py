@@ -9,7 +9,7 @@ from fair_copy_batch.reader.stored import sha256
 from fair_copy_batch.spike.images import normalised_png, size_of
 from fair_copy_batch.spike.llama import call, image_part, start_server
 from fair_copy_batch.vision.form import GGUF, PROMPT, SCHEMA, SETTINGS, answer_key
-from fair_copy_batch.vision.tokens import lengths_and_logprobs
+from fair_copy_batch.vision.tokens import tokens_of
 
 LONGEST_WAIT = 3600.0
 
@@ -55,7 +55,7 @@ def asked(socket: Path, source: bytes) -> dict[str, object]:
         "height": height,
         "content": content,
         "finish": choice["finish_reason"],
-        "tokens": lengths_and_logprobs(content, entries),
+        **tokens_of(content, entries),
         "promptTokens": timings["prompt_n"],
         "cachedTokens": timings.get("cache_n", 0),
         "answerTokens": timings["predicted_n"],

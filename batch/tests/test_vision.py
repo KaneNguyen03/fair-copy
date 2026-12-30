@@ -18,7 +18,7 @@ from fair_copy_batch.vision.read import (
     read_of,
 )
 from fair_copy_batch.vision.shards import document_of
-from fair_copy_batch.vision.tokens import lengths_and_logprobs
+from fair_copy_batch.vision.tokens import Entry, tokens_of
 
 NOTHING: dict[str, object] = dict.fromkeys((TITLE, *HEADER))
 LINE: dict[str, object] = {
@@ -41,6 +41,7 @@ def said(content: str, finish: str = "stop") -> Answer:
         "content": content,
         "finish": finish,
         "tokens": [figure for at in range(size) for figure in (1, -at / 1000)],
+        "overruled": [],
         "seconds": 1.5,
     }
 
@@ -61,22 +62,29 @@ def test_the_form_asks_for_every_field_once_and_for_the_lines_as_a_list() -> Non
     assert line["items"]["required"] == list(CELLS)
 
 
-def entries(*texts: str) -> list[dict[str, object]]:
+def entries(*texts: str, likelier: int = -1) -> list[Entry]:
     return [
-        {"bytes": list(text.encode()), "logprob": -index / 10}
+        {
+            "id": index,
+            "bytes": list(text.encode()),
+            "logprob": -index / 10,
+            "top_logprobs": [{"id": 99 if index == likelier else index}],
+        }
         for index, text in enumerate(texts)
     ]
 
 
 def test_the_fence_round_an_answer_is_cut_from_its_tokens() -> None:
-    content = '{"a":"đ"}'
-    told = entries("```json", '\n{"a', '":"', "đ", '"}\n```', "")
-    assert lengths_and_logprobs(content, told) == [3, -0.1, 3, -0.2, 2, -0.3, 2, -0.4]
+    told = entries("```json", '\n{"a', '":"', "đ", '"}\n```', "", likelier=3)
+    assert tokens_of('{"a":"đ"}', told) == {
+        "tokens": [3, -0.1, 3, -0.2, 2, -0.3, 2, -0.4],
+        "overruled": [6],
+    }
 
 
 def test_tokens_that_spell_another_answer_are_refused() -> None:
     with pytest.raises(RuntimeError, match="do not spell its answer"):
-        lengths_and_logprobs(json.dumps({"a": 1}), entries('{"a"', ": 2}"))
+        tokens_of(json.dumps({"a": 1}), entries('{"a"', ": 2}"))
 
 
 def test_an_answer_becomes_fields_lines_and_the_paper_s_language() -> None:
@@ -114,10 +122,11 @@ def test_a_value_carries_the_probability_of_its_own_tokens() -> None:
     content = str(told["content"]).encode()
     start = content.index('"£17.00"'.encode())
     last = (start + len('"£17.00"'.encode()) - 1) / 1000
-    lowest, mean, tokens = read_of([told]).features["total"]
+    told["overruled"] = [start - 1, start, start + 3]
+    lowest, mean, tokens, overruled = read_of([told]).features["total"]
     assert lowest == pytest.approx(2.71828**-last, abs=1e-4)
     assert mean > lowest
-    assert tokens == len('"£17.00"'.encode())
+    assert (tokens, overruled) == (len('"£17.00"'.encode()), 2)
     assert set(read_of([told]).features) == {
         *HEADER.values(),
         *(f"lineItems.0.{cell}" for cell in CELLS.values()),

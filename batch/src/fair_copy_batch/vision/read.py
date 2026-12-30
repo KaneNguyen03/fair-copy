@@ -19,6 +19,7 @@ FEATURES = (
     "lowest probability of its tokens",
     "mean probability of its tokens",
     "tokens",
+    "tokens the form chose over a likelier one",
 )
 REFUSALS = (CUT_OFF, LOOPS, NO_FORM, EMPTY)
 MOST_REPEATS = 8
@@ -129,8 +130,8 @@ def told_by(answer: Answer) -> Told:
 
 def probabilities(answer: Answer, told: Told) -> dict[str, list[float]]:
     content = str(answer["content"])
-    tokens = answer["tokens"]
-    assert isinstance(tokens, list)
+    tokens, overruled = answer["tokens"], answer["overruled"]
+    assert isinstance(tokens, list) and isinstance(overruled, list)
     spans, at = [], 0
     for length, logprob in zip(tokens[::2], tokens[1::2], strict=True):
         spans.append((at, at + length, float(logprob)))
@@ -145,6 +146,7 @@ def probabilities(answer: Answer, told: Told) -> dict[str, list[float]]:
             round(math.exp(min(own)), 5),
             round(math.exp(sum(own) / len(own)), 5),
             len(own),
+            sum(first <= place < last for place in overruled),
         ]
     return found
 

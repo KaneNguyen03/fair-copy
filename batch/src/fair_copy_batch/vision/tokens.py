@@ -1,17 +1,30 @@
-from typing import cast
+from typing import TypedDict
 
 
-def lengths_and_logprobs(content: str, entries: list[dict[str, object]]) -> list[float]:
-    texts = [bytes(cast(list[int], entry["bytes"])) for entry in entries]
+class Likely(TypedDict):
+    id: int
+
+
+class Entry(Likely):
+    bytes: list[int]
+    logprob: float
+    top_logprobs: list[Likely]
+
+
+def tokens_of(content: str, entries: list[Entry]) -> dict[str, list[float]]:
+    texts = [bytes(entry["bytes"]) for entry in entries]
     own = content.encode()
     first = b"".join(texts).find(own)
     if first < 0:
         raise RuntimeError("llama-server returned tokens that do not spell its answer")
-    kept: list[float] = []
+    tokens: list[float] = []
+    overruled: list[float] = []
     at = -first
     for text, entry in zip(texts, entries, strict=True):
-        length = min(at + len(text), len(own)) - max(at, 0)
-        at += len(text)
+        start, at = max(at, 0), at + len(text)
+        length = min(at, len(own)) - start
         if length > 0:
-            kept += [length, round(cast(float, entry["logprob"]), 4) or 0]
-    return kept
+            tokens += [length, round(entry["logprob"], 4) or 0]
+            if entry["top_logprobs"][0]["id"] != entry["id"]:
+                overruled.append(start)
+    return {"tokens": tokens, "overruled": overruled}
