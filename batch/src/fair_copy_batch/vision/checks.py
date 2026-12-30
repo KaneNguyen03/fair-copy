@@ -10,6 +10,8 @@ from fair_copy_batch.vision.shards import (
     Item,
     Paper,
     answers_of,
+    drafts_of,
+    features_in,
     said_twice,
 )
 
@@ -66,22 +68,34 @@ def from_the_cache(papers: list[Paper]) -> list[str]:
     ]
 
 
-def of_another_paper(fits: dict[str, list[int]]) -> list[str]:
+def fits_in(papers: list[Paper]) -> list[tuple[Paper, int, int, int]]:
+    found = []
+    for paper in papers:
+        fits = paper["fits"]
+        assert isinstance(fits, list)
+        found.append((paper, int(fits[0]), int(fits[1]), int(fits[2])))
+    return found
+
+
+def of_another_paper(papers: list[Paper]) -> list[str]:
     return [
-        f"{identifier}: holds {other} values of another paper and {own} of its own"
-        for identifier, (own, _, other) in fits.items()
+        f"{paper['id']}: holds {other} values of another paper and {own} of its own"
+        for paper, own, _, other in fits_in(papers)
         if other > own
     ]
 
 
-def too_little_found(source: str, fits: dict[str, list[int]]) -> list[str]:
-    own = sum(found for found, _, _ in fits.values())
-    of = sum(printed for _, printed, _ in fits.values())
-    return (
-        [f"a shard of {source}: {own} of {of} printed values found"]
+def too_little_found(papers: list[Paper]) -> list[str]:
+    shards: dict[str, list[int]] = {}
+    for paper, own, of, _ in fits_in(papers):
+        counts = shards.setdefault(str(paper["shard"]), [0, 0])
+        counts[0] += own
+        counts[1] += of
+    return [
+        f"shard {name}: {own} of {of} printed values found"
+        for name, (own, of) in shards.items()
         if own < LEAST_FOUND * of
-        else []
-    )
+    ]
 
 
 def rows_of(document: Item) -> list[tuple[str, ...]]:
@@ -118,10 +132,11 @@ def taken_as_read(papers: list[Paper], documents: dict[str, Item]) -> list[str]:
     return found
 
 
-def other_probabilities(features: Item, again: Item) -> list[str]:
+def other_probabilities(papers: list[Paper], features: Item) -> list[str]:
+    own = [paper for paper in papers if paper["source"] != "cord"]
     return [
         f"{identifier}: a probability that is not of its own value"
-        for identifier, found in again.items()
+        for identifier, found in features_in(drafts_of(own)).items()
         if features.get(identifier) != found
     ]
 
@@ -137,28 +152,20 @@ def no_receipt_text(papers: list[Paper]) -> list[str]:
     ]
 
 
-def problems_of_a_shard(split: str, shard: Item, again: Item) -> list[str]:
-    papers, fits, features = shard["papers"], shard["fits"], shard["features"]
-    assert isinstance(papers, list)
-    assert isinstance(fits, dict)
-    assert isinstance(features, dict)
-    return [
-        *own_pictures(split, papers),
-        *asked_otherwise(papers),
-        *from_the_cache(papers),
-        *(said_twice(papers) if shard["source"] != "cord" else []),
-        *of_another_paper(fits),
-        *too_little_found(str(shard["source"]), fits),
-        *other_probabilities(features, again),
-        *no_receipt_text(papers),
-    ]
-
-
-def problems_of_the_run(
-    split: str, papers: list[Paper], documents: dict[str, Item]
+def problems(
+    split: str, papers: list[Paper], documents: dict[str, Item], features: Item
 ) -> list[str]:
+    own = [paper for paper in papers if paper["source"] != "cord"]
     return [
         *(moved() if split != "dev" else []),
         *once_each(split, papers),
+        *own_pictures(split, papers),
+        *asked_otherwise(papers),
+        *from_the_cache(papers),
+        *said_twice(own),
+        *of_another_paper(papers),
+        *too_little_found(papers),
         *taken_as_read(papers, documents),
+        *other_probabilities(papers, features),
+        *no_receipt_text(papers),
     ]

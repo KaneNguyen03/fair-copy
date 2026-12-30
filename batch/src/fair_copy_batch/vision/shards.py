@@ -107,16 +107,18 @@ def features_in(drafts: Item) -> Item:
     return {one["id"]: one["features"] for one in documents if "features" in one}
 
 
-def packed(split: str, source: str, papers: list[Paper], private: Path) -> Item:
+def packed(split: str, name: str, papers: list[Paper], private: Path) -> Item:
+    source = name.split("/")[0]
     drafts = json.loads((private / "drafts.json").read_text())
     shard: Item = {
         "split": split,
         "source": source,
+        "shard": name,
         "reader": json.loads((private / "model.json").read_text()),
         "papers": papers,
         "features": features_in(drafts),
     }
-    if source == "fatura":
+    if source in ("fatura", "planted"):
         return shard
     places = json.loads((private / "truths.json").read_text())["places"]
     shard["fits"] = fits_of(places, drafts["documents"])

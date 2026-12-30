@@ -14,7 +14,7 @@ SETTINGS: dict[str, object] = {
     "prompt cache": "off",
     "probabilities": "of the raw logits, before the form closes any token",
 }
-FORM = os.environ.get("FORM", "flat")
+FORM = os.environ.get("FORM", "long")
 TITLE = "title"
 PARTIES = {
     "supplier_name": "supplierName",
@@ -67,36 +67,20 @@ def closed(parts: dict[str, object]) -> dict[str, object]:
     }
 
 
-TABLE: dict[str, object] = {
-    LINES: {"type": "array", "items": closed(dict.fromkeys(CELLS, PRINTED))}
-}
-AMOUNTS: dict[str, object] = dict.fromkeys(SUMS, PRINTED)
 SCHEMA = closed(
     {
         **dict.fromkeys((TITLE, *PARTIES, *DETAILS), PRINTED),
-        **({**AMOUNTS, **TABLE} if "sums-first" in FORM else {**TABLE, **AMOUNTS}),
+        **dict.fromkeys(SUMS, PRINTED),
+        LINES: {"type": "array", "items": closed(dict.fromkeys(CELLS, PRINTED))},
     }
 )
-ASKED = {
-    "table": """lines: every line of goods or services on this page, from top to \
-bottom: its description, quantity, unit_price, amount, discount and tax_rate, as that \
-line prints them. Where a line prints a single amount, that is its amount.
-""",
-    "sums": """subtotal: the sum before tax.
-tax_rate: the rate of tax, where one rate is printed for the whole document.
-tax: the amount of tax.
-total: the final amount of the document, not the cash handed over or the change.
-discount: an amount taken off the sum, where a line of its own prints it.
-service_charge: an amount for service, where a line of its own prints it.
-rounding: an amount that rounds the total, where a line of its own prints it.
-amount_due: an amount still to pay, where a line of its own prints it beside the total.
-""",
-}
-REST = (
-    ASKED["sums"] + ASKED["table"]
-    if "sums-first" in FORM
-    else ASKED["table"] + ASKED["sums"]
-)
+EMPTY_PLACES = {
+    "long": """Most pages print only some of these values. For each one that this page \
+does not print, answer null. Never write 0 for a value that is not printed, and never \
+copy a value into a second place because the place is empty.""",
+    "short": """Where the page prints nothing for a place in the form, answer null: \
+never 0, and never a value copied from another place.""",
+}[FORM]
 PROMPT = f"""This picture is one page of a business document. Copy what is printed on \
 it into the form. Answer with the JSON alone.
 
@@ -104,9 +88,7 @@ Copy every value exactly as it is printed: each letter with its accents, each di
 each separator, each currency sign. Do not translate, convert, round or add up. Give \
 the value without the label printed beside it.
 
-Most pages print only some of these values. For each one that this page does not \
-print, answer null. Never write 0 for a value that is not printed, and never copy a \
-value into a second place because the place is empty.
+{EMPTY_PLACES}
 
 title: the title of the document.
 supplier_name, supplier_tax_id, supplier_address: the party that sells. Its tax_id is \
@@ -122,7 +104,20 @@ bank_account: the number of the account to pay into, never the name of a bank.
 due_date: the day by which to pay, where the page names one.
 period_start, period_end: the first and the last day of a period of service, where the \
 page names such a period.
-{REST}"""
+subtotal: the sum before tax.
+tax_rate: the rate of tax, where one rate is printed for the whole document.
+tax: the amount of tax.
+total: the final amount of the document, not the cash handed over or the change.
+discount: an amount taken off the sum, where a line of its own prints it.
+service_charge: an amount for service, where a line of its own prints it.
+rounding: an amount that rounds the total, where a line of its own prints it.
+amount_due: an amount still to pay, where a line of its own prints it beside the total.
+lines: every line of goods or services on this page, from top to bottom. Of each: its \
+description, what was sold; its quantity, how many were sold, never the line's own \
+number and never a figure out of the description; its unit_price, the price of one; \
+its amount, the price of the whole line; its discount and its tax_rate, where the line \
+prints them. Goods printed on one row with their count and price on the next are one \
+line."""
 
 
 def model_hashes() -> dict[str, str]:

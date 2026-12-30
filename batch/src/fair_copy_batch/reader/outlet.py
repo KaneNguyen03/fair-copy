@@ -16,7 +16,7 @@ NAMES = {
     *("pageCount", "fields", "lineItems", "status", "text", "value", "issue"),
     *("reason", "at", "minor", "micro", "milli", "milliPercent", "placed"),
     *("answers", "finish", "promptTokens", "cachedTokens", "answerTokens"),
-    *("promptSeconds", "fits"),
+    *("promptSeconds", "fits", "shard"),
     *FIELDS,
     *ROW_CELLS,
 }
@@ -39,7 +39,7 @@ SAID = {
     *("IDR", "GBP", "VND", "USD", "EUR", "INR"),
 }
 SHAPES = re.compile(
-    r"[0-9a-f]{64}|\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?|cord-(?:train|valid|test)-\d{4}"
+    r"[0-9a-f]{64}|cord/\d+/\d+|\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?|cord-(?:train|valid|test)-\d{4}"
     rf"|(?:{'|'.join(FIELDS)})|row-\d+-(?:{'|'.join(ROW_CELLS)})"
     rf"|lineItems\.\d+\.(?:{'|'.join(ROW_CELLS)})"
 )

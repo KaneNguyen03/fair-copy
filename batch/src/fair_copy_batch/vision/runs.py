@@ -6,11 +6,11 @@ from fair_copy_batch.reader.pictures import papers_of
 from fair_copy_batch.reader.runs import EVALS, BrokenRunError, one_a_line, saved
 from fair_copy_batch.reader.stored import ROOT
 from fair_copy_batch.reader.truths import truths_of
-from fair_copy_batch.vision.checks import problems_of_a_shard, problems_of_the_run
+from fair_copy_batch.vision.checks import problems
 from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.form import SETTINGS, form_hash, model_hashes
 from fair_copy_batch.vision.read import FEATURES
-from fair_copy_batch.vision.shards import Item, Paper, drafts_of, features_in
+from fair_copy_batch.vision.shards import Item, Paper, drafts_of
 
 RUNS = ROOT / "batch" / "runs" / "vision"
 
@@ -46,41 +46,46 @@ def settings_of(shards: list[Item]) -> tuple[dict[str, str], Item]:
     return settings, run
 
 
-def documents_of(split: str, shard: Item) -> tuple[list[Item], list[str]]:
-    papers, given = shard["papers"], shard["features"]
-    assert isinstance(papers, list) and isinstance(given, dict)
+def documents_of(split: str, shard: Item) -> list[Item]:
+    papers = shard["papers"]
+    assert isinstance(papers, list)
     if shard["source"] == "cord":
         kept = shard["documents"]
         assert isinstance(kept, list)
-        receipts = [{**one, "source": "cord"} for one in kept]
-        return receipts, problems_of_a_shard(split, shard, given)
-    drafts = drafts_of(papers)
-    documents = drafts["documents"]
+        return [{**one, "source": "cord"} for one in kept]
+    documents = drafts_of(papers)["documents"]
     assert isinstance(documents, list)
     if shard["source"] == "fatura":
         read = {str(paper["id"]) for paper in papers}
-        items = [item for item in papers_of(split, "fatura") if str(item["id"]) in read]
+        items = [one for one in papers_of(split, "fatura") if str(one["id"]) in read]
         places = truths_of("fatura", items)["places"]
         assert isinstance(places, dict)
         shard["fits"] = fits_of(places, documents)
-    return documents, problems_of_a_shard(split, shard, features_in(drafts))
+    return documents
 
 
-def collected(split: str, folder: Path) -> dict[str, int]:
+def joined(
+    split: str, folder: Path
+) -> tuple[list[Item], list[Paper], dict[str, Item], Item]:
     shards = [
         json.loads(path.read_text()) for path in sorted(folder.glob("*/shard.json"))
     ]
     papers: list[Paper] = []
     documents: dict[str, Item] = {}
     features: Item = {}
-    found = []
     for shard in shards:
-        own, wrong = documents_of(split, shard)
-        found += wrong
-        papers += shard["papers"]
-        documents.update({str(one["id"]): one for one in own})
+        documents.update({str(one["id"]): one for one in documents_of(split, shard)})
         features.update(shard["features"])
-    found += problems_of_the_run(split, papers, documents)
+        papers += [
+            {**paper, "shard": shard["shard"], "fits": shard["fits"][paper["id"]]}
+            for paper in shard["papers"]
+        ]
+    return shards, papers, documents, features
+
+
+def collected(split: str, folder: Path) -> dict[str, int]:
+    shards, papers, documents, features = joined(split, folder)
+    found = problems(split, papers, documents, features)
     if found:
         raise BrokenRunError("\n".join(found))
     order = [str(item["id"]) for source in SOURCES for item in papers_of(split, source)]
