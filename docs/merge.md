@@ -2,26 +2,28 @@
 
 Plan entry 15. Two readers have read every paper. This page says which value is taken, how sure the project says it is, and which papers go to a clerk. No model runs and no picture is opened: everything comes from the predictions, the raw figures and the keys that entries 11 to 14 committed.
 
-**In short, on calibration; the test split has not been scored with it yet.** Two of the 300 papers would pass without a clerk. The other 298 hold at least one value that only one reader gives or on which the two differ, mostly something extractor B filled into a place the paper leaves empty. Value by value it looks different: 87.0% of the printed values are accepted (84.2 to 89.0), and of all accepted values 25 are at fault, 0.3% (0.2 to 0.5), where the plan allows 2%. The silent error as this project counted it until now would have shown 4 of those 25, because it left out every value that was made up; so it is counted anew here, with the old figure beside it. The rule that won is the simplest of six: take A's value, and B's where A gives none, and accept a value when both readers give the same. A logistic fit over seventeen signs does worse. The choice stays the same with any one of twelve groups of papers left out, but it was allowed by a hair: 6 of FATURA's 311 accepted values are at fault, 1.93% where 2% was the line.
+**In short, on calibration; the test split has not been scored with it yet.** Two of the 300 papers would pass without a clerk. The other 298 hold a value that only one reader gives or on which the two differ; on 265 of them extractor B made one up, but on only 16 is that all there is to ask. Value by value it looks different: 87.0% of the printed values are accepted (84.2 to 89.0), and of the 7,236 accepted values the key can judge 25 are at fault, 0.3% (0.2 to 0.5), where the plan allows 2%; 722 more are accepted and judged by nobody. Nine tenths of the judged ones stand on papers we drew ourselves, with 4 faults. FATURA has 1.9%, and **CORD, the only real papers, has 3.0% and misses the 2%.** 21 papers of the 300 hold an accepted fault, 11 of the 100 receipts among them. The scorer of entry 14 would have shown 3 of the 25, since it left out what was made up, so the silent error is counted anew. The simplest of six rules won: take A's value, and B's where A gives none, and accept what both readers give alike. No single one of twelve groups of papers changes the choice, but it was allowed by a hair: 6 of FATURA's 311, 1.93% where 2% was the line.
 
-A stranger may take nothing from this for a paper of their own yet: the calibrator was made on papers we drew ourselves and on one set of synthetic invoices, and on the one source it never saw, real receipts that both readers may have met in training, 3.0% of what it accepts is at fault.
+A stranger may take nothing from this for a paper of their own yet: the one source the calibrator never saw is the one that misses.
 
-The rule was written down and pushed **before any candidate was tried on a reading** (`a434cb8`, 15:33 UTC on 30 December 2026; the first run began after it). Its sections stand here as they were pushed; one thing was mended after the first run and before the freeze, told under "Mended once".
+The rule was written down and pushed **before any candidate was tried on a reading** (`a434cb8`, 15:33 UTC on 30 December 2026; the first run began after it). Its sections stand here as pushed; what was mended since stands under "Mended".
 
 ## What had been seen
 
 Nobody comes to this clean. Before this page was written its author, its reviewers and its coordinator had seen, for both splits:
 
 - the tables of extractors A and B by field, source, language and damage, and every wrong total one by one;
-- how often the two give the same value and how often that is right: 4,015 of 4,029 on test, but 144 of 151 on FATURA and 174 of 179 on CORD;
+- how often the two give the same value and how often that is right: 7,214 of 7,223 on calibration (FATURA 305 of 311), 4,015 of 4,029 on test (FATURA 144 of 151, CORD 174 of 179);
 - what B gives where A gives nothing, by field, and what the probabilities of B tell about a wrong and about a made-up value;
 - forty papers of the test split with A's result beside the picture and forty others with B's.
+
+**The chosen rule accepts just what both give alike, so these are in substance its own faults: known on calibration before the rule was written, and on test nearly so. The look at test can confirm them and is no blind trial of printed values; what is new there are the made-up ones and the papers.**
 
 So the rule is not picked by hand. The candidates, their order and the measure stand here first, the choice is made by a program (`evals/src/choice.ts`) on calibration alone, and the test split is scored once, after everything is frozen and pushed.
 
 ## Two ways to merge
 
-The lines of the two tables are paired first, by the assignment the scorer uses, on how many cells are equal. A table that slid by one line in one reader is then paired by its figures. Then each place is one of four: both give the same value, they differ, only A gives one, only B gives one. Two texts are the same when they differ in nothing but spaces, commas and the shape of quotation marks and dashes.
+The lines of the two tables are paired first, by the assignment the scorer uses, on how many cells are equal. A table that slid by one line in one reader is then paired by its figures. Then each place is one of four: both give the same value, they differ, only A gives one, only B gives one. Two texts are the same when they differ in nothing but spaces, commas and the shape of quotation marks and dashes. (As it runs: two blanks for one are the same, a blank for none is not; commas are folded in addresses alone; of the quotation marks only the single ones.)
 
 - **M1.** A's value, and B's where A gives none.
 - **M2.** By the kind of the value (sum, figure of a line, text, code, date, rate) and the situation (they differ, only A, only B), the reader that was right more often in the papers it is made from. Where neither was right half the time nothing is taken, and the place becomes a **question to the clerk with both readings**. It never reads as "the paper has none". Where fewer than 20 cases stand behind a cell, it does as M1.
@@ -63,7 +65,7 @@ The signs are what is known of a paper nobody has seen: whether the two agree; A
 
 ## What was chosen
 
-M1 with C1, by step 2 of the rule. All of it stands in [merge-choice.md](../evals/results/merge-choice.md), which CI makes again.
+M1 with C1, by step 2 of the rule. All of it stands in [merge-choice.md](../evals/results/merge-choice.md).
 
 | Candidate, each paper judged without its group | Accepted and right, of 7,583 printed | At fault among the accepted | Upper end over papers | On FATURA | Verdict                     |
 | ---------------------------------------------- | ------------------------------------ | --------------------------- | --------------------- | --------- | --------------------------- |
@@ -74,92 +76,106 @@ M1 with C1, by step 2 of the rule. All of it stands in [merge-choice.md](../eval
 | M2, three lines                                | 88.3%                                | 10, 0.15%                   | 0.26%                 | 1.93%     | allowed, accepts 0.4 fewer  |
 | M2, fit                                        | 83.7%                                | 20, 0.31%                   | 0.53%                 | 1.93%     | allowed, accepts 5.0 fewer  |
 
-- **The fit loses to one question.** Whether the two readers agree says nearly all there is to say. Every other sign, weighed on eleven groups and tried on the twelfth, mostly makes the fit doubt values both readers have right. It does order the doubtful ones better: asked about a fifth of the values, a clerk who follows the fit meets 89.6% of the faults and one who follows agreement alone 80.7%. At the frozen point it is the other way round, 97.4% and 98.6%.
-- **The marks of `core` add nothing to agreement.** Of the values both readers give alike, 409 carry a mark, and 401 of those are right.
-- **The reader's own score is a poor judge.** At the frozen point it finds 47.6% of the faults, where a coin finds 24.4%.
-- **M2 is not M1 with extra steps, but it accepts the same.** Twelve of its 18 cells hold 20 cases or more, and six do as M1 does. It takes B's text where two texts differ (233 right of 451, A's 60), keeps A's figures and codes, and asks wherever only B gives a value: B alone is right on 3 of 203 sums, 13 of 160 codes, 8 of 125 rates. None of this reaches a value that is accepted, because nothing the readers differ on is accepted.
-- **How near it was.** All six faults on FATURA are one habit of one layout. Its papers print "BALANCE DUE", both readers put that amount into the amount due, and FATURA's key calls it the total. The amount is read right; to the key it is a made-up amount due, and it counts as one. With any of the other seven layouts left out these six weigh more than 2%, no candidate is allowed, and step 3 of the rule gives the same choice. They also keep M1 with three lines from being allowed, which accepts less in any case.
-- **Twelve groups are few.** When whole groups are drawn instead of papers, the upper end for the chosen rule is 2.15%, above the line, and for M2 with agreement, which accepts the very same values, 1.64%: two draws of one figure. An interval over twelve unequal groups is worth no more than that.
-- **Shuffled verdicts win nothing.** Shuffled between papers, a right value has the higher confidence 51 times in 100, and nothing is accepted. Shuffled within each paper it is 43 in 100: a fit that only knows which papers are bad is misled on a group it has not seen.
-- **The kind and the language as read** are those of the key on all 271 papers.
+- **The fit accepts 8.4 points less, and 86% of that is one fold.** Without the group of 90 papers it is made on 110, 46 of them Vietnamese, and distrusts every text. With papers folded at random it is 1.8 points behind, with 8 faults for 10: it needs more groups than we have. A clerk with time for a fifth of the values meets 89.6% of the faults by its order, 80.7% by agreement alone; at the frozen point 97.4% and 98.6%.
+- **All agreeing values have one confidence,** so the threshold is held against their mean, and a group may be worse: FATURA's layout 48 has 6 faults in 49.
+- **The marks of `core` cost more than they catch.** On the 200 papers of the choice, three lines gives up 140 right values to stop 2 of the 10 faults. Over all 300 a marked value both give is at fault 8 times in 409, an unmarked one 17 in 6,827; on FATURA the marks miss all six.
+- **The reader's own score is a poor judge.** At the frozen point it finds 47.6% of the faults, a coin 24.4%; on CORD 54% where a coin finds 61%.
+- **M2 accepts the same values.** Twelve of its 18 cells hold 20 cases or more, and six do as M1 does. It takes B's text where two differ (233 right of 451, A's 60), keeps A's figures and codes, and asks where only B gives a value: right on 3 of 203 sums, 13 of 160 codes, 8 of 125 rates. Weighing by kind hides fields: B's lone currency is right 8 times of 8 and a line's amount 13 of 16 (on CORD 25 of 72), any code but currency and number once in 140. Taking A's silence by field, as the plan asked, was not tried.
+- **How near it was.** All six faults on FATURA are layout 48. It prints "BALANCE DUE", which both readers file as the amount due and FATURA's key as the total: the amount is read right and counts as made up. Without any one of the other seven layouts they weigh more than 2%, nothing is allowed, and step 3 gives the same choice.
+- **Twelve groups are few.** Drawn by whole groups the upper end is 2.15%, and 1.64% for M2 with agreement, which accepts the very same values; many draws give 1.9%.
+- **Shuffled verdicts win nothing.** Between papers a right value has the higher confidence 51 times in 100, within papers 43, and nothing is accepted.
+- **Kind and language as read** are the key's on all 271 papers.
 
-## Mended once
+## Mended
 
-The first run (15:33 to 15:36 UTC, committed in `4b61c31`) folded commas in every text, as the section above says. Among the accepted faults was then an item that A reads as "afternoon,tea with scones" and B as "afternoon tea with scones", which is right: the merge had called two readings the same that this project's own rule for a text calls different ([metrics.md](metrics.md) folds commas in addresses alone), and hid from the clerk what the readers disagreed on. Since then commas are folded in addresses alone, and the whole choice was made again. One value of 6,734 moved: the chosen rule has 10 faults for 11, no candidate changed its place or its verdict, and the choice with each group left out is the same. It was seen on a calibration paper, by reading the faults one by one.
+The first run (`4b61c31`) folded commas in every text. Among its faults was an item that A reads as "afternoon,tea with scones" and B, rightly, as "afternoon tea with scones": the merge had called the same what the scorer calls different ([metrics.md](metrics.md)). Since then commas are folded in addresses alone, and the choice was made again. One value of 6,734 moved, 10 faults for 11, and no candidate changed its place or its verdict.
+
+After a second reading by others, on calibration alone, the tables and the record were mended too. The merge, the choice and the calibrator kept their bytes.
 
 ## Frozen
 
-`core/src/calibrator.json` is the calibrator: both alike 0.9984, all others 0.2743, accepted from 0.98. `evals/merge.frozen.json` holds its hash with those of the code that merges, weighs, scores and prints, and of every prediction, raw figure and key of both splits. `node tools/merge.ts predict <split> <commit>` refuses to write anything when one of them has moved. `core` can still do all six candidates, since the calibrator is data: when a later entry brings another reader, the same program chooses again.
+`core/src/calibrator.json` is the calibrator: both alike 0.9984, all others 0.2743, accepted from 0.98. `evals/merge.frozen.json` holds its hash with those of all code that the merge, the scorer, the tables and `compare` run, and of every prediction, raw figure and key of both splits. `node tools/merge.ts predict <split>` writes nothing when one has moved and refuses a second prediction of test; the tables of test ask the same record.
 
-Every committed prediction is scored at 0.98 from now on. No figure but the merge's moved with it, since no other reader hands over a confidence.
+Every committed prediction is scored at 0.98 now; no older figure moved.
 
 ## What calibration says
 
-[confidence-calibration.md](../evals/results/confidence-calibration.md) has all tables; the confidences here are the frozen ones, and they accept the same values as the folds did.
+[confidence-calibration.md](../evals/results/confidence-calibration.md) has all tables. The frozen confidences accept what the folds did.
 
-| Calibration                                              | All                 | Ours               | CORD, possibly seen in training | FATURA             |
-| -------------------------------------------------------- | ------------------- | ------------------ | ------------------------------- | ------------------ |
-| papers                                                   | 300                 | 150                | 100                             | 50                 |
-| printed values given right, accepted or not              | 94.3%               | 94.3%              | 95.1%                           | 93.3%              |
-| accepted, of those printed                               | 87.0%               | 88.9%              | 68.6%                           | 85.0%              |
-| faults among the accepted                                | 25, 0.3% (0.2, 0.5) | 4, 0.1% (0.0, 0.1) | 15, 3.0% (1.2, 5.2)             | 6, 1.9% (0.7, 3.5) |
-| silent error over the printed values, made-up ones in it | 0.3%                | 0.1%               | 2.1%                            | 1.7%               |
-| the same as it was counted until entry 14                | 4 values            | 3                  | 1                               | 0                  |
-| printed, and neither reader gives it                     | 6                   | 3                  | 3                               | 0                  |
-| accepted where the key says nothing                      | 460                 | 0                  | 7                               | 453                |
-| papers accepted                                          | 2                   | 2                  | 0                               | 0                  |
+| Calibration                                                                        | All                 | Ours               | CORD, possibly seen in training | FATURA             |
+| ---------------------------------------------------------------------------------- | ------------------- | ------------------ | ------------------------------- | ------------------ |
+| papers                                                                             | 300                 | 150                | 100                             | 50                 |
+| printed values given right, accepted or not                                        | 94.3%               | 94.3%              | 95.1%                           | 93.3%              |
+| accepted, of those printed                                                         | 87.0%               | 88.9%              | 68.6%                           | 85.0%              |
+| faults among the accepted                                                          | 25, 0.3% (0.2, 0.5) | 4, 0.1% (0.0, 0.1) | 15, 3.0% (1.2, 5.2)             | 6, 1.9% (0.7, 3.5) |
+| silent error over the printed values, made-up ones in it                           | 0.3%                | 0.1%               | 2.1%                            | 1.7%               |
+| the same, misread values alone                                                     | 4 values            | 3                  | 1                               | 0                  |
+| printed, and left out without a word                                               | 6                   | 3                  | 3                               | 0                  |
+| accepted where the key says nothing                                                | 460                 | 0                  | 7                               | 453                |
+| accepted on a place too damaged to judge, and of them another value than the key's | 262 and 0           | 262 and 0          | 0 and 0                         | 0 and 0            |
+| papers accepted                                                                    | 2                   | 2                  | 0                               | 0                  |
 
-- **All 25 stand one by one** in the tables. Of the 21 that were made up, six are FATURA's balance due and twelve stand in lines of receipts that CORD's key does not have, nine of these a nought or a quantity of 1. No wrong total passes: on ten the readers differ, one more is B's alone, and so are the eight given where the paper has none.
-- **What nobody is told.** Six printed values are given by neither reader: a date of issue, a due date, a currency and three discounts of a line. A clerk is asked to look for a missing field only where the kind of paper needs it: supplier, number and total on an invoice, the total on a receipt, its own number on an order. For any other field the paper simply has none, and nobody hears otherwise.
-- **Values the merge does not show.** 272 printed values are right in one of the readers and not in the merge. On 266 of them B is right and the merge gives A's wrong value; all of these stand under a question, since the readers differ there, and the review screen must show both readings (entry 18). The other six are lines that the scorer pairs otherwise once B's cells stand among A's.
-- **Whole papers.** A alone has 29.7% of the papers wholly right, the merge 4.7%, because B's made-up values come with it. The merge is a way to know where to look, not a better paper.
-- **Is it the easy values?** Without the 732 right ones that are a currency, a quantity of 1 or a rate of 0%, 87.3% are accepted and 0.38% of the accepted are at fault. With every paper weighing the same, long invoices no more than receipts, 78.9% and 1.27%. No single paper moves either figure by more than 0.6 points.
-- **A reader that says nothing** has no silent error either. That is why no silent error stands here without the share that is accepted.
+- **All 25 stand one by one** in the tables. Four are misread; until entry 14 a mark would have stopped one of them. Of the 21 made up, six are FATURA's balance due and twelve stand in lines that CORD's key does not have, nine of these a nought or a quantity of 1. No wrong total passes.
+- **The pairing makes some of them,** not two readers wrong alike. One equal cell is enough for a pair of lines: where a pair shares one, 10 of 109 accepted values are at fault, with two 6 of 361, with three or more 2 of 4,625. In `generated-vn1-000102` a scrap line of A stands beside B's first line, and its quantity of 1 is accepted. To ask for more than a shared 1, nought or rate would leave 16 of the 25. That is not taken: it was found by looking at these faults, and would bring CORD, which nobody was to fit on, under the line. It is for the entry that next changes the merge.
+- **What nobody is told.** Neither reader gives a value for 12 printed ones. On six a text without a value stands there, and the clerk is asked. Six are left out without a word: three on `generated-000675`, where B has no answer, and all three line discounts, which B's form never asks for. A missing field is asked for only where the kind of paper needs it: supplier, number and total on an invoice, the total on a receipt, its own number on an order.
+- **What the merge does not show.** 272 printed values are right in a reader and not in the merge. On 265 the right one is B's and stands in the question beside A's; the review screen must show both (entry 18). On seven, in lines paired otherwise, it does not.
+- **It is not the better reading.** A alone has 29.7% of the papers wholly right, the merge 4.7%, because B's made-up values come with it. Beside B alone it has +1.0 points of all values (−0.5 to +2.9), no difference shown: it keeps A's names and item texts, and on ten papers A's wrong total for B's right one.
+- **Is it the easy values?** Without 732 right ones that are a currency, a quantity of 1 or a rate of 0%: 87.3% accepted, 0.38% at fault. With every paper weighing the same: 78.9% and 1.27%.
 
 ## What a clerk is asked
 
-Nine questions on a paper in the middle, 4 to 13 on half of the papers, 80 at most. Of those the key can judge, 1,725 were about a faulty value and 613 about a right one.
+Nine questions on a paper in the middle, 4 to 13 on half of them, 80 at most: 1,725 about a faulty value, 613 about a right one, 826 the key cannot judge.
 
-| What stops a paper                        | Papers of 300 | By this alone |
-| ----------------------------------------- | ------------- | ------------- |
-| a value that only B gives                 | 283           | 10            |
-| a value the readers differ on             | 203           | 11            |
-| a mark of the checks                      | 187           | 0             |
-| something printed and not read as a value | 145           | 0             |
-| a value that only A gives                 | 83            | 1             |
-| a field its kind needs is not given       | 10            | 0             |
+| What stops a paper                                    | Papers of 300 | By this alone |
+| ----------------------------------------------------- | ------------- | ------------- |
+| a value that only B gives                             | 283           | 10            |
+| a value the readers differ on                         | 203           | 11            |
+| a mark of the checks                                  | 187           | 0             |
+| a text that was not read as a value                   | 105           | 0             |
+| a receipt's text, which this project withholds itself | 100           | 0             |
+| a value that only A gives                             | 83            | 1             |
+| a field its kind needs is not given                   | 10            | 0             |
 
-So no single repair opens the gate. If B's lone values stopped nothing, ten more papers would pass.
+No receipt can pass, here or on test, whatever the readers give: this project withholds its texts. On 60 of them B also wrote something into a date or a rate that is neither. No single repair opens the gate. With B's lone values let through, ten more papers would pass, every one with a value B made up in it; with them left out of the reading, 14 would pass, 13 of them wholly right.
 
 ## What it says of a paper from elsewhere
 
-It promises nothing. As seen: what is made on ours accepts 85.0% of FATURA's values with 1.93% at fault; what is made on FATURA alone accepts nothing of ours, because the share right there among equal readings, 97.8%, is under the threshold; what is made on both accepts 68.1% on the 71 receipts of CORD marked `fit`, with 2.70% at fault, and 68.6% with 3.0% on all 100. Putting CORD into the fit changes none of this for the chosen rule. Both readers may have met CORD's receipts in training, so an unknown receipt may well do worse.
+It promises nothing. The chosen rule made on ours accepts 85.0% of FATURA's values with 1.93% at fault. Made on FATURA alone it accepts nothing of ours, since the share right there, 97.8%, is under the threshold. Made on both it accepts 68.6% on CORD with 3.0% at fault, and CORD in the fit changes nothing. Both readers may have met CORD in training, so another receipt may do worse.
 
 ## Where this could look good and be worthless
 
-| How                                                | What is checked                                                                                                                                 |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| the threshold is drawn on the papers that judge it | it is not drawn at all; the candidates are judged on papers their makers left out; verdicts shuffled between papers win nothing                 |
-| the error is low because nothing is given          | no error is printed without the share accepted beside it; CI's threshold 3 fails when less than half is accepted, and threshold 4 looks at both |
-| the merge hides what it drops                      | values right in either reader and not given are counted, and so is what neither gives                                                           |
-| it is the easy fields                              | the figures again without currency, quantities of 1 and rates of 0%, and by field                                                               |
-| one long invoice carries it                        | every paper weighing the same, and the largest move when one is left out                                                                        |
-| both readers are wrong alike                       | every such value is listed; agreement cannot see them, and with two readers that learned from similar data they are what is left                |
-| the key calls right what is wrong, or says nothing | accepted values the key cannot judge are counted by themselves; the six of FATURA above are told and not mended                                 |
-| made-up values are left out of the count           | they are in it, and the older figure stands beside it                                                                                           |
+| How                                      | What is checked                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| the threshold is drawn on its judges     | it is not drawn; candidates are judged on papers their makers left out; shuffled verdicts win nothing   |
+| nothing is given, so nothing is wrong    | no error stands without the share accepted beside it; threshold 3 fails when less than half is accepted |
+| the merge hides what it drops            | right values not given, and values left out without a word, are counted                                 |
+| easy fields or one long invoice carry it | the figures without the easy values, by field, and with every paper alike                               |
+| both readers are wrong alike             | every such value is listed; agreement cannot see them                                                   |
+| the key is wrong or silent               | accepted values without a label and on damaged places are counted by themselves                         |
+| made-up values are left out              | they are in it, and the figure for misread values alone stands beside it                                |
 
 ## What CI holds
 
-`tools/merge.test.ts` makes the choice, the calibrator, the merged predictions and the tables again, byte for byte, with no model running.
+`tools/merge.test.ts` makes the choice, the calibrator, the merged predictions and the tables again.
 
-- **Threshold 3 of the plan:** the silent error over the printed values, made-up ones among them, is at most 2% over all papers, at least half of the printed values are accepted, and no accepted paper is faulty. For papers it is a count and no rate, because there are two of them.
-- **Threshold 4 of the plan:** `npm run compare` fails when the second reader is worse beyond the half-width on one of five figures, on our own papers: all values, the total, the cells of the lines, and the coverage and the silent error together, so that neither is bought with the other. A reader that drops its confidences where the first one has them fails too ([compare.md](compare.md)). In CI the merge must keep it against A alone and against B alone.
+- **Threshold 3 of the plan,** over all papers together: the silent error, made-up values in it, is at most 2% of the printed values, at least half of them are accepted, and no accepted paper is faulty. CORD alone would not keep it (2.1%).
+- **Threshold 4 of the plan:** `npm run compare` fails when the second reader is worse beyond the half-width on one of five figures on our own papers: all values, the total, the cells of the lines, the coverage and the silent error ([compare.md](compare.md)). The five were named with the freeze, after the merge had been seen on calibration and before test. Papers wholly right are not among them, and there the merge is 18.7 points below A. CI holds the merge against A and against B alone. Neither has a confidence, so three of the five are compared, and the coverage and the silent error hang on threshold 3.
+
+## If test misses a gate
+
+Written before the look.
+
+- **The result stands and is published whatever it is.** A miss is named with its figure in the first paragraph here and in [evals/results.md](evals/results.md). Candidate, calibrator, threshold, the figures of the gates and the aim do not change in this entry because of test, and nobody scores test again to see whether it comes out better.
+- **CI keeps the hard gates on calibration.** Test's are held against a list of misses by name, `evals/misses.json`, empty now. A gate missed and not listed is red, and so is one listed and met. Each name needs a line in the plan with the figure.
+- **What we expect,** so that it is no excuse afterwards. Threshold 4 against B misses by chance about one time in ten, more often since the second Vietnamese layout stands in test alone and the merge is weaker than B on Vietnamese papers (79.1% of the values for 84.0%). FATURA will stand near 4.6%, CORD near or above 3%; a source above 2% is called missed by its name beside the figure over all. If no paper is accepted, nothing is known of accepted papers, and "none was faulty" is not said.
+- **The six papers with a hidden instruction** stand in test alone, and nobody has tried the merge on them. After the look each is listed: what both readers gave alike there, and whether it is the instruction's.
+- **If a step throws after the prediction is written,** the figures that came out are kept, the mend is told here, and the log has both.
 
 ## Left out
 
-- **The evidence check of the plan**, whether a value appears among A's words near its place. The words of CORD's receipts are withheld, so the sign would tell the source apart and nothing else could be learned from it there. It would be the strongest sign against a made-up value, and the first thing to bring back when there are papers whose words may be kept.
-- **The blur score** of the plan: no picture is opened in this entry.
+- **The evidence check of the plan**, whether a value stands among A's words near its place. CORD's words are withheld, so the sign would tell the source and no more. It is the strongest sign against a made-up value and the first thing to bring back when there are papers whose words may be kept.
+- **The blur score**: no picture is opened in this entry.
 - **The curve of documents opened** goes to entry 19 by name, with the scorecard.
-- One calibrator for each field, and mending a value: `core` never mends one silently.
-- Drawings: the curves are tables, in the results files.
-- Not taken up from the reviews of entry 14: marks a reader keeps back, whether B gives the same answer on another processor, and holding the runner's own verdicts against ours once more.
+- One calibrator for each field, mending a value, and drawings: the curves are tables in the results files.
+- Two limits of the merge: a table one reader calls unreadable reads as none where the other finds none (no reader says so today), and where they see another kind of paper A's is taken without a word (3 papers, A right on all).
+- From the reviews of entry 14: marks a reader keeps back, B's answers on another processor, and the runner's own verdicts held against ours once more.

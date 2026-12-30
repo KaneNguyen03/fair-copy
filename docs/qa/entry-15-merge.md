@@ -28,22 +28,46 @@ Before 15:33 the calibration keys had been counted to find the groups, and every
 | `npm run compare -- evals/results/extractor-a-calibration.json evals/results/a-and-b-merged-calibration.json` | exit 0; all values +3.1 (+2.1 to +4.3), papers wholly right −25.0 (−30.3 to −19.3)                                              |
 | the same against extractor B                                                                                  | exit 0; all values +1.0 (−0.5 to +2.9), papers wholly right −0.3 (−2.7 to +1.7)                                                 |
 
+## Mended after the second reading, before the look at test
+
+Five readers who had not seen the design read `7d68b0c` on calibration alone, and a sixth tried to refute them. The merge, the choice, the calibrator and the threshold kept their bytes, and calibration says what it said: 7,211 right, 25 at fault, 0.9984 and 0.2743.
+
+| What moved in `confidence-calibration.*`                                                                                                                    | Before                                         | Now                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
+| the name of a row: it counts misread values under the new acceptance, 4; the scorer of entry 14 would have shown 3, since a mark stopped the fourth         | the same as it was counted until entry 14      | the same, misread values alone                                       |
+| the name of a row and a column: 6 are left out without a word, 12 are given by neither reader                                                               | printed, and neither reader gives it           | printed, and left out without a word                                 |
+| what stops a paper, in two rows: CORD's texts are withheld by this project (100 papers), and a text was not read as a value (105 papers, 60 of them CORD's) | something printed and not read as a value, 145 | 105 and 100                                                          |
+| a new row, accepted on a place too damaged to judge and of them another value than the key's                                                                | in no table                                    | 262 and 0                                                            |
+| the 826 questions the key cannot judge                                                                                                                      | "where the key says nothing"                   | 565 without a label, 259 on doubtful places, 2 on an unsettled label |
+
+On the 60 receipts a date (39), a tax rate (56), an amount (3) or a unit price (2) has a text of B's, or once of A's, that is no value; this project withholds the words of such a text but would have kept a value, so they are counted as unread.
+
+The look was rehearsed on a false test split, made in a clone outside this repository from 150 calibration papers under other names, with the real files of test overwritten there unread: `freeze`, `predict test`, `npm run score`, `confidence.ts test` went through, with the calibration readings' own figures and no `NaN`.
+
 ## Each new gate seen failing
 
 One fault planted at a time, then taken out again.
 
-| Planted                                                                     | What answered                                                                                        |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| a share in `core/src/calibrator.json` changed by hand                       | `tools/merge.test.ts`, "is what core holds"                                                          |
-| the threshold in it lowered to 0.9                                          | `merge.ts predict test` refuses: "not the frozen one: core/src/calibrator.json"; nothing is written  |
-| B taken where the readers differ                                            | `merge.test.ts`, "is what core makes of the two committed readings"                                  |
-| the same, and test asked for                                                | `predict test` refuses: "not the frozen one: core/src/merge.ts"; nothing is written                  |
-| one figure of the committed choice changed                                  | `merge.test.ts`, "is what the rule gives on calibration, made again"                                 |
-| a raw figure of A taken away                                                | every step refuses: "generated-000004: extractor a gives total without a figure"                     |
-| a silent error of 2.11%                                                     | `merge.test.ts`, "keeps the plan's threshold 3"                                                      |
-| `compare`, the merged reading against itself with every confidence left out | exit 1: coverage and silent error, "b gives no confidence"                                           |
-| the same with every value accepted                                          | exit 1: the silent error                                                                             |
-| the same with no value accepted                                             | exit 1: the coverage                                                                                 |
-| the same with the total left out on one paper in five                       | exit 1: the total, all values, the coverage                                                          |
-| the same reading unchanged                                                  | exit 0                                                                                               |
-| three new broken scorers and two new broken comparisons                     | each caught by the expectation named beside it (`evals/src/expectations.test.ts`, `compare.test.ts`) |
+| Planted                                                                             | What answered                                                                                                   |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| a share in `core/src/calibrator.json` changed by hand                               | `tools/merge.test.ts`, "is what core holds"                                                                     |
+| the threshold in it lowered to 0.9                                                  | `merge.ts predict test` refuses: "not the frozen one: core/src/calibrator.json"; nothing is written             |
+| B taken where the readers differ                                                    | `merge.test.ts`, "is what core makes of the two committed readings"                                             |
+| the same, and test asked for                                                        | `predict test` refuses: "not the frozen one: core/src/merge.ts"; nothing is written                             |
+| one figure of the committed choice changed                                          | `merge.test.ts`, "is what the rule gives on calibration, made again"                                            |
+| a raw figure of A taken away                                                        | every step refuses: "generated-000004: extractor a gives total without a figure"                                |
+| a silent error of 2.11%                                                             | `merge.test.ts`, "keeps the plan's threshold 3"                                                                 |
+| `compare`, the merged reading against itself with every confidence left out         | exit 1: coverage and silent error, "b gives no confidence"                                                      |
+| the same with every value accepted                                                  | exit 1: the silent error                                                                                        |
+| the same with no value accepted                                                     | exit 1: the coverage                                                                                            |
+| the same with the total left out on one paper in five                               | exit 1: the total, all values, the coverage                                                                     |
+| an accepted fault in each kind of value, a tax number and a bank account among them | `merge.test.ts`, "print an accepted fault of every kind as what it is"; before the mend both printed `NaN.NaN%` |
+| nothing accepted, only agreeing values, no value, no paper                          | `merge.test.ts`, "say none where nothing is counted"; before the mend `NaN%`                                    |
+| on the false split: inputs that are not the record's                                | `predict test` and `confidence.ts test` both refuse by name                                                     |
+| on the false split: `evals/src/bends.ts` changed after the prediction               | `confidence.ts test` refuses: "not the frozen one: evals/src/bends.ts"                                          |
+| on the false split: `predict test` a second time                                    | refused: "is there already: the test split is read once"                                                        |
+| on the false split: a gate listed as missed and met                                 | red: expected [] to equal ["threshold 3, accepted papers"]                                                      |
+| a gate missed and not listed                                                        | red, the other way round                                                                                        |
+| missed and listed without a line in the plan                                        | red; with the line, green                                                                                       |
+| the same reading unchanged                                                          | exit 0                                                                                                          |
+| three new broken scorers and two new broken comparisons                             | each caught by the expectation named beside it (`evals/src/expectations.test.ts`, `compare.test.ts`)            |
