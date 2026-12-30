@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from fair_copy_batch.mapper.rules import Mapped, Read, currency_of_total, detect
 from fair_copy_batch.mapper.words import Line, Word
-from fair_copy_batch.vision.form import CELLS, HEADER, LINES, TITLE
+from fair_copy_batch.vision.form import CELLS, HEADER, LINES
 
 Answer = dict[str, object]
 Span = tuple[int, int]
@@ -79,15 +79,20 @@ def walk(content: str, start: int, path: str, told: Told) -> int:
     return at + 1
 
 
-def rows_told(told: Told) -> list[tuple[str | None, ...]]:
-    count = sum(1 for path in told if path.endswith(".description"))
+def value_at(told: Told, path: str) -> str:
+    value = (told[path][0] if path in told else None) or ""
+    return "" if value.strip().lower() == "null" else value.strip()
+
+
+def rows_told(told: Told) -> list[tuple[str, ...]]:
+    indexes = {int(path.split(".")[1]) for path in told if path.startswith(f"{LINES}.")}
     return [
-        tuple(told[f"{LINES}.{index}.{cell}"][0] for cell in CELLS)
-        for index in range(count)
+        tuple(value_at(told, f"{LINES}.{index}.{cell}") for cell in CELLS)
+        for index in sorted(indexes)
     ]
 
 
-def longest_repeat(rows: list[tuple[str | None, ...]]) -> int:
+def longest_repeat(rows: list[tuple[str, ...]]) -> int:
     longest, run = 0, 0
     for index, row in enumerate(rows):
         run = run + 1 if index and row == rows[index - 1] else 1
@@ -104,11 +109,9 @@ def told_by(answer: Answer) -> Told:
         json.loads(content)
         walk(content, 0, "", told)
         rows = rows_told(told)
-        if any(name not in told for name in (TITLE, *HEADER)):
-            raise RefusedAnswerError(NO_FORM)
     except (ValueError, KeyError, IndexError) as error:
         raise RefusedAnswerError(NO_FORM) from error
-    if not any((value or "").strip() for value, _ in told.values()):
+    if not any(value_at(told, path) for path in told):
         raise RefusedAnswerError(EMPTY)
     if longest_repeat(rows) > MOST_REPEATS:
         raise RefusedAnswerError(LOOPS)
@@ -148,32 +151,34 @@ def read_of(answers: list[Answer]) -> Reading:
     texts = [
         page_word(value, number)
         for number, told in enumerate(pages, start=1)
-        for value, _ in told.values()
-        if value is not None and value.strip()
+        for path in told
+        if (value := value_at(told, path))
     ]
     mapped = Mapped(*detect([Line(texts)]))
     features: dict[str, list[float]] = {}
     for asked, name in HEADER.items():
         order = range(len(pages))
         for page in reversed(order) if name in FROM_THE_LAST_PAGE else order:
-            value = pages[page][asked][0]
-            features.setdefault(name, likely[page][asked])
-            if value is not None and value.strip():
-                mapped.fields[name] = (value, [])
+            value = value_at(pages[page], asked)
+            if asked in likely[page] and (value or name not in features):
                 features[name] = likely[page][asked]
+            if value:
+                mapped.fields[name] = (value, [])
                 break
     for told, chance in zip(pages, likely, strict=True):
-        for index in range(len(rows_told(told))):
-            asked_at = {f"{LINES}.{index}.{one}": CELLS[one] for one in CELLS}
+        for index, cells in enumerate(rows_told(told)):
             row: dict[str, Read] = {
                 name: (value, [])
-                for path, name in asked_at.items()
-                if (value := (told[path][0] or "").strip())
+                for name, value in zip(CELLS.values(), cells, strict=True)
+                if value
             }
             if row:
-                at = f"lineItems.{len(mapped.rows)}"
                 features.update(
-                    {f"{at}.{name}": chance[path] for path, name in asked_at.items()}
+                    {
+                        f"lineItems.{len(mapped.rows)}.{name}": chance[path]
+                        for asked, name in CELLS.items()
+                        if (path := f"{LINES}.{index}.{asked}") in chance
+                    }
                 )
                 mapped.rows.append(row)
     currency_of_total(mapped)

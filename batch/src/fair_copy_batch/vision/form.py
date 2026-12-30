@@ -1,4 +1,5 @@
 import json
+import os
 
 from fair_copy_batch.reader.stored import MODELS, canonical, sha256
 
@@ -49,47 +50,72 @@ CELLS = {
 }
 LINES = "lines"
 PRINTED = {"anyOf": [{"type": "string"}, {"type": "null"}]}
+COLUMNS = "columns"
+FORM = os.environ.get("FORM", "null")
 
 
 def closed(names: tuple[str, ...], **more: object) -> dict[str, object]:
+    optional = "optional" in FORM
     return {
         "type": "object",
-        "properties": {**dict.fromkeys(names, PRINTED), **more},
-        "required": [*names, *more],
+        "properties": {
+            **dict.fromkeys(names, {"type": "string"} if optional else PRINTED),
+            **more,
+        },
+        "required": [*(() if optional else names), *more],
         "additionalProperties": False,
     }
 
 
+HEADINGS = {COLUMNS: {"type": "array", "items": {"type": "string"}}}
 SCHEMA = closed(
-    (TITLE, *HEADER), **{LINES: {"type": "array", "items": closed(tuple(CELLS))}}
+    (TITLE, *HEADER),
+    **(HEADINGS if "columns" in FORM else {}),
+    **{LINES: {"type": "array", "items": closed(tuple(CELLS))}},
 )
-PROMPT = """This picture is one page of a business document. Read it and fill in the \
-form. Answer with the JSON alone, on one line.
+EMPTY_PLACE = {
+    False: "answer null",
+    True: "leave its name out of the answer",
+}["optional" in FORM]
+PROMPT = f"""This picture is one page of a business document. Copy what is printed on \
+it into the form. Answer with the JSON alone.
 
 Copy every value exactly as it is printed: each letter with its accents, each digit, \
-each separator, each currency sign. Do not translate, convert, round, add up or \
-complete anything. Give the value alone, without the label printed beside it. Where \
-this page does not print something, answer null. An empty place in the form is right; \
-a guess is wrong.
+each separator, each currency sign. Do not translate, convert, round or add up. Give \
+the value without the label printed beside it.
+
+Most pages print only some of these values. For each one that this page does not \
+print, {EMPTY_PLACE}. Never write 0 for a value that is not printed, and never copy a \
+value into a second place because the place is empty.
 
 title: the title of the document.
 supplier_name, supplier_tax_number, supplier_address: the party that sells.
 buyer_name, buyer_tax_number, buyer_address: the party that buys.
-series: a series or symbol printed apart from the document's number.
-number: the document's own number.
-issue_date: the day the document was made out. due_date: the day by which to pay.
-order_number: the number of the purchase order.
-period_start, period_end: the two ends of the period the document covers.
+series: a code printed under a label of its own, apart from the number.
+number: the document's own number, with every letter and sign in it.
+issue_date: the day the document was made out.
+due_date: the day by which to pay, where the page names one.
+order_number: the number of a purchase order.
+period_start, period_end: the first and the last day of a period of service, where the \
+page names such a period.
 currency: the currency, where it is printed on its own.
-subtotal: the sum of the lines before tax. discount: what is taken off that sum.
-tax_rate: the rate of tax, where one rate holds for the whole document.
-tax: the amount of tax. service_charge: an amount for service.
-rounding: an amount that rounds the total.
-total: the final amount of the document, never the cash handed over or the change.
-amount_due: the amount still to pay, where it is printed apart from the total.
-bank_account: the account to pay into.
-lines: every line of goods or services on this page, from top to bottom, each with its \
-description, quantity, unit_price, discount, tax_rate and amount."""
+subtotal: the sum before tax.
+discount: an amount taken off that sum, where a line of its own prints it.
+tax_rate: the rate of tax, where one rate is printed for the whole document.
+tax: the amount of tax.
+service_charge: an amount for service, where a line of its own prints it.
+rounding: an amount that rounds the total, where a line of its own prints it.
+total: the final amount of the document, not the cash handed over or the change.
+amount_due: an amount still to pay, where a line of its own prints it beside the total.
+bank_account: the number of the account to pay into.
+{
+    "columns: the headings of the table of goods or services, from left to right; an "
+    "empty list where no headings are printed." + chr(10)
+    if "columns" in FORM
+    else ""
+}lines: every line of goods or services on this page, from top to bottom: its \
+description, quantity, unit_price, discount, tax_rate and amount, each only where that \
+line prints it. Where a line prints a single amount, that is its amount."""
 
 
 def model_hashes() -> dict[str, str]:

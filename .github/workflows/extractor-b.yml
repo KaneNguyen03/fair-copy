@@ -21,6 +21,11 @@ on:
         required: false
         type: string
         default: "1"
+      forms:
+        description: Forms to try on development papers
+        required: false
+        type: string
+        default: "null"
 
 permissions: {}
 
@@ -41,19 +46,21 @@ jobs:
       - id: plan
         env:
           SPLIT: ${{ inputs.split || 'dev' }}
-          ONLY: ${{ inputs.only || 'generated/0/20 cord/0/40 fatura/0/20' }}
+          ONLY: ${{ inputs.only || 'generated/0/20 generated/7/20 cord/0/40 fatura/0/20' }}
           COPIES: ${{ inputs.copies || '1' }}
+          FORMS: ${{ inputs.forms || 'null optional null-columns optional-columns' }}
         run: |
           case "$SPLIT" in dev|calibration|test) ;; *) echo "unknown split"; exit 1 ;; esac
           case "$ONLY" in *[!a-z0-9/\ ]*) echo "shards are named such as cord/1/4"; exit 1 ;; esac
           case "$COPIES" in *[!0-9]*) echo "copies must be digits"; exit 1 ;; esac
-          shards=$(jq -nc --arg only "$ONLY" --argjson copies "$COPIES" '
+          shards=$(jq -nc --arg only "$ONLY" --argjson copies "$COPIES" --arg forms "$FORMS" '
             ($only | split(" ") | map(select(. != "") | split("/")
               | {source: .[0], shard: (.[1] | tonumber), of: (.[2] | tonumber)})) as $wanted
             | (if ($wanted | length) > 0 then $wanted else
                 [{generated: 10, cord: 3, fatura: 2} | to_entries[]
                  | .key as $source | .value as $of | range($of) | {source: $source, shard: ., of: $of}] end)
-            | [.[] as $one | range($copies) as $copy | $one + {copy: $copy}]')
+            | [.[] as $one | range($copies) as $copy
+               | ($forms | split(" "))[] as $form | $one + {copy: $copy, form: $form}]')
           echo "$shards" | jq -c '.[]'
           echo "split=$SPLIT" >> "$GITHUB_OUTPUT"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
@@ -109,7 +116,7 @@ jobs:
 
   read:
     needs: [plan, models]
-    name: read ${{ matrix.part.source }}/${{ matrix.part.shard }}/${{ matrix.part.of }} copy ${{ matrix.part.copy }}
+    name: read ${{ matrix.part.source }}/${{ matrix.part.shard }}/${{ matrix.part.of }} copy ${{ matrix.part.copy }} ${{ matrix.part.form }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     permissions:
@@ -123,6 +130,7 @@ jobs:
       SOURCE: ${{ matrix.part.source }}
       SHARD: ${{ matrix.part.shard }}
       OF: ${{ matrix.part.of }}
+      FORM: ${{ matrix.part.form }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -228,6 +236,6 @@ jobs:
           test ! -e "$RUNNER_TEMP/private" && test ! -e data && echo "the private folder and the labels are gone"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-of-${{ matrix.part.of }}-${{ matrix.part.copy }}
+          name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-of-${{ matrix.part.of }}-${{ matrix.part.copy }}-${{ matrix.part.form }}
           path: ${{ runner.temp }}/out
           retention-days: 30
