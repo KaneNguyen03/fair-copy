@@ -4,6 +4,7 @@ import sqlite3
 import unicodedata
 from dataclasses import dataclass, field, replace
 from datetime import date
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,13 @@ NOTES = ("found by total",)
 SPLITS = {
     "test": ("cases.json", "seed.sql"),
     "dev": ("cases-dev.json", "seed-dev.sql"),
+    **{
+        f"calibration-{at}": (
+            f"cases-calibration-{at}.json",
+            f"seed-calibration-{at}.sql",
+        )
+        for at in (1, 2, 3, 4)
+    },
 }
 ENGINES = {
     "no order rule": "no order rule",
@@ -183,6 +191,7 @@ def folded(name: str) -> str:
     return " ".join(unicodedata.normalize("NFC", name).casefold().split())
 
 
+@cache
 def distance(a: str, b: str) -> int:
     a, b = folded(a), folded(b)
     previous = list(range(len(b) + 1))
@@ -465,6 +474,20 @@ def test_every_broken_engine_loses_five_papers_or_is_named() -> None:
     for name, (_, _, either) in found.items():
         if name not in named:
             assert either >= 5, (name, either)
+
+
+def test_dev_and_the_rounds_of_calibration_tell_every_engine_but_two() -> None:
+    lost = dict.fromkeys(ENGINES, 0)
+    for split in SPLITS:
+        if split != "test":
+            found = losses(*cases_of(split))
+            assert found.pop("the decider of section 2") == (0, 0, 0)
+            for name, (_, _, either) in found.items():
+                lost[name] += either
+    assert {name for name, papers in lost.items() if papers < 4} == {
+        "1% lost, VND",
+        "1% of the invoice, not of the order",
+    }
 
 
 def table_cells() -> list[list[str]]:

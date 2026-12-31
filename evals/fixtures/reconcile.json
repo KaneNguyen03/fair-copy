@@ -1,5 +1,5 @@
 {
-  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented.",
+  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written; q40 to q43 were added when a second decider had shown two rules that the engine read otherwise than the plan's words, before its first run on a reading. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented.",
   "shop": {
     "suppliers": [
       {
@@ -123,6 +123,96 @@
           {
             "ordered": 2000,
             "received": 1000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "supplier": 1,
+        "number": "PO-5",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "supplier": 1,
+        "number": "PO-5",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "supplier": 1,
+        "number": "PO-6",
+        "status": "closed",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "supplier": 1,
+        "number": "PO-6",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "supplier": 1,
+        "number": "PO-7",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 3000,
+            "received": 2000
           },
           {
             "ordered": 1000,
@@ -611,6 +701,38 @@
       },
       "decision": "needs review",
       "reasons": ["look: supplier, not told"]
+    },
+    {
+      "id": "q40-less-billed-than-ordered-and-received",
+      "paper": {
+        "quantities": [1000, 1000]
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items"]
+    },
+    {
+      "id": "q41-a-short-delivery-of-which-only-what-came-is-billed",
+      "paper": {
+        "poNumber": "PO7"
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items"]
+    },
+    {
+      "id": "q42-two-open-orders-under-one-number",
+      "paper": {
+        "poNumber": "PO5"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q43-a-closed-and-an-open-order-under-one-number",
+      "paper": {
+        "poNumber": "PO6"
+      },
+      "decision": "auto-accepted",
+      "reasons": []
     }
   ]
 }

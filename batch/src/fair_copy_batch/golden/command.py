@@ -64,13 +64,11 @@ def made() -> None:
     sets.written_json(sets.OUT / "sets.json", items)
     sealed.written(items)
     keys.written(items, truths)
-    for split, cases_file, seed_file in (
-        ("test", "cases.json", "seed.sql"),
-        ("dev", "cases-dev.json", "seed-dev.sql"),
-    ):
+    for split in cases.SHOPS:
+        ending = "" if split == "test" else f"-{split}"
         plan = cases.case_plan(items, truths, split)
-        sets.written_json(sets.OUT / cases_file, plan)
-        seed = sets.ROOT / "db" / seed_file
+        sets.written_json(sets.OUT / f"cases{ending}.json", plan)
+        seed = sets.ROOT / "db" / f"seed{ending}.sql"
         seed.parent.mkdir(parents=True, exist_ok=True)
         seed.write_text(cases.seed_sql(items, truths, plan, split), encoding="utf-8")
     sets.written_json(sets.OUT / "fields.json", label_fields(items))

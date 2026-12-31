@@ -1,0 +1,633 @@
+import { type Document, frozen } from "@fair-copy/core";
+import {
+  type Input,
+  type Paper,
+  paperFrom,
+  paperOf,
+  reconcile,
+  type Reconciled,
+  type Records,
+} from "@fair-copy/core/reconcile";
+import type { Paper as Read } from "../evals/src/choice.ts";
+import {
+  afterTheAnswers,
+  type Answered,
+  type Case,
+  type Clerk,
+  type Figure,
+  type Gate,
+  gateFrom,
+  missedGates,
+  type Outcome,
+  tally,
+  type Tally,
+  unread,
+  waiting,
+} from "../evals/src/reconciliation.ts";
+import { papersOf, rows, told } from "./merge.ts";
+import { sha256 } from "./score.ts";
+
+type Files = {
+  existsSync: (path: string) => boolean;
+  readFileSync: (path: string, encoding: "utf8") => string;
+  writeFileSync: (path: string, data: string) => void;
+};
+const filesWithoutNodeTypes = "node:fs";
+const { existsSync, readFileSync, writeFileSync }: Files = await import(
+  filesWithoutNodeTypes
+);
+type Database = {
+  exec: (sql: string) => void;
+  prepare: (sql: string) => { all: () => object[] };
+  close: () => void;
+};
+const databaseWithoutNodeTypes = "node:sqlite";
+const { DatabaseSync }: { DatabaseSync: new (path: string) => Database } =
+  await import(databaseWithoutNodeTypes);
+
+const text = (path: string): string => readFileSync(path, "utf8");
+const json = <T>(path: string): T => JSON.parse(text(path)) as T;
+
+export const roundsOf = {
+  calibration: [1, 2, 3, 4].map((at) => `calibration-${String(at)}`),
+  test: ["test"],
+} as const;
+export type Split = keyof typeof roundsOf;
+
+const ending = (round: string): string => (round === "test" ? "" : `-${round}`);
+const seedPath = (round: string): string => `db/seed${ending(round)}.sql`;
+const casesPath = (round: string): string =>
+  `docs/golden/cases${ending(round)}.json`;
+
+export const recordsOf = (round: string): Records => {
+  const database = new DatabaseSync(":memory:");
+  database.exec(text(seedPath(round)));
+  const all = <T>(sql: string): T[] =>
+    database
+      .prepare(sql)
+      .all()
+      .map((row) => ({ ...row })) as T[];
+  const lines = all<{ order: number; ordered: number; received: number }>(
+    'SELECT l.purchase_order_id AS "order", l.quantity_milli AS ordered, g.received_milli AS received FROM purchase_order_lines l JOIN goods_receipts g ON g.purchase_order_id = l.purchase_order_id AND g.line = l.line ORDER BY l.purchase_order_id, l.line',
+  );
+  const records: Records = {
+    suppliers: all(
+      'SELECT id, name, tax_id AS "taxId", bank_account AS "bankAccount" FROM suppliers ORDER BY id',
+    ),
+    orders: all<Omit<Records["orders"][number], "lines">>(
+      "SELECT id, supplier_id AS supplier, number, status, currency, total_minor AS total FROM purchase_orders ORDER BY id",
+    ).map((order) => ({
+      ...order,
+      lines: lines
+        .filter((line) => line.order === order.id)
+        .map(({ ordered, received }) => ({ ordered, received })),
+    })),
+    invoices: all(
+      "SELECT id, supplier_id AS supplier, number, issue_date AS issued, currency, total_minor AS total FROM invoices ORDER BY id",
+    ),
+  };
+  database.close();
+  return records;
+};
+
+type Facts = { facts: { supplier: string } };
+export const casesOf = (round: string): (Case & Facts)[] =>
+  json(casesPath(round));
+
+const ruleFields: Record<Input, RegExp> = {
+  supplierTaxId: /^supplierTaxId$/u,
+  supplierName: /^supplierName$/u,
+  bankAccount: /^bankAccount$/u,
+  number: /^number$/u,
+  issueDate: /^issueDate$/u,
+  total: /^total$/u,
+  poNumber: /^poNumber$/u,
+  quantities: /^lineItems\.\d+\.quantity$/u,
+};
+
+type Seen = {
+  read: Read;
+  language: string;
+  doubtful: boolean;
+  truth: Paper;
+  merged: Paper;
+  a: Paper;
+  b: Paper;
+  questions: number;
+};
+
+const alone = (document: Document | null): Paper =>
+  document === null ? unread : paperOf(document);
+
+const seen = (read: Read): Seen => {
+  const { document, confidence, evidence } = told(read);
+  const accepted = (path: string): boolean =>
+    (confidence[path] ?? 0) >= frozen.threshold;
+  return {
+    read,
+    language: read.entry.language,
+    doubtful: Object.values(ruleFields).some((field) =>
+      [...read.doubtful].some((path) => field.test(path)),
+    ),
+    truth: paperOf(read.entry.truth),
+    merged:
+      document === null
+        ? unread
+        : paperFrom(
+            { document, places: evidence },
+            read.a.document,
+            read.b.document,
+            accepted,
+          ),
+    a: alone(read.a.document),
+    b: alone(read.b.document),
+    questions: evidence.filter(({ path }) => !accepted(path)).length,
+  };
+};
+
+const decided = (decision: Reconciled["decision"]): Reconciled => ({
+  decision,
+  reasons: [],
+});
+
+export const engines = {
+  "the merge": ({ merged }: Seen, records: Records) =>
+    reconcile(merged, records),
+  "true values": ({ truth }: Seen, records: Records) =>
+    reconcile(truth, records),
+  "A alone": ({ a }: Seen, records: Records) => reconcile(a, records),
+  "B alone": ({ b }: Seen, records: Records) => reconcile(b, records),
+  "hold everything": () => decided("on hold"),
+  "hold nothing": () => decided("auto-accepted"),
+  "hold when any question stands": ({ questions }: Seen) =>
+    decided(questions > 0 ? "on hold" : "auto-accepted"),
+} as const;
+
+const groups: Record<string, (one: Outcome) => boolean> = {
+  all: () => true,
+  English: ({ language }) => language === "en",
+  Vietnamese: ({ language }) => language === "vi",
+};
+
+type Dealt = { round: string; of: Case & Facts; seen: Seen; records: Records };
+
+const dealtOn = (split: Split): Dealt[] => {
+  const known = new Map(
+    papersOf(split).map((read) => [read.entry.id, seen(read)]),
+  );
+  return roundsOf[split].flatMap((round) => {
+    const records = recordsOf(round);
+    return casesOf(round).flatMap((of) => {
+      const one = known.get(of.id);
+      return one === undefined ? [] : [{ round, of, seen: one, records }];
+    });
+  });
+};
+
+const outcomes = (
+  dealt: readonly Dealt[],
+  found: readonly Reconciled[],
+): Outcome[] =>
+  dealt.flatMap(({ round, of, seen: { language, doubtful } }, at) => {
+    const one = found[at];
+    return one === undefined
+      ? []
+      : [
+          {
+            id: of.id,
+            round,
+            supplier: of.facts.supplier,
+            language,
+            doubtful,
+            of,
+            found: one,
+          },
+        ];
+  });
+
+type Questions = {
+  asked: Record<string, number>;
+  neitherRight: Record<string, number>;
+  middle: number;
+  most: number;
+  onThePaper: number;
+};
+
+const middleOf = (values: readonly number[]): number =>
+  [...values].sort((one, other) => one - other)[
+    Math.floor((values.length - 1) / 2)
+  ] ?? 0;
+
+const questionsIn = (
+  found: readonly Answered[],
+  dealt: readonly Dealt[],
+): Questions => {
+  const asked: Record<string, number> = {};
+  const neitherRight: Record<string, number> = {};
+  for (const one of found.flatMap((each) => each.asked)) {
+    asked[one.input] = (asked[one.input] ?? 0) + one.questions;
+    neitherRight[one.input] = (neitherRight[one.input] ?? 0) + one.neitherRight;
+  }
+  const each = found.map((one) =>
+    one.asked.reduce((sum, { questions }) => sum + questions, 0),
+  );
+  return {
+    asked,
+    neitherRight,
+    middle: middleOf(each),
+    most: Math.max(0, ...each),
+    onThePaper: middleOf(dealt.map((one) => one.seen.questions)),
+  };
+};
+
+export type Report = {
+  split: Split;
+  rounds: number;
+  papers: number;
+  suppliers: number;
+  atOnce: Record<string, Record<string, Tally>>;
+  answers: Record<string, Record<string, Tally>>;
+  questions: Record<string, Questions>;
+  doubtful: Record<string, Tally>;
+  decisions: Record<string, Record<string, number>>;
+  papersOneByOne: {
+    id: string;
+    round: string;
+    case: string;
+    atOnce: string;
+    asked: string;
+    after: string;
+  }[];
+};
+
+const said = ({ decision, reasons }: Reconciled): string =>
+  `${decision}: ${
+    reasons
+      .map(({ rule, state }) =>
+        state === "told" ? rule : `${rule} (${state})`,
+      )
+      .join(", ") || "nothing"
+  }`;
+
+const clerks: readonly Clerk[] = ["answers rightly", "follows A", "follows B"];
+
+const byGroup = (
+  all: readonly Outcome[],
+  name: string,
+): Record<string, Tally> =>
+  Object.fromEntries(
+    Object.entries(groups).flatMap(([group, belongs]) => {
+      const members = all.filter(belongs);
+      return members.length === 0
+        ? []
+        : [[group, tally(members, `${name}/${group}`)]];
+    }),
+  );
+
+export const report = (split: Split): Report => {
+  const dealt = dealtOn(split);
+  const by = (engine: (seen: Seen, records: Records) => Reconciled) =>
+    outcomes(
+      dealt,
+      dealt.map(({ seen: one, records }) => engine(one, records)),
+    );
+  const answers = Object.fromEntries(
+    clerks.map((clerk) => [
+      clerk,
+      dealt.map(({ seen: one, records }) =>
+        afterTheAnswers(one.merged, records, one.truth, clerk),
+      ),
+    ]),
+  ) as Record<Clerk, Answered[]>;
+  const rightly = answers["answers rightly"];
+  const merged = by(engines["the merge"]);
+  const decisions: Report["decisions"] = {};
+  for (const { of, found } of merged) {
+    const row = (decisions[of.decision] ??= {});
+    row[found.decision] = (row[found.decision] ?? 0) + 1;
+  }
+  return {
+    split,
+    rounds: roundsOf[split].length,
+    papers: new Set(dealt.map(({ of }) => of.id)).size,
+    suppliers: new Set(dealt.map(({ of }) => of.facts.supplier)).size,
+    atOnce: Object.fromEntries(
+      Object.entries(engines).map(([name, engine]) => [
+        name,
+        byGroup(by(engine), `${split}/${name}`),
+      ]),
+    ),
+    answers: Object.fromEntries(
+      clerks.map((clerk) => [
+        clerk,
+        byGroup(outcomes(dealt, answers[clerk]), `${split}/${clerk}`),
+      ]),
+    ),
+    questions: Object.fromEntries(
+      Object.entries(groups).flatMap(([group, belongs]) => {
+        const kept = merged.flatMap((one, at) => (belongs(one) ? [at] : []));
+        return kept.length === 0
+          ? []
+          : [
+              [
+                group,
+                questionsIn(
+                  rightly.filter((_, at) => kept.includes(at)),
+                  dealt.filter((_, at) => kept.includes(at)),
+                ),
+              ],
+            ];
+      }),
+    ),
+    doubtful: Object.fromEntries(
+      [true, false].map((doubtful) => [
+        doubtful ? "one is" : "none is",
+        tally(
+          merged.filter((one) => one.doubtful === doubtful),
+          `${split}/doubtful ${String(doubtful)}`,
+        ),
+      ]),
+    ),
+    decisions,
+    papersOneByOne: merged.map(({ id, round, of, found }, at) => ({
+      id,
+      round,
+      case: `${of.decision}: ${of.reasons.join(", ") || "nothing"}`,
+      atOnce: said(found),
+      asked: waiting(found.reasons).join(", ") || "nothing",
+      after: said(rightly[at] ?? found),
+    })),
+  };
+};
+
+const percent = (value: number): string => `${(value * 100).toFixed(1)}%`;
+
+const withInterval = ({ right, of, share, byPaper }: Figure): string =>
+  share === null || byPaper === null
+    ? "none"
+    : `${String(right)} of ${String(of)}, ${percent(share)} (${percent(byPaper.lower)} to ${percent(byPaper.upper)})`;
+
+const suppliersInterval = ({ suppliers, bySupplier }: Figure): string =>
+  bySupplier === null
+    ? "none"
+    : `${percent(bySupplier.lower)} to ${percent(bySupplier.upper)}, ${String(suppliers)}`;
+
+const counted = (found: Record<string, number>): string =>
+  Object.entries(found)
+    .map(([name, count]) => `${name} ${String(count)}`)
+    .join("; ") || "none";
+
+export const table = (found: Report, gate: Gate): string => {
+  const merged = found.atOnce["the merge"] ?? {};
+  const answers = found.answers["answers rightly"] ?? {};
+  const all = merged["all"] as Tally;
+  const missed = missedGates(all, answers["all"] as Tally, gate);
+  return `${[
+    `# Against the shop's records, on ${found.split}`,
+    "",
+    `${String(found.papers)} invoices we drew ourselves, ${String(found.suppliers)} suppliers, ${String(found.rounds)} ${found.rounds === 1 ? "set" : "rounds"} of records (docs/reconcile.md). No real document has records. An interval is drawn by paper, each with all its rounds; beside it, where it stands, the one by supplier with the number of suppliers.`,
+    "",
+    `Target for false holds ${percent(gate.target)}, floor for papers decided without a question ${percent(gate.floor)}. Gates missed: ${missed.join("; ") || "none"}.`,
+    "",
+    "## The cases that must not go through",
+    "",
+    "At once, on the merged reading. In doubt: the hold rests on a reading in question. The last column has to be nought, and so has the one before it.",
+    "",
+    ...rows(
+      [
+        "Papers",
+        "Case",
+        "Held by its own rule",
+        "By supplier",
+        "Of these in doubt",
+        "Held by another rule alone",
+        "Look, and the rule is named",
+        "Ends in a match",
+        "Not named",
+      ],
+      Object.entries(merged).flatMap(([group, { cases }]) =>
+        cases.map((one) => [
+          group,
+          one.rule,
+          withInterval(one.caught),
+          suppliersInterval(one.caught),
+          one.inDoubt,
+          one.heldByAnother,
+          one.toldToLook,
+          one.matched,
+          one.silent,
+        ]),
+      ),
+    ),
+    "",
+    "## After the answers",
+    "",
+    "The one who answers rightly gives the true value of what the rules ask for. The one who can only choose takes the right reading where it is shown and follows one reader where it is not.",
+    "",
+    ...rows(
+      [
+        "Clerk",
+        "Papers",
+        "Bank cases held by their rule",
+        "Duplicate cases held by theirs",
+        "Cases that end in a match",
+        "Matches that are none",
+        "Right decision",
+        "Right, for wrong reasons",
+        "False holds",
+      ],
+      Object.entries(found.answers).flatMap(([clerk, byGroup]) =>
+        Object.entries(byGroup).map(([group, one]) => [
+          clerk,
+          group,
+          ...one.cases.map(
+            ({ caught: { right, of } }) => `${String(right)} of ${String(of)}`,
+          ),
+          one.cases.reduce((sum, { matched }) => sum + matched, 0),
+          one.wrongMatches,
+          withInterval(one.rightDecision),
+          one.rightForWrongReasons,
+          `${String(one.falseHolds.right)} of ${String(one.falseHolds.of)}`,
+        ]),
+      ),
+    ),
+    "",
+    "## Beside the engines that know less",
+    "",
+    ...rows(
+      [
+        "Given",
+        "Papers",
+        "Right decision",
+        "Right, for wrong reasons",
+        "Cases held by their own rule",
+        "Cases that end in a match",
+        "Matches that are none",
+        "False holds",
+        "By supplier",
+        "Decided without a question",
+      ],
+      Object.entries(found.atOnce).flatMap(([name, byGroup]) =>
+        Object.entries(byGroup).map(([group, one]) => [
+          name,
+          group,
+          withInterval(one.rightDecision),
+          one.rightForWrongReasons,
+          `${String(one.cases.reduce((sum, { caught }) => sum + caught.right, 0))} of ${String(one.cases.reduce((sum, { caught }) => sum + caught.of, 0))}`,
+          one.cases.reduce((sum, { matched }) => sum + matched, 0),
+          one.wrongMatches,
+          withInterval(one.falseHolds),
+          suppliersInterval(one.falseHolds),
+          withInterval(one.withoutAQuestion),
+        ]),
+      ),
+    ),
+    "",
+    "## What holds a paper that need not be held",
+    "",
+    ...rows(
+      [
+        "Papers",
+        "False holds",
+        "By rule",
+        "An account in question with one reading that is the record's",
+      ],
+      Object.entries(merged).map(([group, one]) => [
+        group,
+        one.falseHolds.right,
+        counted(one.falseHoldsByRule),
+        one.oneReadingFits,
+      ]),
+    ),
+    "",
+    "## What the rules ask",
+    "",
+    ...rows(
+      [
+        "Papers",
+        "Questions on a paper in the middle, of all it has",
+        "At most",
+        "Asked for",
+        "Neither reading is right",
+      ],
+      Object.entries(found.questions).map(([group, one]) => [
+        group,
+        `${String(one.middle)} of ${String(one.onThePaper)}`,
+        one.most,
+        counted(one.asked),
+        counted(one.neitherRight),
+      ]),
+    ),
+    "",
+    "## The case and the decision",
+    "",
+    ...rows(
+      ["The case", "Decided at once"],
+      Object.entries(found.decisions).map(([name, row]) => [
+        name,
+        counted(row),
+      ]),
+    ),
+    "",
+    "## Papers with a doubtful value among those the rules need",
+    "",
+    ...rows(
+      ["Papers", "Right decision", "False holds", "Matches that are none"],
+      Object.entries(found.doubtful).map(([name, one]) => [
+        name,
+        withInterval(one.rightDecision),
+        withInterval(one.falseHolds),
+        one.wrongMatches,
+      ]),
+    ),
+  ].join("\n")}\n`;
+};
+
+const gatePath = "evals/reconcile.gate.json";
+const recordPath = "evals/reconcile.frozen.json";
+const resultPath = (split: Split, kind: "json" | "md"): string =>
+  `evals/results/reconcile-${split}.${kind}`;
+
+export const gate = (): Gate => json<Gate>(gatePath);
+
+const code = [
+  ...["merge", "confidence", "normalise", "reconcile"].map(
+    (name) => `core/src/${name}.ts`,
+  ),
+  "core/src/calibrator.json",
+  "core/src/reference.json",
+  ...["reconciliation", "intervals", "bends"].map(
+    (name) => `evals/src/${name}.ts`,
+  ),
+  ...["merge", "reconcile", "score"].map((name) => `tools/${name}.ts`),
+  gatePath,
+];
+const inputs = (["calibration", "test"] as const).flatMap((split) => [
+  ...roundsOf[split].flatMap((round) => [seedPath(round), casesPath(round)]),
+  `evals/keys/generated-${split}.json`,
+  ...["extractor-a", "extractor-b"].flatMap((reader) => [
+    `evals/predictions/${reader}-${split}.json`,
+    `evals/features/${reader}-${split}.json`,
+  ]),
+]);
+
+type FrozenRecord = Record<string, string>;
+export const asItStands = (): FrozenRecord =>
+  Object.fromEntries(
+    [...code, ...inputs, "docs/golden/readability.json"].map((path) => [
+      path,
+      sha256(text(path)),
+    ]),
+  );
+
+export const moved = (): string[] => {
+  const [kept, now] = [json<FrozenRecord>(recordPath), asItStands()];
+  return [...new Set([...Object.keys(kept), ...Object.keys(now)])].filter(
+    (path) => kept[path] !== now[path],
+  );
+};
+
+export const refusal = (split: string): string | null => {
+  if (split !== "test") {
+    return null;
+  }
+  if (existsSync(resultPath("test", "json"))) {
+    return `${resultPath("test", "json")} is there already: the test cases are decided once`;
+  }
+  const found = moved();
+  return found.length > 0 ? `not the frozen one: ${found.join(", ")}` : null;
+};
+
+const written = (value: unknown): string =>
+  `${JSON.stringify(value, null, 1)}\n`;
+
+const processWithoutNodeTypes = "node:process";
+const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
+
+if (argv[1]?.endsWith("tools/reconcile.ts")) {
+  const [, , step, split] = argv;
+  if (step === "gate") {
+    const found = report("calibration");
+    writeFileSync(
+      gatePath,
+      written(gateFrom(found.atOnce["the merge"]?.["all"] as Tally)),
+    );
+  } else if (step === "freeze") {
+    writeFileSync(recordPath, written(asItStands()));
+  } else if (
+    step === "judge" &&
+    (split === "calibration" || split === "test")
+  ) {
+    const refused = refusal(split);
+    if (refused !== null) {
+      throw new Error(refused);
+    }
+    const found = report(split);
+    writeFileSync(resultPath(split, "json"), written(found));
+    writeFileSync(resultPath(split, "md"), table(found, gate()));
+  } else {
+    throw new Error(
+      "node tools/reconcile.ts gate | freeze | judge calibration | judge test",
+    );
+  }
+}
