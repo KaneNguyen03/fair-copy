@@ -10,7 +10,7 @@ A picture from outside is opened in one place, `normalised_png` in `batch/src/fa
 
 - **The picture that comes out of the door is byte for byte the one that came out before.** A door that changed it would change every later reading, and no frozen record would say so.
 - Every other place that decodes or unpacks opens our own output, or a file that is pinned by its hash. A test finds all of them in the source and holds the list, each with its reason. A new one turns it red.
-- The two fetchers unpack only what their manifest knows by its hash, and nothing past a fixed bound.
+- The fetchers take a file only if the manifest knows its hash, and unpack to a bound: a member of FATURA's archive to the size in the directory that the manifest pins, or to one mebibyte where nothing is pinned yet; a page of CORD's labels to 64 mebibytes. The manifest holds no unpacked size for those pages, only the hash of the packed bytes.
 
 ## What is refused, and with which word
 

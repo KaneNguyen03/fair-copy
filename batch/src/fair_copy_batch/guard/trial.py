@@ -31,9 +31,24 @@ def as_before(source: bytes, longest: int) -> bytes:
     return buffer.getvalue()
 
 
+def turned_photograph() -> bytes:
+    from PIL import Image
+
+    fade = Image.linear_gradient("L").resize((4032, 3024))
+    ring = Image.radial_gradient("L").resize((4032, 3024))
+    exif = Image.Exif()
+    exif[0x0112] = 6
+    buffer = io.BytesIO()
+    Image.merge("RGB", (fade, ring, fade.transpose(Image.Transpose.ROTATE_180))).save(
+        buffer, format="JPEG", quality=92, exif=exif
+    )
+    return buffer.getvalue()
+
+
 def pictures() -> Files:
     return {
         **dict(hostile.PICTURES),
+        "a photograph of 12 megapixels held upright": (turned_photograph, None),
         **{
             name: file
             for name, file in strangers.FILES.items()

@@ -126,7 +126,7 @@ jobs:
           add-problem-matchers: false
       - name: Make the private folder and the clock
         run: |
-          mkdir -p "$RUNNER_TEMP/private/data" "$RUNNER_TEMP/private/llama" "$RUNNER_TEMP/out"
+          mkdir -p "$RUNNER_TEMP/private/data" "$RUNNER_TEMP/private/llama" "$RUNNER_TEMP/private/tmp" "$RUNNER_TEMP/out"
           cat > "$RUNNER_TEMP/timed" <<'SCRIPT'
           #!/bin/bash
           step="$1"; shift
@@ -180,6 +180,8 @@ jobs:
             "$RUNNER_TEMP/timed" "fetch the papers" bash -c "fetch data $group \"\$RUNNER_TEMP/private/data\""
           fi
       - name: Lay out the pictures, named by nothing but their hash
+        env:
+          TMPDIR: ${{ runner.temp }}/private/tmp
         run: |
           "$RUNNER_TEMP/timed" "make the pictures" uv run python -m fair_copy_batch.vision pictures \
             --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
@@ -187,11 +189,18 @@ jobs:
       - name: Try the guard on hostile files, with the decoder the reader has
         run: time batch/models/.venv/bin/python -m fair_copy_batch.guard.trial
       - name: Ask the model for every picture
+        env:
+          TMPDIR: ${{ runner.temp }}/private/tmp
         run: |
           LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER")" "$RUNNER_TEMP/timed" "read the pictures" \
             batch/models/.venv/bin/python -m fair_copy_batch.vision.ask \
             --pictures "$RUNNER_TEMP/private/pictures" --gguf "$HOME/reader-b/gguf" \
             --server "$LLAMA_SERVER" --private "$RUNNER_TEMP/private"
+      - name: Say how many papers and pages were refused, and why
+        run: |
+          jq -rs '[(.[0][] | .refused // empty), (.[1] // {} | .[])] | group_by(.)
+            | map("\(length) \(.[0])") | if length == 0 then "nothing was refused" else .[] end' \
+            "$RUNNER_TEMP/private/index.json" "$RUNNER_TEMP/private/refused.json" > "$RUNNER_TEMP/refused.txt"
       - name: Turn the answers into fields and hold them against the key
         run: |
           reader() {
@@ -226,3 +235,6 @@ jobs:
           name: ${{ needs.plan.outputs.split }}-${{ matrix.part.source }}-${{ matrix.part.shard }}-of-${{ matrix.part.of }}-${{ matrix.part.copy }}
           path: ${{ runner.temp }}/out
           retention-days: 30
+      - name: The words of what was refused
+        if: always()
+        run: cat "$RUNNER_TEMP/refused.txt" || echo "the job ended before it was known"
