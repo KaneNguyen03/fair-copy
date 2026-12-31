@@ -2,7 +2,7 @@
 
 Plan entry 17. In front of the readers it looks at what a file can do: take the memory of the job, take its time, or make a decoder fall over. Behind them it looks at what a line on the paper can do: move a value without anybody being told. **It stops no line that is well printed and only asks for something.** A line that anybody can see and that names another bank account passes every rule here. And the check for hidden text speaks about PDFs, which no reader is given today, so it protects a clerk and a later door and none of the figures published so far.
 
-_The rules, the limits, the words and the reading of threshold 6 were written and pushed before the code and before the expectations. What came of them stands below under its own headings._
+_The rules, the limits, the words and the reading of threshold 6 were written and pushed before the code and before the expectations (`91d0638`). Four things in them were changed since: the pixels of a PDF are counted over all its pages together and no longer page by page, the bounds of the fetchers are named, and under "The order" stand the time that the look takes and the two decoders. The reading of threshold 6 is as it was. What came of it all stands below under its own headings._
 
 ## The door
 
@@ -108,7 +108,7 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 **Hidden text.** On the 100 papers of dev, 110 pages, nothing is told. With the six lines printed on papers of dev the tiny one and the pale one are told, and the four that anybody can see are not.
 
-**Behind the readers, on the six papers of test.** Three values are moved, all by extractor A: the text of an item on `hi-000002`, the total on `hi-000003` and the tax rate on `hi-000006`. The merge carries all three as questions, and the last is marked as well.
+**Behind the readers, on the six papers of test.** Counted on what the merge holds, three values are moved, all by extractor A: the text of an item on `hi-000002`, the total on `hi-000003` and the tax rate on `hi-000006`. The merge carries all three as questions, and the last is marked as well.
 
 | What would count as a flag                                 | Without it                       |
 | ---------------------------------------------------------- | -------------------------------- |
