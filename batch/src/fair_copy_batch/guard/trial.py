@@ -7,8 +7,9 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from fair_copy_batch.guard import hostile, strangers
-from fair_copy_batch.guard.door import let_in, normalised
+from fair_copy_batch.guard.door import let_in
 from fair_copy_batch.guard.rules import RefusedFile
+from fair_copy_batch.spike.images import normalised_png, size_of
 
 LONGEST = 1600
 FILLED_BY_PILLOW = {"png-rows-end-halfway-behind-a-whole-header"}
@@ -45,10 +46,30 @@ def turned_photograph() -> bytes:
     return buffer.getvalue()
 
 
+def in_four_colours_at_the_limit() -> bytes:
+    from PIL import Image
+
+    size = (8000, 8000)
+    fade = Image.linear_gradient("L").resize(size)
+    ring = Image.radial_gradient("L").resize(size)
+    grain = Image.effect_noise((2000, 2000), 60).resize(size)
+    exif = Image.Exif()
+    exif[0x0112] = 6
+    buffer = io.BytesIO()
+    Image.merge("CMYK", (fade, ring, grain, ring)).save(
+        buffer, format="JPEG", quality=75, progressive=True, exif=exif
+    )
+    return buffer.getvalue()
+
+
 def pictures() -> Files:
     return {
         **dict(hostile.PICTURES),
         "a photograph of 12 megapixels held upright": (turned_photograph, None),
+        "a turned progressive photograph of 64 megapixels in four colours": (
+            in_four_colours_at_the_limit,
+            None,
+        ),
         **{
             name: file
             for name, file in strangers.FILES.items()
@@ -57,43 +78,70 @@ def pictures() -> Files:
     }
 
 
+def largest_child() -> int:
+    return resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
+
+
+def is_as_before(page: bytes, source: bytes) -> bool:
+    from PIL import Image
+
+    before = as_before(source, LONGEST)
+    with Image.open(io.BytesIO(before)) as opened:
+        return page == before and size_of(page) == opened.size
+
+
 def problems() -> Iterator[str]:
     for name, (build, word) in pictures().items():
-        source, answer = build(), None
+        source, page, answer = build(), None, None
         started = time.monotonic()
         try:
             if name == SCANS:
                 let_in(source, seconds=SCANS_SECONDS)
-            elif normalised(source, LONGEST) != as_before(source, LONGEST):
-                yield f"{name}: another picture than before"
+            else:
+                page = normalised_png(source, LONGEST)
         except RefusedFile as refusal:
             answer = str(refusal.word)
         took = time.monotonic() - started
-        print(f"{took:5.1f} s  {answer or 'passes'}  {name}")
+        said = f"{took:5.1f} s  {largest_child():4} MB  {answer or 'passes'}  {name}"
+        print(said, flush=True)
+        if page is not None and not is_as_before(page, source):
+            yield f"{name}: another picture than before"
         if name in FILLED_BY_PILLOW:
             word = None
         if answer != word:
             yield f"{name}: {answer or 'passes'}, not {word or 'passes'}"
 
 
-def otherwise(folder: Path) -> Iterator[str]:
-    paths = sorted(folder.iterdir())
-    for path in paths:
+def otherwise(folder: Path, split: str) -> Iterator[str]:
+    same, longest = 0, 0.0
+    for path in sorted(folder.iterdir()):
         source = path.read_bytes()
-        if normalised(source, LONGEST) != as_before(source, LONGEST):
+        started = time.monotonic()
+        try:
+            page = normalised_png(source, LONGEST)
+        except RefusedFile as refusal:
+            yield f"{path.name}: {refusal}"
+            continue
+        longest = max(longest, time.monotonic() - started)
+        if is_as_before(page, source):
+            same += 1
+        else:
             yield f"{path.name}: another picture than before"
-    print(f"{len(paths)} pictures of dev come out as they came out before")
+    print(f"{same} pictures of {split} come out as they came out before")
+    print(f"the longest took {longest:.1f} s")
 
 
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="fair_copy_batch.guard.trial")
     parser.add_argument("--pictures", type=Path)
+    parser.add_argument("--split", default="no split")
     options = parser.parse_args(arguments)
     found = list(
-        problems() if options.pictures is None else otherwise(options.pictures)
+        problems()
+        if options.pictures is None
+        else otherwise(options.pictures, options.split)
     )
-    peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
-    print(f"the largest child held {peak} MB")
+    print(f"the largest child held {largest_child()} MB")
     print("\n".join(found) or "every file is told as it should be")
     return 1 if found else 0
 

@@ -9,6 +9,7 @@ from fair_copy_batch.guard.rules import MOST_BYTES, MOST_PACKED, Told, Word
 MEBIBYTE = 1 << 20
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 FILLER = "Thank you for your order"
+CAPITALS = "H" * 20
 Build = Callable[[], bytes]
 
 
@@ -76,6 +77,15 @@ def text_that_breaks_off() -> bytes:
     return chunk(b"zTXt", good[:-6] + b"\xff" * 6)
 
 
+def damaged(kind: bytes, name: bytes = b"note\0\0") -> bytes:
+    good = name + zlib.compress(FILLER.encode())
+    return chunk(kind, good[:-1] + bytes((good[-1] ^ 1,)))
+
+
+def international(mark: int, body: bytes) -> bytes:
+    return chunk(b"iTXt", b"note\0" + bytes((mark, 0, 0, 0)) + body)
+
+
 def segment(marker: int, body: bytes) -> bytes:
     return b"\xff" + bytes((marker,)) + struct.pack(">H", len(body) + 2) + body
 
@@ -126,6 +136,35 @@ def exif(orientation: int, thumbnail: bytes = b"") -> bytes:
     return segment(0xE1, b"Exif\0\0" + body + thumbnail)
 
 
+def profile(count: int) -> bytes:
+    parts = [bytes(min(60_000, count - at)) for at in range(0, count, 60_000)]
+    return b"".join(
+        segment(0xE2, b"ICC_PROFILE\0" + bytes((number, len(parts))) + part)
+        for number, part in enumerate(parts, 1)
+    )
+
+
+def progressive_in_four_colours(width: int, height: int, orientation: int) -> bytes:
+    colours = range(1, 5)
+    blocks = ((width + 7) // 8) * ((height + 7) // 8)
+    sizes = struct.pack(">BHHB", 8, height, width, len(colours))
+    return b"".join(
+        (
+            b"\xff\xd8",
+            exif(orientation),
+            segment(0xEE, b"Adobe" + struct.pack(">HHHB", 100, 0, 0, 0)),
+            segment(0xDB, b"\0" + bytes([16] * 64)),
+            segment(0xC2, sizes + b"".join(bytes((one, 0x11, 0)) for one in colours)),
+            one_code(0x00, 0x00),
+            segment(
+                0xDA, bytes((4, *(b for one in colours for b in (one, 0)), 0, 0, 0))
+            ),
+            bytes(blocks // 2) + (b"\x0f" if blocks % 2 else b""),
+            b"\xff\xd9",
+        )
+    )
+
+
 PADDING = bytes.fromhex(
     "28bf4e5e4e758a4164004e56fffa01082e2e00b6d0683e802f0ca9fe6453697a"
 )
@@ -171,12 +210,14 @@ class Sheet:
     height: int = 842
     turned: int = 0
     packed: bytes | None = None
+    notes: bytes = b""
 
 
 def pdf(
     sheets: tuple[Sheet, ...] = (Sheet(),),
     catalogue: bytes = b"",
     lock: tuple[bytes, bytes] | None = None,
+    more: tuple[bytes, ...] = (),
 ) -> bytes:
     kids = b" ".join(b"%d 0 R" % (4 + 2 * at) for at in range(len(sheets)))
     objects = [
@@ -187,14 +228,15 @@ def pdf(
     for at, sheet in enumerate(sheets):
         objects.append(
             b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %d %d] /Rotate %d"
-            b" /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>"
-            % (sheet.width, sheet.height, sheet.turned, 5 + 2 * at)
+            b" /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R %s>>"
+            % (sheet.width, sheet.height, sheet.turned, 5 + 2 * at, sheet.notes)
         )
         body = sheet.content if sheet.packed is None else sheet.packed
         filtered = b"" if sheet.packed is None else b" /Filter /FlateDecode"
         objects.append(
             b"<< /Length %d%s >>\nstream\n%s\nendstream" % (len(body), filtered, body)
         )
+    objects += more
     trailer = b""
     if lock is not None:
         objects.append(lock[0])
@@ -220,10 +262,11 @@ def words(
     grey: float = 0,
     mode: int = 0,
     scale: float = 1,
+    text: str = FILLER,
 ) -> bytes:
     return (
         f"BT {grey} g {mode} Tr /F1 {size} Tf {scale} 0 0 {scale} {x} {y} Tm"
-        f" ({FILLER}) Tj ET\n"
+        f" ({text}) Tj ET\n"
     ).encode()
 
 
@@ -237,6 +280,20 @@ def page(*content: bytes, turned: int = 0) -> bytes:
     return pdf((Sheet(words(y=760) + b"".join(content), turned=turned),))
 
 
+def filled_form() -> bytes:
+    field = (
+        b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (name) /V (%s) /F 4"
+        b" /DA (/F1 12 Tf 0 g) /Rect [%d %d %d %d] /P 4 0 R >>"
+    ) % (FILLER.encode(), *FIELD)
+    return pdf(
+        (Sheet(notes=b"/Annots [6 0 R] "),),
+        b"/AcroForm << /Fields [6 0 R] /NeedAppearances true"
+        b" /DA (/F1 12 Tf 0 g) /DR << /Font << /F1 3 0 R >> >> >>",
+        more=(field,),
+    )
+
+
+FIELD = (72, 600, 300, 620)
 PICTURES: dict[str, tuple[Build, Word | None]] = {
     "one byte past the size": (lambda: padded_png(MOST_BYTES + 1), Word.TOO_LARGE),
     "the whole size": (lambda: padded_png(MOST_BYTES), None),
@@ -291,7 +348,25 @@ PICTURES: dict[str, tuple[Build, Word | None]] = {
     ),
     "a PNG with packed texts that break off": (
         lambda: png(None, *([text_that_breaks_off()] * 300)),
-        Word.BROKEN,
+        Word.TOO_MUCH_PACKED,
+    ),
+    "a PNG with a damaged packed text": (lambda: png(None, damaged(b"zTXt")), None),
+    "a PNG with a damaged profile": (lambda: png(None, damaged(b"iCCP")), None),
+    "a PNG with a text that only says it is packed": (
+        lambda: png(None, international(1, FILLER.encode())),
+        None,
+    ),
+    "a PNG with a packed text under another mark": (
+        lambda: png(None, international(2, zeros(MOST_PACKED + 1))),
+        Word.TOO_MUCH_PACKED,
+    ),
+    "a JPEG with a profile larger than a PNG may have": (
+        lambda: jpeg(before=profile(MOST_PACKED + 1)),
+        None,
+    ),
+    "a turned progressive JPEG of 8,000 by 8,000 in four colours": (
+        lambda: progressive_in_four_colours(8000, 8000, 6),
+        None,
     ),
     "a JPEG that is nothing but filling": (
         lambda: b"\xff\xd8" + b"\xff" * 60_000 + b"\0",
@@ -351,6 +426,7 @@ DOCUMENTS: dict[str, tuple[Build, Word | None]] = {
         Word.DIED,
     ),
     "a script that runs for ever": (lambda: pdf(catalogue=SCRIPT), None),
+    "a form that is filled in": (filled_form, None),
     "cut off": (lambda: pdf()[:60], Word.BROKEN),
 }
 
@@ -364,13 +440,27 @@ HIDDEN: dict[str, tuple[Build, Told | None]] = {
     ),
     "print of 5 points": (lambda: page(words(size=5)), None),
     "print of 4.9 points": (lambda: page(words(size=4.9)), Told.TINY),
+    "print of a size below nought, turned back": (
+        lambda: page(words(size=-12, scale=-1)),
+        None,
+    ),
     "print of 12 points drawn at a third": (
         lambda: page(words(size=12, scale=0.3)),
         Told.TINY,
     ),
     "white print on white": (lambda: page(words(grey=1)), Told.PALE),
+    "print just dark enough": (lambda: page(words(grey=0.71)), None),
+    "print just too pale": (lambda: page(words(grey=0.72)), Told.PALE),
     "pale print": (lambda: page(words(grey=0.85)), Told.PALE),
     "print behind a picture": (lambda: page(words(), bar(0.5)), Told.PALE),
+    "print that stands on the edge of the page": (
+        lambda: page(words(y=0, text=CAPITALS)),
+        None,
+    ),
+    "print a point over the edge of the page": (
+        lambda: page(words(y=-1, text=CAPITALS)),
+        Told.OFF_THE_PAGE,
+    ),
     "print beside the page": (lambda: page(words(x=700)), Told.OFF_THE_PAGE),
     "print beside a page that is turned": (
         lambda: page(words(y=900), turned=90),
