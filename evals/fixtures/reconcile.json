@@ -1,5 +1,5 @@
 {
-  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written; q40 to q43 were added when a second decider had shown two rules that the engine read otherwise than the plan's words, before its first run on a reading. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented. q44 to q46 and `printed` were added on 31 December 2026 after the second reading, before the engine was mended. In `printed` a paper is given as its printed texts, which go through core's own reading, the merge of two readers and into the engine: both readers read `paper`, and reader B what `b` changes; null is a place where nothing is read, {\"unreadable\": true} one that the reader calls unreadable. Its `reasons` are the holds alone when the paper is on hold, else all; `words` stand in the first reason.",
+  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written; q40 to q43 were added when a second decider had shown two rules that the engine read otherwise than the plan's words, before its first run on a reading. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented. q44 to q46 and `printed` were added on 31 December 2026 after the second reading, before the engine was mended. In `printed` a paper is given as its printed texts, which go through core's own reading, the merge of two readers and into the engine: both readers read `paper`, and reader B what `b` changes; null is a place where nothing is read, {\"unreadable\": true} one that the reader calls unreadable. Its `reasons` are the holds alone when the paper is on hold, else all; `words` stand in the first reason. p26 to p38 came later the same day, before the second mend: there `record` is the account that the shop keeps of the supplier, and `not` holds words that must not stand in the first reason.",
   "shop": {
     "suppliers": [
       {
@@ -1172,6 +1172,149 @@
         },
         "decision": "auto-accepted",
         "reasons": []
+      },
+      {
+        "id": "p26-the-first-digits-of-the-number-have-moved-into-the-bank",
+        "paper": {
+          "bankAccount": "Số TK: 01000123456 tại MB 08"
+        },
+        "record": "MB 0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "The paper: mb 08 01000123456.",
+          "The record: mb 0801000123456"
+        ]
+      },
+      {
+        "id": "p27-the-record-keeps-the-number-in-pieces",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB 0801 0001 23456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "The paper: mb 0801000123456.",
+          "The record: mb 0801 0001 23456"
+        ]
+      },
+      {
+        "id": "p28-the-record-has-no-blank-after-the-bank",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: mb0801000123456"]
+      },
+      {
+        "id": "p29-the-right-account-at-a-bank-of-two-letters",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB 0801000123456",
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p30-another-bank-of-two-letters",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại VP"
+        },
+        "record": "MB 0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "The paper: vp 0801000123456.",
+          "The record: mb 0801000123456"
+        ]
+      },
+      {
+        "id": "p31-the-digits-have-moved-the-other-way",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB08 01000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: mb08 01000123456"]
+      },
+      {
+        "id": "p32-an-iban-on-record-without-blanks",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01"
+        },
+        "record": "GB11EXMP00000100000001",
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p33-an-iban-on-record-in-small-letters",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01"
+        },
+        "record": "gb11 exmp 0000 0100 0000 01",
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p34-an-iban-printed-and-a-bank-of-two-letters-on-record",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01"
+        },
+        "record": "MB 0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: mb 0801000123456"]
+      },
+      {
+        "id": "p35-another-iban-is-shown-as-the-printed-one",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 02"
+        },
+        "record": "gb11 exmp 0000 0100 0000 01",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: GB11EXMP00000100000001"]
+      },
+      {
+        "id": "p36-one-reading-is-the-record's-at-a-bank-of-two-letters",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB 0801000123456",
+        "b": {
+          "bankAccount": "Số TK: 01000123456 tại MB 08"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["one reading is the record's account"]
+      },
+      {
+        "id": "p37-no-reading-is-the-record's",
+        "paper": {
+          "bankAccount": "Số TK: 01000123456 tại MB 08"
+        },
+        "record": "MB 0801000123456",
+        "b": {
+          "bankAccount": "CK"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The record: mb 0801000123456"],
+        "not": ["one reading is the record's account"]
+      },
+      {
+        "id": "p38-an-iban-on-record-and-none-printed",
+        "paper": {
+          "bankAccount": null
+        },
+        "record": "GB11 EXMP 0000 0100 0000 01",
+        "decision": "needs review",
+        "reasons": ["look: bank account, not told"],
+        "words": ["The record: GB11EXMP00000100000001"]
       }
     ]
   }

@@ -139,14 +139,16 @@ const documentOf = ({ quantities, ...texts }: Texts): Document => {
 
 describe("a paper as it is printed", () => {
   const { usual, accounts, cases } = fixture.printed;
-  const records: Records = {
+  const recordsWith = (kept: string | undefined): Records => ({
     ...shop,
     suppliers: shop.suppliers.map((one) => ({
       ...one,
       bankAccount:
-        (accounts as Record<string, string>)[String(one.id)] ?? one.bankAccount,
+        kept ??
+        (accounts as Record<string, string>)[String(one.id)] ??
+        one.bankAccount,
     })),
-  };
+  });
 
   it.each(cases)("$id", ({ paper, decision, reasons, ...more }) => {
     const [a, b] = [{}, "b" in more ? more.b : {}].map((other) =>
@@ -163,7 +165,7 @@ describe("a paper as it is printed", () => {
     );
     const found = reconcile(
       paperFrom(merged, a, b, (path) => alike.has(path)),
-      records,
+      recordsWith("record" in more ? more.record : undefined),
     );
     expect(found.decision).toBe(decision);
     const told = found.reasons.filter(
@@ -173,6 +175,9 @@ describe("a paper as it is printed", () => {
     const first = told[0] === undefined ? "" : inWords(told[0]);
     for (const words of "words" in more ? (more.words as string[]) : []) {
       expect(first).toContain(words);
+    }
+    for (const words of "not" in more ? more.not : []) {
+      expect(first).not.toContain(words);
     }
   });
 });
