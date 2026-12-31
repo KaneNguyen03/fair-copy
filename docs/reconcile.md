@@ -248,6 +248,6 @@ What we expect of the 71 papers, 46 English and 25 Vietnamese, reckoned from the
 - **A series that starts again each year** is held as a duplicate: the series is not compared, and neither the plan nor the records have it.
 - **A tax number on record with a prefix or a hyphen** (`GB743345340`, `0312345678-001`) is not found, and the paper is on hold. Two ways of writing one Vietnamese vowel (Hoà, Hòa) are two letters apart.
 - **A copy whose supplier is guessed wrongly** ends in a look or in another hold that does not name the duplicates. The gate counts that as a miss, although the rules ran, against the wrong record.
-- **A domestic account matches only when the record writes the bank as the paper does:** its code for a code, its name for a name, and the number in one piece.
+- **A domestic account matches only when the record writes the bank as the paper does,** its code for a code and its name for a name, with the code in bare digits and the number in one piece: `200000 55779911` is found, `20-00-00 55779911` and `200000 5577 9911` are on hold.
 - A paper with a line more or fewer than its order asks for the quantities and does not say that the number of lines differs.
 - An account printed as sort code and number is not compared with the British IBAN that holds the same two. The paper is on hold.
