@@ -1,7 +1,11 @@
 import { type Document, frozen } from "@fair-copy/core";
 import { describe, expect, it } from "vitest";
 import { aim } from "../evals/src/choice.ts";
-import { type Comparison, gated } from "../evals/src/compare.ts";
+import {
+  type Comparison,
+  comparisonTable,
+  gated,
+} from "../evals/src/compare.ts";
 import { fieldNames } from "../evals/src/fields.ts";
 import { type Prediction } from "../evals/src/prediction.ts";
 import type { Results } from "../evals/src/score.ts";
@@ -161,9 +165,13 @@ describe.each(read)("the merge on %s", { timeout: 900_000 }, (split) => {
   it.each(["a", "b"])(
     "is compared with extractor %s on the three figures both have",
     (reader) => {
+      const found = againstReader(reader, split);
+      expect(comparisonTable(found)).toBe(
+        text(results(`a-and-b-merged-${split}-against-${reader}.md`)),
+      );
       expect(
-        againstReader(reader, split)
-          .lines.filter(
+        found.lines
+          .filter(
             (line) =>
               line.slice === gated.slice &&
               gated.figures.includes(line.figure) &&

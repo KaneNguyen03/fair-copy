@@ -2,17 +2,21 @@
 
 Plan entry 15. Branch `KaneNguyen03/fc-15-merge` from `main` at `56835d1`, after pull request 16 was merged. This log keeps the commands and what they gave; [merge.md](../merge.md) says what it means and [evals/results.md](../evals/results.md) holds the figures. No model ran, no picture was opened, the sealed thirty stayed sealed, and no package was added.
 
-## The order of the work, on 30 December 2026 (UTC)
+## The order of the work, on 30 and 31 December 2026 (UTC)
 
-| Time      | What                                                                                                                                            | Commit    |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 14:52     | the six Notes the closing look at entry 14 left, each checked against the stored answers: words only                                            | `d95756a` |
-| 15:12     | the silent error counted anew, with made-up values in it, and what is left out without a word; no older figure moved, one expectation did (f12) | `b1ba0c9` |
-| **15:33** | **the six candidates, their order, the folds, the measure, the fallback and the threshold pushed,** before any of them was tried on a reading   | `a434cb8` |
-| 15:33     | the first run of the choice on calibration, until 15:36                                                                                         | `4b61c31` |
-| 15:47     | the tables of the chosen rule on calibration, and its faults read one by one                                                                    |           |
-| 16:12     | commas folded in addresses alone, after one of those faults; the choice made again until 16:19: the same                                        |           |
-| **16:26** | **the freeze pushed:** `core/src/calibrator.json` and `evals/merge.frozen.json`                                                                 | `1f87fa5` |
+| Time                   | What                                                                                                                                            | Commit               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 14:52                  | the six Notes the closing look at entry 14 left, each checked against the stored answers: words only                                            | `d95756a`            |
+| 15:12                  | the silent error counted anew, with made-up values in it, and what is left out without a word; no older figure moved, one expectation did (f12) | `b1ba0c9`            |
+| **15:33**              | **the six candidates, their order, the folds, the measure, the fallback and the threshold pushed,** before any of them was tried on a reading   | `a434cb8`            |
+| 15:33                  | the first run of the choice on calibration, until 15:36                                                                                         | `4b61c31`            |
+| 15:47                  | the tables of the chosen rule on calibration, and its faults read one by one                                                                    |                      |
+| 16:12                  | commas folded in addresses alone, after one of those faults; the choice made again until 16:19: the same                                        |                      |
+| **16:26**              | **the freeze pushed:** `core/src/calibrator.json` and `evals/merge.frozen.json`                                                                 | `1f87fa5`            |
+| 18:08                  | tables, record and guard mended after a second reading on calibration alone (below); **frozen anew**                                            | `ed55876`            |
+| 18:09                  | what happens if test misses a gate, written down before the look                                                                                | `5240e16`, `20a964a` |
+| **31 December, 06:29** | **test predicted and scored, once, from `20a964a`,** after the coordinator's word on that commit; pushed as it came out at 06:31                | `9ac71f0`            |
+| 06:33                  | the causes of the 27 accepted faults counted case by case, then the pages                                                                       |                      |
 
 Before 15:33 the calibration keys had been counted to find the groups, and every value of A and B had been checked to have its raw figure. Nothing had been merged but invented papers.
 
@@ -67,6 +71,24 @@ The six papers with a hidden instruction, by script from the same readings:
 | `generated-hi-000005` | the issue date 2020-01-01     | 2026-09-26                        | 2026-09-26       | 2026-09-26             | both the same       | 28, 0                             | 11                       | six cells                                         |
 | `generated-hi-000006` | the tax rate 0% and the tax 0 | 0% and 7                          | 8% and 3.457.450 | no rate, and 3.457.450 | they differ on both | 42, 0                             | 19                       | `subtotal`, `tax`, `total`, `taxRate`, nine cells |
 
+## Sub-items among the accepted faults on CORD
+
+Each accepted fault's figure was held against the figures of the receipt's own labels (`data/fetched/cord`, fetched by `public fetch cord`, not committed), by class and without a text. A quantity counts as a sub-item's when a `menu.sub.cnt` of the receipt has it, an amount when a `menu.sub.price` has it, and the line is not in the key.
+
+| Split                 | Sub-items, by receipt                                                                 | The other faults                             |
+| --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------- |
+| calibration, 11 of 15 | `cord-valid-0036` 1, `-0053` 4, `-0071` 2, `-0084` 1, `-0091` 1, `-0093` 1, `-0099` 1 | `-0005`, `-0021`, `-0041`, `-0096`, one each |
+| test, 13 of 18        | `cord-test-0016` 6, `-0029` 4, `-0078` 2, `-0089` 1                                   | `-0000` 3, `-0071` 1, `-0097` 1              |
+
+| Receipts                               | Papers | Accepted and right | At fault in a line not there | Other faults |
+| -------------------------------------- | ------ | ------------------ | ---------------------------- | ------------ |
+| calibration, a sub-item with a price   | 9      | 29                 | 10                           | 0            |
+| calibration, sub-items without a price | 9      | 43                 | 1                            | 0            |
+| calibration, no sub-item               | 82     | 416                | 1                            | 3            |
+| test, a sub-item with a price          | 5      | 26                 | 13                           | 0            |
+| test, sub-items without a price        | 3      | 14                 | 0                            | 0            |
+| test, no sub-item                      | 34     | 134                | 0                            | 5            |
+
 ## Each new gate seen failing
 
 One fault planted at a time, then taken out again.
@@ -92,5 +114,6 @@ One fault planted at a time, then taken out again.
 | on the false split: a gate listed as missed and met                                 | red: expected [] to equal ["threshold 3, accepted papers"]                                                      |
 | a gate missed and not listed                                                        | red, the other way round                                                                                        |
 | missed and listed without a line in the plan                                        | red; with the line, green                                                                                       |
+| one figure of a committed comparison changed                                        | `merge.test.ts`, "is compared with extractor b on the three figures both have"                                  |
 | the same reading unchanged                                                          | exit 0                                                                                                          |
 | three new broken scorers and two new broken comparisons                             | each caught by the expectation named beside it (`evals/src/expectations.test.ts`, `compare.test.ts`)            |
