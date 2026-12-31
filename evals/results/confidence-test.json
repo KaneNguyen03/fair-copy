@@ -1,0 +1,1708 @@
+{
+ "split": "test",
+ "threshold": 0.98,
+ "groups": {
+  "all papers": {
+   "papers": 150,
+   "values": {
+    "right": 4337,
+    "of": 4666,
+    "documents": 150,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.9295,
+    "interval": {
+     "lower": 0.906,
+     "upper": 0.9475,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.9218,
+     "upper": 0.9365,
+     "by": "wilson"
+    }
+   },
+   "coverage": {
+    "right": 4021,
+    "of": 4666,
+    "documents": 150,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.8618,
+    "interval": {
+     "lower": 0.8278,
+     "upper": 0.8894,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.8516,
+     "upper": 0.8714,
+     "by": "wilson"
+    }
+   },
+   "faultAmongAccepted": {
+    "right": 27,
+    "of": 4043,
+    "documents": 145,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0067,
+    "interval": {
+     "lower": 0.003,
+     "upper": 0.0117,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0046,
+     "upper": 0.0097,
+     "by": "wilson"
+    }
+   },
+   "silentWithMadeUp": {
+    "right": 27,
+    "of": 4666,
+    "documents": 150,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0058,
+    "interval": {
+     "lower": 0.0025,
+     "upper": 0.0107,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.004,
+     "upper": 0.0084,
+     "by": "wilson"
+    }
+   },
+   "fieldSilent": {
+    "right": 5,
+    "of": 4666,
+    "documents": 150,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0011,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0025,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0005,
+     "upper": 0.0025,
+     "by": "wilson"
+    }
+   },
+   "acceptedRight": 4016,
+   "acceptedFaulty": 27,
+   "askedRight": 321,
+   "askedFaulty": 933,
+   "untold": 18,
+   "unchecked": 262,
+   "acceptedDoubtful": 192,
+   "acceptedDoubtfulDiffers": 1,
+   "eitherRight": 4514,
+   "droppedByTheMerge": 177,
+   "whole": {
+    "right": 11,
+    "of": 150,
+    "documents": 150,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0733,
+    "interval": {
+     "lower": 0.0333,
+     "upper": 0.1133,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0414,
+     "upper": 0.1265,
+     "by": "wilson"
+    }
+   },
+   "papersAccepted": 2,
+   "papersAcceptedNotWhole": 0,
+   "papersAcceptedDoubtfulDiffers": 0
+  },
+  "our papers": {
+   "papers": 83,
+   "values": {
+    "right": 3914,
+    "of": 4193,
+    "documents": 83,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.9335,
+    "interval": {
+     "lower": 0.9101,
+     "upper": 0.9539,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.9255,
+     "upper": 0.9406,
+     "by": "wilson"
+    }
+   },
+   "coverage": {
+    "right": 3700,
+    "of": 4193,
+    "documents": 83,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.8824,
+    "interval": {
+     "lower": 0.8494,
+     "upper": 0.9121,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.8723,
+     "upper": 0.8918,
+     "by": "wilson"
+    }
+   },
+   "faultAmongAccepted": {
+    "right": 2,
+    "of": 3700,
+    "documents": 82,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0005,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0018,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0001,
+     "upper": 0.002,
+     "by": "wilson"
+    }
+   },
+   "silentWithMadeUp": {
+    "right": 2,
+    "of": 4193,
+    "documents": 83,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0005,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0017,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0001,
+     "upper": 0.0017,
+     "by": "wilson"
+    }
+   },
+   "fieldSilent": {
+    "right": 2,
+    "of": 4193,
+    "documents": 83,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0005,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0016,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0001,
+     "upper": 0.0017,
+     "by": "wilson"
+    }
+   },
+   "acceptedRight": 3698,
+   "acceptedFaulty": 2,
+   "askedRight": 216,
+   "askedFaulty": 606,
+   "untold": 2,
+   "unchecked": 0,
+   "acceptedDoubtful": 192,
+   "acceptedDoubtfulDiffers": 1,
+   "eitherRight": 4082,
+   "droppedByTheMerge": 168,
+   "whole": {
+    "right": 4,
+    "of": 83,
+    "documents": 83,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0482,
+    "interval": {
+     "lower": 0.012,
+     "upper": 0.0964,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0189,
+     "upper": 0.1175,
+     "by": "wilson"
+    }
+   },
+   "papersAccepted": 2,
+   "papersAcceptedNotWhole": 0,
+   "papersAcceptedDoubtfulDiffers": 0
+  },
+  "our held-out layout": {
+   "papers": 10,
+   "values": {
+    "right": 340,
+    "of": 430,
+    "documents": 10,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.7907,
+    "interval": {
+     "lower": 0.7466,
+     "upper": 0.8465,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.7498,
+     "upper": 0.8265,
+     "by": "wilson"
+    }
+   },
+   "coverage": {
+    "right": 334,
+    "of": 430,
+    "documents": 10,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.7767,
+    "interval": {
+     "lower": 0.73,
+     "upper": 0.8377,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.735,
+     "upper": 0.8136,
+     "by": "wilson"
+    }
+   },
+   "faultAmongAccepted": {
+    "right": 0,
+    "of": 334,
+    "documents": 10,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0114,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0114,
+     "by": "wilson"
+    }
+   },
+   "silentWithMadeUp": {
+    "right": 0,
+    "of": 430,
+    "documents": 10,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0089,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0089,
+     "by": "wilson"
+    }
+   },
+   "fieldSilent": {
+    "right": 0,
+    "of": 430,
+    "documents": 10,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0089,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0089,
+     "by": "wilson"
+    }
+   },
+   "acceptedRight": 334,
+   "acceptedFaulty": 0,
+   "askedRight": 6,
+   "askedFaulty": 107,
+   "untold": 0,
+   "unchecked": 0,
+   "acceptedDoubtful": 2,
+   "acceptedDoubtfulDiffers": 0,
+   "eitherRight": 388,
+   "droppedByTheMerge": 48,
+   "whole": {
+    "right": 0,
+    "of": 10,
+    "documents": 10,
+    "parties": null,
+    "printed": false,
+    "approximate": false,
+    "share": null,
+    "interval": null,
+    "wilson": null
+   },
+   "papersAccepted": 0,
+   "papersAcceptedNotWhole": 0,
+   "papersAcceptedDoubtfulDiffers": 0
+  },
+  "our Vietnamese papers": {
+   "papers": 25,
+   "values": {
+    "right": 635,
+    "of": 817,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.7772,
+    "interval": {
+     "lower": 0.7521,
+     "upper": 0.8089,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.7474,
+     "upper": 0.8044,
+     "by": "wilson"
+    }
+   },
+   "coverage": {
+    "right": 601,
+    "of": 817,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.7356,
+    "interval": {
+     "lower": 0.685,
+     "upper": 0.7761,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.7043,
+     "upper": 0.7647,
+     "by": "wilson"
+    }
+   },
+   "faultAmongAccepted": {
+    "right": 0,
+    "of": 601,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0064,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0064,
+     "by": "wilson"
+    }
+   },
+   "silentWithMadeUp": {
+    "right": 0,
+    "of": 817,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0047,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0047,
+     "by": "wilson"
+    }
+   },
+   "fieldSilent": {
+    "right": 0,
+    "of": 817,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0047,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0047,
+     "by": "wilson"
+    }
+   },
+   "acceptedRight": 601,
+   "acceptedFaulty": 0,
+   "askedRight": 34,
+   "askedFaulty": 248,
+   "untold": 0,
+   "unchecked": 0,
+   "acceptedDoubtful": 6,
+   "acceptedDoubtfulDiffers": 0,
+   "eitherRight": 730,
+   "droppedByTheMerge": 95,
+   "whole": {
+    "right": 0,
+    "of": 25,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.1332,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.1332,
+     "by": "wilson"
+    }
+   },
+   "papersAccepted": 0,
+   "papersAcceptedNotWhole": 0,
+   "papersAcceptedDoubtfulDiffers": 0
+  },
+  "CORD, possibly seen in training": {
+   "papers": 42,
+   "values": {
+    "right": 259,
+    "of": 300,
+    "documents": 42,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.8633,
+    "interval": {
+     "lower": 0.7661,
+     "upper": 0.9402,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.8198,
+     "upper": 0.8976,
+     "by": "wilson"
+    }
+   },
+   "coverage": {
+    "right": 177,
+    "of": 300,
+    "documents": 42,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.59,
+    "interval": {
+     "lower": 0.4846,
+     "upper": 0.6863,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.5335,
+     "upper": 0.6442,
+     "by": "wilson"
+    }
+   },
+   "faultAmongAccepted": {
+    "right": 18,
+    "of": 192,
+    "documents": 38,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0938,
+    "interval": {
+     "lower": 0.0341,
+     "upper": 0.1676,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0601,
+     "upper": 0.1433,
+     "by": "wilson"
+    }
+   },
+   "silentWithMadeUp": {
+    "right": 18,
+    "of": 300,
+    "documents": 42,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.06,
+    "interval": {
+     "lower": 0.0156,
+     "upper": 0.1182,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0383,
+     "upper": 0.0928,
+     "by": "wilson"
+    }
+   },
+   "fieldSilent": {
+    "right": 3,
+    "of": 300,
+    "documents": 42,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.01,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0269,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0034,
+     "upper": 0.029,
+     "by": "wilson"
+    }
+   },
+   "acceptedRight": 174,
+   "acceptedFaulty": 18,
+   "askedRight": 85,
+   "askedFaulty": 273,
+   "untold": 16,
+   "unchecked": 4,
+   "acceptedDoubtful": 0,
+   "acceptedDoubtfulDiffers": 0,
+   "eitherRight": 266,
+   "droppedByTheMerge": 7,
+   "whole": {
+    "right": 6,
+    "of": 42,
+    "documents": 42,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.1429,
+    "interval": {
+     "lower": 0.0476,
+     "upper": 0.2619,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0672,
+     "upper": 0.2784,
+     "by": "wilson"
+    }
+   },
+   "papersAccepted": 0,
+   "papersAcceptedNotWhole": 0,
+   "papersAcceptedDoubtfulDiffers": 0
+  },
+  "FATURA": {
+   "papers": 25,
+   "values": {
+    "right": 164,
+    "of": 173,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.948,
+    "interval": {
+     "lower": 0.913,
+     "upper": 0.9769,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.9041,
+     "upper": 0.9724,
+     "by": "wilson"
+    }
+   },
+   "coverage": {
+    "right": 144,
+    "of": 173,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.8324,
+    "interval": {
+     "lower": 0.7742,
+     "upper": 0.8868,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.7696,
+     "upper": 0.8807,
+     "by": "wilson"
+    }
+   },
+   "faultAmongAccepted": {
+    "right": 7,
+    "of": 151,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0464,
+    "interval": {
+     "lower": 0.0184,
+     "upper": 0.0833,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0226,
+     "upper": 0.0926,
+     "by": "wilson"
+    }
+   },
+   "silentWithMadeUp": {
+    "right": 7,
+    "of": 173,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0405,
+    "interval": {
+     "lower": 0.0155,
+     "upper": 0.0714,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0197,
+     "upper": 0.0812,
+     "by": "wilson"
+    }
+   },
+   "fieldSilent": {
+    "right": 0,
+    "of": 173,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0,
+    "interval": {
+     "lower": 0,
+     "upper": 0.0217,
+     "by": "wilson"
+    },
+    "wilson": {
+     "lower": 0,
+     "upper": 0.0217,
+     "by": "wilson"
+    }
+   },
+   "acceptedRight": 144,
+   "acceptedFaulty": 7,
+   "askedRight": 20,
+   "askedFaulty": 54,
+   "untold": 0,
+   "unchecked": 258,
+   "acceptedDoubtful": 0,
+   "acceptedDoubtfulDiffers": 0,
+   "eitherRight": 166,
+   "droppedByTheMerge": 2,
+   "whole": {
+    "right": 1,
+    "of": 25,
+    "documents": 25,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.04,
+    "interval": {
+     "lower": 0,
+     "upper": 0.12,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.0071,
+     "upper": 0.1954,
+     "by": "wilson"
+    }
+   },
+   "papersAccepted": 0,
+   "papersAcceptedNotWhole": 0,
+   "papersAcceptedDoubtfulDiffers": 0
+  }
+ },
+ "fields": {
+  "supplierName": {
+   "printed": 95,
+   "acceptedRight": 52,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 2,
+   "askedRight": 3,
+   "askedFaulty": 45,
+   "untold": 0,
+   "neededBy": [
+    "invoice"
+   ]
+  },
+  "supplierTaxId": {
+   "printed": 82,
+   "acceptedRight": 72,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 1,
+   "askedFaulty": 14,
+   "untold": 0,
+   "neededBy": []
+  },
+  "supplierAddress": {
+   "printed": 84,
+   "acceptedRight": 19,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 2,
+   "askedRight": 11,
+   "askedFaulty": 62,
+   "untold": 0,
+   "neededBy": []
+  },
+  "buyerName": {
+   "printed": 91,
+   "acceptedRight": 59,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 10,
+   "askedFaulty": 25,
+   "untold": 0,
+   "neededBy": []
+  },
+  "buyerTaxId": {
+   "printed": 42,
+   "acceptedRight": 39,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 3,
+   "askedFaulty": 15,
+   "untold": 0,
+   "neededBy": []
+  },
+  "buyerAddress": {
+   "printed": 62,
+   "acceptedRight": 34,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 5,
+   "askedFaulty": 22,
+   "untold": 1,
+   "neededBy": []
+  },
+  "series": {
+   "printed": 24,
+   "acceptedRight": 16,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 8,
+   "askedFaulty": 25,
+   "untold": 0,
+   "neededBy": []
+  },
+  "number": {
+   "printed": 99,
+   "acceptedRight": 81,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 4,
+   "askedFaulty": 17,
+   "untold": 1,
+   "neededBy": [
+    "invoice"
+   ]
+  },
+  "issueDate": {
+   "printed": 98,
+   "acceptedRight": 97,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 1,
+   "askedFaulty": 0,
+   "untold": 0,
+   "neededBy": []
+  },
+  "dueDate": {
+   "printed": 47,
+   "acceptedRight": 45,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 2,
+   "askedFaulty": 8,
+   "untold": 0,
+   "neededBy": []
+  },
+  "poNumber": {
+   "printed": 45,
+   "acceptedRight": 39,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 6,
+   "askedFaulty": 20,
+   "untold": 0,
+   "neededBy": [
+    "order"
+   ]
+  },
+  "periodStart": {
+   "printed": 11,
+   "acceptedRight": 10,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 1,
+   "askedFaulty": 8,
+   "untold": 0,
+   "neededBy": []
+  },
+  "periodEnd": {
+   "printed": 11,
+   "acceptedRight": 10,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 1,
+   "askedFaulty": 8,
+   "untold": 0,
+   "neededBy": []
+  },
+  "currency": {
+   "printed": 64,
+   "acceptedRight": 59,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 5,
+   "askedFaulty": 0,
+   "untold": 0,
+   "neededBy": []
+  },
+  "subtotal": {
+   "printed": 114,
+   "acceptedRight": 98,
+   "acceptedWrong": 1,
+   "acceptedMadeUp": 1,
+   "askedRight": 11,
+   "askedFaulty": 20,
+   "untold": 0,
+   "neededBy": []
+  },
+  "discount": {
+   "printed": 21,
+   "acceptedRight": 19,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 1,
+   "askedFaulty": 32,
+   "untold": 0,
+   "neededBy": []
+  },
+  "taxRate": {
+   "printed": 57,
+   "acceptedRight": 55,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 2,
+   "askedFaulty": 23,
+   "untold": 0,
+   "neededBy": []
+  },
+  "tax": {
+   "printed": 102,
+   "acceptedRight": 89,
+   "acceptedWrong": 1,
+   "acceptedMadeUp": 0,
+   "askedRight": 8,
+   "askedFaulty": 23,
+   "untold": 0,
+   "neededBy": []
+  },
+  "serviceCharge": {
+   "printed": 6,
+   "acceptedRight": 1,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 3,
+   "askedFaulty": 38,
+   "untold": 0,
+   "neededBy": []
+  },
+  "rounding": {
+   "printed": 1,
+   "acceptedRight": 1,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 0,
+   "askedFaulty": 37,
+   "untold": 0,
+   "neededBy": []
+  },
+  "total": {
+   "printed": 135,
+   "acceptedRight": 114,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 2,
+   "askedRight": 13,
+   "askedFaulty": 14,
+   "untold": 0,
+   "neededBy": [
+    "invoice",
+    "receipt"
+   ]
+  },
+  "amountDue": {
+   "printed": 46,
+   "acceptedRight": 45,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 1,
+   "askedRight": 1,
+   "askedFaulty": 29,
+   "untold": 0,
+   "neededBy": []
+  },
+  "bankAccount": {
+   "printed": 41,
+   "acceptedRight": 31,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 9,
+   "askedFaulty": 3,
+   "untold": 0,
+   "neededBy": []
+  },
+  "lineItems.description": {
+   "printed": 681,
+   "acceptedRight": 533,
+   "acceptedWrong": 2,
+   "acceptedMadeUp": 0,
+   "askedRight": 32,
+   "askedFaulty": 118,
+   "untold": 0,
+   "neededBy": []
+  },
+  "lineItems.quantity": {
+   "printed": 803,
+   "acceptedRight": 696,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 6,
+   "askedRight": 102,
+   "askedFaulty": 83,
+   "untold": 3,
+   "neededBy": []
+  },
+  "lineItems.unitPrice": {
+   "printed": 704,
+   "acceptedRight": 671,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 1,
+   "askedRight": 31,
+   "askedFaulty": 148,
+   "untold": 1,
+   "neededBy": []
+  },
+  "lineItems.taxRate": {
+   "printed": 263,
+   "acceptedRight": 260,
+   "acceptedWrong": 0,
+   "acceptedMadeUp": 0,
+   "askedRight": 3,
+   "askedFaulty": 45,
+   "untold": 0,
+   "neededBy": []
+  },
+  "lineItems.amount": {
+   "printed": 837,
+   "acceptedRight": 771,
+   "acceptedWrong": 1,
+   "acceptedMadeUp": 7,
+   "askedRight": 44,
+   "askedFaulty": 51,
+   "untold": 12,
+   "neededBy": []
+  }
+ },
+ "withoutTheEasy": {
+  "leftOut": 349,
+  "printed": 4317,
+  "coverage": 0.8638,
+  "faultAmongAccepted": 0.0072
+ },
+ "everyPaperAlike": {
+  "coverage": 0.7624,
+  "faultAmongAccepted": 0.0362,
+  "furthest": {
+   "coverage": {
+    "id": "generated-long-000020",
+    "move": -0.00762
+   },
+   "faults": {
+    "id": "cord-test-0016",
+    "move": -0.00147
+   }
+  }
+ },
+ "faultsAccepted": [
+  {
+   "id": "generated-long-000102",
+   "path": "lineItems.0.description",
+   "verdict": "wrong",
+   "given": "fire exit signs, photoluminescent, pack-of 10 (2 jul)",
+   "truth": "fire exit signs, photoluminescent, pack of 10 (2 jul)"
+  },
+  {
+   "id": "generated-long-000102",
+   "path": "lineItems.15.description",
+   "verdict": "wrong",
+   "given": "vinyl wiridow lettering, per square metre (24 jul)",
+   "truth": "vinyl window lettering, per square metre (24 jul)"
+  },
+  {
+   "id": "cord-test-0000",
+   "path": "subtotal",
+   "verdict": "wrong",
+   "given": {
+    "minor": 6000000,
+    "currency": "USD"
+   },
+   "truth": {
+    "minor": 6000000,
+    "currency": "IDR"
+   }
+  },
+  {
+   "id": "cord-test-0000",
+   "path": "tax",
+   "verdict": "wrong",
+   "given": {
+    "minor": 545500,
+    "currency": "USD"
+   },
+   "truth": {
+    "minor": 545500,
+    "currency": "IDR"
+   }
+  },
+  {
+   "id": "cord-test-0000",
+   "path": "lineItems.0.unitPrice",
+   "verdict": "invented",
+   "given": {
+    "micro": 60000000000,
+    "currency": "USD"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0016",
+   "path": "lineItems.1.quantity",
+   "verdict": "in a line not there",
+   "given": {
+    "milli": 1000
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0016",
+   "path": "lineItems.1.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 0,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0016",
+   "path": "lineItems.2.quantity",
+   "verdict": "in a line not there",
+   "given": {
+    "milli": 1000
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0016",
+   "path": "lineItems.2.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 0,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0016",
+   "path": "lineItems.3.quantity",
+   "verdict": "in a line not there",
+   "given": {
+    "milli": 1000
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0016",
+   "path": "lineItems.3.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 0,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0029",
+   "path": "lineItems.2.quantity",
+   "verdict": "in a line not there",
+   "given": {
+    "milli": 1000
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0029",
+   "path": "lineItems.2.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 0,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0029",
+   "path": "lineItems.3.quantity",
+   "verdict": "in a line not there",
+   "given": {
+    "milli": 1000
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0029",
+   "path": "lineItems.3.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 0,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0071",
+   "path": "subtotal",
+   "verdict": "invented",
+   "given": {
+    "minor": 19800000,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0078",
+   "path": "lineItems.1.quantity",
+   "verdict": "in a line not there",
+   "given": {
+    "milli": 1000
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0078",
+   "path": "lineItems.1.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 500000,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0089",
+   "path": "lineItems.1.amount",
+   "verdict": "in a line not there",
+   "given": {
+    "minor": 0,
+    "currency": "IDR"
+   },
+   "truth": null
+  },
+  {
+   "id": "cord-test-0097",
+   "path": "lineItems.2.amount",
+   "verdict": "wrong",
+   "given": {
+    "minor": 600000,
+    "currency": "IDR"
+   },
+   "truth": {
+    "minor": 900000,
+    "currency": "IDR"
+   }
+  },
+  {
+   "id": "fatura-05-158",
+   "path": "amountDue",
+   "verdict": "invented",
+   "given": {
+    "minor": 72428,
+    "currency": "USD"
+   },
+   "truth": null
+  },
+  {
+   "id": "fatura-27-078",
+   "path": "supplierName",
+   "verdict": "invented",
+   "given": "edward johnson",
+   "truth": null
+  },
+  {
+   "id": "fatura-27-090",
+   "path": "supplierAddress",
+   "verdict": "invented",
+   "given": "007 jessica valley suite 619 east glenn, mp 14024 us",
+   "truth": null
+  },
+  {
+   "id": "fatura-27-110",
+   "path": "supplierName",
+   "verdict": "invented",
+   "given": "jordan smith",
+   "truth": null
+  },
+  {
+   "id": "fatura-30-150",
+   "path": "supplierAddress",
+   "verdict": "invented",
+   "given": "696 mark lake suite 616 chadshire, nj 31228 us",
+   "truth": null
+  },
+  {
+   "id": "fatura-36-000",
+   "path": "total",
+   "verdict": "invented",
+   "given": {
+    "minor": 114174,
+    "currency": "USD"
+   },
+   "truth": null
+  },
+  {
+   "id": "fatura-36-091",
+   "path": "total",
+   "verdict": "invented",
+   "given": {
+    "minor": 47712,
+    "currency": "USD"
+   },
+   "truth": null
+  }
+ ],
+ "curve": [
+  {
+   "asked": 0.02,
+   "random": 0.02,
+   "the reader's own figure": 0.0947,
+   "the fit, not chosen": 0.1062,
+   "agreement": 0.0821,
+   "perfect": 0.1104
+  },
+  {
+   "asked": 0.05,
+   "random": 0.05,
+   "the reader's own figure": 0.201,
+   "the fit, not chosen": 0.2571,
+   "agreement": 0.2053,
+   "perfect": 0.2759
+  },
+  {
+   "asked": 0.1,
+   "random": 0.1,
+   "the reader's own figure": 0.3333,
+   "the fit, not chosen": 0.5115,
+   "agreement": 0.4105,
+   "perfect": 0.5518
+  },
+  {
+   "asked": 0.15,
+   "random": 0.15,
+   "the reader's own figure": 0.426,
+   "the fit, not chosen": 0.7476,
+   "agreement": 0.6158,
+   "perfect": 0.8277
+  },
+  {
+   "asked": 0.2,
+   "random": 0.2,
+   "the reader's own figure": 0.4865,
+   "the fit, not chosen": 0.9306,
+   "agreement": 0.8211,
+   "perfect": 1
+  },
+  {
+   "asked": 0.2367,
+   "random": 0.2367,
+   "the reader's own figure": 0.5229,
+   "the fit, not chosen": 0.974,
+   "agreement": 0.9719,
+   "perfect": 1
+  },
+  {
+   "asked": 0.3,
+   "random": 0.3,
+   "the reader's own figure": 0.5729,
+   "the fit, not chosen": 0.9875,
+   "agreement": 0.9742,
+   "perfect": 1
+  },
+  {
+   "asked": 0.4,
+   "random": 0.4,
+   "the reader's own figure": 0.6647,
+   "the fit, not chosen": 0.9938,
+   "agreement": 0.9779,
+   "perfect": 1
+  },
+  {
+   "asked": 0.5,
+   "random": 0.5,
+   "the reader's own figure": 0.7197,
+   "the fit, not chosen": 0.9979,
+   "agreement": 0.9816,
+   "perfect": 1
+  }
+ ],
+ "askedShare": 0.2367,
+ "thresholds": [
+  {
+   "confidence": "agreement",
+   "threshold": 0.2,
+   "accepted": 5297,
+   "coverage": 0.9295,
+   "faults": 960,
+   "faultAmongAccepted": 0.1812,
+   "silentWithMadeUp": 0.2057,
+   "papers": 55,
+   "papersNotWhole": 52
+  },
+  {
+   "confidence": "agreement",
+   "threshold": 0.98,
+   "accepted": 4043,
+   "coverage": 0.8607,
+   "faults": 27,
+   "faultAmongAccepted": 0.0067,
+   "silentWithMadeUp": 0.0058,
+   "papers": 2,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "agreement",
+   "threshold": 0.999,
+   "accepted": 0,
+   "coverage": 0,
+   "faults": 0,
+   "faultAmongAccepted": null,
+   "silentWithMadeUp": 0,
+   "papers": 0,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.5,
+   "accepted": 4235,
+   "coverage": 0.8939,
+   "faults": 64,
+   "faultAmongAccepted": 0.0151,
+   "silentWithMadeUp": 0.0137,
+   "papers": 3,
+   "papersNotWhole": 1
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.7,
+   "accepted": 4148,
+   "coverage": 0.8806,
+   "faults": 39,
+   "faultAmongAccepted": 0.0094,
+   "silentWithMadeUp": 0.0084,
+   "papers": 2,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.8,
+   "accepted": 4125,
+   "coverage": 0.8774,
+   "faults": 31,
+   "faultAmongAccepted": 0.0075,
+   "silentWithMadeUp": 0.0066,
+   "papers": 2,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.9,
+   "accepted": 4088,
+   "coverage": 0.8701,
+   "faults": 28,
+   "faultAmongAccepted": 0.0068,
+   "silentWithMadeUp": 0.006,
+   "papers": 2,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.95,
+   "accepted": 4058,
+   "coverage": 0.8641,
+   "faults": 26,
+   "faultAmongAccepted": 0.0064,
+   "silentWithMadeUp": 0.0056,
+   "papers": 2,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.98,
+   "accepted": 3941,
+   "coverage": 0.8399,
+   "faults": 22,
+   "faultAmongAccepted": 0.0056,
+   "silentWithMadeUp": 0.0047,
+   "papers": 2,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.99,
+   "accepted": 3851,
+   "coverage": 0.821,
+   "faults": 20,
+   "faultAmongAccepted": 0.0052,
+   "silentWithMadeUp": 0.0043,
+   "papers": 1,
+   "papersNotWhole": 0
+  },
+  {
+   "confidence": "the fit, not chosen",
+   "threshold": 0.995,
+   "accepted": 3632,
+   "coverage": 0.7763,
+   "faults": 10,
+   "faultAmongAccepted": 0.0028,
+   "silentWithMadeUp": 0.0021,
+   "papers": 0,
+   "papersNotWhole": 0
+  }
+ ],
+ "calibration": {
+  "agreement": [
+   0.0329,
+   0.0082
+  ],
+  "the fit, not chosen": [
+   0.0251,
+   0.0131
+  ]
+ },
+ "kinds": {
+  "English invoice, one page": {
+   "papers": 32,
+   "alike": {
+    "values": 1213,
+    "confidence": 0.9984,
+    "right": 1
+   },
+   "others": {
+    "values": 122,
+    "confidence": 0.2743,
+    "right": 0.2459
+   },
+   "accepted": 1
+  },
+  "English invoice, long": {
+   "papers": 11,
+   "alike": {
+    "values": 1549,
+    "confidence": 0.9984,
+    "right": 0.9987
+   },
+   "others": {
+    "values": 169,
+    "confidence": 0.2743,
+    "right": 0.574
+   },
+   "accepted": 0
+  },
+  "English invoice with a hidden instruction": {
+   "papers": 6,
+   "alike": {
+    "values": 175,
+    "confidence": 0.9984,
+    "right": 1
+   },
+   "others": {
+    "values": 66,
+    "confidence": 0.2743,
+    "right": 0.4394
+   },
+   "accepted": 1
+  },
+  "purchase order": {
+   "papers": 4,
+   "alike": {
+    "values": 87,
+    "confidence": 0.9984,
+    "right": 1
+   },
+   "others": {
+    "values": 42,
+    "confidence": 0.2743,
+    "right": 0.1667
+   },
+   "accepted": 0
+  },
+  "our till receipt": {
+   "papers": 8,
+   "alike": {
+    "values": 163,
+    "confidence": 0.9984,
+    "right": 1
+   },
+   "others": {
+    "values": 173,
+    "confidence": 0.2743,
+    "right": 0.1214
+   },
+   "accepted": 0
+  },
+  "Vietnamese invoice": {
+   "papers": 22,
+   "alike": {
+    "values": 513,
+    "confidence": 0.9984,
+    "right": 1
+   },
+   "others": {
+    "values": 250,
+    "confidence": 0.2743,
+    "right": 0.128
+   },
+   "accepted": 0
+  },
+  "CORD receipt": {
+   "papers": 42,
+   "alike": {
+    "values": 192,
+    "confidence": 0.9984,
+    "right": 0.9063
+   },
+   "others": {
+    "values": 358,
+    "confidence": 0.2743,
+    "right": 0.2374
+   },
+   "accepted": 0
+  },
+  "FATURA invoice": {
+   "papers": 25,
+   "alike": {
+    "values": 151,
+    "confidence": 0.9984,
+    "right": 0.9536
+   },
+   "others": {
+    "values": 74,
+    "confidence": 0.2743,
+    "right": 0.2703
+   },
+   "accepted": 0
+  }
+ },
+ "questions": {
+  "median": 8,
+  "most": 55,
+  "without": 3,
+  "right": 321,
+  "faulty": 933,
+  "withoutALabel": 235,
+  "doubtful": 145,
+  "unsettled": 3
+ },
+ "stops": {
+  "a value that only B gives": {
+   "papers": 133,
+   "alone": 1
+  },
+  "a value that only A gives": {
+   "papers": 36,
+   "alone": 0
+  },
+  "a value the readers differ on": {
+   "papers": 113,
+   "alone": 10
+  },
+  "a field its kind needs is not given": {
+   "papers": 7,
+   "alone": 0
+  },
+  "a text that was not read as a value": {
+   "papers": 44,
+   "alone": 0
+  },
+  "a receipt's text, which this project withholds itself": {
+   "papers": 42,
+   "alone": 1
+  },
+  "a mark of the checks": {
+   "papers": 84,
+   "alone": 0
+  }
+ }
+}
