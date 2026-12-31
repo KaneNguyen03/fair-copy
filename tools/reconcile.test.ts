@@ -48,9 +48,7 @@ const text = (path: string): string => readFileSync(path, "utf8");
 const json = <T>(path: string): T => JSON.parse(text(path)) as T;
 const resultOf = (split: string, kind: string): string =>
   `evals/results/reconcile-${split}.${kind}`;
-const judged = (["calibration", "test"] as const).filter((split) =>
-  existsSync(resultOf(split, "json")),
-);
+const judged = ["calibration", "test"] as const;
 
 const plain = (read: ReturnType<typeof normaliseName>): string =>
   read.kind === "ok" ? read.value : "";
@@ -133,10 +131,22 @@ const all = rounds.flatMap((round) => {
   }));
 });
 
-const mine = (invoice: Invoice, records: Records) => {
-  const { decision, reasons } = reconcile(paperOn(invoice), records);
+const decisionsBy = {
+  hold: "on hold",
+  look: "needs review",
+  note: "auto-accepted",
+} as const;
+
+const mine = (
+  invoice: Invoice,
+  records: Records,
+  counts: (rule: string) => boolean = () => true,
+) => {
+  const reasons = reconcile(paperOn(invoice), records).reasons.filter(
+    ({ rule }) => counts(rule),
+  );
   return {
-    decision,
+    decision: decisionsBy[reasons[0]?.level ?? "note"],
     reasons: reasonNames(reasons),
     closed: reasons.some(
       ({ rule, record }) => rule === "purchase order" && record === "closed",
@@ -144,24 +154,57 @@ const mine = (invoice: Invoice, records: Records) => {
   };
 };
 
+const oneAccount = "GB11EXMP00000100000001";
+const decisionWithAnAccount = (
+  invoice: Invoice,
+  { suppliers, ...records }: Records,
+) =>
+  decide(
+    { ...invoice, bankAccount: { scheme: "iban", number: oneAccount } },
+    {
+      ...records,
+      suppliers: suppliers.map((one) => ({ ...one, bankAccount: oneAccount })),
+    },
+  ).decision;
+
+type Answer = { decision: string; reasons: string[] };
+const missingFrom = (one: Answer, other: Answer): string[] =>
+  one.reasons.filter((name) => !other.reasons.includes(name));
+const isAlike = (one: Answer, other: Answer): boolean =>
+  one.decision === other.decision &&
+  missingFrom(one, other).length + missingFrom(other, one).length === 0;
+
 const differ = (invoice: Invoice, records: Records): string | null => {
-  const [one, other] = [mine(invoice, records), decide(invoice, records)];
-  const [also, too] = [
-    one.reasons.filter((name) => !other.reasons.includes(name)),
-    other.reasons.filter((name) => !one.reasons.includes(name)),
-  ];
-  if (one.decision === other.decision && also.length + too.length === 0) {
-    return null;
-  }
-  if (invoice.bankAccount === null && other.reasons.includes("bank account")) {
-    return "the paper prints no account";
-  }
-  return one.closed &&
+  const second = decide(invoice, records);
+  const unprinted = invoice.bankAccount === null;
+  const counts = (rule: string): boolean =>
+    !unprinted || rule !== "bank account";
+  const one = mine(invoice, records, counts);
+  const other: Answer = {
+    decision: unprinted
+      ? decisionWithAnAccount(invoice, records)
+      : second.decision,
+    reasons: second.reasons.filter(counts),
+  };
+  const [also, too] = [missingFrom(one, other), missingFrom(other, one)];
+  const closed =
+    one.closed &&
     too.length === 0 &&
     one.decision === other.decision &&
-    also.every((name) => ["amount", "line items"].includes(name))
-    ? "amount and lines against a closed order"
-    : `${one.decision}, ${other.decision}, [${also.join()}], [${too.join()}]`;
+    also.every((name) => ["amount", "line items"].includes(name));
+  const kinds = [
+    unprinted &&
+    !second.reasons.every(counts) &&
+    !isAlike(mine(invoice, records), second)
+      ? "the paper prints no account"
+      : null,
+    isAlike(one, other)
+      ? null
+      : closed
+        ? "amount and lines against a closed order"
+        : `${one.decision}, ${other.decision}, [${also.join()}], [${too.join()}]`,
+  ].filter((kind) => kind !== null);
+  return kinds.length === 0 ? null : kinds.join("; ");
 };
 
 const counted = (found: readonly (string | null)[]): Record<string, number> => {
@@ -381,6 +424,7 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
       "alike",
       "amount and lines against a closed order",
       "the paper prints no account",
+      "the paper prints no account; amount and lines against a closed order",
     ]);
   });
 });
