@@ -21,6 +21,9 @@ Each rule says clear, look or hold, and the paper takes the worst of them.
 
 - **Only an accepted value clears a rule.** A question never does. But both its readings are looked up, and a hit in the records raises a hold that says "in doubt". A misreading that happens to be the number of an earlier invoice is far less likely than the invoice itself.
 - **An account in question holds, even when one of its readings is the record's.** A paper that prints two accounts, the record's and another, can give each reader one of them; `generated-hi-000001` is such a paper. The reason then says that one reading is the record's account, so that a clerk is done in one look.
+- **An account keeps its bank.** An IBAN names its bank itself and is compared alone, blanks and case aside. Any other account is compared as its bank and its number together: the bank's code, else the bank's name, else the mark "no bank", then a blank, then the number. The shop's record is taken as it is written, with case and double blanks aside. So the same number at another bank is another account. A record that holds the number alone is a record without a bank, and the paper is on hold, also when the paper names no bank either.
+- **A value that a reader calls unreadable is in question,** not absent, and it stays in question when the other reader gives nothing. An account that cannot be read holds, whether the record has one or not. An order number that cannot be read is a look, and the reason names it.
+- **A long dash is a dash.** Invoice numbers and order numbers are compared without their separators, and the long dashes and the minus sign that entry 15's merge takes for a hyphen (U+2010 to U+2015 and U+2212) are separators too, on the paper and on the record.
 - **A supplier found by a reading in question** is no more than a guess, and the paper stays a look at least. The other rules run against that record all the same. If the two readings find two suppliers, the rules run against both, and the worst counts.
 - **A supplier who cannot be told** leaves the other rules nothing to run against. They are named as not run, the bank account and the duplicates first of all.
 - **The supplier who is the buyer** stands on no record, and ends on hold by the first rule.
@@ -29,6 +32,8 @@ Each rule says clear, look or hold, and the paper takes the worst of them.
 ## The reasons
 
 A clerk reads them. Each names its rule, what the paper says, what the record says and the record's number, and whether it rests on a reading in doubt. A rule that could not run is a reason of its own and names the value it waits for.
+
+A reading that gives a text which is no value says so, and so does one that calls the value unreadable; "nothing" is said only where nothing was given. Where no supplier is found the reason for the account says that, and not that there is no account on record. Where several records fit one tax number or name the reason says that several fit, and not "nobody".
 
 **The dangerous reason stands first:** every hold before every look, and both before what is only a note. Within each of the three the order is entry 10's: supplier, bank account, duplicate, purchase order, no order named, amount, line items, found by total. So a paper that is on hold for its account and unsure of its supplier begins with the account. Where every value is accepted this is entry 10's order.
 

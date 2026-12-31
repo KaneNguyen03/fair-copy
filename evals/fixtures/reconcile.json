@@ -1,5 +1,5 @@
 {
-  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written; q40 to q43 were added when a second decider had shown two rules that the engine read otherwise than the plan's words, before its first run on a reading. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented.",
+  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written; q40 to q43 were added when a second decider had shown two rules that the engine read otherwise than the plan's words, before its first run on a reading. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented. q44 to q46 and `printed` were added on 31 December 2026 after the second reading, before the engine was mended. In `printed` a paper is given as its printed texts, which go through core's own reading, the merge of two readers and into the engine: both readers read `paper`, and reader B what `b` changes; null is a place where nothing is read, {\"unreadable\": true} one that the reader calls unreadable. Its `reasons` are the holds alone when the paper is on hold, else all; `words` stand in the first reason.",
   "shop": {
     "suppliers": [
       {
@@ -37,6 +37,30 @@
         "name": "Elm Farm B Ltd",
         "taxId": null,
         "bankAccount": null
+      },
+      {
+        "id": 7,
+        "name": "Fern Dairy Ltd",
+        "taxId": "777777777",
+        "bankAccount": "200000 55779911"
+      },
+      {
+        "id": 8,
+        "name": "Gorse Paper Ltd",
+        "taxId": "888888888",
+        "bankAccount": "55779911"
+      },
+      {
+        "id": 9,
+        "name": "Hazel Foods Ltd",
+        "taxId": "121212121",
+        "bankAccount": "Ngân hàng Vietcombank 0071001234567"
+      },
+      {
+        "id": 10,
+        "name": "Ivy Glass Ltd",
+        "taxId": "131313131",
+        "bankAccount": "20000055779911"
       }
     ],
     "orders": [
@@ -212,6 +236,78 @@
         "lines": [
           {
             "ordered": 3000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "supplier": 7,
+        "number": "PO-8",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "supplier": 8,
+        "number": "PO-9",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "supplier": 9,
+        "number": "PO-10",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "supplier": 10,
+        "number": "PO-11",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
             "received": 2000
           },
           {
@@ -733,6 +829,350 @@
       },
       "decision": "auto-accepted",
       "reasons": []
+    },
+    {
+      "id": "q44-the-number-of-an-earlier-invoice-with-a-long-dash",
+      "paper": {
+        "number": "INV–7"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate"]
+    },
+    {
+      "id": "q45-one-reading-has-the-long-dash",
+      "paper": {
+        "number": {
+          "a": "INV–7",
+          "b": "INV1"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate, in doubt"]
+    },
+    {
+      "id": "q46-an-order-number-with-a-long-dash",
+      "paper": {
+        "poNumber": "PO—1"
+      },
+      "decision": "auto-accepted",
+      "reasons": []
     }
-  ]
+  ],
+  "printed": {
+    "usual": {
+      "supplierTaxId": "111111111",
+      "supplierName": "Alder Works Ltd",
+      "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01",
+      "number": "INV-9",
+      "issueDate": "1 July 2026",
+      "total": "£1,000.00",
+      "poNumber": "PO-1",
+      "quantities": ["2", "1"]
+    },
+    "accounts": {
+      "1": "GB11 EXMP 0000 0100 0000 01"
+    },
+    "cases": [
+      {
+        "id": "p01-the-sort-code-and-the-number-of-the-record",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p02-another-sort-code",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Sort code 04-00-75 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["040075 55779911", "200000 55779911"]
+      },
+      {
+        "id": "p03-no-bank-on-the-paper",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["no bank 55779911", "200000 55779911"]
+      },
+      {
+        "id": "p04-a-record-without-a-bank",
+        "paper": {
+          "supplierTaxId": "888888888",
+          "supplierName": "Gorse Paper Ltd",
+          "poNumber": "PO-9",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["200000 55779911", "The record: 55779911"]
+      },
+      {
+        "id": "p05-no-bank-on-either-side",
+        "paper": {
+          "supplierTaxId": "888888888",
+          "supplierName": "Gorse Paper Ltd",
+          "poNumber": "PO-9",
+          "bankAccount": "Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["no bank 55779911"]
+      },
+      {
+        "id": "p06-the-bank's-name-and-the-number-of-the-record",
+        "paper": {
+          "supplierTaxId": "121212121",
+          "supplierName": "Hazel Foods Ltd",
+          "poNumber": "PO-10",
+          "bankAccount": "Số TK: 0071001234567 tại Ngân hàng Vietcombank"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p07-another-bank's-name",
+        "paper": {
+          "supplierTaxId": "121212121",
+          "supplierName": "Hazel Foods Ltd",
+          "poNumber": "PO-10",
+          "bankAccount": "Số TK: 0071001234567 tại Ngân hàng Techcombank"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "ngân hàng techcombank 0071001234567",
+          "ngân hàng vietcombank 0071001234567"
+        ]
+      },
+      {
+        "id": "p08-a-longer-number-alone-that-ends-like-the-paper's",
+        "paper": {
+          "supplierTaxId": "131313131",
+          "supplierName": "Ivy Glass Ltd",
+          "poNumber": "PO-11",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"]
+      },
+      {
+        "id": "p09-an-iban-is-compared-alone",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01 Example Bank"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p10-another-iban",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 02 Example Bank"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"]
+      },
+      {
+        "id": "p11-the-readers-differ-on-the-bank",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "b": {
+          "bankAccount": "Sort code 04-00-75 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": [
+          "one reading is the record's account",
+          "A reads 200000 55779911, B reads 040075 55779911"
+        ]
+      },
+      {
+        "id": "p12-an-account-unreadable-to-both",
+        "paper": {
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The paper: something unreadable."]
+      },
+      {
+        "id": "p13-an-account-unreadable-to-one-and-the-other-silent",
+        "paper": {
+          "bankAccount": null
+        },
+        "b": {
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["A reads nothing, B reads something unreadable"]
+      },
+      {
+        "id": "p14-an-account-unreadable-and-none-on-record",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Cedar Tools Ltd",
+          "poNumber": null,
+          "total": "£700.00",
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The record: no account"]
+      },
+      {
+        "id": "p15-an-account-one-reader-has-and-the-other-calls-unreadable",
+        "paper": {},
+        "b": {
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": [
+          "one reading is the record's account",
+          "B reads something unreadable"
+        ]
+      },
+      {
+        "id": "p16-an-order-number-unreadable",
+        "paper": {
+          "poNumber": {
+            "unreadable": true
+          }
+        },
+        "decision": "needs review",
+        "reasons": ["look: purchase order, not told"],
+        "words": ["Please check the order number."]
+      },
+      {
+        "id": "p17-an-order-number-unreadable-to-one-and-the-other-silent",
+        "paper": {
+          "poNumber": null
+        },
+        "b": {
+          "poNumber": {
+            "unreadable": true
+          }
+        },
+        "decision": "needs review",
+        "reasons": ["look: purchase order, not told"],
+        "words": ["A reads nothing, B reads something unreadable"]
+      },
+      {
+        "id": "p18-a-quantity-unreadable",
+        "paper": {
+          "quantities": [
+            "2",
+            {
+              "unreadable": true
+            }
+          ]
+        },
+        "decision": "needs review",
+        "reasons": ["look: line items, not told"],
+        "words": ["something unreadable"]
+      },
+      {
+        "id": "p19-a-text-that-is-no-account",
+        "paper": {
+          "bankAccount": "CK"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The paper: a text that is no value."]
+      },
+      {
+        "id": "p20-a-text-that-is-no-account-and-the-other-silent",
+        "paper": {
+          "bankAccount": null
+        },
+        "b": {
+          "bankAccount": "VND"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["A reads nothing, B reads a text that is no value"]
+      },
+      {
+        "id": "p21-an-account-in-question-and-no-supplier-found",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Fir Trading Ltd",
+          "bankAccount": "CK"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: supplier", "hold: bank account, in doubt"],
+        "words": ["The record: nobody"]
+      },
+      {
+        "id": "p22-the-same-and-the-name-in-question",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Fir Trading Ltd",
+          "bankAccount": "CK"
+        },
+        "b": {
+          "supplierName": "Fig Tradin Ltd"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The record: no supplier found"]
+      },
+      {
+        "id": "p23-a-name-that-fits-two-records",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Elm Farm C Ltd",
+          "bankAccount": null
+        },
+        "decision": "on hold",
+        "reasons": ["hold: supplier"],
+        "words": [
+          "several fit: Elm Farm A Ltd; Elm Farm B Ltd (supplier 5, supplier 6)"
+        ]
+      },
+      {
+        "id": "p24-the-number-of-an-earlier-invoice-printed-with-a-long-dash",
+        "paper": {
+          "number": "INV–7"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: duplicate"],
+        "words": ["INV–7", "INV-7"]
+      },
+      {
+        "id": "p25-an-order-number-printed-with-a-long-dash",
+        "paper": {
+          "poNumber": "PO–1"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      }
+    ]
+  }
 }

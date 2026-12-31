@@ -1,7 +1,9 @@
+import { type Document, merge, readField } from "@fair-copy/core";
 import {
   type Given,
   inWords,
   type Paper,
+  paperFrom,
   type Reason,
   reconcile,
   type Records,
@@ -9,6 +11,7 @@ import {
 } from "@fair-copy/core/reconcile";
 import { describe, expect, it } from "vitest";
 import fixture from "../fixtures/reconcile.json" with { type: "json" };
+import { cellNames, fieldNames } from "./fields.ts";
 
 const shop = fixture.shop as Records;
 
@@ -96,6 +99,81 @@ describe("the engine", () => {
   it("links the earlier invoice and the order it speaks of", () => {
     expect(decided({ number: "INV7" }).reasons[0]?.id).toBe("invoice 20");
     expect(decided({ poNumber: "PO2" }).reasons[0]?.id).toBe("order 11");
+  });
+});
+
+type Printed = string | null | { unreadable: true };
+type Texts = Record<string, Printed | Printed[]>;
+
+const readings = { locale: "en-GB", currency: "GBP", country: "GB" } as const;
+
+const fieldOf = (name: string, printed: Printed) =>
+  printed === null
+    ? { status: "absent" }
+    : typeof printed === "string"
+      ? readField(name, printed, readings, [])
+      : { status: "unreadable" };
+
+const documentOf = ({ quantities, ...texts }: Texts): Document => {
+  const blank = (names: readonly string[]) =>
+    Object.fromEntries(names.map((name) => [name, fieldOf(name, null)]));
+  return {
+    fields: {
+      ...blank(fieldNames),
+      ...Object.fromEntries(
+        Object.entries(texts).map(([name, one]) => [
+          name,
+          fieldOf(name, one as Printed),
+        ]),
+      ),
+    },
+    lineItems: {
+      status: "read",
+      rows: (quantities as Printed[]).map((one) => ({
+        ...blank(cellNames),
+        quantity: fieldOf("quantity", one),
+      })),
+    },
+  } as unknown as Document;
+};
+
+describe("a paper as it is printed", () => {
+  const { usual, accounts, cases } = fixture.printed;
+  const records: Records = {
+    ...shop,
+    suppliers: shop.suppliers.map((one) => ({
+      ...one,
+      bankAccount:
+        (accounts as Record<string, string>)[String(one.id)] ?? one.bankAccount,
+    })),
+  };
+
+  it.each(cases)("$id", ({ paper, decision, reasons, ...more }) => {
+    const [a, b] = [{}, "b" in more ? more.b : {}].map((other) =>
+      documentOf({ ...usual, ...paper, ...other } as Texts),
+    ) as [Document, Document];
+    const merged = merge(a, b);
+    if (merged === null) {
+      throw new Error("no paper");
+    }
+    const alike = new Set(
+      merged.places.flatMap(({ path, situation }) =>
+        situation === "same" ? [path] : [],
+      ),
+    );
+    const found = reconcile(
+      paperFrom(merged, a, b, (path) => alike.has(path)),
+      records,
+    );
+    expect(found.decision).toBe(decision);
+    const told = found.reasons.filter(
+      ({ level }) => decision !== "on hold" || level === "hold",
+    );
+    expect(told.map(named)).toEqual(reasons);
+    const first = told[0] === undefined ? "" : inWords(told[0]);
+    for (const words of "words" in more ? (more.words as string[]) : []) {
+      expect(first).toContain(words);
+    }
   });
 });
 
