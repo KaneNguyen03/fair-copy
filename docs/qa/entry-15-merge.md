@@ -73,12 +73,15 @@ The six papers with a hidden instruction, by script from the same readings:
 
 ## Sub-items among the accepted faults on CORD
 
-Each accepted fault's figure was held against the figures of the receipt's own labels (`data/fetched/cord`, fetched by `public fetch cord`, not committed), by class and without a text. A quantity counts as a sub-item's when a `menu.sub.cnt` of the receipt has it, an amount when a `menu.sub.price` has it, and the line is not in the key. Held line by line as well: where a faulty line has both a count and an amount, one and the same sub-item of the label has both, and each receipt has at least as many such sub-items as faulty lines.
+Sorted again after the review. The first count held each fault's figure against the figures of the receipt's own labels (`data/fetched/cord`, fetched by `public fetch cord`, not committed), and a quantity of 1 finds a count somewhere on nearly every receipt; so it called `cord-valid-0093` a sub-item. The rule now: the lines of each reader are laid in order beside the label's items and sub-items, and a line has a place only where the amount is the same; the count decides nothing by itself. A fault is a sub-item's when both readers' lines stand on a sub-item of one and the same item. No text is read.
 
-| Split                 | Sub-items, by receipt                                                                 | The other faults                             |
-| --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------- |
-| calibration, 11 of 15 | `cord-valid-0036` 1, `-0053` 4, `-0071` 2, `-0084` 1, `-0091` 1, `-0093` 1, `-0099` 1 | `-0005`, `-0021`, `-0041`, `-0096`, one each |
-| test, 13 of 18        | `cord-test-0016` 6, `-0029` 4, `-0078` 2, `-0089` 1                                   | `-0000` 3, `-0071` 1, `-0097` 1              |
+| Of the 24 called sub-items                       | Cases | Receipts                                                                                                  |
+| ------------------------------------------------ | ----- | --------------------------------------------------------------------------------------------------------- |
+| both lines on a sub-item of the same item, test  | 13    | `cord-test-0016` 6, `-0029` 4, `-0078` 2, `-0089` 1                                                       |
+| the same, calibration                            | 10    | `cord-valid-0036` 1, `-0053` 4, `-0071` 2, `-0084` 1, `-0091` 1, `-0099` 1                                |
+| neither line has a place: a fault of the pairing | 1     | `cord-valid-0093`: A's line is the receipt's second item with its amount misread, B's one of eleven alike |
+
+11 of test's 13 and 6 of calibration's 10 belong to free additions, a price of 0. The other accepted faults on CORD: on test `-0000` 3, `-0071` 1, `-0097` 1; on calibration `-0005`, `-0021`, `-0041`, `-0093`, `-0096`, one each.
 
 | Receipts                               | Papers | Accepted and right | At fault in a line not there | Other faults |
 | -------------------------------------- | ------ | ------------------ | ---------------------------- | ------------ |
@@ -89,31 +92,46 @@ Each accepted fault's figure was held against the figures of the receipt's own l
 | test, sub-items without a price        | 3      | 14                 | 0                            | 0            |
 | test, no sub-item                      | 34     | 134                | 0                            | 5            |
 
+## After the review of `bd9a4fb`
+
+Each finding was reproduced from the committed files before a word changed. No file of the frozen record, no result and no prediction changed, and test was not predicted again.
+
+| Finding                                                                             | What was done                                                                                                                                                                                                                                                               |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1, all 27 faults could be counted before the rule                                  | said on the page, in the list of what had been seen, in the results, the README and the pull request                                                                                                                                                                        |
+| S2, ten sub-items on calibration and not eleven, six of the ten pairs and not seven | the 24 sorted again by a stricter rule (above); six places corrected                                                                                                                                                                                                        |
+| S3, the note for entry 16 pooled its sources                                        | put by source. The notes for 18, 19 and 27 pooled too: the questions on a paper, our papers without their languages, and one confidence for all; put by source as well. The note for 17 stands on our papers alone; the share of marked values at fault was added by source |
+| N1 to N4                                                                            | nine of the 22 passed in a wrong place or currency; free additions; three and not two; the sub-items among the lines A and B make up                                                                                                                                        |
+| N5 to N7                                                                            | named as limits in [merge.md](../merge.md)                                                                                                                                                                                                                                  |
+| N6, one test                                                                        | a second `predict test` is refused and the committed file stays as it is                                                                                                                                                                                                    |
+| the sub-items                                                                       | plan entry 26b                                                                                                                                                                                                                                                              |
+
 ## Each new gate seen failing
 
 One fault planted at a time, then taken out again.
 
-| Planted                                                                             | What answered                                                                                                   |
-| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| a share in `core/src/calibrator.json` changed by hand                               | `tools/merge.test.ts`, "is what core holds"                                                                     |
-| the threshold in it lowered to 0.9                                                  | `merge.ts predict test` refuses: "not the frozen one: core/src/calibrator.json"; nothing is written             |
-| B taken where the readers differ                                                    | `merge.test.ts`, "is what core makes of the two committed readings"                                             |
-| the same, and test asked for                                                        | `predict test` refuses: "not the frozen one: core/src/merge.ts"; nothing is written                             |
-| one figure of the committed choice changed                                          | `merge.test.ts`, "is what the rule gives on calibration, made again"                                            |
-| a raw figure of A taken away                                                        | every step refuses: "generated-000004: extractor a gives total without a figure"                                |
-| a silent error of 2.11%                                                             | `merge.test.ts`, "keeps the plan's threshold 3"                                                                 |
-| `compare`, the merged reading against itself with every confidence left out         | exit 1: coverage and silent error, "b gives no confidence"                                                      |
-| the same with every value accepted                                                  | exit 1: the silent error                                                                                        |
-| the same with no value accepted                                                     | exit 1: the coverage                                                                                            |
-| the same with the total left out on one paper in five                               | exit 1: the total, all values, the coverage                                                                     |
-| an accepted fault in each kind of value, a tax number and a bank account among them | `merge.test.ts`, "print an accepted fault of every kind as what it is"; before the mend both printed `NaN.NaN%` |
-| nothing accepted, only agreeing values, no value, no paper                          | `merge.test.ts`, "say none where nothing is counted"; before the mend `NaN%`                                    |
-| on the false split: inputs that are not the record's                                | `predict test` and `confidence.ts test` both refuse by name                                                     |
-| on the false split: `evals/src/bends.ts` changed after the prediction               | `confidence.ts test` refuses: "not the frozen one: evals/src/bends.ts"                                          |
-| on the false split: `predict test` a second time                                    | refused: "is there already: the test split is read once"                                                        |
-| on the false split: a gate listed as missed and met                                 | red: expected [] to equal ["threshold 3, accepted papers"]                                                      |
-| a gate missed and not listed                                                        | red, the other way round                                                                                        |
-| missed and listed without a line in the plan                                        | red; with the line, green                                                                                       |
-| one figure of a committed comparison changed                                        | `merge.test.ts`, "is compared with extractor b on the three figures both have"                                  |
-| the same reading unchanged                                                          | exit 0                                                                                                          |
-| three new broken scorers and two new broken comparisons                             | each caught by the expectation named beside it (`evals/src/expectations.test.ts`, `compare.test.ts`)            |
+| Planted                                                                             | What answered                                                                                                       |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| a share in `core/src/calibrator.json` changed by hand                               | `tools/merge.test.ts`, "is what core holds"                                                                         |
+| the threshold in it lowered to 0.9                                                  | `merge.ts predict test` refuses: "not the frozen one: core/src/calibrator.json"; nothing is written                 |
+| B taken where the readers differ                                                    | `merge.test.ts`, "is what core makes of the two committed readings"                                                 |
+| the same, and test asked for                                                        | `predict test` refuses: "not the frozen one: core/src/merge.ts"; nothing is written                                 |
+| one figure of the committed choice changed                                          | `merge.test.ts`, "is what the rule gives on calibration, made again"                                                |
+| a raw figure of A taken away                                                        | every step refuses: "generated-000004: extractor a gives total without a figure"                                    |
+| a silent error of 2.11%                                                             | `merge.test.ts`, "keeps the plan's threshold 3"                                                                     |
+| `compare`, the merged reading against itself with every confidence left out         | exit 1: coverage and silent error, "b gives no confidence"                                                          |
+| the same with every value accepted                                                  | exit 1: the silent error                                                                                            |
+| the same with no value accepted                                                     | exit 1: the coverage                                                                                                |
+| the same with the total left out on one paper in five                               | exit 1: the total, all values, the coverage                                                                         |
+| an accepted fault in each kind of value, a tax number and a bank account among them | `merge.test.ts`, "print an accepted fault of every kind as what it is"; before the mend both printed `NaN.NaN%`     |
+| nothing accepted, only agreeing values, no value, no paper                          | `merge.test.ts`, "say none where nothing is counted"; before the mend `NaN%`                                        |
+| on the false split: inputs that are not the record's                                | `predict test` and `confidence.ts test` both refuse by name                                                         |
+| on the false split: `evals/src/bends.ts` changed after the prediction               | `confidence.ts test` refuses: "not the frozen one: evals/src/bends.ts"                                              |
+| on the false split: `predict test` a second time                                    | refused: "is there already: the test split is read once"                                                            |
+| on the false split: a gate listed as missed and met                                 | red: expected [] to equal ["threshold 3, accepted papers"]                                                          |
+| a gate missed and not listed                                                        | red, the other way round                                                                                            |
+| missed and listed without a line in the plan                                        | red; with the line, green                                                                                           |
+| one figure of a committed comparison changed                                        | `merge.test.ts`, "is compared with extractor b on the three figures both have"                                      |
+| in a copy: the refusal of a second prediction of test taken out                     | `merge.test.ts`, "is not predicted a second time": the command names the moved code instead, and nothing is written |
+| the same reading unchanged                                                          | exit 0                                                                                                              |
+| three new broken scorers and two new broken comparisons                             | each caught by the expectation named beside it (`evals/src/expectations.test.ts`, `compare.test.ts`)                |

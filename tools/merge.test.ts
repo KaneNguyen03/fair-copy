@@ -35,6 +35,15 @@ type Files = {
 };
 const filesWithoutNodeTypes = "node:fs";
 const { existsSync, readFileSync }: Files = await import(filesWithoutNodeTypes);
+type Commands = {
+  spawnSync: (
+    name: string,
+    given: string[],
+    options: { encoding: "utf8" },
+  ) => { status: number | null; stderr: string };
+};
+const commandsWithoutNodeTypes = "node:child_process";
+const { spawnSync }: Commands = await import(commandsWithoutNodeTypes);
 
 const text = (path: string): string => readFileSync(path, "utf8");
 const json = <T>(path: string): T => JSON.parse(text(path)) as T;
@@ -182,6 +191,23 @@ describe.each(read)("the merge on %s", { timeout: 900_000 }, (split) => {
       ).toEqual(["cells", "fields.total", "values"]);
     },
   );
+});
+
+describe("the test split", { timeout: 60_000 }, () => {
+  it("is not predicted a second time", () => {
+    const path = predictionOf("test");
+    const committed = text(path);
+    const { status, stderr } = spawnSync(
+      "node",
+      ["tools/merge.ts", "predict", "test"],
+      { encoding: "utf8" },
+    );
+    expect(stderr).toContain(
+      `${path} is there already: the test split is read once`,
+    );
+    expect(status).toBe(1);
+    expect(text(path)).toBe(committed);
+  });
 });
 
 describe("a gate that is missed", () => {

@@ -26,7 +26,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - Generated papers printed and photographed (plan entry 23).
 - The FCC slice of real invoices has left the plan: in entry 9 none of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose robots.txt refuses all automated requests, and the FCC's API names no other way to a file ([licences.md](docs/data/licences.md)).
 - Reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 16 and 17).
-- Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
+- A place for a receipt's additions in the schema or the scorer (entry 26b), Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
 - The site beyond one placeholder page. Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
 
 ## How it works
@@ -74,7 +74,7 @@ Over all test papers B has 92.6% and A 90.2%, a difference that could be chance 
 | CORD, real receipts, possibly seen in training       | 59.0% (48.5 to 68.6)               | **18 of 192, 9.4% (3.4 to 16.8)** | 3.0%        | 0 of 42                |
 | FATURA, synthetic, layouts copied from real invoices | 83.2% (77.4 to 88.7)               | **7 of 151, 4.6% (1.8 to 8.3)**   | 1.9%        | 0 of 25                |
 
-Over all papers that is 0.7% at fault (0.3 to 1.2) and 86.2% passing, and no gate of the plan is missed, because nine tenths of the values stand on our own papers. For printed values the test confirms what had been counted before, so it is no blind trial. Thirteen of CORD's 18 faults are additions printed under an item and read right, for which our schema has no place; without them CORD would still miss, with 2.8%. Two papers of 150 need no person; 147 hold a value that only one reader gives or on which the two differ. The merge has 92.9% of the values right, which is not shown to be more than B's 92.6%, and fewer papers wholly right than A alone (7.3% for 23.3%). For a paper from elsewhere it promises nothing yet.
+Over all papers that is 0.7% at fault (0.3 to 1.2) and 86.2% passing, and no gate of the plan is missed, because nine tenths of the values stand on our own papers. The test confirms what could be counted before the rule was written, all 27 faults, so it is no blind trial; new are why thirteen of them are faults, which papers pass and what goes to a person. Those thirteen, all on CORD, are additions printed under an item and read right, for which our schema has no place; without them CORD would still miss, with 2.8%. Two papers of 150 need no person; 147 hold a value that only one reader gives or on which the two differ. The merge has 92.9% of the values right, which is not shown to be more than B's 92.6%, and fewer papers wholly right than A alone (7.3% for 23.3%). For a paper from elsewhere it promises nothing yet.
 
 **The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 

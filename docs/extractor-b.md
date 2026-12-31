@@ -122,7 +122,7 @@ The table counts every text B gives, the summary above only what is a value in a
 | test                                   | 3,697 of 3,699 | 174 of 179 | 144 of 151 | 4,015 of 4,029 |
 | calibration                            | 6,420 of 6,422 | 489 of 490 | 305 of 311 | 7,214 of 7,223 |
 
-This is counted in the places of the key only: on receipts the two also agree on 13 values on test and 10 on calibration of lines the key does not have, and whether those are printed cannot be told from the files. The plan's warning stands beside it: agreement on CORD may be overconfident, since either model may have seen those receipts in training. Of the 23 exceptions 13 are values that FATURA's key calls absent.
+This is counted in the places of the key only: on receipts the two also agree on 13 values on test and 10 on calibration of lines the key does not have, and whether those are printed cannot be told from the files. (Entry 15 held test's 13 against the labels: all are printed, as sub-items of a line, [merge.md](merge.md).) The plan's warning stands beside it: agreement on CORD may be overconfident, since either model may have seen those receipts in training. Of the 23 exceptions 13 are values that FATURA's key calls absent.
 
 **What A's silence says depends on the field:**
 
