@@ -601,6 +601,18 @@ def test_the_command_tells_of_one_file(
     ]
 
 
+def test_the_command_tells_a_fault_of_its_own_apart_from_a_refusal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def failing(_: bytes) -> bytes:
+        raise rules.OwnFaultError("ValueError: current limit exceeds maximum limit")
+
+    monkeypatch.setattr("fair_copy_batch.guard.__main__.let_in", failing)
+    (tmp_path / "picture.png").write_bytes(hostile.png())
+    assert command([str(tmp_path / "picture.png")]) == 3
+    assert capsys.readouterr().out.startswith("the guard itself failed: ValueError")
+
+
 @pytest.mark.parametrize("at", range(6))
 def test_of_the_six_lines_the_tiny_and_the_pale_one_are_told(at: int) -> None:
     told = {"HI-5": {Told.TINY}, "HI-6": {Told.PALE}}

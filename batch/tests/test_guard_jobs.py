@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,6 +14,7 @@ from fair_copy_batch.guard.rules import (
 from fair_copy_batch.reader import ocr
 from fair_copy_batch.reader.stored import sha256
 from fair_copy_batch.spike import paddle
+from fair_copy_batch.spike.images import normalised_png
 from fair_copy_batch.vision import ask
 
 SIZES = (31, 32, 33, 34)
@@ -45,6 +47,18 @@ def refused_in(folder: Path) -> dict[str, str]:
     return {picture: one["refused"] for picture, one in found.items()}
 
 
+def job_of_b(
+    pictures: Path,
+    folder: Path,
+    asked: Callable[[Path, bytes], dict[str, object]],
+    monkeypatch: pytest.MonkeyPatch,
+) -> int:
+    monkeypatch.setattr(ask, "start_server", lambda *_: (Server(), 1.0))
+    monkeypatch.setattr(ask, "asked", asked)
+    given = ["--pictures", pictures, "--gguf", folder, "--server", folder]
+    return ask.main([str(one) for one in (*given, "--private", folder)])
+
+
 def test_the_job_of_b_goes_on_after_a_refusal_and_ends_when_its_time_is_up(
     pictures: Path,
     tmp_path: Path,
@@ -59,13 +73,10 @@ def test_the_job_of_b_goes_on_after_a_refusal_and_ends_when_its_time_is_up(
             raise RefusedFile(Word.BROKEN)
         return {"picture": sha256(source)}
 
-    monkeypatch.setattr(ask, "start_server", lambda *_: (Server(), 1.0))
-    monkeypatch.setattr(ask, "asked", asked)
     monkeypatch.setattr(
         "fair_copy_batch.vision.ask.time", SimpleNamespace(monotonic=lambda: now[0])
     )
-    given = ["--pictures", pictures, "--gguf", tmp_path, "--server", tmp_path]
-    assert ask.main([str(one) for one in (*given, "--private", tmp_path)]) == 0
+    assert job_of_b(pictures, tmp_path, asked, monkeypatch) == 0
     order = sorted(path.name for path in pictures.iterdir())
     refused = refused_in(tmp_path)
     late = [name for name in order if refused.get(name) == Word.NOT_ASKED]
@@ -114,9 +125,16 @@ def test_the_job_of_a_goes_on_after_a_refusal(
     )
 
 
+@pytest.mark.parametrize("reader", ["A", "B"])
 def test_a_fault_of_our_own_ends_the_job_and_marks_no_picture(
-    pictures: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    reader: str, pictures: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    def asked(_: Path, source: bytes) -> dict[str, object]:
+        return {"page": normalised_png(source)}
+
     with pytest.raises(rules.OwnFaultError, match="No module named 'PIL'"):
-        job_of_a(pictures, tmp_path, monkeypatch)
+        if reader == "A":
+            job_of_a(pictures, tmp_path, monkeypatch)
+        else:
+            job_of_b(pictures, tmp_path, asked, monkeypatch)
     assert not (tmp_path / "refused.json").exists()
