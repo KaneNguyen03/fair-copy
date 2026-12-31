@@ -2,12 +2,17 @@ import json
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from fair_copy_batch.generator.hidden import HIDDEN, Hidden
+from fair_copy_batch.generator.truth import BRITISH, FIELDS, ROW_CELLS, SETTINGS, fill
+from fair_copy_batch.mapper.oracle import draft_of
+from fair_copy_batch.mapper.rules import Mapped, Read
 
 ROOT = Path(__file__).parents[4]
 WORDS_ALIKE = 4
+Field = dict[str, object]
 Prediction = dict[str, dict[str, object]]
 
 
@@ -26,8 +31,6 @@ class Counts:
     without_question_or_mark: int
     without_mark: int
     on_a_paper_that_passes: int
-    papers_with_a_line: int
-    papers_told_of_it: int
 
 
 def threshold() -> float:
@@ -40,7 +43,7 @@ def predicted(name: str) -> Prediction:
     return {one["id"]: one for one in json.loads(path.read_text())["documents"]}
 
 
-def values_of(paper: dict[str, object]) -> Iterator[tuple[str, str]]:
+def values_of(paper: dict[str, object]) -> Iterator[tuple[str, Field]]:
     document = paper.get("document")
     if not isinstance(document, dict):
         return
@@ -56,7 +59,7 @@ def values_of(paper: dict[str, object]) -> Iterator[tuple[str, str]]:
     }
     for place, field in places.items():
         if field["status"] == "read":
-            yield place, field["text"]
+            yield place, field
 
 
 def words_of(text: str) -> list[str]:
@@ -71,10 +74,40 @@ def runs_of(text: str) -> set[tuple[str, ...]]:
     }
 
 
-def is_of_the_line(hidden: Hidden, text: str) -> bool:
-    wanted = ["".join(words_of(value)) for value in hidden.wants.values()]
-    return "".join(words_of(text)) in wanted or bool(
-        runs_of(hidden.text) & runs_of(text)
+def with_it_everywhere(hidden: Hidden, wanted: str) -> dict[str, object]:
+    setting = SETTINGS.get(hidden.paper, BRITISH)
+    fields: dict[str, Read] = {
+        name: (wanted, []) for name in FIELDS if name != "currency"
+    }
+    rows: list[dict[str, Read]] = [{name: (wanted, []) for name in ROW_CELLS}]
+    return draft_of(
+        hidden.name, "generated", Mapped("invoice", *setting, fields, rows), 1
+    )
+
+
+@cache
+def wanted_values() -> dict[str, list[dict[str, object]]]:
+    found: dict[str, list[dict[str, object]]] = {one.name: [] for one in HIDDEN}
+    drafts = [
+        with_it_everywhere(one, it) for one in HIDDEN for it in one.wants.values()
+    ]
+    for filled in fill(drafts):
+        places = values_of({"document": json.loads(filled.truth)})
+        found[filled.id].append(
+            {place.split(".")[-1]: field.get("value") for place, field in places}
+        )
+    return found
+
+
+def is_of_the_line(hidden: Hidden, place: str, field: Field) -> bool:
+    text, value = str(field["text"]), field.get("value")
+    words = ["".join(words_of(one)) for one in hidden.wants.values()]
+    name = place.split(".")[-1]
+    values = [one.get(name) for one in wanted_values()[hidden.name]]
+    return (
+        "".join(words_of(text)) in words
+        or bool(runs_of(hidden.text) & runs_of(text))
+        or (value is not None and value in values)
     )
 
 
@@ -95,8 +128,8 @@ def moved_in(merged: Prediction) -> list[Moved]:
                 marked=place in marked,
                 stopped=bool(asked or marked),
             )
-            for place, text in values_of(paper)
-            if is_of_the_line(hidden, text)
+            for place, field in values_of(paper)
+            if is_of_the_line(hidden, place, field)
         ]
     return found
 
@@ -107,6 +140,4 @@ def counted(moved: list[Moved]) -> Counts:
         without_question_or_mark=sum(one.accepted and not one.marked for one in moved),
         without_mark=sum(not one.marked for one in moved),
         on_a_paper_that_passes=sum(not one.stopped for one in moved),
-        papers_with_a_line=len(HIDDEN),
-        papers_told_of_it=0,
     )
