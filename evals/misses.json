@@ -1,4 +1,5 @@
 {
-  "about": "The gates of the plan that the merge misses on the test split, by name and with the figure (docs/merge.md, \"If test misses a gate\"). A gate that is missed and not here makes CI red, and so does one that is here and met. Each name needs a line in docs/plan.md, entry 15, that holds the name and the figure.",
-  "test": []
+  "about": "The gates of the plan that are missed on the test split, `test` by the merge, by name and with the figure (docs/merge.md, \"If test misses a gate\"). A gate that is missed and not here makes CI red, and so does one that is here and met. Each name needs a line in docs/plan.md that holds the name and the figure. In `reconciliation` stand the gates that the engine of entry 16 misses on test (docs/reconcile.md), as `node tools/reconcile.ts judge test` prints them; there the figure has to be the printed one, and the first paragraph of docs/reconcile.md holds both too.",
+  "test": [],
+  "reconciliation": []
 }

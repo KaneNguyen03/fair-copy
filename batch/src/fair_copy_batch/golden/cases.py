@@ -1,4 +1,5 @@
 import random
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
@@ -187,19 +188,90 @@ DEALS = {
         ),
     },
 }
+VIETNAMESE_ROUND = deals(
+    NUMBER,
+    SEVEN,
+    UNNAMED[:3],
+    each(1, lines="short"),
+    each(1, lines="over order"),
+)
+ROUND = {
+    "held": HELD,
+    "en": deals(
+        each(1, po="no order named"),
+        each(2, po="several by total"),
+        CLOSED[:3],
+        OTHER[:3],
+        CAPPED[:4],
+        OUTSIDE,
+        each(1, lines="short"),
+        each(1, lines="over order"),
+        each(1, po="missing"),
+        each(2, duplicate="number"),
+        each(2, duplicate="seven days"),
+    ),
+    "vn": VIETNAMESE_ROUND,
+    "vn-tax": VIETNAMESE_ROUND,
+}
+CHANGED = "tax ID, account changed"
+ENGLISH_TURNS = (CHANGED, "tax ID, other name", "name", "near miss")
+VIETNAMESE_TURNS = ("one letter", "tax ID", "near miss")
+ROUNDS = 4
+ENGLISH_SELLERS = (
+    "Ashgrove Facilities Management and Cleaning Services Ltd",
+    "Northfold Catering Services Ltd",
+    "Penwick & Dale Printing Ltd",
+)
+VIETNAMESE_SELLERS = (
+    "Công ty Cổ phần Vận tải Thạch Vĩ",
+    "Công ty TNHH Thiết bị Văn phòng Vọng Cầm",
+)
+NOBODY_HERE = "Harrowmere Office Supplies Ltd"
 
 
-def role_of(name: str) -> str:
-    if name in ACCOUNT_CHANGED.values():
-        return "tax ID, account changed"
-    return ROLES[name]
+@dataclass(frozen=True)
+class Shop:
+    split: str
+    roles: Mapping[str, str]
+    another_name: str
+    wanted: Mapping[str, tuple[Deal, ...]]
 
 
-def class_of(item: dict[str, object]) -> str:
-    role = role_of(str(item["supplier"]))
+def turns(at: int) -> dict[str, str]:
+    english = {
+        name: ENGLISH_TURNS[(place + at) % len(ENGLISH_TURNS)]
+        for place, name in enumerate(ENGLISH_SELLERS)
+    }
+    vietnamese = {
+        name: VIETNAMESE_TURNS[(2 * place + at) % len(VIETNAMESE_TURNS)]
+        for place, name in enumerate(VIETNAMESE_SELLERS)
+    }
+    return {**english, **vietnamese}
+
+
+def shop_of(split: str) -> Shop:
+    changed = ACCOUNT_CHANGED[split]
+    return Shop(split, {**ROLES, changed: CHANGED}, changed, DEALS[split])
+
+
+def shop_of_round(at: int) -> Shop:
+    roles = turns(at)
+    changed = [name for name, role in roles.items() if role == CHANGED]
+    return Shop("calibration", roles, (*changed, NOBODY_HERE)[0], ROUND)
+
+
+SHOPS = {
+    "test": shop_of("test"),
+    "dev": shop_of("dev"),
+    **{f"calibration-{at + 1}": shop_of_round(at) for at in range(ROUNDS)},
+}
+
+
+def class_of(item: dict[str, object], roles: Mapping[str, str]) -> str:
+    role = roles[str(item["supplier"])]
     if role == "near miss":
         return "off"
-    if role == "tax ID, account changed":
+    if role == CHANGED:
         return "held"
     if item["language"] == "en":
         return "en"
@@ -317,8 +389,10 @@ def dealt(
     return found
 
 
-def labels(item: dict[str, object], deal: Deal, truth: Truth) -> dict[str, str]:
-    role = role_of(str(item["supplier"]))
+def labels(
+    item: dict[str, object], deal: Deal, truth: Truth, roles: Mapping[str, str]
+) -> dict[str, str]:
+    role = roles[str(item["supplier"])]
     if role == "near miss":
         unjudged = ("po", "amount", "side", "lines", "duplicate", "bank")
         return {"supplier": "none", **dict.fromkeys(unjudged, "no supplier")}
@@ -328,7 +402,7 @@ def labels(item: dict[str, object], deal: Deal, truth: Truth) -> dict[str, str]:
     if printed_bank(truth) is None:
         bank = "not printed"
     else:
-        bank = "changed" if role == "tax ID, account changed" else "same"
+        bank = "changed" if role == CHANGED else "same"
     unordered = po in NO_ORDER
     return {
         "supplier": SUPPLIER_OUTCOME[role],
@@ -402,12 +476,15 @@ def case_plan(
     split: str = "test",
     naive: bool = False,
 ) -> list[dict[str, object]]:
-    members = reconciled(items, split)
+    shop = SHOPS[split]
+    members = reconciled(items, shop.split)
     rng = random.Random(f"{SEED}/cases/{split}")
     found: dict[str, Deal] = {}
     near = crowded(members, truths)
-    for name, wanted in DEALS[split].items():
-        group = [item for item in members if class_of(item) == name]
+    for name, wanted in shop.wanted.items():
+        group = [item for item in members if class_of(item, shop.roles) == name]
+        if not group:
+            continue
         if naive:
             group.sort(key=lambda item: str(item["id"]))
             found.update(dealt(group, truths, wanted, random.Random(0), near))
@@ -415,7 +492,10 @@ def case_plan(
             found.update(dealt(group, truths, wanted, rng, near))
     labelled = {
         str(item["id"]): labels(
-            item, found.get(str(item["id"]), Deal()), truths[str(item["id"])]
+            item,
+            found.get(str(item["id"]), Deal()),
+            truths[str(item["id"])],
+            shop.roles,
         )
         for item in members
     }
@@ -605,13 +685,14 @@ def supplier_records(
     split: str,
 ) -> tuple[dict[str, int], list[tuple[int, str, str | None, str | None]]]:
     by_id = {str(item["id"]): item for item in items}
+    shop = SHOPS[split]
     owners: dict[str, int] = {}
     records: list[tuple[int, str, str | None, str | None]] = []
     near: list[str] = []
     for case in plan:
         item = by_id[str(case["id"])]
         name = str(item["supplier"])
-        role = role_of(name)
+        role = shop.roles[name]
         if role == "near miss":
             if name not in near:
                 near.append(name)
@@ -623,10 +704,10 @@ def supplier_records(
         bank = printed_bank(truth)
         record_id = len(records) + 1
         record: tuple[int, str, str | None, str | None]
-        if role == "tax ID, account changed":
+        if role == CHANGED:
             record = (record_id, name, tax, changed_digit(bank) if bank else None)
         elif role == "tax ID, other name":
-            record = (record_id, ACCOUNT_CHANGED[split], tax, bank)
+            record = (record_id, shop.another_name, tax, bank)
         elif role == "tax ID":
             record = (record_id, name, tax, bank)
         elif role == "name":

@@ -106,6 +106,8 @@ Each finding was reproduced from the committed files before a word changed. No f
 | N6, one test                                                                        | a second `predict test` is refused and the committed file stays as it is                                                                                                                                                                                                    |
 | the sub-items                                                                       | plan entry 26b                                                                                                                                                                                                                                                              |
 
+The closing look at `dcd00fd` found two words more, put right with the first commit of entry 16: `cord-valid-0041` is a free item that B gives twice and no fault of the pairing, which leaves three of those; and the new test is itself the second prediction if the refusal is taken out and the record then made anew.
+
 ## Each new gate seen failing
 
 One fault planted at a time, then taken out again.

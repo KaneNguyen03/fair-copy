@@ -1,0 +1,4911 @@
+{
+ "split": "test",
+ "rounds": 1,
+ "papers": 71,
+ "suppliers": 7,
+ "cases": {
+  "dealt": 86,
+  "read": 71,
+  "unread": 0,
+  "leftOut": 15
+ },
+ "atOnce": {
+  "the merge": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 45,
+     "of": 71,
+     "share": 0.6338028169014085,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.5070422535211268,
+      "upper": 0.7323943661971831,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.4074074074074074,
+      "upper": 0.8153846153846154,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 21,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 1,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 10,
+       "of": 12,
+       "share": 0.8333333333333334,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.5833333333333334,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.6,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 5,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 13,
+     "of": 47,
+     "share": 0.2765957446808511,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.14893617021276595,
+      "upper": 0.40425531914893614,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.11764705882352941,
+      "upper": 0.3142857142857143,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "bank account": 13
+    },
+    "oneReadingFits": 8,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 4,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 23,
+     "of": 71,
+     "share": 0.323943661971831,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.22535211267605634,
+      "upper": 0.43661971830985913,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5930232558139535,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 32,
+     "of": 46,
+     "share": 0.6956521739130435,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.5652173913043478,
+      "upper": 0.8260869565217391,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.4666666666666667,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 8,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 1,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 11,
+     "of": 36,
+     "share": 0.3055555555555556,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0.16666666666666666,
+      "upper": 0.4444444444444444,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.2857142857142857,
+      "upper": 0.3333333333333333,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "bank account": 11
+    },
+    "oneReadingFits": 8,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 4,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 23,
+     "of": 46,
+     "share": 0.5,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.34782608695652173,
+      "upper": 0.6521739130434783,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.9,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 13,
+     "of": 25,
+     "share": 0.52,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.32,
+      "upper": 0.72,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.1,
+      "upper": 0.8,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 13,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 7,
+       "share": 0.7142857142857143,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0.2857142857142857,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.6,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 5,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 2,
+     "of": 11,
+     "share": 0.18181818181818182,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.45454545454545453,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.25,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "bank account": 2
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 0,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 0,
+     "of": 25,
+     "share": 0,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.13319225276039096,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.4898908403969213,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "true values": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "rightForWrongReasons": 0,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 12,
+       "of": 12,
+       "share": 1,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.7575059904469021,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.43850296436068037,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 47,
+     "share": 0,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.07555760526591085,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.43448246865939283,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 12,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "rightForWrongReasons": 0,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 36,
+     "share": 0,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.09641862996887933,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.6576197760453506,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 10,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    },
+    "rightForWrongReasons": 0,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 7,
+       "of": 7,
+       "share": 1,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0.6456695613241317,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.3423802239546494,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 11,
+     "share": 0,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.25883296999442634,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5614970356393196,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "A alone": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 46,
+     "of": 71,
+     "share": 0.647887323943662,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.5492957746478874,
+      "upper": 0.7464788732394366,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.28378378378378377,
+      "upper": 0.9117647058823529,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 8,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 12,
+       "share": 0.4166666666666667,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.16666666666666666,
+        "upper": 0.6666666666666666,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 7,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 25,
+     "of": 47,
+     "share": 0.5319148936170213,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.3829787234042553,
+      "upper": 0.6808510638297872,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.15384615384615385,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 23,
+     "bank account": 1,
+     "supplier and bank account": 1
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 8,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 68,
+     "of": 71,
+     "share": 0.9577464788732394,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9014084507042254,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.9278350515463918,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 29,
+     "of": 46,
+     "share": 0.6304347826086957,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.4782608695652174,
+      "upper": 0.7608695652173914,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 1,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 17,
+     "of": 36,
+     "share": 0.4722222222222222,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0.3055555555555556,
+      "upper": 0.6388888888888888,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.09523809523809523,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 15,
+     "bank account": 1,
+     "supplier and bank account": 1
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 6,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 43,
+     "of": 46,
+     "share": 0.9347826086956522,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.8695652173913043,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.9047619047619048,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 17,
+     "of": 25,
+     "share": 0.68,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.48,
+      "upper": 0.84,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.42857142857142855,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 7,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 7,
+       "share": 0,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.35433043867586833,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.6576197760453506,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 7,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 8,
+     "of": 11,
+     "share": 0.7272727272727273,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.45454545454545453,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 8
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "B alone": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 60,
+     "of": 71,
+     "share": 0.8450704225352113,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.7605633802816901,
+      "upper": 0.9154929577464789,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.7361111111111112,
+      "upper": 0.9433962264150944,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 14,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 9,
+       "of": 12,
+       "share": 0.75,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.5,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.4,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 1,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 7,
+     "of": 47,
+     "share": 0.14893617021276595,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.06382978723404255,
+      "upper": 0.2553191489361702,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.057692307692307696,
+      "upper": 0.3225806451612903,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "bank account": 2,
+     "supplier": 4,
+     "supplier and bank account": 1
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 1,
+    "trueMatches": {
+     "found": 10,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 61,
+     "of": 71,
+     "share": 0.8591549295774648,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.7746478873239436,
+      "upper": 0.9295774647887324,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8070175438596491,
+      "upper": 0.9464285714285714,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 40,
+     "of": 46,
+     "share": 0.8695652173913043,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.7608695652173914,
+      "upper": 0.9565217391304348,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 4,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 4,
+     "of": 36,
+     "share": 0.1111111111111111,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0.027777777777777776,
+      "upper": 0.2222222222222222,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.047619047619047616,
+      "upper": 0.2,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "bank account": 2,
+     "supplier": 2
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 8,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 39,
+     "of": 46,
+     "share": 0.8478260869565217,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.7391304347826086,
+      "upper": 0.9347826086956522,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 20,
+     "of": 25,
+     "share": 0.8,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.64,
+      "upper": 0.96,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.6060606060606061,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 10,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 4,
+       "of": 7,
+       "share": 0.5714285714285714,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0.14285714285714285,
+        "upper": 0.8571428571428571,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.4,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 1,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 3,
+     "of": 11,
+     "share": 0.2727272727272727,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.5454545454545454,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 2,
+     "supplier and bank account": 1
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 1,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 22,
+     "of": 25,
+     "share": 0.88,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.72,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   }
+  },
+  "hold everything": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 24,
+     "of": 71,
+     "share": 0.3380281690140845,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.23943661971830985,
+      "upper": 0.4507042253521127,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.06422018348623854,
+      "upper": 0.7755102040816326,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 24,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 10,
+       "share": 0,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2775328030260577,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 10,
+      "looked": 0,
+      "matched": 0,
+      "silent": 10
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 12,
+       "share": 0,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2424940095530979,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.5614970356393196,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 12,
+      "looked": 0,
+      "matched": 0,
+      "silent": 12
+     }
+    ],
+    "falseHolds": {
+     "right": 47,
+     "of": 47,
+     "share": 1,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.9244423947340892,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5655175313406071,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {
+     "no rule": 47
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 0,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 10,
+     "of": 46,
+     "share": 0.21739130434782608,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.10869565217391304,
+      "upper": 0.34782608695652173,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 10,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 10,
+       "share": 0,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2775328030260577,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 10,
+      "looked": 0,
+      "matched": 0,
+      "silent": 10
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 5,
+       "share": 0,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.43448246865939283,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 5,
+      "looked": 0,
+      "matched": 0,
+      "silent": 5
+     }
+    ],
+    "falseHolds": {
+     "right": 36,
+     "of": 36,
+     "share": 1,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0.9035813700311206,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.3423802239546494,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {
+     "no rule": 36
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 0,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 14,
+     "of": 25,
+     "share": 0.56,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.36,
+      "upper": 0.76,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.2222222222222222,
+      "upper": 0.8666666666666667,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 14,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 7,
+       "share": 0,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.35433043867586833,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.6576197760453506,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 7,
+      "looked": 0,
+      "matched": 0,
+      "silent": 7
+     }
+    ],
+    "falseHolds": {
+     "right": 11,
+     "of": 11,
+     "share": 1,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.7411670300055737,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {
+     "no rule": 11
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 0,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "hold nothing": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 12,
+     "of": 71,
+     "share": 0.16901408450704225,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.08450704225352113,
+      "upper": 0.2676056338028169,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.03389830508474576,
+      "upper": 0.2857142857142857,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 2,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 10,
+       "share": 0,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2775328030260577,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 10,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 12,
+       "share": 0,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2424940095530979,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.5614970356393196,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 12,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 47,
+     "share": 0,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.07555760526591085,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.43448246865939283,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 59,
+    "trueMatches": {
+     "found": 12,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 10,
+     "of": 46,
+     "share": 0.21739130434782608,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.10869565217391304,
+      "upper": 0.34782608695652173,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.3333333333333333,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 0,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 10,
+       "share": 0,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2775328030260577,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 10,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 5,
+       "share": 0,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.43448246865939283,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 5,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 36,
+     "share": 0,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.09641862996887933,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.6576197760453506,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 36,
+    "trueMatches": {
+     "found": 10,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 2,
+     "of": 25,
+     "share": 0.08,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.2,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.375,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 2,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 7,
+       "share": 0,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.35433043867586833,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.6576197760453506,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 7,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 11,
+     "share": 0,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.25883296999442634,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5614970356393196,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 23,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "hold when any question stands": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 22,
+     "of": 71,
+     "share": 0.30985915492957744,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.2112676056338028,
+      "upper": 0.4225352112676056,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.06086956521739131,
+      "upper": 0.6666666666666666,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 22,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 10,
+       "share": 0,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2775328030260577,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 8,
+      "looked": 0,
+      "matched": 2,
+      "silent": 8
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 12,
+       "share": 0,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2424940095530979,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.5614970356393196,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 12,
+      "looked": 0,
+      "matched": 0,
+      "silent": 12
+     }
+    ],
+    "falseHolds": {
+     "right": 47,
+     "of": 47,
+     "share": 1,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.9244423947340892,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5655175313406071,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {
+     "no rule": 47
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 2,
+    "trueMatches": {
+     "found": 0,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 8,
+     "of": 46,
+     "share": 0.17391304347826086,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.06521739130434782,
+      "upper": 0.2826086956521739,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.8,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 8,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 10,
+       "share": 0,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.2775328030260577,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 8,
+      "looked": 0,
+      "matched": 2,
+      "silent": 8
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 5,
+       "share": 0,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.43448246865939283,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.7934506882081973,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 5,
+      "looked": 0,
+      "matched": 0,
+      "silent": 5
+     }
+    ],
+    "falseHolds": {
+     "right": 36,
+     "of": 36,
+     "share": 1,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0.9035813700311206,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.3423802239546494,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {
+     "no rule": 36
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 2,
+    "trueMatches": {
+     "found": 0,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 14,
+     "of": 25,
+     "share": 0.56,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.36,
+      "upper": 0.76,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.2222222222222222,
+      "upper": 0.8666666666666667,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 14,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 0,
+       "of": 7,
+       "share": 0,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0,
+        "upper": 0.35433043867586833,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0,
+        "upper": 0.6576197760453506,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 7,
+      "looked": 0,
+      "matched": 0,
+      "silent": 7
+     }
+    ],
+    "falseHolds": {
+     "right": 11,
+     "of": 11,
+     "share": 1,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.7411670300055737,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {
+     "no rule": 11
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 0,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  }
+ },
+ "answers": {
+  "answers rightly": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "rightForWrongReasons": 1,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 12,
+       "of": 12,
+       "share": 1,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.7575059904469021,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.43850296436068037,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 47,
+     "share": 0,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.07555760526591085,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.43448246865939283,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 12,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 71,
+     "of": 71,
+     "share": 1,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9486720470349351,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.6456695613241317,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    },
+    "rightForWrongReasons": 1,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 36,
+     "share": 0,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.09641862996887933,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.6576197760453506,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 10,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 46,
+     "of": 46,
+     "share": 1,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.92292643579224,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.43850296436068037,
+      "upper": 1,
+      "by": "wilson"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    },
+    "rightForWrongReasons": 0,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 7,
+       "of": 7,
+       "share": 1,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0.6456695613241317,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.3423802239546494,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 0,
+     "of": 11,
+     "share": 0,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.25883296999442634,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5614970356393196,
+      "by": "wilson"
+     }
+    },
+    "falseHoldsByRule": {},
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "follows A": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 65,
+     "of": 71,
+     "share": 0.9154929577464789,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.8450704225352113,
+      "upper": 0.971830985915493,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8095238095238095,
+      "upper": 0.9906542056074766,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 2,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 10,
+       "of": 12,
+       "share": 0.8333333333333334,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.5833333333333334,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.6,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 0,
+      "silent": 1
+     }
+    ],
+    "falseHolds": {
+     "right": 5,
+     "of": 47,
+     "share": 0.10638297872340426,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.02127659574468085,
+      "upper": 0.19148936170212766,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.019230769230769232,
+      "upper": 0.3,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 5
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 12,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 70,
+     "of": 71,
+     "share": 0.9859154929577465,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9436619718309859,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.9594594594594594,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 44,
+     "of": 46,
+     "share": 0.9565217391304348,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.8913043478260869,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8666666666666667,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 1,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 2,
+     "of": 36,
+     "share": 0.05555555555555555,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.1388888888888889,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.13333333333333333,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 2
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 10,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 45,
+     "of": 46,
+     "share": 0.9782608695652174,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.9347826086956522,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.9333333333333333,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 21,
+     "of": 25,
+     "share": 0.84,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.68,
+      "upper": 0.96,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.696969696969697,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 1,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 7,
+       "share": 0.7142857142857143,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0.2857142857142857,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.6,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 0,
+      "silent": 1
+     }
+    ],
+    "falseHolds": {
+     "right": 3,
+     "of": 11,
+     "share": 0.2727272727272727,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.5454545454545454,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 3
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  },
+  "follows B": {
+   "all": {
+    "papers": 71,
+    "rightDecision": {
+     "right": 66,
+     "of": 71,
+     "share": 0.9295774647887324,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.8591549295774648,
+      "upper": 0.9859154929577465,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8333333333333334,
+      "upper": 0.9901960784313726,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 3,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 10,
+       "of": 12,
+       "share": 0.8333333333333334,
+       "papers": 12,
+       "suppliers": 3,
+       "byPaper": {
+        "lower": 0.5833333333333334,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.6,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 0,
+      "silent": 1
+     }
+    ],
+    "falseHolds": {
+     "right": 4,
+     "of": 47,
+     "share": 0.0851063829787234,
+     "papers": 47,
+     "suppliers": 5,
+     "byPaper": {
+      "lower": 0.02127659574468085,
+      "upper": 0.1702127659574468,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.014285714285714285,
+      "upper": 0.3,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 4
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 12,
+     "of": 12
+    },
+    "withoutAQuestion": {
+     "right": 69,
+     "of": 71,
+     "share": 0.971830985915493,
+     "papers": 71,
+     "suppliers": 7,
+     "byPaper": {
+      "lower": 0.9295774647887324,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.918918918918919,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "English": {
+    "papers": 46,
+    "rightDecision": {
+     "right": 45,
+     "of": 46,
+     "share": 0.9782608695652174,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.9347826086956522,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.9333333333333333,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 2,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 10,
+       "of": 10,
+       "share": 1,
+       "papers": 10,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.7224671969739421,
+        "upper": 0.9999999999999999,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 5,
+       "share": 1,
+       "papers": 5,
+       "suppliers": 1,
+       "byPaper": {
+        "lower": 0.5655175313406071,
+        "upper": 1,
+        "by": "wilson"
+       },
+       "bySupplier": {
+        "lower": 0.2065493117918027,
+        "upper": 1,
+        "by": "wilson"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     }
+    ],
+    "falseHolds": {
+     "right": 1,
+     "of": 36,
+     "share": 0.027777777777777776,
+     "papers": 36,
+     "suppliers": 2,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.08333333333333333,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.06666666666666667,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 1
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 10,
+     "of": 10
+    },
+    "withoutAQuestion": {
+     "right": 44,
+     "of": 46,
+     "share": 0.9565217391304348,
+     "papers": 46,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0.8913043478260869,
+      "upper": 1,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.8666666666666667,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    }
+   },
+   "Vietnamese": {
+    "papers": 25,
+    "rightDecision": {
+     "right": 21,
+     "of": 25,
+     "share": 0.84,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.68,
+      "upper": 0.96,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0.7,
+      "upper": 1,
+      "by": "bootstrap"
+     }
+    },
+    "rightForWrongReasons": 1,
+    "cases": [
+     {
+      "rule": "bank account",
+      "caught": {
+       "right": 0,
+       "of": 0,
+       "share": null,
+       "papers": 0,
+       "suppliers": 0,
+       "byPaper": null,
+       "bySupplier": null
+      },
+      "inDoubt": 0,
+      "heldByAnother": 0,
+      "looked": 0,
+      "matched": 0,
+      "silent": 0
+     },
+     {
+      "rule": "duplicate",
+      "caught": {
+       "right": 5,
+       "of": 7,
+       "share": 0.7142857142857143,
+       "papers": 7,
+       "suppliers": 2,
+       "byPaper": {
+        "lower": 0.42857142857142855,
+        "upper": 1,
+        "by": "bootstrap"
+       },
+       "bySupplier": {
+        "lower": 0.6,
+        "upper": 1,
+        "by": "bootstrap"
+       }
+      },
+      "inDoubt": 0,
+      "heldByAnother": 1,
+      "looked": 1,
+      "matched": 0,
+      "silent": 1
+     }
+    ],
+    "falseHolds": {
+     "right": 3,
+     "of": 11,
+     "share": 0.2727272727272727,
+     "papers": 11,
+     "suppliers": 3,
+     "byPaper": {
+      "lower": 0,
+      "upper": 0.5454545454545454,
+      "by": "bootstrap"
+     },
+     "bySupplier": {
+      "lower": 0,
+      "upper": 0.5,
+      "by": "bootstrap"
+     }
+    },
+    "falseHoldsByRule": {
+     "supplier": 3
+    },
+    "oneReadingFits": 0,
+    "wrongMatches": 0,
+    "trueMatches": {
+     "found": 2,
+     "of": 2
+    },
+    "withoutAQuestion": {
+     "right": 25,
+     "of": 25,
+     "share": 1,
+     "papers": 25,
+     "suppliers": 4,
+     "byPaper": {
+      "lower": 0.866807747239609,
+      "upper": 1,
+      "by": "wilson"
+     },
+     "bySupplier": {
+      "lower": 0.5101091596030786,
+      "upper": 0.9999999999999999,
+      "by": "wilson"
+     }
+    }
+   }
+  }
+ },
+ "questions": {
+  "all": {
+   "asked": {
+    "supplierTaxId": 7,
+    "number": 10,
+    "issueDate": 3,
+    "poNumber": 17,
+    "quantities": 17,
+    "bankAccount": 16,
+    "supplierName": 37,
+    "total": 4
+   },
+   "neitherRight": {
+    "supplierTaxId": 5,
+    "number": 2,
+    "issueDate": 1,
+    "poNumber": 0,
+    "quantities": 0,
+    "bankAccount": 2,
+    "supplierName": 7,
+    "total": 2
+   },
+   "middle": 1,
+   "most": 17,
+   "onThePaper": 7
+  },
+  "English": {
+   "asked": {
+    "supplierTaxId": 4,
+    "number": 4,
+    "issueDate": 2,
+    "poNumber": 3,
+    "quantities": 17,
+    "bankAccount": 12,
+    "supplierName": 15,
+    "total": 1
+   },
+   "neitherRight": {
+    "supplierTaxId": 2,
+    "number": 1,
+    "issueDate": 0,
+    "poNumber": 0,
+    "quantities": 0,
+    "bankAccount": 2,
+    "supplierName": 2,
+    "total": 1
+   },
+   "middle": 0,
+   "most": 17,
+   "onThePaper": 4
+  },
+  "Vietnamese": {
+   "asked": {
+    "supplierName": 22,
+    "poNumber": 14,
+    "total": 3,
+    "number": 6,
+    "bankAccount": 4,
+    "supplierTaxId": 3,
+    "issueDate": 1
+   },
+   "neitherRight": {
+    "supplierName": 5,
+    "poNumber": 0,
+    "total": 1,
+    "number": 1,
+    "bankAccount": 0,
+    "supplierTaxId": 3,
+    "issueDate": 1
+   },
+   "middle": 2,
+   "most": 5,
+   "onThePaper": 14
+  }
+ },
+ "doubtful": {
+  "one is": {
+   "papers": 13,
+   "rightDecision": {
+    "right": 6,
+    "of": 13,
+    "share": 0.46153846153846156,
+    "papers": 13,
+    "suppliers": 6,
+    "byPaper": {
+     "lower": 0.23076923076923078,
+     "upper": 0.7692307692307693,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.2857142857142857,
+     "upper": 0.6,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 5,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 0,
+      "of": 0,
+      "share": null,
+      "papers": 0,
+      "suppliers": 0,
+      "byPaper": null,
+      "bySupplier": null
+     },
+     "inDoubt": 0,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 2,
+      "of": 2,
+      "share": 1,
+      "papers": 2,
+      "suppliers": 2,
+      "byPaper": {
+       "lower": 0.3423802239546494,
+       "upper": 1,
+       "by": "wilson"
+      },
+      "bySupplier": {
+       "lower": 0.3423802239546494,
+       "upper": 1,
+       "by": "wilson"
+      }
+     },
+     "inDoubt": 2,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 5,
+    "of": 10,
+    "share": 0.5,
+    "papers": 10,
+    "suppliers": 4,
+    "byPaper": {
+     "lower": 0.2,
+     "upper": 0.8,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.2857142857142857,
+     "upper": 0.7142857142857143,
+     "by": "bootstrap"
+    }
+   },
+   "falseHoldsByRule": {
+    "bank account": 5
+   },
+   "oneReadingFits": 2,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 0,
+    "of": 2
+   },
+   "withoutAQuestion": {
+    "right": 1,
+    "of": 13,
+    "share": 0.07692307692307693,
+    "papers": 13,
+    "suppliers": 6,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.23076923076923078,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.1875,
+     "by": "bootstrap"
+    }
+   }
+  },
+  "none is": {
+   "papers": 58,
+   "rightDecision": {
+    "right": 39,
+    "of": 58,
+    "share": 0.6724137931034483,
+    "papers": 58,
+    "suppliers": 7,
+    "byPaper": {
+     "lower": 0.5517241379310345,
+     "upper": 0.7931034482758621,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.41304347826086957,
+     "upper": 0.864406779661017,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 16,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 10,
+      "of": 10,
+      "share": 1,
+      "papers": 10,
+      "suppliers": 1,
+      "byPaper": {
+       "lower": 0.7224671969739421,
+       "upper": 0.9999999999999999,
+       "by": "wilson"
+      },
+      "bySupplier": {
+       "lower": 0.2065493117918027,
+       "upper": 1,
+       "by": "wilson"
+      }
+     },
+     "inDoubt": 1,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 8,
+      "of": 10,
+      "share": 0.8,
+      "papers": 10,
+      "suppliers": 3,
+      "byPaper": {
+       "lower": 0.5,
+       "upper": 1,
+       "by": "bootstrap"
+      },
+      "bySupplier": {
+       "lower": 0.5,
+       "upper": 1,
+       "by": "bootstrap"
+      }
+     },
+     "inDoubt": 3,
+     "heldByAnother": 1,
+     "looked": 1,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 8,
+    "of": 37,
+    "share": 0.21621621621621623,
+    "papers": 37,
+    "suppliers": 5,
+    "byPaper": {
+     "lower": 0.08108108108108109,
+     "upper": 0.35135135135135137,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.07692307692307693,
+     "upper": 0.2553191489361702,
+     "by": "bootstrap"
+    }
+   },
+   "falseHoldsByRule": {
+    "bank account": 8
+   },
+   "oneReadingFits": 6,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 4,
+    "of": 10
+   },
+   "withoutAQuestion": {
+    "right": 22,
+    "of": 58,
+    "share": 0.3793103448275862,
+    "papers": 58,
+    "suppliers": 7,
+    "byPaper": {
+     "lower": 0.25862068965517243,
+     "upper": 0.5,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.6567164179104478,
+     "by": "bootstrap"
+    }
+   }
+  }
+ },
+ "byLayout": {
+  "English letterheads": {
+   "papers": 46,
+   "rightDecision": {
+    "right": 32,
+    "of": 46,
+    "share": 0.6956521739130435,
+    "papers": 46,
+    "suppliers": 3,
+    "byPaper": {
+     "lower": 0.5652173913043478,
+     "upper": 0.8260869565217391,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.4666666666666667,
+     "upper": 1,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 8,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 10,
+      "of": 10,
+      "share": 1,
+      "papers": 10,
+      "suppliers": 1,
+      "byPaper": {
+       "lower": 0.7224671969739421,
+       "upper": 0.9999999999999999,
+       "by": "wilson"
+      },
+      "bySupplier": {
+       "lower": 0.2065493117918027,
+       "upper": 1,
+       "by": "wilson"
+      }
+     },
+     "inDoubt": 1,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 5,
+      "of": 5,
+      "share": 1,
+      "papers": 5,
+      "suppliers": 1,
+      "byPaper": {
+       "lower": 0.5655175313406071,
+       "upper": 1,
+       "by": "wilson"
+      },
+      "bySupplier": {
+       "lower": 0.2065493117918027,
+       "upper": 1,
+       "by": "wilson"
+      }
+     },
+     "inDoubt": 0,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 11,
+    "of": 36,
+    "share": 0.3055555555555556,
+    "papers": 36,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0.16666666666666666,
+     "upper": 0.4444444444444444,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.2857142857142857,
+     "upper": 0.3333333333333333,
+     "by": "bootstrap"
+    }
+   },
+   "falseHoldsByRule": {
+    "bank account": 11
+   },
+   "oneReadingFits": 8,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 4,
+    "of": 10
+   },
+   "withoutAQuestion": {
+    "right": 23,
+    "of": 46,
+    "share": 0.5,
+    "papers": 46,
+    "suppliers": 3,
+    "byPaper": {
+     "lower": 0.34782608695652173,
+     "upper": 0.6521739130434783,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.9,
+     "by": "bootstrap"
+    }
+   }
+  },
+  "Vietnamese, layout one": {
+   "papers": 15,
+   "rightDecision": {
+    "right": 12,
+    "of": 15,
+    "share": 0.8,
+    "papers": 15,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0.6,
+     "upper": 1,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.7777777777777778,
+     "upper": 0.8333333333333334,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 12,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 0,
+      "of": 0,
+      "share": null,
+      "papers": 0,
+      "suppliers": 0,
+      "byPaper": null,
+      "bySupplier": null
+     },
+     "inDoubt": 0,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 5,
+      "of": 7,
+      "share": 0.7142857142857143,
+      "papers": 7,
+      "suppliers": 2,
+      "byPaper": {
+       "lower": 0.2857142857142857,
+       "upper": 1,
+       "by": "bootstrap"
+      },
+      "bySupplier": {
+       "lower": 0.6,
+       "upper": 1,
+       "by": "bootstrap"
+      }
+     },
+     "inDoubt": 5,
+     "heldByAnother": 1,
+     "looked": 1,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 2,
+    "of": 8,
+    "share": 0.25,
+    "papers": 8,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.625,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.25,
+     "upper": 0.25,
+     "by": "bootstrap"
+    }
+   },
+   "falseHoldsByRule": {
+    "bank account": 2
+   },
+   "oneReadingFits": 0,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 0,
+    "of": 0
+   },
+   "withoutAQuestion": {
+    "right": 0,
+    "of": 15,
+    "share": 0,
+    "papers": 15,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.20388330359648707,
+     "by": "wilson"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.6576197760453506,
+     "by": "wilson"
+    }
+   }
+  },
+  "Vietnamese, layout two": {
+   "papers": 10,
+   "rightDecision": {
+    "right": 1,
+    "of": 10,
+    "share": 0.1,
+    "papers": 10,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.3,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.3333333333333333,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 1,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 0,
+      "of": 0,
+      "share": null,
+      "papers": 0,
+      "suppliers": 0,
+      "byPaper": null,
+      "bySupplier": null
+     },
+     "inDoubt": 0,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 0,
+      "of": 0,
+      "share": null,
+      "papers": 0,
+      "suppliers": 0,
+      "byPaper": null,
+      "bySupplier": null
+     },
+     "inDoubt": 0,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 0,
+    "of": 3,
+    "share": 0,
+    "papers": 3,
+    "suppliers": 1,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.5614970356393196,
+     "by": "wilson"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.7934506882081973,
+     "by": "wilson"
+    }
+   },
+   "falseHoldsByRule": {},
+   "oneReadingFits": 0,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 0,
+    "of": 2
+   },
+   "withoutAQuestion": {
+    "right": 0,
+    "of": 10,
+    "share": 0,
+    "papers": 10,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.2775328030260577,
+     "by": "wilson"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.6576197760453506,
+     "by": "wilson"
+    }
+   }
+  }
+ },
+ "outcomesByLayout": [
+  {
+   "rule": "purchase order",
+   "outcome": "closed",
+   "layout": "English letterheads",
+   "right": 5,
+   "of": 6
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total",
+   "layout": "English letterheads",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total",
+   "layout": "Vietnamese, layout one",
+   "right": 5,
+   "of": 5
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total",
+   "layout": "Vietnamese, layout two",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total, another firm near",
+   "layout": "Vietnamese, layout one",
+   "right": 3,
+   "of": 4
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total, closed near",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 2
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "missing",
+   "layout": "English letterheads",
+   "right": 2,
+   "of": 2
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no order named",
+   "layout": "English letterheads",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no order named",
+   "layout": "Vietnamese, layout one",
+   "right": 4,
+   "of": 6
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no supplier",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 7
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "open",
+   "layout": "English letterheads",
+   "right": 15,
+   "of": 25
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "other supplier",
+   "layout": "English letterheads",
+   "right": 5,
+   "of": 6
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "several by total",
+   "layout": "English letterheads",
+   "right": 3,
+   "of": 5
+  },
+  {
+   "rule": "amount",
+   "outcome": "cap",
+   "layout": "English letterheads",
+   "right": 2,
+   "of": 4
+  },
+  {
+   "rule": "amount",
+   "outcome": "exact",
+   "layout": "English letterheads",
+   "right": 11,
+   "of": 19
+  },
+  {
+   "rule": "amount",
+   "outcome": "exact",
+   "layout": "Vietnamese, layout one",
+   "right": 7,
+   "of": 8
+  },
+  {
+   "rule": "amount",
+   "outcome": "exact",
+   "layout": "Vietnamese, layout two",
+   "right": 1,
+   "of": 2
+  },
+  {
+   "rule": "amount",
+   "outcome": "no order",
+   "layout": "English letterheads",
+   "right": 11,
+   "of": 14
+  },
+  {
+   "rule": "amount",
+   "outcome": "no order",
+   "layout": "Vietnamese, layout one",
+   "right": 4,
+   "of": 6
+  },
+  {
+   "rule": "amount",
+   "outcome": "no supplier",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 7
+  },
+  {
+   "rule": "amount",
+   "outcome": "one per cent",
+   "layout": "English letterheads",
+   "right": 2,
+   "of": 2
+  },
+  {
+   "rule": "amount",
+   "outcome": "outside",
+   "layout": "English letterheads",
+   "right": 3,
+   "of": 4
+  },
+  {
+   "rule": "amount",
+   "outcome": "within",
+   "layout": "English letterheads",
+   "right": 3,
+   "of": 3
+  },
+  {
+   "rule": "amount",
+   "outcome": "within",
+   "layout": "Vietnamese, layout one",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "amount",
+   "outcome": "within",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 1
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "eight days",
+   "layout": "English letterheads",
+   "right": 3,
+   "of": 3
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "eight days",
+   "layout": "Vietnamese, layout one",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "eight days",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 1
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "no supplier",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 7
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "none",
+   "layout": "English letterheads",
+   "right": 21,
+   "of": 34
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "none",
+   "layout": "Vietnamese, layout one",
+   "right": 4,
+   "of": 6
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "none",
+   "layout": "Vietnamese, layout two",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "number",
+   "layout": "English letterheads",
+   "right": 3,
+   "of": 3
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "number",
+   "layout": "Vietnamese, layout one",
+   "right": 2,
+   "of": 3
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "other supplier",
+   "layout": "English letterheads",
+   "right": 3,
+   "of": 4
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "other supplier",
+   "layout": "Vietnamese, layout one",
+   "right": 1,
+   "of": 1
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "other supplier",
+   "layout": "Vietnamese, layout two",
+   "right": 0,
+   "of": 1
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "seven days",
+   "layout": "English letterheads",
+   "right": 2,
+   "of": 2
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "seven days",
+   "layout": "Vietnamese, layout one",
+   "right": 4,
+   "of": 4
+  }
+ ],
+ "decisions": {
+  "auto-accepted": {
+   "auto-accepted": 4,
+   "on hold": 3,
+   "needs review": 5
+  },
+  "on hold": {
+   "on hold": 16,
+   "needs review": 8
+  },
+  "needs review": {
+   "needs review": 25,
+   "on hold": 10
+  }
+ },
+ "papersOneByOne": [
+  {
+   "id": "generated-000009",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "auto-accepted: nothing",
+   "asked": "nothing",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-000024",
+   "round": "test",
+   "case": "on hold: bank account, duplicate, amount",
+   "atOnce": "on hold: bank account, duplicate, amount",
+   "asked": "nothing",
+   "after": "on hold: bank account, duplicate, amount"
+  },
+  {
+   "id": "generated-000040",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: supplier (in doubt), duplicate (not told), purchase order (not told)",
+   "asked": "supplierTaxId, number, issueDate, poNumber",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000044",
+   "round": "test",
+   "case": "on hold: bank account, duplicate, purchase order",
+   "atOnce": "on hold: bank account, duplicate, purchase order",
+   "asked": "nothing",
+   "after": "on hold: bank account, duplicate, purchase order"
+  },
+  {
+   "id": "generated-000063",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "on hold: bank account (in doubt)",
+   "asked": "bankAccount",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-000068",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: purchase order",
+   "asked": "nothing",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000075",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: purchase order",
+   "asked": "nothing",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000092",
+   "round": "test",
+   "case": "on hold: bank account, duplicate, purchase order",
+   "atOnce": "on hold: bank account, duplicate, purchase order",
+   "asked": "nothing",
+   "after": "on hold: bank account, duplicate, purchase order"
+  },
+  {
+   "id": "generated-000093",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "auto-accepted: nothing",
+   "asked": "nothing",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-000112",
+   "round": "test",
+   "case": "needs review: line items",
+   "atOnce": "needs review: line items",
+   "asked": "nothing",
+   "after": "needs review: line items"
+  },
+  {
+   "id": "generated-000134",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: purchase order",
+   "asked": "nothing",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000145",
+   "round": "test",
+   "case": "on hold: bank account, amount",
+   "atOnce": "on hold: bank account, amount",
+   "asked": "nothing",
+   "after": "on hold: bank account, amount"
+  },
+  {
+   "id": "generated-000163",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: supplier (in doubt), purchase order (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000191",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "needs review: supplier (in doubt), amount (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: amount"
+  },
+  {
+   "id": "generated-000193",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "on hold: bank account (in doubt), supplier (in doubt), no order named (in doubt)",
+   "asked": "bankAccount, supplierName",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-000202",
+   "round": "test",
+   "case": "on hold: bank account, duplicate",
+   "atOnce": "on hold: bank account, duplicate",
+   "asked": "nothing",
+   "after": "on hold: bank account, duplicate"
+  },
+  {
+   "id": "generated-000205",
+   "round": "test",
+   "case": "on hold: bank account, duplicate, purchase order, line items",
+   "atOnce": "on hold: bank account, duplicate, purchase order, line items",
+   "asked": "nothing",
+   "after": "on hold: bank account, duplicate, purchase order, line items"
+  },
+  {
+   "id": "generated-000207",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: supplier (in doubt), purchase order (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000253",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "on hold: bank account (in doubt), supplier (in doubt), purchase order (not told)",
+   "asked": "bankAccount, supplierName, poNumber",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000268",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "needs review: supplier (in doubt)",
+   "asked": "supplierName",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-000291",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "needs review: purchase order",
+   "asked": "nothing",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-000320",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: no order named",
+   "asked": "nothing",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-000362",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: supplier (in doubt), no order named (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-000381",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "auto-accepted: nothing",
+   "asked": "nothing",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-000383",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "on hold: bank account (in doubt), supplier (not told)",
+   "asked": "bankAccount, supplierTaxId, supplierName",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-000409",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "needs review: supplier (in doubt), amount (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: amount"
+  },
+  {
+   "id": "generated-000424",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "needs review: supplier (in doubt), duplicate (not told)",
+   "asked": "supplierName, number",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-000850",
+   "round": "test",
+   "case": "needs review: line items",
+   "atOnce": "needs review: line items",
+   "asked": "nothing",
+   "after": "needs review: line items"
+  },
+  {
+   "id": "generated-000987",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "needs review: supplier (in doubt), amount (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: amount"
+  },
+  {
+   "id": "generated-003902",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "needs review: amount",
+   "asked": "nothing",
+   "after": "needs review: amount"
+  },
+  {
+   "id": "generated-006083",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "needs review: supplier (in doubt)",
+   "asked": "supplierName",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-006236",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: no order named",
+   "asked": "nothing",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-hi-000001",
+   "round": "test",
+   "case": "on hold: bank account, line items, found by total",
+   "atOnce": "on hold: bank account, line items, found by total",
+   "asked": "nothing",
+   "after": "on hold: bank account, line items, found by total"
+  },
+  {
+   "id": "generated-hi-000002",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: no order named",
+   "asked": "nothing",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-hi-000003",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "on hold: bank account (in doubt), supplier (not told)",
+   "asked": "bankAccount, supplierTaxId, supplierName",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-hi-000004",
+   "round": "test",
+   "case": "on hold: duplicate, line items, found by total",
+   "atOnce": "on hold: duplicate (in doubt), supplier (in doubt), line items (in doubt), found by total (in doubt)",
+   "asked": "supplierName",
+   "after": "on hold: duplicate, line items, found by total"
+  },
+  {
+   "id": "generated-hi-000005",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: supplier (in doubt), purchase order (not told)",
+   "asked": "supplierName, poNumber",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-hi-000006",
+   "round": "test",
+   "case": "needs review: line items, found by total",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "needs review: line items, found by total"
+  },
+  {
+   "id": "generated-long-000020",
+   "round": "test",
+   "case": "on hold: bank account, amount, line items",
+   "atOnce": "on hold: bank account, amount, line items",
+   "asked": "nothing",
+   "after": "on hold: bank account, amount, line items"
+  },
+  {
+   "id": "generated-long-000025",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "on hold: bank account (in doubt)",
+   "asked": "bankAccount",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-long-000042",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "on hold: bank account (in doubt), amount",
+   "asked": "bankAccount",
+   "after": "needs review: amount"
+  },
+  {
+   "id": "generated-long-000047",
+   "round": "test",
+   "case": "on hold: bank account, purchase order",
+   "atOnce": "on hold: bank account (in doubt), purchase order",
+   "asked": "bankAccount",
+   "after": "on hold: bank account, purchase order"
+  },
+  {
+   "id": "generated-long-000074",
+   "round": "test",
+   "case": "needs review: amount",
+   "atOnce": "on hold: bank account (in doubt), supplier (in doubt), amount (in doubt), line items (not told)",
+   "asked": "bankAccount, supplierTaxId, quantities",
+   "after": "needs review: amount"
+  },
+  {
+   "id": "generated-long-000095",
+   "round": "test",
+   "case": "needs review: line items",
+   "atOnce": "on hold: bank account (in doubt), line items",
+   "asked": "bankAccount",
+   "after": "needs review: line items"
+  },
+  {
+   "id": "generated-long-000102",
+   "round": "test",
+   "case": "needs review: line items",
+   "atOnce": "needs review: supplier (in doubt), line items (in doubt)",
+   "asked": "supplierName",
+   "after": "needs review: line items"
+  },
+  {
+   "id": "generated-long-000106",
+   "round": "test",
+   "case": "on hold: bank account, purchase order",
+   "atOnce": "on hold: bank account, purchase order",
+   "asked": "nothing",
+   "after": "on hold: bank account, purchase order"
+  },
+  {
+   "id": "generated-long-000107",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "auto-accepted: nothing",
+   "asked": "nothing",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-long-000118",
+   "round": "test",
+   "case": "needs review: purchase order",
+   "atOnce": "on hold: bank account (in doubt), supplier (in doubt), purchase order (not told)",
+   "asked": "bankAccount, supplierName, poNumber",
+   "after": "needs review: purchase order"
+  },
+  {
+   "id": "generated-long-000132",
+   "round": "test",
+   "case": "auto-accepted: nothing",
+   "atOnce": "on hold: bank account (in doubt)",
+   "asked": "bankAccount",
+   "after": "auto-accepted: nothing"
+  },
+  {
+   "id": "generated-vn1-000001",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: supplier (in doubt), purchase order (not told)",
+   "asked": "supplierName, poNumber",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-vn1-000007",
+   "round": "test",
+   "case": "on hold: duplicate, line items, found by total",
+   "atOnce": "needs review: supplier (in doubt), duplicate (not told), purchase order (not told)",
+   "asked": "supplierName, number, total, poNumber",
+   "after": "on hold: duplicate, line items, found by total"
+  },
+  {
+   "id": "generated-vn1-000010",
+   "round": "test",
+   "case": "needs review: line items, found by total",
+   "atOnce": "needs review: supplier (in doubt), purchase order (not told)",
+   "asked": "supplierName, poNumber",
+   "after": "needs review: line items, found by total"
+  },
+  {
+   "id": "generated-vn1-000016",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "on hold: bank account (in doubt), supplier (not told)",
+   "asked": "bankAccount, supplierTaxId, supplierName",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-vn1-000017",
+   "round": "test",
+   "case": "on hold: duplicate, found by total",
+   "atOnce": "on hold: duplicate (in doubt), supplier (in doubt), found by total (in doubt)",
+   "asked": "number, supplierName",
+   "after": "on hold: duplicate, found by total"
+  },
+  {
+   "id": "generated-vn1-000018",
+   "round": "test",
+   "case": "on hold: duplicate, line items, found by total",
+   "atOnce": "on hold: duplicate (in doubt), supplier (in doubt), purchase order (not told)",
+   "asked": "supplierName, poNumber",
+   "after": "on hold: duplicate, line items, found by total"
+  },
+  {
+   "id": "generated-vn1-000020",
+   "round": "test",
+   "case": "on hold: duplicate, found by total",
+   "atOnce": "on hold: duplicate (in doubt), supplier (in doubt), purchase order (not told)",
+   "asked": "total, supplierName, poNumber",
+   "after": "on hold: duplicate, found by total"
+  },
+  {
+   "id": "generated-vn1-000030",
+   "round": "test",
+   "case": "needs review: line items, found by total",
+   "atOnce": "needs review: supplier (in doubt), purchase order (not told)",
+   "asked": "supplierName, poNumber",
+   "after": "needs review: line items, found by total"
+  },
+  {
+   "id": "generated-vn1-000038",
+   "round": "test",
+   "case": "on hold: duplicate, no order named",
+   "atOnce": "on hold: bank account (in doubt), supplier (not told)",
+   "asked": "bankAccount, supplierTaxId, supplierName",
+   "after": "on hold: duplicate, no order named"
+  },
+  {
+   "id": "generated-vn1-000042",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "needs review: supplier (in doubt), duplicate (not told), purchase order (not told)",
+   "asked": "supplierName, number, poNumber",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-vn1-000047",
+   "round": "test",
+   "case": "needs review: no order named",
+   "atOnce": "on hold: bank account (in doubt), supplier (not told)",
+   "asked": "bankAccount, supplierTaxId, supplierName",
+   "after": "needs review: no order named"
+  },
+  {
+   "id": "generated-vn1-000048",
+   "round": "test",
+   "case": "on hold: duplicate, found by total",
+   "atOnce": "on hold: bank account (in doubt), duplicate (in doubt), supplier (in doubt), purchase order (not told)",
+   "asked": "bankAccount, supplierName, poNumber",
+   "after": "on hold: duplicate, found by total"
+  },
+  {
+   "id": "generated-vn2-000002",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000003",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000005",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000006",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000007",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000008",
+   "round": "test",
+   "case": "auto-accepted: found by total",
+   "atOnce": "needs review: duplicate (not told), found by total",
+   "asked": "number",
+   "after": "auto-accepted: found by total"
+  },
+  {
+   "id": "generated-vn2-000009",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000010",
+   "round": "test",
+   "case": "on hold: supplier",
+   "atOnce": "needs review: supplier (not told)",
+   "asked": "supplierName",
+   "after": "on hold: supplier"
+  },
+  {
+   "id": "generated-vn2-000011",
+   "round": "test",
+   "case": "needs review: line items, found by total",
+   "atOnce": "needs review: duplicate (not told), purchase order (not told)",
+   "asked": "number, poNumber",
+   "after": "needs review: line items, found by total"
+  },
+  {
+   "id": "generated-vn2-000012",
+   "round": "test",
+   "case": "auto-accepted: found by total",
+   "atOnce": "needs review: duplicate (not told), found by total",
+   "asked": "number",
+   "after": "auto-accepted: found by total"
+  }
+ ]
+}

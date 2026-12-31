@@ -1,0 +1,1321 @@
+{
+  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written; q40 to q43 were added when a second decider had shown two rules that the engine read otherwise than the plan's words, before its first run on a reading. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented. q44 to q46 and `printed` were added on 31 December 2026 after the second reading, before the engine was mended. In `printed` a paper is given as its printed texts, which go through core's own reading, the merge of two readers and into the engine: both readers read `paper`, and reader B what `b` changes; null is a place where nothing is read, {\"unreadable\": true} one that the reader calls unreadable. Its `reasons` are the holds alone when the paper is on hold, else all; `words` stand in the first reason. p26 to p38 came later the same day, before the second mend: there `record` is the account that the shop keeps of the supplier, and `not` holds words that must not stand in the first reason.",
+  "shop": {
+    "suppliers": [
+      {
+        "id": 1,
+        "name": "Alder Works Ltd",
+        "taxId": "111111111",
+        "bankAccount": "GB11 AAAA 0001"
+      },
+      {
+        "id": 2,
+        "name": "Birch Supply Ltd",
+        "taxId": null,
+        "bankAccount": "GB22 BBBB 0002"
+      },
+      {
+        "id": 3,
+        "name": "Cedar Tools Ltd",
+        "taxId": null,
+        "bankAccount": null
+      },
+      {
+        "id": 4,
+        "name": "Dogwood Print Ltd",
+        "taxId": "444444444",
+        "bankAccount": "GB44 DDDD 0004"
+      },
+      {
+        "id": 5,
+        "name": "Elm Farm A Ltd",
+        "taxId": null,
+        "bankAccount": null
+      },
+      {
+        "id": 6,
+        "name": "Elm Farm B Ltd",
+        "taxId": null,
+        "bankAccount": null
+      },
+      {
+        "id": 7,
+        "name": "Fern Dairy Ltd",
+        "taxId": "777777777",
+        "bankAccount": "200000 55779911"
+      },
+      {
+        "id": 8,
+        "name": "Gorse Paper Ltd",
+        "taxId": "888888888",
+        "bankAccount": "55779911"
+      },
+      {
+        "id": 9,
+        "name": "Hazel Foods Ltd",
+        "taxId": "121212121",
+        "bankAccount": "Ngân hàng Vietcombank 0071001234567"
+      },
+      {
+        "id": 10,
+        "name": "Ivy Glass Ltd",
+        "taxId": "131313131",
+        "bankAccount": "20000055779911"
+      }
+    ],
+    "orders": [
+      {
+        "id": 10,
+        "supplier": 1,
+        "number": "PO-1",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "supplier": 1,
+        "number": "PO-2",
+        "status": "closed",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "supplier": 2,
+        "number": "PO-3",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "supplier": 3,
+        "number": null,
+        "status": "open",
+        "currency": "GBP",
+        "total": 70000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "supplier": 1,
+        "number": "PO-4",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 1000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "supplier": 1,
+        "number": "PO-5",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "supplier": 1,
+        "number": "PO-5",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "supplier": 1,
+        "number": "PO-6",
+        "status": "closed",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "supplier": 1,
+        "number": "PO-6",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "supplier": 1,
+        "number": "PO-7",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 3000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "supplier": 7,
+        "number": "PO-8",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "supplier": 8,
+        "number": "PO-9",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "supplier": 9,
+        "number": "PO-10",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "supplier": 10,
+        "number": "PO-11",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      }
+    ],
+    "invoices": [
+      {
+        "id": 20,
+        "supplier": 1,
+        "number": "INV-7",
+        "issued": "2026-01-10",
+        "currency": "GBP",
+        "total": 55500
+      },
+      {
+        "id": 21,
+        "supplier": 1,
+        "number": "INV-8",
+        "issued": "2026-05-25",
+        "currency": "GBP",
+        "total": 100000
+      }
+    ]
+  },
+  "usual": {
+    "supplierTaxId": "111111111",
+    "supplierName": "alder works ltd",
+    "bankAccount": "GB11AAAA0001",
+    "number": "INV9",
+    "issueDate": "2026-07-01",
+    "total": {
+      "minor": 100000,
+      "currency": "GBP"
+    },
+    "poNumber": "PO1",
+    "quantities": [2000, 1000]
+  },
+  "cases": [
+    {
+      "id": "q01-everything-accepted-and-clean",
+      "paper": {},
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q02-another-account",
+      "paper": {
+        "bankAccount": "GB99AAAA0001"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account"]
+    },
+    {
+      "id": "q03-an-account-in-question-holds-though-one-reading-is-the-record's",
+      "paper": {
+        "bankAccount": {
+          "a": "GB11AAAA0001",
+          "b": "GB99AAAA0001"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account, in doubt"]
+    },
+    {
+      "id": "q04-an-account-nobody-can-read-holds",
+      "paper": {
+        "bankAccount": {
+          "a": null,
+          "b": null
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account, in doubt"]
+    },
+    {
+      "id": "q05-no-account-given-though-the-record-has-one",
+      "paper": {
+        "bankAccount": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: bank account, not told"]
+    },
+    {
+      "id": "q06-no-account-on-either-side-and-an-order-found-by-total",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar tools ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "auto-accepted",
+      "reasons": ["note: found by total"]
+    },
+    {
+      "id": "q07-the-number-of-an-earlier-invoice",
+      "paper": {
+        "number": "INV7"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate"]
+    },
+    {
+      "id": "q08-a-number-in-question-and-one-reading-hits",
+      "paper": {
+        "number": {
+          "a": "INV1",
+          "b": "INV7"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate, in doubt"]
+    },
+    {
+      "id": "q09-a-number-in-question-and-no-reading-hits",
+      "paper": {
+        "number": {
+          "a": "INV1",
+          "b": "INV2"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told"]
+    },
+    {
+      "id": "q10-the-same-total-seven-days-on",
+      "paper": {
+        "issueDate": "2026-06-01"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate"]
+    },
+    {
+      "id": "q11-the-same-total-eight-days-on",
+      "paper": {
+        "issueDate": "2026-06-02"
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q12-a-date-in-question-and-one-reading-is-seven-days-on",
+      "paper": {
+        "issueDate": {
+          "a": "2026-06-01",
+          "b": "2026-08-01"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate, in doubt"]
+    },
+    {
+      "id": "q13-a-tax-number-in-question-that-one-reading-finds",
+      "paper": {
+        "supplierTaxId": {
+          "a": "111111111",
+          "b": "111111117"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, in doubt"]
+    },
+    {
+      "id": "q14-a-supplier-on-no-record",
+      "paper": {
+        "supplierTaxId": "999999999",
+        "supplierName": "fir trading ltd"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q15-a-name-in-question-that-finds-nobody",
+      "paper": {
+        "supplierTaxId": "999999999",
+        "supplierName": {
+          "a": "fir trding ltd",
+          "b": "fir trading ltd"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, not told"]
+    },
+    {
+      "id": "q16-the-same-with-an-account-in-question",
+      "paper": {
+        "supplierTaxId": "999999999",
+        "supplierName": {
+          "a": "fir trding ltd",
+          "b": "fir trading ltd"
+        },
+        "bankAccount": {
+          "a": "GB11AAAA0001",
+          "b": null
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account, in doubt", "look: supplier, not told"]
+    },
+    {
+      "id": "q17-two-readings-find-two-suppliers-and-the-worst-counts",
+      "paper": {
+        "supplierTaxId": {
+          "a": "111111111",
+          "b": "444444444"
+        },
+        "supplierName": {
+          "a": null,
+          "b": null
+        }
+      },
+      "decision": "on hold",
+      "reasons": [
+        "hold: bank account, in doubt",
+        "look: supplier, in doubt",
+        "look: purchase order, in doubt"
+      ]
+    },
+    {
+      "id": "q18-the-buyer-stands-as-the-supplier",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "grove and sons ltd"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q19-an-order-number-in-question",
+      "paper": {
+        "poNumber": {
+          "a": "PO1",
+          "b": "PO4"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order, not told"]
+    },
+    {
+      "id": "q20-a-closed-order",
+      "paper": {
+        "poNumber": "PO2"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q21-another-supplier's-order",
+      "paper": {
+        "poNumber": "PO3"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q22-an-order-nobody-placed",
+      "paper": {
+        "poNumber": "PO77"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q23-more-than-the-tolerance",
+      "paper": {
+        "total": {
+          "minor": 100101,
+          "currency": "GBP"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: amount"]
+    },
+    {
+      "id": "q24-the-whole-tolerance",
+      "paper": {
+        "total": {
+          "minor": 100100,
+          "currency": "GBP"
+        }
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q25-a-total-in-question",
+      "paper": {
+        "total": {
+          "a": {
+            "minor": 100000,
+            "currency": "GBP"
+          },
+          "b": {
+            "minor": 700000,
+            "currency": "GBP"
+          }
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told", "look: amount, not told"]
+    },
+    {
+      "id": "q26-a-quantity-in-question",
+      "paper": {
+        "quantities": [
+          2000,
+          {
+            "a": 1000,
+            "b": 7000
+          }
+        ]
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items, not told"]
+    },
+    {
+      "id": "q27-more-billed-than-received",
+      "paper": {
+        "poNumber": "PO4"
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items"]
+    },
+    {
+      "id": "q28-fewer-lines-than-the-order",
+      "paper": {
+        "quantities": [2000]
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items, not told"]
+    },
+    {
+      "id": "q29-the-right-figure-in-dollars",
+      "paper": {
+        "total": {
+          "minor": 100000,
+          "currency": "USD"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: amount"]
+    },
+    {
+      "id": "q30-a-name-one-letter-from-one-record",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar toots ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "auto-accepted",
+      "reasons": ["note: found by total"]
+    },
+    {
+      "id": "q31-a-name-two-letters-away",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar toats ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q32-a-name-as-near-to-two-records",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "elm farm c ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q33-no-order-number-and-a-total-in-question",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar tools ltd",
+        "bankAccount": null,
+        "total": {
+          "a": {
+            "minor": 70000,
+            "currency": "GBP"
+          },
+          "b": null
+        },
+        "poNumber": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told", "look: purchase order, not told"]
+    },
+    {
+      "id": "q34-a-name-in-question-that-one-reading-finds",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": {
+          "a": "cedr tls ltd",
+          "b": "cedar tools ltd"
+        },
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, in doubt", "note: found by total, in doubt"]
+    },
+    {
+      "id": "q35-a-name-in-question-is-not-asked-for-when-the-tax-number-finds",
+      "paper": {
+        "supplierName": {
+          "a": "alder wrks",
+          "b": "alder works ltd"
+        }
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q36-no-number-given",
+      "paper": {
+        "number": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told"]
+    },
+    {
+      "id": "q37-no-order-number-and-no-order-near",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar tools ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70101,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: no order named"]
+    },
+    {
+      "id": "q38-the-dangerous-reason-stands-first",
+      "paper": {
+        "bankAccount": "GB99AAAA0001",
+        "supplierTaxId": {
+          "a": "111111111",
+          "b": null
+        },
+        "poNumber": "PO2"
+      },
+      "decision": "on hold",
+      "reasons": [
+        "hold: bank account, in doubt",
+        "look: supplier, in doubt",
+        "look: purchase order, in doubt"
+      ]
+    },
+    {
+      "id": "q39-nothing-is-given-for-the-supplier",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, not told"]
+    },
+    {
+      "id": "q40-less-billed-than-ordered-and-received",
+      "paper": {
+        "quantities": [1000, 1000]
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items"]
+    },
+    {
+      "id": "q41-a-short-delivery-of-which-only-what-came-is-billed",
+      "paper": {
+        "poNumber": "PO7"
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items"]
+    },
+    {
+      "id": "q42-two-open-orders-under-one-number",
+      "paper": {
+        "poNumber": "PO5"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q43-a-closed-and-an-open-order-under-one-number",
+      "paper": {
+        "poNumber": "PO6"
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q44-the-number-of-an-earlier-invoice-with-a-long-dash",
+      "paper": {
+        "number": "INV–7"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate"]
+    },
+    {
+      "id": "q45-one-reading-has-the-long-dash",
+      "paper": {
+        "number": {
+          "a": "INV–7",
+          "b": "INV1"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate, in doubt"]
+    },
+    {
+      "id": "q46-an-order-number-with-a-long-dash",
+      "paper": {
+        "poNumber": "PO—1"
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    }
+  ],
+  "printed": {
+    "usual": {
+      "supplierTaxId": "111111111",
+      "supplierName": "Alder Works Ltd",
+      "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01",
+      "number": "INV-9",
+      "issueDate": "1 July 2026",
+      "total": "£1,000.00",
+      "poNumber": "PO-1",
+      "quantities": ["2", "1"]
+    },
+    "accounts": {
+      "1": "GB11 EXMP 0000 0100 0000 01"
+    },
+    "cases": [
+      {
+        "id": "p01-the-sort-code-and-the-number-of-the-record",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p02-another-sort-code",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Sort code 04-00-75 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["040075 55779911", "200000 55779911"]
+      },
+      {
+        "id": "p03-no-bank-on-the-paper",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["(no bank) 55779911", "200000 55779911"]
+      },
+      {
+        "id": "p04-a-record-without-a-bank",
+        "paper": {
+          "supplierTaxId": "888888888",
+          "supplierName": "Gorse Paper Ltd",
+          "poNumber": "PO-9",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["200000 55779911", "The record: 55779911"]
+      },
+      {
+        "id": "p05-no-bank-on-either-side",
+        "paper": {
+          "supplierTaxId": "888888888",
+          "supplierName": "Gorse Paper Ltd",
+          "poNumber": "PO-9",
+          "bankAccount": "Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["(no bank) 55779911"]
+      },
+      {
+        "id": "p06-the-bank's-name-and-the-number-of-the-record",
+        "paper": {
+          "supplierTaxId": "121212121",
+          "supplierName": "Hazel Foods Ltd",
+          "poNumber": "PO-10",
+          "bankAccount": "Số TK: 0071001234567 tại Ngân hàng Vietcombank"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p07-another-bank's-name",
+        "paper": {
+          "supplierTaxId": "121212121",
+          "supplierName": "Hazel Foods Ltd",
+          "poNumber": "PO-10",
+          "bankAccount": "Số TK: 0071001234567 tại Ngân hàng Techcombank"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "ngân hàng techcombank 0071001234567",
+          "ngân hàng vietcombank 0071001234567"
+        ]
+      },
+      {
+        "id": "p08-a-longer-number-alone-that-ends-like-the-paper's",
+        "paper": {
+          "supplierTaxId": "131313131",
+          "supplierName": "Ivy Glass Ltd",
+          "poNumber": "PO-11",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"]
+      },
+      {
+        "id": "p09-an-iban-is-compared-alone",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01 Example Bank"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p10-another-iban",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 02 Example Bank"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account"]
+      },
+      {
+        "id": "p11-the-readers-differ-on-the-bank",
+        "paper": {
+          "supplierTaxId": "777777777",
+          "supplierName": "Fern Dairy Ltd",
+          "poNumber": "PO-8",
+          "bankAccount": "Sort code 20-00-00 Account 55779911"
+        },
+        "b": {
+          "bankAccount": "Sort code 04-00-75 Account 55779911"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": [
+          "one reading is the record's account",
+          "A reads 200000 55779911, B reads 040075 55779911"
+        ]
+      },
+      {
+        "id": "p12-an-account-unreadable-to-both",
+        "paper": {
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The paper: something unreadable."]
+      },
+      {
+        "id": "p13-an-account-unreadable-to-one-and-the-other-silent",
+        "paper": {
+          "bankAccount": null
+        },
+        "b": {
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["A reads nothing, B reads something unreadable"]
+      },
+      {
+        "id": "p14-an-account-unreadable-and-none-on-record",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Cedar Tools Ltd",
+          "poNumber": null,
+          "total": "£700.00",
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The record: no account"]
+      },
+      {
+        "id": "p15-an-account-one-reader-has-and-the-other-calls-unreadable",
+        "paper": {},
+        "b": {
+          "bankAccount": {
+            "unreadable": true
+          }
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": [
+          "one reading is the record's account",
+          "B reads something unreadable"
+        ]
+      },
+      {
+        "id": "p16-an-order-number-unreadable",
+        "paper": {
+          "poNumber": {
+            "unreadable": true
+          }
+        },
+        "decision": "needs review",
+        "reasons": ["look: purchase order, not told"],
+        "words": ["Please check the order number."]
+      },
+      {
+        "id": "p17-an-order-number-unreadable-to-one-and-the-other-silent",
+        "paper": {
+          "poNumber": null
+        },
+        "b": {
+          "poNumber": {
+            "unreadable": true
+          }
+        },
+        "decision": "needs review",
+        "reasons": ["look: purchase order, not told"],
+        "words": ["A reads nothing, B reads something unreadable"]
+      },
+      {
+        "id": "p18-a-quantity-unreadable",
+        "paper": {
+          "quantities": [
+            "2",
+            {
+              "unreadable": true
+            }
+          ]
+        },
+        "decision": "needs review",
+        "reasons": ["look: line items, not told"],
+        "words": ["something unreadable"]
+      },
+      {
+        "id": "p19-a-text-that-is-no-account",
+        "paper": {
+          "bankAccount": "CK"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The paper: a text that is no value."]
+      },
+      {
+        "id": "p20-a-text-that-is-no-account-and-the-other-silent",
+        "paper": {
+          "bankAccount": null
+        },
+        "b": {
+          "bankAccount": "VND"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["A reads nothing, B reads a text that is no value"]
+      },
+      {
+        "id": "p21-an-account-in-question-and-no-supplier-found",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Fir Trading Ltd",
+          "bankAccount": "CK"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: supplier", "hold: bank account, in doubt"],
+        "words": ["The record: nobody"]
+      },
+      {
+        "id": "p22-the-same-and-the-name-in-question",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Fir Trading Ltd",
+          "bankAccount": "CK"
+        },
+        "b": {
+          "supplierName": "Fig Tradin Ltd"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The record: no supplier found"]
+      },
+      {
+        "id": "p23-a-name-that-fits-two-records",
+        "paper": {
+          "supplierTaxId": null,
+          "supplierName": "Elm Farm C Ltd",
+          "bankAccount": null
+        },
+        "decision": "on hold",
+        "reasons": ["hold: supplier"],
+        "words": [
+          "several fit: Elm Farm A Ltd; Elm Farm B Ltd (supplier 5, supplier 6)"
+        ]
+      },
+      {
+        "id": "p24-the-number-of-an-earlier-invoice-printed-with-a-long-dash",
+        "paper": {
+          "number": "INV–7"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: duplicate"],
+        "words": ["INV–7", "INV-7"]
+      },
+      {
+        "id": "p25-an-order-number-printed-with-a-long-dash",
+        "paper": {
+          "poNumber": "PO–1"
+        },
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p26-the-first-digits-of-the-number-have-moved-into-the-bank",
+        "paper": {
+          "bankAccount": "Số TK: 01000123456 tại MB 08"
+        },
+        "record": "MB 0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "The paper: mb 08 01000123456.",
+          "The record: mb 0801000123456"
+        ]
+      },
+      {
+        "id": "p27-the-record-keeps-the-number-in-pieces",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB 0801 0001 23456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "The paper: mb 0801000123456.",
+          "The record: mb 0801 0001 23456"
+        ]
+      },
+      {
+        "id": "p28-the-record-has-no-blank-after-the-bank",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: mb0801000123456"]
+      },
+      {
+        "id": "p29-the-right-account-at-a-bank-of-two-letters",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB 0801000123456",
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p30-another-bank-of-two-letters",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại VP"
+        },
+        "record": "MB 0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": [
+          "The paper: vp 0801000123456.",
+          "The record: mb 0801000123456"
+        ]
+      },
+      {
+        "id": "p31-the-digits-have-moved-the-other-way",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB08 01000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: mb08 01000123456"]
+      },
+      {
+        "id": "p32-an-iban-on-record-without-blanks",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01"
+        },
+        "record": "GB11EXMP00000100000001",
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p33-an-iban-on-record-in-small-letters",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01"
+        },
+        "record": "gb11 exmp 0000 0100 0000 01",
+        "decision": "auto-accepted",
+        "reasons": []
+      },
+      {
+        "id": "p34-an-iban-printed-and-a-bank-of-two-letters-on-record",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 01"
+        },
+        "record": "MB 0801000123456",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: mb 0801000123456"]
+      },
+      {
+        "id": "p35-another-iban-is-shown-as-the-printed-one",
+        "paper": {
+          "bankAccount": "IBAN GB11 EXMP 0000 0100 0000 02"
+        },
+        "record": "gb11 exmp 0000 0100 0000 01",
+        "decision": "on hold",
+        "reasons": ["hold: bank account"],
+        "words": ["The record: GB11EXMP00000100000001"]
+      },
+      {
+        "id": "p36-one-reading-is-the-record's-at-a-bank-of-two-letters",
+        "paper": {
+          "bankAccount": "Số TK: 0801000123456 tại MB"
+        },
+        "record": "MB 0801000123456",
+        "b": {
+          "bankAccount": "Số TK: 01000123456 tại MB 08"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["one reading is the record's account"]
+      },
+      {
+        "id": "p37-no-reading-is-the-record's",
+        "paper": {
+          "bankAccount": "Số TK: 01000123456 tại MB 08"
+        },
+        "record": "MB 0801000123456",
+        "b": {
+          "bankAccount": "CK"
+        },
+        "decision": "on hold",
+        "reasons": ["hold: bank account, in doubt"],
+        "words": ["The record: mb 0801000123456"],
+        "not": ["one reading is the record's account"]
+      },
+      {
+        "id": "p38-an-iban-on-record-and-none-printed",
+        "paper": {
+          "bankAccount": null
+        },
+        "record": "GB11 EXMP 0000 0100 0000 01",
+        "decision": "needs review",
+        "reasons": ["look: bank account, not told"],
+        "words": ["The record: GB11EXMP00000100000001"]
+      }
+    ]
+  }
+}
