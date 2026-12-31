@@ -1,6 +1,6 @@
 # Fair Copy
 
-Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, a frozen test set with its scorer, two extractors that read the pictures of the test set, and a merge of the two that says which values a person need not look at. The reconciliation and the site are not built yet.
+Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, a frozen test set with its scorer, two extractors that read the pictures of the test set, a merge of the two that says which values a person need not look at, and an engine that holds what was read against a shop's records. The site is not built yet.
 
 <img src="docs/generator/samples/generated-vn1-000009.png" width="300" alt="A generated Vietnamese VAT invoice: seller and buyer with tax codes, seven lines of goods at 8% and 10%, a table of tax by rate and the totals."> <img src="docs/generator/samples/generated-receipt-000010.png" width="260" alt="A generated till receipt from a cycle shop: six lines, VAT inside the prices, paid in cash with the change.">
 
@@ -18,6 +18,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - **Extractor A** (`batch/`). PP-OCRv5 reads each picture into lines on GitHub's free runners, and a rule mapper turns them into a document of the schema: whole-word labels, bounded amounts, lines by columns. The words of our own papers and FATURA are committed, so CI makes their fields again; a real receipt's text never leaves the runner. [extractor-a.md](docs/extractor-a.md)
 - **Extractor B** (`batch/`). Qwen3-VL-2B on llama.cpp looks at each picture on the same free runners and fills in one form, the same for every paper. Each answer carries the probability of every token, an answer that is cut off or empty is a miss by name, and for our papers and FATURA it is counted whether each value is printed on its paper. [extractor-b.md](docs/extractor-b.md)
 - **Merge and confidence** (`core/`). One value out of the two readings, and whether it may pass without a person: it may when both readers give the same. The rule was chosen among six on the calibration papers, written down before the first was tried, frozen, and scored once on the test set. [merge.md](docs/merge.md)
+- **The reconciliation** (`core/`). An invoice that has been read is held against the shop's suppliers, orders and earlier invoices: it matches, somebody has to look, or it is on hold, with a reason for each. Only a value that both readers give clears a rule. The rules and the gate were written down before the engine, everything was frozen, seven readers tried to break it, and the test cases were decided once. No real document has records. [reconcile.md](docs/reconcile.md)
 - **The spike** that chose the extractors: PaddleOCR with simple rules, and Qwen3-VL-2B on llama.cpp, on the same runners.
 - **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 32 generated files and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
 
@@ -25,7 +26,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 
 - Generated papers printed and photographed (plan entry 23).
 - The FCC slice of real invoices has left the plan: in entry 9 none of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose robots.txt refuses all automated requests, and the FCC's API names no other way to a file ([licences.md](docs/data/licences.md)).
-- Reconciliation against suppliers and purchase orders, and the guard against hostile files (entries 16 and 17).
+- The guard against hostile files (entry 17).
 - A place for a receipt's additions in the schema or the scorer (entry 26b), Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
 - The site beyond one placeholder page. Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
 
@@ -40,7 +41,7 @@ flowchart TB
   C --> D[documents in the schema, with their flags]
 ```
 
-Python draws each paper and writes its truth as printed; the Node step fills each value with `core`'s own readers and refuses a document with a schema error or a flag. The public labels go through the same readers and are written with their flags, not refused: CORD's 988 truths carry 131 flags and FATURA's 9,400 carry 8,582, most of FATURA's because its pages' own totals and dates disagree ([counts](docs/qa/entry-08-public-data.md#what-the-labels-get-wrong-by-kind)). Models write predictions as JSON, and everything after them is deterministic TypeScript: the merge of the two readings, the confidence of each value and the scorer.
+Python draws each paper and writes its truth as printed; the Node step fills each value with `core`'s own readers and refuses a document with a schema error or a flag. The public labels go through the same readers and are written with their flags, not refused: CORD's 988 truths carry 131 flags and FATURA's 9,400 carry 8,582, most of FATURA's because its pages' own totals and dates disagree ([counts](docs/qa/entry-08-public-data.md#what-the-labels-get-wrong-by-kind)). Models write predictions as JSON, and everything after them is deterministic TypeScript: the merge of the two readings, the confidence of each value, the reconciliation and the scorer.
 
 ## What is measured
 
@@ -76,6 +77,19 @@ Over all test papers B has 92.6% and A 90.2%, a difference that could be chance 
 
 Over all papers that is 0.7% at fault (0.3 to 1.2) and 86.2% passing, and no gate of the plan is missed, because nine tenths of the values stand on our own papers. The test confirms what could be counted before the rule was written, all 27 faults, so it is no blind trial; new are why thirteen of them are faults, which papers pass and what goes to a person. Those thirteen, all on CORD, are additions printed under an item and read right, for which our schema has no place; without them CORD would still miss, with 2.8%. Two papers of 150 need no person; 147 hold a value that only one reader gives or on which the two differ. The merge has 92.9% of the values right, which is not shown to be more than B's 92.6%, and fewer papers wholly right than A alone (7.3% for 23.3%). For a paper from elsewhere it promises nothing yet.
 
+**Held against the shop's records,** the 71 test invoices outside the sealed ones, decided once on 31 December 2026 with everything frozen beforehand ([reconcile.md](docs/reconcile.md)). We drew the invoices and dealt the records ourselves, so nothing here is about a real document. No gate of the plan is missed.
+
+| At once, before a person answers                     | Test                      | Calibration                |
+| ---------------------------------------------------- | ------------------------- | -------------------------- |
+| Changed bank accounts held by their own rule         | 10 of 10, of one supplier | 82 of 83                   |
+| Second copies of an invoice held by theirs           | 10 of 12                  | 60 of 81                   |
+| Such cases that go through or go unsaid              | 0                         | 0                          |
+| Papers on hold that need none                        | 13 of 47, 28% (15 to 40)  | 48 of 219, 22% (15 to 30)  |
+| Papers decided without a question, all of them right | 23 of 71                  | 163 of 516                 |
+| Right decision                                       | 45 of 71, 63% (51 to 73)  | 334 of 516, 65% (59 to 70) |
+
+After right answers all 71 are decided rightly. The engine is careful and not the better judge: with every value taken as true, extractor B alone decides 60 of the 71 rightly, but it lets a second copy through; extractor A alone decides 46 and puts 25 papers on hold that need none. All 23 papers on which nothing is asked are English, and on the Vietnamese layout that stands in test alone one paper of ten is decided rightly before a person answers. No test paper goes through without a person: only two of the 71 hold no question at all, and neither matches.
+
 **The spike,** on 20 receipts of CORD's dev split and 5 FATURA pages ([spike-1.md](docs/qa/spike-1.md), from the files in [`docs/qa/spike-1/results/`](docs/qa/spike-1/results)):
 
 | Measure                    | A, PaddleOCR and rules | B, Qwen3-VL-2B         | Sample                      |
@@ -84,7 +98,7 @@ Over all papers that is 0.7% at fault (0.3 to 1.2) and 86.2% passing, and no gat
 | Subtotal read right        | 18 of 20 (70% to 97%)  | 14 of 20 (48% to 85%)  | 20 CORD dev receipts        |
 | Minutes a page, slower run | 0.09                   | 0.55                   | 5 FATURA pages, two runners |
 
-Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts. Not measured: reconciliation, and with it the straight-through rate.
+Intervals are Wilson 95%; tax and service are in spike-1.md too. CORD has been public since 2019 and Qwen3-VL's training data is not published, so B may have seen these receipts.
 
 ## Decisions worth reading
 

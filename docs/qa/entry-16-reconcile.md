@@ -1,6 +1,6 @@
 # Entry 16: the reconciliation engine
 
-Plan entry 16. Branch `KaneNguyen03/fc-16-reconcile` from `main` at `c39b104`, after pull request 17 was merged. This log keeps the commands and what they gave; [reconcile.md](../reconcile.md) says what it means. No model ran, no picture was opened, the sealed fifteen stayed sealed, no package was added, and no engine has been run on a test case.
+Plan entry 16. Branch `KaneNguyen03/fc-16-reconcile` from `main` at `c39b104`, after pull request 17 was merged. This log keeps the commands and what they gave; [reconcile.md](../reconcile.md) says what it means. No model ran, no picture was opened, the sealed fifteen stayed sealed, no package was added, and the test cases were decided once.
 
 ## The order of the work, on 31 December 2026 (UTC)
 
@@ -23,7 +23,10 @@ Plan entry 16. Branch `KaneNguyen03/fc-16-reconcile` from `main` at `c39b104`, a
 | 14:14, 14:21 | the engine and the judge mended, calibration judged once more, the look rehearsed, faults planted, frozen anew; then words                                                                         | `9388603`, `9e86acc` |
 | until 15:29  | the reading of that mend: two fresh readers, and a third who tried to refute them, on calibration alone; one hole that the mend had opened                                                         |                      |
 | 15:35        | 13 expectations on an account at a bank of two letters, 7 of them red                                                                                                                              | `9491482`            |
-|              | the engine mended a second time, the words that say how a figure of test is read, the way of a missed gate walked to its end, frozen anew                                                          | the next commit      |
+| 16:01, 16:04 | the engine mended a second time, the words that say how a figure of test is read, the way of a missed gate walked to its end, frozen anew; then one sentence                                       | `7c2dbe5`, `a080f7a` |
+| **16:35:50** | **the look: the 71 test cases decided once,** from `a080f7a`                                                                                                                                       |                      |
+| 16:37        | both files committed and pushed as they came                                                                                                                                                       | `95db0ab`            |
+| from 16:37   | the file of decisions read paper by paper, the page, and the pages that spoke of the look as still to come                                                                                         | the next commits     |
 
 ## Commands
 
@@ -194,3 +197,17 @@ Twice, each time in a copy outside this repository that was removed afterwards b
 | the writing breaks off half way                  | the cut file keeps its first name, `.part`; the command writes nothing over it; moved aside, test is decided                                                                                                      |
 
 The false split misses its target for false holds, so the line on a missed gate was seen at work. It is no forecast: its papers were picked from one round so that every kind of case is there.
+
+## The look
+
+Before it, at 16:35:45 UTC: the worktree clean at `a080f7aab385cbc481ac8d5a1085135457ead45d`, the same as the branch on GitHub; the frozen record with the SHA-256 `6f1a50f9a716`; `moved()` empty; no `reconcile-test.json`, no `reconcile-test.md` and no `.part` of either; Node 26.13.1.
+
+```text
+$ node tools/reconcile.ts judge test
+86 cases: 71 with a reading, 0 without one, 15 sealed and left out.
+Gates missed: none.
+```
+
+It began at 16:35:50.9 and ended at 16:35:53.5 with exit code 0, at the first try. SHA-256 of what it wrote: `reconcile-test.json` `0e5ac63bd8e3`, `reconcile-test.md` `9099a550cfbc`. Both went into a commit of their own, `95db0ab`, and were pushed before a sentence was written about them.
+
+**What was read afterwards** is the file of decisions alone: what each paper's case is, what it was decided at once and why, what it waits for and how it ends after right answers. The counts of the page come from it by two short scripts outside this repository. No picture, no key and no reading of test was opened, and nothing else was run on test: no other setting, not the second decider and no broken engine. CI decides the cases again and compares them with the file.
