@@ -131,9 +131,6 @@ const nameOf = (text: string): string => {
   return read.kind === "ok" ? read.value : text;
 };
 const bare = (text: string): string => text.replace(/\s+/gu, "").toUpperCase();
-const accountIn = (text: string): string =>
-  /^[A-Z]{2}\d{2}/u.test(bare(text)) ? bare(text) : nameOf(text);
-
 export const accountWithBank = ({
   scheme,
   number,
@@ -142,7 +139,19 @@ export const accountWithBank = ({
 }: BankAccount): string =>
   scheme === "iban"
     ? number
-    : accountIn(`${bankCode ?? bankName ?? "(no bank)"} ${number}`);
+    : nameOf(`${bankCode ?? bankName ?? "(no bank)"} ${number}`);
+
+const isKept = (account: string, record: string | null): boolean =>
+  record !== null && [bare(record), nameOf(record)].includes(account);
+
+const isIban = (account: string): boolean => !account.includes(" ");
+const keptAccount = (printed: Given<string>, record: string): string => {
+  const [accounts, kept] = [readings(printed), nameOf(record)];
+  return /^[a-z]{2}\d{2}/u.test(kept) &&
+    (accounts.length === 0 || accounts.some(isIban))
+    ? bare(record)
+    : kept;
+};
 
 export const withinOneLetter = (one: string, other: string): boolean => {
   const [a, b] = [Array.from(one), Array.from(other)];
@@ -275,8 +284,8 @@ const accountInQuestion = (
   if (bankAccount.state !== "question") {
     return [];
   }
-  const accounts = suppliers.flatMap((one) =>
-    one.bankAccount === null ? [] : [accountIn(one.bankAccount)],
+  const accounts = suppliers.flatMap(({ bankAccount: kept }) =>
+    kept === null ? [] : [kept],
   );
   return [
     reason("bank account", "hold", "in doubt", {
@@ -284,11 +293,12 @@ const accountInQuestion = (
       record:
         suppliers.length === 0
           ? "no supplier found"
-          : accounts.join("; ") || "no account",
+          : accounts.map((kept) => keptAccount(bankAccount, kept)).join("; ") ||
+            "no account",
       id: idsOf(suppliers),
       waitsFor: ["bankAccount"],
       oneReadingFits: readings(bankAccount).some((one) =>
-        accounts.includes(one),
+        accounts.some((kept) => isKept(one, kept)),
       ),
     }),
   ];
@@ -296,14 +306,12 @@ const accountInQuestion = (
 
 const accountReasons = (
   { bankAccount }: Paper,
-  supplier: Supplier,
+  { id, bankAccount: kept }: Supplier,
 ): Reason[] => {
-  const kept =
-    supplier.bankAccount === null ? null : accountIn(supplier.bankAccount);
   const told = {
     paper: said(bankAccount),
-    record: kept ?? "no account",
-    id: `supplier ${String(supplier.id)}`,
+    record: kept === null ? "no account" : keptAccount(bankAccount, kept),
+    id: `supplier ${String(id)}`,
   };
   if (bankAccount.state === "nothing") {
     return kept === null
@@ -315,7 +323,7 @@ const accountReasons = (
           }),
         ];
   }
-  return bankAccount.state === "question" || bankAccount.value === kept
+  return bankAccount.state === "question" || isKept(bankAccount.value, kept)
     ? []
     : [reason("bank account", "hold", "told", told)];
 };

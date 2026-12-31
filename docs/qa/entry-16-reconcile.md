@@ -20,7 +20,10 @@ Plan entry 16. Branch `KaneNguyen03/fc-16-reconcile` from `main` at `c39b104`, a
 | until 13:29  | the second reading of `5d573d3`: three readers who had not seen the design, and one who tried to refute them, on calibration alone                                                                 |                      |
 | 13:38        | **the mended rules on the page and 28 expectations, 24 of them red**                                                                                                                               | `2606c0b`            |
 | 13:38        | a second helper began to bring the second decider to the mended sentences; done at 13:42, after one of them was made clear                                                                         |                      |
-|              | the engine mended; the judge mended; calibration judged once more; the look rehearsed; faults planted; frozen anew                                                                                 | the next commit      |
+| 14:14, 14:21 | the engine and the judge mended, calibration judged once more, the look rehearsed, faults planted, frozen anew; then words                                                                         | `9388603`, `9e86acc` |
+| until 15:29  | the reading of that mend: two fresh readers, and a third who tried to refute them, on calibration alone; one hole that the mend had opened                                                         |                      |
+| 15:35        | 13 expectations on an account at a bank of two letters, 7 of them red                                                                                                                              | `9491482`            |
+|              | the engine mended a second time, the words that say how a figure of test is read, the way of a missed gate walked to its end, frozen anew                                                          | the next commit      |
 
 ## Commands
 
@@ -52,6 +55,30 @@ Every file that `judge calibration` reads was listed by a hook on the reading of
 **The first run's engine under the frozen judge** (`f902c7c` for `core/src/reconcile.ts` alone): the cases that are not held and not named are none for the merge, 39 for A alone, 30 for B alone and 21 for each way of the clerk who can only choose; the frozen engine has 0, 0, 5, 0 and 1. That is what the mend after the first run moved.
 
 **How often a gate is missed by chance** was reckoned exactly, by adding up one paper after another, not drawn. If papers are alike: 47 papers that are each falsely held at 48 in 219, missed at 15 or more, 0.074 or one time in 14; 71 papers that are each decided without a question at 163 in 516, missed at 17 or fewer, 0.102 or one time in 10. With one supplier to a part: test's parts as golden.md tells them (10, 15 and 21 English papers; 8 and 7 Vietnamese ones with a name one letter off, 3 with a tax number, 7 on no record), each part drawn from the papers of one calibration supplier in that part, over the twelve ways to give out the parts: 0.170 for the false holds, 0.182 for the floor, 0.317 for at least one of the two. If the supplier who is found by its name alone reads like the one whose name is always in question, the floor is missed more often than not (0.54); with either of the others, less than one time in a hundred.
+
+## After the reading of the mend
+
+**Paper by paper against `9e86acc`,** on all 516, by the same script: for the merge no decision, rule, level, state, question or word of a reason moved, nor for A alone, on the true values or after any clerk's answers. For B alone the decisions and all that a table counts are the same too; 18 of its reasons show the record's IBAN in small letters now, since the account that B gives there is no IBAN. `judge calibration` wrote both files byte for byte as they were, and `gate` the same 30% and 24%.
+
+**Accounts drawn against the page's sentence:** the third reader's script, 5,120 pairs of a printed account and a record over 16 banks. The page's own sentence, worked out apart from the engine, says match for 80 and hold for 5,040; the engine and the second decider say the same on every one. At `9e86acc` the engine matched 35 that the page holds.
+
+**The two deciders** on 20,000 papers changed at random, with banks of two letters among the changes: 15,390 alike, 4,314 without an account, 296 with a closed order, no other kind. The second decider was not touched.
+
+**What both readers may miss,** tried on the true values of the 516 papers with one value taken away from both readers and right answers after it: the tax number, 72 of the 164 cases not held by their own rule; the name, 39; both, none, since the clerk is asked for both; one of them with the other in question, none; the account, the invoice number, the date, the total or the order number, none. No paper ended in a match that is none.
+
+**The way of a missed gate, walked once** in a copy outside this repository, with the false split that misses its target (31.8%):
+
+| Step                                       | `tools/reconcile.test.ts`                                                                      |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| test decided, the gate not listed          | red: one gate missed, none listed                                                              |
+| in `evals/misses.json` with another figure | red                                                                                            |
+| with the figure that the command prints    | red: no line of the plan has it                                                                |
+| a line in the plan with the name alone     | red                                                                                            |
+| that line with the figure                  | red: the first paragraph of the page does not have it                                          |
+| the first paragraph with name and figure   | **green;** `table test` still makes the same table, and nothing of the frozen record has moved |
+| a second gate listed that is met           | red                                                                                            |
+
+At the first try the walk was green from the fifth step on, and it had been green with a wrong figure: the test compared names alone and never read the page. It compares the figures now, in the order the command prints them, and reads the first paragraph. In the whole of Vitest this one test alone turns red when test is decided and a gate is missed; the others that are red on the false split are red before the look too, since its keys are not test's.
 
 ## Entry 10's broken engines on dev and on calibration's rounds
 
@@ -135,6 +162,19 @@ One fault planted at a time in the engine, the judge or the command, then taken 
 | the keys of CORD and FATURA stand outside the record          | 1         | the frozen record > holds the gate, the records, the readings and the keys as they are                                 |
 | an account in question without a supplier passes              | 7         | a paper as it is printed > p21-an-account-in-question-and-no-suppl…                                                    |
 | core/package.json stands outside the record                   | 1         | the frozen record > holds the gate, the records, the readings and the keys as they are                                 |
+
+**For the second mend and the missed gate,** 8 more.
+
+| Planted                                                      | Tests red | The first of them                                                      |
+| ------------------------------------------------------------ | --------- | ---------------------------------------------------------------------- |
+| a printed account is folded when it begins like an IBAN      | 7         | a paper as it is printed > p26-the-first-digits-of-the-number-have…    |
+| both are compared without their blanks                       | 7         | a paper as it is printed > p08-a-longer-number-alone-that-ends-lik…    |
+| the record is compared as it is written alone                | 48        | a paper as it is printed > p09-an-iban-is-compared-alone               |
+| the record is compared without its blanks alone              | 6         | a paper as it is printed > p01-the-sort-code-and-the-number-of-the…    |
+| one reading is the record's when the blanks are gone         | 1         | a paper as it is printed > p37-no-reading-is-the-record's              |
+| the record is shown without its blanks beside a printed bank | 2         | a paper as it is printed > p28-the-record-has-no-blank-after-the-b…    |
+| an IBAN on record is shown as it is written                  | 3         | a paper as it is printed > p35-another-iban-is-shown-as-the-printe…    |
+| the figure of a missed gate is not compared                  | 1         | a case that must not go through > misses each line of the gate by name |
 
 ## The look, rehearsed
 

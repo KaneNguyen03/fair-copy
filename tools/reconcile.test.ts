@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { generator } from "../evals/src/intervals.ts";
 import {
   gateFrom,
-  missedGates,
+  gateLines,
   reasonNames,
   type Tally,
 } from "../evals/src/reconciliation.ts";
@@ -246,9 +246,9 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
     (invoice, { suppliers }) => {
       invoice.bankAccount = {
         scheme: "domestic",
-        number: "55779911",
+        number: pick(["55779911", "0855779911"]),
         bankCode: pick([null, null, "200000", "040075"]),
-        bankName: pick([null, "ngân hàng vietcombank"]),
+        bankName: pick([null, "ngân hàng vietcombank", "mb", "mb 08", "vp"]),
       };
       for (const one of suppliers) {
         one.bankAccount = pick([
@@ -256,6 +256,10 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
           "Ngân hàng  Vietcombank 55779911",
           "55779911",
           "20000055779911",
+          "MB 0855779911",
+          "MB 08 55779911",
+          "MB0855779911",
+          "MB 0855 779911",
         ]);
       }
     },
@@ -413,22 +417,30 @@ describe.each(judged)("the decisions on %s", { timeout: 300_000 }, (split) => {
     );
   });
 
-  it("miss no gate that is not told", () => {
+  it("miss no gate that is not told with its figure", () => {
     const { reconciliation } = json<{
       reconciliation: { gate: string; figure: string }[];
     }>("evals/misses.json");
     const listed = split === "test" ? reconciliation : [];
-    expect(missedGates(atOnce, answers, gate())).toEqual(
-      listed.map((one) => one.gate),
-    );
-    const plan = text("docs/plan.md").split("\n");
+    expect(
+      gateLines(atOnce, answers, gate())
+        .filter(({ missed }) => missed)
+        .map((one) => ({ gate: one.gate, figure: one.figure })),
+    ).toEqual(listed);
+    const [, first = ""] = text("docs/reconcile.md").split("\n\n");
+    const places = {
+      "a line of the plan": text("docs/plan.md").split("\n"),
+      "the first paragraph of the page": [first],
+    };
     for (const one of listed) {
-      expect(
-        plan.some(
-          (line) => line.includes(one.gate) && line.includes(one.figure),
-        ),
-        one.gate,
-      ).toBe(true);
+      for (const [place, lines] of Object.entries(places)) {
+        expect(
+          lines.some(
+            (line) => line.includes(one.gate) && line.includes(one.figure),
+          ),
+          `${one.gate}, ${one.figure} in ${place}`,
+        ).toBe(true);
+      }
     }
   });
 
