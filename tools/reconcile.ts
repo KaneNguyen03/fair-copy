@@ -17,8 +17,9 @@ import {
   type Figure,
   type Gate,
   gateFrom,
-  missedGates,
+  gateLines,
   type Outcome,
+  percent,
   tally,
   type Tally,
   unread,
@@ -30,12 +31,12 @@ import { sha256 } from "./score.ts";
 type Files = {
   existsSync: (path: string) => boolean;
   readFileSync: (path: string, encoding: "utf8") => string;
-  writeFileSync: (path: string, data: string) => void;
+  renameSync: (from: string, to: string) => void;
+  writeFileSync: (path: string, data: string, how?: { flag: string }) => void;
 };
 const filesWithoutNodeTypes = "node:fs";
-const { existsSync, readFileSync, writeFileSync }: Files = await import(
-  filesWithoutNodeTypes
-);
+const { existsSync, readFileSync, renameSync, writeFileSync }: Files =
+  await import(filesWithoutNodeTypes);
 type Database = {
   exec: (sql: string) => void;
   prepare: (sql: string) => { all: () => object[] };
@@ -102,12 +103,30 @@ const ruleFields: Record<Input, RegExp> = {
   issueDate: /^issueDate$/u,
   total: /^total$/u,
   poNumber: /^poNumber$/u,
-  quantities: /^lineItems\.\d+\.quantity$/u,
+  quantities: /^row-\d+-quantity$/u,
+};
+
+export const holdsADoubt = (doubtful: Iterable<string>): boolean =>
+  [...doubtful].some((path) =>
+    Object.values(ruleFields).some((field) => field.test(path)),
+  );
+
+const layoutOf = ({ id, language }: Read["entry"]): string =>
+  language === "en"
+    ? "English letterheads"
+    : id.startsWith("generated-vn2-")
+      ? "Vietnamese, layout two"
+      : "Vietnamese, layout one";
+const layouts: Record<string, string> = {
+  "English letterheads": "English",
+  "Vietnamese, layout one": "Vietnamese",
+  "Vietnamese, layout two": "Vietnamese, layout two",
 };
 
 type Seen = {
   read: Read;
   language: string;
+  layout: string;
   doubtful: boolean;
   truth: Paper;
   merged: Paper;
@@ -126,9 +145,8 @@ const seen = (read: Read): Seen => {
   return {
     read,
     language: read.entry.language,
-    doubtful: Object.values(ruleFields).some((field) =>
-      [...read.doubtful].some((path) => field.test(path)),
-    ),
+    layout: layoutOf(read.entry),
+    doubtful: holdsADoubt(read.doubtful),
     truth: paperOf(read.entry.truth),
     merged:
       document === null
@@ -188,7 +206,7 @@ const outcomes = (
   dealt: readonly Dealt[],
   found: readonly Reconciled[],
 ): Outcome[] =>
-  dealt.flatMap(({ round, of, seen: { language, doubtful } }, at) => {
+  dealt.flatMap(({ round, of, seen: { language, layout, doubtful } }, at) => {
     const one = found[at];
     return one === undefined
       ? []
@@ -198,6 +216,7 @@ const outcomes = (
             round,
             supplier: of.facts.supplier,
             language,
+            layout,
             doubtful,
             of,
             found: one,
@@ -245,10 +264,19 @@ export type Report = {
   rounds: number;
   papers: number;
   suppliers: number;
+  cases: { dealt: number; read: number; unread: number; leftOut: number };
   atOnce: Record<string, Record<string, Tally>>;
   answers: Record<string, Record<string, Tally>>;
   questions: Record<string, Questions>;
   doubtful: Record<string, Tally>;
+  byLayout: Record<string, Tally>;
+  outcomesByLayout: {
+    rule: string;
+    outcome: string;
+    layout: string;
+    right: number;
+    of: number;
+  }[];
   decisions: Record<string, Record<string, number>>;
   papersOneByOne: {
     id: string;
@@ -284,6 +312,38 @@ const byGroup = (
     }),
   );
 
+const outcomeRules = {
+  "purchase order": "po",
+  amount: "amount",
+  duplicate: "duplicate",
+} as const;
+
+const outcomesByLayout = (
+  all: readonly Outcome[],
+): Report["outcomesByLayout"] =>
+  Object.entries(outcomeRules).flatMap(([rule, key]) =>
+    [...new Set(all.map(({ of }) => of[key]))].sort().flatMap((outcome) =>
+      Object.keys(layouts).flatMap((layout) => {
+        const members = all.filter(
+          (one) => one.of[key] === outcome && one.layout === layout,
+        );
+        return members.length === 0
+          ? []
+          : [
+              {
+                rule,
+                outcome,
+                layout,
+                right: members.filter(
+                  ({ of, found }) => of.decision === found.decision,
+                ).length,
+                of: members.length,
+              },
+            ];
+      }),
+    ),
+  );
+
 export const report = (split: Split): Report => {
   const dealt = dealtOn(split);
   const by = (engine: (seen: Seen, records: Records) => Reconciled) =>
@@ -300,6 +360,11 @@ export const report = (split: Split): Report => {
     ]),
   ) as Record<Clerk, Answered[]>;
   const rightly = answers["answers rightly"];
+  const cases = roundsOf[split].flatMap(casesOf).length;
+  const withoutAReading = dealt.filter(
+    ({ seen: { read } }) =>
+      read.a.document === null && read.b.document === null,
+  ).length;
   const merged = by(engines["the merge"]);
   const decisions: Report["decisions"] = {};
   for (const { of, found } of merged) {
@@ -311,6 +376,12 @@ export const report = (split: Split): Report => {
     rounds: roundsOf[split].length,
     papers: new Set(dealt.map(({ of }) => of.id)).size,
     suppliers: new Set(dealt.map(({ of }) => of.facts.supplier)).size,
+    cases: {
+      dealt: cases,
+      read: dealt.length - withoutAReading,
+      unread: withoutAReading,
+      leftOut: cases - dealt.length,
+    },
     atOnce: Object.fromEntries(
       Object.entries(engines).map(([name, engine]) => [
         name,
@@ -348,6 +419,15 @@ export const report = (split: Split): Report => {
         ),
       ]),
     ),
+    byLayout: Object.fromEntries(
+      Object.entries(layouts).flatMap(([layout, seed]) => {
+        const members = merged.filter((one) => one.layout === layout);
+        return members.length === 0
+          ? []
+          : [[layout, tally(members, `${split}/the merge/${seed}`)]];
+      }),
+    ),
+    outcomesByLayout: outcomesByLayout(merged),
     decisions,
     papersOneByOne: merged.map(({ id, round, of, found }, at) => ({
       id,
@@ -359,8 +439,6 @@ export const report = (split: Split): Report => {
     })),
   };
 };
-
-const percent = (value: number): string => `${(value * 100).toFixed(1)}%`;
 
 const withInterval = ({ right, of, share, byPaper }: Figure): string =>
   share === null || byPaper === null
@@ -379,17 +457,35 @@ const counted = (found: Record<string, number>): string =>
     .map(([name, count]) => `${name} ${String(count)}`)
     .join("; ") || "none";
 
+const both = (figure: Figure): string[] => [
+  withInterval(figure),
+  suppliersInterval(figure),
+];
+
+export const summary = (found: Report, gate: Gate): string[] => {
+  const { dealt, read, unread: nobody, leftOut } = found.cases;
+  const missed = gateLines(
+    found.atOnce["the merge"]?.["all"] as Tally,
+    found.answers["answers rightly"]?.["all"] as Tally,
+    gate,
+  ).filter((one) => one.missed);
+  return [
+    `${String(dealt)} cases: ${String(read)} with a reading, ${String(nobody)} without one, ${String(leftOut)} sealed and left out.`,
+    `Gates missed: ${missed.map((one) => `${one.gate}, ${one.figure}`).join("; ") || "none"}.`,
+  ];
+};
+
 export const table = (found: Report, gate: Gate): string => {
   const merged = found.atOnce["the merge"] ?? {};
-  const answers = found.answers["answers rightly"] ?? {};
-  const all = merged["all"] as Tally;
-  const missed = missedGates(all, answers["all"] as Tally, gate);
+  const [cases, missed] = summary(found, gate);
   return `${[
     `# Against the shop's records, on ${found.split}`,
     "",
-    `${String(found.papers)} invoices we drew ourselves, ${String(found.suppliers)} suppliers, ${String(found.rounds)} ${found.rounds === 1 ? "set" : "rounds"} of records (docs/reconcile.md). No real document has records. An interval is drawn by paper, each with all its rounds; beside it, where it stands, the one by supplier with the number of suppliers.`,
+    `${String(found.papers)} invoices we drew ourselves, ${String(found.suppliers)} suppliers, ${String(found.rounds)} ${found.rounds === 1 ? "set" : "rounds"} of records (docs/reconcile.md). No real document has records. An interval is drawn by paper, each with all its rounds; beside it stands the one by supplier with the number of suppliers.`,
     "",
-    `Target for false holds ${percent(gate.target)}, floor for papers decided without a question ${percent(gate.floor)}. Gates missed: ${missed.join("; ") || "none"}.`,
+    cases,
+    "",
+    `Target for false holds ${percent(gate.target)}, floor for papers decided without a question ${percent(gate.floor)}. ${String(missed)}`,
     "",
     "## The cases that must not go through",
     "",
@@ -411,8 +507,7 @@ export const table = (found: Report, gate: Gate): string => {
         cases.map((one) => [
           group,
           one.rule,
-          withInterval(one.caught),
-          suppliersInterval(one.caught),
+          ...both(one.caught),
           one.inDoubt,
           one.heldByAnother,
           one.looked,
@@ -436,6 +531,7 @@ export const table = (found: Report, gate: Gate): string => {
         "Cases that end in a match",
         "Matches that are none",
         "Right decision",
+        "By supplier",
         "Right, for wrong reasons",
         "False holds",
       ],
@@ -449,7 +545,7 @@ export const table = (found: Report, gate: Gate): string => {
           one.cases.reduce((sum, { silent }) => sum + silent, 0),
           one.cases.reduce((sum, { matched }) => sum + matched, 0),
           one.wrongMatches,
-          withInterval(one.rightDecision),
+          ...both(one.rightDecision),
           one.rightForWrongReasons,
           `${String(one.falseHolds.right)} of ${String(one.falseHolds.of)}`,
         ]),
@@ -463,6 +559,7 @@ export const table = (found: Report, gate: Gate): string => {
         "Given",
         "Papers",
         "Right decision",
+        "By supplier",
         "Right, for wrong reasons",
         "Cases held by their own rule",
         "Its rule did not hold it and is not named",
@@ -472,21 +569,21 @@ export const table = (found: Report, gate: Gate): string => {
         "False holds",
         "By supplier",
         "Decided without a question",
+        "By supplier",
       ],
       Object.entries(found.atOnce).flatMap(([name, byGroup]) =>
         Object.entries(byGroup).map(([group, one]) => [
           name,
           group,
-          withInterval(one.rightDecision),
+          ...both(one.rightDecision),
           one.rightForWrongReasons,
           `${String(one.cases.reduce((sum, { caught }) => sum + caught.right, 0))} of ${String(one.cases.reduce((sum, { caught }) => sum + caught.of, 0))}`,
           one.cases.reduce((sum, { silent }) => sum + silent, 0),
           one.cases.reduce((sum, { matched }) => sum + matched, 0),
           one.wrongMatches,
           `${String(one.trueMatches.found)} of ${String(one.trueMatches.of)}`,
-          withInterval(one.falseHolds),
-          suppliersInterval(one.falseHolds),
-          withInterval(one.withoutAQuestion),
+          ...both(one.falseHolds),
+          ...both(one.withoutAQuestion),
         ]),
       ),
     ),
@@ -540,12 +637,75 @@ export const table = (found: Report, gate: Gate): string => {
     "## Papers with a doubtful value among those the rules need",
     "",
     ...rows(
-      ["Papers", "Right decision", "False holds", "Matches that are none"],
+      [
+        "Papers",
+        "Right decision",
+        "By supplier",
+        "False holds",
+        "By supplier",
+        "Matches that are none",
+      ],
       Object.entries(found.doubtful).map(([name, one]) => [
         name,
-        withInterval(one.rightDecision),
-        withInterval(one.falseHolds),
+        ...both(one.rightDecision),
+        ...both(one.falseHolds),
         one.wrongMatches,
+      ]),
+    ),
+    "",
+    "## By layout",
+    "",
+    "At once, on the merged reading. The three English letterheads stand in every split; the second Vietnamese layout stands in test alone, so on calibration the first is every Vietnamese paper.",
+    "",
+    ...rows(
+      [
+        "Layout",
+        "Bank cases held by their rule",
+        "Duplicate cases held by theirs",
+        "Matches that are none",
+        "True matches found",
+        "Right decision",
+        "By supplier",
+        "False holds",
+        "By supplier",
+        "Decided without a question",
+        "By supplier",
+      ],
+      Object.entries(found.byLayout).map(([layout, one]) => [
+        layout,
+        ...one.cases.map(
+          ({ caught: { right, of } }) => `${String(right)} of ${String(of)}`,
+        ),
+        one.wrongMatches,
+        `${String(one.trueMatches.found)} of ${String(one.trueMatches.of)}`,
+        ...both(one.rightDecision),
+        ...both(one.falseHolds),
+        ...both(one.withoutAQuestion),
+      ]),
+    ),
+    "",
+    "The outcomes of three rules as the records were dealt, by layout: how many of the papers that carry one are decided rightly.",
+    "",
+    ...rows(
+      ["Rule", "Outcome", ...Object.keys(found.byLayout)],
+      [
+        ...new Set(
+          found.outcomesByLayout.map(
+            ({ rule, outcome }) => `${rule}|${outcome}`,
+          ),
+        ),
+      ].map((name) => [
+        ...name.split("|"),
+        ...Object.keys(found.byLayout).map((layout) => {
+          const one = found.outcomesByLayout.find(
+            (member) =>
+              `${member.rule}|${member.outcome}` === name &&
+              member.layout === layout,
+          );
+          return one === undefined
+            ? "none"
+            : `${String(one.right)} of ${String(one.of)}`;
+        }),
       ]),
     ),
   ].join("\n")}\n`;
@@ -557,6 +717,11 @@ const resultPath = (split: Split, kind: "json" | "md"): string =>
   `evals/results/reconcile-${split}.${kind}`;
 
 export const gate = (): Gate => json<Gate>(gatePath);
+
+const writtenWhole = (path: string, data: string): void => {
+  writeFileSync(`${path}.part`, data, { flag: "wx" });
+  renameSync(`${path}.part`, path);
+};
 
 const doors: Record<string, string> = {
   "@fair-copy/core": "core/src/index.ts",
@@ -590,7 +755,9 @@ export const filesBehind = (start: string): string[] => {
 
 const inputs = (["calibration", "test"] as const).flatMap((split) => [
   ...roundsOf[split].flatMap((round) => [seedPath(round), casesPath(round)]),
-  `evals/keys/generated-${split}.json`,
+  ...["generated", "cord", "fatura"].map(
+    (source) => `evals/keys/${source}-${split}.json`,
+  ),
   ...["extractor-a", "extractor-b"].flatMap((reader) => [
     `evals/predictions/${reader}-${split}.json`,
     `evals/features/${reader}-${split}.json`,
@@ -602,6 +769,7 @@ export const asItStands = (): FrozenRecord =>
   Object.fromEntries(
     [
       ...filesBehind("tools/reconcile.ts"),
+      "core/package.json",
       gatePath,
       ...inputs,
       "docs/golden/readability.json",
@@ -633,8 +801,15 @@ export const refusal = (
 const written = (value: unknown, indent = 1): string =>
   `${JSON.stringify(value, null, indent)}\n`;
 
+type Process = { argv: string[]; stdout: { write: (text: string) => void } };
 const processWithoutNodeTypes = "node:process";
-const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
+const { argv, stdout }: Process = await import(processWithoutNodeTypes);
+
+const tabled = (split: Split): void => {
+  const found = json<Report>(resultPath(split, "json"));
+  stdout.write(`${summary(found, gate()).join("\n")}\n`);
+  writtenWhole(resultPath(split, "md"), table(found, gate()));
+};
 
 if (argv[1]?.endsWith("tools/reconcile.ts")) {
   const [, , step, split] = argv;
@@ -647,6 +822,11 @@ if (argv[1]?.endsWith("tools/reconcile.ts")) {
   } else if (step === "freeze") {
     writeFileSync(recordPath, written(asItStands(), 2));
   } else if (
+    step === "table" &&
+    (split === "calibration" || split === "test")
+  ) {
+    tabled(split);
+  } else if (
     step === "judge" &&
     (split === "calibration" || split === "test")
   ) {
@@ -658,12 +838,11 @@ if (argv[1]?.endsWith("tools/reconcile.ts")) {
     if (refused !== null) {
       throw new Error(refused);
     }
-    const found = report(split);
-    writeFileSync(resultPath(split, "json"), written(found));
-    writeFileSync(resultPath(split, "md"), table(found, gate()));
+    writtenWhole(resultPath(split, "json"), written(report(split)));
+    tabled(split);
   } else {
     throw new Error(
-      "node tools/reconcile.ts gate | freeze | judge calibration | judge test",
+      "node tools/reconcile.ts gate | freeze | judge <split> | table <split>",
     );
   }
 }

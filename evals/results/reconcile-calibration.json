@@ -3,6 +3,12 @@
  "rounds": 4,
  "papers": 129,
  "suppliers": 5,
+ "cases": {
+  "dealt": 516,
+  "read": 516,
+  "unread": 0,
+  "leftOut": 0
+ },
  "atOnce": {
   "the merge": {
    "all": {
@@ -3729,6 +3735,500 @@
    }
   }
  },
+ "byLayout": {
+  "English letterheads": {
+   "papers": 83,
+   "rightDecision": {
+    "right": 254,
+    "of": 332,
+    "share": 0.7650602409638554,
+    "papers": 83,
+    "suppliers": 3,
+    "byPaper": {
+     "lower": 0.7198795180722891,
+     "upper": 0.8132530120481928,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.6538461538461539,
+     "upper": 0.8275862068965517,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 80,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 82,
+      "of": 83,
+      "share": 0.9879518072289156,
+      "papers": 83,
+      "suppliers": 3,
+      "byPaper": {
+       "lower": 0.9518072289156626,
+       "upper": 1,
+       "by": "bootstrap"
+      },
+      "bySupplier": {
+       "lower": 0.9615384615384616,
+       "upper": 1,
+       "by": "bootstrap"
+      }
+     },
+     "inDoubt": 24,
+     "heldByAnother": 0,
+     "looked": 1,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 29,
+      "of": 31,
+      "share": 0.9354838709677419,
+      "papers": 28,
+      "suppliers": 3,
+      "byPaper": {
+       "lower": 0.8064516129032258,
+       "upper": 1,
+       "by": "bootstrap"
+      },
+      "bySupplier": {
+       "lower": 0.8181818181818182,
+       "upper": 1,
+       "by": "bootstrap"
+      }
+     },
+     "inDoubt": 7,
+     "heldByAnother": 2,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 38,
+    "of": 150,
+    "share": 0.25333333333333335,
+    "papers": 83,
+    "suppliers": 3,
+    "byPaper": {
+     "lower": 0.16083916083916083,
+     "upper": 0.3561643835616438,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.10869565217391304,
+     "upper": 0.3673469387755102,
+     "by": "bootstrap"
+    }
+   },
+   "falseHoldsByRule": {
+    "bank account": 38
+   },
+   "oneReadingFits": 33,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 45,
+    "of": 78
+   },
+   "withoutAQuestion": {
+    "right": 162,
+    "of": 332,
+    "share": 0.4879518072289157,
+    "papers": 83,
+    "suppliers": 3,
+    "byPaper": {
+     "lower": 0.4006024096385542,
+     "upper": 0.5843373493975904,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.28846153846153844,
+     "upper": 0.6293103448275862,
+     "by": "bootstrap"
+    }
+   }
+  },
+  "Vietnamese, layout one": {
+   "papers": 46,
+   "rightDecision": {
+    "right": 80,
+    "of": 184,
+    "share": 0.43478260869565216,
+    "papers": 46,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0.3423913043478261,
+     "upper": 0.5217391304347826,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.37037037037037035,
+     "upper": 0.5263157894736842,
+     "by": "bootstrap"
+    }
+   },
+   "rightForWrongReasons": 79,
+   "cases": [
+    {
+     "rule": "bank account",
+     "caught": {
+      "right": 0,
+      "of": 0,
+      "share": null,
+      "papers": 0,
+      "suppliers": 0,
+      "byPaper": null,
+      "bySupplier": null
+     },
+     "inDoubt": 0,
+     "heldByAnother": 0,
+     "looked": 0,
+     "matched": 0,
+     "silent": 0
+    },
+    {
+     "rule": "duplicate",
+     "caught": {
+      "right": 31,
+      "of": 50,
+      "share": 0.62,
+      "papers": 35,
+      "suppliers": 2,
+      "byPaper": {
+       "lower": 0.4807692307692308,
+       "upper": 0.7555555555555555,
+       "by": "bootstrap"
+      },
+      "bySupplier": {
+       "lower": 0.5666666666666667,
+       "upper": 0.7,
+       "by": "bootstrap"
+      }
+     },
+     "inDoubt": 19,
+     "heldByAnother": 9,
+     "looked": 10,
+     "matched": 0,
+     "silent": 0
+    }
+   ],
+   "falseHolds": {
+    "right": 10,
+    "of": 69,
+    "share": 0.14492753623188406,
+    "papers": 40,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0.0547945205479452,
+     "upper": 0.26666666666666666,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0.11764705882352941,
+     "upper": 0.2222222222222222,
+     "by": "bootstrap"
+    }
+   },
+   "falseHoldsByRule": {
+    "bank account": 10
+   },
+   "oneReadingFits": 0,
+   "wrongMatches": 0,
+   "trueMatches": {
+    "found": 0,
+    "of": 44
+   },
+   "withoutAQuestion": {
+    "right": 1,
+    "of": 184,
+    "share": 0.005434782608695652,
+    "papers": 46,
+    "suppliers": 2,
+    "byPaper": {
+     "lower": 0,
+     "upper": 0.016304347826086956,
+     "by": "bootstrap"
+    },
+    "bySupplier": {
+     "lower": 0,
+     "upper": 0.013157894736842105,
+     "by": "bootstrap"
+    }
+   }
+  }
+ },
+ "outcomesByLayout": [
+  {
+   "rule": "purchase order",
+   "outcome": "closed",
+   "layout": "English letterheads",
+   "right": 12,
+   "of": 18
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total",
+   "layout": "English letterheads",
+   "right": 34,
+   "of": 42
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total",
+   "layout": "Vietnamese, layout one",
+   "right": 25,
+   "of": 69
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total, another firm near",
+   "layout": "English letterheads",
+   "right": 6,
+   "of": 6
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total, another firm near",
+   "layout": "Vietnamese, layout one",
+   "right": 6,
+   "of": 14
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total, closed near",
+   "layout": "English letterheads",
+   "right": 7,
+   "of": 9
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "found by total, closed near",
+   "layout": "Vietnamese, layout one",
+   "right": 7,
+   "of": 11
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "missing",
+   "layout": "English letterheads",
+   "right": 4,
+   "of": 7
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no order named",
+   "layout": "English letterheads",
+   "right": 4,
+   "of": 4
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no order named",
+   "layout": "Vietnamese, layout one",
+   "right": 18,
+   "of": 20
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no supplier",
+   "layout": "English letterheads",
+   "right": 59,
+   "of": 83
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "no supplier",
+   "layout": "Vietnamese, layout one",
+   "right": 19,
+   "of": 65
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "open",
+   "layout": "English letterheads",
+   "right": 107,
+   "of": 137
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "other supplier",
+   "layout": "English letterheads",
+   "right": 15,
+   "of": 18
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "several by total",
+   "layout": "English letterheads",
+   "right": 6,
+   "of": 8
+  },
+  {
+   "rule": "purchase order",
+   "outcome": "several by total",
+   "layout": "Vietnamese, layout one",
+   "right": 5,
+   "of": 5
+  },
+  {
+   "rule": "amount",
+   "outcome": "cap",
+   "layout": "English letterheads",
+   "right": 16,
+   "of": 19
+  },
+  {
+   "rule": "amount",
+   "outcome": "exact",
+   "layout": "English letterheads",
+   "right": 131,
+   "of": 169
+  },
+  {
+   "rule": "amount",
+   "outcome": "exact",
+   "layout": "Vietnamese, layout one",
+   "right": 29,
+   "of": 84
+  },
+  {
+   "rule": "amount",
+   "outcome": "no order",
+   "layout": "English letterheads",
+   "right": 29,
+   "of": 37
+  },
+  {
+   "rule": "amount",
+   "outcome": "no order",
+   "layout": "Vietnamese, layout one",
+   "right": 23,
+   "of": 25
+  },
+  {
+   "rule": "amount",
+   "outcome": "no supplier",
+   "layout": "English letterheads",
+   "right": 59,
+   "of": 83
+  },
+  {
+   "rule": "amount",
+   "outcome": "no supplier",
+   "layout": "Vietnamese, layout one",
+   "right": 19,
+   "of": 65
+  },
+  {
+   "rule": "amount",
+   "outcome": "outside",
+   "layout": "English letterheads",
+   "right": 12,
+   "of": 14
+  },
+  {
+   "rule": "amount",
+   "outcome": "within",
+   "layout": "English letterheads",
+   "right": 7,
+   "of": 10
+  },
+  {
+   "rule": "amount",
+   "outcome": "within",
+   "layout": "Vietnamese, layout one",
+   "right": 9,
+   "of": 10
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "eight days",
+   "layout": "English letterheads",
+   "right": 14,
+   "of": 15
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "eight days",
+   "layout": "Vietnamese, layout one",
+   "right": 5,
+   "of": 5
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "no supplier",
+   "layout": "English letterheads",
+   "right": 59,
+   "of": 83
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "no supplier",
+   "layout": "Vietnamese, layout one",
+   "right": 19,
+   "of": 65
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "none",
+   "layout": "English letterheads",
+   "right": 142,
+   "of": 188
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "none",
+   "layout": "Vietnamese, layout one",
+   "right": 12,
+   "of": 59
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "number",
+   "layout": "English letterheads",
+   "right": 17,
+   "of": 17
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "number",
+   "layout": "Vietnamese, layout one",
+   "right": 20,
+   "of": 25
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "other supplier",
+   "layout": "English letterheads",
+   "right": 8,
+   "of": 15
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "other supplier",
+   "layout": "Vietnamese, layout one",
+   "right": 4,
+   "of": 5
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "seven days",
+   "layout": "English letterheads",
+   "right": 14,
+   "of": 14
+  },
+  {
+   "rule": "duplicate",
+   "outcome": "seven days",
+   "layout": "Vietnamese, layout one",
+   "right": 20,
+   "of": 25
+  }
+ ],
  "decisions": {
   "on hold": {
    "on hold": 216,

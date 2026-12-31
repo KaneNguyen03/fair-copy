@@ -1,10 +1,16 @@
-import type { Document, Money } from "./document.generated.ts";
-import type { Merged } from "./merge.ts";
+import type { BankAccount, Document, Money } from "./document.generated.ts";
+import { type Merged, pairedLines } from "./merge.ts";
 import { normaliseIdentifier, normaliseName } from "./normalise.ts";
 
+export type Unusable = "a text that is no value" | "something unreadable";
 export type Given<T> =
   | { state: "accepted"; value: T }
-  | { state: "question"; a: T | null; b: T | null }
+  | {
+      state: "question";
+      a: T | null;
+      b: T | null;
+      unusable?: { a: Unusable | null; b: Unusable | null };
+    }
   | { state: "nothing" };
 
 export type Paper = {
@@ -102,15 +108,22 @@ const shown = (value: unknown): string =>
       ? `${String((value as Money).minor)} ${(value as Money).currency}`
       : String(value);
 
-const said = <T>(given: Given<T>): string =>
-  given.state === "accepted"
-    ? shown(given.value)
-    : given.state === "question"
-      ? `A reads ${shown(given.a)}, B reads ${shown(given.b)}`
-      : "nothing";
+const said = <T>(given: Given<T>): string => {
+  if (given.state !== "question") {
+    return given.state === "accepted" ? shown(given.value) : "nothing";
+  }
+  const [a, b] = [
+    shown(given.a ?? given.unusable?.a ?? null),
+    shown(given.b ?? given.unusable?.b ?? null),
+  ];
+  return readings(given).length === 0 && a === b
+    ? a
+    : `A reads ${a}, B reads ${b}`;
+};
 
+const dashes = /[\u2010-\u2015\u2212]/gu;
 const identifier = (text: string): string => {
-  const read = normaliseIdentifier(text);
+  const read = normaliseIdentifier(text.replace(dashes, "-"));
   return read.kind === "ok" ? read.value : text;
 };
 const nameOf = (text: string): string => {
@@ -118,6 +131,18 @@ const nameOf = (text: string): string => {
   return read.kind === "ok" ? read.value : text;
 };
 const bare = (text: string): string => text.replace(/\s+/gu, "").toUpperCase();
+const accountIn = (text: string): string =>
+  /^[A-Z]{2}\d{2}/u.test(bare(text)) ? bare(text) : nameOf(text);
+
+export const accountWithBank = ({
+  scheme,
+  number,
+  bankCode,
+  bankName,
+}: BankAccount): string =>
+  scheme === "iban"
+    ? number
+    : accountIn(`${bankCode ?? bankName ?? "(no bank)"} ${number}`);
 
 export const withinOneLetter = (one: string, other: string): boolean => {
   const [a, b] = [Array.from(one), Array.from(other)];
@@ -138,30 +163,32 @@ export const withinOneLetter = (one: string, other: string): boolean => {
 const only = <T>(found: readonly T[]): T | null =>
   found.length === 1 ? (found[0] ?? null) : null;
 
-const byTaxId = (id: string, { suppliers }: Records): Supplier | null =>
-  only(suppliers.filter(({ taxId }) => taxId !== null && bare(taxId) === id));
+const byTaxId = (id: string, { suppliers }: Records): Supplier[] =>
+  suppliers.filter(({ taxId }) => taxId !== null && bare(taxId) === id);
 
-const byName = (name: string, { suppliers }: Records): Supplier | null =>
-  only(suppliers.filter((one) => withinOneLetter(nameOf(one.name), name)));
+const byName = (name: string, { suppliers }: Records): Supplier[] =>
+  suppliers.filter((one) => withinOneLetter(nameOf(one.name), name));
 
-type Found = { suppliers: Supplier[]; sure: boolean };
+type Found = { suppliers: Supplier[]; several: Supplier[]; sure: boolean };
 
 const suppliersOf = (
   { supplierTaxId, supplierName }: Paper,
   records: Records,
 ): Found => {
   if (supplierTaxId.state === "accepted") {
-    const found = byTaxId(supplierTaxId.value, records);
+    const found = only(byTaxId(supplierTaxId.value, records));
     if (found !== null) {
-      return { suppliers: [found], sure: true };
+      return { suppliers: [found], several: [], sure: true };
     }
   }
-  const found = [
+  const fitting = [
     ...readings(supplierTaxId).map((id) => byTaxId(id, records)),
     ...readings(supplierName).map((name) => byName(name, records)),
-  ].filter((one) => one !== null);
+  ];
+  const each = (some: Supplier[][]): Supplier[] => [...new Set(some.flat())];
   return {
-    suppliers: [...new Set(found)],
+    suppliers: each(fitting.filter(({ length }) => length === 1)),
+    several: each(fitting.filter(({ length }) => length > 1)),
     sure:
       supplierTaxId.state !== "question" && supplierName.state !== "question",
   };
@@ -193,15 +220,23 @@ const notAccepted = (paper: Paper, inputs: readonly Input[]): Input[] =>
       : given.state !== "accepted";
   });
 
+const idsOf = (suppliers: readonly Supplier[]): string | null =>
+  suppliers.map(({ id }) => `supplier ${String(id)}`).join(", ") || null;
+const namesOf = (suppliers: readonly Supplier[]): string =>
+  suppliers.map(({ name }) => name).join("; ");
+
 const supplierReasons = (
   paper: Paper,
-  { suppliers, sure }: Found,
+  { suppliers, several, sure }: Found,
 ): Reason[] => {
   const { supplierTaxId, supplierName, bankAccount } = paper;
   const told = {
     paper: `tax number ${said(supplierTaxId)}; name ${said(supplierName)}`,
-    record: suppliers.map(({ name }) => name).join("; ") || "nobody",
-    id: suppliers.map(({ id }) => `supplier ${String(id)}`).join(", ") || null,
+    ...(suppliers.length > 0
+      ? { record: namesOf(suppliers), id: idsOf(suppliers) }
+      : several.length > 0
+        ? { record: `several fit: ${namesOf(several)}`, id: idsOf(several) }
+        : { record: "nobody", id: null }),
   };
   const inputs = ["supplierTaxId", "supplierName"] as const;
   if (suppliers.length > 0) {
@@ -241,14 +276,16 @@ const accountInQuestion = (
     return [];
   }
   const accounts = suppliers.flatMap((one) =>
-    one.bankAccount === null ? [] : [bare(one.bankAccount)],
+    one.bankAccount === null ? [] : [accountIn(one.bankAccount)],
   );
   return [
     reason("bank account", "hold", "in doubt", {
       paper: said(bankAccount),
-      record: accounts.join("; ") || "no account",
-      id:
-        suppliers.map(({ id }) => `supplier ${String(id)}`).join(", ") || null,
+      record:
+        suppliers.length === 0
+          ? "no supplier found"
+          : accounts.join("; ") || "no account",
+      id: idsOf(suppliers),
       waitsFor: ["bankAccount"],
       oneReadingFits: readings(bankAccount).some((one) =>
         accounts.includes(one),
@@ -262,7 +299,7 @@ const accountReasons = (
   supplier: Supplier,
 ): Reason[] => {
   const kept =
-    supplier.bankAccount === null ? null : bare(supplier.bankAccount);
+    supplier.bankAccount === null ? null : accountIn(supplier.bankAccount);
   const told = {
     paper: said(bankAccount),
     record: kept ?? "no account",
@@ -293,9 +330,10 @@ const duplicateReasons = (
 ): Reason[] => {
   const { number, total, issueDate } = paper;
   const mine = invoices.filter((one) => one.supplier === supplier.id);
+  const numbers = readings(number).map(identifier);
   const hits = [
     ...mine
-      .filter((one) => readings(number).includes(identifier(one.number)))
+      .filter((one) => numbers.includes(identifier(one.number)))
       .map((one) => ({ one, sure: number.state === "accepted" })),
     ...mine
       .filter(
@@ -415,8 +453,9 @@ const orderReasons = (
     ];
   }
   if (poNumber.state === "accepted") {
+    const printed = identifier(poNumber.value);
     const named = orders.filter(
-      (one) => one.number !== null && identifier(one.number) === poNumber.value,
+      (one) => one.number !== null && identifier(one.number) === printed,
     );
     const mine = named.filter((one) => one.supplier === supplier.id);
     const open = mine.filter((one) => one.status === "open");
@@ -555,6 +594,10 @@ const rowsOf = (document: Document): Cells[] =>
     ? (document.lineItems.rows as unknown as Cells[])
     : [];
 
+type Line = Parameters<typeof pairedLines>[0][number];
+const linesOf = (document: Document | null): Line[] =>
+  document === null ? [] : (rowsOf(document) as unknown as Line[]);
+
 const valueAt = <T>(
   document: Document | null,
   path: string | null,
@@ -571,9 +614,7 @@ const paperBy = (document: Document, look: Look): Paper => {
   return {
     supplierTaxId: look("supplierTaxId", ({ id }: { id: string }) => id),
     supplierName: look("supplierName", same<string>),
-    bankAccount: look("bankAccount", ({ number }: { number: string }) =>
-      bare(number),
-    ),
+    bankAccount: look("bankAccount", accountWithBank),
     number: look("number", same<string>),
     issueDate: look("issueDate", same<string>),
     total: look("total", same<Money>),
@@ -587,37 +628,61 @@ const paperBy = (document: Document, look: Look): Paper => {
   };
 };
 
+const unusableAt = (
+  document: Document | null,
+  path: string | null,
+): Unusable | null => {
+  const field = path === null ? null : fieldAt(document, path);
+  return field?.status === "unreadable"
+    ? "something unreadable"
+    : field?.status === "read" && (field.value ?? null) === null
+      ? "a text that is no value"
+      : null;
+};
+
 export const paperOf = (document: Document): Paper =>
   paperBy(document, (path, as) => {
     const value = valueAt(document, path, as);
+    const unusable = unusableAt(document, path);
     return value !== null
       ? { state: "accepted", value }
-      : fieldAt(document, path)?.status === "read"
-        ? { state: "question", a: null, b: null }
+      : unusable !== null
+        ? {
+            state: "question",
+            a: null,
+            b: null,
+            unusable: { a: unusable, b: unusable },
+          }
         : nothing;
   });
 
 export const paperFrom = (
-  { document, places }: Merged,
+  { document }: Merged,
   a: Document | null,
   b: Document | null,
   accepted: (path: string) => boolean,
 ): Paper => {
-  const known = new Map(places.map((place) => [place.path, place]));
-  return paperBy(document, (path, as) => {
-    const place = known.get(path);
-    if (place === undefined) {
-      return fieldAt(document, path)?.status === "read"
-        ? { state: "question", a: null, b: null }
-        : nothing;
+  const lines = pairedLines(linesOf(a), linesOf(b));
+  const pathIn = (reader: "a" | "b", path: string): string | null => {
+    const row = /^lineItems\.(\d+)\./u.exec(path)?.[1];
+    if (row === undefined) {
+      return path;
     }
+    const line = lines[Number(row)]?.[reader] ?? null;
+    return line === null ? null : `lineItems.${String(line)}.quantity`;
+  };
+  return paperBy(document, (path, as) => {
     const value = accepted(path) ? valueAt(document, path, as) : null;
-    return value !== null
-      ? { state: "accepted", value }
-      : {
-          state: "question",
-          a: valueAt(a, place.a, as),
-          b: valueAt(b, place.b, as),
-        };
+    if (value !== null) {
+      return { state: "accepted", value };
+    }
+    const [inA, inB] = [pathIn("a", path), pathIn("b", path)];
+    const given = { a: valueAt(a, inA, as), b: valueAt(b, inB, as) };
+    const unusable = { a: unusableAt(a, inA), b: unusableAt(b, inB) };
+    return [...Object.values(given), ...Object.values(unusable)].some(
+      (one) => one !== null,
+    )
+      ? { state: "question", ...given, unusable }
+      : nothing;
   });
 };

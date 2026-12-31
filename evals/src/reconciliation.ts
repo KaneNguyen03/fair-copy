@@ -20,6 +20,8 @@ import {
 
 export type Case = {
   id: string;
+  po: string;
+  amount: string;
   bank: string;
   duplicate: string;
   decision: Decision;
@@ -164,6 +166,7 @@ export type Outcome = {
   round: string;
   supplier: string;
   language: string;
+  layout: string;
   doubtful: boolean;
   of: Case;
   found: Reconciled;
@@ -339,24 +342,66 @@ export const gateFrom = ({ falseHolds, withoutAQuestion }: Tally): Gate => ({
   floor: Math.floor((withoutAQuestion.byPaper?.lower ?? 0) * 100) / 100,
 });
 
-export const missedGates = (
+export type GateLine = { gate: string; figure: string; missed: boolean };
+
+export const percent = (value: number): string =>
+  `${(value * 100).toFixed(1)}%`;
+
+export const gateLines = (
   atOnce: Tally,
   answers: Tally,
   { target, floor }: Gate,
-): string[] => [
-  ...(atOnce.cases.some(({ matched }) => matched > 0)
-    ? ["threshold 5, a case that ends in a match"]
-    : []),
-  ...(atOnce.cases.some(({ silent }) => silent > 0)
-    ? ["threshold 5, a rule that did not run and is not named"]
-    : []),
-  ...(answers.cases.some(({ caught: { right, of } }) => right < of)
-    ? ["threshold 5, a case not held by its own rule after the answers"]
-    : []),
-  ...((atOnce.falseHolds.share ?? 0) > target
-    ? ["threshold 5, false holds"]
-    : []),
-  ...((atOnce.withoutAQuestion.share ?? 0) < floor
-    ? ["threshold 5, decided without a question"]
-    : []),
-];
+): GateLine[] => {
+  const over = (
+    { cases }: Tally,
+    what: (one: CaseTally) => number,
+  ): [number, number] => [
+    cases.reduce((sum, one) => sum + what(one), 0),
+    cases.reduce((sum, { caught }) => sum + caught.of, 0),
+  ];
+  const none = (gate: string, [count, of]: [number, number]): GateLine => ({
+    gate: `threshold 5, ${gate}`,
+    figure: `${String(count)} of ${String(of)}`,
+    missed: count > 0,
+  });
+  const [held, asked] = [atOnce.falseHolds, atOnce.withoutAQuestion].map(
+    ({ share }) => share,
+  );
+  return [
+    none(
+      "a case that ends in a match",
+      over(atOnce, ({ matched }) => matched),
+    ),
+    none(
+      "a rule that did not run and is not named",
+      over(atOnce, ({ silent }) => silent),
+    ),
+    none(
+      "a case not held by its own rule after the answers",
+      over(answers, ({ caught }) => caught.of - caught.right),
+    ),
+    none("a match that is none", [
+      atOnce.wrongMatches + answers.wrongMatches,
+      atOnce.rightDecision.of + answers.rightDecision.of,
+    ]),
+    {
+      gate: "threshold 5, false holds",
+      figure: percent(held ?? 0),
+      missed: (held ?? 0) > target,
+    },
+    {
+      gate: "threshold 5, decided without a question",
+      figure: percent(asked ?? 0),
+      missed: (asked ?? 0) < floor,
+    },
+  ];
+};
+
+export const missedGates = (
+  atOnce: Tally,
+  answers: Tally,
+  gate: Gate,
+): string[] =>
+  gateLines(atOnce, answers, gate).flatMap((one) =>
+    one.missed ? [one.gate] : [],
+  );

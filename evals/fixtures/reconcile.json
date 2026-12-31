@@ -906,7 +906,7 @@
         },
         "decision": "on hold",
         "reasons": ["hold: bank account"],
-        "words": ["no bank 55779911", "200000 55779911"]
+        "words": ["(no bank) 55779911", "200000 55779911"]
       },
       {
         "id": "p04-a-record-without-a-bank",
@@ -930,7 +930,7 @@
         },
         "decision": "on hold",
         "reasons": ["hold: bank account"],
-        "words": ["no bank 55779911"]
+        "words": ["(no bank) 55779911"]
       },
       {
         "id": "p06-the-bank's-name-and-the-number-of-the-record",

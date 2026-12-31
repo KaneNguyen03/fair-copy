@@ -4,32 +4,58 @@ Plan entry 16. Branch `KaneNguyen03/fc-16-reconcile` from `main` at `c39b104`, a
 
 ## The order of the work, on 31 December 2026 (UTC)
 
-| Time         | What                                                                                                                                                                             | Commit    |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 09:31        | the two Notes of the closing look at entry 15, words only                                                                                                                        | `a57e741` |
-| 09:42        | **the rules, the reasons and their order, how the engine is judged, the gate, the rule for its target, threshold 5 in the plan, and 39 expectations by hand,** before any engine | `3369e81` |
-| 09:43        | a helper began the second decider from section 2 of the plan and the shape of the records; done at 09:46                                                                         |           |
-|              | the engine; all 39 expectations came out on its first run                                                                                                                        |           |
-|              | the four rounds of records for calibration; `npm run golden` left every other file as it was                                                                                     |           |
-|              | the two deciders held against each other: two rules of the engine mended by the plan's words, four expectations added                                                            |           |
-| 10:29        | **the engine, the second decider and the records pushed**                                                                                                                        | `f902c7c` |
-| **10:29:53** | **the first run on a reading,** calibration; the target and the floor set by the pushed rule                                                                                     |           |
-|              | a hold for an unknown supplier names the rules that did not run; two columns added; no decision moved                                                                            |           |
+| Time         | What                                                                                                                                                                                               | Commit               |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 09:31        | the two Notes of the closing look at entry 15, words only                                                                                                                                          | `a57e741`            |
+| 09:42        | **the rules, the reasons and their order, how the engine is judged, the gate, the rule for its target, threshold 5 in the plan, and 39 expectations by hand,** before any engine                   | `3369e81`            |
+| 09:43        | a helper began the second decider from section 2 of the plan and the shape of the records; done at 09:46                                                                                           |                      |
+|              | the engine; all 39 expectations came out on its first run                                                                                                                                          |                      |
+|              | the four rounds of records for calibration; `npm run golden` left every other file as it was                                                                                                       |                      |
+|              | the two deciders held against each other: two rules of the engine mended by the plan's words, four expectations added                                                                              |                      |
+| 10:29        | **the engine, the second decider and the records pushed**                                                                                                                                          | `f902c7c`            |
+| **10:29:53** | **the first run on a reading,** calibration; the target and the floor set by the pushed rule                                                                                                       |                      |
+|              | a hold for an unknown supplier names the rules that did not run; two columns added; no decision moved                                                                                              |                      |
+| from 10:31   | the labels of test's 71 cases counted by language, by outcome and by how the supplier stands on record, to write the expectations ([test-looks.md](../evals/test-looks.md)); no engine run on them |                      |
+| 10:42, 10:44 | calibration judged, the gate and the frozen record; the second commit mends the layout of two JSON files                                                                                           | `db8e5e3`, `5d573d3` |
+| until 13:29  | the second reading of `5d573d3`: three readers who had not seen the design, and one who tried to refute them, on calibration alone                                                                 |                      |
+| 13:38        | **the mended rules on the page and 28 expectations, 24 of them red**                                                                                                                               | `2606c0b`            |
+| 13:38        | a second helper began to bring the second decider to the mended sentences; done at 13:42, after one of them was made clear                                                                         |                      |
+|              | the engine mended; the judge mended; calibration judged once more; the look rehearsed; faults planted; frozen anew                                                                                 | the next commit      |
 
 ## Commands
 
-| Command                                     | Result                                                                                                               |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `npm run golden`                            | test, dev and every other file unchanged; `db/seed-calibration-*.sql` and `docs/golden/cases-calibration-*.json` new |
-| `node tools/reconcile.ts gate`              | `evals/reconcile.gate.json`: false holds at most 30%, at least 24% without a question                                |
-| `node tools/reconcile.ts judge calibration` | `evals/results/reconcile-calibration.*`; no gate missed                                                              |
-| `node tools/reconcile.ts freeze`            | `evals/reconcile.frozen.json`, 55 files, found by following the imports                                              |
+| Command                                     | Result                                                                                                                      |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `npm run golden`                            | test, dev and every other file unchanged; `db/seed-calibration-*.sql` and `docs/golden/cases-calibration-*.json` new        |
+| `node tools/reconcile.ts gate`              | `evals/reconcile.gate.json`: false holds at most 30%, at least 24% without a question                                       |
+| `node tools/reconcile.ts judge calibration` | `evals/results/reconcile-calibration.*`; no gate missed                                                                     |
+| `node tools/reconcile.ts freeze`            | `evals/reconcile.frozen.json`, 60 files since the second reading, 55 before; the modules are found by following the imports |
+
+Every file that `judge calibration` reads was listed by a hook on the reading of files and modules: 53, of which the record holds 52. The other is the file of decisions that the command has just written.
 
 `core/src/index.ts` was not touched: the engine has a door of its own (`@fair-copy/core/reconcile`), and the frozen record of entry 15 stands as it was.
 
+## After the second reading
+
+**Paper by paper against `5d573d3`,** on all 516, with a script that keeps the whole of every decision: for the merge, for A alone, for B alone, for the true values and after each clerk's answers.
+
+| What                                                                | The merge | A alone | B alone | True values and right answers | The clerk who can only choose |
+| ------------------------------------------------------------------- | --------- | ------- | ------- | ----------------------------- | ----------------------------- |
+| decisions, rules, levels, states, questions, rules named as not run | 0 moved   | 0       | 0       | 0                             | 0                             |
+| papers with another text of what the paper says                     | 100       | 16      | 81      | 0                             | 0                             |
+| papers with another text of what the record says                    | 54        | 6       | 37      | 0                             | 1, `generated-000360` round 1 |
+
+`gate` writes the same 30% and 24%. Of the tables only the columns by supplier, the tables by layout and the line on the cases are new; every figure that stood there stands as it did.
+
+**The two deciders.** The second helper was given the page's section on the rules, the decider as it stood, the new shape of a paper and one sentence on the name of a look that waits for a total; no engine, no test, no case. It worked in a folder of its own and wrote down fifteen choices. One of them showed that the page was unclear: whether an unreadable account holds when no supplier is found. The page was mended and the helper followed it. 438 of the 586 papers alike, 144 without an account, four with a closed order, as before. Of 20,000 papers changed at random 15,397 alike, 4,327 without an account, 276 with a closed order, and no other kind. With 4,000 drawn before and double blanks left in a changed name, 20,000 had been red: "penwick & dale" without its "&" has two blanks, which the second decider closes and the engine, which gets its names normalised, does not.
+
+**The first run's engine under the frozen judge** (`f902c7c` for `core/src/reconcile.ts` alone): the cases that are not held and not named are none for the merge, 39 for A alone, 30 for B alone and 21 for each way of the clerk who can only choose; the frozen engine has 0, 0, 5, 0 and 1. That is what the mend after the first run moved.
+
+**How often a gate is missed by chance** was reckoned exactly, by adding up one paper after another, not drawn. If papers are alike: 47 papers that are each falsely held at 48 in 219, missed at 15 or more, 0.074 or one time in 14; 71 papers that are each decided without a question at 163 in 516, missed at 17 or fewer, 0.102 or one time in 10. With one supplier to a part: test's parts as golden.md tells them (10, 15 and 21 English papers; 8 and 7 Vietnamese ones with a name one letter off, 3 with a tax number, 7 on no record), each part drawn from the papers of one calibration supplier in that part, over the twelve ways to give out the parts: 0.170 for the false holds, 0.182 for the floor, 0.317 for at least one of the two. If the supplier who is found by its name alone reads like the one whose name is always in question, the floor is missed more often than not (0.54); with either of the others, less than one time in a hundred.
+
 ## Entry 10's broken engines on dev and on calibration's rounds
 
-Decisions or reasons lost, of 70 papers on dev and of 516 in the four rounds. The right decider loses none.
+Decisions or reasons lost, of 70 papers on dev and of 516 in the four rounds. The right decider loses none. Run again after the second reading: the same in every row.
 
 | Engine                                              | Dev | Calibration |
 | --------------------------------------------------- | --- | ----------- |
@@ -64,22 +90,22 @@ Decisions or reasons lost, of 70 papers on dev and of 516 in the four rounds. Th
 
 ## Each new gate seen failing
 
-One fault planted at a time in the engine, the judge or the command, then taken out again. The tests are `evals/src/reconcile.test.ts`, `evals/src/reconciliation.test.ts` and `tools/reconcile.test.ts`.
+One fault planted at a time in the engine, the judge or the command, then taken out again; the second time in a copy outside this repository. The tests are `evals/src/reconcile.test.ts`, `evals/src/reconciliation.test.ts` and `tools/reconcile.test.ts`. The 19 of the first round were planted again after the second reading; the counts are those of the second time.
 
 | Planted                                                        | Tests red | The first of them                                                                          |
 | -------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------ |
-| an account in question clears when one reading is the record's | 5         | the engine > q03-an-account-in-question-holds-though…                                      |
+| an account in question clears when one reading is the record's | 7         | a paper as it is printed > p11-the-readers-differ-on-the-bank                              |
 | a name two letters away is found                               | 5         | a name within one letter > and ab: false                                                   |
-| of two records as near the first is taken                      | 5         | the engine > q32-a-name-as-near-to-two-records                                             |
+| of two records as near the first is taken                      | 5         | on true values > the engine gives every decision and reason of dev and the rounds          |
 | a window of eight days                                         | 6         | the engine > q11-the-same-total-eight-days-on                                              |
 | a supplier found by a reading in question counts as told       | 4         | the engine > q17-two-readings-find-two-suppliers-and…                                      |
-| a duplicate that cannot be told is not said                    | 9         | the engine > q09-a-number-in-question-and-no-reading…                                      |
-| a reading in question is not looked up among the numbers       | 2         | the engine > q08-a-number-in-question-and-one-readin…                                      |
-| the rule comes before the level in the order of the reasons    | 6         | the engine > names the rules that did not run when the supplier cannot be told             |
-| the cap of 1.00 is lost                                        | 6         | the engine > q23-more-than-the-tolerance                                                   |
+| a duplicate that cannot be told is not said                    | 10        | the engine > q09-a-number-in-question-and-no-reading…                                      |
+| a reading in question is not looked up among the numbers       | 3         | the engine > q08-a-number-in-question-and-one-readin…                                      |
+| the rule comes before the level in the order of the reasons    | 8         | a paper as it is printed > p22-the-same-and-the-name-in-question                           |
+| the cap of 1.00 is lost                                        | 7         | the engine > q23-more-than-the-tolerance                                                   |
 | the rules that did not run are not named                       | 5         | the engine > names the rules that did not run when the supplier cannot be told             |
-| a closed order passes                                          | 7         | the engine > links the earlier invoice and the order it speaks of                          |
-| an order number in question counts as none printed             | 3         | the engine > q19-an-order-number-in-question                                               |
+| a closed order passes                                          | 8         | the engine > links the earlier invoice and the order it speaks of                          |
+| an order number in question counts as none printed             | 6         | a paper as it is printed > p16-an-order-number-unreadable                                  |
 | an account missing though the record has one passes            | 2         | the engine > q05-no-account-given-though-the-record-…                                      |
 | an interval counts every round as a paper                      | 3         | a figure over rounds > counts a paper once in its interval, however many rounds it has     |
 | a case nobody names is not counted                             | 3         | a case that must not go through > is held by its own rule, held for something else, a look |
@@ -88,6 +114,43 @@ One fault planted at a time in the engine, the judge or the command, then taken 
 | test may be decided again                                      | 1         | the frozen record > lets test be decided once, and only as frozen                          |
 | every value counts as accepted                                 | 3         | the decisions on calibration > are the committed ones, and so are their tables             |
 
+**For what was mended after the second reading,** 17 more. One of them, the keys of CORD and FATURA left outside the frozen record, turned nothing red at first: the copy still had the old record, which did not hold them, and the test goes through what the record holds. It asks for the new files by name now, and the fault was planted again beside the new record.
+
+| Planted                                                       | Tests red | The first of them                                                                                                      |
+| ------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------- |
+| the bank is dropped from the paper's account                  | 9         | a paper as it is printed > p01-the-sort-code-and-the-number-of-the…                                                    |
+| blanks are dropped, so a number alone can swallow a bank code | 8         | a paper as it is printed > p02-another-sort-code                                                                       |
+| a paper without a bank is compared by its number              | 3         | a paper as it is printed > p03-no-bank-on-the-paper                                                                    |
+| the bank's name is not compared                               | 3         | a paper as it is printed > p06-the-bank's-name-and-the-number-of-t…                                                    |
+| an unreadable value counts as absent                          | 7         | a paper as it is printed > p12-an-account-unreadable-to-both                                                           |
+| the paper's long dash is kept                                 | 4         | a paper as it is printed > p24-the-number-of-an-earlier-invoice-pr…                                                    |
+| the long dash of an order number is kept                      | 3         | a paper as it is printed > p25-an-order-number-printed-with-a-long…                                                    |
+| dashes are not folded at all                                  | 6         | a paper as it is printed > p24-the-number-of-an-earlier-invoice-pr…                                                    |
+| a text that is no value is called nothing                     | 6         | a paper as it is printed > p19-a-text-that-is-no-account                                                               |
+| no supplier found is told as no account                       | 1         | a paper as it is printed > p22-the-same-and-the-name-in-question                                                       |
+| several that fit are told as nobody                           | 1         | a paper as it is printed > p23-a-name-that-fits-two-records                                                            |
+| the doubtful quantity is looked for under its old name        | 2         | a paper with a doubtful value among those the rules need > is found by the names that the list of doubtful values uses |
+| a match that is none has no gate                              | 1         | a case that must not go through > misses each line of the gate by name                                                 |
+| only at once, not after the answers                           | 1         | a case that must not go through > misses each line of the gate by name                                                 |
+| the keys of CORD and FATURA stand outside the record          | 1         | the frozen record > holds the gate, the records, the readings and the keys as they are                                 |
+| an account in question without a supplier passes              | 7         | a paper as it is printed > p21-an-account-in-question-and-no-suppl…                                                    |
+| core/package.json stands outside the record                   | 1         | the frozen record > holds the gate, the records, the readings and the keys as they are                                 |
+
 ## The look, rehearsed
 
-On a false test split in a copy outside this repository, made from calibration's first round with the real files of test written over unread. Before `freeze` the command refused and named every file that had moved. After it, `judge test` went through without a `NaN`, with the decisions of calibration's first round on all 129 papers, and a second `judge test` was refused. The rehearsal showed an interval over one supplier, which says nothing; the table says "one supplier alone" now.
+Twice, each time in a copy outside this repository that was removed afterwards by its path, with a false test split made from calibration's first round and written over the real files of test unread.
+
+**Before the first freeze:** 129 papers. `judge test` was refused until `freeze` had run, and named every file that had moved; then it went through without a `NaN`, with the decisions of calibration's first round; a second `judge test` was refused. It showed an interval over one supplier, which says nothing; the table says "one supplier alone" now.
+
+**After the second reading,** since the judge had changed: 71 papers, 46 English and 25 Vietnamese, and 86 cases, of which 15 have no key.
+
+| What was tried                                   | What came                                                                                                                                                                                                         |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| before `freeze`                                  | refused, with every moved file by name; nothing written                                                                                                                                                           |
+| frozen                                           | through at the first try, no `NaN`; "86 cases: 71 with a reading, 0 without one, 15 sealed and left out." and "Gates missed: threshold 5, false holds, 31.8%."; all 71 decisions are those of calibration's round |
+| a second look                                    | refused, "decided once"                                                                                                                                                                                           |
+| the engine throws on one paper                   | nothing written; mended, refused as not the frozen one; frozen anew, decided                                                                                                                                      |
+| the table throws after the decisions are written | the decisions are there and whole; `judge test` is refused; `table test` with the mended code makes the table, byte for byte the one of the undisturbed look                                                      |
+| the writing breaks off half way                  | the cut file keeps its first name, `.part`; the command writes nothing over it; moved aside, test is decided                                                                                                      |
+
+The false split misses its target for false holds, so the line on a missed gate was seen at work. It is no forecast: its papers were picked from one round so that every kind of case is there.

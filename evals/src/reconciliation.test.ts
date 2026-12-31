@@ -11,6 +11,7 @@ import {
   caseTally,
   figure,
   gateFrom,
+  gateLines,
   missedGates,
   type Outcome,
   tally,
@@ -51,9 +52,12 @@ const outcome = (
   round: "1",
   supplier,
   language: "en",
+  layout: "English letterheads",
   doubtful: false,
   of: {
     id,
+    po: "open",
+    amount: "exact",
     bank: "same",
     duplicate: "none",
     decision: "auto-accepted",
@@ -108,6 +112,7 @@ describe("a case that must not go through", () => {
     expect(missedGates(at([a]), at([a]), wide)).toEqual([]);
     expect(missedGates(at([f]), at([a]), wide)).toEqual([
       "threshold 5, a case that ends in a match",
+      "threshold 5, a match that is none",
     ]);
     expect(missedGates(at([c]), at([a]), wide)).toEqual([
       "threshold 5, a rule that did not run and is not named",
@@ -115,6 +120,19 @@ describe("a case that must not go through", () => {
     expect(missedGates(at([a]), at([c]), wide)).toEqual([
       "threshold 5, a case not held by its own rule after the answers",
     ]);
+    const stranger = outcome(
+      "i",
+      { decision: "on hold", reasons: ["supplier"] },
+      [],
+    );
+    for (const [atOnce, after] of [
+      [stranger, a],
+      [a, stranger],
+    ] as const) {
+      expect(missedGates(at([atOnce]), at([after]), wide)).toEqual([
+        "threshold 5, a match that is none",
+      ]);
+    }
     const falsely = outcome("h", {}, [
       reason("bank account", "hold", "in doubt", { waitsFor: ["bankAccount"] }),
     ]);
@@ -123,6 +141,9 @@ describe("a case that must not go through", () => {
       "threshold 5, false holds",
       "threshold 5, decided without a question",
     ]);
+    expect(
+      gateLines(at([falsely]), at([c]), narrow).map(({ figure }) => figure),
+    ).toEqual(["0 of 0", "0 of 0", "1 of 1", "0 of 2", "100.0%", "0.0%"]);
   });
 });
 
@@ -179,7 +200,7 @@ describe("a figure over rounds", () => {
 
 describe("the clerks", () => {
   const records: Records = {
-    suppliers: [{ id: 1, name: "Alder", taxId: "1", bankAccount: "GB1" }],
+    suppliers: [{ id: 1, name: "Alder", taxId: "1", bankAccount: "GB11" }],
     orders: [
       {
         id: 1,
@@ -211,7 +232,7 @@ describe("the clerks", () => {
   const truth: Paper = {
     supplierTaxId: is("1"),
     supplierName: is("alder"),
-    bankAccount: is("GB1"),
+    bankAccount: is("GB11"),
     number: is("N7"),
     issueDate: is("2026-06-01"),
     total: is({ minor: 500, currency: "GBP" }),

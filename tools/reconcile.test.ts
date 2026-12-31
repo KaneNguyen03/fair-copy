@@ -1,4 +1,5 @@
 import {
+  accountWithBank,
   type Given,
   type Paper,
   paperOf,
@@ -14,21 +15,28 @@ import {
   reasonNames,
   type Tally,
 } from "../evals/src/reconciliation.ts";
-import { decide, type Invoice } from "../evals/src/second-decider.ts";
+import {
+  type Account,
+  decide,
+  type Invoice,
+  type Unreadable,
+} from "../evals/src/second-decider.ts";
 import {
   asItStands,
   casesOf,
   filesBehind,
   gate,
+  holdsADoubt,
   moved,
   recordsOf,
   refusal,
   report,
+  type Report,
   roundsOf,
   type Split,
   table,
 } from "./reconcile.ts";
-import { entries } from "./score.ts";
+import { doubt, entries } from "./score.ts";
 
 type Files = {
   existsSync: (path: string) => boolean;
@@ -59,10 +67,20 @@ type Facts = {
   lines: [number, number][];
 };
 
-const invoiceOf = (facts: Facts): Invoice => ({
+type Certain = {
+  [Name in keyof Omit<Invoice, "quantities">]: Exclude<
+    Invoice[Name],
+    Unreadable
+  >;
+} & { quantities: number[] };
+
+const invoiceOf = (facts: Facts): Certain => ({
   supplierTaxId: facts.taxId,
   supplierName: plain(normaliseName(facts.supplier)),
-  bankAccount: facts.bankAccount,
+  bankAccount:
+    facts.bankAccount === null
+      ? null
+      : { scheme: "iban", number: facts.bankAccount },
   number: plain(normaliseIdentifier(facts.number)),
   issueDate: facts.issueDate,
   total: { minor: facts.total, currency: facts.currency },
@@ -73,13 +91,33 @@ const invoiceOf = (facts: Facts): Invoice => ({
 
 const copied = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
-const given = <T>(value: T | null): Given<T> =>
-  value === null ? { state: "nothing" } : { state: "accepted", value };
+const isUnreadable = (value: unknown): value is Unreadable =>
+  typeof value === "object" && value !== null && "unreadable" in value;
 
-const paperOn = ({ quantities, ...values }: Invoice): Paper =>
+const given = <T>(value: T | Unreadable | null): Given<T> =>
+  value === null
+    ? { state: "nothing" }
+    : isUnreadable(value)
+      ? { state: "question", a: null, b: null }
+      : { state: "accepted", value };
+
+const accountOn = (account: Account): string =>
+  accountWithBank({
+    country: null,
+    bankCode: null,
+    bankName: null,
+    ...account,
+  });
+
+const paperOn = ({ quantities, bankAccount, ...values }: Invoice): Paper =>
   ({
     ...Object.fromEntries(
       Object.entries(values).map(([name, value]) => [name, given(value)]),
+    ),
+    bankAccount: given(
+      bankAccount === null || isUnreadable(bankAccount)
+        ? bankAccount
+        : accountOn(bankAccount),
     ),
     quantities: quantities.map((one) => given(one)),
   }) as Paper;
@@ -179,24 +217,57 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
   };
   const shifted = (day: string, days: number): string =>
     new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10);
-  const named = (invoice: Invoice, { orders }: Records) =>
+  const named = (invoice: Certain, { orders }: Records) =>
     orders.find(
       ({ number }) =>
         number !== null &&
         plain(normaliseIdentifier(number)) === invoice.poNumber,
     ) ?? pick(orders);
 
-  type Change = (invoice: Invoice, records: Records) => void;
+  const dashed = (text: string): string => {
+    const place = at(text.length + 1);
+    return text.slice(0, place) + pick(["–", "—", "−"]) + text.slice(place);
+  };
+
+  type Change = (invoice: Certain, records: Records) => void;
   const changes: Change[] = [
     (invoice) => {
-      invoice.bankAccount =
-        invoice.bankAccount && otherDigit(invoice.bankAccount);
+      invoice.bankAccount = invoice.bankAccount && {
+        ...invoice.bankAccount,
+        number: otherDigit(invoice.bankAccount.number),
+      };
     },
     (invoice) => {
       invoice.bankAccount = null;
     },
     (_, { suppliers }) => {
       pick(suppliers).bankAccount = null;
+    },
+    (invoice, { suppliers }) => {
+      invoice.bankAccount = {
+        scheme: "domestic",
+        number: "55779911",
+        bankCode: pick([null, null, "200000", "040075"]),
+        bankName: pick([null, "ngân hàng vietcombank"]),
+      };
+      for (const one of suppliers) {
+        one.bankAccount = pick([
+          "200000 55779911",
+          "Ngân hàng  Vietcombank 55779911",
+          "55779911",
+          "20000055779911",
+        ]);
+      }
+    },
+    (invoice, { invoices }) => {
+      invoice.number = dashed(invoice.number);
+      const one = pick(invoices);
+      one.number = dashed(pick([one.number, invoice.number]));
+    },
+    (invoice, records) => {
+      const order = named(invoice, records);
+      order.number = order.number && dashed(order.number);
+      invoice.poNumber = invoice.poNumber && dashed(invoice.poNumber);
     },
     (invoice) => {
       invoice.supplierTaxId =
@@ -208,8 +279,11 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
     (invoice) => {
       const name = invoice.supplierName ?? "";
       const place = at(name.length);
-      invoice.supplierName =
-        name.slice(0, place) + pick(["", "x", "xy"]) + name.slice(place + 1);
+      invoice.supplierName = plain(
+        normaliseName(
+          name.slice(0, place) + pick(["", "x", "xy"]) + name.slice(place + 1),
+        ),
+      );
     },
     (_, { suppliers }) => {
       const one = pick(suppliers);
@@ -266,23 +340,60 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
     },
   ];
 
+  const unreadable: Unreadable = { unreadable: true };
+  const partlyUnread = ({ quantities, ...values }: Certain): Invoice => {
+    const names = Object.keys(values) as (keyof typeof values)[];
+    const lost = new Set(
+      Array.from({ length: at(3) }, () => pick([...names, "quantities"])),
+    );
+    const place = lost.has("quantities") ? at(quantities.length) : null;
+    return {
+      ...values,
+      ...Object.fromEntries(
+        names.filter((one) => lost.has(one)).map((one) => [one, unreadable]),
+      ),
+      quantities: quantities.map((one, line) =>
+        line === place ? unreadable : one,
+      ),
+    };
+  };
+
   it("leave the two deciders apart on the same two rules alone", () => {
-    const found = Array.from({ length: 4000 }, () => {
+    const found = Array.from({ length: 20_000 }, () => {
       const one = pick(all);
       const invoice = copied(one.invoice);
       const records = copied(one.records);
       for (let count = at(3); count >= 0; count -= 1) {
         pick(changes)(invoice, records);
       }
-      return differ(invoice, records);
+      return differ(
+        pick([true, false]) ? invoice : partlyUnread(invoice),
+        records,
+      );
     });
     const kinds = counted(found);
-    expect(kinds["alike"]).toBeGreaterThan(2500);
+    expect(kinds["alike"]).toBeGreaterThan(12_500);
     expect(Object.keys(kinds).sort()).toEqual([
       "alike",
       "amount and lines against a closed order",
       "the paper prints no account",
     ]);
+  });
+});
+
+describe("a paper with a doubtful value among those the rules need", () => {
+  it("is one whose only doubtful value is a quantity too", () => {
+    expect(holdsADoubt(["row-2-quantity"])).toBe(true);
+    expect(holdsADoubt(["bankAccount"])).toBe(true);
+    expect(holdsADoubt(["row-2-unitPrice", "buyerName"])).toBe(false);
+  });
+
+  it("is found by the names that the list of doubtful values uses", () => {
+    const quantities = [...(doubt().get("generated-000768") ?? [])].filter(
+      (name) => name.endsWith("quantity"),
+    );
+    expect(quantities).toHaveLength(3);
+    expect(holdsADoubt(quantities)).toBe(true);
   });
 });
 
@@ -297,7 +408,9 @@ describe.each(judged)("the decisions on %s", { timeout: 300_000 }, (split) => {
     expect(JSON.parse(JSON.stringify(found))).toEqual(
       json(resultOf(split, "json")),
     );
-    expect(table(found, gate())).toBe(text(resultOf(split, "md")));
+    expect(table(json<Report>(resultOf(split, "json")), gate())).toBe(
+      text(resultOf(split, "md")),
+    );
   });
 
   it("miss no gate that is not told", () => {
@@ -332,8 +445,15 @@ describe("the frozen record", () => {
   it("holds the gate, the records, the readings and the keys as they are", () => {
     const now = asItStands();
     const held = Object.keys(kept).filter((path) => !path.endsWith(".ts"));
-    expect(held).toContain("db/seed.sql");
-    expect(held).toContain("evals/reconcile.gate.json");
+    for (const path of [
+      "db/seed.sql",
+      "core/package.json",
+      "evals/reconcile.gate.json",
+      "evals/keys/cord-test.json",
+      "evals/keys/fatura-test.json",
+    ]) {
+      expect(held).toContain(path);
+    }
     for (const path of held) {
       expect(now[path], path).toBe(kept[path]);
     }
