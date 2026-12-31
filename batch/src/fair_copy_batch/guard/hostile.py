@@ -291,6 +291,11 @@ PICTURES: dict[str, tuple[Build, Word | None]] = {
         lambda: SIGNATURE + Grid().header() + chunk(b"IEND", b""),
         Word.BROKEN,
     ),
+    "a PNG cut off in its picture": (
+        lambda: png(Grid(3000, 3000))[:700],
+        Word.BROKEN,
+    ),
+    "a JPEG cut off in its picture": (lambda: jpeg(2000, 2000)[:8000], Word.BROKEN),
     "a small PNG": (png, None),
     "a small JPEG": (jpeg, None),
 }

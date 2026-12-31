@@ -40,9 +40,11 @@ The largest honest file on calibration is a receipt of CORD, 12.3 MB and 10.0 mi
 1. The size, before the file is read.
 2. The first bytes, which say what the file is.
 3. Width and height, from the header, and what is packed beside the picture. Nothing of the picture is unpacked for this, and of a packed text no more than its bound.
-4. Only then the picture is decoded, in **a process of its own** that starts fresh, is no fork of the reader and has the limits on memory and time. The decoder is told which kind of file it is and does not choose. What it decoded is held against the header.
+4. Only then the picture is decoded, in **a process of its own** that starts fresh, is no fork of the reader and has the limits on memory and time. Pillow is told which kind of file it is and does not choose among all it knows; OpenCV goes by the same first bytes. What was decoded is held against the header.
 
 A PDF is never opened outside such a process, since no part of it can be known without unpacking.
+
+**Two decoders look at a picture.** Where a run lays its pictures out it is OpenCV, and at the door of the readers it is Pillow, which made every picture the readers have seen. They do not agree on what is whole. A PNG whose lower half is missing is broken for OpenCV; Pillow fills the missing rows with black and says nothing. OpenCV comes first, so such a picture reaches no reader, but at the second door alone it would pass.
 
 ## What a refusal is called further on
 
