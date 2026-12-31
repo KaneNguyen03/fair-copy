@@ -34,9 +34,9 @@ def papers_read(source: str, items: list[Item], private: Path) -> list[Paper]:
         pictures: list[Item] = entry["pages"] if entry else NO_PICTURE
         paper: Paper = {"id": identifier, "source": source, "pictures": pictures}
         seen = [str(picture["sha256"]) for picture in pictures]
-        if all(picture in answers for picture in seen):
-            paper["answers"] = [answers[picture] for picture in seen]
-        else:
+        read = all(picture in answers for picture in seen)
+        paper["answers"] = [answers[picture] for picture in seen] if read else []
+        if not read:
             paper["missing"] = why_missing(entry, seen, private)
         papers.append(paper)
     return papers

@@ -1,5 +1,6 @@
 import json
 
+from fair_copy_batch.guard.rules import Word
 from fair_copy_batch.reader.checks import once_each
 from fair_copy_batch.reader.runs import words_file
 from fair_copy_batch.vision.form import answer_key
@@ -26,6 +27,7 @@ def seen_by_a(split: str) -> dict[str, list[tuple[str, int, int]]]:
             (page["picture"], page["width"], page["height"]) for page in paper["pages"]
         ]
         for paper in papers
+        if paper["pages"]
     }
 
 
@@ -85,17 +87,29 @@ def of_another_paper(papers: list[Paper]) -> list[str]:
     ]
 
 
+def turned_away(papers: list[Paper]) -> dict[str, str]:
+    return {
+        str(paper["id"]): str(paper["missing"])
+        for paper in papers
+        if paper.get("missing") in set(Word)
+    }
+
+
 def too_little_found(papers: list[Paper]) -> list[str]:
-    shards: dict[str, list[int]] = {}
+    away = turned_away(papers)
+    shards: dict[str, list[tuple[str, int, int]]] = {}
     for paper, own, of, _ in fits_in(papers):
-        counts = shards.setdefault(str(paper["shard"]), [0, 0])
-        counts[0] += own
-        counts[1] += of
-    return [
-        f"shard {name}: {own} of {of} printed values found"
-        for name, (own, of) in shards.items()
-        if own < LEAST_FOUND * of
-    ]
+        shards.setdefault(str(paper["shard"]), []).append((str(paper["id"]), own, of))
+    found = []
+    for name, members in shards.items():
+        counted = [one for one in members if one[0] not in away]
+        own, of = sum(one[1] for one in counted), sum(one[2] for one in counted)
+        if counted and own >= LEAST_FOUND * of:
+            continue
+        said = f"{own} of {of} printed values found" if counted else "no paper was read"
+        beside = [f"{one}: {away[one]}" for one, _, _ in members if one in away]
+        found.append("; ".join([f"shard {name}: {said}", *beside]))
+    return found
 
 
 def rows_of(document: Item) -> list[tuple[str, ...]]:

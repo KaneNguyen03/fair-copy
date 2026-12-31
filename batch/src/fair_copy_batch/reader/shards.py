@@ -56,6 +56,7 @@ def papers_read(source: str, items: list[Item], private: Path) -> list[Paper]:
                     "source": source,
                     "missing": why_missing(entry, seen, private),
                     "pictures": entry["pages"] if entry else NO_PICTURE,
+                    "pages": [],
                 }
             )
             continue
