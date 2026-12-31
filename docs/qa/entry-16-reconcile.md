@@ -235,3 +235,16 @@ The review of `01a1fd7` passed with conditions: one Should-fix and five Notes. A
 | the second decider passes a wrong amount there                                         | green                  | red               |
 
 The two deciders on the 20,000 random papers: 15,390 alike, 4,292 without an account, 296 with a closed order, 22 with both, and no other kind. Until then the 22 stood among the 4,314 without an account. A first version of this mend gave such a paper an account before it compared, and stayed green with the first of these faults; the engine is now asked on the paper as it is.
+
+## After the closing look
+
+Written in the first commit of entry 17. The rewritten comparison had taken the engine's decision from the level of its reasons and dropped the decision that `reconcile` returns. An engine that returned a match over a reason that says "look" stayed green in it. The test takes the engine's own decision again wherever no reason was left out, and the one that reads every decision and reason of dev and the four rounds with it. Where the reason for a missing account is left out the decision is still worked out, so on every paper the engine's word is also held against the worst of its own reasons.
+
+| The engine returns "auto-accepted", with its reasons unchanged, for                                 | The test before | The test now |
+| --------------------------------------------------------------------------------------------------- | --------------- | ------------ |
+| a total in euro outside its order                                                                   | green           | red          |
+| a total in euro that fits no order, on a paper without an account whose supplier has none on record | green           | red          |
+| a look for a missing account, on a paper in euro whose supplier has one on record                   | green           | red          |
+| a total in euro outside its order, on a paper without an account whose supplier has none on record  | green           | **green**    |
+
+The last is a limit of the draw and not of the comparison: among the 20,000 random papers there is none of that kind, since a paper that prints no account here is mostly a Vietnamese one, and those name no order.

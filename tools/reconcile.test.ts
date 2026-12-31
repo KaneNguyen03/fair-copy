@@ -1,8 +1,10 @@
 import {
   accountWithBank,
+  type Decision,
   type Given,
   type Paper,
   paperOf,
+  type Reason,
   reconcile,
   type Records,
 } from "@fair-copy/core/reconcile";
@@ -137,16 +139,26 @@ const decisionsBy = {
   note: "auto-accepted",
 } as const;
 
+const worstOf = (reasons: readonly Reason[]): Decision =>
+  decisionsBy[
+    (["hold", "look"] as const).find((level) =>
+      reasons.some((one) => one.level === level),
+    ) ?? "note"
+  ];
+
 const mine = (
   invoice: Invoice,
   records: Records,
   counts: (rule: string) => boolean = () => true,
 ) => {
-  const reasons = reconcile(paperOn(invoice), records).reasons.filter(
-    ({ rule }) => counts(rule),
-  );
+  const found = reconcile(paperOn(invoice), records);
+  const reasons = found.reasons.filter(({ rule }) => counts(rule));
   return {
-    decision: decisionsBy[reasons[0]?.level ?? "note"],
+    decision:
+      reasons.length === found.reasons.length
+        ? found.decision
+        : worstOf(reasons),
+    isItsWorstReason: found.decision === worstOf(found.reasons),
     reasons: reasonNames(reasons),
     closed: reasons.some(
       ({ rule, record }) => rule === "purchase order" && record === "closed",
@@ -203,6 +215,7 @@ const differ = (invoice: Invoice, records: Records): string | null => {
       : closed
         ? "amount and lines against a closed order"
         : `${one.decision}, ${other.decision}, [${also.join()}], [${too.join()}]`,
+    one.isItsWorstReason ? null : "the engine's word is not its worst reason's",
   ].filter((kind) => kind !== null);
   return kinds.length === 0 ? null : kinds.join("; ");
 };
