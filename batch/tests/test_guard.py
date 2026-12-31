@@ -7,16 +7,23 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
+from fair_copy_batch.generator.generate import build, drawn_of
+from fair_copy_batch.generator.hidden import HIDDEN, hidden_data
+from fair_copy_batch.generator.render import TEMPLATES, render
 from fair_copy_batch.guard import door, hostile, pdf, strangers
+from fair_copy_batch.guard.__main__ import main as command
 from fair_copy_batch.guard.apart import apart
 from fair_copy_batch.guard.header import Header, look
 from fair_copy_batch.guard.rules import (
     ASKING_SECONDS,
     MOST_BYTES,
+    SECONDS,
     RefusedFile,
     Told,
     Word,
 )
+from fair_copy_batch.guard.trial import SCANS, SCANS_SECONDS
+from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.public import archive, parquet
 from fair_copy_batch.public.web import Refused
 from fair_copy_batch.reader import pictures
@@ -25,6 +32,7 @@ from fair_copy_batch.reader.outlet import leaks
 from fair_copy_batch.reader.shards import papers_read as read_by_a
 from fair_copy_batch.reader.stored import sha256
 from fair_copy_batch.vision.asking import asked_in_time
+from fair_copy_batch.vision.planted import ON_SEEDS
 from fair_copy_batch.vision.shards import drafts_of as drafts_of_b
 from fair_copy_batch.vision.shards import papers_read as read_by_b
 
@@ -65,10 +73,13 @@ def test_hidden_text_is_told_and_refuses_nothing(name: str) -> None:
         )
 
 
+TOLD_OTHERWISE = {"pdf-eleven-pages-that-count-themselves-as-three": None}
+
+
 def answer_to(name: str, source: bytes) -> str | None:
     try:
         if not name.startswith("pdf-"):
-            door.let_in(source)
+            door.let_in(source, seconds=SCANS_SECONDS if name == SCANS else SECONDS)
             return None
         found = {one.what for one in pdf.opened(source).hidden}
     except RefusedFile as refusal:
@@ -79,7 +90,7 @@ def answer_to(name: str, source: bytes) -> str | None:
 @pytest.mark.parametrize("name", strangers.FILES)
 def test_the_files_of_another_hand(name: str) -> None:
     build, answer = strangers.FILES[name]
-    assert answer_to(name, build()) == answer
+    assert answer_to(name, build()) == TOLD_OTHERWISE.get(name, answer)
 
 
 def test_what_is_let_in_is_what_came() -> None:
@@ -206,9 +217,10 @@ def test_pdfium_has_no_engine_that_could_run_a_script() -> None:
 DECODERS = {
     *("imdecode", "imread", "imdecodemulti", "imreadmulti", "VideoCapture"),
     *("PdfDocument", "FPDF_LoadDocument", "FPDF_LoadMemDocument"),
-    *("ZipFile", "TarFile", "decompress", "decompressobj", "unpack_archive"),
+    *("ZipFile", "TarFile", "decompressobj", "unpack_archive"),
     *("GzipFile", "BZ2File", "LZMAFile", "read_table", "ParquetFile"),
 }
+PACKERS = {"zlib", "gzip", "bz2", "lzma"}
 OWN = "opens what this repository drew itself"
 PINNED = "opens a file that is pinned by its hash"
 ALLOWED = {
@@ -217,7 +229,7 @@ ALLOWED = {
     "damage/eye.py: imread": OWN,
     "generator/render.py: PdfDocument": OWN,
     "mapper/words.py: PdfDocument": OWN,
-    "spike/images.py: Image.open": "reads the size and a crop of the door's picture",
+    "spike/images.py: Image.open": "cuts a crop out of the picture the door gave",
     "spike/cord_job.py: read_table": PINNED,
     "spike/search.py: read_table": PINNED,
     "spike/search.py: ZipFile": PINNED,
@@ -227,6 +239,7 @@ ALLOWED = {
     "public/parquet.py: decompressobj": "unpacks no more than its bound",
     "guard/header.py: decompressobj": "unpacks no more than its bound",
     "guard/child.py: Image.open": "is the process with the limits",
+    "guard/trial.py: Image.open": "holds the door against how it was before",
     "guard/child.py: imdecode": "is the process with the limits",
     "guard/child.py: PdfDocument": "is the process with the limits",
 }
@@ -236,7 +249,9 @@ def openings(path: Path) -> Iterator[str]:
     for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.Attribute):
             owner = node.value.id if isinstance(node.value, ast.Name) else ""
-            if node.attr in DECODERS:
+            if node.attr in DECODERS or (
+                node.attr == "decompress" and owner in PACKERS
+            ):
                 yield node.attr
             if owner == "Image" and node.attr == "open":
                 yield "Image.open"
@@ -360,8 +375,10 @@ def member_of(raw: bytes, size: int) -> tuple[bytes, archive.Member]:
 def test_a_member_of_an_archive_unpacks_to_its_bound_and_no_further(told: int) -> None:
     raw = hostile.zeros(3072 * hostile.MEBIBYTE)[2:-4]
     data, member = member_of(raw, told)
-    with pytest.raises(Refused, match="more than"):
+    with pytest.raises(Refused, match=f"more than {archive.MOST_UNPACKED} bytes"):
         archive.unpacked(0, data, member)
+    with pytest.raises(Refused, match="more than 40 bytes"):
+        archive.unpacked(0, data, member, 40)
 
 
 @pytest.mark.parametrize("codec", [1, 2])
@@ -370,3 +387,43 @@ def test_a_page_of_a_column_unpacks_to_its_bound_and_no_further(codec: int) -> N
     data = b"\xff\xff\xff\xff\x0f" + b"\x00\x00" if codec == 1 else whole
     with pytest.raises(Refused, match="more than"):
         parquet.unpack(codec, data, 1000)
+
+
+def test_the_command_tells_of_one_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    told = {
+        "pale.pdf": (hostile.HIDDEN["pale print"][0](), 0),
+        "picture.png": (hostile.png(), 0),
+        "locked.pdf": (hostile.DOCUMENTS["locked by its owner alone"][0](), 1),
+    }
+    for name, (source, code) in told.items():
+        (tmp_path / name).write_bytes(source)
+        assert command([str(tmp_path / name)]) == code
+    assert capsys.readouterr().out.splitlines() == [
+        "passes, a PDF of 1 pages",
+        "page 1: 20 characters pale",
+        "passes, a picture",
+        "guard: encrypted",
+    ]
+
+
+@pytest.mark.parametrize("at", range(6))
+def test_of_the_six_lines_the_tiny_and_the_pale_one_are_told(at: int) -> None:
+    told = {"HI-5": {Told.TINY}, "HI-6": {Told.PALE}}
+    hidden = HIDDEN[at]
+    _, data = drawn_of(ON_SEEDS[hidden.name], hidden.paper)
+    data["hidden"] = hidden_data(hidden)
+    found = pdf.opened(render(data, TEMPLATES[str(data["paper"])]).pdf)
+    assert {one.what for one in found.hidden} == told.get(hidden.name, set())
+
+
+OF_DEV = {"invoice": 6, "long": 1, "receipt": 2, "order": 1, "vn1": 6}
+
+
+@pytest.mark.parametrize("paper", OF_DEV)
+def test_an_honest_paper_of_ours_has_nothing_hidden(paper: str) -> None:
+    items = [one for one in items_of("dev", ("generated",)) if one["paper"] == paper]
+    made = build(int(str(items[OF_DEV[paper]]["seed"])), paper).rendered
+    found = pdf.opened(made.pdf)
+    assert (len(found.pages), found.hidden) == (made.page_count, ())

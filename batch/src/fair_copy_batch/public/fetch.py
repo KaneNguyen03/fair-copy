@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from fair_copy_batch.public.archive import (
+    MOST_UNPACKED,
     Member,
     end_record,
     members,
@@ -210,7 +211,8 @@ def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> Non
         "application/octet-stream",
         (offset, offset + size - 1, FATURA_SIZE),
     )
-    matches(entry.get("directory"), directory, "FATURA's central directory")
+    pinned = entry.get("directory")
+    matches(pinned, directory, "FATURA's central directory")
     everything = members(directory)
     if len(everything) != count:
         message = f"FATURA's directory lists {len(everything)} files, not {count}"
@@ -234,7 +236,8 @@ def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> Non
             )
             matches(known.get(first), data, f"FATURA's bytes {first}-{last}", "length")
             for member, target in zip(inside, targets, strict=True):
-                target.write_bytes(unpacked(first, data, member))
+                most = member.size if pinned else MOST_UNPACKED
+                target.write_bytes(unpacked(first, data, member, most))
             sha = sha256(data)
         else:
             sha = str(known[first]["sha256"]) if first in known else ""

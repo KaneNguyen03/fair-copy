@@ -4,10 +4,13 @@ import sys
 import time
 from pathlib import Path
 
+from fair_copy_batch.guard.door import read_in
+from fair_copy_batch.guard.rules import Word
 from fair_copy_batch.reader.ocr import processor
 from fair_copy_batch.reader.stored import sha256
 from fair_copy_batch.spike.images import normalised_png, size_of
 from fair_copy_batch.spike.llama import call, image_part, start_server
+from fair_copy_batch.vision.asking import asked_in_time
 from fair_copy_batch.vision.form import GGUF, PROMPT, SCHEMA, SETTINGS, answer_key
 from fair_copy_batch.vision.tokens import tokens_of
 
@@ -64,6 +67,10 @@ def asked(socket: Path, source: bytes) -> dict[str, object]:
     }
 
 
+def answer_of(folder: Path, picture: Path) -> Path:
+    return folder / f"{answer_key(picture.name)}.json"
+
+
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="fair_copy_batch.vision.ask")
     parser.add_argument("--pictures", type=Path, required=True)
@@ -82,34 +89,43 @@ def main(arguments: list[str]) -> int:
         socket,
         private / "llama-server.log",
     )
-    read, kept = 0, 0
+    pictures = sorted(options.pictures.iterdir())
+    kept = [one for one in pictures if answer_of(out, one).is_file()]
+
+    def ask(picture: Path) -> None:
+        source = read_in(picture)
+        if sha256(source) != picture.name:
+            raise RuntimeError(f"picture {picture.name} does not match its name")
+        target = answer_of(out, picture)
+        partial = target.with_suffix(".part")
+        partial.write_text(json.dumps(asked(socket, source), ensure_ascii=False))
+        partial.replace(target)
+
     try:
-        for picture in sorted(options.pictures.iterdir()):
-            source = picture.read_bytes()
-            if sha256(source) != picture.name:
-                raise RuntimeError(f"picture {picture.name} does not match its name")
-            target = out / f"{answer_key(picture.name)}.json"
-            if target.is_file():
-                kept += 1
-                continue
-            partial = target.with_suffix(".part")
-            partial.write_text(json.dumps(asked(socket, source), ensure_ascii=False))
-            partial.replace(target)
-            read += 1
+        left = [one for one in pictures if one not in kept]
+        refused = asked_in_time(left, ask, time.monotonic)
     finally:
         process.terminate()
         process.wait(timeout=60)
+    read = len(left) - len(refused)
+    late = sum(word == Word.NOT_ASKED for word in refused.values())
+    (private / "refused.json").write_text(
+        json.dumps({picture.name: word for picture, word in refused.items()})
+    )
     (private / "model.json").write_text(
         json.dumps(
             {
                 "processor": processor(),
                 "loadSeconds": round(load_seconds, 3),
                 "read": read,
-                "kept": kept,
+                "kept": len(kept),
             }
         )
     )
-    print(f"read {read} pictures, {kept} already read")
+    print(
+        f"read {read} pictures, {len(kept)} already read,"
+        f" {len(refused) - late} refused, {late} not asked since the time was up"
+    )
     return 0
 
 

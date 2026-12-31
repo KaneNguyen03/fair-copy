@@ -1,3 +1,9 @@
+import numpy as np
+from numpy.typing import NDArray
+
+class PdfiumError(RuntimeError):
+    err_code: int | None
+
 class PdfTextPage:
     def count_chars(self) -> int: ...
     def get_charbox(
@@ -20,6 +26,7 @@ class PdfBitmap:
     width: int
     height: int
     stride: int
+    def to_numpy(self) -> NDArray[np.uint8]: ...
 
 class PdfPage:
     def get_size(self) -> tuple[float, float]: ...

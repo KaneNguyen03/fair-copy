@@ -3,14 +3,13 @@ from pathlib import Path
 
 from fair_copy_batch.mapper.oracle import draft_of
 from fair_copy_batch.reader.outlet import leaks
-from fair_copy_batch.reader.shards import NO_PICTURE, LeakError
+from fair_copy_batch.reader.shards import NO_PICTURE, LeakError, why_missing
 from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.form import form_hash
 from fair_copy_batch.vision.read import Answer, RefusedAnswerError, read_of
 
 Item = dict[str, object]
 Paper = dict[str, object]
-NO_ANSWER = "the reader gave no result"
 PRIVATE_PARTS = ("content", "tokens", "overruled")
 
 
@@ -20,7 +19,7 @@ class SaidTwiceError(Exception):
 
 def papers_read(source: str, items: list[Item], private: Path) -> list[Paper]:
     index = {
-        str(entry["id"]): entry["pages"]
+        str(entry["id"]): entry
         for entry in json.loads((private / "index.json").read_text())
     }
     answers = {
@@ -31,12 +30,14 @@ def papers_read(source: str, items: list[Item], private: Path) -> list[Paper]:
     papers = []
     for item in items:
         identifier = str(item["id"])
-        pictures = index.get(identifier, NO_PICTURE)
+        entry = index.get(identifier)
+        pictures: list[Item] = entry["pages"] if entry else NO_PICTURE
         paper: Paper = {"id": identifier, "source": source, "pictures": pictures}
-        if all(picture["sha256"] in answers for picture in pictures):
-            paper["answers"] = [answers[picture["sha256"]] for picture in pictures]
+        seen = [str(picture["sha256"]) for picture in pictures]
+        if all(picture in answers for picture in seen):
+            paper["answers"] = [answers[picture] for picture in seen]
         else:
-            paper["missing"] = NO_ANSWER
+            paper["missing"] = why_missing(entry, seen, private)
         papers.append(paper)
     return papers
 

@@ -23,6 +23,11 @@ on:
         required: false
         type: string
         default: "1600/0.4/latin"
+      guard_only:
+        description: Lay the pictures out and hold the guard against them, and read nothing
+        required: false
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -123,12 +128,15 @@ jobs:
         with:
           path: ~/fatura
           key: fatura-4c9404462f22c5241eb1a290a02eb2a2
-      - name: Fetch the models and the papers, by their hashes
+      - name: Fetch the models, by their hashes
+        if: ${{ !inputs.guard_only }}
         run: |
           "$RUNNER_TEMP/timed" "fetch the models" uv run python -m fair_copy_batch.spike.fetch \
             --manifest batch/models/models.json --group paddle --prefix paddle/PP-OCRv5_mobile_ --root "$HOME/models"
           "$RUNNER_TEMP/timed" "fetch the Latin model" uv run python -m fair_copy_batch.spike.fetch \
             --manifest batch/models/models.json --group paddle --prefix paddle/latin_ --root "$HOME/models"
+      - name: Fetch the papers, by their hashes
+        run: |
           case "$SOURCE/$SPLIT" in
             cord/dev) group=cord-train ;;
             cord/calibration) group=cord-dev ;;
@@ -155,7 +163,15 @@ jobs:
           "$RUNNER_TEMP/timed" "make the pictures" uv run python -m fair_copy_batch.reader pictures \
             --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
             --data "$RUNNER_TEMP/private/data" --private "$RUNNER_TEMP/private"
+      - name: Try the guard on hostile files, with the decoder the reader has
+        run: time batch/models/.venv/bin/python -m fair_copy_batch.guard.trial
+      - name: Hold every picture that comes through the door against how it came before
+        if: inputs.guard_only
+        run: |
+          time batch/models/.venv/bin/python -m fair_copy_batch.guard.trial \
+            --pictures "$RUNNER_TEMP/private/pictures"
       - name: Read the pictures into words
+        if: ${{ !inputs.guard_only }}
         env:
           HF_HUB_OFFLINE: "1"
         run: |
@@ -165,7 +181,7 @@ jobs:
             --report "$RUNNER_TEMP/private/ocr.json" --longest-side "$LONGEST" \
             --box-threshold "$THRESHOLD"
       - name: Turn the words into fields and hold them against the key
-        if: matrix.part.source != 'fatura'
+        if: ${{ !inputs.guard_only && matrix.part.source != 'fatura' }}
         run: |
           reader() {
             uv run python -m fair_copy_batch.reader "$1" --split "$SPLIT" --source "$SOURCE" \
@@ -181,6 +197,7 @@ jobs:
           for mode in rules nearest; do "$RUNNER_TEMP/timed" "judge $mode" node tools/judge.ts "$RUNNER_TEMP/private/$mode.json" \
             "$RUNNER_TEMP/private/truths.json" "$RUNNER_TEMP/private/judged-$mode.json"; done
       - name: Pack what may leave the runner
+        if: ${{ !inputs.guard_only }}
         run: |
           "$RUNNER_TEMP/timed" "pack" uv run python -m fair_copy_batch.reader pack \
             --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \

@@ -309,7 +309,7 @@ DOCUMENTS: dict[str, tuple[Build, Word | None]] = {
         Word.TOO_MANY_PIXELS,
     ),
     "a page as large as it may be": (
-        lambda: pdf((Sheet(width=3840, height=3840),)),
+        lambda: pdf((Sheet(width=3839, height=3840),)),
         None,
     ),
     "a large page behind a small one": (

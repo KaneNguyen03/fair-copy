@@ -8,6 +8,7 @@ from fair_copy_batch.public.web import Refused
 END = b"PK\x05\x06"
 ENTRY = b"PK\x01\x02"
 LOCAL = b"PK\x03\x04"
+MOST_UNPACKED = 1 << 20
 
 
 @dataclass(frozen=True)
@@ -88,7 +89,9 @@ def spans(
     return found
 
 
-def unpacked(span_start: int, data: bytes, member: Member) -> bytes:
+def unpacked(
+    span_start: int, data: bytes, member: Member, most: int = MOST_UNPACKED
+) -> bytes:
     at = member.offset - span_start
     if data[at : at + 4] != LOCAL:
         message = f"{member.name} has no local header where the directory says"
@@ -103,11 +106,14 @@ def unpacked(span_start: int, data: bytes, member: Member) -> bytes:
     start = at + 30 + name_length + extra_length
     raw = data[start : start + member.packed]
     if member.method == 8:
-        body = zlib.decompress(raw, -15)
+        body = zlib.decompressobj(-15).decompress(raw, most + 1)
     elif member.method == 0:
         body = raw
     else:
         message = f"{member.name} uses compression method {member.method}"
+        raise Refused(message)
+    if len(body) > most:
+        message = f"{member.name} unpacks to more than {most} bytes"
         raise Refused(message)
     if len(body) != member.size or zlib.crc32(body) != member.crc:
         message = f"{member.name} does not match its size and CRC in the directory"

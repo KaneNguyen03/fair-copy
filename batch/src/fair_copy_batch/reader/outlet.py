@@ -2,6 +2,7 @@ import re
 from collections.abc import Iterator
 
 from fair_copy_batch.generator.truth import FIELDS, ROW_CELLS
+from fair_copy_batch.guard.rules import Word
 from fair_copy_batch.reader import losses
 from fair_copy_batch.reader.stored import RECOGNITION, WITHHELD
 from fair_copy_batch.vision.read import REFUSALS
@@ -32,7 +33,7 @@ SAID = {
     losses.NO_RESULT,
     *("the reader gave no result", "no picture was laid out", "none"),
     "the reading breaks the schema",
-    *("stop", "length", *REFUSALS),
+    *("stop", "length", *REFUSALS, *Word),
     *("exempt", "not-declared"),
     *("absent", "unreadable", "not-looked-for", "invalid", "ambiguous", "read"),
     *("receipt", "invoice", "order", "id-ID", "en-GB", "vi-VN", "ID", "GB", "VN"),

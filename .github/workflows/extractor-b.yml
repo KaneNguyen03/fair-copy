@@ -184,6 +184,8 @@ jobs:
           "$RUNNER_TEMP/timed" "make the pictures" uv run python -m fair_copy_batch.vision pictures \
             --split "$SPLIT" --source "$SOURCE" --shard "$SHARD" --of "$OF" \
             --data "$RUNNER_TEMP/private/data" --private "$RUNNER_TEMP/private"
+      - name: Try the guard on hostile files, with the decoder the reader has
+        run: time batch/models/.venv/bin/python -m fair_copy_batch.guard.trial
       - name: Ask the model for every picture
         run: |
           LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER")" "$RUNNER_TEMP/timed" "read the pictures" \
