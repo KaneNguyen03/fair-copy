@@ -180,7 +180,7 @@ def snappy(data: bytes) -> bytes:
     return bytes(out)
 
 
-def unpack(codec: int, data: bytes) -> bytes:
+def unpack(codec: int, data: bytes, most: int = 1 << 40) -> bytes:
     if codec == 0:
         return data
     if codec == 1:
