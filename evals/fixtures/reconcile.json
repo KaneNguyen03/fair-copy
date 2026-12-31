@@ -1,0 +1,616 @@
+{
+  "about": "Expectations of entry 16, worked out by hand from docs/reconcile.md before the engine was written. A plain value was accepted; {a, b} is a question with the two readings, null where a reader gives nothing or a text that is no value; null alone means that neither reader gives anything. `paper` names what differs from `usual`. A reason is its level, its rule and, where it does not rest on accepted values alone, \"in doubt\" (a reading in question) or \"not told\" (the rule could not run). The names in `shop` are invented.",
+  "shop": {
+    "suppliers": [
+      {
+        "id": 1,
+        "name": "Alder Works Ltd",
+        "taxId": "111111111",
+        "bankAccount": "GB11 AAAA 0001"
+      },
+      {
+        "id": 2,
+        "name": "Birch Supply Ltd",
+        "taxId": null,
+        "bankAccount": "GB22 BBBB 0002"
+      },
+      {
+        "id": 3,
+        "name": "Cedar Tools Ltd",
+        "taxId": null,
+        "bankAccount": null
+      },
+      {
+        "id": 4,
+        "name": "Dogwood Print Ltd",
+        "taxId": "444444444",
+        "bankAccount": "GB44 DDDD 0004"
+      },
+      {
+        "id": 5,
+        "name": "Elm Farm A Ltd",
+        "taxId": null,
+        "bankAccount": null
+      },
+      {
+        "id": 6,
+        "name": "Elm Farm B Ltd",
+        "taxId": null,
+        "bankAccount": null
+      }
+    ],
+    "orders": [
+      {
+        "id": 10,
+        "supplier": 1,
+        "number": "PO-1",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "supplier": 1,
+        "number": "PO-2",
+        "status": "closed",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "supplier": 2,
+        "number": "PO-3",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "supplier": 3,
+        "number": null,
+        "status": "open",
+        "currency": "GBP",
+        "total": 70000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 2000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "supplier": 1,
+        "number": "PO-4",
+        "status": "open",
+        "currency": "GBP",
+        "total": 100000,
+        "lines": [
+          {
+            "ordered": 2000,
+            "received": 1000
+          },
+          {
+            "ordered": 1000,
+            "received": 1000
+          }
+        ]
+      }
+    ],
+    "invoices": [
+      {
+        "id": 20,
+        "supplier": 1,
+        "number": "INV-7",
+        "issued": "2026-01-10",
+        "currency": "GBP",
+        "total": 55500
+      },
+      {
+        "id": 21,
+        "supplier": 1,
+        "number": "INV-8",
+        "issued": "2026-05-25",
+        "currency": "GBP",
+        "total": 100000
+      }
+    ]
+  },
+  "usual": {
+    "supplierTaxId": "111111111",
+    "supplierName": "alder works ltd",
+    "bankAccount": "GB11AAAA0001",
+    "number": "INV9",
+    "issueDate": "2026-07-01",
+    "total": {
+      "minor": 100000,
+      "currency": "GBP"
+    },
+    "poNumber": "PO1",
+    "quantities": [2000, 1000]
+  },
+  "cases": [
+    {
+      "id": "q01-everything-accepted-and-clean",
+      "paper": {},
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q02-another-account",
+      "paper": {
+        "bankAccount": "GB99AAAA0001"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account"]
+    },
+    {
+      "id": "q03-an-account-in-question-holds-though-one-reading-is-the-record's",
+      "paper": {
+        "bankAccount": {
+          "a": "GB11AAAA0001",
+          "b": "GB99AAAA0001"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account, in doubt"]
+    },
+    {
+      "id": "q04-an-account-nobody-can-read-holds",
+      "paper": {
+        "bankAccount": {
+          "a": null,
+          "b": null
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account, in doubt"]
+    },
+    {
+      "id": "q05-no-account-given-though-the-record-has-one",
+      "paper": {
+        "bankAccount": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: bank account, not told"]
+    },
+    {
+      "id": "q06-no-account-on-either-side-and-an-order-found-by-total",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar tools ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "auto-accepted",
+      "reasons": ["note: found by total"]
+    },
+    {
+      "id": "q07-the-number-of-an-earlier-invoice",
+      "paper": {
+        "number": "INV7"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate"]
+    },
+    {
+      "id": "q08-a-number-in-question-and-one-reading-hits",
+      "paper": {
+        "number": {
+          "a": "INV1",
+          "b": "INV7"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate, in doubt"]
+    },
+    {
+      "id": "q09-a-number-in-question-and-no-reading-hits",
+      "paper": {
+        "number": {
+          "a": "INV1",
+          "b": "INV2"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told"]
+    },
+    {
+      "id": "q10-the-same-total-seven-days-on",
+      "paper": {
+        "issueDate": "2026-06-01"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate"]
+    },
+    {
+      "id": "q11-the-same-total-eight-days-on",
+      "paper": {
+        "issueDate": "2026-06-02"
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q12-a-date-in-question-and-one-reading-is-seven-days-on",
+      "paper": {
+        "issueDate": {
+          "a": "2026-06-01",
+          "b": "2026-08-01"
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: duplicate, in doubt"]
+    },
+    {
+      "id": "q13-a-tax-number-in-question-that-one-reading-finds",
+      "paper": {
+        "supplierTaxId": {
+          "a": "111111111",
+          "b": "111111117"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, in doubt"]
+    },
+    {
+      "id": "q14-a-supplier-on-no-record",
+      "paper": {
+        "supplierTaxId": "999999999",
+        "supplierName": "fir trading ltd"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q15-a-name-in-question-that-finds-nobody",
+      "paper": {
+        "supplierTaxId": "999999999",
+        "supplierName": {
+          "a": "fir trding ltd",
+          "b": "fir trading ltd"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, not told"]
+    },
+    {
+      "id": "q16-the-same-with-an-account-in-question",
+      "paper": {
+        "supplierTaxId": "999999999",
+        "supplierName": {
+          "a": "fir trding ltd",
+          "b": "fir trading ltd"
+        },
+        "bankAccount": {
+          "a": "GB11AAAA0001",
+          "b": null
+        }
+      },
+      "decision": "on hold",
+      "reasons": ["hold: bank account, in doubt", "look: supplier, not told"]
+    },
+    {
+      "id": "q17-two-readings-find-two-suppliers-and-the-worst-counts",
+      "paper": {
+        "supplierTaxId": {
+          "a": "111111111",
+          "b": "444444444"
+        },
+        "supplierName": {
+          "a": null,
+          "b": null
+        }
+      },
+      "decision": "on hold",
+      "reasons": [
+        "hold: bank account, in doubt",
+        "look: supplier, in doubt",
+        "look: purchase order, in doubt"
+      ]
+    },
+    {
+      "id": "q18-the-buyer-stands-as-the-supplier",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "grove and sons ltd"
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q19-an-order-number-in-question",
+      "paper": {
+        "poNumber": {
+          "a": "PO1",
+          "b": "PO4"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order, not told"]
+    },
+    {
+      "id": "q20-a-closed-order",
+      "paper": {
+        "poNumber": "PO2"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q21-another-supplier's-order",
+      "paper": {
+        "poNumber": "PO3"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q22-an-order-nobody-placed",
+      "paper": {
+        "poNumber": "PO77"
+      },
+      "decision": "needs review",
+      "reasons": ["look: purchase order"]
+    },
+    {
+      "id": "q23-more-than-the-tolerance",
+      "paper": {
+        "total": {
+          "minor": 100101,
+          "currency": "GBP"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: amount"]
+    },
+    {
+      "id": "q24-the-whole-tolerance",
+      "paper": {
+        "total": {
+          "minor": 100100,
+          "currency": "GBP"
+        }
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q25-a-total-in-question",
+      "paper": {
+        "total": {
+          "a": {
+            "minor": 100000,
+            "currency": "GBP"
+          },
+          "b": {
+            "minor": 700000,
+            "currency": "GBP"
+          }
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told", "look: amount, not told"]
+    },
+    {
+      "id": "q26-a-quantity-in-question",
+      "paper": {
+        "quantities": [
+          2000,
+          {
+            "a": 1000,
+            "b": 7000
+          }
+        ]
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items, not told"]
+    },
+    {
+      "id": "q27-more-billed-than-received",
+      "paper": {
+        "poNumber": "PO4"
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items"]
+    },
+    {
+      "id": "q28-fewer-lines-than-the-order",
+      "paper": {
+        "quantities": [2000]
+      },
+      "decision": "needs review",
+      "reasons": ["look: line items, not told"]
+    },
+    {
+      "id": "q29-the-right-figure-in-dollars",
+      "paper": {
+        "total": {
+          "minor": 100000,
+          "currency": "USD"
+        }
+      },
+      "decision": "needs review",
+      "reasons": ["look: amount"]
+    },
+    {
+      "id": "q30-a-name-one-letter-from-one-record",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar toots ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "auto-accepted",
+      "reasons": ["note: found by total"]
+    },
+    {
+      "id": "q31-a-name-two-letters-away",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar toats ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q32-a-name-as-near-to-two-records",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "elm farm c ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "on hold",
+      "reasons": ["hold: supplier"]
+    },
+    {
+      "id": "q33-no-order-number-and-a-total-in-question",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar tools ltd",
+        "bankAccount": null,
+        "total": {
+          "a": {
+            "minor": 70000,
+            "currency": "GBP"
+          },
+          "b": null
+        },
+        "poNumber": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told", "look: purchase order, not told"]
+    },
+    {
+      "id": "q34-a-name-in-question-that-one-reading-finds",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": {
+          "a": "cedr tls ltd",
+          "b": "cedar tools ltd"
+        },
+        "bankAccount": null,
+        "total": {
+          "minor": 70000,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, in doubt", "note: found by total, in doubt"]
+    },
+    {
+      "id": "q35-a-name-in-question-is-not-asked-for-when-the-tax-number-finds",
+      "paper": {
+        "supplierName": {
+          "a": "alder wrks",
+          "b": "alder works ltd"
+        }
+      },
+      "decision": "auto-accepted",
+      "reasons": []
+    },
+    {
+      "id": "q36-no-number-given",
+      "paper": {
+        "number": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: duplicate, not told"]
+    },
+    {
+      "id": "q37-no-order-number-and-no-order-near",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": "cedar tools ltd",
+        "bankAccount": null,
+        "total": {
+          "minor": 70101,
+          "currency": "GBP"
+        },
+        "poNumber": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: no order named"]
+    },
+    {
+      "id": "q38-the-dangerous-reason-stands-first",
+      "paper": {
+        "bankAccount": "GB99AAAA0001",
+        "supplierTaxId": {
+          "a": "111111111",
+          "b": null
+        },
+        "poNumber": "PO2"
+      },
+      "decision": "on hold",
+      "reasons": [
+        "hold: bank account, in doubt",
+        "look: supplier, in doubt",
+        "look: purchase order, in doubt"
+      ]
+    },
+    {
+      "id": "q39-nothing-is-given-for-the-supplier",
+      "paper": {
+        "supplierTaxId": null,
+        "supplierName": null
+      },
+      "decision": "needs review",
+      "reasons": ["look: supplier, not told"]
+    }
+  ]
+}
