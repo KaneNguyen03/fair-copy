@@ -630,8 +630,8 @@ export const refusal = (
         ? `not the frozen one: ${changed.join(", ")}`
         : null;
 
-const written = (value: unknown): string =>
-  `${JSON.stringify(value, null, 1)}\n`;
+const written = (value: unknown, indent = 1): string =>
+  `${JSON.stringify(value, null, indent)}\n`;
 
 const processWithoutNodeTypes = "node:process";
 const { argv }: { argv: string[] } = await import(processWithoutNodeTypes);
@@ -642,10 +642,10 @@ if (argv[1]?.endsWith("tools/reconcile.ts")) {
     const found = report("calibration");
     writeFileSync(
       gatePath,
-      written(gateFrom(found.atOnce["the merge"]?.["all"] as Tally)),
+      written(gateFrom(found.atOnce["the merge"]?.["all"] as Tally), 2),
     );
   } else if (step === "freeze") {
-    writeFileSync(recordPath, written(asItStands()));
+    writeFileSync(recordPath, written(asItStands(), 2));
   } else if (
     step === "judge" &&
     (split === "calibration" || split === "test")
