@@ -4,10 +4,11 @@ import {
   caseFailures,
   cases,
   reviewCases,
+  silenceCases,
   statisticsFailures,
 } from "./expectations.ts";
 
-const everyCase = [...cases, ...reviewCases];
+const everyCase = [...cases, ...reviewCases, ...silenceCases];
 
 describe("the expectations worked out by hand", () => {
   it.each(everyCase.map((one) => [one.id, one] as const))(
@@ -22,7 +23,7 @@ describe("the expectations worked out by hand", () => {
   });
 });
 
-describe("twenty-five broken scorers", () => {
+describe("twenty-eight broken scorers", () => {
   it.each(bendNames.map((name) => [name] as const))(
     "%s fails at least three expectations",
     (name) => {

@@ -1,13 +1,18 @@
 import type { Document } from "@fair-copy/core";
 import type { Bends } from "./bends.ts";
+import { straight } from "./bends.ts";
 import {
   type AnyField,
+  type CellName,
+  cellKinds,
   type FieldName,
   fieldKinds,
   fieldNames,
   hasValue,
   judge,
   type Judged,
+  type Kind,
+  sameValue,
   type Verdict,
 } from "./fields.ts";
 import { type Row, scoreRows } from "./rows.ts";
@@ -26,6 +31,8 @@ export type Value = {
   confidence: number | null;
   accepted: boolean;
   refused: boolean;
+  untold: boolean;
+  differs: boolean;
 };
 
 export type Scored = {
@@ -36,6 +43,8 @@ export type Scored = {
   invented: number;
   empty: number;
   doubtful: number;
+  stray: { path: string; accepted: boolean }[];
+  unchecked: number;
   whole: boolean;
   accepted: boolean;
 };
@@ -61,13 +70,14 @@ const passes = (
   field: AnyField,
   reading: Reading,
   threshold: number,
+  bends: Bends,
 ): boolean => {
   const confidence = reading.confidence[path];
   return (
     hasValue(field) &&
     confidence !== undefined &&
     confidence >= threshold &&
-    !reading.flagged.includes(path)
+    !(bends.has("mark stops a value") && reading.flagged.includes(path))
   );
 };
 
@@ -95,6 +105,7 @@ const acceptedDocument = (
   truth: Document,
   reading: Reading,
   threshold: number,
+  bends: Bends,
 ): boolean => {
   const document = reading.document;
   if (document === null) {
@@ -102,16 +113,25 @@ const acceptedDocument = (
   }
   const given = predictedPaths(document);
   return (
+    reading.flagged.length === 0 &&
     required[truth.kind].every((name) =>
-      passes(name, document.fields[name] as AnyField, reading, threshold),
+      passes(
+        name,
+        document.fields[name] as AnyField,
+        reading,
+        threshold,
+        bends,
+      ),
     ) &&
     given.every(
       ({ path, field }) =>
         settled(field) &&
-        (!hasValue(field) || passes(path, field, reading, threshold)),
+        (!hasValue(field) || passes(path, field, reading, threshold, bends)),
     )
   );
 };
+
+const leftOut = new Set(["absent", "not-looked-for"]);
 
 const value = (
   path: string,
@@ -120,6 +140,8 @@ const value = (
   prediction: AnyField,
   reading: Reading,
   threshold: number,
+  differs: boolean,
+  bends: Bends,
 ): Value[] =>
   judged.verdict === null
     ? []
@@ -130,12 +152,23 @@ const value = (
           verdict: judged.verdict,
           exact: judged.exact,
           confidence: reading.confidence[path] ?? null,
-          accepted: passes(path, prediction, reading, threshold),
+          accepted: passes(path, prediction, reading, threshold, bends),
           refused:
             judged.refused ||
             (reading.document === null && judged.verdict === "missing"),
+          untold:
+            judged.verdict === "missing" &&
+            reading.document !== null &&
+            (leftOut.has(prediction.status) ||
+              bends.has("asked counted as left out")),
+          differs: judged.verdict === "doubtful" && differs,
         },
       ];
+
+const differ = (kind: Kind, truth: AnyField, given: AnyField): boolean =>
+  hasValue(truth) &&
+  hasValue(given) &&
+  !sameValue(kind, truth.value, given.value, straight);
 
 export const scoreDocument = (
   truth: Document,
@@ -158,7 +191,18 @@ export const scoreDocument = (
     );
     if (judged.verdict !== null) {
       fields[name] = judged;
-      values.push(...value(name, name, judged, prediction, reading, threshold));
+      values.push(
+        ...value(
+          name,
+          name,
+          judged,
+          prediction,
+          reading,
+          threshold,
+          differ(fieldKinds[name], truth.fields[name] as AnyField, prediction),
+          bends,
+        ),
+      );
     }
   }
   const predictedRows = rowsOf(predicted);
@@ -171,7 +215,7 @@ export const scoreDocument = (
     doubtful,
     bends,
   );
-  const cells = rows.truth.map((row) => {
+  const cells = rows.truth.map((row, at) => {
     for (const [cell, judged] of Object.entries(row.cells)) {
       const path =
         row.pair === null
@@ -190,12 +234,32 @@ export const scoreDocument = (
             prediction,
             reading,
             threshold,
+            differ(
+              cellKinds[cell as CellName],
+              rowsOf(truth)[at]?.[cell as CellName] ?? nothing,
+              prediction,
+            ),
+            bends,
           ),
         );
       }
     }
     return row.cells;
   });
+  const passing = predictedPaths(predicted).filter(({ path, field }) =>
+    passes(path, field, reading, threshold, bends),
+  );
+  const strayRows = new Set(rows.invented.map((row) => String(row)));
+  const stray = predictedPaths(predicted).flatMap(({ path, field }) =>
+    hasValue(field) && strayRows.has(path.split(".")[1] ?? "")
+      ? [
+          {
+            path,
+            accepted: passes(path, field, reading, threshold, bends),
+          },
+        ]
+      : [],
+  );
   const count = (verdict: Verdict): number =>
     values.filter((one) => one.verdict === verdict).length;
   const scored = count("right") + count("wrong") + count("missing");
@@ -218,10 +282,15 @@ export const scoreDocument = (
     invented: count("invented"),
     empty: count("empty"),
     doubtful: count("doubtful"),
+    stray,
+    unchecked:
+      passing.length -
+      stray.filter((one) => one.accepted).length -
+      values.filter((one) => one.accepted).length,
     whole:
       scored > 0 &&
       count("wrong") + count("missing") + forgiven + summary.invented === 0,
-    accepted: acceptedDocument(truth, reading, threshold),
+    accepted: acceptedDocument(truth, reading, threshold, bends),
   };
 };
 

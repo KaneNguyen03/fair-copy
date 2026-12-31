@@ -4,6 +4,7 @@ import {
   type Comparison,
   compareRuns,
   comparisonTable,
+  gated,
   type Line,
   type Refusal,
   type Run,
@@ -16,7 +17,7 @@ import type { Scorecard } from "./summary.ts";
 type ReaderSpec = {
   wrong?: Record<string, number[]>;
   unread?: number[];
-  flagged?: number[];
+  unsure?: number[];
   confident?: boolean;
   from?: number;
 };
@@ -41,6 +42,7 @@ export type Scenario = {
   basis?: { a?: Partial<Basis>; b?: Partial<Basis> };
   expect?: Expected[];
   failing?: string[];
+  gate?: string[];
   refused?: string;
   neverSays?: string;
 };
@@ -66,10 +68,8 @@ const cardOf = (
   index: number,
 ): Scorecard => {
   const unread = (spec.unread ?? []).includes(index);
-  const accepted =
-    !unread &&
-    spec.confident !== false &&
-    !(spec.flagged ?? []).includes(index);
+  const unsure = (spec.unsure ?? []).includes(index);
+  const accepted = !unread && spec.confident !== false && !unsure;
   const values: Value[] = scenario.fields.map((field) => {
     const wrong = [
       ...(spec.wrong?.[field] ?? []),
@@ -80,9 +80,12 @@ const cardOf = (
       field,
       verdict: unread ? "missing" : wrong ? "wrong" : "right",
       exact: null,
-      confidence: unread || spec.confident === false ? null : 0.9,
+      confidence:
+        unread || spec.confident === false ? null : unsure ? 0.3 : 0.9,
       accepted,
       refused: unread,
+      untold: false,
+      differs: false,
     };
   });
   const scored: Scored = {
@@ -93,6 +96,8 @@ const cardOf = (
     invented: 0,
     empty: 0,
     doubtful: 0,
+    stray: [],
+    unchecked: 0,
     whole: values.every((value) => value.verdict === "right"),
     accepted,
   };
@@ -191,16 +196,15 @@ export const scenarioFailures = (
       );
     }
   }
-  if (scenario.failing !== undefined) {
-    const failing = found.failing
-      .filter((line) => line.slice === "all")
-      .map((line) => line.figure)
-      .sort();
-    const wanted = [...scenario.failing].sort();
-    if (JSON.stringify(failing) !== JSON.stringify(wanted)) {
-      failures.push(
-        `failing ${JSON.stringify(failing)} for ${JSON.stringify(wanted)}`,
-      );
+  const lists = [
+    ["failing", found.failing.filter((line) => line.slice === "all")],
+    ["gate", found.gate.filter((line) => line.slice === gated.slice)],
+  ] as const;
+  for (const [name, lines] of lists) {
+    const wanted = scenario[name];
+    const given = JSON.stringify(lines.map((line) => line.figure).sort());
+    if (wanted !== undefined && given !== JSON.stringify([...wanted].sort())) {
+      failures.push(`${name} ${given} for ${JSON.stringify(wanted)}`);
     }
   }
   if (

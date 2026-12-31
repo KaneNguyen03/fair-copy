@@ -169,7 +169,7 @@ export const pairsOf = (
 
 type Slice = { slice: string; belongs: (entry: KeyEntry) => boolean };
 
-const groups: Record<string, Slice> = {
+export const groups: Record<string, Slice> = {
   "all papers": { slice: "all", belongs: () => true },
   "our papers": {
     slice: "source generated",

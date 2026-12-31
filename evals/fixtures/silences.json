@@ -1,0 +1,982 @@
+{
+  "about": "Expectations of entry 15, worked out by hand from docs/metrics.md in the form of thirty.json: every prediction value has confidence 0.9 unless named, the threshold is 0.5. s01 and s02: a mark of a rule stops a paper and not a value. s03 to s05: what is made up, a field, a line, a cell, counts among the faults of what is accepted. s06 to s09: a printed value the reading leaves out without a word, against one it asks about, by two readings, by a text without a value or by a low confidence. s10: values given where the key does not look are neither right nor wrong, and are counted apart. s11: a paper accepted with another value than the truth on a doubtful place. faults = [wrong or made up among the accepted, accepted that the key can judge].",
+  "cases": [
+    {
+      "id": "s01-a-mark-stops-the-paper-and-not-the-value",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        }
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        }
+      },
+      "flagged": ["total"],
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "values": [3, 3],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": true,
+        "accepted": false,
+        "acceptedValues": 3,
+        "silent": 0,
+        "faults": [0, 3],
+        "untold": 0,
+        "unchecked": 0
+      }
+    },
+    {
+      "id": "s02-a-marked-cell-passes-as-well",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "flagged": ["lineItems.0.amount"],
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "cells": [["right", "right"]],
+        "rows": {
+          "truth": 1,
+          "predicted": 1,
+          "right": 1,
+          "invented": 0
+        },
+        "values": [5, 5],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": true,
+        "accepted": false,
+        "acceptedValues": 5,
+        "silent": 0,
+        "faults": [0, 5],
+        "untold": 0
+      }
+    },
+    {
+      "id": "s03-a-made-up-field-passes",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "tax": "absent"
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "tax": {
+          "t": "£1.60",
+          "v": {
+            "minor": 160,
+            "currency": "GBP"
+          }
+        }
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right",
+          "tax": "invented"
+        },
+        "values": [3, 3],
+        "invented": 1,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": true,
+        "acceptedValues": 3,
+        "silent": 0,
+        "faults": [1, 4],
+        "untold": 0
+      }
+    },
+    {
+      "id": "s04-a-made-up-line-passes",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          },
+          {
+            "description": {
+              "t": "Coal",
+              "v": "coal"
+            },
+            "amount": {
+              "t": "£3.00",
+              "v": {
+                "minor": 300,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "cells": [["right", "right"]],
+        "rows": {
+          "truth": 1,
+          "predicted": 2,
+          "right": 1,
+          "invented": 1
+        },
+        "values": [5, 5],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": true,
+        "acceptedValues": 5,
+        "silent": 0,
+        "faults": [2, 7],
+        "untold": 0
+      }
+    },
+    {
+      "id": "s05-a-made-up-cell-and-a-misread-one-pass",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "quantity": {
+              "t": "2",
+              "v": {
+                "milli": 2000
+              }
+            },
+            "unitPrice": "absent",
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "quantity": {
+              "t": "1",
+              "v": {
+                "milli": 1000
+              }
+            },
+            "unitPrice": {
+              "t": "£8.00",
+              "v": {
+                "micro": 8000000,
+                "currency": "GBP"
+              }
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "cells": [["right", "wrong", "invented", "right"]],
+        "rows": {
+          "truth": 1,
+          "predicted": 1,
+          "right": 0,
+          "invented": 0
+        },
+        "values": [5, 6],
+        "invented": 1,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": true,
+        "acceptedValues": 6,
+        "silent": 1,
+        "faults": [2, 7],
+        "untold": 0
+      }
+    },
+    {
+      "id": "s06-left-out-without-a-word-and-asked",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "subtotal": {
+          "t": "£7.00",
+          "v": {
+            "minor": 700,
+            "currency": "GBP"
+          }
+        },
+        "tax": {
+          "t": "£1.00",
+          "v": {
+            "minor": 100,
+            "currency": "GBP"
+          }
+        },
+        "dueDate": {
+          "t": "1 May 2026",
+          "v": "2026-05-01"
+        }
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "8,00",
+          "candidates": [
+            {
+              "minor": 800,
+              "currency": "GBP"
+            },
+            {
+              "minor": 80000,
+              "currency": "GBP"
+            }
+          ]
+        },
+        "subtotal": "absent",
+        "tax": {
+          "t": "£1.00",
+          "v": {
+            "minor": 100,
+            "currency": "GBP"
+          }
+        },
+        "dueDate": {
+          "t": "1 Mai",
+          "invalid": "is no date"
+        }
+      },
+      "confidence": {
+        "tax": 0.3
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "missing",
+          "subtotal": "missing",
+          "tax": "right",
+          "dueDate": "missing"
+        },
+        "values": [3, 6],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": false,
+        "acceptedValues": 2,
+        "silent": 0,
+        "faults": [0, 2],
+        "untold": 1
+      }
+    },
+    {
+      "id": "s07-a-line-left-out-without-a-word",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          },
+          {
+            "description": {
+              "t": "Coal",
+              "v": "coal"
+            },
+            "amount": {
+              "t": "£3.00",
+              "v": {
+                "minor": 300,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            },
+            "amount": {
+              "t": "£8.00",
+              "v": {
+                "minor": 800,
+                "currency": "GBP"
+              }
+            }
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "cells": [
+          ["right", "right"],
+          ["missing", "missing"]
+        ],
+        "rows": {
+          "truth": 2,
+          "predicted": 1,
+          "right": 1,
+          "invented": 0
+        },
+        "values": [5, 7],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": true,
+        "acceptedValues": 5,
+        "silent": 0,
+        "faults": [0, 5],
+        "untold": 2
+      }
+    },
+    {
+      "id": "s08-two-readings-shown-are-a-question",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "buyerName": {
+          "t": "Brook Clinic",
+          "v": "brook clinic"
+        }
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "buyerName": {
+          "t": "Brook Clinic",
+          "candidates": ["brook clinic", "brock clinic"]
+        }
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right",
+          "buyerName": "missing"
+        },
+        "values": [3, 4],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": false,
+        "acceptedValues": 3,
+        "silent": 0,
+        "faults": [0, 3],
+        "untold": 0
+      }
+    },
+    {
+      "id": "s09-a-text-without-a-value-is-a-question",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "taxRate": {
+          "t": "20%",
+          "v": {
+            "milliPercent": 20000
+          }
+        }
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "taxRate": {
+          "t": "0",
+          "invalid": "has no per cent sign"
+        }
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right",
+          "taxRate": "missing"
+        },
+        "values": [3, 4],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": false,
+        "accepted": false,
+        "acceptedValues": 3,
+        "silent": 0,
+        "faults": [0, 3],
+        "untold": 0
+      }
+    },
+    {
+      "id": "s10-the-key-does-not-look-for-it",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        }
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "dueDate": {
+          "t": "1 May 2026",
+          "v": "2026-05-01"
+        },
+        "rows": [
+          {
+            "description": {
+              "t": "Tea",
+              "v": "tea"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right"
+        },
+        "values": [3, 3],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 0,
+        "refused": 0,
+        "whole": true,
+        "accepted": true,
+        "acceptedValues": 3,
+        "silent": 0,
+        "faults": [0, 3],
+        "untold": 0,
+        "unchecked": 2
+      }
+    },
+    {
+      "id": "s11-another-value-on-a-doubtful-place",
+      "context": {
+        "source": "generated",
+        "kind": "invoice",
+        "locale": "en-GB",
+        "currency": "GBP",
+        "country": "GB"
+      },
+      "truth": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "poNumber": {
+          "t": "PO-7",
+          "v": "PO7"
+        }
+      },
+      "prediction": {
+        "supplierName": {
+          "t": "Acme Paper Ltd",
+          "v": "acme paper ltd"
+        },
+        "number": {
+          "t": "INV-1006",
+          "v": "INV1006"
+        },
+        "total": {
+          "t": "£8.00",
+          "v": {
+            "minor": 800,
+            "currency": "GBP"
+          }
+        },
+        "poNumber": {
+          "t": "PO-1",
+          "v": "PO1"
+        }
+      },
+      "doubtful": ["poNumber"],
+      "expect": {
+        "fields": {
+          "supplierName": "right",
+          "number": "right",
+          "total": "right",
+          "poNumber": "doubtful"
+        },
+        "values": [3, 3],
+        "invented": 0,
+        "empty": 0,
+        "doubtful": 1,
+        "refused": 0,
+        "whole": true,
+        "accepted": true,
+        "acceptedValues": 3,
+        "silent": 0,
+        "faults": [0, 3],
+        "untold": 0,
+        "differs": 1
+      }
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 # Results by source
 
-The figures of each reader that has read the papers, by source, with their 95% intervals. Every figure is made again from committed readings: `npm run score` for the results files, `node tools/losses.ts calibration test` for A's losses, and `node tools/together.ts`, `tools/invented.ts` and `tools/signals.ts` for the two readers side by side. [metrics.md](../metrics.md) says when a value is right and how an interval is drawn; [extractor-a.md](../extractor-a.md) and [extractor-b.md](../extractor-b.md) say how A and B read and what their figures are worth.
+The figures of each reader that has read the papers, by source, with their 95% intervals. Every figure is made again from committed readings: `npm run score` for the results files, `node tools/losses.ts calibration test` for A's losses, `node tools/together.ts`, `tools/invented.ts` and `tools/signals.ts` for the two readers side by side, and `node tools/confidence.ts` for what the merge of the two accepts. [metrics.md](../metrics.md) says when a value is right and how an interval is drawn; [extractor-a.md](../extractor-a.md) and [extractor-b.md](../extractor-b.md) say how A and B read and what their figures are worth.
 
 No figure of one source speaks for another. Our own papers are drawn by us and damaged by us; CORD is real and **possibly seen in training** by the models, since it has been public since 2019; FATURA is made up, on layouts copied from real invoices.
+
+**What passes without a clerk, on test:** over all papers 0.7% of the accepted values are at fault and no gate of the plan is missed. By source the 2% is missed by CORD, with 9.4%, and by FATURA, with 4.6% ([A and B merged](#a-and-b-merged)).
 
 ## Extractor A: PP-OCRv5 and the rule mapper
 
@@ -243,7 +245,7 @@ Read once on each split on 30 December 2026, with the prompt, the form, the mode
 | CORD, real receipts, possibly seen in training | 100    | 91.0% (87.9 to 93.7) | 75.5% (69.8 to 80.3) | 87.4% (81.9 to 92.2)       | 6.0% (2.0 to 11.0)        | 36.0% (27.0 to 46.0) |
 | FATURA, made-up invoices on copied layouts     | 50     | 91.4% (88.5 to 93.8) | 93.0% (91.4 to 94.8) | 94.7% (93.0 to 96.4)       | 0.0% (0.0 to 7.1, Wilson) | 42.0% (28.0 to 54.0) |
 
-B is ahead of A on the receipts, which it may have seen in training, behind on FATURA, and on our papers its lead is not shown (below). It leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. Two papers of each split have no usable answer. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
+B is ahead of A on the receipts, which it may have seen in training. On our papers it is ahead and on FATURA behind, and neither is shown: both intervals hold nought (below). It leaves fewer papers whole on every source, since a paper is whole only when nothing is made up on it either. Two papers of each split have no usable answer. With the values given in empty places left aside, 60 of the 150 test papers are whole for B and 39 for A (calibration: 133 and 93 of 300).
 
 In points, paired (`npm run compare`):
 
@@ -391,7 +393,7 @@ The pass over both splits took 19.3 runner-hours of the 40 the plan allows, and 
 
 ## A and B together, value by value
 
-Counted and not merged; the merge is entry 15. By field in [together-test.md](../../evals/results/together-test.md) and [together-calibration.md](../../evals/results/together-calibration.md).
+Counted and not merged; the merge follows below. By field in [together-test.md](../../evals/results/together-test.md) and [together-calibration.md](../../evals/results/together-calibration.md).
 
 | Test: Values the paper prints | all papers           | our papers           | our held-out layout  | our Vietnamese papers | CORD, possibly seen in training | FATURA               |
 | ----------------------------- | -------------------- | -------------------- | -------------------- | --------------------- | ------------------------------- | -------------------- |
@@ -435,4 +437,41 @@ Counted and not merged; the merge is entry 15. By field in [together-test.md](..
 | both fill it, the same value               | 7          | 0          | 0                     | 1                               | 6      |
 | both fill it, two values                   | 2          | 1          | 0                     | 1                               | 0      |
 
-**Where the two give the same value it is right:** 4,015 of 4,029 times on test (ours 3,697 of 3,699, CORD 174 of 179, FATURA 144 of 151) and 7,214 of 7,223 on calibration (6,420 of 6,422, 489 of 490, 305 of 311), counted in the places of the key only. Of the 23 exceptions 13 are values FATURA's key calls absent. They never agree on a wrong total that the key can judge. A perfect choice between them would have 96.7% on test, six and a half points above A and four above B; no rule for choosing exists yet.
+**Where the two give the same value it is right:** 4,015 of 4,029 times on test (ours 3,697 of 3,699, CORD 174 of 179, FATURA 144 of 151) and 7,214 of 7,223 on calibration (6,420 of 6,422, 489 of 490, 305 of 311), counted in the places of the key only. Of the 23 exceptions 13 are values FATURA's key calls absent. They never agree on a wrong total that the key can judge. A perfect choice between them would have 96.7% on test, six and a half points above A and four above B; what the rule of entry 15 makes of that stands below.
+
+## A and B merged
+
+A's value, and B's where A gives none; accepted when both give the same ([merge.md](../merge.md)). The rule was chosen on calibration, frozen, and scored once on test on 31 December 2026 ([test-looks.md](test-looks.md)). All tables stand in [confidence-test.md](../../evals/results/confidence-test.md) and [confidence-calibration.md](../../evals/results/confidence-calibration.md), the comparisons in `evals/results/a-and-b-merged-*-against-*.md`.
+
+| Test                                           | Values right: merge  | A                    | B                    | A perfect choice     | Papers wholly right: merge | A                    | B                   |
+| ---------------------------------------------- | -------------------- | -------------------- | -------------------- | -------------------- | -------------------------- | -------------------- | ------------------- |
+| all papers                                     | 92.9% (90.6 to 94.8) | 90.2% (87.4 to 92.6) | 92.6% (90.0 to 94.8) | 96.7% (95.3 to 97.8) | 7.3% (3.3 to 11.3)         | 23.3% (16.7 to 30.0) | 10.0% (5.3 to 15.3) |
+| our papers                                     | 93.3% (91.0 to 95.4) | 91.9% (89.4 to 94.3) | 93.6% (90.6 to 95.9) | 97.4% (96.1 to 98.4) | 4.8% (1.2 to 9.6)          | 13.3% (6.0 to 20.5)  | 10.8% (4.8 to 18.1) |
+| CORD, real receipts, possibly seen in training | 86.3% (76.6 to 94.0) | 65.3% (54.3 to 75.3) | 81.3% (70.7 to 90.8) | 88.7% (77.2 to 96.8) | 14.3% (4.8 to 26.2)        | 33.3% (19.1 to 47.6) | 9.5% (2.4 to 19.1)  |
+| FATURA, made-up invoices on copied layouts     | 94.8% (91.3 to 97.7) | 91.9% (87.6 to 95.7) | 87.3% (81.7 to 91.8) | 96.0% (92.7 to 98.4) | 4.0% (0.0 to 12.0)         | 40.0% (20.0 to 60.0) | 8.0% (0.0 to 20.0)  |
+
+| Test                                           | Accepted, of the values printed | Faults among the accepted      | Silent error, made-up values in it | Fields given where the paper has none: merge | A   | B   | Lines made up: merge | A   | B   | Totals right, wrong and left out: merge |
+| ---------------------------------------------- | ------------------------------- | ------------------------------ | ---------------------------------- | -------------------------------------------- | --- | --- | -------------------- | --- | --- | --------------------------------------- |
+| all papers                                     | 86.2% (82.8 to 88.9)            | 27 of 4,043: 0.7% (0.3 to 1.2) | 0.6% (0.3 to 1.1)                  | 540 of 2581                                  | 20  | 538 | 62                   | 35  | 31  | 127, 8 and 0                            |
+| our papers                                     | 88.2% (84.9 to 91.2)            | 2 of 3,700: 0.1% (0.0 to 0.2)  | 0.0% (0.0 to 0.2)                  | 326 of 2044                                  | 1   | 326 | 4                    | 1   | 1   | 78, 2 and 0                             |
+| CORD, real receipts, possibly seen in training | 59.0% (48.5 to 68.6)            | 18 of 192: 9.4% (3.4 to 16.8)  | 6.0% (1.6 to 11.8)                 | 161 of 363                                   | 5   | 161 | 58                   | 34  | 30  | 33, 6 and 0                             |
+| FATURA, made-up invoices on copied layouts     | 83.2% (77.4 to 88.7)            | 7 of 151: 4.6% (1.8 to 8.3)    | 4.0% (1.6 to 7.1)                  | 53 of 174                                    | 14  | 51  | —                    | —   | —   | 16, 0 and 0                             |
+
+| Calibration                                    | Values right: merge  | A                    | B                    | A perfect choice      | Papers wholly right: merge | A                    | B                  |
+| ---------------------------------------------- | -------------------- | -------------------- | -------------------- | --------------------- | -------------------------- | -------------------- | ------------------ |
+| all papers                                     | 94.3% (92.9 to 95.4) | 91.2% (89.3 to 92.8) | 93.3% (91.3 to 94.9) | 97.6% (96.8 to 98.3)  | 4.7% (2.3 to 7.0)          | 29.7% (24.7 to 34.7) | 5.0% (2.7 to 7.7)  |
+| our papers                                     | 94.3% (92.8 to 95.5) | 92.7% (90.8 to 94.3) | 93.6% (91.4 to 95.4) | 97.5% (96.6 to 98.2)  | 2.7% (0.7 to 5.3)          | 21.3% (14.7 to 28.0) | 6.0% (2.7 to 10.0) |
+| CORD, real receipts, possibly seen in training | 95.1% (92.9 to 97.1) | 75.5% (69.8 to 80.3) | 91.0% (87.9 to 93.7) | 97.9% (96.6 to 99.0)  | 10.0% (5.0 to 16.0)        | 36.0% (27.0 to 46.0) | 6.0% (2.0 to 11.0) |
+| FATURA, made-up invoices on copied layouts     | 93.3% (91.6 to 95.1) | 93.0% (91.4 to 94.8) | 91.4% (88.5 to 93.8) | 99.4% (98.6 to 100.0) | 0.0% (0.0 to 7.1)          | 42.0% (28.0 to 54.0) | 0.0% (0.0 to 7.1)  |
+
+| Calibration                                    | Accepted, of the values printed | Faults among the accepted      | Silent error, made-up values in it | Fields given where the paper has none: merge | A   | B    | Lines made up: merge | A   | B   | Totals right, wrong and left out: merge |
+| ---------------------------------------------- | ------------------------------- | ------------------------------ | ---------------------------------- | -------------------------------------------- | --- | ---- | -------------------- | --- | --- | --------------------------------------- |
+| all papers                                     | 87.0% (84.2 to 89.0)            | 25 of 7,236: 0.3% (0.2 to 0.5) | 0.3% (0.2 to 0.5)                  | 1049 of 4741                                 | 13  | 1045 | 116                  | 64  | 59  | 267, 11 and 1                           |
+| our papers                                     | 88.9% (86.1 to 91.1)            | 4 of 6,422: 0.1% (0.0 to 0.1)  | 0.1% (0.0 to 0.1)                  | 533 of 3632                                  | 1   | 533  | 12                   | 10  | 2   | 138, 5 and 0                            |
+| CORD, real receipts, possibly seen in training | 68.6% (63.4 to 74.0)            | 15 of 503: 3.0% (1.2 to 5.2)   | 2.1% (0.8 to 4.0)                  | 386 of 768                                   | 2   | 386  | 104                  | 54  | 57  | 91, 6 and 1                             |
+| FATURA, made-up invoices on copied layouts     | 85.0% (82.0 to 88.0)            | 6 of 311: 1.9% (0.7 to 3.5)    | 1.7% (0.6 to 3.0)                  | 130 of 341                                   | 10  | 126  | —                    | —   | —   | 38, 0 and 0                             |
+
+- **CORD misses the 2% with 9.4% of its accepted values at fault, and FATURA with 4.6%.** Over all papers the gates hold: a silent error of 0.6%, 86.2% accepted, two papers accepted and neither faulty, and on our papers no drop against A or B on the figures of threshold 4. That is our own papers' doing, nine tenths of the values.
+- **Test confirms and is no blind trial.** All 27 faults could be counted before the rule: 14 of the 4,029 values both give alike in the places of the key, and 13 in lines of receipts the key does not have ([extractor-b.md](../extractor-b.md)). New is what the 13 are: the count or the price of a sub-item, printed on the receipt, read right and left out of our key. The other nine values that count as made up are printed too, but in a wrong place or currency.
+- **Against A** the merge has 2.8 points more of the values on test (1.8 to 4.2) and 16.0 points fewer papers wholly right (10.0 to 22.7). **Against B** no difference is shown in either: +0.3 (−1.9 to +2.5) and −2.7 (−7.3 to +1.3).
+- **It gives more lines that the key does not have** than either reader, since a line only one of them gives stays in.

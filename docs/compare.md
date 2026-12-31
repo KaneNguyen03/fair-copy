@@ -9,8 +9,8 @@ Plan entry 12. From here on, "this reader is better than that one" comes out of 
 - **Paired.** The same documents are drawn for both readers, as many as there are, 1,000 times; for a party field, the same parties. A reader's luck with an easy paper then falls on both. The draws come from the seed of `evals/src/intervals.ts` and the figure's name, so a comparison gives the same answer on every machine.
 - **What may be compared.** Every results file now names the answer keys it was scored on (a hash of each split and source), the hash of `docs/golden/readability.json`, its threshold, and the prediction whose readings it holds. `compare` refuses, in words and with exit code 2, two runs on other keys, other doubtful values or another threshold, a results file whose prediction has changed since, and one that says none of this. Splits and sources that only one of the two scored are left out, and named; within what both scored, a document one reader did not read stays in, its values missing.
 - **What it says.** "No difference shown" where the interval holds nought, never "equal": two readers may differ by less than the papers can show. A figure too small to print for either reader is not compared.
-- **Confidences.** Nothing without a confidence is accepted, so a reader that gives none has no silent error and no coverage by construction. Where a run gives none in a split, its coverage, error at the threshold and both silent errors are "not compared: a gives no confidence", never worse and never better. The oracle line and the empty reader give none.
-- **The plan's threshold 4.** A figure that drops, or an error that rises, by more than half the width of its paired interval makes the command exit 1. Named figures only: a gate on every figure at once fails between equal readers 98 times in 100 on calibration and 90 on test (below).
+- **Confidences.** Nothing without a confidence is accepted, so a reader that gives none has no silent error and no coverage by construction. Where a run gives none in a slice, its coverage, error at the threshold and both silent errors are "not compared: a gives no confidence", never worse and never better. The oracle line and the empty reader give none.
+- **The plan's threshold 4.** A figure is worse when it drops, or for an error rises, by more than half the width of its paired interval. The command prints every such figure and exits 1 only on five, on our own papers, named in entry 15 after the merge had been seen on calibration and before test: all values, the total, the cells of the lines, the coverage, and the silent error with what is made up in it. The last two stand together so that neither is bought with the other: accept less and the coverage drops, accept more and the error rises. A second reader that hands over no confidences where the first does fails as well. Papers wholly right are not among the five, and there the merge drops 18.7 points below extractor A on our papers. In CI the merge stands against A and against B, which hand over no confidence, so only the first three are compared there ([merge.md](merge.md)). A gate on every figure at once fails between equal readers 98 times in 100 on calibration and 90 on test (below); one figure alone about 4 times in 100, so five together at most 20, and fewer since they move together.
 
 ### What a reader can win by leaving something out
 
@@ -30,28 +30,30 @@ The first seven were tried on the oracle line's calibration readings, given a co
 
 Rows a reader gives where the source labels no table (FATURA) win and lose nothing: they are left out (`docs/metrics.md`).
 
-### Sixteen broken comparisons
+### Eighteen broken comparisons
 
 `evals/fixtures/comparisons.json` holds sixteen comparisons and one decision worked out by hand, and each broken comparison is caught by the one named beside it (`evals/src/compare.test.ts`):
 
-| Broken comparison                           | Caught by                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------- |
-| the pairing lost: two independent draws     | c02, one more bad paper: the interval's upper end must be nought  |
-| the interval of the wrong figure (b's own)  | c03, a clear drop                                                 |
-| a document only one reader read dropped     | c05, papers only one reader read                                  |
-| the sign turned round                       | c03, a clear drop                                                 |
-| the threshold met by a rounding             | c12, a drop of 0.07504 against a half-width of 0.07503            |
-| runs on other keys compared                 | c09, refused in words                                             |
-| runs on other doubtful values compared      | c10, refused in words                                             |
-| runs at two thresholds compared             | c11, refused in words                                             |
-| a drop hidden by a field that rose          | c04, the tax falls as the total rises, and the values stand still |
-| a party field resampled by document         | c07, a whole supplier misread                                     |
-| an error's rise read as a gain              | c06, the silent error rises while the values stand still          |
-| a figure too small to print compared        | c08, nine papers                                                  |
-| a reader without confidences judged on them | c13 and, turned round, c14: "not compared: a gives no confidence" |
-| the document silent error left out          | c15, papers passed with a fault                                   |
-| other papers of the same source compared    | c16, refused in words                                             |
-| a buyer resampled by document               | c17, a whole buyer misread                                        |
+| Broken comparison                             | Caught by                                                         |
+| --------------------------------------------- | ----------------------------------------------------------------- |
+| the pairing lost: two independent draws       | c02, one more bad paper: the interval's upper end must be nought  |
+| the interval of the wrong figure (b's own)    | c03, a clear drop                                                 |
+| a document only one reader read dropped       | c05, papers only one reader read                                  |
+| the sign turned round                         | c03, a clear drop                                                 |
+| the threshold met by a rounding               | c12, a drop of 0.07504 against a half-width of 0.07503            |
+| runs on other keys compared                   | c09, refused in words                                             |
+| runs on other doubtful values compared        | c10, refused in words                                             |
+| runs at two thresholds compared               | c11, refused in words                                             |
+| a drop hidden by a field that rose            | c04, the tax falls as the total rises, and the values stand still |
+| a party field resampled by document           | c07, a whole supplier misread                                     |
+| an error's rise read as a gain                | c06, the silent error rises while the values stand still          |
+| a figure too small to print compared          | c08, nine papers                                                  |
+| a reader without confidences judged on them   | c13 and, turned round, c14: "not compared: a gives no confidence" |
+| the document silent error left out            | c15, papers passed with a fault                                   |
+| other papers of the same source compared      | c16, refused in words                                             |
+| a buyer resampled by document                 | c17, a whole buyer misread                                        |
+| the gate on every figure again (entry 15)     | c04, the tax falls and the gate does not look at it               |
+| confidences dropped without a word (entry 15) | c14, the second reader hands over none                            |
 
 **What none of them catches.** A fault of the scorer itself moves both runs alike and shows as no difference; `docs/metrics.md` holds the scorer. A reader tuned on the papers it is compared on wins there and nowhere else, and nothing in two results files says so. The mapper's rules are not checked either: two oracle lines of different rules compare without a word (entry 13, below).
 
@@ -66,7 +68,7 @@ Rows a reader gives where the source labels no table (FATURA) win and lose nothi
 
 A gap of about four points is seen in all values 97 times in 100 on calibration and 78 on test; in the line amounts 72 and 50, in the total 27 and 25, in a party's name 8 to 13. So an entry that gates on `compare` names its figures first.
 
-**An interval of no width.** Where one reader has every value of a figure right and the other none, every draw gives the same difference, and `compare` prints +100.0 (+100.0 to +100.0). `docs/metrics.md` answers this for a share with Wilson; for a difference nothing does yet (entry 15, below).
+**An interval of no width.** Where one reader has every value of a figure right and the other none, every draw gives the same difference. `compare` marks it, +100.0 (every draw alike, no interval), since entry 15. It still counts as worse, and the gate still fails on it: a reader that falls from everything to nothing must not pass because its interval has no width.
 
 ## The two lines
 
@@ -197,7 +199,7 @@ Each cell is the middle of the five seeds, with the least and the most in bracke
 
 - **Entry 13 (extractor A):** built, on 29 December 2026 ([extractor-a.md](extractor-a.md)). Its rules were frozen and pushed before the first look, and the oracle line above was made again with them. `compare` still does not check the rules' version, so every later mapper brings its own line.
 - **Entry 14 (extractor B):** `npm run compare -- <oracle's results> <B's results>` says where B stands beside perfect words under our rules; B may well stand above them, and that says nothing against either; the calibration and the test oracle lines are both in `evals/results/`. Built on 30 December 2026 ([extractor-b.md](extractor-b.md)); it stands below them in all values on both splits, 3.9 points on test and 4.7 on calibration.
-- **Entry 15 (calibration):** two runs compare only at one threshold, so freeze the threshold before comparing anything at it, and gate threshold 4 on figures named beforehand. A gate on every figure fails between equal readers 98 times in 100 on calibration and 90 on test; one on all values sees a gap of about four points 97 and 78 times in 100. A difference whose every draw is the same has an interval of no width: print bounds from Wilson there, or mark the figure. The oracle line has no confidence, so `compare` leaves its coverage and errors out. **Confidences given in part:** `compare` asks whether a reader gives any confidence in the whole split, so an honest reader beside one that gives them on one source, or on one value, is again "worse" on the silent errors; ask it for each slice, and gate a silent error only together with its coverage. **Flags kept back:** a reader that keeps its validators' flags to itself gains coverage (81.6% to 83.4% on the oracle's calibration readings), and only the document silent error shows the cost (22.5% to 38.4%). Both were taken on entry 12's readings, when the flags on header fields were still lost on the way; on entry 13's readings the gain in coverage is larger with them than without.
+- **Entry 15 (calibration):** two runs compare only at one threshold, so freeze the threshold before comparing anything at it, and gate threshold 4 on figures named beforehand. A gate on every figure fails between equal readers 98 times in 100 on calibration and 90 on test; one on all values sees a gap of about four points 97 and 78 times in 100. A difference whose every draw is the same has an interval of no width: print bounds from Wilson there, or mark the figure. The oracle line has no confidence, so `compare` leaves its coverage and errors out. **Confidences given in part:** `compare` asks whether a reader gives any confidence in the whole split, so an honest reader beside one that gives them on one source, or on one value, is again "worse" on the silent errors; ask it for each slice, and gate a silent error only together with its coverage. **Flags kept back:** a reader that keeps its validators' flags to itself gains coverage (81.6% to 83.4% on the oracle's calibration readings), and only the document silent error shows the cost (22.5% to 38.4%). Both were taken on entry 12's readings, when the flags on header fields were still lost on the way; on entry 13's readings the gain in coverage is larger with them than without. Built on 30 December 2026 ([merge.md](merge.md)): the threshold is 0.98, the five figures and the mark are above, and `compare` asks for confidences slice by slice. Flags kept back are still not seen.
 - **Every entry that reads the test split:** the mapper read the test papers once; those stored readings were scored again, and what they make up counted, after the review. Another look is a line of `docs/evals/test-looks.md`.
 
 ## Departures

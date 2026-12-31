@@ -3,6 +3,8 @@ import {
   type Draft,
   fillTruth,
   type Flag,
+  frozen,
+  placeOf,
   validate,
 } from "@fair-copy/core";
 import { fieldKinds, fieldNames } from "../evals/src/fields.ts";
@@ -46,7 +48,7 @@ const { readdirSync, readFileSync, writeFileSync, mkdirSync }: Files =
   await import(filesWithoutNodeTypes);
 const { createHash }: Hashes = await import(hashesWithoutNodeTypes);
 
-export const threshold = 0.5;
+export const threshold = frozen.threshold;
 export const keyNames = [
   "generated-test",
   "cord-test",
@@ -104,7 +106,7 @@ const oneBlockALine = (results: Results): string => {
   ].join("\n");
 };
 
-const oneDocumentALine = (prediction: Prediction): string => {
+export const oneDocumentALine = (prediction: Prediction): string => {
   const { documents, ...head } = prediction;
   const lines = Object.entries(head).map(
     ([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
@@ -182,7 +184,7 @@ const spike = (): Record<string, unknown> => {
   };
 };
 
-const sha256 = (text: string): string =>
+export const sha256 = (text: string): string =>
   createHash("sha256").update(text).digest("hex");
 
 export const basisOf = (
@@ -460,7 +462,13 @@ const withheldReason = {
   reason: "withheld",
   at: [],
 };
-const valueKinds = new Set(["money", "unitPrice", "quantity", "rate", "date"]);
+export const valueKinds = new Set([
+  "money",
+  "unitPrice",
+  "quantity",
+  "rate",
+  "date",
+]);
 
 const placeless = (value: unknown): unknown =>
   Array.isArray(value)
@@ -526,13 +534,8 @@ const withheldDocument = (document: Document): Document => {
 
 const flagPaths = /^(?:[a-zA-Z]+|lineItems\.\d+\.[a-zA-Z]+)$/u;
 
-const scorerPath = (path: string): string =>
-  path
-    .replace(/^fields\./u, "")
-    .replace(/^lineItems\.rows\[(\d+)\]\./u, "lineItems.$1.");
-
 const flaggedBy = (flags: readonly Flag[]): string[] =>
-  [...new Set(flags.flatMap((flag) => flag.fields.map(scorerPath)))].filter(
+  [...new Set(flags.flatMap((flag) => flag.fields.map(placeOf)))].filter(
     (field) => flagPaths.test(field),
   );
 
@@ -542,12 +545,13 @@ const readATextAgain = new Set([
   "value-matches-text",
 ]);
 
-export const flaggedAgain = (document: Document): string[] =>
-  flaggedBy(
-    validate(document).filter(
-      (flag) => document.source !== "cord" || !readATextAgain.has(flag.rule),
-    ),
+export const flagsAgain = (document: Document): Flag[] =>
+  validate(document).filter(
+    (flag) => document.source !== "cord" || !readATextAgain.has(flag.rule),
   );
+
+export const flaggedAgain = (document: Document): string[] =>
+  flaggedBy(flagsAgain(document));
 
 const models: Record<string, string> = {
   rules: "the rule mapper",
