@@ -198,9 +198,8 @@ jobs:
             --server "$LLAMA_SERVER" --private "$RUNNER_TEMP/private"
       - name: Say how many papers and pages were refused, and why
         run: |
-          jq -rs '[(.[0][] | .refused // empty), (.[1] // {} | .[])] | group_by(.)
-            | map("\(length) \(.[0])") | if length == 0 then "nothing was refused" else .[] end' \
-            "$RUNNER_TEMP/private/index.json" "$RUNNER_TEMP/private/refused.json" > "$RUNNER_TEMP/refused.txt"
+          batch/models/.venv/bin/python -m fair_copy_batch.guard.refusals \
+            "$RUNNER_TEMP/private" > "$RUNNER_TEMP/refused.txt"
       - name: Turn the answers into fields and hold them against the key
         run: |
           reader() {

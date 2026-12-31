@@ -1,7 +1,6 @@
 import io
 
 from fair_copy_batch.guard.door import normalised
-from fair_copy_batch.guard.header import look
 
 LONGER_SIDE = 1600
 
@@ -20,5 +19,4 @@ def crop_png(png: bytes, box: tuple[int, int, int, int]) -> bytes:
 
 
 def size_of(png: bytes) -> tuple[int, int]:
-    header = look(png)
-    return header.width, header.height
+    return int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")

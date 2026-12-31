@@ -19,6 +19,19 @@ own_message = re.compile(
     r"|\d+ texts would leave the runner, first at \$[\w.\[\]-]*: a (?:text|name) that"
     r" may not leave the runner)$"
 )
+fault_of_the_guard = re.compile(
+    r"\w*(?:Error|Fault)\b(?:: \[Errno \d+\]|: a drawn page could not be written)?"
+    r"|the process with the limits ended by an error of its own"
+)
+
+
+def shown(kind: str, message: str) -> str:
+    if own_message.match(message):
+        return message
+    fault = fault_of_the_guard.match(message)
+    if kind.endswith(".OwnFaultError") and fault:
+        return fault[0]
+    return "(message withheld)"
 
 
 def summary(log: str) -> list[str]:
@@ -28,9 +41,8 @@ def summary(log: str) -> list[str]:
             place = f"{Path(match['file']).name}:{match['line']}"
             lines.append(f"  at {place} in {match['function']}")
         elif match := error.match(raw.strip()):
-            message = match["message"] or ""
-            shown = message if own_message.match(message) else "(message withheld)"
-            lines.append(f"{match['kind']}: {shown}")
+            said = shown(match["kind"], match["message"] or "")
+            lines.append(f"{match['kind']}: {said}")
     return lines[-40:]
 
 

@@ -200,7 +200,8 @@ jobs:
         run: |
           split="${MODE#cord-}"
           private="$RUNNER_TEMP/private"
-          mkdir -p "$private"
+          mkdir -p "$private/tmp"
+          export TMPDIR="$private/tmp"
           if ! batch/models/.venv/bin/python -m fair_copy_batch.spike.cord_job \
             --parquet "$RUNNER_TEMP/data/$MODE.parquet" --split "$split" --private "$private" \
             --out "$RUNNER_TEMP/out/$MODE-${{ matrix.shard }}.json" --shard ${{ matrix.shard }} --shards 2 \

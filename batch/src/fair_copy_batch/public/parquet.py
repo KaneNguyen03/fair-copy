@@ -195,8 +195,12 @@ def unpack(codec: int, data: bytes, most: int = MOST_UNPACKED) -> bytes:
     if codec == 1:
         return snappy(data, most)
     if codec == 2:
-        page = zlib.decompressobj(31).decompress(data, most + 1)
+        unpacker = zlib.decompressobj(31)
+        page = unpacker.decompress(data, most + 1)
         no_more_than(len(page), most)
+        if not unpacker.eof:
+            message = "a gzip page of a Parquet column breaks off"
+            raise Refused(message)
         return page
     message = f"the Parquet column uses codec {codec}, which is not read here"
     raise Refused(message)

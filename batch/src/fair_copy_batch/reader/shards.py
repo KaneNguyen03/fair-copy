@@ -34,7 +34,7 @@ def why_missing(entry: Paper | None, seen: list[str], private: Path) -> str:
         return str(entry["refused"])
     path = private / "refused.json"
     refused = json.loads(path.read_text()) if path.is_file() else {}
-    words = [str(refused[picture]) for picture in seen if picture in refused]
+    words = [str(refused[picture]["refused"]) for picture in seen if picture in refused]
     return words[0] if words else NO_RESULT
 
 

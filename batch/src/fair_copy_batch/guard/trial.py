@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fair_copy_batch.guard import hostile, strangers
 from fair_copy_batch.guard.door import let_in
-from fair_copy_batch.guard.rules import RefusedFile
+from fair_copy_batch.guard.rules import RefusedFile, Word
 from fair_copy_batch.spike.images import normalised_png, size_of
 
 LONGEST = 1600
@@ -18,7 +18,7 @@ SCANS_SECONDS = 5.0
 Files = dict[str, tuple[Callable[[], bytes], str | None]]
 
 
-def as_before(source: bytes, longest: int) -> bytes:
+def as_before(source: bytes, longest: int) -> tuple[bytes, tuple[int, int]]:
     from PIL import Image, ImageOps
 
     with Image.open(io.BytesIO(source)) as opened:
@@ -29,7 +29,7 @@ def as_before(source: bytes, longest: int) -> bytes:
         upright = upright.resize(size, Image.Resampling.LANCZOS)
     buffer = io.BytesIO()
     upright.save(buffer, format="PNG")
-    return buffer.getvalue()
+    return buffer.getvalue(), upright.size
 
 
 def turned_photograph() -> bytes:
@@ -63,7 +63,9 @@ def in_four_colours_at_the_limit() -> bytes:
 
 
 def pictures() -> Files:
+    strip = hostile.Grid(10_000, 1)
     return {
+        "a strip that is scaled to nothing": (lambda: hostile.png(strip), Word.BROKEN),
         **dict(hostile.PICTURES),
         "a photograph of 12 megapixels held upright": (turned_photograph, None),
         "a turned progressive photograph of 64 megapixels in four colours": (
@@ -83,14 +85,20 @@ def largest_child() -> int:
 
 
 def is_as_before(page: bytes, source: bytes) -> bool:
-    from PIL import Image
+    import cv2
+    import numpy as np
 
-    before = as_before(source, LONGEST)
-    with Image.open(io.BytesIO(before)) as opened:
-        return page == before and size_of(page) == opened.size
+    before, size = as_before(source, LONGEST)
+    seen = cv2.imdecode(np.frombuffer(page, dtype=np.uint8), cv2.IMREAD_COLOR)
+    return (
+        (page, size_of(page)) == (before, size)
+        and seen is not None
+        and seen.shape[1::-1] == size
+    )
 
 
 def problems() -> Iterator[str]:
+    print("seconds, the largest child until then, what came, the file")
     for name, (build, word) in pictures().items():
         source, page, answer = build(), None, None
         started = time.monotonic()

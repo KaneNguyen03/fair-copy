@@ -144,7 +144,7 @@ def written(
             print(f"{identifier} is refused: {refusal}")
         index.append(
             {
-                **({} if refusal is None else {"refused": refusal.word}),
+                **({} if refusal is None else refusal.told()),
                 "id": identifier,
                 "source": source,
                 "split": split,

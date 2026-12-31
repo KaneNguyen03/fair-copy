@@ -1,24 +1,30 @@
 import ast
+import gzip
 import json
 import resource
 import struct
 import subprocess
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
+import cv2
+import numpy as np
 import pytest
 from fair_copy_batch.generator.generate import build, drawn_of
 from fair_copy_batch.generator.hidden import HIDDEN, hidden_data
 from fair_copy_batch.generator.render import TEMPLATES, render
-from fair_copy_batch.guard import door, hostile, pdf, strangers
+from fair_copy_batch.guard import child, door, hostile, pdf, rules, strangers
 from fair_copy_batch.guard.__main__ import main as command
 from fair_copy_batch.guard.apart import apart
 from fair_copy_batch.guard.header import Header, look
+from fair_copy_batch.guard.refusals import lines_of
 from fair_copy_batch.guard.rules import (
     ASKING_SECONDS,
     MOST_BYTES,
+    MOST_PACKED,
     SECONDS,
     RefusedFile,
     Told,
@@ -33,6 +39,7 @@ from fair_copy_batch.reader.mapping import drafts_of
 from fair_copy_batch.reader.outlet import leaks
 from fair_copy_batch.reader.shards import papers_read as read_by_a
 from fair_copy_batch.reader.stored import sha256
+from fair_copy_batch.spike import images
 from fair_copy_batch.vision.asking import asked_in_time
 from fair_copy_batch.vision.planted import ON_SEEDS
 from fair_copy_batch.vision.shards import drafts_of as drafts_of_b
@@ -186,10 +193,9 @@ def test_the_same_bomb_without_the_guard_takes_it(tmp_path: Path) -> None:
 
 
 CHILDREN = {
-    "sleeps": ("import time; time.sleep(60)", Word.TOO_LONG),
-    "dies": ("import os; os.abort()", Word.DIED),
-    "goes without a word": ("", Word.DIED),
-    "has no memory": ("raise MemoryError", Word.DIED),
+    "sleeps": ("import time; time.sleep(60)", 2.0, Word.TOO_LONG),
+    "dies": ("import os; os.abort()", SECONDS, Word.DIED),
+    "goes without a word": ("", SECONDS, Word.DIED),
 }
 
 
@@ -197,22 +203,60 @@ CHILDREN = {
 def test_a_child_that_gives_no_answer_has_a_word_of_its_own(
     name: str, tmp_path: Path
 ) -> None:
-    text, word = CHILDREN[name]
+    text, seconds, word = CHILDREN[name]
     script = tmp_path / "child.py"
     script.write_text(text)
     source = hostile.png()
 
     def act() -> object:
-        return apart("picture", "png", source, tmp_path, script=script, seconds=2.0)
+        return apart("picture", "png", source, tmp_path, script=script, seconds=seconds)
 
     assert word_of(act) == word
 
 
-def test_the_log_keeps_the_exit_of_a_child_that_died(tmp_path: Path) -> None:
+def test_the_exit_of_a_child_that_died_is_told_and_nothing_else(tmp_path: Path) -> None:
     script = tmp_path / "child.py"
     script.write_text("import os; os.abort()")
-    with pytest.raises(RefusedFile, match="signal 6"):
+    with pytest.raises(rules.RefusedFile) as died:
         apart("picture", "png", hostile.png(), tmp_path, script=script)
+    assert died.value.told() == {"refused": Word.DIED, "ending": "signal 6"}
+    broken = rules.RefusedFile(Word.BROKEN, "OSError")
+    assert broken.told() == {"refused": Word.BROKEN}
+
+
+def without_its_module(_: Path) -> object:
+    return door.normalised(hostile.png(), 1600)
+
+
+def without_room_on_the_disk(folder: Path) -> object:
+    (folder / "page-0.png").symlink_to("/dev/full")
+    return apart("document", "pdf", hostile.pdf(), folder)
+
+
+def with_a_limit_the_system_does_not_take(folder: Path) -> object:
+    return apart("picture", "png", hostile.png(), folder, memory=1 << 70)
+
+
+def with_an_error_outside_the_file(folder: Path) -> object:
+    script = folder / "child.py"
+    script.write_text("raise MemoryError")
+    return apart("picture", "png", hostile.png(), folder, script=script)
+
+
+@pytest.mark.parametrize(
+    ("act", "name"),
+    [
+        (without_its_module, "ModuleNotFoundError: No module named 'PIL'"),
+        (without_room_on_the_disk, "a drawn page could not be written"),
+        (with_a_limit_the_system_does_not_take, "OverflowError"),
+        (with_an_error_outside_the_file, "an error of its own"),
+    ],
+)
+def test_a_fault_of_our_own_is_no_word_about_the_file(
+    act: Callable[[Path], object], name: str, tmp_path: Path
+) -> None:
+    with pytest.raises(rules.OwnFaultError, match=name):
+        act(tmp_path)
 
 
 def test_a_decoder_that_sees_another_size_is_not_believed(tmp_path: Path) -> None:
@@ -241,59 +285,147 @@ def test_pdfium_has_no_engine_that_could_run_a_script() -> None:
     assert not {"V8", "XFA"} & set(PDFIUM_INFO.flags)
 
 
-DECODERS = {
+OPENERS = {
     *("imdecode", "imread", "imdecodemulti", "imreadmulti", "VideoCapture"),
     *("PdfDocument", "FPDF_LoadDocument", "FPDF_LoadMemDocument"),
     *("ZipFile", "TarFile", "decompressobj", "unpack_archive"),
-    *("GzipFile", "BZ2File", "LZMAFile", "read_table", "ParquetFile"),
+    *("GzipFile", "BZ2File", "LZMAFile", "BZ2Decompressor", "LZMADecompressor"),
+    *("read_table", "read_pandas", "ParquetFile"),
 }
-PACKERS = {"zlib", "gzip", "bz2", "lzma"}
+OPENING = {"open", "decompress"}
+MODULES = {
+    *("PIL", "cv2", "pypdfium2", "pyarrow"),
+    *("tarfile", "zipfile", "zlib", "gzip", "bz2", "lzma"),
+}
 OWN = "opens what this repository drew itself"
 PINNED = "opens a file that is pinned by its hash"
-ALLOWED = {
-    "damage/document.py: imdecode": OWN,
-    "damage/kinds.py: imdecode": OWN,
-    "damage/eye.py: imread": OWN,
-    "generator/render.py: PdfDocument": OWN,
-    "mapper/words.py: PdfDocument": OWN,
-    "spike/images.py: Image.open": "cuts a crop out of the picture the door gave",
-    "spike/cord_job.py: read_table": PINNED,
-    "spike/search.py: read_table": PINNED,
-    "spike/search.py: ZipFile": PINNED,
-    "spike/fatura_job.py: ZipFile": PINNED,
-    "reader/pictures.py: ZipFile": PINNED,
-    "public/archive.py: decompressobj": "unpacks no more than its bound",
-    "public/parquet.py: decompressobj": "unpacks no more than its bound",
-    "guard/header.py: decompressobj": "unpacks no more than its bound",
-    "guard/child.py: Image.open": "is the process with the limits",
-    "guard/trial.py: Image.open": "holds the door against how it was before",
-    "guard/child.py: imdecode": "is the process with the limits",
-    "guard/child.py: PdfDocument": "is the process with the limits",
+BOUND = "unpacks no more than its bound"
+LIMITS = "is the process with the limits"
+BEFORE = "holds the door against how it was before"
+OPENED = {
+    "damage/document.py: imdecode": (1, OWN),
+    "damage/kinds.py: imdecode": (1, OWN),
+    "damage/eye.py: imread": (1, OWN),
+    "generator/render.py: PdfDocument": (1, OWN),
+    "mapper/words.py: PdfDocument": (1, OWN),
+    "spike/images.py: open": (1, "cuts a crop out of the picture the door gave"),
+    "spike/cord_job.py: read_table": (1, PINNED),
+    "spike/search.py: read_table": (1, PINNED),
+    "spike/search.py: ZipFile": (1, "opens the logs of our own runs, not pinned"),
+    "spike/fatura_job.py: ZipFile": (1, PINNED),
+    "reader/pictures.py: ZipFile": (1, PINNED),
+    "public/archive.py: decompressobj": (1, BOUND),
+    "public/parquet.py: decompressobj": (1, BOUND),
+    "guard/header.py: decompressobj": (1, BOUND),
+    "guard/child.py: open": (1, LIMITS),
+    "guard/child.py: imdecode": (1, LIMITS),
+    "guard/child.py: PdfDocument": (1, LIMITS),
+    "guard/trial.py: open": (1, BEFORE),
+    "guard/trial.py: imdecode": (1, BEFORE),
+}
+IMPORTED = {
+    "cv2": {
+        *("damage/command.py", "damage/document.py", "damage/eye.py"),
+        *("damage/geometry.py", "damage/hashes.py", "damage/kinds.py"),
+        *("damage/readable.py", "golden/readable.py", "guard/child.py"),
+        *("guard/trial.py", "reader/pictures.py"),
+    },
+    "PIL": {"guard/child.py", "guard/trial.py", "spike/images.py"},
+    "pypdfium2": {"generator/render.py", "guard/child.py", "mapper/words.py"},
+    "pyarrow": {"spike/cord_job.py", "spike/search.py"},
+    "zipfile": {"reader/pictures.py", "spike/fatura_job.py", "spike/search.py"},
+    "zlib": {
+        *("guard/header.py", "guard/hostile.py", "guard/strangers.py"),
+        *("public/archive.py", "public/fetch.py", "public/parquet.py"),
+    },
 }
 
 
-def openings(path: Path) -> Iterator[str]:
+def imported(path: Path) -> Iterator[tuple[str, str]]:
+    for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.Import):
+            yield from ((alias.name.split(".")[0], alias.name) for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            module = node.module.split(".")[0]
+            yield from ((module, alias.name) for alias in node.names)
+
+
+def opened(path: Path) -> Iterator[str]:
+    yield from (
+        name
+        for module, name in imported(path)
+        if name in OPENERS or (module in MODULES and name in OPENING)
+    )
     for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.Attribute):
-            owner = node.value.id if isinstance(node.value, ast.Name) else ""
-            if node.attr in DECODERS or (
-                node.attr == "decompress" and owner in PACKERS
+            owner = ast.unparse(node.value).split(".")[-1]
+            if node.attr in OPENERS or (
+                node.attr in OPENING and owner in {"Image", *MODULES}
             ):
                 yield node.attr
-            if owner == "Image" and node.attr == "open":
-                yield "Image.open"
-        elif isinstance(node, ast.ImportFrom | ast.Import):
-            yield from (alias.name for alias in node.names if alias.name in DECODERS)
+
+
+def sources() -> dict[str, Path]:
+    package = ROOT / "batch" / "src" / "fair_copy_batch"
+    return {
+        path.relative_to(package).as_posix(): path
+        for path in sorted(package.rglob("*.py"))
+    }
 
 
 def test_nobody_opens_a_file_without_the_guard() -> None:
-    package = ROOT / "batch" / "src" / "fair_copy_batch"
-    found = {
-        f"{path.relative_to(package).as_posix()}: {name}"
-        for path in sorted(package.rglob("*.py"))
-        for name in openings(path)
-    }
-    assert found == set(ALLOWED)
+    found = Counter(
+        f"{name}: {opener}"
+        for name, path in sources().items()
+        for opener in opened(path)
+    )
+    assert found == {place: count for place, (count, _) in OPENED.items()}
+
+
+def test_nobody_else_imports_what_could_open_a_file() -> None:
+    found: dict[str, set[str]] = {}
+    for name, path in sources().items():
+        for module, _ in imported(path):
+            if module in MODULES:
+                found.setdefault(module, set()).add(name)
+    assert found == IMPORTED
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["a PNG of 30,000 by 30,000", "a JPEG with a second frame", "a PDF"],
+)
+def test_the_way_in_that_both_readers_take_refuses_by_its_word(name: str) -> None:
+    build, word = hostile.PICTURES[name]
+    source = build()
+    assert word_of(lambda: images.normalised_png(source)) == word
+
+
+def test_a_page_of_our_own_is_no_file_from_outside() -> None:
+    page = hostile.png(hostile.Grid(41, 31), hostile.packed_profile(MOST_PACKED + 1))
+    assert images.size_of(page) == (41, 31)
+
+
+def test_the_readers_own_door_holds_the_picture_against_its_header(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(door, "apart", lambda *_, **__: {"width": 41, "height": 30})
+    assert word_of(lambda: door.normalised(hostile.png(), 1600)) == Word.TWO_SIZES
+
+
+def test_what_was_filled_into_a_form_is_drawn() -> None:
+    page = cv2.imdecode(
+        np.frombuffer(pdf.opened(hostile.filled_form()).pages[0], np.uint8), 0
+    )
+    assert page is not None
+    left, bottom, right, top = (round(edge * 150 / 72) for edge in hostile.FIELD)
+    field = page[page.shape[0] - top : page.shape[0] - bottom, left:right]
+    assert int((field < 128).sum()) > 1000
+
+
+def test_red_weighs_more_than_blue_in_the_contrast() -> None:
+    blue_green_red = np.array([[[255, 0, 0], [0, 0, 255]]], dtype=np.uint8)
+    assert child.luminance(blue_green_red).round(4).tolist() == [[0.0722, 0.2126]]
 
 
 HONEST = hostile.png()
@@ -310,6 +442,7 @@ PAPERS = {
     "cord-valid-0001": [HONEST],
     "cord-valid-0002": [HONEST[:20]],
     "cord-valid-0003": [HONEST, hostile.png(hostile.Grid(8001, 8000))],
+    "cord-valid-0004": [HONEST[:20], hostile.png(hostile.Grid(8001, 8000))],
 }
 
 
@@ -340,20 +473,44 @@ def test_a_refusal_keeps_its_word_up_to_the_prediction(
         "the reader gave no result",
         Word.BROKEN,
         Word.TOO_MANY_PIXELS,
+        Word.BROKEN,
     ]
     assert not list(leaks([one["refused"] for one in documents]))
 
 
+def test_the_public_line_counts_what_was_refused_and_names_how_a_decoder_died(
+    laid_out: Path,
+) -> None:
+    assert lines_of(laid_out) == [f"2 {Word.BROKEN}", f"1 {Word.TOO_MANY_PIXELS}"]
+    died = RefusedFile(Word.DIED, "signal 9").told()
+    late = RefusedFile(Word.NOT_ASKED).told()
+    pages = {"one": died, "two": died, "three": late}
+    (laid_out / "refused.json").write_text(json.dumps(pages))
+    assert lines_of(laid_out) == [
+        f"2 {Word.BROKEN}",
+        f"2 {Word.DIED}, signal 9",
+        f"1 {Word.TOO_MANY_PIXELS}",
+        f"1 {Word.NOT_ASKED}",
+    ]
+
+
+def test_a_run_that_refused_nothing_says_so(tmp_path: Path) -> None:
+    (tmp_path / "index.json").write_text(json.dumps([{"id": "one", "pages": []}]))
+    assert lines_of(tmp_path) == ["nothing was refused"]
+
+
+@pytest.mark.parametrize("word", [Word.NOT_ASKED, Word.DIED])
 @pytest.mark.parametrize("reader", ["A", "B"])
 def test_a_refusal_while_reading_keeps_its_word_too(
-    reader: str, laid_out: Path
+    reader: str, word: Word, laid_out: Path
 ) -> None:
-    (laid_out / "refused.json").write_text(json.dumps({sha256(HONEST): Word.NOT_ASKED}))
+    told = RefusedFile(word, "signal 6").told()
+    (laid_out / "refused.json").write_text(json.dumps({sha256(HONEST): told}))
     for folder in ("words", "answers"):
         (laid_out / folder).mkdir()
     items: list[dict[str, object]] = [{"id": "cord-valid-0001"}]
     papers = (read_by_a if reader == "A" else read_by_b)("cord", items, laid_out)
-    assert [paper["missing"] for paper in papers] == [Word.NOT_ASKED]
+    assert [paper["missing"] for paper in papers] == [word]
 
 
 class Clock:
@@ -375,7 +532,8 @@ def test_b_asks_nothing_more_when_the_time_is_up() -> None:
 
     refused = asked_in_time([f"page {at}" for at in range(7)], ask, clock)
     assert asked == ["page 0", "page 1", "page 2", "page 3"]
-    assert refused == {f"page {at}": Word.NOT_ASKED for at in range(4, 7)}
+    words = {page: refusal.word for page, refusal in refused.items()}
+    assert words == {f"page {at}": Word.NOT_ASKED for at in range(4, 7)}
 
 
 def test_a_page_that_the_door_refuses_does_not_end_the_asking() -> None:
@@ -384,7 +542,7 @@ def test_a_page_that_the_door_refuses_does_not_end_the_asking() -> None:
             raise RefusedFile(Word.BROKEN)
 
     refused = asked_in_time(["page 0", "page 1", "page 2"], ask, Clock(1.0))
-    assert refused == {"page 1": Word.BROKEN}
+    assert {page: one.word for page, one in refused.items()} == {"page 1": Word.BROKEN}
 
 
 def test_a_word_of_a_told_line_is_none_of_a_refusal() -> None:
@@ -414,6 +572,14 @@ def test_a_page_of_a_column_unpacks_to_its_bound_and_no_further(codec: int) -> N
     data = b"\xff\xff\xff\xff\x0f" + b"\x00\x00" if codec == 1 else whole
     with pytest.raises(Refused, match="more than"):
         parquet.unpack(codec, data, 1000)
+
+
+@pytest.mark.parametrize("cut", [8, 20])
+def test_a_page_of_a_column_that_breaks_off_is_refused(cut: int) -> None:
+    whole = gzip.compress(bytes(range(256)) * 8)
+    assert parquet.unpack(2, whole) == bytes(range(256)) * 8
+    with pytest.raises(Refused, match="breaks off"):
+        parquet.unpack(2, whole[:-cut])
 
 
 def test_the_command_tells_of_one_file(

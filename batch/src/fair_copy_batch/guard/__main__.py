@@ -4,7 +4,7 @@ from pathlib import Path
 from fair_copy_batch.guard.door import let_in, read_in
 from fair_copy_batch.guard.header import kind_of
 from fair_copy_batch.guard.pdf import opened
-from fair_copy_batch.guard.rules import RefusedFile
+from fair_copy_batch.guard.rules import OwnFaultError, RefusedFile
 
 
 def told_of(path: Path) -> list[str]:
@@ -31,6 +31,9 @@ def main(arguments: list[str]) -> int:
     except RefusedFile as refusal:
         print(refusal)
         return 1
+    except OwnFaultError as fault:
+        print(f"the guard itself failed: {fault}")
+        return 3
     return 0
 
 

@@ -3,6 +3,9 @@ import json
 import math
 import resource
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
+from io import BytesIO
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -20,23 +23,45 @@ Given = dict[str, Any]
 
 
 class Refusal(Exception):
+    def __init__(self, word: str, detail: str = "") -> None:
+        super().__init__(word)
+        self.told = {"word": word, "detail": detail}
+
+
+class OwnFault(Exception):
     pass
+
+
+@contextmanager
+def what_the_file_holds() -> Iterator[None]:
+    try:
+        yield
+    except (Refusal, OwnFault, MemoryError, ImportError):
+        raise
+    except Exception as error:
+        raise Refusal(BROKEN, type(error).__name__) from error
 
 
 def by_pillow(given: Given) -> dict[str, object]:
     from PIL import Image, ImageOps
 
-    with Image.open(given["source"], formats=(given["kind"].upper(),)) as opened:
-        width, height = opened.size
-        if given["task"] == "picture":
-            opened.load()
-            return {"width": width, "height": height}
-        upright = ImageOps.exif_transpose(opened).convert("RGB")
-    scale = given["longest"] / max(upright.size)
-    if scale < 1:
-        size = (round(upright.width * scale), round(upright.height * scale))
-        upright = upright.resize(size, Image.Resampling.LANCZOS)
-    upright.save(Path(given["folder"]) / "page.png", format="PNG")
+    source, page = BytesIO(Path(given["source"]).read_bytes()), BytesIO()
+    with what_the_file_holds():
+        try:
+            with Image.open(source, formats=(given["kind"].upper(),)) as opened:
+                width, height = opened.size
+                if given["task"] == "picture":
+                    opened.load()
+                    return {"width": width, "height": height}
+                upright = ImageOps.exif_transpose(opened).convert("RGB")
+        except Image.DecompressionBombError as error:
+            raise Refusal(TOO_MANY_PIXELS) from error
+        scale = given["longest"] / max(upright.size)
+        if scale < 1:
+            size = (round(upright.width * scale), round(upright.height * scale))
+            upright = upright.resize(size, Image.Resampling.LANCZOS)
+        upright.save(page, format="PNG")
+    (Path(given["folder"]) / "page.png").write_bytes(page.getvalue())
     return {"width": width, "height": height}
 
 
@@ -45,12 +70,14 @@ def by_opencv(given: Given) -> dict[str, object]:
     import numpy as np
 
     source = np.fromfile(given["source"], dtype=np.uint8)
-    try:
-        found = cv2.imdecode(source, cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
-    except cv2.error as error:
-        if error.code == cv2.Error.StsNoMem:
-            raise MemoryError from error
-        raise
+    flags = cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION
+    with what_the_file_holds():
+        try:
+            found = cv2.imdecode(source, flags)
+        except cv2.error as error:
+            if error.code == cv2.Error.StsNoMem:
+                raise MemoryError from error
+            raise
     if found is None:
         raise Refusal(BROKEN)
     height, width = found.shape[:2]
@@ -110,7 +137,8 @@ def points_of(text: "pypdfium2.PdfTextPage", at: int) -> float:
 
     matrix = raw.FS_MATRIX()
     raw.FPDFText_GetMatrix(text, at, matrix)
-    return float(raw.FPDFText_GetFontSize(text, at)) * math.hypot(matrix.c, matrix.d)
+    size = abs(float(raw.FPDFText_GetFontSize(text, at)))
+    return size * math.hypot(matrix.c, matrix.d)
 
 
 def is_drawn(text: "pypdfium2.PdfTextPage", at: int) -> bool:
@@ -165,6 +193,7 @@ def by_pdfium(given: Given) -> dict[str, object]:
         raise
     if raw.FPDF_GetSecurityHandlerRevision(document) != -1:
         raise Refusal(ENCRYPTED)
+    document.init_forms()
     if len(document) > given["most pages"]:
         raise Refusal(TOO_MANY_PAGES)
     scale = given["drawn at"] / 72
@@ -174,7 +203,8 @@ def by_pdfium(given: Given) -> dict[str, object]:
     hidden: list[dict[str, object]] = []
     for at, page in enumerate(pages):
         picture = page.render(scale=scale).to_numpy()
-        cv2.imwrite(str(Path(given["folder"]) / f"page-{at}.png"), picture)
+        if not cv2.imwrite(str(Path(given["folder"]) / f"page-{at}.png"), picture):
+            raise OwnFault("a drawn page could not be written")
         for what, boxes in hidden_on(page, picture, given).items():
             lefts, tops, rights, bottoms = zip(*boxes, strict=True)
             edges = (min(lefts), min(tops), max(rights), max(bottoms))
@@ -189,24 +219,27 @@ def by_pdfium(given: Given) -> dict[str, object]:
     return {"pages": len(pages), "hidden": hidden}
 
 
-TASKS = {"picture": picture, "normalise": by_pillow, "document": by_pdfium}
+def document(given: Given) -> dict[str, object]:
+    with what_the_file_holds():
+        return by_pdfium(given)
+
+
+TASKS = {"picture": picture, "normalise": by_pillow, "document": document}
 
 
 def answer(given: Given) -> dict[str, object]:
     try:
+        resource.setrlimit(resource.RLIMIT_AS, (given["memory"], given["memory"]))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         return TASKS[given["task"]](given)
     except Refusal as refusal:
-        return {"word": str(refusal)}
+        return dict(refusal.told)
     except MemoryError:
         return {"word": TOO_MUCH_MEMORY}
     except Exception as error:
-        if type(error).__name__ == "DecompressionBombError":
-            return {"word": TOO_MANY_PIXELS}
-        return {"word": BROKEN, "detail": type(error).__name__}
+        return {"fault": f"{type(error).__name__}: {error}".splitlines()[0]}
 
 
 if __name__ == "__main__":
     given = json.loads(sys.argv[1])
-    resource.setrlimit(resource.RLIMIT_AS, (given["memory"], given["memory"]))
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     Path(given["said"]).write_text(json.dumps(answer(given)))

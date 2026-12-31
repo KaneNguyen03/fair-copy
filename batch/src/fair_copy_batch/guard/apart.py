@@ -1,6 +1,5 @@
 import json
 import os
-import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -13,16 +12,18 @@ from fair_copy_batch.guard.rules import (
     MOST_PAGES,
     MOST_PIXELS,
     SECONDS,
+    OwnFaultError,
     RefusedFile,
     Word,
 )
 
 CHILD = Path(__file__).with_name("child.py")
 ONE_THREAD = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+ERROR_OF_PYTHON = 1
 
 
 def ending(code: int) -> str:
-    return f"signal {-code}, {signal.strsignal(-code)}" if code < 0 else f"exit {code}"
+    return f"signal {-code}" if code < 0 else f"exit {code}"
 
 
 def apart(
@@ -64,10 +65,14 @@ def apart(
         )
     except subprocess.TimeoutExpired as error:
         raise RefusedFile(Word.TOO_LONG, f"{seconds:g} seconds") from error
+    if done.returncode == ERROR_OF_PYTHON:
+        raise OwnFaultError("the process with the limits ended by an error of its own")
     if done.returncode != 0 or not said.is_file():
         raise RefusedFile(Word.DIED, ending(done.returncode))
     answer = json.loads(said.read_text())
     assert isinstance(answer, dict)
+    if "fault" in answer:
+        raise OwnFaultError(answer["fault"])
     if "word" in answer:
         raise RefusedFile(Word(answer["word"]), str(answer.get("detail", "")))
     return answer

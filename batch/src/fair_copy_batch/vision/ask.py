@@ -108,9 +108,9 @@ def main(arguments: list[str]) -> int:
         process.terminate()
         process.wait(timeout=60)
     read = len(left) - len(refused)
-    late = sum(word == Word.NOT_ASKED for word in refused.values())
+    late = sum(one.word == Word.NOT_ASKED for one in refused.values())
     (private / "refused.json").write_text(
-        json.dumps({picture.name: word for picture, word in refused.items()})
+        json.dumps({picture.name: one.told() for picture, one in refused.items()})
     )
     (private / "model.json").write_text(
         json.dumps(

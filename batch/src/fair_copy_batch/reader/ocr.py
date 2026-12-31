@@ -76,7 +76,7 @@ def main(arguments: list[str]) -> int:
         options.models, RECOGNITION[options.recognition], options.box_threshold
     )
     read, kept = 0, 0
-    refused: dict[str, str] = {}
+    refused: dict[str, dict[str, str]] = {}
     for picture in sorted(options.pictures.iterdir()):
         source = read_in(picture)
         digest = sha256(source)
@@ -90,7 +90,7 @@ def main(arguments: list[str]) -> int:
         try:
             png = normalised_png(source, options.longest_side)
         except RefusedFile as refusal:
-            refused[digest] = refusal.word
+            refused[digest] = refusal.told()
             continue
         upright = options.work / "page.png"
         upright.write_bytes(png)

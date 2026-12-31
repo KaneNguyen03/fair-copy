@@ -40,3 +40,11 @@ class RefusedFile(Exception):
         super().__init__(f"{word}{f' ({detail})' if detail else ''}")
         self.word = word
         self.detail = detail
+
+    def told(self) -> dict[str, str]:
+        ending = {"ending": self.detail} if self.word == Word.DIED else {}
+        return {"refused": str(self.word), **ending}
+
+
+class OwnFaultError(Exception):
+    """A fault of the guard or its machine, which says nothing about the file."""

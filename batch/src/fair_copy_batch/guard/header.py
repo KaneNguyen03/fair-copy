@@ -13,6 +13,7 @@ from fair_copy_batch.guard.rules import (
 PNG = b"\x89PNG\r\n\x1a\n"
 JPEG = b"\xff\xd8\xff"
 PDF = b"%PDF-"
+STEP = 1 << 16
 KINDS = {"png": PNG, "jpeg": JPEG, "pdf": PDF}
 FRAMES = {*range(0xC0, 0xD0)} - {0xC4, 0xC8, 0xCC}
 ALONE = {0x01, *range(0xD0, 0xD9)}
@@ -51,16 +52,19 @@ def packed_part(kind: bytes, body: bytes) -> bytes:
     _, _, rest = body.partition(b"\0")
     if kind != b"iTXt":
         return rest[1:]
-    if rest[:1] != b"\x01":
+    if rest[:1] in (b"", b"\0"):
         return b""
     return rest[2:].partition(b"\0")[2].partition(b"\0")[2]
 
 
 def unpacked_size(packed: bytes, room: int) -> int:
+    unpacker, size = zlib.decompressobj(), 0
     try:
-        size = len(zlib.decompressobj().decompress(packed, room + 1))
-    except zlib.error as error:
-        raise RefusedFile(Word.BROKEN, "a packed text that does not unpack") from error
+        while packed and size <= room:
+            size += len(unpacker.decompress(packed, STEP))
+            packed = unpacker.unconsumed_tail
+    except zlib.error:
+        size += STEP
     if size > room:
         raise RefusedFile(Word.TOO_MUCH_PACKED)
     return size

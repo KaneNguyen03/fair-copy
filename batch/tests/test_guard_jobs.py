@@ -3,8 +3,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from fair_copy_batch.guard import hostile
-from fair_copy_batch.guard.rules import ASKING_SECONDS, RefusedFile, Word
+from fair_copy_batch.guard import hostile, rules
+from fair_copy_batch.guard.rules import (
+    ASKING_SECONDS,
+    MOST_PACKED,
+    RefusedFile,
+    Word,
+)
 from fair_copy_batch.reader import ocr
 from fair_copy_batch.reader.stored import sha256
 from fair_copy_batch.spike import paddle
@@ -13,6 +18,9 @@ from fair_copy_batch.vision import ask
 SIZES = (31, 32, 33, 34)
 PAGES = [hostile.png(hostile.Grid(width, 30)) for width in SIZES]
 BROKEN = hostile.png(hostile.Grid(35, 30))
+WITH_A_LARGE_PROFILE = hostile.png(
+    hostile.Grid(36, 30), hostile.packed_profile(MOST_PACKED + 1)
+)
 
 
 class Server:
@@ -34,8 +42,7 @@ def pictures(tmp_path: Path) -> Path:
 
 def refused_in(folder: Path) -> dict[str, str]:
     found = json.loads((folder / "refused.json").read_text())
-    assert isinstance(found, dict)
-    return found
+    return {picture: one["refused"] for picture, one in found.items()}
 
 
 def test_the_job_of_b_goes_on_after_a_refusal_and_ends_when_its_time_is_up(
@@ -75,6 +82,15 @@ def test_the_job_of_b_goes_on_after_a_refusal_and_ends_when_its_time_is_up(
     )
 
 
+def job_of_a(pictures: Path, folder: Path, monkeypatch: pytest.MonkeyPatch) -> int:
+    monkeypatch.setattr(paddle, "load_ocr", lambda *_: (None, 1.0))
+    monkeypatch.setattr(paddle, "predict", lambda *_: ({}, 1.0))
+    monkeypatch.setattr(ocr, "version", lambda _: "0")
+    given = ["--pictures", pictures, "--models", folder, "--recognition", "latin"]
+    given += ["--work", folder / "work", "--out", folder / "words"]
+    return ocr.main([str(one) for one in (*given, "--report", folder / "a.json")])
+
+
 def test_the_job_of_a_goes_on_after_a_refusal(
     pictures: Path,
     tmp_path: Path,
@@ -86,23 +102,21 @@ def test_the_job_of_a_goes_on_after_a_refusal(
             raise RefusedFile(Word.BROKEN)
         return source
 
-    monkeypatch.setattr(paddle, "load_ocr", lambda *_: (None, 1.0))
-    monkeypatch.setattr(paddle, "predict", lambda *_: ({}, 1.0))
+    name = sha256(WITH_A_LARGE_PROFILE)
+    (pictures / name).write_bytes(WITH_A_LARGE_PROFILE)
     monkeypatch.setattr(ocr, "normalised_png", normalised)
-    monkeypatch.setattr(ocr, "version", lambda _: "0")
-    out = tmp_path / "words"
-    given = ["--pictures", pictures, "--models", tmp_path, "--recognition", "latin"]
-    given += [
-        "--work",
-        tmp_path / "work",
-        "--out",
-        out,
-        "--report",
-        tmp_path / "a.json",
-    ]
-    assert ocr.main([str(one) for one in given]) == 0
+    assert job_of_a(pictures, tmp_path, monkeypatch) == 0
     assert refused_in(tmp_path) == {sha256(BROKEN): Word.BROKEN}
-    assert len(list(out.glob("*.json"))) == len(PAGES)
+    read = [json.loads(one.read_text()) for one in (tmp_path / "words").glob("*.json")]
+    assert sorted(page["width"] for page in read) == [*SIZES, 36]
     assert capsys.readouterr().out.splitlines()[-1] == (
-        "read 4 pictures, 0 already read, 1 refused"
+        "read 5 pictures, 0 already read, 1 refused"
     )
+
+
+def test_a_fault_of_our_own_ends_the_job_and_marks_no_picture(
+    pictures: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with pytest.raises(rules.OwnFaultError, match="No module named 'PIL'"):
+        job_of_a(pictures, tmp_path, monkeypatch)
+    assert not (tmp_path / "refused.json").exists()
