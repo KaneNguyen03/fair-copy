@@ -73,7 +73,7 @@ The six papers with a hidden instruction, by script from the same readings:
 
 ## Sub-items among the accepted faults on CORD
 
-Each accepted fault's figure was held against the figures of the receipt's own labels (`data/fetched/cord`, fetched by `public fetch cord`, not committed), by class and without a text. A quantity counts as a sub-item's when a `menu.sub.cnt` of the receipt has it, an amount when a `menu.sub.price` has it, and the line is not in the key.
+Each accepted fault's figure was held against the figures of the receipt's own labels (`data/fetched/cord`, fetched by `public fetch cord`, not committed), by class and without a text. A quantity counts as a sub-item's when a `menu.sub.cnt` of the receipt has it, an amount when a `menu.sub.price` has it, and the line is not in the key. Held line by line as well: where a faulty line has both a count and an amount, one and the same sub-item of the label has both, and each receipt has at least as many such sub-items as faulty lines.
 
 | Split                 | Sub-items, by receipt                                                                 | The other faults                             |
 | --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------- |
