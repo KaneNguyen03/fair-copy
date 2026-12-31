@@ -1,5 +1,6 @@
 import ast
 import json
+import resource
 import struct
 import subprocess
 import sys
@@ -37,7 +38,21 @@ from fair_copy_batch.vision.shards import drafts_of as drafts_of_b
 from fair_copy_batch.vision.shards import papers_read as read_by_b
 
 ROOT = Path(__file__).parents[2]
+ROOM = 1_500_000_000
 Build = Callable[[], bytes]
+
+
+@pytest.fixture(autouse=True)
+def little_memory() -> Iterator[None]:
+    pages = Path("/proc/self/statm")
+    if not pages.is_file():
+        yield
+        return
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    held = int(pages.read_text().split()[0]) * resource.getpagesize()
+    resource.setrlimit(resource.RLIMIT_AS, (held + ROOM, hard))
+    yield
+    resource.setrlimit(resource.RLIMIT_AS, (soft, hard))
 
 
 def word_of(act: Callable[[], object]) -> Word | None:
@@ -119,19 +134,18 @@ def test_the_header_is_read_without_the_picture(source: bytes, header: Header) -
 
 
 PEAK = """
-import resource, sys
+import sys, tracemalloc
 sys.path.insert(0, {source!r})
 from fair_copy_batch.guard import hostile
 from fair_copy_batch.guard.header import look
 from fair_copy_batch.guard.rules import RefusedFile
 build, _ = hostile.PICTURES[{name!r}]
 source = build()
-before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+tracemalloc.start()
 try:
     look(source)
 except RefusedFile as refusal:
-    after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    print(refusal.word, (after - before) // 1024, sep="|")
+    print(refusal.word, tracemalloc.get_traced_memory()[1] >> 20, sep="|")
 """
 
 
