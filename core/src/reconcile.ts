@@ -215,21 +215,20 @@ const supplierReasons = (
         ];
   }
   const anything = inputs.some((name) => paper[name].state !== "nothing");
+  const unchecked: RuleName[] = [
+    ...(bankAccount.state === "question" ? [] : (["bank account"] as const)),
+    "duplicate",
+    "purchase order",
+    "amount",
+    "line items",
+  ];
   return sure && anything
-    ? [reason("supplier", "hold", "told", told)]
+    ? [reason("supplier", "hold", "told", { ...told, unchecked })]
     : [
         reason("supplier", "look", "not told", {
           ...told,
           waitsFor: notAccepted(paper, inputs),
-          unchecked: [
-            ...(bankAccount.state === "question"
-              ? []
-              : (["bank account"] as const)),
-            "duplicate",
-            "purchase order",
-            "amount",
-            "line items",
-          ],
+          unchecked,
         }),
       ];
 };
@@ -504,6 +503,39 @@ export const reconcile = (paper: Paper, records: Records): Reconciled => {
   ].sort(inOrder);
   return { decision: decisions[reasons[0]?.level ?? "note"], reasons };
 };
+
+const inputNames: Record<Input, string> = {
+  supplierTaxId: "the supplier's tax number",
+  supplierName: "the supplier's name",
+  bankAccount: "the bank account",
+  number: "the invoice number",
+  issueDate: "the date",
+  total: "the total",
+  poNumber: "the order number",
+  quantities: "the quantities",
+};
+
+export const inWords = ({
+  rule,
+  state,
+  paper,
+  record,
+  id,
+  waitsFor,
+  unchecked,
+  oneReadingFits,
+}: Reason): string =>
+  [
+    `${rule}${state === "told" ? "" : `, ${state}`}${oneReadingFits ? ": one reading is the record's account" : ""}.`,
+    `The paper: ${paper}.`,
+    `The record: ${record}${id === null ? "" : ` (${id})`}.`,
+    ...(waitsFor.length === 0
+      ? []
+      : [`Please check ${waitsFor.map((one) => inputNames[one]).join(", ")}.`]),
+    ...(unchecked.length === 0
+      ? []
+      : [`Not checked: ${unchecked.join(", ")}.`]),
+  ].join(" ");
 
 type AnyField = { status: string; value?: unknown };
 type Cells = { quantity: AnyField };

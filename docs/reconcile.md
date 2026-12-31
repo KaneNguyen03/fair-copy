@@ -1,8 +1,8 @@
 # A paper against the shop's records
 
-Plan entry 16. An invoice that has been read is held against the shop's own records, and one of three things comes out: it matches, somebody has to look, or it is on hold. **No real document has records here.** No receipt and no FATURA paper stands in them, so every figure of this page is about invoices we drew ourselves, with records we dealt ourselves. On Vietnamese papers the engine decides nothing alone, and no paper more is released than before: that takes an accepted paper of entry 15 and a match, and entry 15 accepts two of 150. What it adds is which paper is dangerous, why, and against which record, and how often it can say so without asking.
+Plan entry 16. An invoice that has been read is held against the shop's own records, and one of three things comes out: it matches, somebody has to look, or it is on hold. **No real document has records here.** No receipt and no FATURA paper stands in them, so every figure of this page is about invoices we drew ourselves, with records we dealt ourselves. On Vietnamese papers the engine decides next to nothing alone (1 of 184 on calibration), and no paper more is released than before: that takes an accepted paper of entry 15 and a match, and entry 15 accepts two of 150. What it adds is which paper is dangerous, why, and against which record. On calibration its own rule holds 82 of 83 changed accounts and 60 of 81 second copies at once, none of the others goes through or goes unsaid, and on 32% of the papers it asks nothing. **It is not the better judge for being careful:** extractor A alone, with every value taken as true, decides more papers rightly. **The test cases have not been decided yet.**
 
-_This page was written and pushed before the engine existed. The sections down to "What has been seen" stand as pushed; what came of them follows below._
+_This page was written and pushed before the engine existed. The sections down to "What has been seen" stand as pushed in `3369e81`, but for the row on line items, which was mended before the first run on a reading; what came of them follows below._
 
 ## The rules
 
@@ -92,3 +92,70 @@ It is `evals/src/second-decider.ts`, as the helper wrote it, with its layout alo
 The first two were mended, and the row on line items above with them, before the first run on a reading. Four expectations were added. On the cases of dev and calibration neither had changed a decision. Of the 586 the two now differ on 148: 144 Vietnamese papers without an account and four closed orders. A test holds that no other kind of difference turns up on 4,000 changed papers.
 
 **Entry 10's broken engines.** Dev and the four rounds together tell 26 of the 28 from the right one, by four papers or more. Two they do not: the 1% in dong, which no case tries, and 1% of the invoice for 1% of the order, which two papers show.
+
+## What calibration says
+
+All tables: [reconcile-calibration.md](../evals/results/reconcile-calibration.md). The engine first met a reading on 31 December 2026 at 10:29:53 UTC, after everything above was pushed.
+
+| At once, on the merged reading                                               | All                                             | English                   | Vietnamese               |
+| ---------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------- | ------------------------ |
+| papers, and papers in all four rounds                                        | 129, 516                                        | 83, 332                   | 46, 184                  |
+| a changed account, held by its own rule                                      | 82 of 83 (96.4% to 100%)                        | 82 of 83                  | no such case             |
+| a second copy, held by its own rule                                          | 60 of 81, 74% (63 to 85; by supplier 62 to 96)  | 29 of 31                  | 31 of 50, 62% (48 to 76) |
+| such a case that ends in a match, or whose rule did not run and is not named | 0                                               | 0                         | 0                        |
+| false holds, of the papers that need none                                    | 48 of 219, 22% (15 to 30; by supplier 12 to 31) | 38 of 150, 25% (16 to 36) | 10 of 69, 14% (6 to 27)  |
+| no rule waits for a value                                                    | 163, 32% (24 to 40)                             | 162, 49% (40 to 58)       | 1                        |
+| papers that match and are found to match                                     | 45 of 122                                       | 45 of 78                  | 0 of 44                  |
+| right decision                                                               | 334, 65% (59 to 70)                             | 254, 77% (72 to 81)       | 80, 43% (34 to 52)       |
+| values the rules ask for, of all in question, on a paper in the middle       | 1 of 7                                          | 1 of 3                    | 2 of 12                  |
+
+**The target for false holds is 30% and the floor for papers decided without a question 24%,** by the rule above. The target is what calibration gave, rounded up: a guard against getting worse and no aim. A clerk is asked about one in four English accounts because the readers differ there, not because the rule is wise.
+
+- **Every false hold is an account.** On 33 of the 48 one reading is the record's, so one look settles it. Ten are Vietnamese: eight papers that print no account, where B writes something in its place.
+- **The second copies that are not held at once** are 21: eleven are on hold for something else, ten are a look, and on each the reasons say that duplicates were not checked. Eighteen belong to Vietnamese sellers whose record holds a name and no tax number. There the rule holds 12 of 30; with a tax number on record it is 19 of 20.
+- **More doubt is not more right.** With every value of A taken as true the engine decides 83% rightly, for the merge's 65%. It finds 74 of the 122 matches for 45, asks on 34 of the 516 for 353, and lets no case through either. What the merge gets for its doubts is 21 more cases held by their own rule (142 for 121) and 28 fewer false holds (48 for 76).
+- **The records do most of the guarding.** A misread value seldom fits a record, so a misreading ends as a look or a hold and not as a match. Of 516, A alone makes no match that is none, and B one. So calibration cannot show that a doubt ever stopped a wrong match.
+- **A right decision is often told with other reasons.** On 159 of the 334 the reasons are not the case's own: 114 holds and 45 looks that also name, or name instead, a rule that waits for a value.
+- **Holding every paper with a question on it** holds 509 of 516, names no reason, and still lets three cases through: two papers have no question at all.
+
+**After the answers** all 516 are right. That is the ceiling by construction and no finding: none of the values the rules need was accepted wrong here except two quantities, and those stood in lines a clerk was asked about.
+
+**The clerk who can only choose** ends with 474 of 516. Nothing goes through with him, but he makes 30 false holds, and 22 second copies are no longer held as copies, nearly all of them because the supplier he settles on stands on no record. The reason is the names: on 96 of 212 questions about a supplier's name neither reading is right, on 16 of 60 about the tax number, 11 of 81 about the invoice number and 8 of 136 about the account.
+
+### Mended after the first run
+
+- A hold for a supplier on no record names the rules that did not run, as a supplier who cannot be told did before.
+- The columns of the first table add up to the cases, and two were added: cases whose rule is not named, and matches that are found.
+- `inWords` puts a reason into a sentence for a clerk.
+
+No decision, reason or question on any of the 516 changed with it, nor the target or the floor.
+
+## Before the look at test
+
+**The second line of the gate is all but decided.** Entry 15 counted that none of the values the rules need is accepted wrong on our papers of test. So after right answers the engine works on true values, and there it is the ceiling. That line can only fail through the engine itself, and calibration and the second decider would have shown it. What test can still show is how much is held at once, what is asked, and how the rules meet each other on readings, among them a layout that stands in test alone.
+
+What we expect of the 71 papers, 46 English and 25 Vietnamese, reckoned from what is published and from calibration, so that it is no excuse afterwards:
+
+| What                                           | Papers                                           | Expected at once             | From                                                                           |
+| ---------------------------------------------- | ------------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------ |
+| a changed account                              | 10, all one supplier's                           | all 10 held by their rule    | 82 of 83; the supplier's tax number is accepted on every English paper of test |
+| a second copy, English                         | 5, the same supplier's                           | all 5, or 4                  | 14 of 15 found by a tax number                                                 |
+| a second copy, Vietnamese                      | 7, of two sellers without a tax number on record | 3, anything from 1 to 5      | 12 of 30                                                                       |
+| a seller on no record, Vietnamese              | 7                                                | 2 on hold, the others a look | 19 of 65                                                                       |
+| false holds                                    | 47 that need none                                | 10, about 22%                | 48 of 219                                                                      |
+| no rule waits for a value                      | 71                                               | 23, nearly all English       | 163 of 516, 162 of them English                                                |
+| right decision                                 | 71                                               | 46                           | 65%                                                                            |
+| any case that ends in a match, or is not named | 22                                               | none                         |                                                                                |
+| after right answers                            | 71                                               | all right                    |                                                                                |
+
+By chance alone the false holds miss their target about one time in thirteen, and the floor is missed about one time in eleven.
+
+`evals/reconcile.frozen.json` holds the hash of every file the command loads, which it finds by following the imports, and of every record, case, key and reading of both splits. `node tools/reconcile.ts judge test` writes nothing when one has moved, nor when the result is there already.
+
+## Left out
+
+- Mending or guessing a value, and any figure for how doubtful a reading is: a reading either is accepted or is in question.
+- An account that surely cannot be read, as a case: it waits for entry 10b.
+- The 1% in dong and the 1% of the invoice, which no case can tell from the right rule.
+- Sub-items of receipts (entry 26b), what counts as a flag on a hidden instruction (entry 17), and how a question looks on the screen (entry 18).
+- Telling a paper's own missing account from one that both readers missed. Where the record has one it is a look.

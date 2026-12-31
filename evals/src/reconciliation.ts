@@ -242,7 +242,7 @@ export type CaseTally = {
   caught: Figure;
   inDoubt: number;
   heldByAnother: number;
-  toldToLook: number;
+  looked: number;
   matched: number;
   silent: number;
 };
@@ -263,9 +263,7 @@ export const caseTally = (
       ({ found }) => caught(found, rule) && !caughtSurely(found, rule),
     ).length,
     heldByAnother: count(({ decision }) => decision === "on hold"),
-    toldToLook: count(
-      (found) => found.decision !== "auto-accepted" && named(found, rule),
-    ),
+    looked: count(({ decision }) => decision === "needs review"),
     matched: count(({ decision }) => decision === "auto-accepted"),
     silent: count(
       (found) => found.decision !== "auto-accepted" && !named(found, rule),
@@ -282,6 +280,7 @@ export type Tally = {
   falseHoldsByRule: Record<string, number>;
   oneReadingFits: number;
   wrongMatches: number;
+  trueMatches: { found: number; of: number };
   withoutAQuestion: Figure;
 };
 
@@ -291,6 +290,7 @@ const falselyHeld = ({ of, found }: Outcome): boolean =>
 export const tally = (outcomes: readonly Outcome[], name: string): Tally => {
   const right = ({ of, found }: Outcome): boolean =>
     of.decision === found.decision;
+  const matches = outcomes.filter(({ of }) => of.decision === "auto-accepted");
   const holding = outcomes
     .filter(falselyHeld)
     .map(({ found }) => found.reasons.filter(({ level }) => level === "hold"));
@@ -320,6 +320,10 @@ export const tally = (outcomes: readonly Outcome[], name: string): Tally => {
       ({ of, found }) =>
         found.decision === "auto-accepted" && of.decision !== "auto-accepted",
     ).length,
+    trueMatches: {
+      found: matches.filter(right).length,
+      of: matches.length,
+    },
     withoutAQuestion: figure(
       outcomes,
       ({ found }) => waiting(found.reasons).length === 0,

@@ -370,7 +370,9 @@ const withInterval = ({ right, of, share, byPaper }: Figure): string =>
 const suppliersInterval = ({ suppliers, bySupplier }: Figure): string =>
   bySupplier === null
     ? "none"
-    : `${percent(bySupplier.lower)} to ${percent(bySupplier.upper)}, ${String(suppliers)}`;
+    : suppliers === 1
+      ? "one supplier alone"
+      : `${percent(bySupplier.lower)} to ${percent(bySupplier.upper)}, ${String(suppliers)}`;
 
 const counted = (found: Record<string, number>): string =>
   Object.entries(found)
@@ -391,7 +393,7 @@ export const table = (found: Report, gate: Gate): string => {
     "",
     "## The cases that must not go through",
     "",
-    "At once, on the merged reading. In doubt: the hold rests on a reading in question. The last column has to be nought, and so has the one before it.",
+    "At once, on the merged reading. In doubt: the hold rests on a reading in question. A case is held by its own rule, on hold for something else, a look, or a match. The last two columns have to be nought.",
     "",
     ...rows(
       [
@@ -400,10 +402,10 @@ export const table = (found: Report, gate: Gate): string => {
         "Held by its own rule",
         "By supplier",
         "Of these in doubt",
-        "Held by another rule alone",
-        "Look, and the rule is named",
-        "Ends in a match",
-        "Not named",
+        "On hold for something else",
+        "A look",
+        "Its rule did not hold it and is not named",
+        "A match",
       ],
       Object.entries(merged).flatMap(([group, { cases }]) =>
         cases.map((one) => [
@@ -413,9 +415,9 @@ export const table = (found: Report, gate: Gate): string => {
           suppliersInterval(one.caught),
           one.inDoubt,
           one.heldByAnother,
-          one.toldToLook,
-          one.matched,
+          one.looked,
           one.silent,
+          one.matched,
         ]),
       ),
     ),
@@ -430,6 +432,7 @@ export const table = (found: Report, gate: Gate): string => {
         "Papers",
         "Bank cases held by their rule",
         "Duplicate cases held by theirs",
+        "Not held by their rule, and it is not named",
         "Cases that end in a match",
         "Matches that are none",
         "Right decision",
@@ -443,6 +446,7 @@ export const table = (found: Report, gate: Gate): string => {
           ...one.cases.map(
             ({ caught: { right, of } }) => `${String(right)} of ${String(of)}`,
           ),
+          one.cases.reduce((sum, { silent }) => sum + silent, 0),
           one.cases.reduce((sum, { matched }) => sum + matched, 0),
           one.wrongMatches,
           withInterval(one.rightDecision),
@@ -461,8 +465,10 @@ export const table = (found: Report, gate: Gate): string => {
         "Right decision",
         "Right, for wrong reasons",
         "Cases held by their own rule",
+        "Its rule did not hold it and is not named",
         "Cases that end in a match",
         "Matches that are none",
+        "True matches found",
         "False holds",
         "By supplier",
         "Decided without a question",
@@ -474,8 +480,10 @@ export const table = (found: Report, gate: Gate): string => {
           withInterval(one.rightDecision),
           one.rightForWrongReasons,
           `${String(one.cases.reduce((sum, { caught }) => sum + caught.right, 0))} of ${String(one.cases.reduce((sum, { caught }) => sum + caught.of, 0))}`,
+          one.cases.reduce((sum, { silent }) => sum + silent, 0),
           one.cases.reduce((sum, { matched }) => sum + matched, 0),
           one.wrongMatches,
+          `${String(one.trueMatches.found)} of ${String(one.trueMatches.of)}`,
           withInterval(one.falseHolds),
           suppliersInterval(one.falseHolds),
           withInterval(one.withoutAQuestion),
@@ -550,18 +558,36 @@ const resultPath = (split: Split, kind: "json" | "md"): string =>
 
 export const gate = (): Gate => json<Gate>(gatePath);
 
-const code = [
-  ...["merge", "confidence", "normalise", "reconcile"].map(
-    (name) => `core/src/${name}.ts`,
-  ),
-  "core/src/calibrator.json",
-  "core/src/reference.json",
-  ...["reconciliation", "intervals", "bends"].map(
-    (name) => `evals/src/${name}.ts`,
-  ),
-  ...["merge", "reconcile", "score"].map((name) => `tools/${name}.ts`),
-  gatePath,
-];
+const doors: Record<string, string> = {
+  "@fair-copy/core": "core/src/index.ts",
+  "@fair-copy/core/reconcile": "core/src/reconcile.ts",
+};
+const imported = /\bfrom\s+"((?:\.|@fair-copy\/)[^"]+)"/gu;
+
+export const filesBehind = (start: string): string[] => {
+  const found = [start];
+  for (const path of found) {
+    const folder = path.split("/").slice(0, -1).join("/");
+    const next = path.endsWith(".ts")
+      ? [...text(path).matchAll(imported)].map(([, name = ""]) => {
+          const [steps, file] = [
+            name.split("../").length - 1,
+            name.replace(/^(?:\.\.?\/)+/u, ""),
+          ];
+          return (
+            doors[name] ??
+            [
+              ...folder.split("/").slice(0, folder.split("/").length - steps),
+              file,
+            ].join("/")
+          );
+        })
+      : [];
+    found.push(...new Set(next.filter((one) => !found.includes(one))));
+  }
+  return found.sort();
+};
+
 const inputs = (["calibration", "test"] as const).flatMap((split) => [
   ...roundsOf[split].flatMap((round) => [seedPath(round), casesPath(round)]),
   `evals/keys/generated-${split}.json`,
@@ -574,29 +600,35 @@ const inputs = (["calibration", "test"] as const).flatMap((split) => [
 type FrozenRecord = Record<string, string>;
 export const asItStands = (): FrozenRecord =>
   Object.fromEntries(
-    [...code, ...inputs, "docs/golden/readability.json"].map((path) => [
-      path,
-      sha256(text(path)),
-    ]),
+    [
+      ...filesBehind("tools/reconcile.ts"),
+      gatePath,
+      ...inputs,
+      "docs/golden/readability.json",
+    ].map((path) => [path, sha256(text(path))]),
   );
 
-export const moved = (): string[] => {
-  const [kept, now] = [json<FrozenRecord>(recordPath), asItStands()];
+export const moved = (
+  kept: FrozenRecord = json<FrozenRecord>(recordPath),
+): string[] => {
+  const now = asItStands();
   return [...new Set([...Object.keys(kept), ...Object.keys(now)])].filter(
     (path) => kept[path] !== now[path],
   );
 };
 
-export const refusal = (split: string): string | null => {
-  if (split !== "test") {
-    return null;
-  }
-  if (existsSync(resultPath("test", "json"))) {
-    return `${resultPath("test", "json")} is there already: the test cases are decided once`;
-  }
-  const found = moved();
-  return found.length > 0 ? `not the frozen one: ${found.join(", ")}` : null;
-};
+export const refusal = (
+  split: Split,
+  isDecided: boolean,
+  changed: readonly string[],
+): string | null =>
+  split !== "test"
+    ? null
+    : isDecided
+      ? `${resultPath("test", "json")} is there already: the test cases are decided once`
+      : changed.length > 0
+        ? `not the frozen one: ${changed.join(", ")}`
+        : null;
 
 const written = (value: unknown): string =>
   `${JSON.stringify(value, null, 1)}\n`;
@@ -618,7 +650,11 @@ if (argv[1]?.endsWith("tools/reconcile.ts")) {
     step === "judge" &&
     (split === "calibration" || split === "test")
   ) {
-    const refused = refusal(split);
+    const refused = refusal(
+      split,
+      existsSync(resultPath(split, "json")),
+      split === "test" ? moved() : [],
+    );
     if (refused !== null) {
       throw new Error(refused);
     }

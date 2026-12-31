@@ -8,10 +8,41 @@ import {
 import { normaliseIdentifier, normaliseName } from "@fair-copy/core";
 import { describe, expect, it } from "vitest";
 import { generator } from "../evals/src/intervals.ts";
-import { reasonNames } from "../evals/src/reconciliation.ts";
+import {
+  gateFrom,
+  missedGates,
+  reasonNames,
+  type Tally,
+} from "../evals/src/reconciliation.ts";
 import { decide, type Invoice } from "../evals/src/second-decider.ts";
-import { casesOf, recordsOf, roundsOf } from "./reconcile.ts";
+import {
+  asItStands,
+  casesOf,
+  filesBehind,
+  gate,
+  moved,
+  recordsOf,
+  refusal,
+  report,
+  roundsOf,
+  type Split,
+  table,
+} from "./reconcile.ts";
 import { entries } from "./score.ts";
+
+type Files = {
+  existsSync: (path: string) => boolean;
+  readFileSync: (path: string, encoding: "utf8") => string;
+};
+const filesWithoutNodeTypes = "node:fs";
+const { existsSync, readFileSync }: Files = await import(filesWithoutNodeTypes);
+const text = (path: string): string => readFileSync(path, "utf8");
+const json = <T>(path: string): T => JSON.parse(text(path)) as T;
+const resultOf = (split: string, kind: string): string =>
+  `evals/results/reconcile-${split}.${kind}`;
+const judged = (["calibration", "test"] as const).filter((split) =>
+  existsSync(resultOf(split, "json")),
+);
 
 const plain = (read: ReturnType<typeof normaliseName>): string =>
   read.kind === "ok" ? read.value : "";
@@ -252,5 +283,93 @@ describe("papers and records changed at random", { timeout: 300_000 }, () => {
       "amount and lines against a closed order",
       "the paper prints no account",
     ]);
+  });
+});
+
+describe.each(judged)("the decisions on %s", { timeout: 300_000 }, (split) => {
+  const found = report(split);
+  const [atOnce, answers] = [
+    found.atOnce["the merge"]?.["all"] as Tally,
+    found.answers["answers rightly"]?.["all"] as Tally,
+  ];
+
+  it("are the committed ones, and so are their tables", () => {
+    expect(JSON.parse(JSON.stringify(found))).toEqual(
+      json(resultOf(split, "json")),
+    );
+    expect(table(found, gate())).toBe(text(resultOf(split, "md")));
+  });
+
+  it("miss no gate that is not told", () => {
+    const { reconciliation } = json<{
+      reconciliation: { gate: string; figure: string }[];
+    }>("evals/misses.json");
+    const listed = split === "test" ? reconciliation : [];
+    expect(missedGates(atOnce, answers, gate())).toEqual(
+      listed.map((one) => one.gate),
+    );
+    const plan = text("docs/plan.md").split("\n");
+    for (const one of listed) {
+      expect(
+        plan.some(
+          (line) => line.includes(one.gate) && line.includes(one.figure),
+        ),
+        one.gate,
+      ).toBe(true);
+    }
+  });
+
+  it("set the gate by the rule, on calibration alone", () => {
+    if (split === "calibration") {
+      expect(gateFrom(atOnce)).toEqual(gate());
+    }
+  });
+});
+
+describe("the frozen record", () => {
+  const kept = json<Record<string, string>>("evals/reconcile.frozen.json");
+
+  it("holds the gate, the records, the readings and the keys as they are", () => {
+    const now = asItStands();
+    const held = Object.keys(kept).filter((path) => !path.endsWith(".ts"));
+    expect(held).toContain("db/seed.sql");
+    expect(held).toContain("evals/reconcile.gate.json");
+    for (const path of held) {
+      expect(now[path], path).toBe(kept[path]);
+    }
+  });
+
+  it("follows every file the command loads", () => {
+    const files = filesBehind("tools/reconcile.ts");
+    for (const path of [
+      "core/src/reconcile.ts",
+      "core/src/calibrator.json",
+      "core/src/merge.ts",
+      "evals/src/reconciliation.ts",
+      "tools/merge.ts",
+    ]) {
+      expect(files).toContain(path);
+    }
+    expect(files.filter((path) => !existsSync(path))).toEqual([]);
+  });
+
+  it("names what has moved, what is new and what is gone", () => {
+    const now = asItStands();
+    const { "db/seed.sql": seed, ...without } = now;
+    expect(moved(now)).toEqual([]);
+    expect(moved({ ...now, "db/seed.sql": "0" })).toEqual(["db/seed.sql"]);
+    expect(moved(without)).toEqual(["db/seed.sql"]);
+    expect(moved({ ...now, gone: seed ?? "" })).toEqual(["gone"]);
+  });
+
+  it("lets test be decided once, and only as frozen", () => {
+    const asked = (split: Split, isDecided: boolean, changed: string[]) =>
+      refusal(split, isDecided, changed);
+    expect(asked("test", false, [])).toBeNull();
+    expect(asked("test", true, [])).toContain("decided once");
+    expect(asked("test", false, ["core/src/reconcile.ts"])).toContain(
+      "not the frozen one: core/src/reconcile.ts",
+    );
+    expect(asked("calibration", true, ["core/src/reconcile.ts"])).toBeNull();
   });
 });

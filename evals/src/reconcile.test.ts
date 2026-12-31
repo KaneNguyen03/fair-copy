@@ -1,5 +1,6 @@
 import {
   type Given,
+  inWords,
   type Paper,
   type Reason,
   reconcile,
@@ -50,6 +51,8 @@ describe("the engine", () => {
       "amount",
       "line items",
     ]);
+    const nobody = { supplierTaxId: null, supplierName: "nobody at all" };
+    expect(decided(nobody).reasons[0]?.unchecked).toHaveLength(5);
     const doubtful = { ...unknown, bankAccount: { a: null, b: null } };
     const [account, supplier] = decided(doubtful).reasons;
     expect(account?.rule).toBe("bank account");
@@ -74,6 +77,19 @@ describe("the engine", () => {
     expect(waits({ supplierTaxId: null, supplierName: null })).toEqual([
       "supplierTaxId",
       "supplierName",
+    ]);
+  });
+
+  it("tells a clerk what the paper says, what the record says and what to do", () => {
+    const words = (changed: Record<string, unknown>) =>
+      decided(changed).reasons.map(inWords);
+    expect(
+      words({ bankAccount: { a: "GB11AAAA0001", b: "GB99AAAA0001" } }),
+    ).toEqual([
+      "bank account, in doubt: one reading is the record's account. The paper: A reads GB11AAAA0001, B reads GB99AAAA0001. The record: GB11AAAA0001 (supplier 1). Please check the bank account.",
+    ]);
+    expect(words({ supplierTaxId: null, supplierName: null })).toEqual([
+      "supplier, not told. The paper: tax number nothing; name nothing. The record: nobody. Please check the supplier's tax number, the supplier's name. Not checked: bank account, duplicate, purchase order, amount, line items.",
     ]);
   });
 
