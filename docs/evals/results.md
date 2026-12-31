@@ -505,7 +505,8 @@ On test each supplier plays one part, so a figure for a case there is a figure f
 | hold nothing                  | 12 of 71, 17% (8 to 27; by supplier 3 to 29)   | 122 of 516, 24% (20 to 27; by supplier 17 to 30) | 0 of 47           | 0 of 22                      | 22                        | 12 of 12           | 71                         |
 | hold when any question stands | 22 of 71, 31% (21 to 42; by supplier 6 to 67)  | 294 of 516, 57% (54 to 60; by supplier 52 to 66) | 47 of 47          | 0 of 22                      | 2                         | 0 of 12            | 71                         |
 
-- **B alone decides more papers rightly than the merge,** 60 of 71 for 45, and lets one second copy through, which the merge does not.
+- **B alone decides more papers rightly than the merge on test,** 60 of 71 for 45, and lets one second copy through, which the merge does not. On calibration A alone decides the most, 429 of 516 for B's 408 and the merge's 334, with 76 and 60 false holds for the merge's 48.
+- **Most of such a lead says little of the reader.** Taken at its word a reader holds a seller who is on no record whatever name it reads, also a misread one. On calibration 69 of B's 74 papers of lead and 70 of A's 95 are such sellers; on the 368 papers of sellers on record the merge has 256 right, A 281 and B 261. On test 8 of B's 15 are English papers, where every seller is on record, and 7 are Vietnamese; how many of those are sellers on no record is not known ([reconcile.md](../reconcile.md#beside-those-that-know-less)).
 - **Every false hold is a bank account in question** between the two readers. On 8 of the 13 one reading is the account on record.
 - **No test paper goes through without a person:** two of the 71 hold no question at all, and neither is a match.
 - **Where nothing is asked nothing is wrong:** 23 of 23 papers on test and 163 of 163 on calibration.

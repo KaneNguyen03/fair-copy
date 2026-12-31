@@ -211,3 +211,27 @@ Gates missed: none.
 It began at 16:35:50.9 and ended at 16:35:53.5 with exit code 0, at the first try. SHA-256 of what it wrote: `reconcile-test.json` `0e5ac63bd8e3`, `reconcile-test.md` `9099a550cfbc`. Both went into a commit of their own, `95db0ab`, and were pushed before a sentence was written about them.
 
 **What was read afterwards** is the file of decisions alone: what each paper's case is, what it was decided at once and why, what it waits for and how it ends after right answers. The counts of the page come from it by two short scripts outside this repository. No picture, no key and no reading of test was opened, and nothing else was run on test: no other setting, not the second decider and no broken engine. CI decides the cases again and compares them with the file.
+
+## After the review
+
+The review of `01a1fd7` passed with conditions: one Should-fix and five Notes. All six were reproduced and mended; the engine, the frozen record and `evals/results/` did not move, and nothing was run on test but the committed test itself.
+
+**B's lead,** counted from calibration's committed readings by whether the case has its seller on record, by a script outside this repository; the reviewer and the coordinator counted the same.
+
+| Calibration, at once                   | Papers | The merge | A alone | B alone |
+| -------------------------------------- | ------ | --------- | ------- | ------- |
+| decided rightly, English, no record    | 83     | 59        | 83      | 82      |
+| decided rightly, Vietnamese, no record | 65     | 19        | 65      | 65      |
+| decided rightly, English, on record    | 249    | 195       | 211     | 203     |
+| decided rightly, Vietnamese, on record | 119    | 61        | 70      | 58      |
+
+**What the test holds since then.** Each fault was planted in a copy outside this repository, and `tools/reconcile.test.ts` run as it was before the review and as it is since: the first with the whole file, the other three on the 20,000 random papers.
+
+| What was planted                                                                       | Before                 | Since             |
+| -------------------------------------------------------------------------------------- | ---------------------- | ----------------- |
+| `evals/results/reconcile-test.json` taken away                                         | green, 13 tests for 16 | red: no such file |
+| the engine's window for duplicates is a day too long where the paper prints no account | green                  | red               |
+| the engine makes a second copy a look and no hold there                                | green                  | red               |
+| the second decider passes a wrong amount there                                         | green                  | red               |
+
+The two deciders on the 20,000 random papers: 15,390 alike, 4,292 without an account, 296 with a closed order, 22 with both, and no other kind. Until then the 22 stood among the 4,314 without an account. A first version of this mend gave such a paper an account before it compared, and stayed green with the first of these faults; the engine is now asked on the paper as it is.
