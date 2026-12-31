@@ -17,7 +17,7 @@ KINDS = {"png": PNG, "jpeg": JPEG, "pdf": PDF}
 FRAMES = {*range(0xC0, 0xD0)} - {0xC4, 0xC8, 0xCC}
 ALONE = {0x01, *range(0xD0, 0xD9)}
 END = 0xD9
-NEXT_MARKER = re.compile(rb"\xff+[^\x00\xff\xd0-\xd7]")
+NEXT_MARKER = re.compile(rb"\xff[^\x00\xff\xd0-\xd7]")
 
 
 @dataclass(frozen=True)
@@ -59,8 +59,8 @@ def packed_part(kind: bytes, body: bytes) -> bytes:
 def unpacked_size(packed: bytes, room: int) -> int:
     try:
         size = len(zlib.decompressobj().decompress(packed, room + 1))
-    except zlib.error:
-        return 0
+    except zlib.error as error:
+        raise RefusedFile(Word.BROKEN, "a packed text that does not unpack") from error
     if size > room:
         raise RefusedFile(Word.TOO_MUCH_PACKED)
     return size

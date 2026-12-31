@@ -169,7 +169,7 @@ def by_pdfium(given: Given) -> dict[str, object]:
         raise Refusal(TOO_MANY_PAGES)
     scale = given["drawn at"] / 72
     pages = [document[at] for at in range(len(document))]
-    if any(drawn_size(page, scale) > given["most pixels"] for page in pages):
+    if sum(drawn_size(page, scale) for page in pages) > given["most pixels"]:
         raise Refusal(TOO_MANY_PIXELS)
     hidden: list[dict[str, object]] = []
     for at, page in enumerate(pages):

@@ -16,20 +16,20 @@ A picture from outside is opened in one place, `normalised_png` in `batch/src/fa
 
 The largest honest file on calibration is a receipt of CORD, 12.3 MB and 10.0 million pixels. Our own pages have 3.0 million at most and run over three pages at most. A FATURA page has half a million.
 
-| The word                              | When                                                                                                 |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `guard: too large`                    | more than 25,000,000 bytes, twice the largest honest file                                            |
-| `guard: not a PNG, JPEG or PDF`       | the first bytes are of nothing the readers know                                                      |
-| `guard: a PDF, which no reader takes` | a PDF at the door of the pictures                                                                    |
-| `guard: too many pixels`              | more than 64,000,000 by the header, or for a page of a PDF once it is drawn at 150 dots an inch      |
-| `guard: more than one size`           | a second header beside the first, or a decoded picture of another size than its header says          |
-| `guard: a text or profile too large`  | the packed texts and the packed colour profile of a PNG give more than 1,048,576 bytes together      |
-| `guard: too many pages`               | a PDF of more than 10 pages                                                                          |
-| `guard: encrypted`                    | a PDF with any password, also one that opens without asking because only its owner's password is set |
-| `guard: took too long`                | more than 20 seconds                                                                                 |
-| `guard: took too much memory`         | the decoder itself says that it got none, under a limit of 1,500,000,000 bytes                       |
-| `guard: the decoder died`             | the process ended without a word; the log keeps its exit, since nobody knows whether it was memory   |
-| `broken: cannot be decoded`           | the decoder says that the file is no whole picture or no whole PDF                                   |
+| The word                              | When                                                                                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `guard: too large`                    | more than 25,000,000 bytes, twice the largest honest file                                                     |
+| `guard: not a PNG, JPEG or PDF`       | the first bytes are of nothing the readers know                                                               |
+| `guard: a PDF, which no reader takes` | a PDF at the door of the pictures                                                                             |
+| `guard: too many pixels`              | more than 64,000,000 by the header, or in all pages of a PDF together once they are drawn at 150 dots an inch |
+| `guard: more than one size`           | a second header beside the first, or a decoded picture of another size than its header says                   |
+| `guard: a text or profile too large`  | the packed texts and the packed colour profile of a PNG give more than 1,048,576 bytes together               |
+| `guard: too many pages`               | a PDF of more than 10 pages                                                                                   |
+| `guard: encrypted`                    | a PDF with any password, also one that opens without asking because only its owner's password is set          |
+| `guard: took too long`                | more than 20 seconds                                                                                          |
+| `guard: took too much memory`         | the decoder itself says that it got none, under a limit of 1,500,000,000 bytes                                |
+| `guard: the decoder died`             | the process ended without a word; the log keeps its exit, since nobody knows whether it was memory            |
+| `broken: cannot be decoded`           | the decoder says that the file is no whole picture or no whole PDF                                            |
 
 - **64 million pixels** let a photograph of 8,160 by 6,144 pass, which phones of "50 megapixels" give. A phone set to 64, 108 or 200 megapixels is out. The plan names 89,478,485, the number at which Pillow warns; Pillow refuses at twice that, and it stays behind the guard as it is.
 - The limit counts pixels and not bytes. A picture of 16 bits and four channels has eight bytes a pixel in the file, and OpenCV and Pillow both turn it into one of eight bits as they read.
@@ -40,6 +40,7 @@ The largest honest file on calibration is a receipt of CORD, 12.3 MB and 10.0 mi
 1. The size, before the file is read.
 2. The first bytes, which say what the file is.
 3. Width and height, from the header, and what is packed beside the picture. Nothing of the picture is unpacked for this, and of a packed text no more than its bound.
+   The look takes no more than one pass over the file, six seconds for the longest walk that fits into 25 MB.
 4. Only then the picture is decoded, in **a process of its own** that starts fresh, is no fork of the reader and has the limits on memory and time. Pillow is told which kind of file it is and does not choose among all it knows; OpenCV goes by the same first bytes. What was decoded is held against the header.
 
 A PDF is never opened outside such a process, since no part of it can be known without unpacking.
@@ -90,7 +91,7 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 ## What came of it
 
-**In front of the readers.** 29 pictures, 12 documents and 13 pages of print are held to the tables above, the hostile ones each beside an honest one just inside the rule. Every one gets the word that was written down for it.
+**In front of the readers.** 31 pictures, 13 documents and 13 pages of print are held to the tables above, the hostile ones each beside an honest one just inside the rule. Every one gets the word that was written down for it.
 
 - **A bomb is refused before it is opened.** A PNG of 109 kilobytes with 30,000 by 30,000 pixels is refused with next to no memory taken; the same bytes handed to OpenCV without the look ask for 2.7 gigabytes. A PNG whose colour profile unpacks to two gigabytes is refused after one mebibyte of it.
 - **A PDF of 3 megabytes ends the process that opens it,** under the limit on memory, with signal 6. That is the reason for the process of its own.
@@ -102,6 +103,8 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 - **A PDF with eleven pages that says it has three** passes, where the helper expected "too many pages". PDFium believes the number in the file, so three pages are drawn and the other eight cannot be reached through it. Another program may show them all. This is a limit now.
 - **A PNG whose lower half is missing** is refused by OpenCV, as the helper said, and passed by Pillow ("The order", above). Without that file nobody would have asked.
+
+**The guard itself was a way to stall the reader, twice,** until two fixtures showed it: a JPEG of 60 kilobytes of filling kept the look at its header busy for 19 seconds, and packed texts that break off were unpacked and not counted. Both are mended.
 
 **Hidden text.** On the 100 papers of dev, 110 pages, nothing is told. With the six lines printed on papers of dev the tiny one and the pale one are told, and the four that anybody can see are not.
 

@@ -4,6 +4,7 @@ import resource
 import struct
 import subprocess
 import sys
+import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -161,6 +162,18 @@ def test_a_bomb_is_refused_before_its_memory_is_taken(name: str) -> None:
     word, megabytes = done.stdout.strip().split("|")
     assert word == hostile.PICTURES[name][1]
     assert int(megabytes) < 100
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["a PNG with packed texts that break off", "a JPEG that is nothing but filling"],
+)
+def test_the_look_at_a_header_takes_no_time(name: str) -> None:
+    build, word = hostile.PICTURES[name]
+    source = build()
+    started = time.process_time()
+    assert word_of(lambda: look(source)) == word
+    assert time.process_time() - started < 0.2
 
 
 def test_the_same_bomb_without_the_guard_takes_it(tmp_path: Path) -> None:

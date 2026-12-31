@@ -71,6 +71,11 @@ def packed_profile(count: int) -> bytes:
     return chunk(b"iCCP", b"screen\0\0" + zeros(count))
 
 
+def text_that_breaks_off() -> bytes:
+    good = b"note\0\0" + zeros(MOST_PACKED)
+    return chunk(b"zTXt", good[:-6] + b"\xff" * 6)
+
+
 def segment(marker: int, body: bytes) -> bytes:
     return b"\xff" + bytes((marker,)) + struct.pack(">H", len(body) + 2) + body
 
@@ -284,6 +289,14 @@ PICTURES: dict[str, tuple[Build, Word | None]] = {
         lambda: png(None, packed_text(MOST_PACKED)),
         None,
     ),
+    "a PNG with packed texts that break off": (
+        lambda: png(None, *([text_that_breaks_off()] * 300)),
+        Word.BROKEN,
+    ),
+    "a JPEG that is nothing but filling": (
+        lambda: b"\xff\xd8" + b"\xff" * 60_000 + b"\0",
+        Word.BROKEN,
+    ),
     "a PNG without width": (lambda: png(Grid(0, 30)), Word.BROKEN),
     "a PNG cut off in its header": (lambda: png()[:20], Word.BROKEN),
     "a JPEG cut off before its frame": (lambda: jpeg()[:40], Word.BROKEN),
@@ -319,6 +332,10 @@ DOCUMENTS: dict[str, tuple[Build, Word | None]] = {
     ),
     "a large page behind a small one": (
         lambda: pdf((Sheet(), Sheet(width=9000, height=9000))),
+        Word.TOO_MANY_PIXELS,
+    ),
+    "ten large pages": (
+        lambda: pdf((Sheet(width=3000, height=3000),) * 10),
         Word.TOO_MANY_PIXELS,
     ),
     "locked for whoever opens it": (
