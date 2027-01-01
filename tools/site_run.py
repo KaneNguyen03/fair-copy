@@ -675,6 +675,7 @@ def two_tabs(visitor: Visitor) -> None:
 
     def turn_to(session: str) -> None:
         browser.session = session
+        browser.call("Page.bringToFront")
 
     def arrive_deaf(address: str) -> None:
         deaf = browser.call("Page.addScriptToEvaluateOnNewDocument", source=DEAF)
@@ -1021,6 +1022,7 @@ def allowed_entries(root: Path) -> list[dict[str, str]]:
 
 
 def walk(visitor: Visitor, way: Callable[[Visitor], None]) -> None:
+    print(way.__name__, flush=True)
     try:
         way(visitor)
     except FailedRun as failure:
@@ -1067,7 +1069,8 @@ def main(arguments: list[str]) -> int:
     )
     print(version.stdout.strip())
     started = time.monotonic()
-    with served(SITE) as base, tempfile.TemporaryDirectory() as profile:
+    profiles = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+    with served(SITE) as base, profiles as profile:
         browser = Browser(options.browser, profile)
         visitor = Visitor(browser, base, AXE.read_text(encoding="utf-8"))
         try:

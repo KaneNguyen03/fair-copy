@@ -396,6 +396,8 @@ Those that begin with "browser" were held against the run. Two were green at fir
 | the same with `--shots`                                                        | twelve pictures in `docs/screens/`, taken again                                                                                                 |
 | `npm run desk -- report`                                                       | the tables of `docs/screens.md`, with the 596 of 615                                                                                            |
 
+**The first run in CI hung.** In a full Chrome a tab in the background draws nothing, so the way with two tabs waited for a picture that never came, until the job's ten minutes were over. The small browser used here until then draws in every tab. The tab in use is brought to the front now, each command to the browser has a limit of 60 seconds, and the name of a way is printed before it starts. The full Chromium was then run here over all 133 states without a fault.
+
 `core/`, `evals/` and `db/` did not move.
 
 ## Not verified
