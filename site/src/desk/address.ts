@@ -1,22 +1,11 @@
-import type { Standing } from "./clerk.ts";
-
-export const standings: readonly Standing[] = [
-  "on hold",
-  "needs review",
-  "matches",
-  "settled",
-];
-
 export type Address =
-  | { screen: "queue"; only: Standing | null }
+  | { screen: "queue" }
   | { screen: "paper"; id: string; path: string | null; isPageOpen: boolean }
   | { screen: "unknown" };
 
-const spoken = (standing: Standing): string => standing.replaceAll(" ", "-");
 const openPage = "page";
 
-export const queueAt = (only: Standing | null = null): string =>
-  only === null ? "#/" : `#/queue/${spoken(only)}`;
+export const queueAt = "#/";
 
 export const paperAt = (
   id: string,
@@ -35,11 +24,7 @@ export const addressIn = (hash: string, ids: readonly string[]): Address => {
     .split("/")
     .filter((part) => part !== "");
   if (screen === undefined) {
-    return { screen: "queue", only: null };
-  }
-  const only = standings.find((standing) => spoken(standing) === name);
-  if (screen === "queue" && only !== undefined && rest.length === 0) {
-    return { screen: "queue", only };
+    return { screen: "queue" };
   }
   const isPageOpen = rest.at(-1) === openPage;
   const [field = null, ...more] = isPageOpen ? rest.slice(0, -1) : rest;

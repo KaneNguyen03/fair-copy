@@ -166,6 +166,10 @@ input {
   text-wrap: balance;
 }
 
+.title .in-doubt {
+  line-height: var(--leading-snug);
+}
+
 .title em {
   display: block;
   font-weight: var(--weight-regular);
@@ -292,7 +296,7 @@ input {
 
 .in-doubt {
   text-decoration: underline dashed var(--stroke-hair) var(--stamp);
-  text-underline-offset: var(--underline-gap);
+  text-underline-offset: var(--underline-gap-marks);
 }
 
 .in-doubt-mark {

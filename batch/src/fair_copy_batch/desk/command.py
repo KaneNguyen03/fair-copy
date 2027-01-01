@@ -58,6 +58,7 @@ def placed(identifier: str, paper: Item) -> Item:
         ],
         "small": small_name(identifier),
         "values": {path: read.places(taken) for path, taken in read.taken.items()},
+        "sides": read.sides(),
         "table": read.strips(),
     }
 

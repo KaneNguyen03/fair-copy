@@ -1,5 +1,5 @@
-import { paperAt, queueAt, standings } from "../desk/address.ts";
-import type { Standing } from "../desk/clerk.ts";
+import { type MouseEvent, useRef } from "react";
+import { paperAt } from "../desk/address.ts";
 import { drawn, placedBy } from "../desk/data.ts";
 import {
   capital,
@@ -8,8 +8,8 @@ import {
   kindOf,
   languageOf,
   shownOn,
+  phraseOf,
   spelled,
-  standingWords,
   totalOn,
 } from "../desk/labels.ts";
 import { type Counts, countsOf, type Row } from "../desk/queue.ts";
@@ -65,9 +65,10 @@ const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => (
         <em>{whatWaits(counts)}</em>
       </h1>
       <p className="lede">
-        Two readers have read every paper. Where both give the same value, it
-        stands: {counts.alike} of {counts.values} values. You are asked about
-        the rest, and each answer is held against the shop's records at once.
+        Two models have read every paper: a text recogniser and a vision model.
+        Where both give the same value, it stands: {counts.alike} of{" "}
+        {counts.values} values. You are asked about the rest, and each answer is
+        held against the shop's records at once.
       </p>
       <p className="hero-actions">
         <a className="button button-primary" href={paperAt(aPaperOnHold)}>
@@ -80,52 +81,24 @@ const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => (
   </section>
 );
 
-const Tally = ({
-  rows,
-  only,
-  open,
-}: {
-  rows: readonly Row[];
-  only: Standing | null;
-  open: number;
-}) => {
-  const some = standings.flatMap((standing) => {
-    const count = rows.filter(
-      ({ settled }) => settled.standing === standing,
-    ).length;
-    return count === 0 && only !== standing ? [] : [{ standing, count }];
-  });
-  return (
-    <nav className="tally" aria-label="Papers by how they stand">
-      <a href={queueAt()} aria-current={only === null ? "page" : undefined}>
-        <span className="label">All</span>
-        <strong className="figure">{rows.length}</strong>
-        <span className="tally-note">{counted(open, "question")}</span>
-      </a>
-      {some.map(({ standing, count }) => (
-        <a
-          key={standing}
-          href={queueAt(standing)}
-          aria-current={only === standing ? "page" : undefined}
-        >
-          <Stamp standing={standing} />
-          <strong className="figure">{count}</strong>
-        </a>
-      ))}
-    </nav>
-  );
-};
-
-const rulesOn = ({ settled }: Row): string =>
+const phrasesOn = ({ settled }: Row): string =>
   capital(
-    (settled.decided?.reasons ?? [])
-      .filter(({ level }) => level !== "note")
-      .map(({ rule, state }) => (state === "told" ? rule : `${rule} ${state}`))
-      .filter((one, at, all) => all.indexOf(one) === at)
-      .join(" · "),
+    [
+      ...new Set(
+        (settled.decided?.reasons ?? [])
+          .filter(({ level }) => level !== "note")
+          .map(phraseOf),
+      ),
+    ].join(" · "),
   );
 
-const PaperRow = ({ row }: { row: Row }) => {
+const PaperRow = ({
+  row,
+  toCredit,
+}: {
+  row: Row;
+  toCredit: (event: MouseEvent) => void;
+}) => {
   const { paper, opened, settled } = row;
   const [name, number, total] = [
     shownOn(settled, "supplierName"),
@@ -133,7 +106,7 @@ const PaperRow = ({ row }: { row: Row }) => {
     totalOn(settled),
   ];
   const damage = damageOf(paper);
-  const rules = rulesOn(row);
+  const phrases = phrasesOn(row);
   return (
     <li className="row">
       <img
@@ -143,7 +116,7 @@ const PaperRow = ({ row }: { row: Row }) => {
         loading="lazy"
       />
       <div className="row-words">
-        <h3 lang={name === null ? undefined : languageOf(opened)}>
+        <h4 lang={name === null ? undefined : languageOf(opened)}>
           <a href={paperAt(paper.id)}>
             {name === null ? (
               kindOf(paper)
@@ -151,7 +124,7 @@ const PaperRow = ({ row }: { row: Row }) => {
               <InDoubt isAsked={name.isAsked}>{name.text}</InDoubt>
             )}
           </a>
-        </h3>
+        </h4>
         <p className="row-meta">
           {name === null ? null : `${kindOf(paper)} · `}
           {number === null ? "no number read" : null}
@@ -161,9 +134,16 @@ const PaperRow = ({ row }: { row: Row }) => {
             </InDoubt>
           )}
           {damage === null ? null : ` · ${damage}`}
-          {paper.source === "fatura" ? " · FATURA, CC BY 4.0" : null}
+          {paper.source === "fatura" ? (
+            <>
+              {" · "}
+              <a className="row-credit" href="#credit" onClick={toCredit}>
+                FATURA, CC BY 4.0
+              </a>
+            </>
+          ) : null}
         </p>
-        {rules === "" ? null : <p className="row-rules">{rules}</p>}
+        {phrases === "" ? null : <p className="row-phrases">{phrases}</p>}
       </div>
       <p className="row-total figure">
         {total === null ? (
@@ -197,49 +177,84 @@ const ClosedReceipts = () => {
         CORD
       </span>
       <div className="row-words">
-        <h3>{capital(spelled(papers))} real receipts, closed</h3>
+        <h4>{capital(spelled(papers))} real receipts, closed</h4>
         <p className="row-meta">
           They belong to this queue and stay shut until each has been checked
           for personal data. Both readers agree on {alike} of their {values}{" "}
-          values. They are not in the counts above.
+          values. They are not in the other counts.
         </p>
       </div>
     </li>
   );
 };
 
-export const Queue = ({
-  rows,
-  only,
-}: {
-  rows: readonly Row[];
-  only: Standing | null;
-}) => {
+const groups: {
+  title: string;
+  holds: (row: Row) => boolean;
+}[] = [
+  {
+    title: "On hold",
+    holds: ({ settled }) => settled.standing === "on hold",
+  },
+  {
+    title: "Held against the shop's records",
+    holds: ({ paper, settled }) =>
+      paper.hasRecords && settled.standing !== "on hold",
+  },
+  {
+    title: "No records to hold them against",
+    holds: ({ paper }) => !paper.hasRecords,
+  },
+];
+
+const doneOn = (rows: readonly Row[], { open }: Counts): string => {
+  const count = (standing: string): number =>
+    rows.filter(({ settled }) => settled.standing === standing).length;
+  const [released, settled] = [count("matches"), count("settled")];
+  return [
+    `${counted(open, "question")} open`,
+    ...(released === 0 ? [] : [`${String(released)} released`]),
+    ...(settled === 0 ? [] : [`${String(settled)} settled`]),
+  ].join(" · ");
+};
+
+export const Queue = ({ rows }: { rows: readonly Row[] }) => {
   const counts = countsOf(rows);
-  const shown = rows.filter(
-    ({ settled }) => only === null || settled.standing === only,
-  );
+  const credit = useRef<HTMLParagraphElement>(null);
+  const toCredit = (event: MouseEvent): void => {
+    event.preventDefault();
+    credit.current?.scrollIntoView({ block: "center" });
+    credit.current?.focus({ preventScroll: true });
+  };
   return (
     <>
       <Hero rows={rows} counts={counts} />
       <section aria-labelledby="queue">
         <div className="section-head">
           <h2 id="queue">Queue</h2>
-          <p className="small muted">On hold first, then papers with records</p>
+          <p className="small muted">{doneOn(rows, counts)}</p>
         </div>
-        <Tally rows={rows} only={only} open={counts.open} />
-        {shown.length === 0 && only !== null ? (
-          <p className="nothing">
-            No paper stands at “{standingWords[only].toLowerCase()}”.{" "}
-            <a href={queueAt()}>Show all {rows.length}</a>
-          </p>
-        ) : null}
-        <ul className="ledger">
-          {shown.map((row) => (
-            <PaperRow key={row.paper.id} row={row} />
-          ))}
-          {only === null ? <ClosedReceipts /> : null}
-        </ul>
+        {groups.map(({ title, holds }, at) => {
+          const some = rows.filter(holds);
+          const isLast = at === groups.length - 1;
+          return some.length === 0 && !isLast ? null : (
+            <section
+              key={title}
+              className="group"
+              aria-labelledby={`group-${String(at)}`}
+            >
+              <h3 id={`group-${String(at)}`}>
+                {title} <span className="muted">{some.length}</span>
+              </h3>
+              <ul className="ledger">
+                {some.map((row) => (
+                  <PaperRow key={row.paper.id} row={row} toCredit={toCredit} />
+                ))}
+                {isLast ? <ClosedReceipts /> : null}
+              </ul>
+            </section>
+          );
+        })}
         <div className="notes small muted">
           <p>
             These are calibration papers: the readers were tuned on them and 276
@@ -247,7 +262,9 @@ export const Queue = ({
             <a href={rulePage}>A rule written before the draw</a> picked them,
             not their looks. Our own papers are invented.
           </p>
-          <p>{drawn.attribution}</p>
+          <p id="credit" ref={credit} tabIndex={-1}>
+            {drawn.attribution}
+          </p>
         </div>
       </section>
     </>

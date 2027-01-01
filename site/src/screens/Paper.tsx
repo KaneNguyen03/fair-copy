@@ -27,16 +27,18 @@ import {
   kindOf,
   languageOf,
   pathLabel,
+  phraseOf,
   shownOn,
   spelled,
   totalOn,
 } from "../desk/labels.ts";
+import type { Placed } from "../desk/papers.ts";
 import type { Row } from "../desk/queue.ts";
 import { around } from "../desk/region.ts";
 import { readable } from "../desk/words.ts";
 import { type Give, ItemCard, type Work } from "./Cards.tsx";
 import { InDoubt, Stamp } from "./Marks.tsx";
-import { type Box, PageDialog, PageView } from "./Page.tsx";
+import { type Box, Credit, PageDialog, PageView } from "./Page.tsx";
 
 const Parts = ({ text }: { text: string }) =>
   text.split("; ").map((part, at) => (
@@ -48,8 +50,6 @@ const Parts = ({ text }: { text: string }) =>
 const ReasonItem = ({ work, reason }: { work: Work; reason: Reason }) => {
   const { paper } = work.opened;
   const {
-    rule,
-    state,
     level,
     paper: printed,
     record,
@@ -58,10 +58,7 @@ const ReasonItem = ({ work, reason }: { work: Work; reason: Reason }) => {
   } = readable(reason, "en-GB");
   return (
     <li className={`reason reason-${level}`}>
-      <h3>
-        {capital(rule)}
-        {state === "told" ? null : <span className="muted">, {state}</span>}
-      </h3>
+      <h3>{capital(phraseOf(reason))}</h3>
       <dl>
         <dt>The paper</dt>
         <dd>
@@ -173,20 +170,20 @@ const Why = ({ work }: { work: Work }) => {
 };
 
 const endOf = ({ standing, decided, marks }: Settled): string => {
-  const rules = (level: string): string =>
+  const phrases = (level: string): string =>
     (decided?.reasons ?? [])
       .filter((reason) => reason.level === level)
-      .map(({ rule }) => rule)
+      .map(phraseOf)
       .join(", ");
   return standing === "on hold"
-    ? `It stays on hold: ${rules("hold")}.`
+    ? `It stays on hold: ${phrases("hold")}.`
     : standing === "matches"
       ? "Everything matches the records, so the paper is released."
       : standing === "settled"
         ? "The paper is settled. There is no record to hold it against."
         : marks.length > 0
           ? "It stays to be looked at: it does not add up."
-          : `It stays to be looked at: ${rules("look")}.`;
+          : `It stays to be looked at: ${phrases("look")}.`;
 };
 
 type Given = { key: string; label: string; said: string; paths: string[] };
@@ -375,7 +372,9 @@ const boxesOn = (
   const { opened, placed } = work;
   const { kind } = opened.merged.document;
   return opened.merged.places.flatMap(({ path }) => {
-    const places = placed.values[opened.pathIn(path).a ?? ""] ?? [];
+    const inA = opened.pathIn(path).a ?? "";
+    const places = placed.values[inA] ?? [];
+    const [numbered, side = null] = placed.sides[inA] ?? [];
     const field = fieldAt(opened.merged.document, path);
     const isAsked = asked.has(path);
     const number = isAsked ? numberOf(itemAt(path)) : null;
@@ -387,7 +386,16 @@ const boxesOn = (
       const region = around([place]);
       return region === null
         ? []
-        : [{ path, number, isFirst: at === 0, name, region }];
+        : [
+            {
+              path,
+              number,
+              isFirst: at === 0,
+              side: numbered === at ? side : null,
+              name,
+              region,
+            },
+          ];
     });
   });
 };
@@ -408,7 +416,20 @@ const Neighbours = ({ rows, id }: { rows: readonly Row[]; id: string }) => {
   );
 };
 
-const Head = ({ row, pages }: { row: Row; pages: number }) => {
+const leftOn = ({ open, waitsFor }: Settled): string =>
+  `${String(open.length)} to answer${waitsFor.length === 0 ? "" : `, the decision waits for ${String(waitsFor.length)}`}`;
+
+const Head = ({
+  row,
+  placed,
+  toAnswer,
+  current,
+}: {
+  row: Row;
+  placed: Placed;
+  toAnswer: string | undefined;
+  current: string | null;
+}) => {
   const { paper, opened, settled } = row;
   const [name, number, total] = [
     shownOn(settled, "supplierName"),
@@ -418,13 +439,13 @@ const Head = ({ row, pages }: { row: Row; pages: number }) => {
   const damage = damageOf(paper);
   return (
     <header className="paper-head">
-      <div>
+      <div className="paper-name">
         <p className="label">
           {[
             kindOf(paper),
             paper.source === "fatura" ? "FATURA" : "invented",
             ...(damage === null ? [] : [`damaged: ${damage}`]),
-            counted(pages, "page"),
+            counted(placed.pages.length, "page"),
           ].join(" · ")}
         </p>
         <h1 className="title" id="title" tabIndex={-1}>
@@ -450,12 +471,11 @@ const Head = ({ row, pages }: { row: Row; pages: number }) => {
       <div className="paper-stands">
         <Stamp standing={settled.standing} isLarge />
         <p className="small">
-          {settled.open.length === 0
-            ? "Nothing left to answer"
-            : `${String(settled.open.length)} to answer`}
-          {settled.waitsFor.length === 0
-            ? null
-            : `, the decision waits for ${String(settled.waitsFor.length)}`}
+          {toAnswer === undefined ? (
+            "Nothing left to answer"
+          ) : (
+            <a href={paperAt(paper.id, toAnswer)}>{leftOn(settled)}</a>
+          )}
         </p>
         <p className="figure paper-total">
           {total === null ? (
@@ -464,6 +484,16 @@ const Head = ({ row, pages }: { row: Row; pages: number }) => {
             <InDoubt isAsked={total.isAsked}>{total.text}</InDoubt>
           )}
         </p>
+      </div>
+      <a className="paper-small" href={paperAt(paper.id, current, true)}>
+        <img
+          src={`papers/${placed.small}`}
+          alt={`The whole page${placed.pages.length > 1 ? ", the first of two or more" : ""}`}
+        />
+        <span>Open large</span>
+      </a>
+      <div className="head-credit">
+        <Credit paper={paper} />
       </div>
     </header>
   );
@@ -552,11 +582,16 @@ export const Paper = ({
   return (
     <>
       <nav className="crumbs small" aria-label="Where you are">
-        <a href={queueAt()}>Queue</a>
+        <a href={queueAt}>Queue</a>
         <span className="figure">{paper.id}</span>
         <Neighbours rows={rows} id={paper.id} />
       </nav>
-      <Head row={row} pages={placed.pages.length} />
+      <Head
+        row={row}
+        placed={placed}
+        current={currentPath}
+        toAnswer={items[0]?.path}
+      />
       <div className="paper-grid">
         <PageView
           paper={paper}
@@ -613,7 +648,7 @@ export const Paper = ({
             {items.length > 0 ? null : (
               <p className="end" tabIndex={-1}>
                 <strong>Nothing is left to ask.</strong> {endOf(settled)}{" "}
-                <a href={queueAt()}>Back to the queue</a>
+                <a href={queueAt}>Back to the queue</a>
               </p>
             )}
             <Given work={work} />

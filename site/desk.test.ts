@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressIn, paperAt, queueAt, standings } from "./src/desk/address.ts";
+import { addressIn, paperAt, queueAt } from "./src/desk/address.ts";
 import { drawn } from "./src/desk/data.ts";
 import { fieldAt } from "./src/desk/fields.ts";
 import {
@@ -161,9 +161,7 @@ describe("a path that is none", () => {
 
 describe("the addresses", () => {
   it("lead back to what made them", () => {
-    for (const only of [null, ...standings]) {
-      expect(addressIn(queueAt(only), ids)).toEqual({ screen: "queue", only });
-    }
+    expect(addressIn(queueAt, ids)).toEqual({ screen: "queue" });
     for (const one of ids) {
       for (const path of [null, "total", "lineItems.3", "lineItems.3.amount"]) {
         for (const isPageOpen of [false, true]) {
@@ -180,7 +178,7 @@ describe("the addresses", () => {
 
   it("are the queue when they say nothing", () => {
     for (const hash of ["", "#", "#/", "/"]) {
-      expect(addressIn(hash, ids)).toEqual({ screen: "queue", only: null });
+      expect(addressIn(hash, ids)).toEqual({ screen: "queue" });
     }
   });
 
@@ -193,8 +191,8 @@ describe("the addresses", () => {
       `#/paper/${id}/total/more`,
       `#/paper/${id}/lineItems.x`,
       `#/paper/${id}/%3Cimg%3E`,
-      "#/queue/nothing",
-      "#/queue/on-hold/more",
+      "#/queue",
+      "#main",
       "#/scorecard",
       "#/%",
     ]) {

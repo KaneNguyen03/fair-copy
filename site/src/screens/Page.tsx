@@ -2,13 +2,14 @@ import { type CSSProperties, useEffect, useRef } from "react";
 import { paperAt } from "../desk/address.ts";
 import { drawn } from "../desk/data.ts";
 import { kindOf } from "../desk/labels.ts";
-import type { DeskPaper, Place, Placed, Strip } from "../desk/papers.ts";
+import type { DeskPaper, Place, Placed, Side, Strip } from "../desk/papers.ts";
 import { around, type Region, withPrintAround } from "../desk/region.ts";
 
 export type Box = {
   path: string;
   number: number | null;
   isFirst: boolean;
+  side: Side | null;
   name: string;
   region: Region;
 };
@@ -26,25 +27,20 @@ const Cut = ({
   region,
   marks,
   name,
-  isWide = false,
 }: {
   placed: Placed;
   region: Region;
   marks: readonly Region[];
   name: string;
-  isWide?: boolean;
 }) => {
   const page = placed.pages[region.page - 1];
   if (page === undefined) {
     return null;
   }
   return (
-    <div
-      className="cut"
-      {...(isWide ? { tabIndex: 0, role: "group", "aria-label": name } : {})}
-    >
+    <div className="cut">
       <div
-        className={isWide ? "cut-sheet cut-wide" : "cut-sheet"}
+        className="cut-sheet"
         style={{
           aspectRatio: `${String(region.width * page.width)} / ${String(region.height * page.height)}`,
         }}
@@ -117,7 +113,6 @@ export const LineCut = ({
       region={withPrintAround(region, true)}
       marks={eachAround(places)}
       name={name}
-      isWide
     />
   );
 };
@@ -140,7 +135,6 @@ export const TableCut = ({
         region={{ page, left: 0, top, width: 1, height: bottom - top }}
         marks={[]}
         name="The table"
-        isWide
       />
     );
   });
@@ -163,23 +157,26 @@ const Sheet = ({
     <div className="sheet">
       <img
         src={`papers/${picture.picture}`}
+        loading="lazy"
         width={picture.width}
         height={picture.height}
         alt={`${kindOf(paper)}, page ${String(page)} of ${String(placed.pages.length)}`}
       />
       {boxes
         .filter(({ region }) => region.page === page)
-        .map(({ path, number, isFirst, name, region }) => (
+        .map(({ path, number, isFirst, side, name, region }) => (
           <a
             key={`${path} ${String(region.top)} ${String(region.left)}`}
             className={number === null ? "box box-alike" : "box"}
             href={paperAt(paper.id, path)}
-            aria-label={name}
+            {...(number === null || !isFirst
+              ? { tabIndex: -1, "aria-hidden": true }
+              : { "aria-label": name })}
             aria-current={path === current ? "true" : undefined}
             style={at(region)}
           >
-            {number === null || !isFirst ? null : (
-              <span className="box-number">{number}</span>
+            {number === null || side === null ? null : (
+              <span className={`box-number box-number-${side}`}>{number}</span>
             )}
           </a>
         ))}
@@ -187,7 +184,7 @@ const Sheet = ({
   );
 };
 
-const Credit = ({ paper }: { paper: DeskPaper }) =>
+export const Credit = ({ paper }: { paper: DeskPaper }) =>
   paper.source === "fatura" ? (
     <p className="small muted credit">{drawn.attribution}</p>
   ) : null;

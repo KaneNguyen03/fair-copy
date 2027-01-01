@@ -4,9 +4,65 @@ import {
   homeLocale,
   type Money,
 } from "@fair-copy/core";
+import type { Reason } from "@fair-copy/core/reconcile";
 import type { Opened, Question, Settled, Standing, Why } from "./clerk.ts";
 import { type AnyField, fieldAt, hasValue, nameIn, rowIn } from "./fields.ts";
-import type { DeskPaper } from "./papers.ts";
+import type { DeskPaper, Reader } from "./papers.ts";
+
+export const reasonPhrases: Record<
+  Reason["rule"],
+  Record<Reason["state"], string>
+> = {
+  supplier: {
+    told: "supplier is not on record",
+    "in doubt": "supplier on record, not yet certain",
+    "not told": "supplier not settled",
+  },
+  "bank account": {
+    told: "bank account is not the one on record",
+    "in doubt": "bank account not settled",
+    "not told": "bank account on record, none read",
+  },
+  duplicate: {
+    told: "looks like an invoice already entered",
+    "in doubt": "may be an invoice already entered",
+    "not told": "not yet compared with earlier invoices",
+  },
+  "purchase order": {
+    told: "purchase order cannot be used",
+    "in doubt": "purchase order may not be usable",
+    "not told": "purchase order not settled",
+  },
+  "no order named": {
+    told: "names no order, and no single one fits",
+    "in doubt": "names no order, and perhaps none fits",
+    "not told": "names no order",
+  },
+  amount: {
+    told: "amount differs from the order",
+    "in doubt": "amount may differ from the order",
+    "not told": "amount not settled",
+  },
+  "line items": {
+    told: "quantities differ from the order",
+    "in doubt": "quantities may differ from the order",
+    "not told": "quantities not settled",
+  },
+  "found by total": {
+    told: "order found by its total",
+    "in doubt": "order perhaps found by its total",
+    "not told": "order not found by its total",
+  },
+};
+
+export const phraseOf = ({ rule, state }: Reason): string =>
+  reasonPhrases[rule][state];
+
+export const readerShown: Record<string, Reader> = {
+  supplierName: "b",
+  number: "a",
+  total: "b",
+};
 
 const numbers: Record<Document["kind"], string> = {
   invoice: "Invoice number",
@@ -103,8 +159,12 @@ export type Shown = { text: string; isAsked: boolean };
 const questionOn = ({ open }: Settled, path: string): Question | undefined =>
   open.find((one) => one.path === path);
 
-const readingIn = ({ a, b }: Question): AnyField | null =>
-  [b, a].find((field) => hasValue(field)) ?? null;
+const readingIn = (question: Question): AnyField | null => {
+  const first = readerShown[question.path] ?? "b";
+  return hasValue(question[first])
+    ? question[first]
+    : question[first === "a" ? "b" : "a"];
+};
 
 export const shownOn = (settled: Settled, path: string): Shown | null => {
   const question = questionOn(settled, path);

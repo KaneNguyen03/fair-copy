@@ -93,21 +93,16 @@
   --size-control: 2.75rem;
   --size-thumb: 3rem;
   --size-thumb-wide: 4.5rem;
+  --size-page-small: 6.75rem;
   --size-mark: 1.125rem;
   --size-mark-tall: 1.375rem;
-  --size-frame-phone: 17rem;
-  --size-frame-desk: 46rem;
   --size-sheet-large: 56rem;
-  --size-table-cut: 40rem;
-  --size-cut-tall: 20rem;
-  --size-desk-phone: 15rem;
-  --size-desk-wide: 27rem;
   --column-hero: 33rem;
   --column-work: 32rem;
-  --column-number: 2rem;
   --column-status: 10.5rem;
   --tracking-title: -0.01em;
   --underline-gap: 0.2em;
+  --underline-gap-marks: 0.34em;
 
   --measure: 38rem;
   --page-max: 80rem;

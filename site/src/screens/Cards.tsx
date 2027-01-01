@@ -197,6 +197,12 @@ const Ways = ({
   );
 };
 
+const Larger = ({ work, path }: { work: Work; path: string }) => (
+  <p className="small">
+    <a href={paperAt(work.opened.paper.id, path, true)}>Open the page large</a>
+  </p>
+);
+
 const Sight = ({ work, path }: { work: Work; path: string }) => {
   const { opened, placed } = work;
   const shown = shownFor(opened, placed, path);
@@ -209,12 +215,23 @@ const Sight = ({ work, path }: { work: Work; path: string }) => {
       name={`${label} on the paper, where reader A found it`}
     />
   ) : shown.kind === "table" ? (
-    <TableCut placed={placed} strips={shown.strips} />
+    <>
+      <TableCut placed={placed} strips={shown.strips} />
+      <Larger work={work} path={path} />
+    </>
   ) : (
-    <p className="no-place">
-      No place is known for this one: only reader A names places.{" "}
-      <a href={large}>Look for it on the page</a>
-    </p>
+    <div className="no-place">
+      <a className="no-place-page" href={large}>
+        <img
+          src={`papers/${placed.small}`}
+          alt="The whole page, open it large"
+        />
+      </a>
+      <p>
+        No place is known for this one: only reader A names places.{" "}
+        <a href={large}>Look for it on the page</a>
+      </p>
+    </div>
   );
 };
 
@@ -286,6 +303,7 @@ const ColumnCard = ({
         why={`${counted(column.open.length, "cell")} in question, none given by both readers`}
       />
       <TableCut placed={placed} strips={strips} />
+      <Larger work={work} path={item.path} />
       <p>
         If the table prints no such column, one tap answers all of them. Each
         can still be changed alone. If there is one, go line by line below.
@@ -303,6 +321,18 @@ const ColumnCard = ({
       </p>
     </>
   );
+};
+
+const CellCut = ({ work, path }: { work: Work; path: string }) => {
+  const { opened, placed } = work;
+  const shown = shownFor(opened, placed, path);
+  return shown.kind === "place" ? (
+    <PlaceCut
+      placed={placed}
+      places={shown.places}
+      name="The cell on the paper, where reader A found it"
+    />
+  ) : null;
 };
 
 const LineCard = ({
@@ -341,6 +371,7 @@ const LineCard = ({
       ) : (
         <TableCut placed={placed} strips={tableOf(opened, placed)} />
       )}
+      <Larger work={work} path={item.path} />
       {text === null ? null : (
         <p className="visually-hidden" lang={language}>
           {text}
@@ -366,6 +397,7 @@ const LineCard = ({
               {fieldLabel(question.path, kind)}{" "}
               <span className="muted">{whyWords[question.why]}</span>
             </h4>
+            <CellCut work={work} path={question.path} />
             <Ways work={work} question={question} />
           </li>
         ))}

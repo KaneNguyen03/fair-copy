@@ -1,4 +1,4 @@
-import { frozen } from "@fair-copy/core";
+import { type Document, frozen } from "@fair-copy/core";
 import type { Reconciled } from "@fair-copy/core/reconcile";
 import { straight } from "../evals/src/bends.ts";
 import type { Paper } from "../evals/src/choice.ts";
@@ -13,11 +13,13 @@ import {
   type Settled,
 } from "../site/src/desk/clerk.ts";
 import { nameIn, rowIn, rowsOf } from "../site/src/desk/fields.ts";
+import { fieldLabel } from "../site/src/desk/labels.ts";
 import type {
   DeskPaper,
   Drawn,
   Place,
   Placed,
+  Reader,
   Strip,
 } from "../site/src/desk/papers.ts";
 import { tableOf } from "../site/src/desk/places.ts";
@@ -398,7 +400,44 @@ const columnsAsked = (papers: readonly Paper[]) => {
   return { asked, missing };
 };
 
-const isOurs = ({ entry }: Paper): boolean => entry.source === "generated";
+export const inARow = ["supplierName", "number", "total"] as const;
+type Right = Record<Reader, number> & { of: number };
+
+export const rightInQuestion = (
+  papers: readonly Paper[],
+): Record<(typeof inARow)[number], Right> => {
+  const rightIn = (
+    { entry, doubtful }: Paper,
+    document: Document | null,
+    name: string,
+  ): boolean =>
+    scoreDocument(
+      entry.truth,
+      { document, confidence: {}, flagged: [] },
+      doubtful,
+      frozen.threshold,
+      straight,
+    ).values.some(({ path, verdict }) => path === name && verdict === "right");
+  const found = Object.fromEntries(
+    inARow.map((name) => [name, { a: 0, b: 0, of: 0 }]),
+  ) as Record<(typeof inARow)[number], Right>;
+  for (const { paper, settled } of seenOn(papers)) {
+    for (const name of inARow) {
+      if (
+        settled.open.some(({ path }) => path === name) &&
+        !paper.doubtful.has(name)
+      ) {
+        found[name].of += 1;
+        found[name].a += rightIn(paper, paper.a.document, name) ? 1 : 0;
+        found[name].b += rightIn(paper, paper.b.document, name) ? 1 : 0;
+      }
+    }
+  }
+  return found;
+};
+
+export const isOurs = ({ entry }: Paper): boolean =>
+  entry.source === "generated";
 
 export const report = (): string[] => {
   const papers = papersOf(split);
@@ -448,6 +487,21 @@ export const report = (): string[] => {
         ["cells that one tap then answers", partOf(missing.cells, asked.cells)],
       ],
     ),
+    "",
+    ...rows(
+      [
+        "A value of a row in question, on papers of ours",
+        "A is right",
+        "B is right",
+      ],
+      Object.entries(rightInQuestion(papers.filter(isOurs))).map(
+        ([name, { a, b, of }]) => [
+          fieldLabel(name, "invoice").toLowerCase(),
+          partOf(a, of),
+          partOf(b, of),
+        ],
+      ),
+    ),
   ];
 };
 
@@ -456,7 +510,7 @@ type Truth = {
   fields: Record<string, { at?: Box[] }>;
   rows: Record<string, { at?: Box[] }>[];
 };
-export type EveryPlace = Omit<Placed, "small" | "pages"> & { truth: Truth };
+export type EveryPlace = Omit<Placed, "small" | "pages" | "sides"> & { truth: Truth };
 
 const bounds = (place: readonly number[]): [number, number, number, number] => {
   const [across, down] = [0, 1].map((side) =>
@@ -560,7 +614,12 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
         )?.at ?? []
       );
     };
-    const strips = tableOf(opened, { ...one, pages: [], small: "" });
+    const strips = tableOf(opened, {
+      ...one,
+      pages: [],
+      small: "",
+      sides: {},
+    });
     strip.papers += strips.length > 0 ? 1 : 0;
     if (strips.length > 0) {
       for (const cell of one.truth.rows.flatMap((row) => Object.values(row))) {

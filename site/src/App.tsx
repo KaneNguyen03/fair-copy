@@ -62,7 +62,7 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
       </a>
       <header className="masthead">
         <p className="page">
-          <a className="wordmark" href={queueAt()}>
+          <a className="wordmark" href={queueAt}>
             <span className="wordmark-mark" aria-hidden="true" />
             Fair Copy
           </a>
@@ -87,15 +87,14 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
           </p>
         )}
         {address.screen === "queue" ? (
-          <Queue rows={rows} only={address.only} />
+          <Queue rows={rows} />
         ) : row === undefined || address.screen !== "paper" ? (
           <section className="nothing">
             <h1 className="title" tabIndex={-1}>
               There is no such page
             </h1>
             <p>
-              The address may be cut off.{" "}
-              <a href={queueAt()}>Go to the queue</a>
+              The address may be cut off. <a href={queueAt}>Go to the queue</a>
             </p>
           </section>
         ) : (

@@ -1,0 +1,533 @@
+import argparse
+import base64
+import functools
+import http.server
+import itertools
+import json
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from collections import Counter
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+from design_screenshots import Browser
+
+SITE = Path("site/dist")
+AXE = Path("node_modules/axe-core/axe.min.js")
+PHONE, DESK = 390, 1280
+WIDTHS = (320, PHONE, 768, 1024, DESK)
+SCHEMES = ("light", "dark")
+HEIGHTS = {True: 844, False: 900}
+TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice")
+LONGEST_WAIT = 20
+MOST_TABS = 400
+LEAST_COLUMN = 200
+SAME_ELSEWHERE = {"target-size": ".box"}
+KEYS = {"Tab": 9, "Enter": 13, "Escape": 27}
+
+ON_HOLD = "generated-000372"
+VIETNAMESE = "generated-vn1-000095"
+FATURA = "fatura-13-079"
+
+WATCH = """
+window.faults = [];
+addEventListener('error', (event) => faults.push(String(event.message)));
+addEventListener('unhandledrejection', (event) => faults.push(String(event.reason)));
+const loud = console.error;
+console.error = (...all) => { faults.push(all.map(String).join(' ')); loud(...all); };
+"""
+NO_STORAGE = """
+Object.defineProperty(window, 'localStorage', {
+  get() { throw new DOMException('no storage', 'SecurityError'); },
+});
+"""
+SETTLED = """
+Promise.all([document.fonts.ready, ...[...document.images].map((image) => {
+  if (!image.checkVisibility()) return null;
+  image.loading = 'eager';
+  return image.decode().catch(() => faults.push('no picture: ' + image.src));
+})]).then(() => new Promise((done) =>
+  requestAnimationFrame(() => setTimeout(done, 60)))).then(() => true)
+"""
+FIND = """
+(text, within) => {
+  const named = (one) => {
+    const copy = one.cloneNode(true);
+    copy.querySelectorAll('[aria-hidden="true"]').forEach((part) => part.remove());
+    const pictures = [...copy.querySelectorAll('img')].map(({ alt }) => alt);
+    return (one.getAttribute('aria-label') ?? pictures.join(' ') + copy.textContent)
+      .replace(/\\s+/g, ' ').trim();
+  };
+  const controls = within + ' :is(a, button, summary, input)';
+  const shown = [...document.querySelectorAll(controls)].filter((one) =>
+    one.checkVisibility() && !one.closest('[aria-hidden="true"]'));
+  return shown.find((one) => named(one) === text)
+    ?? shown.find((one) => named(one).startsWith(text));
+}
+"""
+POINT = """
+((find) => {
+  const found = find(%s, %s);
+  if (found === undefined) return null;
+  const how = { block: 'center', inline: 'center', behavior: 'instant' };
+  found.scrollIntoView(how);
+  const box = found.getClientRects()[0];
+  const at = [box.left + box.width / 2, box.top + box.height / 2];
+  const hit = document.elementFromPoint(...at);
+  const isHit = hit !== null && (found.contains(hit) || hit.contains(found));
+  return isHit ? at : 'covered';
+})(%s)
+"""
+AXE_RUN = """
+axe.run(document, {
+  runOnly: { type: 'tag', values: %s },
+  resultTypes: ['violations', 'incomplete'],
+}).then(({ violations, incomplete }) => JSON.stringify(
+  [violations, incomplete].map((some) => some.map(({ id, nodes }) =>
+    [id, nodes.map(({ target }) => String(target))]))))
+"""
+WIDE = """
+(() => {
+  const root = document.documentElement;
+  return Math.max(0, root.scrollWidth - root.clientWidth);
+})()
+"""
+NAMES = """
+JSON.stringify([...document.querySelectorAll('.row h4 a')].map((name) => {
+  const cell = name.closest('.row-words');
+  const isCut = [cell, name.parentElement].some((one) =>
+    one.scrollWidth > one.clientWidth || one.scrollHeight > one.clientHeight + 1);
+  const { width } = cell.getBoundingClientRect();
+  const isForeign = name.closest('[lang="vi"]') !== null;
+  return [name.textContent, Math.round(width), isCut, isForeign];
+}))
+"""
+HEADINGS = """
+JSON.stringify([...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+  .filter((one) => one.checkVisibility())
+  .map((one) => Number(one.tagName[1])))
+"""
+ELSEWHERE = """
+JSON.stringify(performance.getEntriesByType('resource').map(({ name }) => name)
+  .filter((name) => !name.startsWith(location.origin + '/'))
+  .filter((name) => !name.startsWith('data:')))
+"""
+IS_ONE = "(([one, kind]) => document.querySelector(one).matches(kind))(%s)"
+KIND = """
+((one) => {
+  const found = document.querySelector(one);
+  return found.className || found.tagName.toLowerCase() + ' in '
+    + (found.parentElement.className || found.parentElement.tagName.toLowerCase());
+})(%s)
+"""
+HERE = "document.readyState === 'complete' && document.querySelector('h1') !== null"
+
+
+class FailedRun(Exception):
+    pass
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: object) -> None:
+        del format, args
+
+
+@contextmanager
+def served(folder: Path) -> Iterator[str]:
+    handler = functools.partial(Quiet, directory=str(folder))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}/"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+class Visitor:
+    def __init__(self, browser: Browser, base: str, axe: str) -> None:
+        self.browser, self.base, self.axe = browser, base, axe
+        self.faults: list[str] = []
+        self.incomplete: Counter[str] = Counter()
+        self.excused: Counter[str] = Counter()
+        self.states = 0
+        browser.call("Page.enable")
+        browser.call("Page.addScriptToEvaluateOnNewDocument", source=WATCH)
+
+    def say(self, expression: str) -> object:
+        return self.browser.evaluate(expression)
+
+    def look(self, width: int, scheme: str) -> None:
+        phone = width < 600
+        self.browser.call(
+            "Emulation.setDeviceMetricsOverride",
+            width=width,
+            height=HEIGHTS[phone],
+            deviceScaleFactor=2 if phone else 1,
+            mobile=phone,
+        )
+        self.browser.call(
+            "Emulation.setEmulatedMedia",
+            features=[
+                {"name": "prefers-color-scheme", "value": scheme},
+                {"name": "prefers-reduced-motion", "value": "reduce"},
+            ],
+        )
+
+    def until(self, expression: str, what: str) -> None:
+        deadline = time.monotonic() + LONGEST_WAIT
+        while self.say(expression) is not True:
+            if time.monotonic() > deadline:
+                raise FailedRun(f"waited in vain for {what}")
+            time.sleep(0.05)
+
+    def arrive(self, address: str = "", *, clean: bool = True) -> None:
+        self.browser.call("Page.navigate", url="about:blank")
+        if clean:
+            self.browser.call(
+                "Storage.clearDataForOrigin", origin=self.base, storageTypes="all"
+            )
+        self.browser.call("Page.navigate", url=self.base + address)
+        self.until(
+            HERE,
+            f"the page at {address or 'the start'}",
+        )
+        self.settle()
+
+    def settle(self) -> None:
+        self.say(SETTLED)
+
+    def click(self, text: str, within: str = "body") -> None:
+        call = POINT % (json.dumps(text), json.dumps(within), FIND.strip())
+        at = self.say(call)
+        if not isinstance(at, list):
+            raise FailedRun(f"{text!r} {'is covered' if at else 'is not there'}")
+        for kind in ("mousePressed", "mouseReleased"):
+            self.browser.call(
+                "Input.dispatchMouseEvent",
+                type=kind,
+                x=at[0],
+                y=at[1],
+                button="left",
+                clickCount=1,
+            )
+        self.settle()
+
+    def key(self, name: str) -> None:
+        text = {"text": "\r"} if name == "Enter" else {}
+        for kind in ("keyDown", "keyUp"):
+            self.browser.call(
+                "Input.dispatchKeyEvent",
+                type=kind,
+                key=name,
+                code=name,
+                windowsVirtualKeyCode=KEYS[name],
+                **(text if kind == "keyDown" else {}),
+            )
+
+    def write(self, text: str) -> None:
+        self.browser.call("Input.insertText", text=text)
+
+    def tab_to(self, text: str) -> int:
+        wanted = json.dumps(text)
+        for count in range(1, MOST_TABS):
+            self.key("Tab")
+            name = (
+                "(document.activeElement.getAttribute('aria-label')"
+                " ?? document.activeElement.textContent).trim()"
+            )
+            if self.say(f"{name}.startsWith({wanted})") is True:
+                if self.say("document.activeElement.matches(':focus-visible')") is True:
+                    return count
+                raise FailedRun(f"{text!r} has the focus and does not show it")
+        raise FailedRun(f"no Tab leads to {text!r}")
+
+    def expect(self, expression: str, what: str) -> None:
+        if self.say(expression) is not True:
+            raise FailedRun(f"{what}; the page says {self.say(SUMMARY)}")
+
+    def check(self, state: str) -> None:
+        self.states += 1
+        self.settle()
+        where = f"{state}, {self.say('innerWidth')} px, {self.say(SCHEME)}"
+        wide = self.say(WIDE)
+        if wide != 0:
+            self.faults.append(f"{where}: {wide} px wider than the window")
+        seen = json.loads(str(self.say("JSON.stringify(faults.splice(0))")))
+        seen += [f"asked {one}" for one in json.loads(str(self.say(ELSEWHERE)))]
+        levels = json.loads(str(self.say(HEADINGS)))
+        if levels.count(1) != 1 or any(
+            after > before + 1 for before, after in itertools.pairwise(levels)
+        ):
+            seen.append(f"headings {levels}")
+        if self.say("typeof axe") != "object":
+            self.say(f"{self.axe};true")
+        found = self.say(AXE_RUN % json.dumps(TAGS))
+        violations, incomplete = json.loads(str(found))
+        for rule, nodes in violations:
+            excused = SAME_ELSEWHERE.get(rule)
+            found_here = [
+                one
+                for one in nodes
+                if excused is None
+                or self.say(IS_ONE % json.dumps([one, excused])) is False
+            ]
+            self.excused[rule] += len(nodes) - len(found_here)
+            if found_here:
+                seen.append(f"axe, {rule}: {len(found_here)}, first {found_here[0]}")
+        for rule, nodes in incomplete:
+            for one in nodes:
+                kind = self.say(KIND % json.dumps(one))
+                self.incomplete[f"{rule}, {kind}"] += 1
+        self.faults += [f"{where}: {one}" for one in seen]
+
+    def shoot(self, path: Path) -> None:
+        self.settle()
+        height = self.say("document.documentElement.scrollHeight")
+        width = self.say("innerWidth")
+        assert isinstance(width, int)
+        phone = width < 600
+        metrics = {
+            "width": width,
+            "deviceScaleFactor": 2 if phone else 1,
+            "mobile": phone,
+        }
+        self.browser.call(
+            "Emulation.setDeviceMetricsOverride", height=height, **metrics
+        )
+        self.settle()
+        shot = self.browser.call("Page.captureScreenshot", format="png")
+        path.write_bytes(base64.b64decode(shot["data"]))
+        self.browser.call(
+            "Emulation.setDeviceMetricsOverride", height=HEIGHTS[phone], **metrics
+        )
+
+
+SCHEME = "matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'"
+SUMMARY = (
+    "location.hash + ' | ' + [...document.querySelectorAll('h1, .stamp-large, #why,"
+    " .card-current h3, .end')].map((one) => one.textContent).join(' | ')"
+)
+
+
+def stands(word: str) -> str:
+    return f"document.querySelector('.paper-stands .stamp').textContent === '{word}'"
+
+
+def is_focused(selector: str) -> str:
+    return f"document.activeElement.matches('{selector}')"
+
+
+def a_paper_is_released(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.check("the queue")
+    visitor.click("FATURA, CC BY 4.0")
+    visitor.expect(is_focused("#credit"), "FATURA's line is not reached")
+    visitor.click("Open an invoice on hold")
+    visitor.expect(stands("On hold"), "the paper is not on hold")
+    visitor.expect(is_focused("h1"), "the focus is not on the paper's name")
+    visitor.check("a paper on hold")
+    is_desk = visitor.say("innerWidth") == DESK
+    visitor.click("Open the page large" if is_desk else "The whole page")
+    visitor.expect("document.querySelector('dialog').open", "the page is not large")
+    visitor.check("the page, large")
+    visitor.click("Back to the questions")
+    visitor.expect("!document.querySelector('dialog').open", "the page stays large")
+    visitor.click("Use", ".card-current")
+    visitor.expect("document.querySelector('.problem') !== null", "nothing is refused")
+    visitor.check("a typed answer that is refused")
+    visitor.click("A reads", ".card-current")
+    visitor.expect(stands("Needs review"), "the hold is not lifted")
+    visitor.expect(
+        is_focused(".card-current h3"), "the focus is not on the next question"
+    )
+    visitor.check("one answer given")
+    visitor.click("B reads", ".card-current")
+    visitor.click("B reads", ".card-current")
+    visitor.expect(stands("Released"), "the paper is not released")
+    visitor.expect(is_focused(".end"), "the focus is not on the end")
+    visitor.check("a paper released")
+    visitor.click("Back to the queue")
+    visitor.check("the queue with one paper released")
+    visitor.expect(
+        "document.querySelector('.section-head').textContent.includes('1 released')",
+        "the queue does not count what is released",
+    )
+    visitor.say("history.back()")
+    visitor.until("document.querySelector('.paper-head') !== null", "the way back")
+    visitor.click("Ask again", ".given")
+    visitor.expect("!(" + stands("Released") + ")", "an answer taken back stays")
+    visitor.check("an answer taken back")
+    visitor.click("Clear my answers")
+    visitor.expect("localStorage.length === 0", "the answers are not cleared")
+    visitor.expect(stands("On hold"), "without the answers it is not on hold")
+
+
+def a_table_is_answered(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.click("CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VÍ", ".ledger")
+    visitor.expect(
+        f"location.hash.includes('{VIETNAMESE}')", "another paper was opened"
+    )
+    visitor.check("a Vietnamese paper")
+    visitor.click("Column “Tax rate”", ".cards")
+    visitor.check("a column in question")
+    visitor.click("The paper has no such column")
+    visitor.check("a column that is not there")
+    visitor.click("The table", ".lines")
+    visitor.click("Line 1", ".lines")
+    visitor.check("a line of the table")
+    visitor.click("The paper has no such line")
+    visitor.check("a line left out")
+    visitor.click("Both readers agree")
+    visitor.check("what both readers agree on")
+    visitor.click("Total", ".alike")
+    visitor.expect(
+        "document.querySelector('.card-current h3').textContent === 'Total'",
+        "an agreed value does not open",
+    )
+    visitor.check("an agreed value, asked again")
+
+
+def a_foreign_paper(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.click("Fernandez PLC", ".ledger")
+    visitor.expect(
+        "document.querySelector('.credit').textContent.includes('CC BY 4.0')",
+        "FATURA's line is missing",
+    )
+    visitor.check("a paper of FATURA")
+
+
+def by_keys_alone(visitor: Visitor) -> None:
+    visitor.arrive()
+    tabs = [visitor.tab_to("Open an invoice on hold")]
+    visitor.key("Enter")
+    visitor.settle()
+    for reading in ("A reads", "B reads", "B reads"):
+        tabs.append(visitor.tab_to(reading))
+        visitor.key("Enter")
+        visitor.settle()
+    visitor.expect(stands("Released"), "keys alone do not release the paper")
+    visitor.tab_to("Back to the queue")
+    visitor.key("Enter")
+    visitor.settle()
+    visitor.expect("document.querySelector('.group') !== null", "no way back by keys")
+    print(f"by keys alone: released after {tabs} Tabs")
+
+
+def nothing_to_lean_on(visitor: Visitor) -> None:
+    visitor.arrive("#/paper/generated-0")
+    visitor.check("an address that leads nowhere")
+    visitor.click("Go to the queue")
+    visitor.expect("document.querySelector('.group') !== null", "no way out")
+    script = visitor.browser.call(
+        "Page.addScriptToEvaluateOnNewDocument", source=NO_STORAGE
+    )
+    visitor.arrive(f"#/paper/{ON_HOLD}", clean=False)
+    visitor.click("A reads", ".card-current")
+    visitor.expect(stands("Needs review"), "without a storage no answer is taken")
+    visitor.check("a browser that keeps nothing")
+    visitor.browser.call(
+        "Page.removeScriptToEvaluateOnNewDocument", identifier=script["identifier"]
+    )
+
+
+def every_paper(visitor: Visitor) -> None:
+    visitor.arrive()
+    for at in range(16):
+        visitor.say(f"document.querySelectorAll('.row h4 a')[{at}].click()")
+        visitor.settle()
+        visitor.check(f"paper {at + 1}")
+        visitor.click("Queue", ".crumbs")
+
+
+def every_width(visitor: Visitor) -> None:
+    for width in WIDTHS:
+        visitor.look(width, "light")
+        visitor.arrive()
+        names = json.loads(str(visitor.say(NAMES)))
+        for foreign in (True, False):
+            some = [one for one in names if one[3] is foreign]
+            name, column, _, _ = max(some, key=lambda one: len(one[0]))
+            print(f"{width} px: {column} px for {name!r}")
+        narrowest = min(column for _, column, _, _ in names)
+        if narrowest < LEAST_COLUMN:
+            visitor.faults.append(f"{width} px: a name has {narrowest} px")
+        cut = [name for name, _, is_cut, _ in names if is_cut]
+        if cut:
+            visitor.faults.append(f"{width} px: cut names {cut}")
+        for address in (
+            "",
+            *(f"#/paper/{one}" for one in (ON_HOLD, VIETNAMESE, FATURA)),
+        ):
+            visitor.arrive(address)
+            wide = visitor.say(WIDE)
+            if wide != 0:
+                visitor.faults.append(
+                    f"{width} px, {address or 'queue'}: {wide} px wide"
+                )
+
+
+WAYS: tuple[Callable[[Visitor], None], ...] = (
+    a_paper_is_released,
+    a_table_is_answered,
+    a_foreign_paper,
+    nothing_to_lean_on,
+)
+
+
+def walk(visitor: Visitor, way: Callable[[Visitor], None]) -> None:
+    try:
+        way(visitor)
+    except FailedRun as failure:
+        visitor.faults.append(f"{way.__name__} ends: {failure}")
+
+
+def run(visitor: Visitor) -> None:
+    for width in (PHONE, DESK):
+        for scheme in SCHEMES:
+            visitor.look(width, scheme)
+            for way in WAYS:
+                walk(visitor, way)
+    for width in (PHONE, DESK):
+        visitor.look(width, "light")
+        walk(visitor, by_keys_alone)
+        walk(visitor, every_paper)
+    walk(visitor, every_width)
+
+
+def main(arguments: list[str]) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--browser", required=True, help="a Chromium or Chrome binary")
+    options = parser.parse_args(arguments)
+    version = subprocess.run(
+        [options.browser, "--version"], capture_output=True, text=True, check=True
+    )
+    print(version.stdout.strip())
+    started = time.monotonic()
+    with served(SITE) as base, tempfile.TemporaryDirectory() as profile:
+        browser = Browser(options.browser, profile)
+        visitor = Visitor(browser, base, AXE.read_text(encoding="utf-8"))
+        try:
+            run(visitor)
+        finally:
+            browser.close()
+    print(f"{visitor.states} states in {time.monotonic() - started:.0f} seconds")
+    for rule, count in sorted(visitor.incomplete.items()):
+        print(f"axe cannot tell, {rule}: {count}")
+    for rule, count in sorted(visitor.excused.items()):
+        print(f"excused, {rule} on {SAME_ELSEWHERE[rule]}: {count}")
+    for fault in dict.fromkeys(visitor.faults):
+        print(f"fault, {fault}")
+    return 1 if visitor.faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

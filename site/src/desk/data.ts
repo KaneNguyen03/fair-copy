@@ -4,5 +4,5 @@ import placedPapers from "./placed.json" with { type: "json" };
 
 export const drawn = drawnPapers as unknown as Drawn;
 export const placedBy: ReadonlyMap<string, Placed> = new Map(
-  (placedPapers as Placed[]).map((one) => [one.id, one]),
+  (placedPapers as unknown as Placed[]).map((one) => [one.id, one]),
 );

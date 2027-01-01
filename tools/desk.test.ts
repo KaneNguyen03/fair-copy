@@ -12,6 +12,8 @@ import {
   type Reason,
   reconcile,
   type Records,
+  ruleNames,
+  states,
 } from "@fair-copy/core/reconcile";
 import { build } from "vite";
 import { describe, expect, it } from "vitest";
@@ -41,6 +43,11 @@ import {
   withoutRows,
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
+import {
+  phraseOf,
+  readerShown,
+  reasonPhrases,
+} from "../site/src/desk/labels.ts";
 import { shownFor } from "../site/src/desk/places.ts";
 import { countsOf, deskOf, rowsOn } from "../site/src/desk/queue.ts";
 import { readable, sentenceOf } from "../site/src/desk/words.ts";
@@ -50,10 +57,12 @@ import {
   drawn,
   drawnPath,
   drawnText,
+  isOurs,
   kinds,
   members,
   placedPath,
   report,
+  rightInQuestion,
   shares,
 } from "./desk.ts";
 import { papersOf, told } from "./merge.ts";
@@ -1161,4 +1170,32 @@ it("names every kind of paper", () => {
   expect(new Set(desks.map(({ kind }) => kind))).toEqual(
     new Set(Object.keys(kinds)),
   );
+});
+
+describe("what a row says", () => {
+  it("has a phrase for every rule and state that core can give", () => {
+    expect(Object.keys(reasonPhrases).toSorted()).toEqual(
+      [...ruleNames].toSorted(),
+    );
+    const phrases = Object.values(reasonPhrases).flatMap((byState) => {
+      expect(Object.keys(byState).toSorted()).toEqual([...states].toSorted());
+      return Object.values(byState);
+    });
+    expect(new Set(phrases).size).toBe(ruleNames.length * states.length);
+    expect(reasonsSeen().filter((reason) => phraseOf(reason) === "")).toEqual(
+      [],
+    );
+  });
+
+  it("shows, of a value in question, the reading that is right more often", () => {
+    const found = rightInQuestion(papers.filter(isOurs));
+    expect(
+      Object.fromEntries(
+        Object.entries(found).map(([name, { a, b }]) => [
+          name,
+          a > b ? "a" : "b",
+        ]),
+      ),
+    ).toEqual(readerShown);
+  });
 });
