@@ -99,6 +99,10 @@ describe("the figures of the page", () => {
     expect(text(figuresPath)).toBe(written(made));
   });
 
+  it("name the thirty papers of the plan that are sealed", () => {
+    expect(made.papers.sealed).toBe(30);
+  });
+
   it("stand in the results' own tables, digit for digit", () => {
     const inTable = (share: Share): string => {
       const ends = [share.lower, share.upper].map(

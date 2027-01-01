@@ -113,7 +113,7 @@ export type Inputs = {
     aim: number;
     choice: { tried: { all: { papers: number } }[] };
   };
-  sets: { split: string }[];
+  sets: { split: string; state?: string }[];
   additions: AdditionsFile | null;
   opened: Figures["opened"];
 };
@@ -481,7 +481,9 @@ export const figures = (given: Inputs): Figures => {
   return {
     papers: {
       read: all.papers,
-      sealed: sets.filter(({ split }) => split === "test").length - all.papers,
+      sealed:
+        sets.filter(({ split, state }) => split === "test" && state !== "empty")
+          .length - all.papers,
       toAPerson: all.papers - all.papersAccepted,
       questions: confidence.test.questions.median,
       calibration: found(

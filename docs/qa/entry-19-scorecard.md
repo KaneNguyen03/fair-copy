@@ -58,7 +58,7 @@ The design went to the coordinator as one page with two sketches before any code
 - **Calibration's share on receipts had no interval,** since its sentence was written for the additions. The test that wants every number of the file on the page found both ends missing.
 - **The same figure with two intervals.** The sketch took the Vietnamese papers from two files, whose intervals are drawn under different names: 75.2 to 80.9% and 75.2 to 81.1%. Each figure comes from one file now, and where two files hold the same counts the command compares them.
 - **"No label" stood where none is printed.** FATURA labels the buyer's tax number and no paper of it has one. The page tells the two apart.
-- **The command read the sealed list,** for its count alone. A test of entry 10 allows that to the command that opens it and to nothing else, and turned CI red. The count is now the papers of test less those that were read.
+- **The command read the sealed list,** for its count alone. A test of entry 10 allows that to the command that opens it and to nothing else, and turned CI red. The count is now the papers of test that are there, less those that were read. Its first version counted the fifty empty places for the author's receipts and the printed papers too and said 80, which CI refused as well; a test holds the thirty now.
 - **The first measure of the marks was wrong:** it forgot the line at the left of the scale, one pixel wide.
 
 ### Planted faults

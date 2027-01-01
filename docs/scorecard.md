@@ -16,18 +16,18 @@ There is no figure over all sources but one: the plan's gate is set over all pap
 
 ## Where each figure comes from
 
-| On the page                                            | File in `evals/results/`                                                     |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| the picture, the five figures of a block, the headline | `confidence-test.json`                                                       |
-| "on calibration"                                       | `confidence-calibration.json`                                                |
-| the receipts' additions                                | `additions.json`, when it is there                                           |
-| values read right by A alone and B alone               | `together-test.json`                                                         |
-| written in, papers wholly right, B's papers unread     | `extractor-a-test.json`, `extractor-b-test.json`, `a-and-b-merged-test.json` |
-| each field, each level of damage                       | `a-and-b-merged-test.json`                                                   |
-| the shop's records                                     | `reconcile-test.json`                                                        |
-| the papers opened                                      | `opened-calibration.json`, made here                                         |
-| the plan's 2% and the 200 papers of the choice         | `merge-choice.json`                                                          |
-| the thirty sealed papers                               | `docs/golden/sets.json`, the papers of test less those that were read        |
+| On the page                                            | File in `evals/results/`                                                              |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| the picture, the five figures of a block, the headline | `confidence-test.json`                                                                |
+| "on calibration"                                       | `confidence-calibration.json`                                                         |
+| the receipts' additions                                | `additions.json`, when it is there                                                    |
+| values read right by A alone and B alone               | `together-test.json`                                                                  |
+| written in, papers wholly right, B's papers unread     | `extractor-a-test.json`, `extractor-b-test.json`, `a-and-b-merged-test.json`          |
+| each field, each level of damage                       | `a-and-b-merged-test.json`                                                            |
+| the shop's records                                     | `reconcile-test.json`                                                                 |
+| the papers opened                                      | `opened-calibration.json`, made here                                                  |
+| the plan's 2% and the 200 papers of the choice         | `merge-choice.json`                                                                   |
+| the thirty sealed papers                               | `docs/golden/sets.json`, the papers of test that are there, less those that were read |
 
 `node tools/scorecard.ts page` takes them into `site/src/score/figures.json` (15 kB, 3 kB gzipped), and a test makes that file again. So a results file that moves turns CI red until the page moves too. A figure is either right, of how many, both ends of its interval and whether the interval is approximate, or it is two counts and the reason why no share stands there: too few, one supplier alone, a count, no label, printed on none. One component prints both, and the types give it nothing less.
 
