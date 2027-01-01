@@ -1,0 +1,12 @@
+[
+ {"id":"generated-000312","page":{"picture":"generated-000312-1.webp","width":1131,"height":1600},"cut":{"picture":"generated-000312-cut.webp","width":620,"height":131},"box":[0.1874,0.4,0.4546,0.2],"centre":[0.2074,0.3588]},
+ {"id":"generated-vn1-000015","page":{"picture":"generated-vn1-000015-1.webp","width":1246,"height":1600},"cut":{"picture":"generated-vn1-000015-cut.webp","width":758,"height":142},"box":[0.4848,0.4104,0.0304,0.1792],"centre":[0.6489,0.3634]},
+ {"id":"generated-vn1-000087","page":{"picture":"generated-vn1-000087-1.webp","width":1131,"height":1600},"cut":{"picture":"generated-vn1-000087-cut.webp","width":620,"height":128},"box":[0.302,0.4098,0.396,0.1803],"centre":[0.2741,0.4728]},
+ {"id":"generated-vn1-000102","page":{"picture":"generated-vn1-000102-1.webp","width":1131,"height":1600},"cut":{"picture":"generated-vn1-000102-cut.webp","width":620,"height":120},"box":[0.4876,0.4405,0.0248,0.1189],"centre":[0.649,0.3296]},
+ {"id":"fatura-48-053","page":{"picture":"fatura-48-053-1.jpg","width":595,"height":841},"cut":{"picture":"fatura-48-053-cut.webp","width":297,"height":67},"box":[0.5648,0.3741,0.1434,0.2519],"centre":[0.8182,0.7675]},
+ {"id":"fatura-48-067","page":{"picture":"fatura-48-067-1.jpg","width":595,"height":841},"cut":{"picture":"fatura-48-067-cut.webp","width":297,"height":67},"box":[0.5632,0.3741,0.1686,0.2519],"centre":[0.8237,0.7675]},
+ {"id":"fatura-48-088","page":{"picture":"fatura-48-088-1.jpg","width":595,"height":841},"cut":{"picture":"fatura-48-088-cut.webp","width":297,"height":67},"box":[0.5632,0.3741,0.1686,0.2519],"centre":[0.8237,0.7675]},
+ {"id":"fatura-48-153","page":{"picture":"fatura-48-153-1.jpg","width":595,"height":841},"cut":{"picture":"fatura-48-153-cut.webp","width":297,"height":67},"box":[0.5632,0.3741,0.1686,0.2519],"centre":[0.8237,0.7675]},
+ {"id":"fatura-48-190","page":{"picture":"fatura-48-190-1.jpg","width":595,"height":841},"cut":{"picture":"fatura-48-190-cut.webp","width":297,"height":67},"box":[0.5758,0.3741,0.2764,0.2519],"centre":[0.857,0.7675]},
+ {"id":"fatura-48-196","page":{"picture":"fatura-48-196-1.jpg","width":595,"height":841},"cut":{"picture":"fatura-48-196-cut.webp","width":297,"height":67},"box":[0.5632,0.3741,0.1686,0.2519],"centre":[0.8237,0.7675]}
+]

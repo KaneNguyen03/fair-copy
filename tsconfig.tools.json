@@ -16,6 +16,7 @@
     "site/src/desk/*.ts",
     "site/src/score/*.ts",
     "site/src/walk/*.ts",
+    "site/src/gallery/*.ts",
     "tools/*.ts",
     "core/src/*.ts",
     "core/src/*.json",

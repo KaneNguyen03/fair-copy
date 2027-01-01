@@ -1,5 +1,7 @@
 export type Address =
   | { screen: "queue" }
+  | { screen: "papers" }
+  | { screen: "how" }
   | { screen: "scorecard" }
   | { screen: "paper"; id: string; path: string | null; isPageOpen: boolean }
   | { screen: "unknown" };
@@ -7,6 +9,8 @@ export type Address =
 const openPage = "page";
 
 export const queueAt = "#/";
+export const papersAt = "#/papers";
+export const howAt = "#/how";
 export const scorecardAt = "#/scorecard";
 
 export const paperAt = (
@@ -28,8 +32,11 @@ export const addressIn = (hash: string, ids: readonly string[]): Address => {
   if (screen === undefined) {
     return { screen: "queue" };
   }
-  if (screen === "scorecard" && name === undefined) {
-    return { screen: "scorecard" };
+  if (
+    (screen === "scorecard" || screen === "papers" || screen === "how") &&
+    name === undefined
+  ) {
+    return { screen };
   }
   const isPageOpen = rest.at(-1) === openPage;
   const [field = null, ...more] = isPageOpen ? rest.slice(0, -1) : rest;

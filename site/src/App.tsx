@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   type Address,
   addressIn,
+  howAt,
+  papersAt,
   queueAt,
   scorecardAt,
 } from "./desk/address.ts";
@@ -26,7 +28,9 @@ import {
 } from "./desk/kept.ts";
 import { deskOf, rowsOn } from "./desk/queue.ts";
 import type { Given } from "./screens/Cards.tsx";
+import { How } from "./screens/How.tsx";
 import { Paper } from "./screens/Paper.tsx";
+import { Papers } from "./screens/Papers.tsx";
 import { Queue } from "./screens/Queue.tsx";
 import { Scorecard } from "./screens/Scorecard.tsx";
 
@@ -40,6 +44,8 @@ const Ways = ({ screen }: { screen: Address["screen"] }) => (
     {(
       [
         ["Queue", queueAt, "queue"],
+        ["How it works", howAt, "how"],
+        ["Papers", papersAt, "papers"],
         ["Scorecard", scorecardAt, "scorecard"],
       ] as const
     ).map(([name, href, own]) => (
@@ -164,6 +170,10 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
         )}
         {address.screen === "queue" ? (
           <Queue rows={rows} />
+        ) : address.screen === "how" ? (
+          <How />
+        ) : address.screen === "papers" ? (
+          <Papers />
         ) : address.screen === "scorecard" ? (
           <Scorecard />
         ) : row === undefined || address.screen !== "paper" ? (

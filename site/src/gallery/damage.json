@@ -1,0 +1,423 @@
+{
+ "id": "generated-001207",
+ "values": 22,
+ "clean": {
+  "small": {
+   "picture": "generated-001207-clean-small.webp",
+   "width": 226,
+   "height": 320
+  },
+  "large": {
+   "picture": "generated-001207-clean.webp",
+   "width": 679,
+   "height": 960
+  }
+ },
+ "pages": [
+  {
+   "kind": "blur",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-blur-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-blur-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "blur",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-blur-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-blur-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "blur",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-blur-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-blur-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 9
+  },
+  {
+   "kind": "tilt",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-tilt-light-small.webp",
+    "width": 231,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-tilt-light.webp",
+    "width": 694,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "tilt",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-tilt-medium-small.webp",
+    "width": 237,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-tilt-medium.webp",
+    "width": 712,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "tilt",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-tilt-heavy-small.webp",
+    "width": 250,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-tilt-heavy.webp",
+    "width": 751,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "camera",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-camera-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-camera-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "camera",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-camera-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-camera-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "camera",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-camera-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-camera-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 19
+  },
+  {
+   "kind": "fold",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-fold-light-small.webp",
+    "width": 228,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-fold-light.webp",
+    "width": 683,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "fold",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-fold-medium-small.webp",
+    "width": 229,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-fold-medium.webp",
+    "width": 687,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "fold",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-fold-heavy-small.webp",
+    "width": 227,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-fold-heavy.webp",
+    "width": 680,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "stain",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-stain-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-stain-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "stain",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-stain-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-stain-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "stain",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-stain-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-stain-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "stamp",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-stamp-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-stamp-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "stamp",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-stamp-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-stamp-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "stamp",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-stamp-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-stamp-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "fade",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-fade-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-fade-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "fade",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-fade-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-fade-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "fade",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-fade-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-fade-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "shadow",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-shadow-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-shadow-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "shadow",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-shadow-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-shadow-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "shadow",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-shadow-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-shadow-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "noise",
+   "level": "light",
+   "small": {
+    "picture": "generated-001207-noise-light-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-noise-light.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 22
+  },
+  {
+   "kind": "noise",
+   "level": "medium",
+   "small": {
+    "picture": "generated-001207-noise-medium-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-noise-medium.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 20
+  },
+  {
+   "kind": "noise",
+   "level": "heavy",
+   "small": {
+    "picture": "generated-001207-noise-heavy-small.webp",
+    "width": 226,
+    "height": 320
+   },
+   "large": {
+    "picture": "generated-001207-noise-heavy.webp",
+    "width": 679,
+    "height": 960
+   },
+   "surely": 5
+  }
+ ]
+}

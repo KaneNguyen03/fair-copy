@@ -199,12 +199,19 @@ export const Attribution = () =>
     );
   });
 
-export const Credit = ({ paper }: { paper: DeskPaper }) =>
-  paper.source === "fatura" ? (
-    <p className="small muted credit">
-      <Attribution />
-    </p>
-  ) : null;
+const sources: Record<DeskPaper["source"], string> = {
+  generated: "Drawn by this project, MIT",
+  fatura: "FATURA, CC BY 4.0",
+};
+
+export const SourceOf = ({ source }: { source: DeskPaper["source"] }) =>
+  sources[source];
+
+export const Credit = ({ paper: { source } }: { paper: DeskPaper }) => (
+  <p className="small muted credit">
+    {source === "fatura" ? <Attribution /> : <SourceOf source={source} />}
+  </p>
+);
 
 type Viewing = {
   paper: DeskPaper;
