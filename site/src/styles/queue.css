@@ -72,13 +72,9 @@
   rotate: -1deg;
 }
 
-.desk-vn1 .stamp {
-  left: 32%;
-}
-
+.desk-vn1 .stamp,
 .desk-receipt .stamp {
-  top: 60%;
-  left: 64%;
+  display: none;
 }
 
 .desk-invoice .stamp {
@@ -207,6 +203,20 @@
 }
 
 @media (min-width: 48rem) {
+  .desk-vn1 .stamp,
+  .desk-receipt .stamp {
+    display: inline-flex;
+  }
+
+  .desk-vn1 .stamp {
+    left: 32%;
+  }
+
+  .desk-receipt .stamp {
+    top: 60%;
+    left: 64%;
+  }
+
   .desk-invoice .stamp {
     font-size: var(--text-lg);
   }

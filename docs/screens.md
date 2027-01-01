@@ -141,6 +141,20 @@ What a person can answer for a whole table is whether a column is there, since t
 
 On the other 17 the column is there and the readers missed or misread it, so the question is open and never answered by itself.
 
+## What a row of the queue shows
+
+A row shows the supplier, the number and the total. Where one of them is in question, one reading stands there with "in question" beside it: that of the reader who is right more often when this field is in question, and the other's where that one gives nothing.
+
+| A value of a row in question, on papers of ours | A is right     | B is right     |
+| ----------------------------------------------- | -------------- | -------------- |
+| supplier                                        | 9 of 72 (13%)  | 41 of 72 (57%) |
+| invoice number                                  | 19 of 37 (51%) | 8 of 37 (22%)  |
+| total                                           | 4 of 10 (40%)  | 5 of 10 (50%)  |
+
+So the supplier and the total are B's and the number is A's, for every paper alike. On the receipt of the queue B is wrong; the card has both readings.
+
+**What core found** is told in the queue and above each reason by a short phrase of the site, one for each rule and state that core can give (`reasonPhrases` in `site/src/desk/labels.ts`): core's "not told" says nothing to a visitor. What the paper and the record say beside it is core's.
+
 ## The numbers in core's sentences
 
 Core's `inWords` prints money in its smallest unit and quantities in thousandths: "total 418000 GBP". Its file is part of entry 16's frozen record. So `site/src/desk/words.ts` formats the numbers in the `paper` and the `record` of a reason with core's own formatters, before `inWords` makes the sentence. Over every reason of the 516 cases, before and after the answers, nothing but the numbers changes, and each reads back to the number that core gave. **`inWords` should do this itself when core is next opened,** since from outside a number can only be told from a word by what stands around it.
@@ -150,7 +164,7 @@ Core's `inWords` prints money in its smallest unit and quantities in thousandths
 | File                            | What                                                                                                                                                             | Bytes     | Gzipped |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
 | `site/src/desk/drawn.json`      | both readings of the 16, why a reader has none, the records of round 1, the three counts of CORD, FATURA's line, a hash that ties kept answers to these readings | 222,934   | 17,636  |
-| `site/src/desk/placed.json`     | A's places, the strips, the names and sizes of the pictures                                                                                                      | 55,412    | 11,796  |
+| `site/src/desk/placed.json`     | A's places, where beside a box its number covers no print, the strips, the names and sizes of the pictures                                                       | 74,549    | 13,074  |
 | `site/public/papers/`, 17 pages | ours as WebP, 1,600 pixels long; FATURA's four JPEGs byte for byte                                                                                               | 1,005,502 |         |
 | the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                            | 164,064   |         |
 

@@ -14,13 +14,14 @@ import {
 } from "../desk/labels.ts";
 import { type Counts, countsOf, type Row } from "../desk/queue.ts";
 import { InDoubt, Stamp } from "./Marks.tsx";
+import { Attribution } from "./Page.tsx";
 
 const onTheDesk = [
   "generated-vn1-000107",
   "generated-receipt-000016",
   "generated-000372",
 ];
-export const aPaperOnHold = "generated-000372";
+const firstOnHold = "generated-000372";
 const rulePage =
   "https://github.com/KaneNguyen03/fair-copy/blob/main/docs/screens.md";
 
@@ -57,29 +58,45 @@ const DeskPapers = ({ rows }: { rows: readonly Row[] }) => (
   </ul>
 );
 
-const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => (
-  <section className="hero" aria-labelledby="title">
-    <div className="hero-words">
-      <h1 className="title" id="title" tabIndex={-1}>
-        {capital(spelled(counts.papers))} papers are on the desk.{" "}
-        <em>{whatWaits(counts)}</em>
-      </h1>
-      <p className="lede">
-        Two models have read every paper: a text recogniser and a vision model.
-        Where both give the same value, it stands: {counts.alike} of{" "}
-        {counts.values} values. You are asked about the rest, and each answer is
-        held against the shop's records at once.
-      </p>
-      <p className="hero-actions">
-        <a className="button button-primary" href={paperAt(aPaperOnHold)}>
-          Open an invoice on hold
-        </a>
-      </p>
-      <p className="small muted">Your answers stay in this browser.</p>
-    </div>
-    <DeskPapers rows={rows} />
-  </section>
-);
+const nextOf = (rows: readonly Row[]): { id: string; says: string } | null => {
+  const held = rows.filter(({ settled }) => settled.standing === "on hold");
+  const hold = held.find(({ paper }) => paper.id === firstOnHold) ?? held[0];
+  const open = rows.find(({ settled }) => settled.open.length > 0);
+  return hold !== undefined
+    ? { id: hold.paper.id, says: "Open an invoice on hold" }
+    : open !== undefined
+      ? { id: open.paper.id, says: "Open the next paper" }
+      : null;
+};
+
+const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => {
+  const next = nextOf(rows);
+  return (
+    <section className="hero" aria-labelledby="title">
+      <div className="hero-words">
+        <h1 className="title" id="title" tabIndex={-1}>
+          {capital(spelled(counts.papers))} papers are on the desk.{" "}
+          <em>{whatWaits(counts)}</em>
+        </h1>
+        <p className="lede">
+          Two models have read every paper: a text recogniser and a vision
+          model. Where both give the same value, it stands: {counts.alike} of{" "}
+          {counts.values} values. You are asked about the rest, and each answer
+          is held against the shop's records at once.
+        </p>
+        {next === null ? null : (
+          <p>
+            <a className="button button-primary" href={paperAt(next.id)}>
+              {next.says}
+            </a>
+          </p>
+        )}
+        <p className="small muted">Your answers stay in this browser.</p>
+      </div>
+      <DeskPapers rows={rows} />
+    </section>
+  );
+};
 
 const phrasesOn = ({ settled }: Row): string =>
   capital(
@@ -263,7 +280,7 @@ export const Queue = ({ rows }: { rows: readonly Row[] }) => {
             not their looks. Our own papers are invented.
           </p>
           <p id="credit" ref={credit} tabIndex={-1}>
-            {drawn.attribution}
+            <Attribution />
           </p>
         </div>
       </section>

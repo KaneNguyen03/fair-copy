@@ -135,6 +135,7 @@ export const whyWords: Record<Why, string> = {
   "only B gives it": "Only reader B gives it",
   "a text that is no value": "What was read is no value",
   "neither reader gives it": "Neither reader gives it",
+  "an answer that is not taken": "Your answer is not taken",
 };
 
 export const standingWords: Record<Standing, string> = {

@@ -510,7 +510,9 @@ type Truth = {
   fields: Record<string, { at?: Box[] }>;
   rows: Record<string, { at?: Box[] }>[];
 };
-export type EveryPlace = Omit<Placed, "small" | "pages" | "sides"> & { truth: Truth };
+export type EveryPlace = Omit<Placed, "small" | "pages" | "sides"> & {
+  truth: Truth;
+};
 
 const bounds = (place: readonly number[]): [number, number, number, number] => {
   const [across, down] = [0, 1].map((side) =>

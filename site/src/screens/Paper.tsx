@@ -190,7 +190,9 @@ type Given = { key: string; label: string; said: string; paths: string[] };
 
 const saidOf = (answer: Answer, work: Work, path: string): string =>
   "typed" in answer
-    ? `${answer.typed.trim()}, typed by you`
+    ? work.settled.problems.has(path)
+      ? `“${answer.typed.trim()}” is not taken, the question stays open`
+      : `${answer.typed.trim()}, typed by you`
     : answer.from === "nobody"
       ? "the paper prints none"
       : `${fieldAt(work.settled.document, path)?.text ?? ""}, as reader ${answer.from.toUpperCase()} has it`;
@@ -250,7 +252,7 @@ const Given = ({ work }: { work: Work }) => {
                 work.give(takenBack(paths));
               }}
             >
-              Ask again<span className="visually-hidden"> about {label}</span>
+              Take back<span className="visually-hidden">: {label}</span>
             </button>
           </li>
         ))}
@@ -539,10 +541,12 @@ export const Paper = ({
     placed,
     answers,
     settled,
-    give: (given) => {
+    give: (given, refusedAt) => {
       give(given);
-      setAnswered((count) => count + 1);
-      window.location.hash = paperAt(paper.id);
+      if (refusedAt === undefined) {
+        setAnswered((count) => count + 1);
+      }
+      window.location.hash = paperAt(paper.id, refusedAt);
     },
   };
   const grouped = itemsOf(opened, answers, settled);

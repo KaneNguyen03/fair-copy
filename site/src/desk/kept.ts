@@ -46,7 +46,9 @@ const answersFor = (opened: Opened, value: unknown): Answers => {
   );
   const { problems } = settle(opened, answers, noRecords);
   return Object.fromEntries(
-    Object.entries(answers).filter(([path]) => !problems.has(path)),
+    Object.entries(answers).filter(
+      ([path, answer]) => "typed" in answer || !problems.has(path),
+    ),
   );
 };
 

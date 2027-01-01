@@ -1,10 +1,11 @@
-import { type FormEvent, type ReactNode, useId, useState } from "react";
+import { type FormEvent, type ReactNode, useId } from "react";
 import { paperAt } from "../desk/address.ts";
 import {
   type Answer,
   type Answers,
   lineFromB,
   type Opened,
+  type Problem,
   type Question,
   settle,
   type Settled,
@@ -26,13 +27,17 @@ import { shownFor, tableOf } from "../desk/places.ts";
 import { LineCut, PlaceCut, TableCut } from "./Page.tsx";
 
 export type Give = (given: Readonly<Record<string, Answer | null>>) => void;
+type GiveAndStay = (
+  given: Readonly<Record<string, Answer | null>>,
+  refusedAt?: string,
+) => void;
 
 export type Work = {
   opened: Opened;
   placed: Placed;
   answers: Answers;
   settled: Settled;
-  give: Give;
+  give: GiveAndStay;
 };
 
 const snippet = (field: AnyField | null): string | null =>
@@ -78,18 +83,10 @@ const problemWith = (
   { opened, answers }: Work,
   path: string,
   typed: string,
-): string | null => {
-  const problem = settle(
-    opened,
-    { ...answers, [path]: { typed } },
-    drawn.records,
-  ).problems.get(path);
-  return problem === undefined
-    ? null
-    : problem.kind === "ambiguous"
-      ? "This can be read in more than one way."
-      : problem.reason;
-};
+): Problem | undefined =>
+  settle(opened, { ...answers, [path]: { typed } }, drawn.records).problems.get(
+    path,
+  );
 
 const Typing = ({
   work,
@@ -101,15 +98,15 @@ const Typing = ({
   label: string;
 }) => {
   const field = useId();
-  const [problem, setProblem] = useState<string | null>(null);
+  const answer = work.answers[path];
+  const typed = answer !== undefined && "typed" in answer ? answer.typed : "";
+  const problem = work.settled.problems.get(path);
   const use = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    const typed = String(new FormData(event.currentTarget).get("typed") ?? "");
-    const found = problemWith(work, path, typed);
-    setProblem(found);
-    if (found === null) {
-      work.give({ [path]: { typed } });
-    }
+    const text = new FormData(event.currentTarget).get("typed");
+    const given = typeof text === "string" ? text : "";
+    const isRefused = problemWith(work, path, given) !== undefined;
+    work.give({ [path]: { typed: given } }, isRefused ? path : undefined);
   };
   return (
     <form className="typing" onSubmit={use} noValidate>
@@ -120,15 +117,22 @@ const Typing = ({
         id={field}
         name="typed"
         autoComplete="off"
-        aria-invalid={problem !== null}
-        aria-describedby={problem === null ? undefined : `${field}-problem`}
+        defaultValue={typed}
+        aria-invalid={problem !== undefined}
+        aria-describedby={
+          problem === undefined ? undefined : `${field}-problem`
+        }
       />
       <button type="submit" className="button">
         Use
       </button>
-      {problem === null ? null : (
+      {problem === undefined ? null : (
         <p className="problem" id={`${field}-problem`} role="alert">
-          Not taken: {problem}.
+          Not taken:{" "}
+          {problem.kind === "ambiguous"
+            ? `it can be read as ${problem.candidates.map((one) => (typeof one === "string" ? one : JSON.stringify(one))).join(" or ")}`
+            : problem.reason}
+          . The question stays open until you mend it or take it back.
         </p>
       )}
     </form>

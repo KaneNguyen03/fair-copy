@@ -87,7 +87,6 @@ describe("the answers in the browser's storage", () => {
         nowhere: { from: "a" },
         total: { from: "c" },
         number: { typed: "9".repeat(5000) },
-        issueDate: { typed: "the day after" },
         buyerName: null,
         poNumber: { from: "a" },
         currency: [],
@@ -105,6 +104,21 @@ describe("the answers in the browser's storage", () => {
     });
   });
 
+  it("keep a typed text that core refuses, so that a dispute stands", () => {
+    const disputed = { [id]: { total: { typed: "banana" } } };
+    const kept = keptIn(text(disputed), version, papers);
+    expect(kept).toEqual(disputed);
+    const row = rowsOn(deskOf(drawn), drawn.records, kept).find(
+      ({ paper }) => paper.id === id,
+    );
+    expect(row?.settled.open).toContainEqual(
+      expect.objectContaining({
+        path: "total",
+        why: "an answer that is not taken",
+      }),
+    );
+  });
+
   it("never break the queue, whatever stands there", () => {
     const parts = [null, 1, "", "a", [], {}, { from: "a" }, { typed: "1" }];
     const paths = ["total", "lineItems.0", "lineItems.0.quantity", "x", "0"];
@@ -117,9 +131,13 @@ describe("the answers in the browser's storage", () => {
         );
         const rows = rowsOn(deskOf(drawn), drawn.records, kept);
         expect(rows).toHaveLength(16);
-        expect(rows.every(({ settled }) => settled.problems.size === 0)).toBe(
-          true,
-        );
+        expect(
+          rows.every(
+            ({ settled }) =>
+              settled.problems.size === 0 ||
+              JSON.stringify(part).includes("typed"),
+          ),
+        ).toBe(true);
       }
     }
   });

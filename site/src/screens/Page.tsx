@@ -184,9 +184,26 @@ const Sheet = ({
   );
 };
 
+const licence = "CC BY 4.0";
+const licencePage = "https://creativecommons.org/licenses/by/4.0/";
+
+export const Attribution = () =>
+  drawn.attribution.split(/(CC BY 4\.0|https:\S+[^\s.,])/u).map((part, at) => {
+    const page = part === licence ? licencePage : part;
+    return page.startsWith("https:") ? (
+      <a key={at} href={page}>
+        {part}
+      </a>
+    ) : (
+      part
+    );
+  });
+
 export const Credit = ({ paper }: { paper: DeskPaper }) =>
   paper.source === "fatura" ? (
-    <p className="small muted credit">{drawn.attribution}</p>
+    <p className="small muted credit">
+      <Attribution />
+    </p>
   ) : null;
 
 type Viewing = {
@@ -255,8 +272,7 @@ export const PageView = ({
           <span className="legend" aria-hidden="true" /> in question
         </span>
         <span className="legend-of-alike">
-          <span className="legend legend-alike" aria-hidden="true" /> both
-          readers agree
+          <span className="legend legend-alike" aria-hidden="true" /> settled
         </span>
         <a href={paperAt(paper.id, current, true)}>Open the page large</a>
       </p>

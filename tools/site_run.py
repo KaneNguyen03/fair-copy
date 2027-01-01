@@ -62,7 +62,7 @@ FIND = """
     return (one.getAttribute('aria-label') ?? pictures.join(' ') + copy.textContent)
       .replace(/\\s+/g, ' ').trim();
   };
-  const controls = within + ' :is(a, button, summary, input)';
+  const controls = within + ' :is(a, button, summary, input, label)';
   const shown = [...document.querySelectorAll(controls)].filter((one) =>
     one.checkVisibility() && !one.closest('[aria-hidden="true"]'));
   return shown.find((one) => named(one) === text)
@@ -316,6 +316,9 @@ SUMMARY = (
 )
 
 
+OPEN = "parseInt(document.querySelector('.paper-stands .small').textContent) || 0"
+
+
 def stands(word: str) -> str:
     return f"document.querySelector('.paper-stands .stamp').textContent === '{word}'"
 
@@ -361,7 +364,7 @@ def a_paper_is_released(visitor: Visitor) -> None:
     )
     visitor.say("history.back()")
     visitor.until("document.querySelector('.paper-head') !== null", "the way back")
-    visitor.click("Ask again", ".given")
+    visitor.click("Take back", ".given")
     visitor.expect("!(" + stands("Released") + ")", "an answer taken back stays")
     visitor.check("an answer taken back")
     visitor.click("Clear my answers")
@@ -393,6 +396,19 @@ def a_table_is_answered(visitor: Visitor) -> None:
         "an agreed value does not open",
     )
     visitor.check("an agreed value, asked again")
+    left = visitor.say(OPEN)
+    visitor.click("Or type it", ".card-current")
+    visitor.write("banana")
+    visitor.key("Enter")
+    visitor.settle()
+    visitor.expect("document.querySelector('.problem') !== null", "no refusal")
+    visitor.expect(f"({OPEN}) === {left} + 1", "a disputed value is not a question")
+    visitor.check("an agreed value that is disputed")
+    visitor.arrive("#/", clean=False)
+    visitor.expect(
+        "document.querySelector('.section-head').textContent.includes(' open')",
+        "the queue is gone after a dispute",
+    )
 
 
 def a_foreign_paper(visitor: Visitor) -> None:
