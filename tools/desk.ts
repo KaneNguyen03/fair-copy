@@ -447,16 +447,17 @@ const leftOut = (
   places: readonly Place[],
   { page, box }: Box,
   along: "width" | "height",
-): number => {
+): { first: number; last: number } => {
   const over = places.filter((place) => meets(place, { page, box }));
   const [start, end] = along === "width" ? [0, 2] : [1, 3];
   const [first, last] = [box[start] ?? 0, box[end] ?? 0];
   const edges = over.map(bounds);
-  return over.length === 0
-    ? 0
-    : (Math.max(0, Math.min(...edges.map((one) => one[start] ?? 0)) - first) +
-        Math.max(0, last - Math.max(...edges.map((one) => one[end] ?? 0)))) /
-        (last - first);
+  const share = (missing: number): number =>
+    over.length === 0 ? 0 : Math.max(0, missing) / (last - first);
+  return {
+    first: share(Math.min(...edges.map((one) => one[start] ?? 0)) - first),
+    last: share(last - Math.max(...edges.map((one) => one[end] ?? 0))),
+  };
 };
 const cuts = [
   ["width", "a twentieth", 0.05],
@@ -478,6 +479,7 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
   const at = {
     accepted: { there: 0, of: 0 },
     cut: cuts.map(() => ({ there: 0, of: 0 })),
+    below: { there: 0, of: 0 },
     asked: { there: 0, of: 0 },
   };
   const strip = {
@@ -533,7 +535,19 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
           for (const [which, [along, , least]] of cuts.entries()) {
             count(
               at.cut[which] ?? { there: 0, of: 0 },
-              boxes.some((box) => leftOut(places, box, along) > least),
+              boxes.some((box) => {
+                const { first, last } = leftOut(places, box, along);
+                return first + last > least;
+              }),
+            );
+          }
+          const inHeight = boxes
+            .map((box) => leftOut(places, box, "height"))
+            .filter(({ first, last }) => first + last > cuts[1][2]);
+          if (inHeight.length > 0) {
+            count(
+              at.below,
+              inHeight.every(({ first, last }) => last > first),
             );
           }
         }
@@ -559,6 +573,10 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
         `an accepted value whose box leaves out more than ${share} of its ${along}`,
         told(at.cut[which] ?? { there: 0, of: 0 }),
       ]),
+      [
+        "of those cut by more than a twentieth of their height, more below than above",
+        told(at.below),
+      ],
       ["a value in question that A gives stands there", told(at.asked)],
       [
         "papers that have a strip of the table",

@@ -698,6 +698,42 @@ describe("the clerk", () => {
     },
   );
 
+  it("asks about a disputed value once, behind what the decision waits for", () => {
+    const one = opened(onDesk("generated-000372"));
+    const before = settledWith(one, {});
+    const accepted = "total";
+    const [waiting] = before.waitsFor;
+    const [other] = before.open.filter(({ path }) => path !== waiting?.path);
+    expect(one.accepted.has(accepted)).toBe(true);
+    const disputed = settledWith(one, {
+      [accepted]: { typed: "banana" },
+      [waiting?.path ?? ""]: { typed: "banana" },
+      [other?.path ?? ""]: { typed: "" },
+    });
+    expect([...disputed.problems.keys()].toSorted()).toEqual(
+      [accepted, waiting?.path, other?.path].toSorted(),
+    );
+    expect(disputed.waitsFor).toEqual(before.waitsFor);
+    expect(disputed.open.map(({ path }) => path)).toEqual([
+      ...before.waitsFor.map(({ path }) => path),
+      accepted,
+      ...before.open.slice(before.waitsFor.length).map(({ path }) => path),
+    ]);
+  });
+
+  it("asks nothing about a line that is left out, whatever was typed there", () => {
+    const one = opened(onDesk("generated-000372"));
+    const accepted = "lineItems.1.amount";
+    expect(one.accepted.has(accepted)).toBe(true);
+    const typed = { [accepted]: { typed: "banana" } };
+    const open = (answers: Answers): string[] =>
+      settledWith(one, answers).open.map(({ path }) => path);
+    expect(open(typed)).toContain(accepted);
+    expect(open({ ...typed, "lineItems.1": { from: "nobody" } })).toEqual(
+      open({ "lineItems.1": { from: "nobody" } }),
+    );
+  });
+
   it("does not release what does not add up", () => {
     const held = cases.flatMap(({ id, one, records: from }) => {
       const { settled } = end(one, from, takesB);

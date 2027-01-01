@@ -68,7 +68,7 @@ Together they are the 567 of 855 of the table above. The receipts are the harder
 - a text stands where a value should, and core made no value of it;
 - the kind of paper needs the field and neither reader gives it (`required` of `evals/`, the same rule as in `docs/merge.md`).
 
-A sixth comes from the visitor: an accepted value that was answered with something core does not take.
+A sixth comes from the visitor: a value that nobody asked about was answered with something core does not take. That is an accepted value, or one that neither reader gives and the paper does not need, such as a discount.
 
 First come the questions that the decision waits for, by the `waitsFor` of core's reasons, then the rest.
 
@@ -97,17 +97,18 @@ B names no place. A's words have theirs, so a place is always A's: entry 13's fr
 | a value of the table without a place | the strip of the page that holds the table, from A's first line to its last, if the condition below holds |
 | anything else                        | the page                                                                                                  |
 
-| On the 150 papers of ours                                                  | Of           |
-| -------------------------------------------------------------------------- | ------------ |
-| an accepted value stands where A's place says                              | 6679 of 6683 |
-| an accepted value whose box leaves out more than a twentieth of its width  | 36 of 6683   |
-| an accepted value whose box leaves out more than a twentieth of its height | 1162 of 6683 |
-| an accepted value whose box leaves out more than a fifth of its height     | 111 of 6683  |
-| a value in question that A gives stands there                              | 814 of 844   |
-| papers that have a strip of the table                                      | 147 of 150   |
-| cells of the table inside the strip                                        | 5438 of 5438 |
-| cells asked about without a place, inside the strip                        | 69 of 69     |
-| the same if the strip stood on every paper                                 | 120 of 144   |
+| On the 150 papers of ours                                                    | Of           |
+| ---------------------------------------------------------------------------- | ------------ |
+| an accepted value stands where A's place says                                | 6679 of 6683 |
+| an accepted value whose box leaves out more than a twentieth of its width    | 36 of 6683   |
+| an accepted value whose box leaves out more than a twentieth of its height   | 1162 of 6683 |
+| an accepted value whose box leaves out more than a fifth of its height       | 111 of 6683  |
+| of those cut by more than a twentieth of their height, more below than above | 1119 of 1162 |
+| a value in question that A gives stands there                                | 814 of 844   |
+| papers that have a strip of the table                                        | 147 of 150   |
+| cells of the table inside the strip                                          | 5438 of 5438 |
+| cells asked about without a place, inside the strip                          | 69 of 69     |
+| the same if the strip stood on every paper                                   | 120 of 144   |
 
 These were counted once, on 1 January 2027, over the true boxes of all 150 papers of ours, which the generator makes again from their seeds (`python -m fair_copy_batch.desk measure`, about ten minutes, then `node tools/desk.ts measure`). CI holds the twelve of ours in the queue.
 
@@ -115,7 +116,7 @@ These were counted once, on 1 January 2027, over the true boxes of all 150 paper
 - **Searching for B's text on the page was tried and left out.** It was wrong on 20 of the 84 that could be judged. Pointing at the table's row was wrong on 8 of 78.
 - **A question's place can be wrong with its value.** Where A took a stamp for the supplier, the box stands on the stamp: that is where A looked.
 - **A box that is cut out of a line is made wider,** by 0.6 of the line's height on each side that lies inside the line. A's words share their line by the count of their letters, so a date after its label lost its first figure: before this, 285 of 6,683 accepted values lost more than a twentieth of their width, and now 36 do.
-- **In height a box is less exact than in width.** 1,162 of the 6,683 lose more than a twentieth of their height and 111 more than a fifth. On the header's lines it is mostly the lower edge that is missing (1,003 of 1,189), and it is rarer on turned and photographed pages than on straight ones; why was not looked into. The measure of "stands where" does not see that: it tells a box on the wrong line from the right one, and not one that sits half a line off.
+- **In height a box is less exact than in width.** 1,162 of the 6,683 lose more than a twentieth of their height and 111 more than a fifth. Nearly always more is missing below than above; why was not looked into. The measure of "stands where" does not see that: it tells a box on the wrong line from the right one, and not one that sits half a line off.
 - **FATURA has no boxes for these pages in this repository's data,** so the four were looked at by eye, all 81 values that A took: each box stands on what A read. Two of them are no such field: A takes "in your payment notes" for an invoice number, and a postal code for a service charge. Both are questions.
 
 ## One tap for B's
@@ -162,7 +163,7 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 - **The card of a question without a place says why:** only B gives this, and B names no place.
 - **The supplier's name can be a wrong reading or none at all.** What the queue shows as the name of a paper must not look surer than its value.
 
-- **Answers that come out of the browser's storage have to be checked before `settle` sees them.** It throws on an answer that is none (`null`, a text, `{"from":"c"}`) and on a field that the paper does not have, and the queue goes over all papers, so one broken entry would leave no row at all. One broken entry must cost that entry alone. Nothing of an answer is ever set as HTML.
+- **Answers that come out of the browser's storage have to be checked before `settle` sees them.** It throws on an answer that is none (`null`, a text, `{"from":"c"}`) and on a reading taken for a field that the paper does not have, and the queue goes over all papers, so one broken entry would leave no row at all. A typed text on such a field, or on a line that is not there, does not throw: it opens a question that nobody can see, and holds the paper. So every path that the paper does not have is dropped, lines included, and a broken entry costs that entry alone. Nothing of an answer is ever set as HTML.
 - **"CC BY 4.0" in FATURA's line links to the licence.** The line in the data is plain text; the licence asks for its text or a link.
 
 ## Limits
