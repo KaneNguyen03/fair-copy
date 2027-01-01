@@ -1,6 +1,6 @@
 # Entry 26b: a receipt's additions
 
-Plan entry 26b. Branch `KaneNguyen03/fc-26b-additions` from `main` at `74f5431`. [metrics.md](../metrics.md), "A receipt's additions", says what the rule is and why. No model ran, neither reader read anything, and no key, prediction, result or frozen record of before moved by a byte. **Test is not counted yet.** The rule, the code and both counts go to an independent reviewer first.
+Plan entry 26b. Branch `KaneNguyen03/fc-26b-additions` from `main` at `74f5431`. [metrics.md](../metrics.md), "A receipt's additions", says what the rule is and why. No model ran, neither reader read anything, and no key, prediction, result or frozen record of before moved by a byte. Test was counted once, on 1 January 2027, after two reviews of the rule, the code and both counts (below).
 
 ## What had been seen before the rule was written
 
@@ -79,7 +79,7 @@ One fault planted at a time in a copy, in a group with at most 2 GB and a limit 
 
 ## After the review
 
-An independent review of `f90e3d6` passed with conditions: no Blocker, two Should-fix and five Notes, none of them about the rule. Fifteen receipts of the reviewer's came out as written down beforehand, and a program of their own tells the same lines on every receipt of calibration. Each point was made to happen here first, and all are mended in `eac837f` and the commit of this page. Test was still not counted.
+An independent review of `f90e3d6` passed with conditions: no Blocker, two Should-fix and five Notes, none of them about the rule. Fifteen receipts of the reviewer's came out as written down beforehand, and a program of their own tells the same lines on every receipt of calibration. Each point was made to happen here first, and all are mended in `eac837f` and `4230c59`. Test was still not counted.
 
 **The one look, rehearsed.** In a copy calibration's receipts stood in test's place, with their key, labels and readings. Test's own key of CORD and its readings were replaced there by a script that shows nothing of them, and its labels were never in the copy.
 
@@ -115,8 +115,34 @@ An independent review of `f90e3d6` passed with conditions: no Blocker, two Shoul
 
 The last one was green at first. No told line of calibration stands beside such an addition, so the committed count cannot hold it. It has a test of its own now.
 
+## Test, counted once
+
+A second review passed `4230c59` with two Notes, and the coordinator gave the word. On a clean tree at that commit, on 1 January 2027 (UTC):
+
+| Time                 | Command                                                                             | Result                                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 17:36:38 to 17:37:32 | `npm run additions -- test`                                                         | the key of 8 receipts with 14 additions, and the count of five readers                                     |
+| until 17:37:43       | `PYTHONPATH=batch/src uv run python -m fair_copy_batch.golden.recount --split test` | "the same" for all five readers; on no receipt do the labels give other additions than the key             |
+| 17:39                | the commit                                                                          | `ed1d324`: key, results and the line of `test-looks.md` as they came, before a word was written about them |
+
+Calibration's half of the file and the three hashes of the rule came out as they were. Nothing of the rule, the command or a key was changed after it.
+
+**What came.** On CORD's test receipts 18 of 192 accepted values of the merge count as faults, and at least 13 of these are printed on the receipt as additions, for which our key has no place. Entry 15 had found 13 by hand, and the rule's stand on the same receipts in the same numbers: `cord-test-0016` 6, `-0029` 4, `-0078` 2, `-0089` 1. The five that stay are three wrong values and two given where the paper has none, on `-0000`, `-0071` and `-0097`. The tables are in [results.md](../evals/results.md#a-receipts-additions).
+
+- **What the rule cannot tell.** 6 of the 14 additions have no price in the label. Of the lines that stay made up 3 of the merge's 50 may be such additions, none of A's 27 and 3 of B's 22.
+- **A strange receipt's additions** tell 0.7 lines of the merge on average and 2 at most, against 8 with its own, and 0.4 and 2 accepted faults would leave, against 13.
+- **A reader that repeats the item's own price** wins nothing here either: 7 such lines of the merge and 2 of B's, none told.
+- **Only A's papers and those of the perfect words move:** 14 of 42 wholly right and 16 with the additions told, 23 and 27. Each told line of B, and so of the merge, also has a unit price that the label lacks, and that stays a fault.
+
+**The pages were written after that.** The sentence that CORD "would still miss, with 2.8%" had stood in the README and in [merge.md](../merge.md) since entry 15. It was the corrected share standing alone, and it is gone.
+
+**The two Notes** are about what the command does not notice. Nothing is mended after the look, so they stand as limits, the first two in [metrics.md](../metrics.md) too:
+
+- A file of the rule that was not on the list when test was counted is not noticed: only the hashes of the three that were there are held.
+- The maker of the key, started by itself, prints how many receipts and additions a split's labels hold. `tools/additions.ts lines test` prints which lines the scorer calls made up, which follows from published files.
+- How many discounts on an addition the maker passed by is printed and held by no test. It was none on test.
+
 ## Not checked
 
-- Test. The command is `npm run additions -- test`. Its way was tried on calibration, and the maker of the key on the 800 receipts of train: 321 additions, each under an item, none with two texts in one place.
 - Whether CORD's own labels of additions are right. Nobody held them against a picture.
 - Whether a line under the right item at the right price has the addition's name: no key holds a name.
