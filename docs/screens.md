@@ -56,6 +56,8 @@ The page opens 16 of the 24. The eight receipts of CORD stand as one closed grou
 - the headline and the live counts are over the 16 that can be opened: 520 of 729 values alike before any answer;
 - the closed group's line carries its own share: 47 of 126.
 
+729 less 520 is 209, and the page counts 248 questions. The other 39 are texts that core made no value of: each is a question, and none is counted as a value.
+
 Together they are the 567 of 855 of the table above. The receipts are the harder part: leaving them out without a word would raise the share from 66% to 71%.
 
 ## What a question is
@@ -132,7 +134,7 @@ These were counted once, on 1 January 2027, over the true boxes of all 150 paper
 
 Taking B's reading for a line is one tap. **There is no tap that takes B's for a whole table:** it would be right in about one value of three, and wrong thirty times at once. Entry 15's figure, that B is the right one of two when A is wrong, is about single values that are printed; here 42% of what B gives is not on the paper at all.
 
-What a person can answer for a whole table is whether a column is there, since that is seen at one look. So where cells of a column are in question on two lines or more, and no cell of it was given by both readers or answered with a value, the page shows the table and asks whether it has such a column. "The paper has no such column" answers every open cell of it with "the paper prints none", says how many they are, and leaves each to be changed alone.
+What a person can answer for a whole table is whether a column is there, since that is seen at one look. So where cells of a column are in question on two lines or more, and no cell of it was given by both readers or answered with a value, the page shows the table and asks whether it has such a column. "The paper has no such column" answers every open cell of it with "the paper prints none", says how many they are, and leaves each to be changed alone. "There is one" opens the table at the first open cell of that column. It is no answer by itself: the column is asked about until one of its cells has a value.
 
 | A whole column in question, on 40 papers of ours | Of               |
 | ------------------------------------------------ | ---------------- |
@@ -153,7 +155,7 @@ A row shows the supplier, the number and the total. Where one of them is in ques
 
 So the supplier and the total are B's and the number is A's, for every paper alike. On the receipt of the queue B is wrong; the card has both readings.
 
-**What core found** is told in the queue and above each reason by a short phrase of the site, one for each rule and state that core can give (`reasonPhrases` in `site/src/desk/labels.ts`): core's "not told" says nothing to a visitor. What the paper and the record say beside it is core's.
+**What core found** is told in the queue and above each reason by a short phrase of the site, one for each rule and state (`reasonPhrases` in `site/src/desk/labels.ts`): core's "not told" says nothing to a visitor. What the paper and the record say beside it is core's. A phrase has to be true of every kind of evidence that core puts under it, and not only of the usual one: a supplier is "not one on record, or not only one", since two can share a name. The log holds all 24 against a case of each (`docs/qa/entry-18-screens.md`); two of them core never gives.
 
 ## The numbers in core's sentences
 
@@ -169,21 +171,43 @@ Core's `inWords` prints money in its smallest unit and quantities in thousandths
 | the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                            | 164,064   |         |
 
 - The heaviest page is 288 kB (`generated-000070`, a noisy one). A page loads when its paper is opened.
-- **The first view weighs 785 kB at 1,280 pixels,** measured in the browser, with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 130 kB the script with React, core and the data, 5 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
+- **The first view weighs 787 kB at 1,280 pixels,** with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 131 kB the script with React, core and the data, 5 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
 - Each page of ours is drawn again from its seed and held against the golden set's hash and against the hash of the picture that A read. FATURA's are held against the manifest and against what A read, and are decoded only after the guard has let them in.
 - All files are listed in `tools/allowed_media.json`.
+
+**What the fonts are needed for,** counted on 1 January 2027 over the queue and all sixteen papers with every fold open. Together the pages need 134 characters, and no file lacks one.
+
+| Font file              | Bytes  | Characters in it | On the pages | In the first view at 1,280 |
+| ---------------------- | ------ | ---------------- | ------------ | -------------------------- |
+| Source Serif Regular   | 107 kB | 920              | 114          | 44                         |
+| Source Serif Semibold  | 112 kB | 920              | 88           | 31                         |
+| Source Serif Italic    | 80 kB  | 919              | 14           | 14                         |
+| JetBrains Mono Regular | 92 kB  | 1,372            | 80           | 16                         |
+| JetBrains Mono Bold    | 95 kB  | 1,372            | 29           | 23                         |
+
+The first view uses all five at 1,280 pixels and four at 390, where JetBrains Mono Regular comes only further down. The italic serves one sentence of the headline. What cutting the files down would save is not known: that needs a tool.
 
 To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with `places`, `fetch` (asks Zenodo) and `pictures`.
 
 ## The two screens
 
-**The queue.** One sentence counts the papers that still have a question and how many of them wait for a single answer; one button opens a paper on hold. Below stand three groups: on hold, held against the shop's records, and no records to hold them against. A paper moves to the second group when its hold is lifted. Within a group the order is that of the untouched queue (`queue.ts`), so nothing jumps while the visitor works. The eight closed receipts are the last row, without a link.
+**The queue.** One sentence counts the papers that still have a question and how many of them wait for one answer first; one button opens a paper on hold. "First" is meant: the decision of six papers waits for one question now. After its right answer core decides on four of them and asks for the order number on the other two, and on all six other questions stay open. The three papers in the picture beside it were picked out of the drawn ones for their looks; the rule drew the queue and not them. Below stand three groups: on hold, held against the shop's records, and no records to hold them against. A paper moves to the second group when its hold is lifted. Within a group the order is that of the untouched queue (`queue.ts`), so nothing jumps while the visitor works. The eight closed receipts are the last row, without a link.
 
-**A paper.** What core found stands first, each reason with the paper's side and the record's; then what does not add up; then the questions, one open at a time and the decision's first. An answer opens the next one. The lines of the table are folded into one group, and a question about a whole column comes before the single fields. Below stand what the visitor answered, each to be taken back, what both readers agree on, and the fields that neither gives; every one of them can be opened and answered.
+**A paper.** What core found stands first, each reason with the paper's side and the record's; then what does not add up; then the questions, one open at a time and the decision's first. An answer opens the next one. Whoever answers in a line stays there: the next open cell of that line is next, then the next line, so the 36 open cells of the queue's receipt are 36 taps and one to open the table. The lines of the table are folded into one group until then, and a question about a whole column comes before the single fields. Below stand what the visitor answered, each to be taken back, what both readers agree on, and the fields that neither gives; every one of them can be opened and answered.
 
 - **Nothing asks for what it does not show.** A question has the place, the table over its whole width, or the small page, and the large page is one tap away.
-- **A box is a link to its question.** Its number stands where it covers no print that A found (590 of 615 values have such a side), and is left out where there is none. Boxes of settled values are for the pointer alone; a keyboard reaches the same values in the list, without stepping through some 140 boxes on the long invoice.
+- **A reading without a value says so.** Where core made no value of a reader's text, the text is struck through with core's reason beside it, and the card says which reader gives a value.
+- **A box is a link to its question.** Its number stands where it covers no print that A found, and is left out where there is no such side. Boxes of settled values are for the pointer alone; a keyboard reaches the same values in the list, without stepping through some 140 boxes on the long invoice.
+
+  | A value with a place, on the 16 papers                          | Of               |
+  | --------------------------------------------------------------- | ---------------- |
+  | a side of its box is free of print, so a number can stand there | 596 of 615 (97%) |
+
 - **Answers stay in this browser** under one key, tied to these readings by a hash. What comes back is checked first: what is none, or belongs to no field or line of the paper, is dropped alone. A text that core refused is kept, so that a dispute survives closing the page. Without a storage the page says so and goes on.
+- **Two tabs share the answers.** Before the page writes, it reads what is there and changes only the paper it is on, and it takes over what another tab has written. Where both answer the same field of the same paper, the later answer stands.
+- **"Clear my answers" can be undone** until the next answer is given, in this tab or another. Opening the page anew ends that too.
+- **What happened is said aloud:** taken, not taken and why, or taken back, and how many questions are left. After a refusal the focus stays in the field that refused.
+- **The title** names the paper, with a question mark behind a name or number in question, or the queue with the papers that are left.
 - **A reader without a reading is named with its reason.** Two papers of calibration lack B's; neither is in the queue, so only a test shows it.
 - **These are calibration papers,** and the page says that they prove nothing about new ones. What test says belongs to entry 19.
 - **FATURA's line** stands under the picture on the paper's page; in the queue each of its rows leads to it. It links to the licence.
@@ -195,8 +219,11 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 
 `tools/site_run.py` serves the built site for as long as it runs and starts every way at the queue with an empty storage. It clicks where a pointer would, checks that nothing lies over what it clicks, and types with keys. CI runs it as a job of its own with the Chrome of GitHub's image, whose version it prints; it is not a required check until Kane says so.
 
-- **112 states,** at 390 and 1,280 pixels and in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
-- **What axe does not see** is checked beside it: nothing wider than its window at 320, 390, 768, 1,024 and 1,280 pixels; the room of each supplier's name and whether it is cut; where the focus goes after an answer, and that it is seen; an invoice released by keys alone; the order of the headings; that nothing is asked of another host; that the page stays beside the questions; and the contrast of the 603 texts that axe leaves open because something overlaps them.
+- **133 states,** at 390 and 1,280 pixels, most of them in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
+- **What the page says** is held in each of them against the stamp and the count of open questions: the heading, the last sentence, the spoken sentence, the title and the order of the lines. What a visitor must see has to be visible, and no text may lie under something else.
+- **Where a box stands** is measured in the screenshot and not in the styles: on each side of the place that `placed.json` names there has to be the colour of a box. That holds for the 127 boxes of questions on the sixteen papers and on one large page. 29 cuts are compared with the print of their page.
+- **The ways a visitor takes:** an invoice released, by pointer and by keys alone; a table answered by single taps; answers taken back, cleared and brought back; two tabs; a browser that keeps nothing; text twice as large at 390 pixels; forced colours.
+- **What else axe does not see:** nothing wider than its window at 320, 390, 768, 1,024 and 1,280 pixels; the room of each supplier's name and whether it is cut; where the focus goes after an answer, that it is in sight and that it is seen; the order of the headings; that nothing is asked of another host; that the page stays beside the questions; and the contrast of the 720 texts that axe leaves open because something overlaps them.
 - **Contrast on the pictures** is measured by `tools/contrast.py` from the tokens, since no tool can tell it from a picture.
 
 `--shots` takes the pictures in `docs/screens/` by the same clicks.

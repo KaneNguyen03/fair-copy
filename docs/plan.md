@@ -406,7 +406,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 **▶ Gate L, Owner: launch.** Deploy to his Cloudflare account and subdomain, and announce it.
 
 28. **Deploy and case study** with screenshots. Verifiable: the live URL serves the site, and the deploy log is in `docs/qa/`. Depends on: Gate L, 27.
-    - *Added on 1 January 2027, in entry 18: five font files are 486 of the 785 kB of the first view, more than everything else together (`docs/screens.md`). Look at them first when the page has to become lighter.*
+    - *Added on 1 January 2027, in entry 18: five font files are 486 of the 787 kB of the first view, more than everything else together (`docs/screens.md`). Look at them first when the page has to become lighter: the pages need 134 characters and the files hold 919 to 1,372 each, and the italic serves one sentence of the headline. A cut has to keep every Vietnamese letter, since a visitor types names, and needs a tool.*
 29. **Owner, optional: "open your own document"** in the browser (D2). Verifiable: hostile fixtures rejected in a browser test, and the accuracy row shown. Depends on: 28.
     - *Added on 31 December 2026, in entry 17: take the rules, the numbers and the words of `docs/guard.md` over into the browser. There no process of its own limits the memory, so the look at the header has to come before any decoder, and a PDF needs a worker that can be ended.*
 30. **Launch QA** by a fresh agent: links, licences, attributions. Verifiable: `docs/qa/launch.md`. Depends on: 28.
