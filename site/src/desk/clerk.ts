@@ -101,7 +101,7 @@ const headerInputs: Record<Exclude<Input, "quantities">, true> = {
 const isMissing = (field: AnyField | null): boolean =>
   field === null || ["absent", "not-looked-for"].includes(field.status);
 
-const questionAt = (
+export const questionAt = (
   { readings }: DeskPaper,
   pathIn: PathIn,
   path: string,
@@ -341,3 +341,50 @@ export const settle = (
     standing: standingOf(decided, stillOpen.length > 0, marks.length > 0),
   };
 };
+
+export type Column = { name: string; open: string[] };
+
+export const columnsInDoubt = (
+  { merged, accepted }: Opened,
+  answers: Answers,
+  { open: questions }: Settled,
+): Column[] => {
+  const isThere = (path: string): boolean => {
+    const answer = answers[path];
+    return answer === undefined
+      ? accepted.has(path)
+      : "typed" in answer || answer.from !== "nobody";
+  };
+  const printed = new Set([
+    ...pathsOf(merged.document)
+      .filter((path) => rowIn(path) !== null && isThere(path))
+      .map(nameIn),
+    ...questions
+      .filter(
+        ({ path, a, b }) => rowIn(path) !== null && hasValue(a) && hasValue(b),
+      )
+      .map(({ path }) => nameIn(path)),
+  ]);
+  const open = new Map<string, string[]>();
+  for (const { path } of questions) {
+    if (rowIn(path) !== null && !printed.has(nameIn(path))) {
+      open.set(nameIn(path), [...(open.get(nameIn(path)) ?? []), path]);
+    }
+  }
+  return [...open].map(([name, paths]) => ({ name, open: paths }));
+};
+
+const nobody: Answer = { from: "nobody" };
+
+export const withoutColumn = ({ open: paths }: Column): Answers =>
+  Object.fromEntries(paths.map((path) => [path, nobody]));
+
+export const lineFromB = (
+  { open: questions }: Settled,
+  line: number,
+): Answers =>
+  Object.fromEntries(
+    questions
+      .filter(({ path, b }) => rowIn(path) === line && hasValue(b))
+      .map(({ path }) => [path, { from: "b" }]),
+  );

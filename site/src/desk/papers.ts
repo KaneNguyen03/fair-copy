@@ -19,6 +19,7 @@ export type DeskPaper = {
 export type Closed = { papers: number; values: number; alike: number };
 
 export type Drawn = {
+  version: string;
   papers: DeskPaper[];
   closed: Closed;
   records: Records;

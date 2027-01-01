@@ -130,7 +130,16 @@ These were counted once, on 1 January 2027, over the true boxes of all 150 paper
 | fills a whole line rightly                                      | 145 of 356 (41%) |
 | given by B alone, in a column the paper does not have           | 116 of 387 (30%) |
 
-Taking B's reading for a line is one tap. Taking it for a whole table is right in about one value of three, and it fills columns that the paper does not have. Entry 15's figure, that B is the right one of two when A is wrong, is about single values that are printed; here 42% of what B gives is not on the paper at all. So the tap for the whole table stands only once the table is unfolded beside the paper, says how many readings it takes, and leaves each marked as B's and open to be changed alone.
+Taking B's reading for a line is one tap. **There is no tap that takes B's for a whole table:** it would be right in about one value of three, and wrong thirty times at once. Entry 15's figure, that B is the right one of two when A is wrong, is about single values that are printed; here 42% of what B gives is not on the paper at all.
+
+What a person can answer for a whole table is whether a column is there, since that is seen at one look. So where cells of a column are in question on two lines or more, and no cell of it was given by both readers or answered with a value, the page shows the table and asks whether it has such a column. "The paper has no such column" answers every open cell of it with "the paper prints none", says how many they are, and leaves each to be changed alone.
+
+| A whole column in question, on 40 papers of ours | Of               |
+| ------------------------------------------------ | ---------------- |
+| the paper has no such column                     | 39 of 56 (70%)   |
+| cells that one tap then answers                  | 359 of 499 (72%) |
+
+On the other 17 the column is there and the readers missed or misread it, so the question is open and never answered by itself.
 
 ## The numbers in core's sentences
 
@@ -138,12 +147,12 @@ Core's `inWords` prints money in its smallest unit and quantities in thousandths
 
 ## The data and the pictures
 
-| File                            | What                                                                                                            | Bytes     | Gzipped |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------- | ------- |
-| `site/src/desk/drawn.json`      | both readings of the 16, why a reader has none, the records of round 1, the three counts of CORD, FATURA's line | 222,902   | 17,614  |
-| `site/src/desk/placed.json`     | A's places, the strips, the names and sizes of the pictures                                                     | 55,412    | 11,796  |
-| `site/public/papers/`, 17 pages | ours as WebP, 1,600 pixels long; FATURA's four JPEGs byte for byte                                              | 1,005,502 |         |
-| the same, 16 small copies       | WebP, 480 pixels long                                                                                           | 164,064   |         |
+| File                            | What                                                                                                                                                             | Bytes     | Gzipped |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
+| `site/src/desk/drawn.json`      | both readings of the 16, why a reader has none, the records of round 1, the three counts of CORD, FATURA's line, a hash that ties kept answers to these readings | 222,934   | 17,636  |
+| `site/src/desk/placed.json`     | A's places, the strips, the names and sizes of the pictures                                                                                                      | 55,412    | 11,796  |
+| `site/public/papers/`, 17 pages | ours as WebP, 1,600 pixels long; FATURA's four JPEGs byte for byte                                                                                               | 1,005,502 |         |
+| the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                            | 164,064   |         |
 
 - The heaviest page is 288 kB (`generated-000070`, a noisy one). A page loads when its paper is opened.
 - The small copies belong to the first view, and so do four font files of 406 kB. With React, the logic and the data gzipped that makes about 690 kB if all sixteen are loaded at once. 18b measures it in the browser.
@@ -155,7 +164,7 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 ## What the screens have to know
 
 - **The attribution line stands beside each FATURA picture.** It is `attribution` in the data, taken from `docs/data/licences.md`.
-- **The order of the queue** is made in `queue.ts`: the papers on hold, then the others with records, then the rest, as they stood before any answer, so that no paper jumps away under the visitor's hand.
+- **The order of the queue** is made in `queue.ts`: the papers that are surely on hold, then those on hold in doubt, then the others with records, then the rest, as they stood before any answer, so that no paper jumps away under the visitor's hand.
 - **These are calibration's papers, drawn by a rule;** the page says so in one line. What test says belongs to entry 19.
 - **Why a reader is silent** stands in `refused`. Two papers of calibration lack B's reading; neither is in the queue, so only a test meets one.
 - **Of the 248 questions on the 16 papers, 95 have a place, 85 the strip of the table and 68 nothing but the page.** Most of the 68 are header fields that only B gives. 22 of the places are several boxes, such as an address of two lines.

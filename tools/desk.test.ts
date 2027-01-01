@@ -22,11 +22,14 @@ import { scoreRows } from "../evals/src/rows.ts";
 import {
   type Answer,
   type Answers,
+  columnsInDoubt,
+  lineFromB,
   open,
   type Opened,
   type Question,
   settle,
   type Settled,
+  withoutColumn,
 } from "../site/src/desk/clerk.ts";
 import {
   fieldAt,
@@ -39,7 +42,7 @@ import {
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
 import { shownFor } from "../site/src/desk/places.ts";
-import { countsOf, rowsOn } from "../site/src/desk/queue.ts";
+import { countsOf, deskOf, rowsOn } from "../site/src/desk/queue.ts";
 import { readable, sentenceOf } from "../site/src/desk/words.ts";
 import {
   deskPapers,
@@ -188,6 +191,7 @@ describe("nothing of a CORD receipt is in what the site is built from", () => {
 
   it("only three counts of them stand in the data", () => {
     expect(Object.keys(kept)).toEqual([
+      "version",
       "closed",
       "records",
       "attribution",
@@ -857,14 +861,25 @@ describe("the clerk", () => {
 });
 
 describe("the queue", () => {
-  const before = rowsOn(kept, {});
+  const { records } = kept;
+  const desk = deskOf(kept);
+  const before = rowsOn(desk, records, {});
 
-  it("stands with those on hold first, then those with records", () => {
+  it("stands with the sure holds first, then the others, then those with records", () => {
     const groups = before.map(({ paper, settled }) =>
-      settled?.standing === "on hold" ? 0 : paper.hasRecords ? 1 : 2,
+      settled.standing === "on hold"
+        ? settled.decided?.reasons.some(
+            ({ level, state }) => level === "hold" && state === "told",
+          )
+          ? 0
+          : 1
+        : paper.hasRecords
+          ? 2
+          : 3,
     );
     expect(groups).toEqual(groups.toSorted());
-    expect(new Set(groups)).toEqual(new Set([0, 1, 2]));
+    expect(new Set(groups)).toEqual(new Set([0, 1, 2, 3]));
+    expect(before.map(({ paper }) => paper.id)).toHaveLength(16);
   });
 
   it("counts what the page says", () => {
@@ -872,10 +887,7 @@ describe("the queue", () => {
       papers: 16,
       values: 729,
       alike: 520,
-      open: before.reduce(
-        (sum, { settled }) => sum + (settled?.open.length ?? 0),
-        0,
-      ),
+      open: before.reduce((sum, { settled }) => sum + settled.open.length, 0),
       onHold: 3,
       withRecords: 10,
       waitForNothing: 2,
@@ -886,21 +898,94 @@ describe("the queue", () => {
   });
 
   it("counts anew with one paper fewer, and after one answer more", () => {
-    const fewer = countsOf(
-      rowsOn({ ...kept, papers: kept.papers.slice(1) }, {}),
-    );
+    const fewer = countsOf(rowsOn(desk.slice(1), records, {}));
     expect(fewer.papers).toBe(15);
     expect(fewer.values).toBeLessThan(729);
-    const one = before.find(({ settled }) => settled?.waitsFor.length === 1);
-    const path = one?.settled?.waitsFor[0]?.path ?? "";
-    const answer: Answer = hasValue(one?.settled?.waitsFor[0]?.b ?? null)
+    const one = before.find(({ settled }) => settled.waitsFor.length === 1);
+    const path = one?.settled.waitsFor[0]?.path ?? "";
+    const answer: Answer = hasValue(one?.settled.waitsFor[0]?.b ?? null)
       ? { from: "b" }
       : { from: "nobody" };
-    const after = rowsOn(kept, { [one?.paper.id ?? ""]: { [path]: answer } });
+    const after = rowsOn(desk, records, {
+      [one?.paper.id ?? ""]: { [path]: answer },
+    });
     expect(countsOf(after).waitForOne).toBe(5);
     expect(after.map(({ paper }) => paper.id)).toEqual(
       before.map(({ paper }) => paper.id),
     );
+  });
+});
+
+describe("one tap for more than one question", () => {
+  const { records } = kept;
+  const columnsOf = (one: Opened, answers: Answers = {}) =>
+    columnsInDoubt(one, answers, settle(one, answers, records));
+
+  it("says of a whole column that the paper has none", () => {
+    const one = opened(onDesk("generated-vn1-000095"));
+    const before = settle(one, {}, records);
+    const [column, ...others] = columnsOf(one);
+    expect(others).toEqual([]);
+    expect(column?.name).toBe("taxRate");
+    expect(column?.open).toHaveLength(11);
+    const answers = withoutColumn(column ?? { name: "", open: [] });
+    const after = settle(one, answers, records);
+    expect(after.open).toHaveLength(before.open.length - 11);
+    expect(after.marks).toHaveLength(before.marks.length - 11);
+    expect(columnsOf(one, answers)).toEqual([]);
+    const but = {
+      ...answers,
+      "lineItems.3.taxRate": { typed: "8%" } as Answer,
+    };
+    expect(
+      fieldAt(settle(one, but, records).document, "lineItems.3.taxRate"),
+    ).toMatchObject({ value: { milliPercent: 8000 } });
+  });
+
+  it("is not offered for a column that both readers or the clerk have seen", () => {
+    let offered = 0;
+    for (const desk of desks) {
+      const one = opened(desk);
+      const given = (path: string, reader: "a" | "b"): boolean =>
+        hasValue(fieldAt(desk.readings[reader], one.pathIn(path)[reader]));
+      for (const { name } of columnsOf(one)) {
+        offered += 1;
+        expect(
+          one.merged.places
+            .map(({ path }) => path)
+            .filter(
+              (path) =>
+                rowIn(path) !== null &&
+                nameIn(path) === name &&
+                given(path, "a") &&
+                given(path, "b"),
+            ),
+        ).toEqual([]);
+      }
+    }
+    expect(offered).toBeGreaterThan(50);
+    const one = opened(onDesk("generated-vn1-000095"));
+    const names = columnsOf(one, {
+      "lineItems.0.taxRate": { typed: "8%" },
+    }).map(({ name }) => name);
+    expect(names).toEqual([]);
+  });
+
+  it("takes B's for the open cells of one line and no other", () => {
+    const one = opened(onDesk("generated-receipt-000016"));
+    const before = settle(one, {}, records);
+    const line = rowIn(
+      before.open.find(({ path, b }) => rowIn(path) !== null && hasValue(b))
+        ?.path ?? "",
+    );
+    const taken = lineFromB(before, line ?? -1);
+    expect(Object.keys(taken).length).toBeGreaterThan(1);
+    expect(new Set(Object.keys(taken).map(rowIn))).toEqual(new Set([line]));
+    const after = settle(one, taken, records);
+    expect(after.problems.size).toBe(0);
+    expect(
+      after.open.filter(({ path, b }) => rowIn(path) === line && hasValue(b)),
+    ).toEqual([]);
   });
 });
 

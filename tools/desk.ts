@@ -6,6 +6,7 @@ import { scoreDocument } from "../evals/src/document.ts";
 import { scoreRows } from "../evals/src/rows.ts";
 import {
   type Answer,
+  columnsInDoubt,
   open,
   type Opened,
   settle,
@@ -160,8 +161,12 @@ export const drawn = (): Drawn => {
     .map((paper) => told(paper));
   const count = (of: (one: ReturnType<typeof told>) => number): number =>
     closed.reduce((sum, one) => sum + of(one), 0);
+  const shown = deskPapers(
+    papers.filter(({ entry }) => entry.source !== "cord"),
+  );
   return {
-    papers: deskPapers(papers.filter(({ entry }) => entry.source !== "cord")),
+    version: sha256(JSON.stringify(shown)).slice(0, 16),
+    papers: shown,
     closed: {
       papers: closed.length,
       values: count(({ evidence }) => evidence.length),
@@ -173,6 +178,7 @@ export const drawn = (): Drawn => {
 };
 
 export const drawnText = ({
+  version,
   papers,
   closed,
   records,
@@ -180,6 +186,7 @@ export const drawnText = ({
 }: Drawn): string =>
   [
     "{",
+    ` "version": ${JSON.stringify(version)},`,
     ` "closed": ${JSON.stringify(closed)},`,
     ` "records": ${JSON.stringify(records)},`,
     ` "attribution": ${JSON.stringify(attribution)},`,
@@ -368,6 +375,29 @@ const tableAnswersOfB = (papers: readonly Paper[]) => {
   return { tables, taken, lines, columns };
 };
 
+const columnsAsked = (papers: readonly Paper[]) => {
+  const asked = { columns: 0, papers: 0, cells: 0 };
+  const missing = { columns: 0, cells: 0 };
+  for (const { paper, opened, settled } of seenOn(papers)) {
+    const columns = columnsInDoubt(opened, {}, settled).filter(
+      ({ open: cells }) => cells.length > 1,
+    );
+    asked.papers += columns.length > 0 ? 1 : 0;
+    for (const { name, open: cells } of columns) {
+      const isMissing = rowsOf(paper.entry.truth).every((row) =>
+        ["absent", "not-looked-for"].includes(
+          row[name as keyof typeof row].status,
+        ),
+      );
+      asked.columns += 1;
+      asked.cells += cells.length;
+      missing.columns += isMissing ? 1 : 0;
+      missing.cells += isMissing ? cells.length : 0;
+    }
+  }
+  return { asked, missing };
+};
+
 const isOurs = ({ entry }: Paper): boolean => entry.source === "generated";
 
 export const report = (): string[] => {
@@ -377,6 +407,7 @@ export const report = (): string[] => {
     papers.filter(isOurs),
   );
   const judged = taken.right + taken.wrong + taken["not on the paper"];
+  const { asked, missing } = columnsAsked(papers.filter(isOurs));
   return [
     ...sharesTable([
       seenOn(papers.filter(({ entry }) => chosen.has(entry.id))),
@@ -401,6 +432,20 @@ export const report = (): string[] => {
           "given by B alone, in a column the paper does not have",
           partOf(columns.inNoColumn, columns.cells),
         ],
+      ],
+    ),
+    "",
+    ...rows(
+      [
+        `A whole column in question, on ${String(asked.papers)} papers of ours`,
+        "Of",
+      ],
+      [
+        [
+          "the paper has no such column",
+          partOf(missing.columns, asked.columns),
+        ],
+        ["cells that one tap then answers", partOf(missing.cells, asked.cells)],
       ],
     ),
   ];
