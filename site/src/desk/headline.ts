@@ -60,6 +60,9 @@ const pageName = (address: Address, rows: readonly Row[]): string => {
     const { length } = leftOf(rows);
     return `Queue, ${length === 0 ? "every question answered" : `${counted(length, "paper")} left`}`;
   }
+  if (address.screen === "scorecard") {
+    return "Scorecard";
+  }
   const row =
     address.screen === "paper"
       ? rows.find(({ paper }) => paper.id === address.id)

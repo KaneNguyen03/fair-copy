@@ -507,7 +507,7 @@ describe("the addresses", () => {
       `#/paper/${id}/%3Cimg%3E`,
       "#/queue",
       "#main",
-      "#/scorecard",
+      "#/scorecard/more",
       "#/%",
     ]) {
       expect(addressIn(hash, ids)).toEqual({ screen: "unknown" });

@@ -1,0 +1,691 @@
+import type { ReactNode } from "react";
+import { capital } from "../desk/labels.ts";
+import { figures } from "../score/data.ts";
+import {
+  type ByReader,
+  damageLevels,
+  type Figure,
+  type Figures,
+  type Line as Side,
+  type Opened,
+  type Share,
+  type Source,
+  type SourceName,
+  sourceNames,
+} from "../score/figures.ts";
+import {
+  additionsSaid,
+  along,
+  between,
+  fewerWritten,
+  fieldTitle,
+  grouped,
+  inHundred,
+  level,
+  lineWords,
+  moreRead,
+  moreWhole,
+  percent,
+  scaleTop,
+  shownOf,
+  sourceTitles,
+  span,
+  whyNoShare,
+  withoutReadingSaid,
+} from "../score/words.ts";
+
+const docs = "https://github.com/KaneNguyen03/fair-copy/blob/main/";
+const inThree = ["cord", "fatura", "ours"] as const;
+type OfThree = (typeof inThree)[number];
+
+const Interval = ({
+  share,
+  isNamedAbove = false,
+}: {
+  share: Share;
+  isNamedAbove?: boolean;
+}) => (
+  <span>
+    <span className={isNamedAbove ? "visually-hidden" : undefined}>
+      {level}
+      <span className="visually-hidden"> interval</span>:{" "}
+    </span>
+    {span(share)}
+    {share.approximate ? ", approximate" : ""}
+  </span>
+);
+
+const Amount = ({
+  figure,
+  isNamedAbove = false,
+}: {
+  figure: Figure;
+  isNamedAbove?: boolean;
+}) => {
+  const why = whyNoShare(figure);
+  return "share" in figure ? (
+    <>
+      <span className="amount">{percent(figure)}</span>{" "}
+      <span className="backing">
+        <span>{shownOf(figure)}</span>{" "}
+        <Interval share={figure} isNamedAbove={isNamedAbove} />
+      </span>
+    </>
+  ) : figure.of === 0 ? (
+    <span className="backing">{why}</span>
+  ) : (
+    <>
+      <span className="amount">{shownOf(figure)}</span>
+      {why === null ? null : <span className="backing"> {why}</span>}
+    </>
+  );
+};
+
+const Lane = ({
+  name,
+  figure,
+  aim,
+  top,
+  line,
+  isPart = false,
+  children,
+}: {
+  name: string;
+  figure: Share;
+  aim: number;
+  top: number;
+  line: Side;
+  isPart?: boolean;
+  children?: ReactNode;
+}) => (
+  <li className={isPart ? "lane lane-part" : "lane"}>
+    <span className="lane-name">{name}</span>
+    <Amount figure={figure} />
+    <span className="lane-track" aria-hidden="true">
+      <span className="lane-aim" style={{ left: along(aim, top) }} />
+      <span
+        className="lane-range"
+        style={{
+          left: along(figure.lower, top),
+          width: along(figure.upper - figure.lower, top),
+        }}
+      />
+      <span className="lane-mark" style={{ left: along(figure.share, top) }} />
+    </span>
+    <span className="lane-side small muted">
+      {children}
+      <span
+        className={
+          line === "over" || line === "under" ? "visually-hidden" : undefined
+        }
+      >
+        {capital(lineWords[line])}.
+      </span>
+    </span>
+  </li>
+);
+
+const ticks = [0, 0.25, 0.5, 0.75, 1];
+
+const Faults = ({ aim, sources, additions }: Figures) => {
+  const top = scaleTop(sourceNames.map((name) => sources[name].faults));
+  return (
+    <figure className="faults">
+      <figcaption>
+        Not right, of the values that pass without a person
+      </figcaption>
+      <ul className="lanes">
+        {sourceNames.map((name) => (
+          <Lane
+            key={name}
+            name={sourceTitles[name]}
+            figure={sources[name].faults}
+            aim={aim}
+            top={top}
+            line={sources[name].line}
+            isPart={name === "vietnamese"}
+          >
+            {name === "cord" ? (
+              <>{additionsSaid(sources.cord.faults, additions.test)} </>
+            ) : null}
+          </Lane>
+        ))}
+      </ul>
+      <p className="axis" aria-hidden="true">
+        {ticks.map((tick) => (
+          <span key={tick}>{inHundred(tick * top)}%</span>
+        ))}
+      </p>
+      <p className="small muted">
+        <span className="aim-key" aria-hidden="true" />
+        The line stands at {inHundred(aim)}%, the most that our plan allows over
+        all papers. By source it is a comparison. Not right is a misread value,
+        and one where the key has nothing.
+      </p>
+    </figure>
+  );
+};
+
+const Top = ({ papers, headline }: Figures) => (
+  <div className="score-head">
+    <h1 className="title" id="title" tabIndex={-1}>
+      What both readers give alike passes without a person.{" "}
+      <em>
+        On our own papers it is {headline.ours}, on the papers of others it is{" "}
+        {headline.others}.
+      </em>
+    </h1>
+    <p className="lede">
+      <strong>
+        {papers.toAPerson} of {papers.read} papers still go to a person.
+      </strong>{" "}
+      Half of the papers have {papers.questions} questions or fewer.
+    </p>
+  </div>
+);
+
+const WhatWasRead = ({ papers, sources }: Figures) => (
+  <section className="score" aria-labelledby="read">
+    <h2 id="read">What was read</h2>
+    <p>
+      These results come from {papers.read} test documents:{" "}
+      {sources.cord.papers} real Indonesian shop receipts (CORD, scored on sums
+      and lines only), {sources.fatura.papers} synthetic invoices on layouts
+      copied from real ones (FATURA), and {sources.ours.papers} invoices,
+      receipts and orders that we generated and damaged by software. Supplier
+      matching is tested on generated records only.
+    </p>
+    <p className="small muted">
+      {papers.sealed} more are sealed until the end. Not here yet: receipts
+      photographed by the author, and papers printed, folded and photographed.
+    </p>
+  </section>
+);
+
+const Row = ({
+  name,
+  figure,
+  children,
+}: {
+  name: string;
+  figure: Figure;
+  children?: ReactNode;
+}) => (
+  <div>
+    <dt>{name}</dt>
+    <dd>
+      <Amount figure={figure} />
+      {children}
+    </dd>
+  </div>
+);
+
+type Kind = { what: string; note: string; isReal: boolean };
+
+const kindOf = ({ papers, sources }: Figures): Record<SourceName, Kind> => ({
+  cord: {
+    what: "Real · Indonesian shops, CORD",
+    note: "The source labels no date and no shop.",
+    isReal: true,
+  },
+  fatura: {
+    what: "Synthetic · layouts copied from real ones",
+    note: "No line of a table is labelled, and its labels disagree with its own pages on many dates and totals.",
+    isReal: false,
+  },
+  ours: {
+    what: "Synthetic · damaged by software",
+    note: "We drew them, and we wrote the rules that read them. They show what damage does, and not the variety of real paper.",
+    isReal: false,
+  },
+  vietnamese: {
+    what: `Synthetic · part of the ${String(sources.ours.papers)}`,
+    note: `All ${String(papers.heldOut)} papers of a layout that no rule had seen are among them.`,
+    isReal: false,
+  },
+});
+
+const Passed = ({ passes, faults }: Source) => {
+  const elsewhere = faults.of - passes.right;
+  return elsewhere === 0 ? null : (
+    <span className="small muted note">
+      {grouped(faults.of)} pass: the {grouped(passes.right)} above, and{" "}
+      {grouped(elsewhere)} where the key has nothing.
+    </span>
+  );
+};
+
+const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
+  const source = all.sources[name];
+  const { what, note, isReal } = kindOf(all)[name];
+  return (
+    <section
+      className={isReal ? "block block-real" : "block"}
+      aria-labelledby={`source-${name}`}
+    >
+      <header>
+        <p className="label">{what}</p>
+        <h3 id={`source-${name}`}>
+          {sourceTitles[name]}{" "}
+          <span className="muted">{source.papers} papers</span>
+        </h3>
+      </header>
+      <dl>
+        <Row name="Printed values read right" figure={source.read}>
+          {name === "cord" ? (
+            <span className="small note">
+              The readers may have seen these receipts in training: this is no
+              accuracy on unseen papers.
+            </span>
+          ) : null}
+        </Row>
+        <Row name="Pass without a person" figure={source.passes} />
+        <Row name="Not right, of what passes" figure={source.faults}>
+          <Passed {...source} />
+          <span className="small muted note">
+            On calibration{" "}
+            {name === "cord" ? (
+              additionsSaid(source.onCalibration, all.additions.calibration)
+            ) : (
+              <>
+                {percent(source.onCalibration)}: {shownOf(source.onCalibration)}
+                , <Interval share={source.onCalibration} />
+              </>
+            )}
+          </span>
+        </Row>
+        <Row name="Papers read wholly right" figure={source.whole} />
+        <Row name="Papers that need no person" figure={source.withoutAPerson} />
+      </dl>
+      <p className="caveat">{note}</p>
+    </section>
+  );
+};
+
+const Blocks = (all: Figures) => (
+  <section className="score" aria-labelledby="sources">
+    <h2 id="sources">Source by source</h2>
+    <p className="small muted">
+      The same five figures in the same order. Sources are not added up. The
+      plan sets its gate over all papers, at most {inHundred(all.aim)}% not
+      right of what passes, and there it is {percent(all.overAll)}:{" "}
+      {shownOf(all.overAll)}, <Interval share={all.overAll} />.{" "}
+      {grouped(all.sources.ours.faults.of)} of these values are on our own
+      papers.
+    </p>
+    <div className="blocks">
+      {sourceNames.map((name) => (
+        <Block key={name} name={name} all={all} />
+      ))}
+    </div>
+  </section>
+);
+
+type Line = {
+  title: string;
+  says?: string | null;
+  figures: readonly Figure[];
+};
+
+const Table = ({
+  name,
+  heads,
+  lines,
+}: {
+  name: string;
+  heads: readonly string[];
+  lines: readonly Line[];
+}) => (
+  <table className="figures">
+    <caption>
+      {name}
+      {lines.some(({ figures: cells }) =>
+        cells.some((one) => "share" in one),
+      ) ? (
+        <span className="muted">, with {level} intervals</span>
+      ) : null}
+    </caption>
+    <thead>
+      <tr>
+        <td />
+        {heads.map((head) => (
+          <th scope="col" key={head}>
+            {head}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {lines.map(({ title, says = null, figures: cells }) => (
+        <tr key={title}>
+          <th scope="row">
+            {title}
+            {says === null ? null : <span className="says">{says}</span>}
+          </th>
+          {cells.map((figure, at) => (
+            <td key={heads[at]}>
+              <Amount figure={figure} isNamedAbove />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+const ByReaders = ({
+  name,
+  rows,
+}: {
+  name: string;
+  rows: { title: string; by: ByReader; says?: string | null }[];
+}) => (
+  <Table
+    name={name}
+    heads={["A alone", "B alone", "Both"]}
+    lines={rows.map(({ title, by, says }) => ({
+      title,
+      says: says ?? null,
+      figures: [by.a, by.b, by.merge],
+    }))}
+  />
+);
+
+const Fold = ({ title, children }: { title: string; children: ReactNode }) => (
+  <details className="fold">
+    <summary>
+      <h3>{title}</h3>
+    </summary>
+    <div className="fold-in">{children}</div>
+  </details>
+);
+
+const WithoutReading = ({ withoutReading }: Figures) => {
+  const says = withoutReadingSaid(withoutReading);
+  return says === null ? null : <p className="small muted">{says}</p>;
+};
+
+const TwoReaders = (all: Figures) => {
+  const { sources } = all;
+  const rowsOf = (
+    by: (source: Source) => ByReader,
+    says: (by: ByReader) => string | null,
+  ) =>
+    sourceNames.map((name) => ({
+      title: sourceTitles[name],
+      by: by(sources[name]),
+      says: says(by(sources[name])),
+    }));
+  return (
+    <section className="score" aria-labelledby="readers">
+      <h2 id="readers">Why two readers</h2>
+      <p>
+        <strong>
+          Of A alone or of B alone no value may pass without a person; where
+          both give the same it may, and that is{" "}
+          {between(sourceNames.map((name) => sources[name].passes))} of 100
+          printed values, by source.
+        </strong>{" "}
+        One reader does not tell well enough which of its own values are wrong.
+      </p>
+      <p>
+        A is a text recogniser with our rules, B a vision model. Where they
+        differ, A's value is taken until a person answers. Where one of them
+        alone does better, the row says so.
+      </p>
+      <ByReaders
+        name="Printed values read right"
+        rows={rowsOf(({ readRight }) => readRight, moreRead)}
+      />
+      <WithoutReading {...all} />
+      <Fold title="What two readers cost">
+        <ByReaders
+          name="Written where the key has nothing"
+          rows={rowsOf(({ writtenIn }) => writtenIn, fewerWritten)}
+        />
+        <p className="small muted">
+          A person is asked about each of these, except where both readers write
+          the same.
+        </p>
+        <ByReaders
+          name="Papers read wholly right"
+          rows={rowsOf(({ readWhole }) => readWhole, moreWhole)}
+        />
+        <WithoutReading {...all} />
+      </Fold>
+    </section>
+  );
+};
+
+const Records = (all: Figures) => {
+  const { records } = all;
+  return (
+    <section className="score" aria-labelledby="records">
+      <h2 id="records">Against the shop's records</h2>
+      <p>
+        <strong>No real document has records.</strong> These are{" "}
+        {records.papers} invoices of our own from {records.suppliers} suppliers,
+        against records that a program dealt. The intervals are drawn by
+        supplier.
+      </p>
+      <ByReaders
+        name="Held, released and decided"
+        rows={[
+          { title: "A changed bank account is held", by: records.bank },
+          { title: "Released, and must not be", by: records.wronglyReleased },
+          { title: "The right decision at once", by: records.right },
+        ]}
+      />
+      <Fold title="What is asked and what is held for nothing">
+        <ByReaders
+          name="Held and asked"
+          rows={[
+            { title: "A second copy is held", by: records.copy },
+            { title: "Held, and need not be", by: records.wronglyHeld },
+            {
+              title: "Decided without a question",
+              by: records.withoutAQuestion,
+            },
+          ]}
+        />
+        <p>
+          After right answers to what both together ask,{" "}
+          {shownOf(records.afterAnswers)} decisions are right,{" "}
+          <Interval share={records.afterAnswers} />.
+        </p>
+        <WithoutReading {...all} />
+      </Fold>
+    </section>
+  );
+};
+
+const plot = { left: 30, right: 290, top: 22, bottom: 122 };
+const across = (share: number): number =>
+  plot.left + share * (plot.right - plot.left);
+const up = (share: number): number =>
+  plot.bottom - share * (plot.bottom - plot.top);
+const point = (x: number, y: number): string =>
+  `${across(x).toFixed(1)} ${up(y).toFixed(1)}`;
+
+const Curve = ({ name, opened }: { name: OfThree; opened: Opened }) => {
+  const { papers, faults, found, at } = opened;
+  const [, half] = at;
+  const end = (found.at(-1) ?? 0) / faults;
+  const line = [0, ...found].map((count, opens) =>
+    point(opens / papers, count / faults),
+  );
+  return (
+    <figure className="curve">
+      <figcaption>
+        {sourceTitles[name]}{" "}
+        <span className="backing">
+          {papers} papers, {grouped(faults)} faults
+        </span>
+      </figcaption>
+      <svg viewBox="0 0 300 145" aria-hidden="true">
+        <text x={0} y={10}>
+          faults found, %
+        </text>
+        {[0, 0.5, 1].map((tick) => (
+          <g key={tick}>
+            <line
+              className="curve-grid"
+              x1={plot.left}
+              x2={plot.right}
+              y1={up(tick)}
+              y2={up(tick)}
+            />
+            <text x={plot.left - 6} y={up(tick) + 4} textAnchor="end">
+              {inHundred(tick)}
+            </text>
+          </g>
+        ))}
+        <path className="curve-any" d={`M${point(0, 0)}L${point(1, end)}`} />
+        <path className="curve-line" d={`M${line.join("L")}`} />
+        {half === undefined ? null : (
+          <circle cx={across(0.5)} cy={up(half.share)} r={4} />
+        )}
+        <text x={plot.left} y={138} textAnchor="middle">
+          0
+        </text>
+        <text x={across(0.5)} y={138} textAnchor="middle">
+          papers opened
+        </text>
+        <text x={plot.right} y={138} textAnchor="end">
+          {papers}
+        </text>
+      </svg>
+    </figure>
+  );
+};
+
+const openedNames = ["A quarter", "Half", "Three quarters", "All"];
+
+const OpenedPapers = ({ opened, papers }: Figures) => (
+  <Fold title="How many papers must be opened">
+    <p>
+      Whoever opens the half with the most questions, and answers rightly, finds{" "}
+      {between(inThree.flatMap((name) => opened[name].at.slice(1, 2)))} of 100
+      faults; any half would give half of them. Whoever opens every paper misses
+      only those that passed.
+    </p>
+    <div className="curves">
+      {inThree.map((name) => (
+        <Curve key={name} name={name} opened={opened[name]} />
+      ))}
+    </div>
+    <Table
+      name="Faults found by papers opened"
+      heads={inThree.map((name) => sourceTitles[name])}
+      lines={openedNames.map((title, row) => ({
+        title,
+        figures: inThree.flatMap((name) => opened[name].at.slice(row, row + 1)),
+      }))}
+    />
+    <p className="small muted">
+      The papers with the most questions come first; the dotted line is any
+      order. These are the {papers.calibration} papers of calibration: test's
+      curve is drawn when the sealed papers are opened. On receipts, printed
+      additions count as faults here too.
+    </p>
+  </Fold>
+);
+
+const Fields = ({ fields }: Figures) => (
+  <Fold title="Field by field">
+    <Table
+      name="Printed values read right"
+      heads={inThree.map((name) => sourceTitles[name])}
+      lines={fields.map(({ field, in: on }) => ({
+        title: fieldTitle(field),
+        figures: inThree.map((name) => on[name]),
+      }))}
+    />
+    <p className="small muted">
+      What both together give, accepted or asked about. An approximate interval
+      stands on few suppliers and holds the true share less often than it says.
+    </p>
+  </Fold>
+);
+
+const levelNames = { light: "Light", medium: "Medium", heavy: "Heavy" };
+
+const damageRows = [
+  ["Printed values read right", "read"],
+  ["Pass without a person", "passes"],
+  ["Not right, of what passes", "faults"],
+] as const;
+
+const Damage = ({ damage }: Figures) => (
+  <Fold title="By level of damage">
+    <Table
+      name="Our own papers"
+      heads={damageLevels.map(
+        (one) => `${levelNames[one]}, ${String(damage[one].papers)} papers`,
+      )}
+      lines={damageRows.map(([title, which]) => ({
+        title,
+        figures: damageLevels.map((one) => damage[one][which]),
+      }))}
+    />
+  </Fold>
+);
+
+const NotSaid = ({ papers }: Figures) => (
+  <section className="score" aria-labelledby="not-said">
+    <h2 id="not-said">What these figures do not say</h2>
+    <ul className="not-said small">
+      <li>How good this is on a real invoice: none is among the papers.</li>
+      <li>
+        That test was a blind trial. What both readers together give was scored
+        there once, with everything frozen, but each reader's own results there
+        were known.{" "}
+        <a href={`${docs}docs/evals/test-looks.md`}>Every look at test</a>
+      </li>
+      <li>
+        Anything new where calibration is named: the rule was chosen on{" "}
+        {papers.fitted} of its {papers.calibration} papers.
+      </li>
+      <li>
+        How likely a single value is to be right. Where both readers agree, the
+        program is as sure of a receipt as of our own papers, and it should not
+        be.
+      </li>
+      <li>
+        What an instruction printed on a paper does to a reader:{" "}
+        {papers.withAnInstruction} papers carry one, too few for a share.{" "}
+        <a href={`${docs}docs/guard.md`}>How that is guarded</a>
+      </li>
+    </ul>
+    <p className="small muted">
+      Every figure on this page comes from{" "}
+      <a href="https://github.com/KaneNguyen03/fair-copy/tree/main/evals/results">
+        the results files
+      </a>
+      , which are made again from committed readings at each change, with no
+      model running.
+    </p>
+  </section>
+);
+
+export const Scorecard = ({ all = figures }: { all?: Figures }) => (
+  <>
+    <div className="score-top">
+      <Top {...all} />
+      <Faults {...all} />
+    </div>
+    <WhatWasRead {...all} />
+    <Blocks {...all} />
+    <TwoReaders {...all} />
+    <Records {...all} />
+    <section className="score" aria-labelledby="detail">
+      <h2 id="detail">In detail</h2>
+      <div>
+        <OpenedPapers {...all} />
+        <Fields {...all} />
+        <Damage {...all} />
+      </div>
+    </section>
+    <NotSaid {...all} />
+  </>
+);

@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { addressIn, queueAt } from "./desk/address.ts";
+import {
+  type Address,
+  addressIn,
+  queueAt,
+  scorecardAt,
+} from "./desk/address.ts";
 import {
   answered,
   cleared,
@@ -23,11 +28,31 @@ import { deskOf, rowsOn } from "./desk/queue.ts";
 import type { Given } from "./screens/Cards.tsx";
 import { Paper } from "./screens/Paper.tsx";
 import { Queue } from "./screens/Queue.tsx";
+import { Scorecard } from "./screens/Scorecard.tsx";
 
 const desk = deskOf(drawn);
 const papers = desk.map(({ opened }) => opened);
 const ids = papers.map(({ paper }) => paper.id);
 const none: Answers = {};
+
+const Ways = ({ screen }: { screen: Address["screen"] }) => (
+  <nav className="ways" aria-label="Pages">
+    {(
+      [
+        ["Queue", queueAt, "queue"],
+        ["Scorecard", scorecardAt, "scorecard"],
+      ] as const
+    ).map(([name, href, own]) => (
+      <a
+        key={own}
+        href={href}
+        aria-current={screen === own ? "page" : undefined}
+      >
+        {name}
+      </a>
+    ))}
+  </nav>
+);
 
 export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
   const [kept, setKept] = useState<Kept>(
@@ -107,11 +132,12 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
         Skip to the content
       </a>
       <header className="masthead">
-        <p className="page">
+        <div className="page">
           <a className="wordmark" href={queueAt}>
             <span className="wordmark-mark" aria-hidden="true" />
             Fair Copy
           </a>
+          <Ways screen={address.screen} />
           <span className="clearing">
             <span role="status">{clearing?.says}</span>{" "}
             {isEmpty(kept) && clearing === null ? null : (
@@ -127,7 +153,7 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
               </button>
             )}
           </span>
-        </p>
+        </div>
       </header>
       <main className="page" id="main" ref={main} tabIndex={-1}>
         {isKept ? null : (
@@ -138,6 +164,8 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
         )}
         {address.screen === "queue" ? (
           <Queue rows={rows} />
+        ) : address.screen === "scorecard" ? (
+          <Scorecard />
         ) : row === undefined || address.screen !== "paper" ? (
           <section className="nothing">
             <h1 className="title" tabIndex={-1}>

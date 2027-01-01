@@ -1,0 +1,134 @@
+import { fieldLabel } from "../desk/labels.ts";
+import { nameIn } from "../desk/fields.ts";
+import type {
+  Additions,
+  ByReader,
+  Figure,
+  Figures,
+  Line,
+  Share,
+  SourceName,
+} from "./figures.ts";
+
+export const level = "95%";
+
+export const grouped = (count: number): string => count.toLocaleString("en-GB");
+
+const tenths = (share: number): string => (share * 100).toFixed(1);
+
+export const percent = ({ share, right, of }: Share): string => {
+  const shown = tenths(share);
+  return right > 0 && shown === "0.0"
+    ? "under 0.1%"
+    : right < of && shown === "100.0"
+      ? "over 99.9%"
+      : `${shown}%`;
+};
+
+export const span = ({ lower, upper }: Share): string =>
+  `${tenths(lower)} to ${tenths(upper)}%`;
+
+export const inHundred = (share: number): string =>
+  String(Math.round(share * 100));
+
+export const shownOf = ({ right, of }: Figure): string =>
+  `${grouped(right)} of ${grouped(of)}`;
+
+const withoutShare = {
+  "too few": "too few for a share",
+  "one supplier": "one supplier alone",
+  "a count": null,
+  "no label": "no label",
+  "not printed": "printed on none",
+} as const;
+
+export const whyNoShare = (figure: Figure): string | null =>
+  "why" in figure ? withoutShare[figure.why] : null;
+
+export const sourceTitles: Record<SourceName, string> = {
+  cord: "Real receipts",
+  fatura: "FATURA's invoices",
+  ours: "Our own papers",
+  vietnamese: "Of these, Vietnamese",
+};
+
+export const lineWords: Record<Line, string> = {
+  over: "over the line",
+  across: "its interval reaches across the line",
+  under: "under the line",
+  disputed: "its side of the line depends on the additions",
+};
+
+const noPlace = "for which our key has no place";
+
+export const additionsSaid = (
+  { right, of }: Share,
+  additions: Additions | null,
+): string =>
+  additions === null
+    ? `${shownOf({ right, of, why: "a count" })} count as faults; how many of these the receipt prints as additions, ${noPlace}, is not counted yet.`
+    : `${grouped(additions.faults)} of ${grouped(additions.values)} count as faults, and ${grouped(additions.printed)} of these are printed on the receipt as additions, ${noPlace}.`;
+
+const ahead = (
+  by: ByReader,
+  isBetter: (one: Figure, merge: Figure) => boolean,
+): string[] =>
+  (["a", "b"] as const)
+    .filter((reader) => isBetter(by[reader], by.merge))
+    .map((reader) => reader.toUpperCase());
+
+const aloneSaid = (
+  names: readonly string[],
+  one: string,
+  both: string,
+): string | null =>
+  names.length === 0
+    ? null
+    : `${names.join(" and ")} alone ${names.length === 1 ? one : both}`;
+
+export const moreRead = (by: ByReader): string | null =>
+  aloneSaid(
+    ahead(by, (one, merge) => one.right > merge.right),
+    "reads more",
+    "read more",
+  );
+export const fewerWritten = (by: ByReader): string | null =>
+  aloneSaid(
+    ahead(by, (one, merge) => one.right < merge.right),
+    "writes fewer",
+    "write fewer",
+  );
+export const moreWhole = (by: ByReader): string | null =>
+  aloneSaid(
+    ahead(by, (one, merge) => one.right > merge.right),
+    "has more",
+    "have more",
+  );
+
+export const between = (shares: readonly Share[]): string => {
+  const all = shares.map(({ share }) => Math.round(share * 100));
+  const [least, most] = [Math.min(...all), Math.max(...all)];
+  return least === most ? String(least) : `${String(least)} to ${String(most)}`;
+};
+
+const tops = [0.1, 0.2, 0.5, 1];
+export const scaleTop = (shares: readonly Share[]): number =>
+  tops.find((top) => shares.every(({ upper }) => upper <= top)) ?? 1;
+
+export const along = (share: number, top: number): string =>
+  `${((share / top) * 100).toFixed(2)}%`;
+
+export const fieldTitle = (field: string): string => {
+  const name = nameIn(field);
+  const title = name === "number" ? "Number" : fieldLabel(name, "invoice");
+  return field.startsWith("lineItems.")
+    ? `Line, ${title.toLowerCase()}`
+    : title;
+};
+
+export const withoutReadingSaid = ({
+  b,
+}: Figures["withoutReading"]): string | null =>
+  b === 0
+    ? null
+    : `B has no reading of ${String(b)} ${b === 1 ? "paper" : "papers"}; what ${b === 1 ? "it prints" : "they print"} counts as missed.`;

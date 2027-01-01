@@ -1,5 +1,5 @@
 import { type MouseEvent, useRef } from "react";
-import { paperAt } from "../desk/address.ts";
+import { paperAt, scorecardAt } from "../desk/address.ts";
 import { drawn, placedBy } from "../desk/data.ts";
 import {
   capital,
@@ -274,7 +274,8 @@ export const Queue = ({ rows }: { rows: readonly Row[] }) => {
           <p>
             These sixteen are calibration papers: on them and 184 others it was
             set when a reading may stand without a person, and how two readings
-            become one. So they prove nothing about new papers.{" "}
+            become one. So they prove nothing about new papers;{" "}
+            <a href={scorecardAt}>the scorecard</a> says what others showed.{" "}
             <a href={rulePage}>A rule written before the draw</a> picked them,
             not their looks. Our own papers and the shop's records are invented.
           </p>
