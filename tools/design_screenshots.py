@@ -3,6 +3,7 @@ import base64
 import hashlib
 import json
 import os
+import select
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from typing import Any
 MOCKUPS = Path("docs/design/mockups")
 SCREENSHOTS = Path("docs/design/screenshots")
 ALLOWED = Path("tools/allowed_media.json")
+LONGEST_ANSWER = 60
 
 shots = (
     ("01-queue-390-light", "queue.html", 390, "light"),
@@ -70,6 +72,8 @@ class Browser:
         os.write(self.commands, json.dumps(message).encode() + b"\0")
         while True:
             while b"\0" not in self.pending:
+                if not select.select([self.replies], [], [], LONGEST_ANSWER)[0]:
+                    raise RuntimeError(f"the browser gives no answer to {method}")
                 chunk = os.read(self.replies, 1 << 20)
                 if not chunk:
                     raise RuntimeError(f"the browser closed during {method}")

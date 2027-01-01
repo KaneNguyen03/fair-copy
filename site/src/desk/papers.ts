@@ -4,6 +4,7 @@ import type { Records } from "@fair-copy/core/reconcile";
 export type Reader = "a" | "b";
 export type Place = number[];
 export type Strip = number[];
+export type Side = "right" | "left" | "above";
 
 export type DeskPaper = {
   id: string;
@@ -19,6 +20,7 @@ export type DeskPaper = {
 export type Closed = { papers: number; values: number; alike: number };
 
 export type Drawn = {
+  version: string;
   papers: DeskPaper[];
   closed: Closed;
   records: Records;
@@ -30,5 +32,6 @@ export type Placed = {
   pages: { picture: string; width: number; height: number }[];
   small: string;
   values: Record<string, Place[]>;
+  sides: Record<string, [at: number, side: Side]>;
   table: Strip[];
 };

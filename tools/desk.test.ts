@@ -12,6 +12,8 @@ import {
   type Reason,
   reconcile,
   type Records,
+  ruleNames,
+  states,
 } from "@fair-copy/core/reconcile";
 import { build } from "vite";
 import { describe, expect, it } from "vitest";
@@ -22,24 +24,34 @@ import { scoreRows } from "../evals/src/rows.ts";
 import {
   type Answer,
   type Answers,
+  askedAgain,
+  columnsInDoubt,
+  lineFromB,
   open,
   type Opened,
   type Question,
   settle,
   type Settled,
+  withoutColumn,
 } from "../site/src/desk/clerk.ts";
 import {
   fieldAt,
   hasValue,
   nameIn,
+  pathsOf,
   rowIn,
   rowsOf,
   withFields,
   withoutRows,
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
+import {
+  phraseOf,
+  readerShown,
+  reasonPhrases,
+} from "../site/src/desk/labels.ts";
 import { shownFor } from "../site/src/desk/places.ts";
-import { countsOf, rowsOn } from "../site/src/desk/queue.ts";
+import { countsOf, deskOf, rowsOn } from "../site/src/desk/queue.ts";
 import { readable, sentenceOf } from "../site/src/desk/words.ts";
 import {
   deskPapers,
@@ -47,10 +59,12 @@ import {
   drawn,
   drawnPath,
   drawnText,
+  isOurs,
   kinds,
   members,
   placedPath,
   report,
+  rightInQuestion,
   shares,
 } from "./desk.ts";
 import { papersOf, told } from "./merge.ts";
@@ -188,6 +202,7 @@ describe("nothing of a CORD receipt is in what the site is built from", () => {
 
   it("only three counts of them stand in the data", () => {
     expect(Object.keys(kept)).toEqual([
+      "version",
       "closed",
       "records",
       "attribution",
@@ -698,6 +713,42 @@ describe("the clerk", () => {
     },
   );
 
+  it("asks about a disputed value once, behind what the decision waits for", () => {
+    const one = opened(onDesk("generated-000372"));
+    const before = settledWith(one, {});
+    const accepted = "total";
+    const [waiting] = before.waitsFor;
+    const [other] = before.open.filter(({ path }) => path !== waiting?.path);
+    expect(one.accepted.has(accepted)).toBe(true);
+    const disputed = settledWith(one, {
+      [accepted]: { typed: "banana" },
+      [waiting?.path ?? ""]: { typed: "banana" },
+      [other?.path ?? ""]: { typed: "" },
+    });
+    expect([...disputed.problems.keys()].toSorted()).toEqual(
+      [accepted, waiting?.path, other?.path].toSorted(),
+    );
+    expect(disputed.waitsFor).toEqual(before.waitsFor);
+    expect(disputed.open.map(({ path }) => path)).toEqual([
+      ...before.waitsFor.map(({ path }) => path),
+      accepted,
+      ...before.open.slice(before.waitsFor.length).map(({ path }) => path),
+    ]);
+  });
+
+  it("asks nothing about a line that is left out, whatever was typed there", () => {
+    const one = opened(onDesk("generated-000372"));
+    const accepted = "lineItems.1.amount";
+    expect(one.accepted.has(accepted)).toBe(true);
+    const typed = { [accepted]: { typed: "banana" } };
+    const open = (answers: Answers): string[] =>
+      settledWith(one, answers).open.map(({ path }) => path);
+    expect(open(typed)).toContain(accepted);
+    expect(open({ ...typed, "lineItems.1": { from: "nobody" } })).toEqual(
+      open({ "lineItems.1": { from: "nobody" } }),
+    );
+  });
+
   it("does not release what does not add up", () => {
     const held = cases.flatMap(({ id, one, records: from }) => {
       const { settled } = end(one, from, takesB);
@@ -821,14 +872,25 @@ describe("the clerk", () => {
 });
 
 describe("the queue", () => {
-  const before = rowsOn(kept, {});
+  const { records } = kept;
+  const desk = deskOf(kept);
+  const before = rowsOn(desk, records, {});
 
-  it("stands with those on hold first, then those with records", () => {
+  it("stands with the sure holds first, then the others, then those with records", () => {
     const groups = before.map(({ paper, settled }) =>
-      settled?.standing === "on hold" ? 0 : paper.hasRecords ? 1 : 2,
+      settled.standing === "on hold"
+        ? settled.decided?.reasons.some(
+            ({ level, state }) => level === "hold" && state === "told",
+          )
+          ? 0
+          : 1
+        : paper.hasRecords
+          ? 2
+          : 3,
     );
     expect(groups).toEqual(groups.toSorted());
-    expect(new Set(groups)).toEqual(new Set([0, 1, 2]));
+    expect(new Set(groups)).toEqual(new Set([0, 1, 2, 3]));
+    expect(before.map(({ paper }) => paper.id)).toHaveLength(16);
   });
 
   it("counts what the page says", () => {
@@ -836,10 +898,7 @@ describe("the queue", () => {
       papers: 16,
       values: 729,
       alike: 520,
-      open: before.reduce(
-        (sum, { settled }) => sum + (settled?.open.length ?? 0),
-        0,
-      ),
+      open: before.reduce((sum, { settled }) => sum + settled.open.length, 0),
       onHold: 3,
       withRecords: 10,
       waitForNothing: 2,
@@ -850,21 +909,94 @@ describe("the queue", () => {
   });
 
   it("counts anew with one paper fewer, and after one answer more", () => {
-    const fewer = countsOf(
-      rowsOn({ ...kept, papers: kept.papers.slice(1) }, {}),
-    );
+    const fewer = countsOf(rowsOn(desk.slice(1), records, {}));
     expect(fewer.papers).toBe(15);
     expect(fewer.values).toBeLessThan(729);
-    const one = before.find(({ settled }) => settled?.waitsFor.length === 1);
-    const path = one?.settled?.waitsFor[0]?.path ?? "";
-    const answer: Answer = hasValue(one?.settled?.waitsFor[0]?.b ?? null)
+    const one = before.find(({ settled }) => settled.waitsFor.length === 1);
+    const path = one?.settled.waitsFor[0]?.path ?? "";
+    const answer: Answer = hasValue(one?.settled.waitsFor[0]?.b ?? null)
       ? { from: "b" }
       : { from: "nobody" };
-    const after = rowsOn(kept, { [one?.paper.id ?? ""]: { [path]: answer } });
+    const after = rowsOn(desk, records, {
+      [one?.paper.id ?? ""]: { [path]: answer },
+    });
     expect(countsOf(after).waitForOne).toBe(5);
     expect(after.map(({ paper }) => paper.id)).toEqual(
       before.map(({ paper }) => paper.id),
     );
+  });
+});
+
+describe("one tap for more than one question", () => {
+  const { records } = kept;
+  const columnsOf = (one: Opened, answers: Answers = {}) =>
+    columnsInDoubt(one, answers, settle(one, answers, records));
+
+  it("says of a whole column that the paper has none", () => {
+    const one = opened(onDesk("generated-vn1-000095"));
+    const before = settle(one, {}, records);
+    const [column, ...others] = columnsOf(one);
+    expect(others).toEqual([]);
+    expect(column?.name).toBe("taxRate");
+    expect(column?.open).toHaveLength(11);
+    const answers = withoutColumn(column ?? { name: "", open: [] });
+    const after = settle(one, answers, records);
+    expect(after.open).toHaveLength(before.open.length - 11);
+    expect(after.marks).toHaveLength(before.marks.length - 11);
+    expect(columnsOf(one, answers)).toEqual([]);
+    const but = {
+      ...answers,
+      "lineItems.3.taxRate": { typed: "8%" } as Answer,
+    };
+    expect(
+      fieldAt(settle(one, but, records).document, "lineItems.3.taxRate"),
+    ).toMatchObject({ value: { milliPercent: 8000 } });
+  });
+
+  it("is not offered for a column that both readers or the clerk have seen", () => {
+    let offered = 0;
+    for (const desk of desks) {
+      const one = opened(desk);
+      const given = (path: string, reader: "a" | "b"): boolean =>
+        hasValue(fieldAt(desk.readings[reader], one.pathIn(path)[reader]));
+      for (const { name } of columnsOf(one)) {
+        offered += 1;
+        expect(
+          one.merged.places
+            .map(({ path }) => path)
+            .filter(
+              (path) =>
+                rowIn(path) !== null &&
+                nameIn(path) === name &&
+                given(path, "a") &&
+                given(path, "b"),
+            ),
+        ).toEqual([]);
+      }
+    }
+    expect(offered).toBeGreaterThan(50);
+    const one = opened(onDesk("generated-vn1-000095"));
+    const names = columnsOf(one, {
+      "lineItems.0.taxRate": { typed: "8%" },
+    }).map(({ name }) => name);
+    expect(names).toEqual([]);
+  });
+
+  it("takes B's for the open cells of one line and no other", () => {
+    const one = opened(onDesk("generated-receipt-000016"));
+    const before = settle(one, {}, records);
+    const line = rowIn(
+      before.open.find(({ path, b }) => rowIn(path) !== null && hasValue(b))
+        ?.path ?? "",
+    );
+    const taken = lineFromB(before, line ?? -1);
+    expect(Object.keys(taken).length).toBeGreaterThan(1);
+    expect(new Set(Object.keys(taken).map(rowIn))).toEqual(new Set([line]));
+    const after = settle(one, taken, records);
+    expect(after.problems.size).toBe(0);
+    expect(
+      after.open.filter(({ path, b }) => rowIn(path) === line && hasValue(b)),
+    ).toEqual([]);
   });
 });
 
@@ -948,6 +1080,32 @@ describe("where a question points", () => {
           "only B": ["none and shown"],
         }[situation].includes(both);
         return isRight ? [] : [`${desk.id} ${path} ${situation}`];
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it("says of every value who gives it, as the two readings have it", () => {
+    const wrong = desks.flatMap((desk) => {
+      const one = opened(desk);
+      return pathsOf(one.merged.document).flatMap((path) => {
+        const question = askedAgain(one, path);
+        const given = [question?.a ?? null, question?.b ?? null].map((field) =>
+          hasValue(field) ? "a value" : field?.text === undefined ? "" : "text",
+        );
+        const isRight =
+          {
+            "the readers differ": given.every((side) => side === "a value"),
+            "both readers give it": given.every((side) => side === "a value"),
+            "only A gives it": given[0] === "a value" && given[1] !== "a value",
+            "only B gives it": given[1] === "a value" && given[0] !== "a value",
+            "a text that is no value":
+              !given.includes("a value") && given.includes("text"),
+            "neither reader gives it": given.every((side) => side === ""),
+            "an answer that is not taken": false,
+          }[question?.why ?? "an answer that is not taken"] &&
+          (question?.why === "both readers give it") === one.accepted.has(path);
+        return isRight ? [] : [`${desk.id} ${path} ${String(question?.why)}`];
       });
     });
     expect(wrong).toEqual([]);
@@ -1040,4 +1198,106 @@ it("names every kind of paper", () => {
   expect(new Set(desks.map(({ kind }) => kind))).toEqual(
     new Set(Object.keys(kinds)),
   );
+});
+
+describe("what a row says", () => {
+  it("has a phrase for every rule and state that core can give", () => {
+    expect(Object.keys(reasonPhrases).toSorted()).toEqual(
+      [...ruleNames].toSorted(),
+    );
+    const phrases = Object.values(reasonPhrases).flatMap((byState) => {
+      expect(Object.keys(byState).toSorted()).toEqual([...states].toSorted());
+      return Object.values(byState);
+    });
+    expect(new Set(phrases).size).toBe(ruleNames.length * states.length);
+    expect(reasonsSeen().filter((reason) => phraseOf(reason) === "")).toEqual(
+      [],
+    );
+  });
+
+  it.each<[string, string, string, Answers, Reason["rule"], RegExp, string]>([
+    [
+      "two suppliers share the name",
+      "calibration-1",
+      "generated-000360",
+      { supplierName: { from: "b" }, supplierTaxId: { from: "nobody" } },
+      "supplier",
+      /^several fit: /u,
+      "supplier is not one on record, or not only one",
+    ],
+    [
+      "only the delivery differs",
+      "calibration-1",
+      "generated-000039",
+      {},
+      "line items",
+      /; 12000 ordered, 11000 received$/u,
+      "ordered, received and invoiced quantities differ",
+    ],
+    [
+      "core compared what was read",
+      "calibration-1",
+      "generated-000070",
+      { number: { typed: "X-1" } },
+      "duplicate",
+      /^no earlier invoice with what was read$/u,
+      "not fully compared with earlier invoices",
+    ],
+    [
+      "two orders fit",
+      "calibration-3",
+      "generated-000468",
+      {},
+      "no order named",
+      /^2 open orders near this total$/u,
+      "names no order, and perhaps no single one fits",
+    ],
+    [
+      "every quantity is sure and a line is missing",
+      "calibration-1",
+      "generated-000338",
+      { "lineItems.0": { from: "nobody" } },
+      "line items",
+      /^1000 ordered, /u,
+      "quantities not fully compared with the order",
+    ],
+    [
+      "the supplier has no account on record",
+      "calibration-1",
+      "generated-vn1-000113",
+      {
+        supplierTaxId: { from: "nobody" },
+        supplierName: { typed: "Công ty Cổ phần Wận tải Thạch Vĩ" },
+        bankAccount: { from: "b" },
+      },
+      "bank account",
+      /^no account$/u,
+      "bank account is not on record for this supplier",
+    ],
+  ])(
+    "says no more than core found: %s",
+    (_, round, id, answers, rule, record, phrase) => {
+      const found = withRecords.get(id);
+      const reason =
+        found === undefined
+          ? undefined
+          : settle(found.one, answers, recordsOf(round)).decided?.reasons.find(
+              (one) => one.rule === rule,
+            );
+      expect(reason?.record).toMatch(record);
+      expect(reason === undefined ? "" : phraseOf(reason)).toBe(phrase);
+    },
+  );
+
+  it("shows, of a value in question, the reading that is right more often", () => {
+    const found = rightInQuestion(papers.filter(isOurs));
+    expect(
+      Object.fromEntries(
+        Object.entries(found).map(([name, { a, b }]) => [
+          name,
+          a > b ? "a" : "b",
+        ]),
+      ),
+    ).toEqual(readerShown);
+  });
 });

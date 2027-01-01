@@ -1,4 +1,4 @@
-import { frozen } from "@fair-copy/core";
+import { type Document, frozen } from "@fair-copy/core";
 import type { Reconciled } from "@fair-copy/core/reconcile";
 import { straight } from "../evals/src/bends.ts";
 import type { Paper } from "../evals/src/choice.ts";
@@ -6,17 +6,20 @@ import { scoreDocument } from "../evals/src/document.ts";
 import { scoreRows } from "../evals/src/rows.ts";
 import {
   type Answer,
+  columnsInDoubt,
   open,
   type Opened,
   settle,
   type Settled,
 } from "../site/src/desk/clerk.ts";
 import { nameIn, rowIn, rowsOf } from "../site/src/desk/fields.ts";
+import { fieldLabel } from "../site/src/desk/labels.ts";
 import type {
   DeskPaper,
   Drawn,
   Place,
   Placed,
+  Reader,
   Strip,
 } from "../site/src/desk/papers.ts";
 import { tableOf } from "../site/src/desk/places.ts";
@@ -160,8 +163,12 @@ export const drawn = (): Drawn => {
     .map((paper) => told(paper));
   const count = (of: (one: ReturnType<typeof told>) => number): number =>
     closed.reduce((sum, one) => sum + of(one), 0);
+  const shown = deskPapers(
+    papers.filter(({ entry }) => entry.source !== "cord"),
+  );
   return {
-    papers: deskPapers(papers.filter(({ entry }) => entry.source !== "cord")),
+    version: sha256(JSON.stringify(shown)).slice(0, 16),
+    papers: shown,
     closed: {
       papers: closed.length,
       values: count(({ evidence }) => evidence.length),
@@ -173,6 +180,7 @@ export const drawn = (): Drawn => {
 };
 
 export const drawnText = ({
+  version,
   papers,
   closed,
   records,
@@ -180,6 +188,7 @@ export const drawnText = ({
 }: Drawn): string =>
   [
     "{",
+    ` "version": ${JSON.stringify(version)},`,
     ` "closed": ${JSON.stringify(closed)},`,
     ` "records": ${JSON.stringify(records)},`,
     ` "attribution": ${JSON.stringify(attribution)},`,
@@ -368,7 +377,85 @@ const tableAnswersOfB = (papers: readonly Paper[]) => {
   return { tables, taken, lines, columns };
 };
 
-const isOurs = ({ entry }: Paper): boolean => entry.source === "generated";
+const columnsAsked = (papers: readonly Paper[]) => {
+  const asked = { columns: 0, papers: 0, cells: 0 };
+  const missing = { columns: 0, cells: 0 };
+  for (const { paper, opened, settled } of seenOn(papers)) {
+    const columns = columnsInDoubt(opened, {}, settled).filter(
+      ({ open: cells }) => cells.length > 1,
+    );
+    asked.papers += columns.length > 0 ? 1 : 0;
+    for (const { name, open: cells } of columns) {
+      const isMissing = rowsOf(paper.entry.truth).every((row) =>
+        ["absent", "not-looked-for"].includes(
+          row[name as keyof typeof row].status,
+        ),
+      );
+      asked.columns += 1;
+      asked.cells += cells.length;
+      missing.columns += isMissing ? 1 : 0;
+      missing.cells += isMissing ? cells.length : 0;
+    }
+  }
+  return { asked, missing };
+};
+
+export const inARow = ["supplierName", "number", "total"] as const;
+type Right = Record<Reader, number> & { of: number };
+
+export const rightInQuestion = (
+  papers: readonly Paper[],
+): Record<(typeof inARow)[number], Right> => {
+  const rightIn = (
+    { entry, doubtful }: Paper,
+    document: Document | null,
+    name: string,
+  ): boolean =>
+    scoreDocument(
+      entry.truth,
+      { document, confidence: {}, flagged: [] },
+      doubtful,
+      frozen.threshold,
+      straight,
+    ).values.some(({ path, verdict }) => path === name && verdict === "right");
+  const found = Object.fromEntries(
+    inARow.map((name) => [name, { a: 0, b: 0, of: 0 }]),
+  ) as Record<(typeof inARow)[number], Right>;
+  for (const { paper, settled } of seenOn(papers)) {
+    for (const name of inARow) {
+      if (
+        settled.open.some(({ path }) => path === name) &&
+        !paper.doubtful.has(name)
+      ) {
+        found[name].of += 1;
+        found[name].a += rightIn(paper, paper.a.document, name) ? 1 : 0;
+        found[name].b += rightIn(paper, paper.b.document, name) ? 1 : 0;
+      }
+    }
+  }
+  return found;
+};
+
+export const isOurs = ({ entry }: Paper): boolean =>
+  entry.source === "generated";
+
+const numbersOnThePages = (placed: readonly Placed[]): string[] => {
+  const count = (of: (one: Placed) => object): number =>
+    placed.reduce((total, one) => total + Object.keys(of(one)).length, 0);
+  const values = count((one) => one.values);
+  return rows(
+    [`A value with a place, on the ${String(placed.length)} papers`, "Of"],
+    [
+      [
+        "a side of its box is free of print, so a number can stand there",
+        partOf(
+          count(({ sides }) => sides),
+          values,
+        ),
+      ],
+    ],
+  );
+};
 
 export const report = (): string[] => {
   const papers = papersOf(split);
@@ -377,6 +464,7 @@ export const report = (): string[] => {
     papers.filter(isOurs),
   );
   const judged = taken.right + taken.wrong + taken["not on the paper"];
+  const { asked, missing } = columnsAsked(papers.filter(isOurs));
   return [
     ...sharesTable([
       seenOn(papers.filter(({ entry }) => chosen.has(entry.id))),
@@ -403,6 +491,37 @@ export const report = (): string[] => {
         ],
       ],
     ),
+    "",
+    ...rows(
+      [
+        `A whole column in question, on ${String(asked.papers)} papers of ours`,
+        "Of",
+      ],
+      [
+        [
+          "the paper has no such column",
+          partOf(missing.columns, asked.columns),
+        ],
+        ["cells that one tap then answers", partOf(missing.cells, asked.cells)],
+      ],
+    ),
+    "",
+    ...rows(
+      [
+        "A value of a row in question, on papers of ours",
+        "A is right",
+        "B is right",
+      ],
+      Object.entries(rightInQuestion(papers.filter(isOurs))).map(
+        ([name, { a, b, of }]) => [
+          fieldLabel(name, "invoice").toLowerCase(),
+          partOf(a, of),
+          partOf(b, of),
+        ],
+      ),
+    ),
+    "",
+    ...numbersOnThePages(json<Placed[]>(placedPath)),
   ];
 };
 
@@ -411,7 +530,9 @@ type Truth = {
   fields: Record<string, { at?: Box[] }>;
   rows: Record<string, { at?: Box[] }>[];
 };
-export type EveryPlace = Omit<Placed, "small" | "pages"> & { truth: Truth };
+export type EveryPlace = Omit<Placed, "small" | "pages" | "sides"> & {
+  truth: Truth;
+};
 
 const bounds = (place: readonly number[]): [number, number, number, number] => {
   const [across, down] = [0, 1].map((side) =>
@@ -447,16 +568,17 @@ const leftOut = (
   places: readonly Place[],
   { page, box }: Box,
   along: "width" | "height",
-): number => {
+): { first: number; last: number } => {
   const over = places.filter((place) => meets(place, { page, box }));
   const [start, end] = along === "width" ? [0, 2] : [1, 3];
   const [first, last] = [box[start] ?? 0, box[end] ?? 0];
   const edges = over.map(bounds);
-  return over.length === 0
-    ? 0
-    : (Math.max(0, Math.min(...edges.map((one) => one[start] ?? 0)) - first) +
-        Math.max(0, last - Math.max(...edges.map((one) => one[end] ?? 0)))) /
-        (last - first);
+  const share = (missing: number): number =>
+    over.length === 0 ? 0 : Math.max(0, missing) / (last - first);
+  return {
+    first: share(Math.min(...edges.map((one) => one[start] ?? 0)) - first),
+    last: share(last - Math.max(...edges.map((one) => one[end] ?? 0))),
+  };
 };
 const cuts = [
   ["width", "a twentieth", 0.05],
@@ -478,6 +600,7 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
   const at = {
     accepted: { there: 0, of: 0 },
     cut: cuts.map(() => ({ there: 0, of: 0 })),
+    below: { there: 0, of: 0 },
     asked: { there: 0, of: 0 },
   };
   const strip = {
@@ -513,7 +636,12 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
         )?.at ?? []
       );
     };
-    const strips = tableOf(opened, { ...one, pages: [], small: "" });
+    const strips = tableOf(opened, {
+      ...one,
+      pages: [],
+      small: "",
+      sides: {},
+    });
     strip.papers += strips.length > 0 ? 1 : 0;
     if (strips.length > 0) {
       for (const cell of one.truth.rows.flatMap((row) => Object.values(row))) {
@@ -533,7 +661,19 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
           for (const [which, [along, , least]] of cuts.entries()) {
             count(
               at.cut[which] ?? { there: 0, of: 0 },
-              boxes.some((box) => leftOut(places, box, along) > least),
+              boxes.some((box) => {
+                const { first, last } = leftOut(places, box, along);
+                return first + last > least;
+              }),
+            );
+          }
+          const inHeight = boxes
+            .map((box) => leftOut(places, box, "height"))
+            .filter(({ first, last }) => first + last > cuts[1][2]);
+          if (inHeight.length > 0) {
+            count(
+              at.below,
+              inHeight.every(({ first, last }) => last > first),
             );
           }
         }
@@ -559,6 +699,10 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
         `an accepted value whose box leaves out more than ${share} of its ${along}`,
         told(at.cut[which] ?? { there: 0, of: 0 }),
       ]),
+      [
+        "of those cut by more than a twentieth of their height, more below than above",
+        told(at.below),
+      ],
       ["a value in question that A gives stands there", told(at.asked)],
       [
         "papers that have a strip of the table",

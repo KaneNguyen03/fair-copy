@@ -34,7 +34,13 @@ from fair_copy_batch.desk.pictures import (
     small_name,
     smaller,
 )
-from fair_copy_batch.desk.places import Read
+from fair_copy_batch.desk.places import (
+    NUMBER_HIGH,
+    NUMBER_WIDE,
+    Read,
+    edges_of,
+    overlap,
+)
 from fair_copy_batch.guard import hostile
 from fair_copy_batch.guard.rules import RefusedFile, Word
 from fair_copy_batch.reader.pictures import damaged
@@ -120,6 +126,25 @@ def test_the_strip_holds_every_printed_cell_of_the_table(made: Made) -> None:
                     for page, first, last in strips
                 ), name
     assert cells > 300
+
+
+def test_a_number_never_stands_on_print() -> None:
+    papers, sides = words(), 0
+    for one in json.loads(PLACED.read_text()):
+        read = Read(papers[one["id"]])
+        for path, (at, side) in one["sides"].items():
+            page, *corners = one["values"][path][at]
+            left, top, right, bottom = edges_of(corners)
+            spot = {
+                "right": (right, top, right + NUMBER_WIDE, bottom),
+                "left": (left - NUMBER_WIDE, top, left, bottom),
+                "above": (left, top - NUMBER_HIGH, left + NUMBER_WIDE, top),
+            }[side]
+            assert min(spot[:2]) >= 0
+            assert spot[2] <= 1
+            assert not any(overlap(spot, line) for line in read.print_on(page))
+            sides += 1
+    assert sides > 400
 
 
 def faturas() -> Iterator[str]:

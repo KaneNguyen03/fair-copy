@@ -6,7 +6,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 MOCKUPS = Path("docs/design/mockups")
-TOKEN_SHEETS = frozenset({"document-tokens.css"})
+SITE_STYLES = Path("site/src/styles")
+TOKEN_SHEETS = frozenset({"document-tokens.css", "tokens.css"})
 minor_digits = {"USD": 2, "VND": 0, "IDR": 2}
 void_elements = frozenset(
     {
@@ -328,6 +329,19 @@ def declaration_problems(where: str, block: str) -> list[str]:
     return problems
 
 
+raw_length = re.compile(r"(?<![\w-])-?\d*\.?\d+(?:px|rem|em|pt|ch)\b")
+
+
+def length_problems(path: Path, text: str) -> list[str]:
+    body = re.sub(r"@media[^{]+\{", "", text)
+    return [
+        f"{path.as_posix()}: {match['property']} {match['value'].strip()!r} "
+        "is not a token"
+        for match in declaration.finditer(body)
+        if raw_length.search(match["value"])
+    ]
+
+
 def style_problems(path: Path, text: str) -> list[str]:
     name = path.as_posix()
     if path.suffix == ".css":
@@ -361,6 +375,11 @@ def check(root: Path) -> tuple[list[str], str]:
     drawn: dict[str, set[str]] = {}
     listed: dict[str, set[str]] = {}
     documents = lines = 0
+    for path in sorted((root / SITE_STYLES).glob("*.css")):
+        if path.name not in TOKEN_SHEETS:
+            text = path.read_text(encoding="utf-8")
+            problems.extend(style_problems(path.relative_to(root), text))
+            problems.extend(length_problems(path.relative_to(root), text))
     for path in sorted(folder.glob("*.css")) + sorted(folder.glob("*.html")):
         text = path.read_text(encoding="utf-8")
         name = path.relative_to(root).as_posix()

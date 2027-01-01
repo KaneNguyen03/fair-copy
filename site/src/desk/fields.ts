@@ -46,7 +46,9 @@ export const fieldAt = (
   }
   const [, row, cell] = cellAt.exec(path) ?? [];
   return row === undefined
-    ? ((document.fields as Record<string, unknown>)[path] as AnyField)
+    ? Object.hasOwn(document.fields, path)
+      ? (document.fields[path as keyof Document["fields"]] as AnyField)
+      : null
     : (rowsOf(document)[Number(row)]?.[cell as keyof Cells] ?? null);
 };
 

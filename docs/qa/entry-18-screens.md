@@ -1,6 +1,6 @@
 # Entry 18: the queue and the review
 
-Plan entry 18, in two pull requests. This log holds **18a**: the papers of the queue, their places and pictures, and the clerk's logic. There is no screen in it, and nothing for Kane to look at yet. Branch `KaneNguyen03/fc-18-screens` from `main` at `0544ca2`, after pull request 19 was merged. [screens.md](../screens.md) says what the figures mean.
+Plan entry 18, in two pull requests. This log holds **18a** first: the papers of the queue, their places and pictures, and the clerk's logic, without a screen. [**18b**](#18b-the-two-screens), the two screens, stands at the end. Branch `KaneNguyen03/fc-18-screens` from `main` at `0544ca2`, after pull request 19 was merged. [screens.md](../screens.md) says what the figures mean.
 
 No model ran and neither extractor read anything. No picture, key or reading of test was opened. The frozen records of entries 13 to 16 did not move, and no package was added.
 
@@ -161,3 +161,248 @@ One at a time, in a copy, with at most 2 GB of memory and a time limit. The comm
 - The places were counted once; the measure needs the true boxes of 150 papers and is not in CI. CI holds the twelve papers of ours in the queue: their places byte for byte, and every printed cell inside the strip.
 - FATURA's four pages were looked at by one pair of eyes.
 - The weight of the first view is an estimate from the files.
+
+# 18b: the two screens
+
+Branch `KaneNguyen03/fc-18b-screens` from `main` at `210d809`, after pull request 20 was merged. No model ran, nothing of test was opened, and nothing in `core/`, `evals/` or `db/` moved. One package was added, `axe-core` 4.14.1 (MPL-2.0), as Kane allowed for tests only; the lock gained that one, and a test looks for it in the built site.
+
+## The order of the work, on 1 January 2027 (UTC)
+
+| Time  | What                                                                                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 06:20 | the logic the screens needed first, and **the two screens on three papers; the first pictures went to the coordinator** before anything else was built |
+| 06:45 | six things mended, three questions answered, and the first full run in the browser                                                                     |
+| 07:20 | the review of 18a came first; 18b was then moved onto it                                                                                               |
+| 07:39 | the second pictures; they went to Kane                                                                                                                 |
+| 07:54 | the headline that counts what is left, the run as a CI job, the tests of the rendered screens                                                          |
+| 08:01 | the silent reader, the values nobody gives, twelve pictures; then the notes of the second look at 18a and the planted faults                           |
+
+## Commands
+
+| Command                                                                        | Result                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `npx --no-install vitest run site tools/desk.test.ts`                          | 78 passed                                                     |
+| `npm run build`, then `uv run python tools/site_run.py --browser <a Chromium>` | 112 states, no fault, in two to four minutes                  |
+| the same with `--shots`                                                        | twelve pictures in `docs/screens/`, listed with their licence |
+| `npm run desk -- report`, `npm run desk -- measure`                            | the tables of `docs/screens.md`                               |
+
+**How wide the supplier's name stands,** with the longest Vietnamese and the longest English name of the queue:
+
+| Window | CÔNG TY TNHH THIẾT BỊ VĂN PHÒNG VỌNG CẦM | Ashgrove Facilities Management and Cleaning Services Ltd |
+| ------ | ---------------------------------------- | -------------------------------------------------------- |
+| 320    | 213 px                                   | 213 px                                                   |
+| 390    | 283 px                                   | 283 px                                                   |
+| 768    | 425 px                                   | 425 px                                                   |
+| 1,024  | 353 px                                   | 377 px                                                   |
+| 1,280  | 609 px                                   | 633 px                                                   |
+
+No name is cut at any of them; long ones break onto a second line.
+
+**By keys alone** the front invoice is released after 3, 4, 2 and 3 Tabs at 390 pixels and 3, 7, 2 and 2 at 1,280.
+
+## What was wrong on the way
+
+- **The supplier's column was 54 pixels wide at 768,** found by the first full run. The row has two storeys there now.
+- **The fault of 18a came back in the form.** The screen said "not taken" and kept the refused answer to itself, so a disputed paper would have stayed released. The type check pointed there, since the new kind of question had no words yet.
+- **The run crashed when it had something to report.** A violation that no exception names ended it with an error instead of a sentence. Three planted faults showed it.
+- **"The focus is seen" looked at the wrong thing.** It asked whether the browser would draw a focus, not whether the styles leave it there. It reads the outline now.
+- **The page did not stay beside the questions** on FATURA's papers, where the line under it made it taller than the window.
+- **The question about a column** was asked about descriptions that both readers give on every line, and cut the table off at the right. Both are mended.
+- **The fonts weigh more than was said:** five files and 486 kB, not four and 406.
+
+## What axe says, and what it cannot say
+
+No violation in 112 states but one: a box on a picture smaller than 24 pixels, which the run excuses, since the card of the same question does the same. axe leaves 171 more such boxes open, and the contrast of 603 texts that something overlaps; the run works these out from the computed colours. The accessibility tree that was planned in its place was not taken up: axe checks names and roles, and the run finds every control by its name.
+
+## Each new gate seen failing
+
+One at a time, in a copy, with at most 2 GB of memory and a time limit. Those that begin with "browser" were held against the run with the built site.
+
+| Planted                                                              | Red | The first of them                                                                             |
+| -------------------------------------------------------------------- | --- | --------------------------------------------------------------------------------------------- |
+| answers of other readings are taken                                  | 1   | are dropped whole when they are old, cut off or something else                                |
+| an answer for a field that is not there is taken                     | 1   | lose what does not fit and keep the rest                                                      |
+| an answer that is none is handed on                                  | 1   | lose what does not fit and keep the rest                                                      |
+| a browser without a storage stops the page                           | 1   | are not needed: the page goes on without a storage                                            |
+| a refused text is forgotten when the page is opened again            | 1   | keep a typed text that core refuses, so that a dispute stands                                 |
+| a field is looked up by any name                                     | 1   | names no field                                                                                |
+| any address opens a paper                                            | 1   | are unknown when nobody here made them                                                        |
+| the headline counts all papers                                       | 1   | counts what is still to be done                                                               |
+| the headline knows no end                                            | 1   | tells the end as it is                                                                        |
+| a column is asked about that one reader's word shares with the other | 1   | is not offered for a column that both readers or the clerk have seen                          |
+| a tap for a line takes the next line too                             | 1   | takes B's for the open cells of one line and no other                                         |
+| a row shows the number as B has it                                   | 1   | shows, of a value in question, the reading that is right more often                           |
+| one phrase is missing                                                | 1   | has a phrase for every rule and state that core can give                                      |
+| a count on the page is written down                                  | 1   | counts what the rows hold, and moves with them                                                |
+| a hold is offered that is none                                       | 2   | counts what the rows hold, and moves with them                                                |
+| the closed receipts have a picture                                   | 1   | says three counts of the closed receipts and nothing else                                     |
+| a reason loses the record's side                                     | 1   | shows every reason of core, its two sides and what it waits for                               |
+| a question shows one reading twice                                   | 1   | opens each question at its address, with both readings                                        |
+| the licence is not linked                                            | 1   | credits FATURA beside its picture, with a link to the licence                                 |
+| what was typed is set as markup                                      | 1   | writes what was typed as text and never as markup                                             |
+| axe-core gets into the built site                                    | 1   | builds the queue and the review into one page                                                 |
+| a number stands on print                                             | 1   | test_the_places_are_what_the_frozen_mapper_makes_of_the_committed_words                       |
+| a raw size in the site's sheets                                      | 1   | test_the_mockups_add_up_and_use_only_tokens                                                   |
+| a picture of the screens is not listed                               | 1   | test_every_picture_of_the_screens_is_listed_and_no_other_lies_there                           |
+| browser: something is wider than its window                          | 2   | 320 px, queue: 379 px wide                                                                    |
+| browser: the supplier's column has no room                           | 2   | 768 px: a name has 193 px                                                                     |
+| browser: a name is cut                                               | 4   | 320 px: cut names ['Ashgrove Facilities Management and Cleaning Services Ltd in question', '… |
+| browser: print is too pale                                           | 2   | a paper of FATURA, 390 px, light: axe, color-contrast: 10, first .head-credit > .credit.mute… |
+| browser: a field to type in has no label                             | 10  | a paper on hold, 390 px, light: axe, label: 1, first #_r_0_                                   |
+| browser: a level of headings is left out                             | 8   | the queue, 390 px, light: headings [1, 4, 3, 4, 4, 4, 3, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4,… |
+| browser: an answer does not move the focus                           | 1   | a_paper_is_released ends: the focus is not on the next question; the page says #/paper/gener… |
+| browser: the focus is not seen                                       | 1   | by_keys_alone ends: 'Open an invoice on hold' has the focus and does not show it              |
+| browser: an answer needs a mouse                                     | 1   | by_keys_alone ends: no Tab leads to 'A reads'                                                 |
+| browser: a font comes from elsewhere                                 | 2   | a paper of FATURA, 390 px, light: asked the host/font.css                                     |
+| browser: a picture is missing                                        | 12  | a paper on hold, 390 px, light: no picture: the host/papers/none-generated-000372-1.webp      |
+| browser: the page scrolls away from the questions                    | 1   | a_foreign_paper ends: the page does not stay beside the questions; the page says #/paper/fat… |
+| browser: a layer lies over the buttons                               | 1   | a_paper_is_released ends: 'FATURA, CC BY 4.0' is covered                                      |
+| a silent reader is not named                                         | 1   | says which reader is silent, and why                                                          |
+| a value that nobody gives cannot be reached                          | 1   | leads to every header field, asked, settled or given by nobody                                |
+| a refused answer on a line that is left out is asked about           | 1   | asks nothing about a line that is left out, whatever was typed there                          |
+| a refused answer stands twice                                        | 1   | asks about a disputed value once, behind what the decision waits for                          |
+| a disputed value stands before what the decision waits for           | 1   | asks about a disputed value once, behind what the decision waits for                          |
+| a disputed value counts as what the decision waits for               | 1   | asks about a disputed value once, behind what the decision waits for                          |
+
+Two were green at first: the focus, told above, and the supplier's column, where the planted fault left 200 pixels; a harder one was planted. The last four are those that the second look at 18a had bent green.
+
+## After the review of pull request 21
+
+The independent review of `cff378e` passed with conditions: nine findings and eight notes. Kane approved the look on 1 January 2027. Each finding was seen here first, on a fresh build of `cff378e`, by a script that walks it in the browser.
+
+| Finding                               | Seen at `cff378e`                                                                                   | Now                                                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| S1, a value that stands               | "0, Date, Neither reader gives it" above two readings of 28 May 2026                                | "Both readers give it", no number; held on all 520                                                                 |
+| S2, three phrases                     | as the review says, and four more, see below                                                        | seven phrases changed                                                                                              |
+| S3, "a single answer"                 | six papers wait for one question; after its right answer core decides on four                       | "Six wait for one answer first."                                                                                   |
+| S4, a column that is there            | one button, the wrong one, and the table folded                                                     | "There is one" opens the table at the first open cell                                                              |
+| S4, taps on the receipt               | 13 answers, 39 taps, the table unfolded 13 times                                                    | 13 answers, 13 taps and one to open the table; the whole table is 36 and one                                       |
+| S5, a dispute that is refused         | the focus on the page itself; taking back was told as "Taken."                                      | the focus in the field; "Not taken: it is not a calendar date. 3 questions left."; "Taken back. 2 questions left." |
+| S6, clearing                          | the storage empty, the focus on the page itself, "Taken. 3 questions left." still there to be heard | "Your answers are cleared. Undo", the focus on it                                                                  |
+| S7, two tabs                          | of two papers answered in two tabs one was kept                                                     | both are, and each tab shows the other's                                                                           |
+| S8, text twice as large at 390 pixels | 151 pixels too wide, the picture over the name                                                      | neither                                                                                                            |
+| N1, the title                         | "Fair Copy" three times                                                                             | the paper, or the queue with what is left                                                                          |
+| N2, the language                      | "in question", "Description" and "Tax rate" called Vietnamese, a name within a reason not           | the names and readings alone                                                                                       |
+| N3, a text without a value            | struck through, and "Only reader B gives it" over the same text from both                           | "93.76, no value: it names no currency, and the document gives none", and "Only reader B gives a value"            |
+| N4, "everything matches"              | in the last sentence and the heading                                                                | "Nothing in the records speaks against it"                                                                         |
+| N5, a line left out                   | "Waits for the quantities" with nothing left to ask                                                 | no such line, and the last sentence names core's reason and the sums                                               |
+| N6, 590 of 615                        | the committed data has 596                                                                          | 596, printed by `npm run desk -- report`, which a test runs again                                                  |
+| N7, forced colours                    | the boxes yellow on the light paper                                                                 | their own red and green                                                                                            |
+
+Three things were found on the way and mended with them. At twice the text size the stamp lay over "3 to answer" in the queue. A reason's two sides had room for four letters a line. And a typed text longer than core allows would have been dropped when the page reads before it writes, and a disputed paper would have been free: it is kept now and core refuses it each time.
+
+### The phrases, each against a case that core gives
+
+Every reason was listed that core gives on the 129 papers of calibration with records, against all four rounds, before any answer and after eleven draws of made-up answers each: 6,192 decisions, 9,366 reasons. They were sorted by the kind of evidence under them. The table has the kind that says the most against the phrase. Two of the 24 never come: where no order is named, core either finds one by the total or says surely that it does not.
+
+| Rule and state           | Phrase before, where it moved          | Phrase now                                           | The paper                                                                    | The record                                           | Where                             |
+| ------------------------ | -------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------- |
+| supplier, told           | supplier is not on record              | supplier is not one on record, or not only one       | no tax number; name ashgrove facilities management and cleaning services ltd | several fit: two suppliers of that name              | generated-000360, answered        |
+| supplier, in doubt       |                                        | supplier on record, not yet certain                  | tax number: A reads nothing, B reads one; name penwick & dale printing ltd   | Penwick & Dale Printing Ltd                          | generated-000070                  |
+| supplier, not told       |                                        | supplier not settled                                 | no tax number; no name                                                       | nobody                                               | generated-000188, answered        |
+| bank account, told       | bank account is not the one on record  | bank account is not on record for this supplier      | (no bank) 042584                                                             | no account                                           | generated-vn1-000113, answered    |
+| bank account, in doubt   |                                        | bank account not settled                             | A reads GB84EXMP41375301242486, B reads nothing                              | GB84EXMP41375301242486                               | generated-000372                  |
+| bank account, not told   |                                        | bank account on record, none read                    | nothing                                                                      | GB83EXMP43115911258324                               | generated-000004, answered        |
+| duplicate, told          |                                        | looks like an invoice already entered                | number B82190; total £7,406.86; date 2026-03-03                              | number B821901; total £7,406.86; date 2026-02-24     | generated-long-000026             |
+| duplicate, in doubt      |                                        | may be an invoice already entered                    | number: A reads nothing, B reads B97709                                      | number B97709                                        | generated-000070                  |
+| duplicate, not told      | not yet compared with earlier invoices | not fully compared with earlier invoices             | number: A reads S1264928, B reads SIL264928; total £3,836.09                 | no earlier invoice with what was read                | generated-000020                  |
+| purchase order, told     |                                        | purchase order cannot be used                        | PO833827                                                                     | another supplier's; on others: closed, no such order | generated-000164                  |
+| purchase order, in doubt |                                        | purchase order may not be usable                     | 4521127362, the supplier in doubt                                            | another supplier's                                   | generated-000459, round 2         |
+| purchase order, not told |                                        | purchase order not settled                           | A reads PO243521, B reads PO243621                                           | not looked up                                        | generated-000020                  |
+| no order named, told     |                                        | names no order, and no single one fits               | no order number; total £5,258.02                                             | 2 open orders near this total; on others: 0          | generated-000066                  |
+| no order named, in doubt | names no order, and perhaps none fits  | names no order, and perhaps no single one fits       | no order number; total £219.12, the supplier in doubt                        | 2 open orders near this total                        | generated-000468, round 3         |
+| no order named, not told |                                        | names no order                                       | core never gives it                                                          |                                                      |                                   |
+| amount, told             |                                        | amount differs from the order                        | £492.83                                                                      | £497.81                                              | generated-000039                  |
+| amount, in doubt         |                                        | amount may differ from the order                     | £1.00, the supplier in doubt                                                 | £175.38                                              | generated-000070, answered        |
+| amount, not told         |                                        | amount not settled                                   | nothing                                                                      | £308.62                                              | generated-000008, answered        |
+| line items, told         | quantities differ from the order       | ordered, received and invoiced quantities differ     | 1, 12                                                                        | 1 ordered, 1 received; 12 ordered, 11 received       | generated-000039                  |
+| line items, in doubt     | quantities may differ from the order   | ordered, received and invoiced quantities may differ | the lines A alone reads; the supplier in doubt                               | on one line another number received than ordered     | generated-long-000155, round 3    |
+| line items, not told     | quantities not settled                 | quantities not fully compared with the order         | 2                                                                            | 1 ordered, 1 received; 2 ordered, 2 received         | generated-000008, a line left out |
+| found by total, told     |                                        | order found by its total                             | no order number; total £1,759.63                                             | £1,759.63                                            | generated-000004                  |
+| found by total, in doubt |                                        | order perhaps found by its total                     | no order number; total £1,058.39, the supplier in doubt                      | £1,058.39                                            | generated-000555                  |
+| found by total, not told |                                        | order not found by its total                         | core never gives it                                                          |                                                      |                                   |
+
+The seller's tax numbers are left out of the table. A test holds the six phrases whose kind of evidence had spoken against them (`tools/desk.test.ts`).
+
+### What the run now sees
+
+It had looked at colours, names and focus and not at what the page says. In every state the heading, the last sentence, the spoken sentence, the title and the order of the lines are now held against the stamp and the count of open questions; what a visitor must see has to be visible; and no text may lie under something else. Boxes are measured in the screenshot: on all four sides of the place that `placed.json` names there has to be the colour of a box. A cut is laid over the print of its page and has to show the same print with the mark around it.
+
+Of the reviewer's sixteen bends ten are faults that had stayed green in the tests and in the run. Each is red now, in the run, in a test or in both; they begin with R in the table below. Two are no fault today:
+
+- **A paper that opens without scrolling up.** The focus goes to the paper's name, and the browser brings into sight what has the focus. The line that scrolls only puts it at the top of the window.
+- **A place on two pages, cut with the other's box.** No value of the sixteen papers stands on two pages. The cut is of the first place's page, and the marks of other pages are left out of it.
+
+| Planted                                                       | Red | The first of them                                                                                               |
+| ------------------------------------------------------------- | --- | --------------------------------------------------------------------------------------------------------------- |
+| R1 a paper that needs review is headed as if it matched       | 1   | heads and ends each paper with how it stands                                                                    |
+| browser: R1 the same                                          | 2   | one answer given, 390 px, light: Needs review is headed Nothing in the shop's records speaks against it         |
+| browser: R2 every box stands one line too low                 | 89  | generated-000049: the box of supplierAddress does not stand on its print                                        |
+| R3 an answer is named after the other reader                  | 1   | names beside an answer the reader whose reading it is                                                           |
+| browser: R3 the same                                          | 1   | a_paper_is_released ends: 'GB84 EXMP 4137 5301 2424 86, as reader A has it' is not to be seen                   |
+| R4 a name in question looks sure in the queue                 | 1   | marks each name, number and total in question, and no other                                                     |
+| browser: R4 the mark of what is in question is hidden         | 18  | a Vietnamese paper, 390 px, light: not to be seen: in-doubt-mark in question                                    |
+| browser: R5 why an answer is refused cannot be seen           | 1   | a_paper_is_released ends: 'Not taken: it holds no account number.' is not to be seen                            |
+| browser: R6 the boxes of questions cannot be seen             | 84  | generated-000070: the box of tax does not stand on its print                                                    |
+| browser: R6 there are no boxes of questions                   | 190 | generated-000049: no box for supplierAddress                                                                    |
+| R8 a place on page two is cut out of page one                 | 1   | cuts a place on page two out of page two                                                                        |
+| browser: R8 the same                                          | 2   | generated-long-000026: the cut of bankAccount shows other print                                                 |
+| R9 the record's account is not on the card                    | 1   | shows the record's account on the card of the bank account                                                      |
+| browser: R9 the record's account cannot be seen               | 1   | a_paper_is_released ends: 'On record GB84EXMP41375301242486 (supplier 3)' is not to be seen                     |
+| R11 the lines stand last first                                | 1   | have the lines in the paper's order                                                                             |
+| browser: R11 the same                                         | 18  | a Vietnamese paper, 390 px, light: lines stand 11,10,9,8,7,6,5,4,3,2,1                                          |
+| R15 a column is asked about for one cell alone                | 1   | ask about a column only where it is open on two lines or more                                                   |
+| a value that stands says that nobody gives it                 | 1   | says of every value that stands that both readers give it                                                       |
+| a value that stands has a number                              | 1   | says of every value that stands that both readers give it                                                       |
+| a text without a value is only struck through                 | 1   | says that no value was made of a text, and why                                                                  |
+| a phrase says less than core compared                         | 1   | says no more than core found: core compared what was read                                                       |
+| the last sentence leaves core's reason out                    | 1   | waits for nothing when nothing is left to ask                                                                   |
+| a paper waits for what nobody can answer                      | 1   | waits for nothing when nothing is left to ask                                                                   |
+| the second answer to a column leads nowhere                   | 1   | offers both answers to a column, and the second opens the table                                                 |
+| an answer in a line leads to the first card                   | 2   | is the next cell of the line, then the next line, to the table's end                                            |
+| browser: the same                                             | 1   | a_table_by_single_taps ends: after 1 answers a line is open and the visitor is not in the table                 |
+| browser: the table folds after an answer                      | 1   | a_table_by_single_taps ends: what has the focus is out of sight                                                 |
+| browser: the focus is on the line and not on the cell         | 1   | a_table_by_single_taps ends: the first open cell is not opened                                                  |
+| browser: a refused answer loses the focus                     | 1   | a_paper_is_released ends: the field lost the focus                                                              |
+| browser: a refusal is told as taken                           | 1   | a_paper_is_released ends: nobody says so                                                                        |
+| browser: taking back is told as taken                         | 1   | a_paper_is_released ends: nobody says: taken back                                                               |
+| browser: the spoken count is the one before the answer        | 6   | one answer given, 390 px, light: says Taken. 3 questions left. with 2 open                                      |
+| browser: an old sentence stays after clearing                 | 1   | a_paper_is_released ends: an old sentence stays after clearing                                                  |
+| browser: clearing cannot be undone                            | 1   | a_paper_is_released ends: the focus is not on the way back                                                      |
+| browser: an old way back stays after an answer                | 1   | a_paper_is_released ends: an old way back stays                                                                 |
+| browser: the page writes without reading                      | 1   | two_tabs ends: of two tabs' answers these are kept: {'supplierAddress': 'b', 'total': 'b'}                      |
+| browser: the page does not hear another tab                   | 1   | two_tabs ends: waited in vain for the other tab's answer                                                        |
+| answers of another version clear this tab                     | 1   | are none of ours when they are old, cut off or something else                                                   |
+| browser: the picture lies over the name                       | 27  | a paper on hold, text twice as large, 390 px, light: IMG lies over Invoice · invented · damaged: stain, medium… |
+| browser: the form is wider than the window                    | 8   | a paper on hold, text twice as large, 541 px, light: 151 px wider than the window                               |
+| browser: the stamp lies over what is left to answer           | 5   | the queue, text twice as large, 390 px, light: stamp stamp-hold lies over 3 to answer                           |
+| browser: every page has the same title                        | 14  | a paper on hold, 390 px, light: titled Fair Copy                                                                |
+| a name in question is no name in the title                    | 1   | names the paper, and marks a name or number in question                                                         |
+| the mark beside a name is called Vietnamese                   | 1   | marks what is Vietnamese, and nothing else, as Vietnamese                                                       |
+| a name within a reason is not called Vietnamese               | 1   | marks what is Vietnamese, and nothing else, as Vietnamese                                                       |
+| browser: the boxes lose their colours when colours are forced | 2   | generated-000372: the box of bankAccount does not stand on its print                                            |
+| browser: the mark in a cut stands one line too low            | 29  | generated-000049: the cut of lineItems.2.amount marks other print                                               |
+| browser: the same refusal twice is said once                  | 1   | a_paper_is_released ends: a second refusal is not said                                                          |
+
+Those that begin with "browser" were held against the run. Two were green at first. The way through the table ended without a word when an answer led out of it; it now has to reach the table's end. And the stamp that was to lie over the text did not; the arrangement of `cff378e` was planted instead. The 43 faults above were planted again on the new code and are red. One of them had to be planted elsewhere, since the text that a visitor typed is now set in another place.
+
+### Commands, this round
+
+| Command                                                                        | Result                                                                                                                                          |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npx --no-install vitest run`                                                  | 1,121 passed                                                                                                                                    |
+| `uv run python -m pytest tools batch/tests/test_desk.py`                       | 268 passed                                                                                                                                      |
+| `npm run build`, then `uv run python tools/site_run.py --browser <a Chromium>` | 133 states, no fault, each time it ran to its end; four to seven minutes on a busy machine. One more was cut off by a time limit of ten minutes |
+| the same with `--shots`                                                        | twelve pictures in `docs/screens/`, taken again                                                                                                 |
+| `npm run desk -- report`                                                       | the tables of `docs/screens.md`, with the 596 of 615                                                                                            |
+
+**The first run in CI hung.** In a full Chrome a tab in the background draws nothing, so the way with two tabs waited for a picture that never came, until the job's ten minutes were over. The small browser used here until then draws in every tab. The tab in use is brought to the front now, each command to the browser has a limit of 60 seconds, and the name of a way is printed before it starts. The full Chromium was then run here over all 133 states without a fault.
+
+`core/`, `evals/` and `db/` did not move.
+
+## Not verified
+
+- Nobody has used the page with a screen reader.
+- Only Chromium has run it, here 159 and in CI the Chrome of GitHub's image. No Firefox and no Safari.
+- No visitor has been watched. What the ten seconds tell was judged by the coordinator and by Kane, who approved the look on 1 January 2027.
+- The site is not deployed, so its headers, its caching and its weight over a network are entry 28's.
