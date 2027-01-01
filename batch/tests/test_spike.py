@@ -311,8 +311,11 @@ def test_failure_summary_names_a_fault_of_the_guard_and_no_path() -> None:
             "OSError: [Errno 28]"
         ),
         "ModuleNotFoundError: No module named 'PIL'": "ModuleNotFoundError",
-        "OwnFault: a drawn page could not be written": (
+        "OwnFault: a drawn page could not be written: '/runner/work/page.png'": (
             "OwnFault: a drawn page could not be written"
+        ),
+        "the process with the limits could not write its answer": (
+            "the process with the limits could not write its answer"
         ),
         "Harbour soup": "(message withheld)",
     }

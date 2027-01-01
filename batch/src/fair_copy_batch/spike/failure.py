@@ -21,7 +21,7 @@ own_message = re.compile(
 )
 fault_of_the_guard = re.compile(
     r"\w*(?:Error|Fault)\b(?:: \[Errno \d+\]|: a drawn page could not be written)?"
-    r"|the process with the limits ended by an error of its own"
+    r"|the process with the limits could not write its answer"
 )
 
 

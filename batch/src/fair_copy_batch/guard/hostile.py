@@ -64,12 +64,12 @@ def padded_png(size: int) -> bytes:
     return png(None, *parts)
 
 
-def packed_text(count: int, name: bytes = b"note") -> bytes:
-    return chunk(b"zTXt", name + b"\0\0" + zeros(count))
+def packed_text(count: int, behind: bytes = b"") -> bytes:
+    return chunk(b"zTXt", b"note\0\0" + zeros(count) + behind)
 
 
-def packed_profile(count: int) -> bytes:
-    return chunk(b"iCCP", b"screen\0\0" + zeros(count))
+def packed_profile(count: int, behind: bytes = b"") -> bytes:
+    return chunk(b"iCCP", b"screen\0\0" + zeros(count) + behind)
 
 
 def text_that_breaks_off() -> bytes:
@@ -350,6 +350,18 @@ PICTURES: dict[str, tuple[Build, Word | None]] = {
         lambda: png(None, *([text_that_breaks_off()] * 300)),
         Word.TOO_MUCH_PACKED,
     ),
+    "a PNG with a long packed text and a byte behind its end": (
+        lambda: png(None, packed_text(70_000, b"x")),
+        None,
+    ),
+    "a PNG with a long profile and a byte behind its end": (
+        lambda: png(None, packed_profile(140_000, b"x")),
+        None,
+    ),
+    "a PNG with too much packed and bytes behind its end": (
+        lambda: png(None, packed_text(MOST_PACKED + 1, bytes(70_000))),
+        Word.TOO_MUCH_PACKED,
+    ),
     "a PNG with a damaged packed text": (lambda: png(None, damaged(b"zTXt")), None),
     "a PNG with a damaged profile": (lambda: png(None, damaged(b"iCCP")), None),
     "a PNG with a text that only says it is packed": (
@@ -404,6 +416,14 @@ DOCUMENTS: dict[str, tuple[Build, Word | None]] = {
     "a page as large as it may be": (
         lambda: pdf((Sheet(width=3839, height=3840),)),
         None,
+    ),
+    "a page as wide as a PNG may be": (
+        lambda: pdf((Sheet(width=479_999, height=1),)),
+        None,
+    ),
+    "a page a point wider than a PNG may be": (
+        lambda: pdf((Sheet(width=480_000, height=1),)),
+        Word.TOO_MANY_PIXELS,
     ),
     "a large page behind a small one": (
         lambda: pdf((Sheet(), Sheet(width=9000, height=9000))),

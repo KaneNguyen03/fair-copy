@@ -60,7 +60,9 @@ def packed_part(kind: bytes, body: bytes) -> bytes:
 def unpacked_size(packed: bytes, room: int) -> int:
     unpacker, size = zlib.decompressobj(), 0
     try:
-        while packed and size <= room:
+        for _ in range(room // STEP + 2):
+            if unpacker.eof or not packed or size > room:
+                break
             size += len(unpacker.decompress(packed, STEP))
             packed = unpacker.unconsumed_tail
     except zlib.error:

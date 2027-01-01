@@ -6,6 +6,7 @@ import struct
 import subprocess
 import sys
 import time
+import zlib
 from collections import Counter
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -16,9 +17,9 @@ import pytest
 from fair_copy_batch.generator.generate import build, drawn_of
 from fair_copy_batch.generator.hidden import HIDDEN, hidden_data
 from fair_copy_batch.generator.render import TEMPLATES, render
-from fair_copy_batch.guard import child, door, hostile, pdf, rules, strangers
+from fair_copy_batch.guard import child, door, header, hostile, pdf, rules, strangers
 from fair_copy_batch.guard.__main__ import main as command
-from fair_copy_batch.guard.apart import apart
+from fair_copy_batch.guard.apart import CHILD, apart
 from fair_copy_batch.guard.header import Header, look
 from fair_copy_batch.guard.refusals import lines_of
 from fair_copy_batch.guard.rules import (
@@ -31,6 +32,7 @@ from fair_copy_batch.guard.rules import (
     Word,
 )
 from fair_copy_batch.guard.trial import SCANS, SCANS_SECONDS
+from fair_copy_batch.guard.trial import main as trial
 from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.public import archive, parquet
 from fair_copy_batch.public.web import Refused
@@ -183,6 +185,74 @@ def test_the_look_at_a_header_takes_no_time(name: str) -> None:
     assert time.process_time() - started < 0.2
 
 
+class Counted:
+    def __init__(self) -> None:
+        self.inner = zlib.decompressobj()
+        self.after_the_end = 0
+
+    @property
+    def eof(self) -> bool:
+        return self.inner.eof
+
+    @property
+    def unconsumed_tail(self) -> bytes:
+        return self.inner.unconsumed_tail
+
+    def decompress(self, packed: bytes, most: int) -> bytes:
+        self.after_the_end += self.inner.eof
+        return self.inner.decompress(packed, most)
+
+
+SIZES = [
+    header.STEP * steps + more
+    for steps in (0, 1, 2, 16)
+    for more in (-1, 0, 1)
+    if steps or more >= 0
+]
+
+
+@pytest.mark.parametrize("behind", [b"", b"x", bytes(70_000)])
+@pytest.mark.parametrize("level", [0, 9])
+@pytest.mark.parametrize("size", SIZES)
+def test_a_packed_text_counts_for_what_comes_out_of_it(
+    size: int, level: int, behind: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    unpacker = Counted()
+    packed = zlib.compress((b"thank you " * (size // 10 + 1))[:size], level) + behind
+    monkeypatch.setattr(zlib, "decompressobj", lambda: unpacker)
+    if size > MOST_PACKED:
+        with pytest.raises(RefusedFile, match="too large"):
+            header.unpacked_size(packed, MOST_PACKED)
+    else:
+        assert header.unpacked_size(packed, MOST_PACKED) == size
+    assert unpacker.after_the_end == 0
+
+
+class Endless:
+    eof = False
+
+    def __init__(self, gives: bytes) -> None:
+        self.gives = gives
+        self.rounds = 0
+        self.unconsumed_tail = b"the same again"
+
+    def decompress(self, packed: bytes, most: int) -> bytes:
+        self.rounds += 1
+        assert self.rounds < 100, "the look goes on and on"
+        return self.gives
+
+
+@pytest.mark.parametrize("gives", [b"", b"x", bytes(header.STEP)])
+def test_the_look_ends_whatever_the_unpacker_hands_back(
+    gives: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    unpacker = Endless(gives)
+    monkeypatch.setattr(zlib, "decompressobj", lambda: unpacker)
+    word = word_of(lambda: header.unpacked_size(b"packed", MOST_PACKED))
+    assert word == (Word.TOO_MUCH_PACKED if len(gives) == header.STEP else None)
+    assert unpacker.rounds <= MOST_PACKED // header.STEP + 2
+
+
 def test_the_same_bomb_without_the_guard_takes_it(tmp_path: Path) -> None:
     build, _ = hostile.PICTURES["a PNG of 30,000 by 30,000"]
     source = build()
@@ -196,6 +266,8 @@ CHILDREN = {
     "sleeps": ("import time; time.sleep(60)", 2.0, Word.TOO_LONG),
     "dies": ("import os; os.abort()", SECONDS, Word.DIED),
     "goes without a word": ("", SECONDS, Word.DIED),
+    "is ended by a library": ("import os; os._exit(1)", SECONDS, Word.DIED),
+    "falls over an error of Python": ("raise MemoryError", SECONDS, Word.DIED),
 }
 
 
@@ -214,12 +286,18 @@ def test_a_child_that_gives_no_answer_has_a_word_of_its_own(
     assert word_of(act) == word
 
 
-def test_the_exit_of_a_child_that_died_is_told_and_nothing_else(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("text", "ending"),
+    [("import os; os.abort()", "signal 6"), ("import os; os._exit(1)", "exit 1")],
+)
+def test_the_exit_of_a_child_that_died_is_told_and_nothing_else(
+    text: str, ending: str, tmp_path: Path
+) -> None:
     script = tmp_path / "child.py"
-    script.write_text("import os; os.abort()")
+    script.write_text(text)
     with pytest.raises(rules.RefusedFile) as died:
         apart("picture", "png", hostile.png(), tmp_path, script=script)
-    assert died.value.told() == {"refused": Word.DIED, "ending": "signal 6"}
+    assert died.value.told() == {"refused": Word.DIED, "ending": ending}
     broken = rules.RefusedFile(Word.BROKEN, "OSError")
     assert broken.told() == {"refused": Word.BROKEN}
 
@@ -228,19 +306,47 @@ def without_its_module(_: Path) -> object:
     return door.normalised(hostile.png(), 1600)
 
 
-def without_room_on_the_disk(folder: Path) -> object:
-    (folder / "page-0.png").symlink_to("/dev/full")
-    return apart("document", "pdf", hostile.pdf(), folder)
-
-
 def with_a_limit_the_system_does_not_take(folder: Path) -> object:
     return apart("picture", "png", hostile.png(), folder, memory=1 << 70)
 
 
-def with_an_error_outside_the_file(folder: Path) -> object:
+def after(folder: Path, before: str) -> object:
     script = folder / "child.py"
-    script.write_text("raise MemoryError")
-    return apart("picture", "png", hostile.png(), folder, script=script)
+    script.write_text(
+        f"import json, runpy, sys\n{before}\n"
+        f"runpy.run_path({str(CHILD)!r}, run_name='__main__')\n"
+    )
+    return apart("document", "pdf", hostile.pdf(), folder, script=script)
+
+
+WITHOUT_PDFIUM = """
+class Gone:
+    def find_spec(self, name, path=None, target=None):
+        if name == "pypdfium2":
+            raise OSError("libpdfium.so: cannot open shared object file")
+sys.meta_path.insert(0, Gone())
+"""
+WITHOUT_ROOM_ON_THE_DISK = """
+import resource
+resource.setrlimit(resource.RLIMIT_FSIZE, (1000, 1000))
+"""
+WITHOUT_ROOM_FOR_THE_ANSWER = """
+given = json.loads(sys.argv[1])
+given["said"] = "/dev/full"
+sys.argv[1] = json.dumps(given)
+"""
+
+
+def without_the_library_of_pdfium(folder: Path) -> object:
+    return after(folder, WITHOUT_PDFIUM)
+
+
+def without_room_on_the_disk(folder: Path) -> object:
+    return after(folder, WITHOUT_ROOM_ON_THE_DISK)
+
+
+def without_room_for_its_answer(folder: Path) -> object:
+    return after(folder, WITHOUT_ROOM_FOR_THE_ANSWER)
 
 
 @pytest.mark.parametrize(
@@ -249,7 +355,8 @@ def with_an_error_outside_the_file(folder: Path) -> object:
         (without_its_module, "ModuleNotFoundError: No module named 'PIL'"),
         (without_room_on_the_disk, "a drawn page could not be written"),
         (with_a_limit_the_system_does_not_take, "OverflowError"),
-        (with_an_error_outside_the_file, "an error of its own"),
+        (without_the_library_of_pdfium, "OSError: libpdfium.so"),
+        (without_room_for_its_answer, "could not write its answer"),
     ],
 )
 def test_a_fault_of_our_own_is_no_word_about_the_file(
@@ -257,6 +364,36 @@ def test_a_fault_of_our_own_is_no_word_about_the_file(
 ) -> None:
     with pytest.raises(rules.OwnFaultError, match=name):
         act(tmp_path)
+
+
+def test_a_page_that_finds_no_memory_while_it_is_written_is_no_fault_of_ours(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(cv2, "imwrite", lambda *_: False)
+    page = np.zeros((30, 40, 3), dtype=np.uint8)
+    with pytest.raises(MemoryError):
+        child.keep(page, tmp_path / "page-0.png")
+    with pytest.raises(child.OwnFault, match="could not be written"):
+        child.keep(page, Path("/dev/full"))
+
+
+@pytest.mark.parametrize("error", [ImportError, OSError, ValueError])
+def test_whatever_goes_wrong_over_what_the_file_holds_is_the_files(
+    error: type[Exception],
+) -> None:
+    with pytest.raises(child.Refusal) as refusal, child.what_the_file_holds():
+        raise error
+    assert refusal.value.told == {"word": Word.BROKEN, "detail": error.__name__}
+
+
+def test_a_run_without_a_reader_names_a_picture_that_the_door_refuses(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "one").write_bytes(hostile.PICTURES["a PNG of 30,000 by 30,000"][0]())
+    assert trial(["--pictures", str(tmp_path), "--split", "dev"]) == 1
+    said = capsys.readouterr().out.splitlines()
+    assert said[0] == "0 pictures of dev come out as they came out before"
+    assert said[-1] == f"one: {Word.TOO_MANY_PIXELS} (30000 by 30000)"
 
 
 def test_a_decoder_that_sees_another_size_is_not_believed(tmp_path: Path) -> None:
@@ -572,6 +709,12 @@ def test_a_page_of_a_column_unpacks_to_its_bound_and_no_further(codec: int) -> N
     data = b"\xff\xff\xff\xff\x0f" + b"\x00\x00" if codec == 1 else whole
     with pytest.raises(Refused, match="more than"):
         parquet.unpack(codec, data, 1000)
+
+
+def test_a_page_of_a_column_with_a_size_below_nought_is_refused() -> None:
+    page = b"\x15\x04\x25\x11\x4c\x15\x00\x00\x00"
+    with pytest.raises(Refused, match="below nought"):
+        parquet.strings(parquet.Chunk(0, len(page), 0, 0), page)
 
 
 @pytest.mark.parametrize("cut", [8, 20])

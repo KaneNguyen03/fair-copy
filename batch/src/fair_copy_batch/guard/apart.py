@@ -11,6 +11,7 @@ from fair_copy_batch.guard.rules import (
     MEMORY,
     MOST_PAGES,
     MOST_PIXELS,
+    MOST_SIDE,
     SECONDS,
     OwnFaultError,
     RefusedFile,
@@ -19,7 +20,7 @@ from fair_copy_batch.guard.rules import (
 
 CHILD = Path(__file__).with_name("child.py")
 ONE_THREAD = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
-ERROR_OF_PYTHON = 1
+NO_ANSWER = 74
 
 
 def ending(code: int) -> str:
@@ -49,6 +50,8 @@ def apart(
         "memory": memory,
         "most pages": MOST_PAGES,
         "most pixels": MOST_PIXELS,
+        "most side": MOST_SIDE,
+        "no answer": NO_ANSWER,
         "drawn at": DRAWN_AT,
         "least points": LEAST_POINTS,
         "contrast": LEAST_CONTRAST,
@@ -65,8 +68,8 @@ def apart(
         )
     except subprocess.TimeoutExpired as error:
         raise RefusedFile(Word.TOO_LONG, f"{seconds:g} seconds") from error
-    if done.returncode == ERROR_OF_PYTHON:
-        raise OwnFaultError("the process with the limits ended by an error of its own")
+    if done.returncode == NO_ANSWER:
+        raise OwnFaultError("the process with the limits could not write its answer")
     if done.returncode != 0 or not said.is_file():
         raise RefusedFile(Word.DIED, ending(done.returncode))
     answer = json.loads(said.read_text())

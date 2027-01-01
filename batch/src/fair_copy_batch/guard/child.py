@@ -1,10 +1,12 @@
 import ctypes
 import json
 import math
+import os
 import resource
 import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
+from importlib import import_module
 from io import BytesIO
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -36,7 +38,7 @@ class OwnFault(Exception):
 def what_the_file_holds() -> Iterator[None]:
     try:
         yield
-    except (Refusal, OwnFault, MemoryError, ImportError):
+    except (Refusal, OwnFault, MemoryError):
         raise
     except Exception as error:
         raise Refusal(BROKEN, type(error).__name__) from error
@@ -97,7 +99,7 @@ def luminance(picture: "NDArray[np.uint8]") -> "NDArray[np.float64]":
 
     share = picture.astype(float) / 255
     linear = np.where(share <= 0.03928, share / 12.92, ((share + 0.055) / 1.055) ** 2.4)
-    return np.asarray(linear @ np.array([0.0722, 0.7152, 0.2126]), dtype=np.float64)
+    return np.asarray((linear * [0.0722, 0.7152, 0.2126]).sum(axis=-1))
 
 
 def contrast(place: "NDArray[np.uint8]") -> float:
@@ -175,13 +177,26 @@ def hidden_on(
     return found
 
 
-def drawn_size(page: "pypdfium2.PdfPage", scale: float) -> int:
+def drawn_size(page: "pypdfium2.PdfPage", scale: float) -> tuple[int, int]:
     width, height = page.get_size()
-    return int(math.ceil(width * scale) * math.ceil(height * scale))
+    return math.ceil(width * scale), math.ceil(height * scale)
 
 
-def by_pdfium(given: Given) -> dict[str, object]:
+def keep(picture: "NDArray[np.uint8]", path: Path) -> None:
     import cv2
+
+    if cv2.imwrite(str(path), picture):
+        return
+    try:
+        with path.open("wb") as sink:
+            os.posix_fallocate(sink.fileno(), 0, picture.nbytes)
+    except OSError as error:
+        message = f"a drawn page could not be written: {error}"
+        raise OwnFault(message) from error
+    raise MemoryError
+
+
+def opened(given: Given) -> "pypdfium2.PdfDocument":
     import pypdfium2
     from pypdfium2 import raw
 
@@ -194,17 +209,25 @@ def by_pdfium(given: Given) -> dict[str, object]:
     if raw.FPDF_GetSecurityHandlerRevision(document) != -1:
         raise Refusal(ENCRYPTED)
     document.init_forms()
+    return document
+
+
+def by_pdfium(given: Given) -> dict[str, object]:
+    document = opened(given)
     if len(document) > given["most pages"]:
         raise Refusal(TOO_MANY_PAGES)
     scale = given["drawn at"] / 72
     pages = [document[at] for at in range(len(document))]
-    if sum(drawn_size(page, scale) for page in pages) > given["most pixels"]:
+    sizes = [drawn_size(page, scale) for page in pages]
+    if (
+        sum(width * height for width, height in sizes) > given["most pixels"]
+        or max(map(max, sizes), default=0) > given["most side"]
+    ):
         raise Refusal(TOO_MANY_PIXELS)
     hidden: list[dict[str, object]] = []
     for at, page in enumerate(pages):
         picture = page.render(scale=scale).to_numpy()
-        if not cv2.imwrite(str(Path(given["folder"]) / f"page-{at}.png"), picture):
-            raise OwnFault("a drawn page could not be written")
+        keep(picture, Path(given["folder"]) / f"page-{at}.png")
         for what, boxes in hidden_on(page, picture, given).items():
             lefts, tops, rights, bottoms = zip(*boxes, strict=True)
             edges = (min(lefts), min(tops), max(rights), max(bottoms))
@@ -220,6 +243,8 @@ def by_pdfium(given: Given) -> dict[str, object]:
 
 
 def document(given: Given) -> dict[str, object]:
+    for library in ("cv2", "pypdfium2"):
+        import_module(library)
     with what_the_file_holds():
         return by_pdfium(given)
 
@@ -242,4 +267,8 @@ def answer(given: Given) -> dict[str, object]:
 
 if __name__ == "__main__":
     given = json.loads(sys.argv[1])
-    Path(given["said"]).write_text(json.dumps(answer(given)))
+    said = json.dumps(answer(given))
+    try:
+        Path(given["said"]).write_text(said)
+    except OSError:
+        sys.exit(given["no answer"])

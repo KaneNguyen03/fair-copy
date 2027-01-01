@@ -247,6 +247,9 @@ def strings(
     while reader.at < len(data):
         header = reader.structure()
         size = integer(header, 3)
+        if size < 0:
+            message = "a page of a Parquet column has a size below nought"
+            raise Refused(message)
         body = data[reader.at : reader.at + size]
         reader.at += size
         kind = integer(header, 1)
