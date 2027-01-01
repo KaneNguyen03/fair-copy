@@ -212,13 +212,13 @@ SIZES = [
 
 
 @pytest.mark.parametrize("behind", [b"", b"x", bytes(70_000)])
-@pytest.mark.parametrize("level", [0, 9])
+@pytest.mark.parametrize("packing", [0, 9])
 @pytest.mark.parametrize("size", SIZES)
 def test_a_packed_text_counts_for_what_comes_out_of_it(
-    size: int, level: int, behind: bytes, monkeypatch: pytest.MonkeyPatch
+    size: int, packing: int, behind: bytes, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     unpacker = Counted()
-    packed = zlib.compress((b"thank you " * (size // 10 + 1))[:size], level) + behind
+    packed = zlib.compress((b"thank you " * (size // 10 + 1))[:size], packing) + behind
     monkeypatch.setattr(zlib, "decompressobj", lambda: unpacker)
     if size > MOST_PACKED:
         with pytest.raises(RefusedFile, match="too large"):

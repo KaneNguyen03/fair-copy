@@ -25,15 +25,15 @@ The times are those of the commits and of the runs; the later commits stand in t
 | `PYTHONPATH=batch/src uv run python -m fair_copy_batch.guard <file>`                                     | says of one file whether it passes, with which word it is refused, and what a PDF hides    |
 | workflow `extractor-a.yml`, `split=dev`, `guard_only=true`                                               | the table below                                                                            |
 
-**On the runners, with Pillow 13.0.0,** both on `7590d93`, the last commit that changed the guard, a job or a test. No model ran.
+**On the runners, with Pillow 13.0.0,** both on `77f16d3`, the last commit that changed the guard or a job. No model ran.
 
-| Pictures            | dev, run 53050832756 | calibration, run 53050850943 | Through the door as before, byte for byte | Refused |
+| Pictures            | dev, run 53070374048 | calibration, run 53070392576 | Through the door as before, byte for byte | Refused |
 | ------------------- | -------------------- | ---------------------------- | ----------------------------------------- | ------- |
 | generated, 4 shards | 110                  | 168                          | all                                       | none    |
 | CORD, 2 shards      | 197                  | 100                          | all                                       | none    |
 | FATURA, 1 shard     | 100                  | 50                           | all                                       | none    |
 
-The numbers are those the papers of each split have: on calibration as many pictures, shard by shard, as extractor A has read. No picture took more than 1.0 second at the readers' door. The trial on hostile files took 27 to 40 seconds, and the largest child held 1,031 MB, for the turned, progressive photograph of 64 million pixels in four colours, which took 2.5 to 4.4 seconds. The earlier runs, 53028078680 (red on the helper's file), 53029351207, 53031089614 and 53036683086, are told in the pull request.
+The numbers are those the papers of each split have: on calibration as many pictures, shard by shard, as extractor A has read. No picture took more than 1.0 second at the readers' door. The trial on hostile files took 26 to 37 seconds, and the largest child held 1,034 MB, for the turned, progressive photograph of 64 million pixels in four colours, which took 2.5 to 4.1 seconds. The earlier runs, among them 53028078680 (red on the helper's file) and 53050832756 and 53050850943 on `7590d93`, are told in the pull request.
 
 **All 100 papers of dev as PDFs,** 110 pages: nothing hidden is told on any. CI holds five of them, one of each kind, and the six lines on papers of dev.
 
@@ -172,6 +172,73 @@ An independent review of `a0435ed` passed with conditions: seven Should-fix, eig
 | the gate compares words alone                                      | test_a_moved_value_in_another_spelling_turns_the_gate_red[000002-dueDate]               |
 | a gzip page may break off                                          | test_a_page_of_a_column_that_breaks_off_is_refused[8]                                   |
 | the log withholds the name of our own fault                        | test_failure_summary_names_a_fault_of_the_guard_and_no_path                             |
+
+## After the second review
+
+The second review failed `34a711e` for one Blocker that had come in with the mend of the damaged texts, and named two Should-fix and three Notes. Each was made to happen first, under a limit on memory and time.
+
+| Finding                                                                  | What it did at `34a711e`                                                                                                                                                                                                        | Mended in      |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| B1, bytes behind the end of a packed text                                | 32 of 72 streams ran on: every one of more than 65,536 bytes with one byte or 70,000 behind it, stored or packed. Now all 72 give the right count                                                                               | `5e37488`      |
+| S1, a FATURA paper that A has not read                                   | B's values on it were held to an empty text. Now it is left out by name; in a copy of calibration without A's reading of `fatura-08-010` the command, the file and the table name it, and B's count over FATURA is of 49 papers | `77f16d3`      |
+| S2, a page of 480,001 by 1 points                                        | "a fault of our own: a drawn page could not be written". Now "too many pixels"; 479,999 points, 999,998 dots, pass                                                                                                              | `5e37488`      |
+| S2, a library that ends the process with 1                               | "a fault of our own". Now "the decoder died, exit 1"                                                                                                                                                                            | `5e37488`      |
+| N2, PDFium's library cannot be loaded                                    | "broken: cannot be decoded (OSError)". Now a fault of ours                                                                                                                                                                      | `5e37488`      |
+| N3, a run with `guard_only` and a picture that the readers' door refuses | told and red, but no test held it. One does now                                                                                                                                                                                 | `5e37488`      |
+| N1, two tables that take "no reading" for "nothing was given"            | named on the page and at entry 19, not built                                                                                                                                                                                    | with this page |
+
+**Found while mending.**
+
+- **A file could still end the guard by "a fault of ours" in another way.** A page that is drawn but finds no memory while it is written gave "a drawn page could not be written": a PDF of 70 kilobytes with 2,827,000 small squares did it, and in a sweep of the memory limit three steps of 64. It is asked now whether the disk has room; if it has, the file took too much memory.
+- **A second loop without an end,** in the fetchers' reader of a column: a page with a size below nought, nine bytes, sends it back to where it was. The file of CORD's is pinned, so it could not happen with today's. The size is refused now.
+- **The exit of OpenBLAS could not be made to happen here.** The review saw it at 2.5 million squares on its machine. A process that ends itself with 1 stands in for it, and the light is reckoned without the matrix product since.
+
+**Every loop that runs in the reader's own process, and by what it ends:**
+
+| Where                      | The loop                                                                       | Ends by                                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `header.kind_of`           | over the three kinds                                                           | their number                                                                                            |
+| `header.packed_part`       | none; `partition` goes over the part once                                      |                                                                                                         |
+| `header.unpacked_size`     | steps of 64 KB                                                                 | the stream's end, the bound, or 18 steps, whatever comes first                                          |
+| `header.png_size`          | over the parts of a PNG                                                        | the file's end; each round goes on by 12 bytes at least                                                 |
+| `header.jpeg_size`         | over the markers of a JPEG                                                     | the file's end; each round goes on by two bytes at least, and the search behind it reads each byte once |
+| `door.read_in`             | none; a plain file is read to its end                                          |                                                                                                         |
+| `apart.apart`              | none; waits for the process                                                    | 20 seconds, then the system ends it                                                                     |
+| `pdf.opened`               | over the pages and the finds that the process names                            | 10 pages, four kinds of find on each                                                                    |
+| `parquet.Thrift.varint`    | over the bytes of a number                                                     | 11 bytes, or the data's end                                                                             |
+| `parquet.Thrift.value`     | over the members of a list, as many as the file says                           | the data's end; each member takes a byte at least. Lists in lists end by Python's own depth             |
+| `parquet.Thrift.structure` | over the fields                                                                | a nought, or the data's end; each takes a byte                                                          |
+| `parquet.column_chunks`    | over the groups and columns that were read                                     | their number                                                                                            |
+| `parquet.snappy`           | over the tags, and up to 64 bytes inside                                       | the data's end or the size it names, which is bounded                                                   |
+| `parquet.plain_strings`    | as many as the file says                                                       | the data's end; each takes four bytes at least                                                          |
+| `parquet.strings`          | over the pages                                                                 | the data's end; each goes on by a byte at least, since a size below nought is refused                   |
+| **`parquet.hybrid`**       | over the runs, by a byte at least; **inside, as many values as the file says** | **nothing but that number.** This is the limit on the page: the file is pinned                          |
+
+473,813 bent PNGs and JPEGs went through the look, each under an alarm: none ran on, and the slowest took 3 milliseconds. Of 81,507 bent columns 16 ran past two seconds and nine out of memory. In a second run, of 124,809 with the line noted, 45 of 50 such cases stood in `hybrid` and five in the line behind it, which goes over what `hybrid` gave.
+
+**Planted, one at a time:**
+
+| Planted                                              | The first test that is red                                                                                                       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| the look does not end with the stream                | test_a_packed_text_counts_for_what_comes_out_of_it[65537-0-x]                                                                    |
+| the look has no end of its own                       | test_the_look_ends_whatever_the_unpacker_hands_back[nothing]                                                                     |
+| the look has one step too few                        | test_a_packed_text_counts_for_what_comes_out_of_it[1048577-0-]                                                                   |
+| exit 1 is a fault of ours                            | test_a_child_that_gives_no_answer_has_a_word_of_its_own[is ended by a library]                                                   |
+| an answer that cannot be written is a dead decoder   | test_a_fault_of_our_own_is_no_word_about_the_file[without_room_for_its_answer]                                                   |
+| PDFium loads while the file is handled               | test_a_fault_of_our_own_is_no_word_about_the_file[without_the_library_of_pdfium]                                                 |
+| a module that fails over the file is a fault of ours | test_whatever_goes_wrong_over_what_the_file_holds_is_the_files[ImportError]                                                      |
+| no memory while a page is written is a fault of ours | test_a_page_that_finds_no_memory_while_it_is_written_is_no_fault_of_ours                                                         |
+| no room for a page is no memory                      | test_a_fault_of_our_own_is_no_word_about_the_file[without_room_on_the_disk]                                                      |
+| a side may have any length                           | test_the_door_of_the_documents[a page a point wider than a PNG may be]                                                           |
+| a side may have 999,000 dots                         | test_the_door_of_the_documents[a page as wide as a PNG may be]                                                                   |
+| a page's size may be below nought                    | test_a_page_of_a_column_with_a_size_below_nought_is_refused runs on                                                              |
+| a run with guard_only passes over a refused picture  | test_a_run_without_a_reader_names_a_picture_that_the_door_refuses                                                                |
+| a paper that A has not read is held to an empty text | test_refused_and_unasked_papers_go_through_the_joining_and_move_no_other                                                         |
+| the file does not name what was left out             | test_refused_and_unasked_papers_go_through_the_joining_and_move_no_other                                                         |
+| the table passes over what was left out              | tools/together.test.ts, a paper of FATURA that A has no reading of, is left out of B's count by name, and no other paper's moves |
+| the table does not name what was left out            | tools/together.test.ts, a paper of FATURA that A has no reading of, is left out of B's count by name, and no other paper's moves |
+
+**The committed files stay.** The command writes both files of calibration under `evals/invented/` again byte for byte. Those of test were not made again, since that opens papers of test: on test A has words for every paper of FATURA, and both files come out of the changed writing byte for byte from their own members.
 
 ## Not checked
 

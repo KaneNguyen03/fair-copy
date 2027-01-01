@@ -2,7 +2,7 @@
 
 Plan entry 17. In front of the readers it looks at what a file can do: take the memory of the job, take its time, or make a decoder fall over. Behind them it looks at what a line on the paper can do: move a value without anybody being told. **It stops no line that is well printed and only asks for something.** A line that anybody can see and that names another bank account passes every rule here. And the check for hidden text speaks about PDFs, which no reader is given today, so it protects a clerk and a later door and none of the figures published so far.
 
-_The rules, the limits, the words and the reading of threshold 6 were written and pushed before the code and before the expectations (`91d0638`). **What the reading of threshold 6 would give was known by then:** entry 15 had published which three values are moved, that all three are asked about and which two carry no mark ([merge.md](merge.md)). The reading itself is as it was. Changed since: the pixels of a PDF are counted over all its pages together; the fetchers got named bounds and take what comes on a first fetch, where the first wording allowed only what the manifest knows; the time that the look takes and the two decoders are told. After the review: a damaged packed text no longer refuses a picture, a fault of our own is no word about a file, and what has no reading in one reader alone is told apart below._
+_The rules, the limits, the words and the reading of threshold 6 were written and pushed before the code and before the expectations (`91d0638`). **What the reading of threshold 6 would give was known by then:** entry 15 had published which three values are moved, that all three are asked about and which two carry no mark ([merge.md](merge.md)). The reading itself is as it was. Changed since: the pixels of a PDF are counted over all its pages together; the fetchers got named bounds and take what comes on a first fetch, where the first wording allowed only what the manifest knows; the time that the look takes and the two decoders are told. After the review: a damaged packed text no longer refuses a picture, a fault of our own is no word about a file, and what has no reading in one reader alone is told apart below. After a second review: a side of a PDF's page has a bound, and the process that decodes is believed about a fault of ours only where it says so itself._
 
 ## The door
 
@@ -17,20 +17,20 @@ A picture from outside is opened in one place, `normalised_png` in `batch/src/fa
 
 The largest honest file on calibration is a receipt of CORD, 12.3 MB and 10.0 million pixels. Our own pages have 3.0 million at most and run over three pages at most. A FATURA page has half a million.
 
-| The word                              | When                                                                                                                                                                          |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `guard: too large`                    | more than 25,000,000 bytes, twice the largest honest file                                                                                                                     |
-| `guard: not a PNG, JPEG or PDF`       | the first bytes are of nothing the readers know                                                                                                                               |
-| `guard: a PDF, which no reader takes` | a PDF at the door of the pictures                                                                                                                                             |
-| `guard: too many pixels`              | more than 64,000,000 by the header, or in all pages of a PDF together once they are drawn at 150 dots an inch                                                                 |
-| `guard: more than one size`           | a second header beside the first, or a decoded picture of another size than its header says                                                                                   |
-| `guard: a text or profile too large`  | the packed texts and the packed colour profile of a PNG give more than 1,048,576 bytes together; one that is damaged counts for what came out of it, to the next 64 kilobytes |
-| `guard: too many pages`               | a PDF of more than 10 pages                                                                                                                                                   |
-| `guard: encrypted`                    | a PDF with any password, also one that opens without asking because only its owner's password is set                                                                          |
-| `guard: took too long`                | more than 20 seconds                                                                                                                                                          |
-| `guard: took too much memory`         | the decoder itself says that it got none, under a limit of 1,500,000,000 bytes                                                                                                |
-| `guard: the decoder died`             | the process ended without a word; the public line that counts the refusals names its signal or its exit, since nobody knows whether it was memory                             |
-| `broken: cannot be decoded`           | the header is not whole, or the decoder says that the file is no whole picture or no whole PDF                                                                                |
+| The word                              | When                                                                                                                                                                                               |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard: too large`                    | more than 25,000,000 bytes, twice the largest honest file                                                                                                                                          |
+| `guard: not a PNG, JPEG or PDF`       | the first bytes are of nothing the readers know                                                                                                                                                    |
+| `guard: a PDF, which no reader takes` | a PDF at the door of the pictures                                                                                                                                                                  |
+| `guard: too many pixels`              | more than 64,000,000 by the header, or in all pages of a PDF together once they are drawn at 150 dots an inch; also a page of a PDF with a side of more than 1,000,000 dots, which PNG cannot hold |
+| `guard: more than one size`           | a second header beside the first, or a decoded picture of another size than its header says                                                                                                        |
+| `guard: a text or profile too large`  | the packed texts and the packed colour profile of a PNG give more than 1,048,576 bytes together; one that is damaged counts for what came out of it, to the next 64 kilobytes                      |
+| `guard: too many pages`               | a PDF of more than 10 pages                                                                                                                                                                        |
+| `guard: encrypted`                    | a PDF with any password, also one that opens without asking because only its owner's password is set                                                                                               |
+| `guard: took too long`                | more than 20 seconds                                                                                                                                                                               |
+| `guard: took too much memory`         | the decoder itself says that it got none, under a limit of 1,500,000,000 bytes                                                                                                                     |
+| `guard: the decoder died`             | the process ended without an answer; the public line that counts the refusals names its signal or its exit, since nobody knows whether it was memory                                               |
+| `broken: cannot be decoded`           | the header is not whole, or the decoder says that the file is no whole picture or no whole PDF                                                                                                     |
 
 - **64 million pixels** let a photograph of 8,160 by 6,144 pass, which phones of "50 megapixels" give. A phone set to 64, 108 or 200 megapixels is out. The plan names 89,478,485, the number at which Pillow warns; Pillow refuses at twice that, and it stays behind the guard as it is.
 - The limit counts pixels and not bytes. A picture of 16 bits and four channels has eight bytes a pixel in the file, and OpenCV and Pillow both turn it into one of eight bits as they read.
@@ -53,8 +53,8 @@ A PDF is never opened outside such a process, since no part of it can be known w
 ## Three endings, and only two of them are about the file
 
 - **The file is not whole.** Whatever goes wrong while the process handles what the file holds counts as the file's, also an error that nobody foresaw. Otherwise a file could end a job.
-- **The decoder died,** or it took too long or too much memory.
-- **A fault of our own:** a module is missing, there is no room on the disk, a drawn page could not be written, a limit is not taken by the system, or Python itself fails in the process. This never becomes a word about a paper. It ends the job, red, and the job's log names the kind of the error.
+- **The decoder died,** or it took too long or too much memory. Every ending without an answer counts here, exit 1 among them: a library can end the process by itself, and the number it leaves says nothing that we can trust. A Python that does not start would be told so as well; the trial before each reader shows that.
+- **A fault of our own** is only what the process says itself, in its answer, or by an exit of its own where it cannot write one: a library is missing or cannot be loaded, there is no room on the disk, a limit is not taken by the system. The libraries are loaded before the file's content is handled, and whatever fails after that is the file's. So is a drawn page that finds no memory while it is written. A fault of our own never becomes a word about a paper. It ends the job, red, and the job's log names the kind of the error.
 
 **The guard runs on Linux alone.** On a Mac the system does not take the limit on memory, so every file ends there with a fault of our own. An earlier state of this page and of the log said that only the memory limit is missing there; in truth no file passed. Windows was not tried.
 
@@ -70,6 +70,10 @@ A paper is refused whole when one of its pages is, and of two refused pages the 
 | in one of them           | the other's values, every one of them as a question, since only what both give is accepted; nothing says who is silent | in that one reader's prediction alone |
 
 The second is the likelier, since only B has a clock. A screen has to look into both predictions for every paper (entry 18).
+
+**A limit: two tables take "no reading" for "nothing was given"** and do not say how many papers that is. The review took ten papers of calibration away from A, and "B alone right" went from 526 to 805 in the table of both readers together. It took ten away from B, and B's made-up fields went from 1,045 to 1,018 of the same 4,741. How many papers have no reading stands as `withoutReading` in the scorer's results file and in none of its tables. Whoever reads a run with refusals looks at that number first.
+
+**What B gives is held to the words of the paper only where A has read it.** For FATURA those words are the label's and A's. A paper that A lacks is left out of B's count by name, in the file, in the command's line and in the table. Without that its values would have counted as made up.
 
 **The joining step takes such papers.** B's step once ended for the whole split as soon as one paper of ours or of FATURA had no answer. A test sends refused and unasked papers of each source through both joinings up to the prediction, and every other line comes out as committed. What was refused or not asked does not count against its shard when the values found are counted, and it is named with its word. A shard in which nothing was read is refused by name and has to be read again alone.
 
@@ -117,13 +121,13 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 ## What came of it
 
-**In front of the readers.** 37 pictures, 14 documents and 18 pages of print are held to the tables above. Every rule with a number has an honest file just inside it, but for the limits on time and memory: their honest twin is the heaviest picture the other limits let in (below), which stays well inside both, and the PDF that ends its process has no near twin at all.
+**In front of the readers.** 40 pictures, 16 documents and 18 pages of print are held to the tables above. Every rule with a number has an honest file just inside it, but for the limits on time and memory: their honest twin is the heaviest picture the other limits let in (below), which stays well inside both, and the PDF that ends its process has no near twin at all.
 
 - **A bomb is refused before it is opened.** A PNG of 109 kilobytes with 30,000 by 30,000 pixels is refused with next to no memory taken; the same bytes handed to OpenCV without the look ask for 2.7 gigabytes. A PNG whose colour profile unpacks to two gigabytes is refused after one mebibyte of it.
 - **A PDF of 3 megabytes ends the process that opens it,** under the limit on memory, with signal 6. That is the reason for the process of its own.
-- **The most that an honest picture takes** at 64 million pixels is a turned, progressive photograph in four colours: 1,031 MB and 2.5 to 4.4 seconds with Pillow. OpenCV held 715 MB for a picture of that kind. 16 bits and four channels take less, 757 MB and about 420.
+- **The most that an honest picture takes** at 64 million pixels is a turned, progressive photograph in four colours: at most 1,035 MB and 2.5 to 4.4 seconds with Pillow. OpenCV held 715 MB for a picture of that kind. 16 bits and four channels take less, 757 MB and about 420.
 - **Honest pictures come out as before.** On a runner, with the Pillow that the jobs have, all 407 pictures of dev and all 318 of calibration went through the old way and through the door: 278 pages of ours, 297 receipts and 150 pages of FATURA. All are the same byte for byte, and none was refused at either door. So the door would change nothing in a new reading of calibration.
-- The same trial on hostile files, with Pillow, runs before each reader from now on and takes 27 to 40 seconds. With `guard_only` a run lays a split's pictures out, holds them against how they came before, prints what was refused and ends red when anything was.
+- The same trial on hostile files, with Pillow, runs before each reader from now on and takes 26 to 40 seconds. With `guard_only` a run lays a split's pictures out, holds them against how they came before, prints what was refused and ends red when anything was.
 
 **Files of another hand.** A helper who saw the tables of this page and nothing else wrote ten files with the word each should get, and they were pushed before anything was built. Nine came out as the helper said. Two things were found:
 
@@ -132,7 +136,7 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 **The review tried 95 files of its own,** and none took a reader's memory, time or process. It and a second reading beside it found what the page above now says otherwise: our own page refused as a stranger's, a refused paper that stopped B's joining step, damaged texts that refused whole pictures, faults of our own told as broken files, and forms drawn empty.
 
-**The guard itself was a way to stall the reader, twice,** until two fixtures showed it: a JPEG of 60 kilobytes of filling kept the look at its header busy for 19 seconds, and packed texts that break off were unpacked and not counted. Both are mended.
+**The guard itself was a way to stall the reader, three times.** A JPEG of 60 kilobytes of filling kept the look at its header busy for 19 seconds. Packed texts that break off were unpacked and not counted. And the mend of that, a loop in steps, ran for ever over a PNG of six kilobytes with one byte behind the end of a packed text, in the reader's own process; the second review found it. The loop now ends with the stream, and after as many steps as the bound allows whatever the library hands back. Every loop that runs in the reader's own process was looked through for its end ([qa/entry-17-guard.md](qa/entry-17-guard.md)), which found one more, in the fetchers' reader of a column: a page with a size below nought.
 
 **Hidden text.** On the 100 papers of dev, 110 pages, nothing is told. With the six lines printed on papers of dev the tiny one and the pale one are told, and the four that anybody can see are not.
 
@@ -162,5 +166,5 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 - A PDF with a blank line or a mail's header in front of `%PDF-` is refused as "not a PNG, JPEG or PDF", though PDFium opens it.
 - One question to B may wait an hour. A server that hangs outlasts the job, and the clock of 150 minutes cannot help.
 - The public line adds papers that the layout refused and pages that a reader refused into one number for each word. A paper whose first page was not asked and whose second is broken is called "not asked".
-- In a file of CORD's that no manifest pins yet, a few bytes in a column can ask for any amount of memory. The file is pinned, so this waits for another one.
+- In a file of CORD's that no manifest pins yet, a few bytes in a column can ask for any amount of memory or time. The file is pinned, so this waits for another one.
 - The process of its own can read whatever its user can read.
