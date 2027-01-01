@@ -42,7 +42,8 @@ export type Why =
   | "only A gives it"
   | "only B gives it"
   | "a text that is no value"
-  | "neither reader gives it";
+  | "neither reader gives it"
+  | "an answer that is not taken";
 
 export type Question = {
   path: string;
@@ -323,7 +324,13 @@ export const settle = (
     ({ path }) => isOpen(path) && !waiting.has(path),
   );
   const marks = marksOn(document, said);
-  const stillOpen = [...waitsFor, ...rest];
+  const asked = new Set([...waitsFor, ...rest].map(({ path }) => path));
+  const disputed = [...said.problems.keys()]
+    .filter((path) => isOpen(path) && !asked.has(path))
+    .map((path) =>
+      questionAt(paper, pathIn, path, "an answer that is not taken"),
+    );
+  const stillOpen = [...waitsFor, ...disputed, ...rest];
   return {
     document: withoutRows(document, said.dropped),
     decided,

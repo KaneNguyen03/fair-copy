@@ -42,11 +42,12 @@ _Counted after the draw, by `node tools/desk.ts report`, which a test runs again
 | values both readers give alike                          | 567 of 855 (66%) | 7958 of 11122 (72%) |
 | questions on a paper but for CORD's, middle and most    | 9, 57            | 9, 83               |
 | papers with records whose decision waits for one answer | 6 of 10 (60%)    | 43 of 129 (33%)     |
-| for none                                                | 2 of 10 (20%)    | 47 of 129 (36%)     |
+| for none, and core finds what holds or stops it         | 1 of 10 (10%)    | 28 of 129 (22%)     |
+| for none, and core finds nothing                        | 1 of 10 (10%)    | 19 of 129 (15%)     |
 
 - **The queue is kinder than calibration on holds and harsher on values.** Three of its ten papers with records are on hold, against 47% of calibration's. Its values are alike less often.
-- **No paper passes without a person,** neither of the 24 nor of the 300. On 298 of them a question is open: the values that are accepted are those that both readers give alike, all of them and no other. The other two, `generated-000245` and `generated-000457`, have no question and differ from their orders. So the page speaks of values and of answers, and never of papers that passed.
-- **"Most papers wait for one answer" is true of this queue and not of calibration.** A decision waits for one answer on 6 of the queue's 10 papers with records, and on 43 of calibration's 129; on 47 of those it waits for none, since what holds or stops them is read surely already. The page counts its own papers, live, and says nothing of other papers.
+- **Against the records of this queue, those of round 1, no paper passes without a person,** neither of the 24 nor of the 300. On 298 of them a question is open: the values that are accepted are those that both readers give alike, all of them and no other. The other two, `generated-000245` and `generated-000457`, have no question and differ from their orders. Against the other three rounds of calibration one paper does pass: `generated-000457` against round 2. So the page speaks of values and of answers, and not of papers that passed.
+- **"Most papers wait for one answer" is true of this queue and not of calibration.** A decision waits for one answer on 6 of the queue's 10 papers with records, and on 43 of calibration's 129; on 47 of those it waits for none. On 28 of the 47 core has read surely already what holds or stops them; on the other 19 core finds nothing that does, and they wait for their other questions alone. The queue has one of each kind, `generated-000049` and `generated-000338`. The page counts its own papers, live, and says nothing of other papers.
 
 ## Why the page counts over 16 papers
 
@@ -67,9 +68,11 @@ Together they are the 567 of 855 of the table above. The receipts are the harder
 - a text stands where a value should, and core made no value of it;
 - the kind of paper needs the field and neither reader gives it (`required` of `evals/`, the same rule as in `docs/merge.md`).
 
+A sixth comes from the visitor: an accepted value that was answered with something core does not take.
+
 First come the questions that the decision waits for, by the `waitsFor` of core's reasons, then the rest.
 
-**An answer** is A's reading, B's reading, a typed text, or "the paper prints none". A line of the table can be dropped whole, since the merge has more lines than the paper on 10 of calibration's 150 papers of ours and fewer on none; a line cannot be added. Any value can be answered, an accepted one too. A typed text goes through core's `readField`. What core refuses or finds ambiguous is not taken: the question stays open with core's own reason. An unanswered question holds its paper by itself.
+**An answer** is A's reading, B's reading, a typed text, or "the paper prints none". A line of the table can be dropped whole, since the merge has more lines than the paper on 10 of calibration's 150 papers of ours and fewer on none; a line cannot be added. Any value can be answered, an accepted one too. A typed text goes through core's `readField`. What core refuses or finds ambiguous is not taken: the question stays open with core's own reason. That holds for an accepted value too: whoever disputes it opens it, and it stands among the open questions until the answer is mended or taken back. An unanswered question holds its paper by itself.
 
 **How a paper stands** comes from core's decision and from what is still open:
 
@@ -94,22 +97,25 @@ B names no place. A's words have theirs, so a place is always A's: entry 13's fr
 | a value of the table without a place | the strip of the page that holds the table, from A's first line to its last, if the condition below holds |
 | anything else                        | the page                                                                                                  |
 
-| On the 150 papers of ours                                  | Of           |
-| ---------------------------------------------------------- | ------------ |
-| an accepted value stands where A's place says              | 6679 of 6683 |
-| an accepted value that its box cuts by a twentieth or more | 36 of 6683   |
-| a value in question that A gives stands there              | 814 of 844   |
-| papers that have a strip of the table                      | 147 of 150   |
-| cells of the table inside the strip                        | 5438 of 5438 |
-| cells asked about without a place, inside the strip        | 69 of 69     |
-| the same if the strip stood on every paper                 | 120 of 144   |
+| On the 150 papers of ours                                                  | Of           |
+| -------------------------------------------------------------------------- | ------------ |
+| an accepted value stands where A's place says                              | 6679 of 6683 |
+| an accepted value whose box leaves out more than a twentieth of its width  | 36 of 6683   |
+| an accepted value whose box leaves out more than a twentieth of its height | 1162 of 6683 |
+| an accepted value whose box leaves out more than a fifth of its height     | 111 of 6683  |
+| a value in question that A gives stands there                              | 814 of 844   |
+| papers that have a strip of the table                                      | 147 of 150   |
+| cells of the table inside the strip                                        | 5438 of 5438 |
+| cells asked about without a place, inside the strip                        | 69 of 69     |
+| the same if the strip stood on every paper                                 | 120 of 144   |
 
 These were counted once, on 1 January 2027, over the true boxes of all 150 papers of ours, which the generator makes again from their seeds (`python -m fair_copy_batch.desk measure`, about ten minutes, then `node tools/desk.ts measure`). CI holds the twelve of ours in the queue.
 
 - **The condition of the strip was found on these same papers.** Without it 24 of 144 cells lie outside, all on three papers where A missed the first or the last line. With it, the first and the last line of the merged table must both have a place of A's. That it then fails on none is what it was made for, and no proof for other papers.
 - **Searching for B's text on the page was tried and left out.** It was wrong on 20 of the 84 that could be judged. Pointing at the table's row was wrong on 8 of 78.
 - **A question's place can be wrong with its value.** Where A took a stamp for the supplier, the box stands on the stamp: that is where A looked.
-- **A box that is cut out of a line is made wider,** by 0.6 of the line's height on each side that lies inside the line. A's words share their line by the count of their letters, so a date after its label lost its first figure: before this, 285 of 6,683 accepted values were cut.
+- **A box that is cut out of a line is made wider,** by 0.6 of the line's height on each side that lies inside the line. A's words share their line by the count of their letters, so a date after its label lost its first figure: before this, 285 of 6,683 accepted values lost more than a twentieth of their width, and now 36 do.
+- **In height a box is less exact than in width.** 1,162 of the 6,683 lose more than a twentieth of their height and 111 more than a fifth. On the header's lines it is mostly the lower edge that is missing (1,003 of 1,189), and it is rarer on turned and photographed pages than on straight ones; why was not looked into. The measure of "stands where" does not see that: it tells a box on the wrong line from the right one, and not one that sits half a line off.
 - **FATURA has no boxes for these pages in this repository's data,** so the four were looked at by eye, all 81 values that A took: each box stands on what A read. Two of them are no such field: A takes "in your payment notes" for an invoice number, and a postal code for a service charge. Both are questions.
 
 ## One tap for B's
@@ -155,6 +161,9 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 - **Where there is only the page, it opens at a width at which its print can be read.**
 - **The card of a question without a place says why:** only B gives this, and B names no place.
 - **The supplier's name can be a wrong reading or none at all.** What the queue shows as the name of a paper must not look surer than its value.
+
+- **Answers that come out of the browser's storage have to be checked before `settle` sees them.** It throws on an answer that is none (`null`, a text, `{"from":"c"}`) and on a field that the paper does not have, and the queue goes over all papers, so one broken entry would leave no row at all. One broken entry must cost that entry alone. Nothing of an answer is ever set as HTML.
+- **"CC BY 4.0" in FATURA's line links to the licence.** The line in the data is plain text; the licence asks for its text or a link.
 
 ## Limits
 

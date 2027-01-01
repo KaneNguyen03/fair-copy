@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import struct
@@ -202,6 +203,21 @@ def test_single_pictures_of_fatura_are_pinned_when_first_taken(
         fetch.fetch_fatura_pictures(client(), tmp_path, manifest, wanted)
     with pytest.raises(Refused, match="holds 0 of 1 pictures"):
         fetch.fetch_fatura_pictures(client(), tmp_path, manifest, ["Template9.jpg"])
+
+
+def test_a_picture_that_lies_there_is_held_against_the_archive_before_it_is_pinned(
+    server: Server, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    name = "Template1_Instance0.jpg"
+    serve_fatura(server, monkeypatch, {f"{IMAGES}{name}": b"from the archive" * 30})
+    folder = tmp_path / "fatura-pictures"
+    folder.mkdir()
+    (folder / name).write_bytes(b"from somewhere else!" * 24)
+    manifest: dict[str, Any] = {"fatura": {}}
+    fetch.fetch_fatura_pictures(client(), tmp_path, manifest, [name])
+    assert (folder / name).read_bytes() == b"from the archive" * 30
+    pinned = hashlib.sha256(b"from the archive" * 30).hexdigest()
+    assert manifest["fatura"]["pictures"][0]["sha256"] == pinned
 
 
 def test_a_path_in_the_archive_that_points_outside_is_refused(

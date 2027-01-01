@@ -232,6 +232,19 @@ const sharesTable = (columns: readonly (readonly Seen[])[]): string[] => {
     some.filter(({ settled }) => settled.decided !== null);
   const waits = (some: readonly Seen[]): number[] =>
     decided(some).map(({ settled }) => settled.waitsFor.length);
+  const forNone = (
+    some: readonly Seen[],
+    is: (decision: Reconciled["decision"]) => boolean,
+  ): string =>
+    partOf(
+      decided(some).filter(
+        ({ settled }) =>
+          settled.waitsFor.length === 0 &&
+          settled.decided !== null &&
+          is(settled.decided.decision),
+      ).length,
+      decided(some).length,
+    );
   return rows(
     ["", "The 24", "The 300"],
     [
@@ -268,11 +281,11 @@ const sharesTable = (columns: readonly (readonly Seen[])[]): string[] => {
           waits(some).length,
         ),
       ),
-      line("for none", (some) =>
-        partOf(
-          waits(some).filter((count) => count === 0).length,
-          waits(some).length,
-        ),
+      line("for none, and core finds what holds or stops it", (some) =>
+        forNone(some, (decision) => decision !== "auto-accepted"),
+      ),
+      line("for none, and core finds nothing", (some) =>
+        forNone(some, (decision) => decision === "auto-accepted"),
       ),
     ],
   );
@@ -430,19 +443,26 @@ const meets = (place: readonly number[], { page, box }: Box): boolean => {
   );
 };
 
-const leastLeftOut = 0.05;
-const isCut = (places: readonly Place[], { page, box }: Box): boolean => {
-  const [left = 0, , right = 0] = box;
-  const over = places
-    .filter((place) => meets(place, { page, box }))
-    .map(bounds);
-  return (
-    over.length > 0 &&
-    Math.max(0, Math.min(...over.map(([first]) => first)) - left) +
-      Math.max(0, right - Math.max(...over.map(([, , last]) => last))) >
-      leastLeftOut * (right - left)
-  );
+const leftOut = (
+  places: readonly Place[],
+  { page, box }: Box,
+  along: "width" | "height",
+): number => {
+  const over = places.filter((place) => meets(place, { page, box }));
+  const [start, end] = along === "width" ? [0, 2] : [1, 3];
+  const [first, last] = [box[start] ?? 0, box[end] ?? 0];
+  const edges = over.map(bounds);
+  return over.length === 0
+    ? 0
+    : (Math.max(0, Math.min(...edges.map((one) => one[start] ?? 0)) - first) +
+        Math.max(0, last - Math.max(...edges.map((one) => one[end] ?? 0)))) /
+        (last - first);
 };
+const cuts = [
+  ["width", "a twentieth", 0.05],
+  ["height", "a twentieth", 0.05],
+  ["height", "a fifth", 0.2],
+] as const;
 
 const rounding = 0.0001;
 const isInside = (strips: readonly Strip[], boxes: readonly Box[]): boolean =>
@@ -457,7 +477,7 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
   const placed = new Map(every.map((one) => [one.id, one]));
   const at = {
     accepted: { there: 0, of: 0 },
-    cut: { there: 0, of: 0 },
+    cut: cuts.map(() => ({ there: 0, of: 0 })),
     asked: { there: 0, of: 0 },
   };
   const strip = {
@@ -510,10 +530,12 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
       }
       if (places.length > 0) {
         if (opened.accepted.has(path)) {
-          count(
-            at.cut,
-            boxes.some((box) => isCut(places, box)),
-          );
+          for (const [which, [along, , least]] of cuts.entries()) {
+            count(
+              at.cut[which] ?? { there: 0, of: 0 },
+              boxes.some((box) => leftOut(places, box, along) > least),
+            );
+          }
         }
         count(
           opened.accepted.has(path) ? at.accepted : at.asked,
@@ -533,10 +555,10 @@ export const measure = (every: readonly EveryPlace[]): string[] => {
     [`On the ${String(seen.length)} papers of ours`, "Of"],
     [
       ["an accepted value stands where A's place says", told(at.accepted)],
-      [
-        "an accepted value that its box cuts by a twentieth or more",
-        told(at.cut),
-      ],
+      ...cuts.map(([along, share], which) => [
+        `an accepted value whose box leaves out more than ${share} of its ${along}`,
+        told(at.cut[which] ?? { there: 0, of: 0 }),
+      ]),
       ["a value in question that A gives stands there", told(at.asked)],
       [
         "papers that have a strip of the table",

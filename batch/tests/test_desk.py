@@ -168,6 +168,29 @@ def test_a_page_the_readers_did_not_read_is_refused() -> None:
         held("fatura-07-008", [b"another"], pictures_read(words()))
 
 
+def test_every_page_is_held_against_what_was_read() -> None:
+    read = {"generated-0": [sha256(b"first"), sha256(b"second")]}
+    held("generated-0", [b"first", b"second"], read)
+    for pages in ([b"first", b"another"], [b"first"], [b"second", b"first"]):
+        with pytest.raises(WrongPage):
+            held("generated-0", pages, read)
+
+
+def test_the_small_copy_is_made_of_the_first_page() -> None:
+    def sheet(shade: int) -> bytes:
+        done, packed = cv2.imencode(".png", np.full((60, 40, 3), shade, np.uint8))
+        assert done
+        return packed.tobytes()
+
+    files = dict(files_of("generated-0", [sheet(250), sheet(10)]))
+    assert sorted(files) == [
+        "generated-0-1.webp",
+        "generated-0-2.webp",
+        "generated-0-small.webp",
+    ]
+    assert decoded(files["generated-0-small.webp"]).mean() > 200
+
+
 def test_faturas_small_copy_is_made_behind_the_door() -> None:
     two_sizes = hostile.png(None, hostile.Grid(50, 40).header())
     assert len(two_sizes) < 1000

@@ -30,8 +30,8 @@ Each was seen red under its own fault before it was committed: a damaged text in
 | the same with `pictures`                                            | `33 files: pages 1005502 bytes, small ones 164064`  |
 | the same with `measure`, then `npm run desk -- measure`             | the table of places in `docs/screens.md`            |
 | `npm run desk -- report`                                            | the two other tables there; a test makes them again |
-| `npx --no-install vitest run tools/desk.test.ts`                    | 32 passed                                           |
-| `uv run pytest batch/tests/test_desk.py`                            | 12 passed                                           |
+| `npx --no-install vitest run tools/desk.test.ts`                    | 32 passed at `572a30d`, 43 after the review         |
+| `uv run pytest batch/tests/test_desk.py`                            | 12 passed at `572a30d`, 14 after the review         |
 
 ## What the tests hold
 
@@ -108,6 +108,48 @@ Three faults were green at first and showed what the tests did not hold:
 - **A's place by the merge's number of the line.** On none of the sixteen papers do the two numbers differ. A paper whose first line A does not give is made for it, and on all 300 papers the value that each reader is said to have given is held against its own reading.
 
 **One test was dangerous when it failed.** It gave FATURA's way in a PNG of 30,000 by 30,000. With the guard taken out, the test's own process opened it without any limit and held 5.1 GB, until the system ended it. Its file is now a PNG of 40 by 30 whose second header says 50 by 40: the door refuses it, and opening it costs nothing. The other tests of `test_desk.py` and `test_public.py` open only this repository's own pages and files of a few hundred bytes. The faults since then ran one at a time with at most 2 GB of memory and a time limit, those in Python also with 3 GB of address space; Vitest does not start under the latter.
+
+## After the review
+
+The independent review of `572a30d` passed with two conditions. Each finding was seen here first, red, before anything was changed.
+
+**A disputed value was released (S1).** The three examples of the review as tests, against the code as it was:
+
+```
+× generated-000338: an accepted total that is disputed with banana holds the paper
+  expected 'matches' to be 'needs review'
+× generated-000338: an accepted issueDate that is disputed with 31/02/2026 holds the paper
+  expected 'matches' to be 'needs review'
+× fatura-42-185: an accepted issueDate that is disputed with 03/04/2016 holds the paper
+  expected 'settled' to be 'needs review'
+```
+
+The value now stands among the open questions, with core's reason, for as long as the refused answer stands. Core's decision and the document stay as they were, since the answer is not taken. Mended or taken back, the paper stands where it stood.
+
+**Two gates had no test (S2).** A clerk who always takes B would release 11 of the 516 cases on 7 papers whose sums or tax numbers do not hold; a mark holds them all. A paper without records ends as settled or to be looked at, never as a match. The code was right in both places.
+
+**Eight bends stayed green (N5).** Each has its test now. The readings that a question carries are held against the line they belong to, on all 300 papers.
+
+**Three sentences were wrong or said too little (N2 to N4).** "No paper passes" is true of round 1, the records of this queue; against round 2 `generated-000457` passes, and a test holds that it is the only one in the four rounds. The papers that wait for no answer are now two rows, 28 and 19. The boxes are counted by width and by height: 1,162 of 6,683 accepted values lose more than a twentieth of their height and 111 more than a fifth, which is what the reviewer counted.
+
+N1 and N6 are for 18b, where the storage is read and the line is shown. They stand in [screens.md](../screens.md) and in the plan.
+
+| Planted                                                        | Tests red | The first of them                                                                     |
+| -------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------- |
+| a refused answer over an accepted value holds nothing          | 3         | generated-000338: an accepted total that is disputed with banana holds the paper      |
+| a disputed value holds the paper and is not asked about        | 3         | generated-000338: an accepted total that is disputed with banana holds the paper      |
+| a mark does not hold a paper                                   | 2         | does not release what does not add up                                                 |
+| a paper without records is shown as a match                    | 2         | fatura-42-185: an accepted issueDate that is disputed with 03/04/2016 holds the paper |
+| a needed field that neither reader gives is not asked about    | 1         | asks for a field the paper needs and neither reader gives                             |
+| an ambiguous text loses its candidates                         | 1         | gives the ways in which a text can be read                                            |
+| a question takes its readings from the line of the same number | 1         | carries the readings of its own line, on every paper                                  |
+| of several boxes only the first is shown                       | 1         | shows every box of a value that stands on several lines                               |
+| quantities are written the English way on Vietnamese papers    | 1         | are written as the paper's own country writes them                                    |
+| the small picture is made of the last page                     | 1         | test_the_small_copy_is_made_of_the_first_page                                         |
+| only the first page is held against what was read              | 1         | test_every_page_is_held_against_what_was_read                                         |
+| a picture that lies there already is pinned unseen             | 1         | test_a_picture_that_lies_there_is_held_against_the_archive_before_it_is_pinned        |
+
+One at a time, in a copy, with at most 2 GB of memory and a time limit. The committed data and the pictures are byte for byte what the reviewer saw.
 
 ## For the next time core is opened
 

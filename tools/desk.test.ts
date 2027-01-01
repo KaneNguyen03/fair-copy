@@ -34,6 +34,7 @@ import {
   nameIn,
   rowIn,
   rowsOf,
+  withFields,
   withoutRows,
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
@@ -418,6 +419,20 @@ describe("the desk decides as core does", () => {
     ).toEqual([]);
   });
 
+  it("lets one paper pass without a person, and only against round 2", () => {
+    const passing = roundsOf.calibration.flatMap((round) => {
+      const records = recordsOf(round);
+      return desks.flatMap((desk) =>
+        ["matches", "settled"].includes(
+          settle(opened(desk), {}, records).standing,
+        )
+          ? [`${desk.id} against ${round}`]
+          : [],
+      );
+    });
+    expect(passing).toEqual(["generated-000457 against calibration-2"]);
+  });
+
   it("with every way to answer used", () => {
     const given = settledCases().flatMap(({ after }) =>
       Object.entries(after.answers).map(([path, answer]) =>
@@ -522,6 +537,28 @@ describe("the numbers in core's reasons", () => {
     expect(new Set(reasonsSeen().map(({ rule }) => rule)).size).toBe(8);
   });
 
+  it("are written as the paper's own country writes them", () => {
+    const reason: Reason = {
+      rule: "line items",
+      level: "look",
+      state: "told",
+      paper: "5500, 1250000",
+      record: "5000 ordered, 5500 received",
+      id: "order 1",
+      waitsFor: [],
+      unchecked: [],
+      oneReadingFits: false,
+    };
+    expect(readable(reason, "vi-VN")).toMatchObject({
+      paper: "5,5, 1.250",
+      record: "5 ordered, 5,5 received",
+    });
+    expect(readable(reason, "en-GB")).toMatchObject({
+      paper: "5.5, 1,250",
+      record: "5 ordered, 5.5 received",
+    });
+  });
+
   it("read as a person writes them", () => {
     const reason: Reason = {
       rule: "duplicate",
@@ -603,6 +640,114 @@ describe("the clerk", () => {
     expect(fieldAt(document, "total")?.value).toEqual({
       minor: 34920720,
       currency: "VND",
+    });
+  });
+
+  const end = (
+    one: Opened,
+    from: Records,
+    answer: (question: Question) => Answer,
+  ): { answers: Answers; settled: Settled } => {
+    let answers: Answers = {};
+    for (;;) {
+      const settled = settle(one, answers, from);
+      const asked = settled.open.filter(({ path }) => !(path in answers));
+      if (asked.length === 0) {
+        return { answers, settled };
+      }
+      answers = {
+        ...answers,
+        ...Object.fromEntries(asked.map((one) => [one.path, answer(one)])),
+      };
+    }
+  };
+  const takesB = ({ b }: Question): Answer => ({
+    from: hasValue(b) ? "b" : "nobody",
+  });
+
+  it.each([
+    ["generated-000338", "total", "banana", "matches", "invalid"],
+    ["generated-000338", "issueDate", "31/02/2026", "matches", "invalid"],
+    ["fatura-42-185", "issueDate", "03/04/2016", "settled", "ambiguous"],
+  ] as const)(
+    "%s: an accepted %s that is disputed with %s holds the paper",
+    (id, path, typed, before, kind) => {
+      const one = opened(onDesk(id));
+      const { answers, settled } =
+        before === "matches"
+          ? end(one, records, takesB)
+          : end(one, records, () => ({ from: "nobody" }));
+      expect(one.accepted.has(path)).toBe(true);
+      expect(settled.standing).toBe(before);
+      const disputed = settle(one, { ...answers, [path]: { typed } }, records);
+      expect(disputed.standing).toBe("needs review");
+      expect(disputed.problems.get(path)?.kind).toBe(kind);
+      expect(disputed.open).toMatchObject([
+        { path, why: "an answer that is not taken" },
+      ]);
+      expect(disputed.decided).toEqual(settled.decided);
+      expect(disputed.document).toEqual(settled.document);
+      expect(settle(one, answers, records)).toEqual(settled);
+      const typedRight = settle(
+        one,
+        { ...answers, [path]: { from: "a" } },
+        records,
+      );
+      expect(typedRight.open).toEqual([]);
+      expect(typedRight.standing).toBe(before);
+    },
+  );
+
+  it("does not release what does not add up", () => {
+    const held = cases.flatMap(({ id, one, records: from }) => {
+      const { settled } = end(one, from, takesB);
+      return settled.decided?.decision === "auto-accepted" &&
+        settled.open.length === 0 &&
+        settled.marks.length > 0
+        ? [{ id, standing: settled.standing }]
+        : [];
+    });
+    expect(held).toHaveLength(11);
+    expect(new Set(held.map(({ id }) => id)).size).toBe(7);
+    expect(new Set(held.map(({ standing }) => standing))).toEqual(
+      new Set(["needs review"]),
+    );
+  });
+
+  it("calls a paper without records settled and never a match", () => {
+    const ends = desks
+      .filter(({ hasRecords }) => !hasRecords)
+      .map((desk) => end(opened(desk), records, takesB).settled.standing);
+    expect(new Set(ends)).toEqual(new Set(["settled", "needs review"]));
+  });
+
+  it("asks for a field the paper needs and neither reader gives", () => {
+    const desk = onDesk("generated-000049");
+    const without = (document: DeskPaper["readings"]["a"]) =>
+      document === null
+        ? null
+        : withFields(document, new Map([["total", { status: "absent" }]]));
+    const { a, b } = desk.readings;
+    const one = opened({
+      ...desk,
+      readings: { a: without(a), b: without(b) },
+    });
+    expect(one.questions.filter(({ path }) => path === "total")).toMatchObject([
+      { why: "neither reader gives it" },
+    ]);
+    expect(opened(desk).questions.some(({ path }) => path === "total")).toBe(
+      false,
+    );
+  });
+
+  it("gives the ways in which a text can be read", () => {
+    const one = opened(onDesk("fatura-42-185"));
+    const { problems } = settledWith(one, {
+      issueDate: { typed: "03/04/2016" },
+    });
+    expect(problems.get("issueDate")).toEqual({
+      kind: "ambiguous",
+      candidates: ["2016-04-03", "2016-03-04"],
     });
   });
 
@@ -806,6 +951,47 @@ describe("where a question points", () => {
       });
     });
     expect(wrong).toEqual([]);
+  });
+
+  it("carries the readings of its own line, on every paper", () => {
+    let elsewhere = 0;
+    const wrong = desks.flatMap((desk) => {
+      const one = opened(desk);
+      const situations = new Map(
+        one.merged.places.map(({ path, situation }) => [path, situation]),
+      );
+      return one.questions.flatMap(({ path, a, b }) => {
+        const inA = one.pathIn(path).a;
+        elsewhere += inA !== path || one.pathIn(path).b !== path ? 1 : 0;
+        const shown = fieldAt(one.merged.document, path)?.value;
+        const has = [a, b].map(
+          (field) => hasValue(field) && sameValue(field.value, shown),
+        );
+        const isRight = {
+          differ: has[0] !== has[1] && hasValue(a) && hasValue(b),
+          "only A": has[0] === true && !hasValue(b),
+          "only B": has[1] === true && !hasValue(a),
+          same: false,
+          none: !hasValue(a) && !hasValue(b),
+        }[situations.get(path) ?? "none"];
+        return isRight ? [] : [`${desk.id} ${path}`];
+      });
+    });
+    expect(wrong).toEqual([]);
+    expect(elsewhere).toBeGreaterThan(500);
+  });
+
+  it("shows every box of a value that stands on several lines", () => {
+    const several = kindsShown.flatMap(({ one, places }) =>
+      one.merged.places.flatMap(({ path }) => {
+        const inA = places.values[one.pathIn(path).a ?? ""] ?? [];
+        return inA.length > 1 ? [[shownFor(one, places, path), inA]] : [];
+      }),
+    );
+    expect(several.length).toBeGreaterThan(20);
+    for (const [shown, inA] of several) {
+      expect(shown).toEqual({ kind: "place", places: inA });
+    }
   });
 
   it("lies on the page", () => {
