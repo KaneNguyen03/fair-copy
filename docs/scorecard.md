@@ -27,7 +27,7 @@ There is no figure over all sources but one: the plan's gate is set over all pap
 | the shop's records                                     | `reconcile-test.json`                                                        |
 | the papers opened                                      | `opened-calibration.json`, made here                                         |
 | the plan's 2% and the 200 papers of the choice         | `merge-choice.json`                                                          |
-| the thirty sealed papers                               | `docs/golden/sealed.json`                                                    |
+| the thirty sealed papers                               | `docs/golden/sets.json`, the papers of test less those that were read        |
 
 `node tools/scorecard.ts page` takes them into `site/src/score/figures.json` (15 kB, 3 kB gzipped), and a test makes that file again. So a results file that moves turns CI red until the page moves too. A figure is either right, of how many, both ends of its interval and whether the interval is approximate, or it is two counts and the reason why no share stands there: too few, one supplier alone, a count, no label, printed on none. One component prints both, and the types give it nothing less.
 

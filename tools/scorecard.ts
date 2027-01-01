@@ -113,7 +113,7 @@ export type Inputs = {
     aim: number;
     choice: { tried: { all: { papers: number } }[] };
   };
-  sealed: { count: number };
+  sets: { split: string }[];
   additions: AdditionsFile | null;
   opened: Figures["opened"];
 };
@@ -135,7 +135,7 @@ export const inputs = (): Inputs => ({
   },
   reconciled: result("reconcile-test"),
   choice: result("merge-choice"),
-  sealed: json("docs/golden/sealed.json"),
+  sets: json("docs/golden/sets.json"),
   additions: existsSync(`${results}/additions.json`)
     ? result("additions")
     : null,
@@ -453,7 +453,7 @@ const sameBasis = ({ readers, confidence }: Inputs): void => {
 
 export const figures = (given: Inputs): Figures => {
   sameBasis(given);
-  const { confidence, readers, choice, sealed } = given;
+  const { confidence, readers, choice, sets } = given;
   const all = found(confidence.test.groups["all papers"], "all papers");
   const told = {
     test: additionsOn(given, "test"),
@@ -481,7 +481,7 @@ export const figures = (given: Inputs): Figures => {
   return {
     papers: {
       read: all.papers,
-      sealed: sealed.count,
+      sealed: sets.filter(({ split }) => split === "test").length - all.papers,
       toAPerson: all.papers - all.papersAccepted,
       questions: confidence.test.questions.median,
       calibration: found(
