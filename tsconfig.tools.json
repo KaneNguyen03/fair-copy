@@ -15,6 +15,7 @@
     "site/desk.test.ts",
     "site/src/desk/*.ts",
     "site/src/score/*.ts",
+    "site/src/walk/*.ts",
     "tools/*.ts",
     "core/src/*.ts",
     "core/src/*.json",

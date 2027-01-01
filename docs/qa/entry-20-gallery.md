@@ -41,3 +41,24 @@ The order: the rule, the command and a second count by other code were committed
 The third last was green at first, since nothing held a source to its own threshold; a test does now. Each was planted alone, in a copy, under limits. Where the command was bent, its files were made again first for the second count.
 
 **Not done yet.** The scorecard's pictures 13 to 17 show the sentence of entry 19. They are taken again with the two new screens.
+
+## The one paper of "how it works"
+
+No reading of a dev paper was committed, and no model may run. Two development runs had read dev papers after each reader was frozen, and GitHub keeps what they gave until 28 and 29 January 2027. Five papers were read by both, two of them invoices. `generated-001207` was taken, the first by the SHA-256 of `fair-copy/how-it-works/2027-01-01/` and the identifier, before anybody had looked at how either came out. Its two readings stand in `evals/walk/` with the run, the commit and the hash of the shard they came in.
+
+**Is it what the program does?** Held on 1 January 2027, before anything was built on it:
+
+| What                                                                                       | A, run 52566420167                                                   | B, run 52696995667                       |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------- |
+| the frozen record at the run's commit                                                      | byte for byte today's, and the one calibration and test were read by | the same                                 |
+| the model files                                                                            | the two hashes of the record stand in the run's `models.json`        | the same                                 |
+| settings, and the versions of the libraries                                                | as calibration's and test's                                          | as the record                            |
+| the code that reads, against calibration's run                                             | no difference but the workflow's trigger and one test                | no difference but the workflow's trigger |
+| the picture's size for the models                                                          | 1,131 by 1,600                                                       | 1,131 by 1,600                           |
+| the key of the reading, made of the picture, the models and the settings (B: the form too) | made again from today's files: the same                              | the same                                 |
+
+The picture is drawn again from its two seeds, and its hash is the one in both readings. `batch/src/fair_copy_batch/desk/walk.py` refuses a reading when one of these does not hold, and a test makes the drafts, the fields and the decision again.
+
+**What came out.** All 22 printed values are given alike by both readers and are right, the paper matches the records, and one question stays open: B gives the invoice number as a series, which the paper does not print. Nothing was chosen for it.
+
+**The door** was built on 31 December, after both runs. So it did not look at this picture when it was read. It has looked at it since, and the page says it that way.

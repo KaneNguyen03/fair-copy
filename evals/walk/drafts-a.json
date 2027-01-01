@@ -1,0 +1,587 @@
+{
+ "mode": "rules",
+ "rules": "cd565cb0781480e1b4b1aa5b4c7055f243bdbce939bb8758a556f95c9fb0e462",
+ "rulesVersion": 2,
+ "breakRate": 0,
+ "documents": [
+  {
+   "id": "generated-001207",
+   "source": "generated",
+   "pages": [
+    {
+     "sha256": "6a270faf5fb536744d4aa0daf3dfa55c0a5bd87f0e944bdff49aaf494b82fe77",
+     "bytes": 266603
+    }
+   ],
+   "seconds": 1.555,
+   "draft": {
+    "schemaVersion": 1,
+    "id": "generated-001207",
+    "source": "generated",
+    "kind": "invoice",
+    "locale": "en-GB",
+    "country": "GB",
+    "currency": "GBP",
+    "pageCount": 1,
+    "fields": {
+     "supplierName": {
+      "status": "read",
+      "text": "Harrowmere Office Supplies Ltd",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.082258,
+         0.047681,
+         0.457034,
+         0.066431
+        ]
+       }
+      ]
+     },
+     "supplierTaxId": {
+      "status": "read",
+      "text": "GB 502 6368 66",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.13761,
+         0.135929,
+         0.234485,
+         0.148429
+        ]
+       }
+      ]
+     },
+     "supplierAddress": {
+      "status": "read",
+      "text": "Unit 4, Tanyard Court Harrowmere QE4 1NX",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.080365,
+         0.073443,
+         0.23449,
+         0.103436
+        ]
+       }
+      ]
+     },
+     "buyerName": {
+      "status": "read",
+      "text": "Merriwell Housing Association",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.08158,
+         0.201816,
+         0.302093,
+         0.214941
+        ]
+       }
+      ]
+     },
+     "buyerTaxId": {
+      "status": "read",
+      "text": "GB 870 8468 88",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.141903,
+         0.250905,
+         0.245774,
+         0.26403
+        ]
+       }
+      ]
+     },
+     "buyerAddress": {
+      "status": "read",
+      "text": "Lantern House, 40 Abbey Row Merriwell QR3 7UZ",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.080728,
+         0.218072,
+         0.288761,
+         0.247804
+        ]
+       }
+      ]
+     },
+     "series": {
+      "status": "absent"
+     },
+     "number": {
+      "status": "read",
+      "text": "INV-2026-9522",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.808367,
+         0.184965,
+         0.909352,
+         0.197465
+        ]
+       }
+      ]
+     },
+     "issueDate": {
+      "status": "read",
+      "text": "03/06/2026",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.834015,
+         0.200597,
+         0.909571,
+         0.213722
+        ]
+       }
+      ]
+     },
+     "dueDate": {
+      "status": "read",
+      "text": "03/07/2026",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.83312,
+         0.214974,
+         0.910284,
+         0.229974
+        ]
+       }
+      ]
+     },
+     "poNumber": {
+      "status": "read",
+      "text": "PO-14578",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.839301,
+         0.231853,
+         0.908463,
+         0.244978
+        ]
+       }
+      ]
+     },
+     "periodStart": {
+      "status": "absent"
+     },
+     "periodEnd": {
+      "status": "absent"
+     },
+     "currency": {
+      "status": "read",
+      "text": "GBP",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.877317,
+         0.261866,
+         0.908485,
+         0.278116
+        ]
+       }
+      ]
+     },
+     "subtotal": {
+      "status": "read",
+      "text": "£79.59",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.853347,
+         0.361876,
+         0.900334,
+         0.375626
+        ]
+       }
+      ]
+     },
+     "discount": {
+      "status": "read",
+      "text": "-£10.00",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.849795,
+         0.378753,
+         0.900856,
+         0.391878
+        ]
+       }
+      ]
+     },
+     "taxRate": {
+      "status": "read",
+      "text": "20%",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.622676,
+         0.409344,
+         0.647031,
+         0.424969
+        ]
+       }
+      ]
+     },
+     "tax": {
+      "status": "read",
+      "text": "£13.92",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.853304,
+         0.411259,
+         0.901049,
+         0.425009
+        ]
+       }
+      ]
+     },
+     "serviceCharge": {
+      "status": "absent"
+     },
+     "rounding": {
+      "status": "absent"
+     },
+     "total": {
+      "status": "read",
+      "text": "£83.51",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.853287,
+         0.430012,
+         0.901032,
+         0.443762
+        ]
+       }
+      ]
+     },
+     "amountDue": {
+      "status": "read",
+      "text": "£83.51",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.853271,
+         0.44689,
+         0.900259,
+         0.46064
+        ]
+       }
+      ]
+     },
+     "bankAccount": {
+      "status": "read",
+      "text": "GB63 EXMP 4000 0001 2345 67",
+      "at": [
+       {
+        "page": 1,
+        "box": [
+         0.131119,
+         0.392078,
+         0.348079,
+         0.404578
+        ]
+       }
+      ]
+     }
+    },
+    "lineItems": {
+     "status": "read",
+     "rows": [
+      {
+       "description": {
+        "status": "read",
+        "text": "Shredder bags, pack of 50",
+        "at": [
+         {
+          "page": 1,
+          "box": [
+           0.090701,
+           0.3265,
+           0.270937,
+           0.3415
+          ]
+         }
+        ]
+       },
+       "quantity": {
+        "status": "read",
+        "text": "3",
+        "at": [
+         {
+          "page": 1,
+          "box": [
+           0.625076,
+           0.326836,
+           0.633476,
+           0.341836
+          ]
+         }
+        ]
+       },
+       "unitPrice": {
+        "status": "read",
+        "text": "£26.53",
+        "at": [
+         {
+          "page": 1,
+          "box": [
+           0.716227,
+           0.326834,
+           0.762457,
+           0.340584
+          ]
+         }
+        ]
+       },
+       "discount": {
+        "status": "absent"
+       },
+       "taxRate": {
+        "status": "absent"
+       },
+       "amount": {
+        "status": "read",
+        "text": "£79.59",
+        "at": [
+         {
+          "page": 1,
+          "box": [
+           0.853377,
+           0.326245,
+           0.900364,
+           0.339995
+          ]
+         }
+        ]
+       },
+       "at": [
+        {
+         "page": 1,
+         "box": [
+          0.090701,
+          0.326245,
+          0.900364,
+          0.341836
+         ]
+        }
+       ]
+      }
+     ],
+     "at": [
+      {
+       "page": 1,
+       "box": [
+        0.090701,
+        0.326245,
+        0.900364,
+        0.341836
+       ]
+      }
+     ]
+    }
+   },
+   "reasons": {
+    "total": "the label TOTAL",
+    "number": "the label INVOICE NUMBER",
+    "issueDate": "the label INVOICE DATE",
+    "dueDate": "the label DUE DATE",
+    "poNumber": "the label YOUR ORDER",
+    "currency": "the label CURRENCY",
+    "subtotal": "the label SUB TOTAL",
+    "discount": "the label DISCOUNT",
+    "bankAccount": "the label IBAN",
+    "tax": "the label VAT",
+    "amountDue": "the label AMOUNT DUE",
+    "taxRate": "the one rate on the tax lines",
+    "supplierName": "the letterhead's first line",
+    "supplierAddress": "the lines under the letterhead",
+    "buyerName": "the party's label, line below",
+    "buyerAddress": "the lines under the party's name",
+    "supplierTaxId": "the label VAT NO",
+    "buyerTaxId": "the label VAT NO"
+   },
+   "features": {
+    "total": [
+     0.9998,
+     0.9998,
+     1,
+     1.048,
+     1.0
+    ],
+    "number": [
+     0.9999,
+     0.9999,
+     1,
+     0.952,
+     1.0
+    ],
+    "issueDate": [
+     1.0,
+     1.0,
+     1,
+     1.0,
+     1.0
+    ],
+    "dueDate": [
+     1.0,
+     1.0,
+     1,
+     1.143,
+     1.0
+    ],
+    "poNumber": [
+     0.9996,
+     0.9996,
+     1,
+     1.0,
+     1.0
+    ],
+    "currency": [
+     0.9999,
+     0.9999,
+     1,
+     1.238,
+     1.0
+    ],
+    "subtotal": [
+     0.9999,
+     0.9999,
+     1,
+     1.048,
+     1.0
+    ],
+    "discount": [
+     0.9995,
+     0.9995,
+     1,
+     1.0,
+     1.0
+    ],
+    "bankAccount": [
+     0.9997,
+     0.9997,
+     1,
+     0.952,
+     0.815
+    ],
+    "tax": [
+     0.9998,
+     0.9998,
+     1,
+     1.048,
+     1.0
+    ],
+    "amountDue": [
+     0.9999,
+     0.9999,
+     1,
+     1.048,
+     1.0
+    ],
+    "taxRate": [
+     0.9938,
+     0.9938,
+     1,
+     1.19,
+     0.375
+    ],
+    "supplierName": [
+     0.9888,
+     0.9888,
+     1,
+     1.429,
+     1.0
+    ],
+    "supplierAddress": [
+     0.9877,
+     0.9925,
+     2,
+     1.143,
+     1.0
+    ],
+    "buyerName": [
+     0.9827,
+     0.9827,
+     1,
+     1.0,
+     1.0
+    ],
+    "buyerAddress": [
+     0.969,
+     0.9845,
+     2,
+     1.143,
+     1.0
+    ],
+    "supplierTaxId": [
+     0.9987,
+     0.9987,
+     1,
+     0.952,
+     0.647
+    ],
+    "buyerTaxId": [
+     0.9747,
+     0.9747,
+     1,
+     1.0,
+     0.647
+    ],
+    "lineItems.0.description": [
+     0.9982,
+     0.9982,
+     1,
+     1.143,
+     1.0
+    ],
+    "lineItems.0.quantity": [
+     0.9999,
+     0.9999,
+     1,
+     1.143,
+     1.0
+    ],
+    "lineItems.0.unitPrice": [
+     0.9998,
+     0.9998,
+     1,
+     1.048,
+     1.0
+    ],
+    "lineItems.0.amount": [
+     0.9999,
+     0.9999,
+     1,
+     1.048,
+     1.0
+    ]
+   }
+  }
+ ]
+}
