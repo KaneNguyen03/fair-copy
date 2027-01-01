@@ -3,6 +3,7 @@ docs/plan.md
 docs/generator/samples/
 docs/golden/
 evals/features/
+evals/additions/
 evals/keys/
 evals/losses/
 evals/predictions/

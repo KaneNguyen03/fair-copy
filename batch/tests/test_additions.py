@@ -40,7 +40,7 @@ def test_an_addition_hangs_under_its_item_and_holds_its_numbers_alone() -> None:
         line("menu.sub.nm", "Extra noodles", 9, 1),
         line("menu.sub.cnt", "2", 9, 1),
         line("menu.sub.price", "1,500", 9, 1),
-        line("menu.sub.nm", "No ice", 9, 2),
+        line("menu.sub.nm", "Borrowed umbrella", 9, 2),
     )
     assert found == [
         {
