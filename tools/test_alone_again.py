@@ -1,8 +1,10 @@
 from alone_again import (
     Paper,
     Value,
+    counted_again,
     paired,
     parts_of,
+    reported,
     same,
     threshold,
 )
@@ -49,3 +51,7 @@ def test_a_threshold_keeps_one_fault_in_fifty() -> None:
 def test_a_group_stays_in_one_part() -> None:
     papers = [paper(name) for name in ["a"] * 3 + ["b"] * 2 + list("cdefg")]
     assert parts_of(papers) == {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 2, "g": 3}
+
+
+def test_every_row_of_the_report_is_counted_again() -> None:
+    assert counted_again() == reported()

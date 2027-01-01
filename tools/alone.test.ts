@@ -1,5 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { boundOf, parts, partsOf, type Read, rowOf, scores } from "./alone.ts";
+import {
+  alone,
+  alonePath,
+  aloneTable,
+  boundOf,
+  parts,
+  partsOf,
+  type Read,
+  rowOf,
+  scores,
+} from "./alone.ts";
+
+type Files = { readFileSync: (path: string, encoding: "utf8") => string };
+const filesWithoutNodeTypes = "node:fs";
+const { readFileSync }: Files = await import(filesWithoutNodeTypes);
 
 const values = (score: number, right: number, faults: number) => [
   ...Array.from({ length: right }, () => ({ score, right: true })),
@@ -115,6 +129,16 @@ describe("what a reader lets pass", () => {
     expect(on("its own source").bounds.whole).toBeNull();
     expect(on("its own source").onTheSame.passes.of).toBe(60);
   });
+});
+
+describe("the committed count", () => {
+  it("is what the readings of calibration give", () => {
+    const report = alone();
+    expect(readFileSync(`${alonePath}.json`, "utf8")).toBe(
+      `${JSON.stringify(report, null, 1)}\n`,
+    );
+    expect(readFileSync(`${alonePath}.md`, "utf8")).toBe(aloneTable(report));
+  }, 120_000);
 });
 
 describe("a reader's own scores", () => {

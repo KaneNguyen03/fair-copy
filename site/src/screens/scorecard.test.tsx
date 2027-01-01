@@ -291,6 +291,37 @@ describe("the scorecard", () => {
     );
   });
 
+  it("gives what one reader alone could let pass, source by source", () => {
+    const fold = after(
+      "<summary><h3>What one reader alone could let pass",
+      "</details>",
+    );
+    const titles = {
+      all: "All papers",
+      cord: "Real receipts",
+      fatura: "FATURA's invoices",
+      ours: "Our own papers",
+    };
+    for (const [name, title] of Object.entries(titles)) {
+      const { passes, faults } = figures.alone[name as keyof typeof titles];
+      const line = (by: ByReader): string =>
+        [by.a, by.b, by.merge]
+          .map((one) => (one.of === 0 ? "nothing passes" : printed(one)))
+          .join(" ");
+      const plain = fold.replaceAll(" too few for a share", "");
+      expect(plain).toContain(`${title}: would pass ${line(passes)}`);
+      const added =
+        name === "cord" && "lower" in faults.merge
+          ? `Both: ${additionsSaid(faults.merge, figures.printedAsAdditions.calibration)}`
+          : "";
+      expect(plain).toContain(
+        `${title}: not right of it${added} ${line(faults)}`,
+      );
+    }
+    expect(fold).toContain("These are the 300 papers of calibration.");
+    expect(fold).toContain("on other papers than it is read on");
+  });
+
   it("says what weakens the figure for both, and who is taken at its word", () => {
     expect(page).toContain(
       "Of the 45 that both together decide rightly at once, 21 are right for another reason than their case's; of A's 46 it is 8, and of B's 60 it is 14.",
@@ -330,8 +361,10 @@ describe("the scorecard", () => {
   it("names the models, the choice and where the counting is told", () => {
     expect(page).toContain("A is PP-OCRv5, a text recogniser, with our rules");
     expect(page).toContain("B is Qwen3-VL-2B, a vision model");
-    expect(page).toContain("is our choice");
-    expect(page).toContain("for A that was not measured");
+    expect(page).toContain(
+      "That no value of one reader passes is our choice, and calibration bears it out: by its own scores A alone lets less pass than both and misses the 2%, and B alone lets nothing pass.",
+    );
+    expect(page).not.toContain("was not measured");
     expect(html).toContain("docs/metrics.md");
     expect(page).toContain("the sealed papers, which are counted in");
     expect(html).toContain("docs/golden/sets.json");
@@ -472,7 +505,7 @@ describe("the scorecard", () => {
       );
     });
     expect(named).toEqual([
-      ...Array.from({ length: 5 }, () => readers),
+      ...Array.from({ length: 6 }, () => readers),
       sources,
       sources,
       levels,
@@ -541,11 +574,12 @@ describe("the scorecard", () => {
   it("names B's papers without a reading wherever B alone stands", () => {
     const tables = html.split("<table").slice(1);
     const withB = tables.filter((one) => one.includes("B alone</th>"));
-    expect(withB).toHaveLength(5);
+    expect(withB).toHaveLength(6);
+    expect(page).toContain("B has no reading of 2 of the 300 papers");
     const says =
       wordsOf(html).split("B has no reading of 2 of the 150 papers").length - 1;
     expect(says).toBe(4);
-    const none = { ...figures, withoutB: 0 };
+    const none = { ...figures, withoutB: { test: 0, calibration: 0 } };
     expect(pageOf(none)).not.toContain("has no reading");
   });
 });

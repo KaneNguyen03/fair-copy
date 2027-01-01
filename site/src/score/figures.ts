@@ -5,7 +5,13 @@ export type Share = Counts & {
   approximate: boolean;
 };
 export type WithoutShare = Counts & {
-  why: "too few" | "one supplier" | "a count" | "no label" | "not printed";
+  why:
+    | "too few"
+    | "one supplier"
+    | "a count"
+    | "no label"
+    | "not printed"
+    | "nothing passes";
 };
 export type Figure = Share | WithoutShare;
 
@@ -30,6 +36,12 @@ export type Source = {
   writtenIn: ByReader;
   readWhole: ByReader;
 };
+
+export const aloneOn = ["all", "cord", "fatura", "ours"] as const;
+export type Alone = Record<
+  (typeof aloneOn)[number],
+  { passes: ByReader; faults: ByReader }
+>;
 
 export const openedShares = [0.25, 0.5, 0.75, 1] as const;
 export type Opened = {
@@ -59,7 +71,8 @@ export type Figures = {
   overAll: Share;
   sources: Record<SourceName, Source>;
   printedAsAdditions: { test: number | null; calibration: number | null };
-  withoutB: number;
+  withoutB: { test: number; calibration: number };
+  alone: Alone;
   records: {
     papers: number;
     suppliers: number;

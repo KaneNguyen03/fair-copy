@@ -478,6 +478,10 @@ A's value, and B's where A gives none; accepted when both give the same ([merge.
 - **Against A** the merge has 2.8 points more of the values on test (1.8 to 4.2) and 16.0 points fewer papers wholly right (10.0 to 22.7). **Against B** no difference is shown in either: +0.3 (−1.9 to +2.5) and −2.7 (−7.3 to +1.3).
 - **It gives more lines that the key does not have** than either reader, since a line only one of them gives stays in.
 
+### One reader alone
+
+What A or B could let pass by its own scores, counted on calibration alone, by a rule written before ([merge.md](../merge.md#one-reader-alone), [alone-calibration.md](../../evals/results/alone-calibration.md)). With one threshold for all papers, drawn on other papers than it reads, A lets 45.8% of the printed values pass (42.8 to 48.5), and 141 of these 3,941 are at fault, 3.6% (2.6 to 4.7). Both let 87.0% pass with 0.3% at fault. B lets nothing pass: no threshold keeps its faults at 2%.
+
 ## A receipt's additions
 
 CORD labels what is printed under an item as a sub-item, for which our key has no place, so a reader that gives one rightly is told that it made it up. Entry 26b sets a rule beside the scorer that tells such lines from the labels, by their price and their place ([metrics.md](../metrics.md#a-receipts-additions)). **It was written after both splits had been seen, so it corrects our key and is no gain of a reader,** and the scorer's own figure leads here. It tells the least there are: an addition without a price in the label can never be told. Test was counted once, on 1 January 2027 ([test-looks.md](test-looks.md)), and a second program that reads the labels itself gives the same. All of it, with the corrected shares beside the scorer's, stands in [additions.md](../../evals/results/additions.md).

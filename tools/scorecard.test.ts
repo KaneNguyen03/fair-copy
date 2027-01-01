@@ -147,6 +147,44 @@ describe("the figures of the page", () => {
     }
   });
 
+  it("give one reader alone by one threshold, and each source by its own", () => {
+    const table = text("evals/results/alone-calibration.md");
+    const counted = (reader: "a" | "b", drawnOn: string, papers: string) => {
+      const name = {
+        a: "A alone, by the lowest score of its lines",
+        b: "B alone, by the lowest probability inside it",
+      }[reader];
+      const section = some(
+        table.split("\n## ").find((one) => one.startsWith(name)),
+      );
+      const row = some(
+        section
+          .split("\n")
+          .find((one) => one.startsWith(`| ${drawnOn} | ${papers} |`)),
+      );
+      return row
+        .split(" | ")
+        .slice(2, 4)
+        .map(
+          (cell) =>
+            /(\d+) of (\d+)/u.exec(cell)?.slice(1).map(Number) ?? [0, 0],
+        );
+    };
+    for (const [name, drawnOn, papers] of [
+      ["all", "all papers", "all papers"],
+      ["cord", "its own source", receipts],
+      ["fatura", "its own source", "FATURA"],
+      ["ours", "its own source", "our papers"],
+    ] as const) {
+      for (const reader of ["a", "b"] as const) {
+        const { passes, faults } = made.alone[name];
+        expect(
+          [passes[reader], faults[reader]].map(({ right, of }) => [right, of]),
+        ).toEqual(counted(reader, drawnOn, papers));
+      }
+    }
+  });
+
   it("name the thirty papers of the plan that are sealed", () => {
     expect(made.papers.sealed).toBe(30);
   });
@@ -237,6 +275,21 @@ describe("the figures of the page", () => {
 
 describe("the command refuses", () => {
   const everyBank = /on hold for its bank account, and one is not/u;
+  const aloneRow = (
+    { alone }: Inputs,
+    reader: "a" | "b",
+    score: string,
+    source?: string,
+  ) =>
+    some(
+      alone.rows.find(
+        (row) =>
+          row.reader === reader &&
+          row.score === score &&
+          row.papers === (source ?? "all papers") &&
+          row.drawnOn === (source ? "its own source" : "all papers"),
+      ),
+    );
   const without = ({ reconciled }: Inputs) =>
     some(reconciled.atOnce["hold when any question stands"]).all;
   it.each<[string, () => Inputs, RegExp]>([
@@ -412,6 +465,50 @@ describe("the command refuses", () => {
           some(given.confidence.test.stops[withheld]).papers -= 1;
         }),
       /no receipt can pass, and one may/u,
+    ],
+    [
+      "A alone, when it keeps the 2% by one of its scores",
+      () =>
+        withChange((given) => {
+          aloneRow(given, "a", "mean score of its lines").inParts.faults.right =
+            70;
+        }),
+      /A alone misses the aim and B alone lets nothing pass, and one does not/u,
+    ],
+    [
+      "B alone, when it lets a value pass by one of its scores",
+      () =>
+        withChange((given) => {
+          aloneRow(
+            given,
+            "b",
+            "probability that it opens",
+          ).inParts.passes.right = 1;
+        }),
+      /A alone misses the aim and B alone lets nothing pass, and one does not/u,
+    ],
+    [
+      "one reader alone that could let nearly as much pass on one source",
+      () =>
+        withChange((given) => {
+          const { passes } = aloneRow(
+            given,
+            "a",
+            "lowest score of its lines",
+            "FATURA",
+          ).inParts;
+          passes.right = 275;
+        }),
+      /could let nearly as much pass as both/u,
+    ],
+    [
+      "one reader alone that was counted on other values",
+      () =>
+        withChange((given) => {
+          aloneRow(given, "a", "lowest score of its lines").inParts.passes.of -=
+            1;
+        }),
+      /one reader alone was counted on other values/u,
     ],
     [
       "papers that A has no reading of",

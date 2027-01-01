@@ -173,6 +173,20 @@ No value of one reader passes, and that was chosen: all six candidates need both
 
 **What it may lead to, written before the count.** A reader keeps the 2% on a source when, read in parts with a threshold of that source, at most 2% of what passes is at fault. It lets nearly as much pass as both when it is at least nine tenths of what the merge lets pass there. Where a reader keeps the 2% and lets nearly as much pass, by any of its scores, the scorecard says so. Otherwise it says what the reader could let pass, how much of it was at fault, and what both let pass. The merge does not change, whatever comes out: its rule is frozen, and test was scored with it.
 
+**What came of it.** Counted on 1 January 2027, from `5a6ff9a`, which has this section down to here and the code and no figure. All of it stands in [alone-calibration.md](../evals/results/alone-calibration.md).
+
+| Calibration                  | A alone, read in parts | At fault of it            | A alone, drawn on the same papers | At fault of it | Both                 | At fault of it                                                      |
+| ---------------------------- | ---------------------- | ------------------------- | --------------------------------- | -------------- | -------------------- | ------------------------------------------------------------------- |
+| all papers, one threshold    | 45.8% (42.8 to 48.5)   | 141 of 3,941: 3.6%        | 70.6%                             | 2.0%           | 87.0% (84.2 to 89.0) | 25 of 7,236: 0.3%                                                   |
+| our papers, one of their own | 64.9% (62.5 to 67.3)   | 296 of 4,982: 5.9%        | 78.8%                             | 2.0%           | 88.9% (86.1 to 91.1) | 4 of 6,422: 0.1%                                                    |
+| CORD, one of its own         | 12.9% (9.4 to 16.7)    | 4 of 96: 4.2%             | 14.2%                             | 1.9%           | 68.6% (63.4 to 74.0) | 15 of 503: 3.0%, and at least 10 of the 15 are printed as additions |
+| FATURA, one of its own       | 3.6% (1.9 to 5.5)      | 0 of 13, too few to print | 3.6%                              | 0 of 13        | 85.0% (82.0 to 88.0) | 6 of 311: 1.9%                                                      |
+
+- **On no source could one reader alone let nearly as much pass as both.** A keeps the 2% on FATURA alone, with 13 values of 359. By its mean score it lets no more pass on any row, and misses the 2% on the same ones.
+- **B alone lets nothing pass.** Over all the papers of a row there is no threshold at all, by none of its four scores. On our papers and on FATURA one of the five parts finds one among the papers left to it, and of what that lets pass a seventh to a half is at fault.
+- **A's scores do not carry over from one kind of paper to another.** Of the 296 faults on our papers 279 stand on the 46 Vietnamese invoices, which are one group. A threshold drawn without them is 0.8523, and A reads Vietnamese letters wrongly with more than that. On the 90 of the largest group, English ones, 12 of 3,488 are at fault, 0.3%, and 61.9% pass. This was told after the count.
+- **The reviewer had more for A:** 75.8% of all values, 82.2% on our papers, 34.4% on receipts and 3.6% on FATURA, drawn and read on the same papers. These come out to the digit when a value in a line that the key does not have is no fault. It is one here, as everywhere else: 29 such values on our papers and 56 on receipts. Some of those are printed additions, which count as faults for A as they do for both. With none of them counted A would still let half as much pass on receipts as both do. For B the reviewer found none, as here.
+
 `node tools/alone.ts` counts it, and `tools/alone_again.py` counts it a second time from the keys, the predictions and the features, by other code.
 
 ## What a clerk is asked

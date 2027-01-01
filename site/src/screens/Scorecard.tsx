@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { capital } from "../desk/labels.ts";
 import { figures } from "../score/data.ts";
 import {
+  aloneOn,
   type ByReader,
   damageLevels,
   type Figure,
@@ -459,10 +460,51 @@ const Fold = ({ title, children }: { title: string; children: ReactNode }) => (
   </details>
 );
 
-const WithoutB = (all: Figures) => {
-  const says = withoutBSaid(all);
+const WithoutB = ({
+  on = "test",
+  ...all
+}: Figures & { on?: keyof Figures["withoutB"] }) => {
+  const says = withoutBSaid(all, on);
   return says === null ? null : <p className="small muted">{says}</p>;
 };
+
+const OneAlone = (all: Figures) => (
+  <Fold title="What one reader alone could let pass">
+    <p>
+      A value passes here by its reader's own score: for A the lowest of the
+      lines it came from, for B the lowest probability inside it. The threshold
+      is drawn for at most {inHundred(all.aim)}% not right, on other papers than
+      it is read on. These are the {grouped(all.papers.calibration)} papers of
+      calibration.
+    </p>
+    <ByReaders
+      name="Passes, and how much of it is not right"
+      rows={aloneOn.flatMap((name) => {
+        const title = name === "all" ? "All papers" : sourceTitles[name];
+        const { passes, faults } = all.alone[name];
+        return [
+          { title: `${title}: would pass`, by: passes },
+          {
+            title: `${title}: not right of it`,
+            by: faults,
+            adds:
+              name === "cord" && "lower" in faults.merge
+                ? `Both: ${additionsSaid(faults.merge, all.printedAsAdditions.calibration)}`
+                : null,
+          },
+        ];
+      })}
+    />
+    <p className="small muted">
+      All papers are read by one threshold, as both readers together have one
+      rule. Each source has one of its own beneath, which favours the one
+      reader: no program knows where a paper comes from. On receipts, printed
+      additions count as faults for one reader too.{" "}
+      <a href={`${docs}docs/merge.md#one-reader-alone`}>How it was counted</a>
+    </p>
+    <WithoutB {...all} on="calibration" />
+  </Fold>
+);
 
 const TwoReaders = (all: Figures) => {
   const { sources } = all;
@@ -485,9 +527,9 @@ const TwoReaders = (all: Figures) => {
           {between(sourceNames.map((name) => sources[name].passes))} of 100
           printed values, by source.
         </strong>{" "}
-        That no value of one reader passes is our choice: B does not tell its
-        wrong values from its right ones well enough, and for A that was not
-        measured.
+        That no value of one reader passes is our choice, and calibration bears
+        it out: by its own scores A alone lets less pass than both and misses
+        the {inHundred(all.aim)}%, and B alone lets nothing pass.
       </p>
       <p>
         A is PP-OCRv5, a text recogniser, with our rules; B is Qwen3-VL-2B, a
@@ -500,6 +542,7 @@ const TwoReaders = (all: Figures) => {
         rows={rowsOf(({ readRight }) => readRight, moreRead)}
       />
       <WithoutB {...all} />
+      <OneAlone {...all} />
       <Fold title="What two readers cost">
         <ByReaders
           name="Written where the key has nothing"

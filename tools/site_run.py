@@ -66,6 +66,7 @@ A_NAME_AS_READ = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VÍ"
 A_NAME = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VĨ"
 
 FOLDS = (
+    "What one reader alone could let pass",
     "What two readers cost",
     "What is asked and what is held for nothing",
     "How many papers must be opened",

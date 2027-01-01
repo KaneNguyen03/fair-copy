@@ -45,6 +45,7 @@ const withoutShare = {
   "a count": null,
   "no label": "no label",
   "not printed": "printed on none",
+  "nothing passes": "nothing passes",
 } as const;
 
 export const whyNoShare = (figure: Figure): string | null =>
@@ -132,7 +133,10 @@ export const fieldTitle = (field: string): string => {
     : title;
 };
 
-export const withoutBSaid = ({ withoutB, papers }: Figures): string | null =>
-  withoutB === 0
+export const withoutBSaid = (
+  { withoutB, papers }: Figures,
+  on: keyof Figures["withoutB"] = "test",
+): string | null =>
+  withoutB[on] === 0
     ? null
-    : `B has no reading of ${grouped(withoutB)} of the ${grouped(papers.read)} papers; what they print counts as missed.`;
+    : `B has no reading of ${grouped(withoutB[on])} of the ${grouped(on === "test" ? papers.read : papers.calibration)} papers; what they print counts as missed.`;
