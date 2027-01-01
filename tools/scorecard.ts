@@ -320,20 +320,28 @@ const readRight = (given: Inputs, name: SourceName): ByReader => {
   });
 };
 
-const heldWithoutAQuestion = (
-  { reconciled }: Inputs,
-  { papersAccepted }: Group,
-): number => {
-  const released = found(
+const withoutAnyQuestion = ({ reconciled }: Inputs): Decided =>
+  found(
     reconciled.atOnce["hold when any question stands"],
     "the papers without a question",
-  ).all.cases.reduce((sum, { matched }) => sum + matched, 0);
-  const isHeld = reconciled.papersOneByOne
-    .filter((one) => one.case.startsWith("on hold") && one.asked === "nothing")
-    .every(({ atOnce }) => atOnce.startsWith("on hold"));
-  if (released !== papersAccepted || !isHeld) {
+  ).all;
+
+const heldForTheirAccount = (
+  given: Inputs,
+  { papersAccepted }: Group,
+): number => {
+  const changed = withoutAnyQuestion(given).cases.find(
+    ({ rule }) => rule === "bank account",
+  )?.matched;
+  const isHeld = given.reconciled.papersOneByOne
+    .filter((one) => one.case.includes("bank account"))
+    .filter(({ asked }) => asked === "nothing")
+    .every(({ atOnce }) =>
+      /^on hold: (?:.*, )?bank account(?:,|$)/u.test(atOnce),
+    );
+  if (changed !== papersAccepted || !isHeld) {
     throw new Refused(
-      "the page says that the records hold every paper without a question, and they do not",
+      "the page says that each paper on which nothing is left open is on hold for its bank account, and one is not",
     );
   }
   return papersAccepted;
@@ -392,8 +400,8 @@ const sourceOf = (
   };
 };
 
-const recordsOn = ({ reconciled }: Inputs): Figures["records"] => {
-  const { papers, suppliers, atOnce, answers } = reconciled;
+const recordsOn = (given: Inputs): Figures["records"] => {
+  const { papers, suppliers, atOnce, answers } = given.reconciled;
   const of = (reader: Reader): Decided =>
     found(atOnce[engines[reader]], engines[reader]).all;
   const caught = (rule: string): ByReader =>
@@ -423,6 +431,11 @@ const recordsOn = ({ reconciled }: Inputs): Figures["records"] => {
   if (!("lower" in after)) {
     throw new Refused("the decisions after right answers have no interval");
   }
+  if (withoutAnyQuestion(given).trueMatches.found > 0) {
+    throw new Refused(
+      "the page says that on each paper found to match a reading is in question, and on one none is",
+    );
+  }
   return {
     papers,
     suppliers,
@@ -433,9 +446,9 @@ const recordsOn = ({ reconciled }: Inputs): Figures["records"] => {
     ),
     wronglyHeld: by("falseHolds"),
     withoutAQuestion: by("withoutAQuestion"),
-    released: byReader((reader) => {
-      const { found: released, of: all } = of(reader).trueMatches;
-      return count(released, all);
+    matched: byReader((reader) => {
+      const { found: matched, of: all } = of(reader).trueMatches;
+      return count(matched, all);
     }),
     right: by("rightDecision"),
     rightForOtherReasons: {
@@ -539,7 +552,7 @@ export const figures = (given: Inputs): Figures => {
       sealed:
         sets.filter(({ split, state }) => split === "test" && state !== "empty")
           .length - all.papers,
-      withoutAQuestion: heldWithoutAQuestion(given, all),
+      withoutAQuestion: heldForTheirAccount(given, all),
       openForTheirTextsAlone: openForTheirTextsAlone(given),
       untold: all.untold,
       untoldOnCalibration: before.untold,

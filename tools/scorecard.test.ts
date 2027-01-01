@@ -236,6 +236,9 @@ describe("the figures of the page", () => {
 });
 
 describe("the command refuses", () => {
+  const everyBank = /on hold for its bank account, and one is not/u;
+  const without = ({ reconciled }: Inputs) =>
+    some(reconciled.atOnce["hold when any question stands"]).all;
   it.each<[string, () => Inputs, RegExp]>([
     [
       "a share without an interval",
@@ -338,7 +341,15 @@ describe("the command refuses", () => {
         withChange((given) => {
           groupOf(given, "all papers").papersAccepted += 1;
         }),
-      /hold every paper without a question, and they do not/u,
+      everyBank,
+    ],
+    [
+      "more papers on hold than have no question",
+      () =>
+        withChange((given) => {
+          groupOf(given, "all papers").papersAccepted -= 1;
+        }),
+      everyBank,
     ],
     [
       "a paper without a question that somebody only has to look at",
@@ -350,7 +361,49 @@ describe("the command refuses", () => {
             ),
           ).atOnce = "needs review: bank account";
         }),
-      /hold every paper without a question, and they do not/u,
+      everyBank,
+    ],
+    [
+      "a paper without a question that is on hold for something else",
+      () =>
+        withChange((given) => {
+          some(
+            given.reconciled.papersOneByOne.find(
+              ({ id }) => id === "generated-hi-000001",
+            ),
+          ).atOnce = "on hold: duplicate";
+        }),
+      everyBank,
+    ],
+    [
+      "a paper without a question whose account is only in doubt",
+      () =>
+        withChange((given) => {
+          some(
+            given.reconciled.papersOneByOne.find(
+              ({ id }) => id === "generated-hi-000001",
+            ),
+          ).atOnce = "on hold: bank account (in doubt)";
+        }),
+      everyBank,
+    ],
+    [
+      "a paper without a question that is a second copy and no changed account",
+      () =>
+        withChange((given) => {
+          const [bank, copy] = without(given).cases;
+          some(bank).matched -= 1;
+          some(copy).matched += 1;
+        }),
+      everyBank,
+    ],
+    [
+      "a paper that matches the records and has no question",
+      () =>
+        withChange((given) => {
+          without(given).trueMatches.found = 1;
+        }),
+      /on each paper found to match a reading is in question, and on one none is/u,
     ],
     [
       "a receipt that is not stopped by its withheld texts",

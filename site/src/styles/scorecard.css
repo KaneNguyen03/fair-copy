@@ -307,10 +307,19 @@
   display: block;
 }
 
-.says {
+.says,
+.adds {
   display: block;
   font-size: var(--text-xs);
+}
+
+.says {
   font-weight: var(--weight-strong);
+}
+
+.adds {
+  font-weight: var(--weight-regular);
+  color: var(--ink-muted);
 }
 
 .fold {

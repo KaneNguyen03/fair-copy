@@ -215,6 +215,18 @@ BROKEN = """
   return JSON.stringify([...broken]);
 })()
 """
+COLUMNS = """
+JSON.stringify([...document.querySelectorAll('.figures')].map((table) => {
+  const heads = [...table.querySelectorAll('thead th')].map((one) => one.textContent);
+  const drawn = [...table.querySelectorAll('tbody td')].map((one, at) => [
+    getComputedStyle(one, '::before').content, heads[at % heads.length]]);
+  const row = getComputedStyle(table.querySelector('tbody tr'));
+  const isStacked = row.display === 'block';
+  const others = drawn.filter(([name, head]) =>
+    isStacked ? name.split('"')[1] !== head : name !== 'none');
+  return [heads, others.slice(0, 2)];
+}))
+"""
 UNFOLDED = """
 [...document.querySelectorAll('.fold-in')].every((one) =>
   one.checkVisibility() && one.getBoundingClientRect().height > 40)
@@ -840,8 +852,24 @@ def two_tabs(visitor: Visitor) -> None:
         browser.call("Target.closeTarget", targetId=other)
 
 
+def columns_keep_their_names(visitor: Visitor, where: str) -> None:
+    tables = json.loads(str(visitor.say(COLUMNS)))
+    for _, others in tables:
+        for name, head in others:
+            visitor.faults.append(f"{where}: {name} is drawn in the column {head}")
+    tree = visitor.browser.call("Accessibility.getFullAXTree")["nodes"]
+    heard = [
+        one["name"]["value"]
+        for one in tree
+        if not one["ignored"] and one["role"]["value"] == "columnheader"
+    ]
+    if heard != [head for heads, _ in tables for head in heads]:
+        visitor.faults.append(f"{where}: by ear the columns are {heard[:4]}")
+
+
 def words_stay_whole(visitor: Visitor, where: str) -> None:
     on_the_open_scorecard(visitor)
+    columns_keep_their_names(visitor, where)
     broken = json.loads(str(visitor.say(BROKEN)))
     if broken:
         visitor.faults.append(f"{where}: words break, {broken[:3]}")

@@ -181,7 +181,11 @@ const Faults = ({ aim, sources, printedAsAdditions }: Figures) => {
 const heldSaid = (count: number): string =>
   count === 0
     ? ""
-    : `On ${grouped(count)} no reading is in question, and the shop's records hold ${count === 1 ? "it" : count === 2 ? "both" : "them"}. `;
+    : `On ${grouped(count)} nothing is left open, and ${
+        count === 1
+          ? "it is on hold: its"
+          : `${count === 2 ? "both" : "all"} are on hold: their`
+      } bank account is not the one on record. `;
 
 const Top = ({ papers, headline }: Figures) => (
   <div className="score-head">
@@ -311,6 +315,11 @@ const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
           )}
         </Row>
         <Row name="Not right, of what passes" figure={source.faults}>
+          {name === "cord" ? (
+            <span className="small muted note">
+              {additionsSaid(source.faults, all.printedAsAdditions.test)}
+            </span>
+          ) : null}
           <Passed {...source} />
           <span className="small muted note">
             On calibration {percent(source.onCalibration)},{" "}
@@ -325,7 +334,7 @@ const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
         </Row>
         <Row name="Papers read wholly right" figure={source.whole} />
         <Row
-          name="Papers on which no reading is in question"
+          name="Papers on which nothing is left open"
           figure={source.withoutAQuestion}
         >
           {name === "cord" ? (
@@ -366,6 +375,7 @@ const Blocks = (all: Figures) => (
 type Line = {
   title: string;
   says?: string | null;
+  adds?: string | null;
   figures: readonly Figure[];
 };
 
@@ -398,11 +408,12 @@ const Table = ({
       </tr>
     </thead>
     <tbody>
-      {lines.map(({ title, says = null, figures: cells }) => (
+      {lines.map(({ title, says = null, adds = null, figures: cells }) => (
         <tr key={title}>
           <th scope="row">
             {title}
             {says === null ? null : <span className="says">{says}</span>}
+            {adds === null ? null : <span className="adds">{adds}</span>}
           </th>
           {cells.map((figure, at) => (
             <td key={heads[at]} data-head={heads[at]}>
@@ -420,14 +431,20 @@ const ByReaders = ({
   rows,
 }: {
   name: string;
-  rows: { title: string; by: ByReader; says?: string | null }[];
+  rows: {
+    title: string;
+    by: ByReader;
+    says?: string | null;
+    adds?: string | null;
+  }[];
 }) => (
   <Table
     name={name}
     heads={["A alone", "B alone", "Both"]}
-    lines={rows.map(({ title, by, says }) => ({
+    lines={rows.map(({ title, by, says, adds }) => ({
       title,
       says: says ?? null,
+      adds: adds ?? null,
       figures: [by.a, by.b, by.merge],
     }))}
   />
@@ -502,6 +519,11 @@ const TwoReaders = (all: Figures) => {
   );
 };
 
+const matchedSaid = (count: number): string | null =>
+  count === 0
+    ? null
+    : `On ${count === 1 ? "this one" : `each of the ${grouped(count)}`} a reading is still in question`;
+
 const Records = (all: Figures) => {
   const { records } = all;
   const released = records.wronglyReleasedAfterAnswers;
@@ -565,9 +587,10 @@ const Records = (all: Figures) => {
               says: hasFewer(records.wronglyHeld),
             },
             {
-              title: "Released at once, of those that need nobody",
-              by: records.released,
-              says: hasMore(records.released),
+              title: "Found to match the records, of those that do",
+              by: records.matched,
+              says: hasMore(records.matched),
+              adds: matchedSaid(records.matched.merge.right),
             },
             {
               title: "Decided without a question",

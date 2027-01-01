@@ -156,7 +156,7 @@ describe("the scorecard", () => {
         `Not right, of what passes ${printed(source.faults)}`,
         `On calibration ${percent(source.onCalibration)}`,
         `Papers read wholly right ${printed(source.whole)}`,
-        `Papers on which no reading is in question ${printed(source.withoutAQuestion)}`,
+        `Papers on which nothing is left open ${printed(source.withoutAQuestion)}`,
       ].map((one) => block.indexOf(one));
       expect(places).not.toContain(-1);
       expect(places).toEqual(places.toSorted((one, other) => one - other));
@@ -205,9 +205,9 @@ describe("the scorecard", () => {
       ],
       [
         folded,
-        "Released at once, of those that need nobody",
-        "A and B alone have more",
-        records.released,
+        "Found to match the records, of those that do",
+        "A and B alone have moreOn each of the 4 a reading is still in question",
+        records.matched,
       ],
       [
         folded,
@@ -231,25 +231,31 @@ describe("the scorecard", () => {
 
   it("says that no paper goes through, and what the two are", () => {
     expect(page).toContain(
-      "No paper of the 150 goes through without a person. On 2 no reading is in question, and the shop's records hold both. Half of the papers have 8 questions or fewer.",
+      "No paper of the 150 goes through without a person. On 2 nothing is left open, and both are on hold: their bank account is not the one on record. Half of the papers have 8 questions or fewer.",
     );
     expect(after('id="source-cord"', "</section>")).toContain(
       "0 of 42 None can pass: this project withholds their texts. On 1 nothing else is open.",
     );
     expect(page.split("None can pass").length).toBe(2);
-    expect(page).not.toMatch(/need no person|still go to a person/u);
+    expect(page).not.toMatch(
+      /need no person|need nobody|still go to a person|records hold/u,
+    );
     const one = pageWith(({ papers, records }) => {
       papers.withoutAQuestion = 1;
       papers.questions = 1;
       records.wronglyReleasedAfterAnswers = 1;
+      records.matched.merge.right = 1;
     });
-    expect(one).toContain("and the shop's records hold it.");
+    expect(one).toContain(
+      "On 1 nothing is left open, and it is on hold: its bank account is not the one on record.",
+    );
     expect(one).toContain("Half of the papers have 1 question or fewer.");
     expect(one).toContain("and 1 is released that must not be.");
+    expect(one).toContain("On this one a reading is still in question");
     const none = pageWith(({ papers }) => {
       papers.withoutAQuestion = 0;
     });
-    expect(none).not.toContain("the shop's records hold");
+    expect(none).not.toContain("nothing is left open, and");
   });
 
   it("names what nobody is asked about", () => {
@@ -451,13 +457,63 @@ describe("the scorecard", () => {
     );
   });
 
+  it("names the column of every figure, in its cell and over it", () => {
+    const readers = ["A alone", "B alone", "Both"];
+    const sources = ["Real receipts", "FATURA's invoices", "Our own papers"];
+    const levels = Object.entries(figures.damage).map(
+      ([level, { papers }]) =>
+        `${level[0]?.toUpperCase() ?? ""}${level.slice(1)}, ${String(papers)} papers`,
+    );
+    const tables = html.split('<table class="figures">').slice(1);
+    const named = tables.map((table) => {
+      const head = some(/<thead>(.*?)<\/thead>/u.exec(table)?.[1]);
+      return [...head.matchAll(/<th scope="col">(.*?)<\/th>/gu)].map(
+        ([, name]) => some(name).replace("&#x27;", "'"),
+      );
+    });
+    expect(named).toEqual([
+      ...Array.from({ length: 5 }, () => readers),
+      sources,
+      sources,
+      levels,
+    ]);
+    for (const [at, table] of tables.entries()) {
+      for (const row of table.split("<tr>").slice(2)) {
+        const cells = [...row.matchAll(/<td data-head="([^"]*)"/gu)].map(
+          ([, name]) => some(name).replace("&#x27;", "'"),
+        );
+        expect(cells).toEqual(named[at]);
+      }
+    }
+  });
+
   it("never gives the receipts' share without what is known of additions", () => {
     const { faults } = figures.sources.cord;
+    const places = (all: string): string[] => [
+      some(all.split('<li class="lane').slice(1)[0]),
+      some(
+        all
+          .slice(all.indexOf('id="source-cord"'))
+          .split(">Not right, of what passes</dt>")[1]
+          ?.split("</dd>")[0],
+      ),
+    ];
+    for (const place of places(html)) {
+      expect(wordsOf(`<p${place}`)).toContain(percent(faults));
+      expect(wordsOf(`<p${place}`)).toContain(
+        additionsSaid(faults, some(figures.printedAsAdditions.test)),
+      );
+    }
+    expect(html.split(`>${percent(faults)}<`)).toHaveLength(
+      places(html).length + 1,
+    );
     const without = {
       ...figures,
       printedAsAdditions: { test: null, calibration: null },
     };
-    expect(wordsOf(pageOf(without))).toContain(additionsSaid(faults, null));
+    for (const place of places(pageOf(without))) {
+      expect(wordsOf(`<p${place}`)).toContain(additionsSaid(faults, null));
+    }
     expect(page).toContain(
       "18 of 192 count as faults, and at least 13 of these are printed on the receipt as additions, for which our key has no place.",
     );

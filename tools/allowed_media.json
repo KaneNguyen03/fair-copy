@@ -391,31 +391,31 @@
   },
   {
     "path": "docs/screens/13-scorecard-390-light.webp",
-    "sha256": "0a0662cfcf5d673de841cabee5e421088f02c6644729d85975f531b13be8371b",
+    "sha256": "b065933e19d7e06ff2e409f1b62421c1d6bcd06391aa9405bfea85db0bec610a",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/14-scorecard-1280-light.webp",
-    "sha256": "699ca1b132e623f7dc18e854dc879feda69d9a4e3e5ef01224eee3b204f0d63b",
+    "sha256": "4aa19d542c9019f6aaf411e697b1a5664f37854f10fbcf0634804199547f7763",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/15-scorecard-open-1280-light.webp",
-    "sha256": "b03bd310adf975af20d6d88753467ddb72a2df644ee06910bff5301abf48824e",
+    "sha256": "bee2e01416e744069f9fa94e0f6063576a8f5eaa0086be17aa1c42cdec04735e",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/16-scorecard-1280-dark.webp",
-    "sha256": "a16d9dfeca562eabc42a98080dfedea9eb4fb57e15c251b00f29dc06dfeb91c6",
+    "sha256": "ec5567abb28eb530c6bb049cf5f4054298dfe084a30014211ec51900ca4feeee",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/17-scorecard-open-390-light.webp",
-    "sha256": "f2dfb59e4bd6f3535f0182c761a7a438174c468893c7e1d20678748b805b9e42",
+    "sha256": "045c678f91dac2af3f5d4b787994672752cf0f559ca8129abbfe49043447a4fa",
     "source": "generated",
     "licence": "MIT"
   },

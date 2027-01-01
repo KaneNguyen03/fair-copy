@@ -68,7 +68,7 @@ export type Figures = {
     wronglyReleased: ByReader;
     wronglyHeld: ByReader;
     withoutAQuestion: ByReader;
-    released: ByReader;
+    matched: ByReader;
     right: ByReader;
     rightForOtherReasons: Record<Reader, number>;
     rightAfterAnswers: Share;
