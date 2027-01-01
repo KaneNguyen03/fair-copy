@@ -1,8 +1,8 @@
 import { build } from "vite";
 import { describe, expect, it } from "vitest";
 
-describe("site placeholder", () => {
-  it("builds the React page that says nothing is built yet", async () => {
+describe("the site", () => {
+  it("builds the queue and the review into one page", async () => {
     const result = await build({
       root: "site",
       configFile: "site/vite.config.ts",
@@ -17,6 +17,7 @@ describe("site placeholder", () => {
       .join("");
 
     expect(html).toContain("<title>Fair Copy</title>");
-    expect(script).toContain("Nothing is built or measured yet.");
+    expect(script).toContain("papers are on the desk.");
+    expect(script).toContain("The paper has no such column");
   });
 });
