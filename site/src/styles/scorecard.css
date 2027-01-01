@@ -96,10 +96,14 @@
 }
 
 .lane {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0 var(--space-3);
   align-items: baseline;
+}
+
+.lane-name {
+  flex: 1 1 calc(2 * var(--space-12));
 }
 
 .lane-part .lane-name {
@@ -108,13 +112,13 @@
 
 .lane .amount {
   font-size: var(--text-lg);
-  text-align: right;
 }
 
 .lane .backing,
 .lane-track,
 .lane-side {
-  grid-column: 1 / -1;
+  flex: 1 0 100%;
+  min-width: 0;
 }
 
 .lane .backing {
@@ -213,8 +217,8 @@
 }
 
 .block dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0 var(--space-3);
   align-items: baseline;
   padding: var(--space-1) 0;
@@ -222,6 +226,7 @@
 }
 
 .block dt {
+  flex: 1 1 calc(2 * var(--space-16));
   font-size: var(--text-sm);
 }
 
@@ -235,7 +240,7 @@
 
 .block .backing,
 .block .note {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
 }
 
 .block dd > .backing {
@@ -344,7 +349,6 @@
 
 .curve text {
   font-family: var(--font-figures);
-  font-size: var(--text-2xs);
   fill: var(--ink-muted);
 }
 
@@ -376,6 +380,53 @@
   gap: var(--space-2);
   padding-left: var(--space-5);
   list-style: square;
+}
+
+@media (max-width: 22rem) {
+  .figures,
+  .figures caption,
+  .figures tbody,
+  .figures tbody tr,
+  .figures tbody th {
+    display: block;
+  }
+
+  .figures thead {
+    position: absolute;
+    width: var(--space-px);
+    height: var(--space-px);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .figures tbody tr {
+    padding: var(--space-2) 0;
+    border-bottom: var(--stroke-hair) solid var(--rule);
+  }
+
+  .figures tbody th,
+  .figures tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .figures tbody th {
+    font-weight: var(--weight-strong);
+  }
+
+  .figures tbody td,
+  .figures tbody .backing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    align-items: baseline;
+  }
+
+  .figures tbody td::before {
+    color: var(--ink-muted);
+    content: attr(data-head);
+    content: attr(data-head) / "";
+  }
 }
 
 @media (min-width: 48rem) {

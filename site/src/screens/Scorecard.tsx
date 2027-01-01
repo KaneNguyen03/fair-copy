@@ -405,7 +405,7 @@ const Table = ({
             {says === null ? null : <span className="says">{says}</span>}
           </th>
           {cells.map((figure, at) => (
-            <td key={heads[at]}>
+            <td key={heads[at]} data-head={heads[at]}>
               <Amount figure={figure} isNamedAbove />
             </td>
           ))}
@@ -608,7 +608,7 @@ const Curve = ({ name, opened }: { name: OfThree; opened: Opened }) => {
           {papers} papers, {grouped(faults)} faults
         </span>
       </figcaption>
-      <svg viewBox="0 0 300 145" aria-hidden="true">
+      <svg viewBox="0 0 300 145" fontSize={11} aria-hidden="true">
         <text x={0} y={10}>
           faults found, %
         </text>

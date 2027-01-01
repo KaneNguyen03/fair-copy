@@ -192,6 +192,27 @@ DRAWN = """
     : [`${inks.length} marks are drawn`]);
 })()
 """
+BROKEN = """
+(() => {
+  const isClipped = (one) => one !== null
+    && (getComputedStyle(one).clipPath !== 'none' || isClipped(one.parentElement));
+  const broken = new Set();
+  const range = document.createRange();
+  const texts = document.createTreeWalker(
+    document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode;
+    if (isClipped(text.parentElement)) continue;
+    for (const { 0: word, index } of text.data.matchAll(/[^\\s-]+/g)) {
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      const lines = [...range.getClientRects()].map(({ top }) => Math.round(top));
+      if (new Set(lines).size > 1) broken.add(word);
+    }
+  }
+  return JSON.stringify([...broken]);
+})()
+"""
 UNFOLDED = """
 [...document.querySelectorAll('.fold-in')].every((one) =>
   one.checkVisibility() && one.getBoundingClientRect().height > 40)
@@ -817,6 +838,16 @@ def two_tabs(visitor: Visitor) -> None:
         browser.call("Target.closeTarget", targetId=other)
 
 
+def words_stay_whole(visitor: Visitor, where: str) -> None:
+    on_the_open_scorecard(visitor)
+    broken = json.loads(str(visitor.say(BROKEN)))
+    if broken:
+        visitor.faults.append(f"{where}: words break, {broken[:3]}")
+    wide = visitor.say(WIDE)
+    if wide != 0:
+        visitor.faults.append(f"{where}, every fold open: {wide} px wide")
+
+
 def with_large_text(visitor: Visitor) -> None:
     visitor.write_as_large_as(LARGE_TEXT)
     try:
@@ -850,6 +881,9 @@ def with_large_text(visitor: Visitor) -> None:
                     f"{NARROWEST} px, {address or 'queue'}, text twice as large:"
                     f" {wide} px wide"
                 )
+        for width in WIDTHS:
+            visitor.look(width, "light")
+            words_stay_whole(visitor, f"{width} px, text twice as large")
     finally:
         visitor.write_as_large_as(USUAL_TEXT)
 
@@ -1041,6 +1075,7 @@ def every_width(visitor: Visitor) -> None:
                 visitor.faults.append(
                     f"{width} px, {address or 'queue'}: {wide} px wide"
                 )
+        words_stay_whole(visitor, f"{width} px")
 
 
 WAYS: tuple[Callable[[Visitor], None], ...] = (
