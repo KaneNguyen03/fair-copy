@@ -38,7 +38,8 @@ PLACED = Path("site/src/desk/placed.json")
 SCREENS = Path("docs/screens")
 AXE = Path("node_modules/axe-core/axe.min.js")
 PHONE, DESK = 390, 1280
-WIDTHS = (320, PHONE, 768, 1024, DESK)
+NARROWEST = 320
+WIDTHS = (NARROWEST, PHONE, 768, 1024, DESK)
 SCHEMES = ("light", "dark")
 HEIGHTS = {True: 844, False: 900}
 WHOLE_PAGES = 2600
@@ -55,6 +56,7 @@ ON_HOLD = "generated-000372"
 VIETNAMESE = "generated-vn1-000095"
 FATURA = "fatura-13-079"
 SECOND = "generated-000338"
+LONG_NAMES = ("generated-000360", "generated-order-000021")
 LONG = "generated-long-000026"
 RECEIPT = "generated-receipt-000016"
 WITH_COLUMNS = "fatura-42-185"
@@ -550,6 +552,10 @@ def a_paper_is_released(visitor: Visitor) -> None:
     visitor.click("Take back", ".given")
     visitor.expect("!(" + stands("Released") + ")", "an answer taken back stays")
     visitor.expect(f"{SAYS}.startsWith('Taken back. ')", "nobody says: taken back")
+    visitor.expect(
+        "location.hash.endsWith('/bankAccount') && " + is_focused(".card-current h3"),
+        "what was taken back is not the question now",
+    )
     visitor.check("an answer taken back")
     left = visitor.say(OPEN)
     visitor.click("Clear my answers")
@@ -567,6 +573,7 @@ def a_paper_is_released(visitor: Visitor) -> None:
     visitor.click("Clear my answers")
     visitor.take("A")
     visitor.expect("!" + HAS_BUTTON % "'Undo'", "an old way back stays")
+    visitor.sees("What you cleared is gone.", ".masthead")
 
 
 def a_table_is_answered(visitor: Visitor) -> None:
@@ -717,6 +724,23 @@ def two_tabs(visitor: Visitor) -> None:
         turn_to(two["sessionId"])
         visitor.click("Clear my answers")
         visitor.sees("Your answers are cleared.", ".masthead")
+        turn_to(one)
+        visitor.say(f"location.hash = '#/paper/{SECOND}/total'")
+        visitor.settle()
+        visitor.take("A")
+        turn_to(two["sessionId"])
+        visitor.until("!" + HAS_BUTTON % "'Undo'", "the end of the way back")
+        visitor.sees("What you cleared is gone.", ".masthead")
+        visitor.click("Clear my answers")
+        visitor.click("Undo")
+        visitor.sees("Your answers are back.", ".masthead")
+        turn_to(one)
+        visitor.click("Clear my answers")
+        turn_to(two["sessionId"])
+        visitor.until(
+            "!document.querySelector('.clearing').textContent.includes('back')",
+            "the end of an old sentence",
+        )
     finally:
         turn_to(one)
         browser.call("Target.closeTarget", targetId=other)
@@ -734,6 +758,7 @@ def with_large_text(visitor: Visitor) -> None:
             (f"#/paper/{VIETNAMESE}/column.taxRate", "a column"),
             (f"#/paper/{RECEIPT}/lineItems.0", "a line"),
             (f"#/paper/{FATURA}", "a paper of FATURA"),
+            *((f"#/paper/{one}", "a long word in a name") for one in LONG_NAMES),
             (f"#/paper/{SECOND}/total", "an agreed value"),
         ):
             visitor.arrive(address)
@@ -742,6 +767,16 @@ def with_large_text(visitor: Visitor) -> None:
         visitor.check("a refusal, text twice as large")
         visitor.click("Clear my answers")
         visitor.check("the answers cleared, text twice as large")
+        visitor.look(NARROWEST, "light")
+        placed = json.loads(PLACED.read_text(encoding="utf-8"))
+        for address in ("", *(f"#/paper/{paper['id']}" for paper in placed)):
+            visitor.arrive(address)
+            wide = visitor.say(WIDE)
+            if wide != 0:
+                visitor.faults.append(
+                    f"{NARROWEST} px, {address or 'queue'}, text twice as large:"
+                    f" {wide} px wide"
+                )
     finally:
         visitor.write_as_large_as(USUAL_TEXT)
 

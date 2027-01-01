@@ -106,7 +106,11 @@ export const putOn = (
     if (Object.keys(answers).length === 0) {
       shelf?.removeItem(shelfKey);
     } else {
-      shelf?.setItem(shelfKey, JSON.stringify({ version, answers }));
+      const text = JSON.stringify({ version, answers });
+      if (text.length > mostKept) {
+        return false;
+      }
+      shelf?.setItem(shelfKey, text);
     }
     return shelf !== null;
   } catch {

@@ -314,7 +314,6 @@ input {
   font-size: var(--text-2xs);
   font-weight: var(--weight-regular);
   letter-spacing: 0;
-  white-space: nowrap;
   color: var(--stamp);
 }
 

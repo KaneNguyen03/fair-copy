@@ -25,7 +25,14 @@ import {
   rowIn,
   rowsOf,
 } from "../desk/fields.ts";
-import { allOf, type Item, itemAt, itemsOf, nextAfter } from "../desk/items.ts";
+import {
+  allOf,
+  type Item,
+  itemAt,
+  itemsOf,
+  nextAfter,
+  takenBackTo,
+} from "../desk/items.ts";
 import {
   capital,
   counted,
@@ -659,9 +666,10 @@ export const Paper = ({
       refused,
       says: `${outcome} ${counted(after.open.length, "question")} left.`,
     }));
+    const left = itemsOf(opened, now, after);
     const next = isTakenBack
-      ? null
-      : nextAfter(paths, grouped, itemsOf(opened, now, after));
+      ? takenBackTo(paths, left)
+      : nextAfter(paths, grouped, left);
     goTo(paperAt(paper.id, refused ?? next));
   };
   const work: Work = {

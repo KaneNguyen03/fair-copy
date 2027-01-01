@@ -4,7 +4,7 @@ import { App } from "../App.tsx";
 import { paperAt, queueAt } from "../desk/address.ts";
 import { type Answers, settle } from "../desk/clerk.ts";
 import { drawn, placedBy } from "../desk/data.ts";
-import { hasValue, rowIn } from "../desk/fields.ts";
+import { type AnyField, hasValue, rowIn } from "../desk/fields.ts";
 import { itemAt } from "../desk/items.ts";
 import { shelfKey } from "../desk/kept.ts";
 import {
@@ -297,6 +297,62 @@ describe("a paper's page", () => {
       }
     }
     expect(count).toBe(44);
+  });
+
+  it("has a sentence of its own for each way a text is no value", () => {
+    const fields = rows.flatMap(({ settled }) =>
+      settled.open.flatMap(({ a, b }) => [a, b]),
+    );
+    const said = new Map<string, number>();
+    for (const field of fields) {
+      if (field?.text !== undefined && !hasValue(field)) {
+        const one = noValueIn(field);
+        said.set(one, (said.get(one) ?? 0) + 1);
+      }
+    }
+    expect(Object.fromEntries(said)).toEqual({
+      "no value: it begins like an IBAN and is not one": 1,
+      "no value: it holds no account number": 1,
+      "no value: it is not a calendar date": 1,
+      "no value: it names no currency, and the document gives none": 4,
+      "no value: it names no percentage up to 100 with at most three decimals, nor an exempt mark": 37,
+    });
+    expect(noValueIn({ status: "unreadable" } as AnyField)).toBe(
+      "no value: it is unreadable",
+    );
+    expect(noValueIn({ status: "read", issue: "ambiguous" } as AnyField)).toBe(
+      "no value: it can be read in more than one way",
+    );
+  });
+
+  it("says how many are open, and for how many the decision waits", () => {
+    let fewer = 0;
+    for (const { paper, settled } of rows) {
+      const [open, waits] = [settled.open.length, settled.waitsFor.length];
+      const head = wordsOf(pageAt(paperAt(paper.id)));
+      expect(head).toContain(
+        waits === 0
+          ? `${String(open)} to answer `
+          : `${String(open)} to answer, the decision waits for ${String(waits)} `,
+      );
+      fewer += waits > 0 && waits < open ? 1 : 0;
+    }
+    expect(fewer).toBeGreaterThan(5);
+  });
+
+  it("says of an account only what both of its doubts have in common", () => {
+    const id = "generated-000070";
+    const [, other] = drawn.records.suppliers.filter(
+      ({ bankAccount }) => bankAccount !== null,
+    );
+    const answers = { bankAccount: { typed: other?.bankAccount ?? "" } };
+    const { decided, open } = settle(openedOn(id), answers, drawn.records);
+    const reason = decided?.reasons.find(({ rule }) => rule === "bank account");
+    expect(reason?.state).toBe("in doubt");
+    expect(open.map(({ path }) => path)).not.toContain("bankAccount");
+    expect(wordsOf(paperPage(id, answers))).toContain(
+      "Bank account may not be the supplier's",
+    );
   });
 
   it("heads and ends each paper with how it stands", () => {

@@ -27,7 +27,7 @@ export const reasonPhrases: Record<
   },
   "bank account": {
     told: "bank account is not on record for this supplier",
-    "in doubt": "bank account not settled",
+    "in doubt": "bank account may not be the supplier's",
     "not told": "bank account on record, none read",
   },
   duplicate: {

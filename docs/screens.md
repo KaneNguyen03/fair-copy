@@ -155,7 +155,7 @@ A row shows the supplier, the number and the total. Where one of them is in ques
 
 So the supplier and the total are B's and the number is A's, for every paper alike. On the receipt of the queue B is wrong; the card has both readings.
 
-**What core found** is told in the queue and above each reason by a short phrase of the site, one for each rule and state (`reasonPhrases` in `site/src/desk/labels.ts`): core's "not told" says nothing to a visitor. What the paper and the record say beside it is core's. A phrase has to be true of every kind of evidence that core puts under it, and not only of the usual one: a supplier is "not one on record, or not only one", since two can share a name. The log holds all 24 against a case of each (`docs/qa/entry-18-screens.md`); two of them core never gives.
+**What core found** is told in the queue and above each reason by a short phrase of the site, one for each rule and state (`reasonPhrases` in `site/src/desk/labels.ts`): core's "not told" says nothing to a visitor. What the paper and the record say beside it is core's. A phrase has to be true of every kind of evidence that core puts under it, and not only of the usual one: a supplier is "not one on record, or not only one", since two can share a name, and a bank account "may not be the supplier's", since either the account can be in doubt or the supplier. The log holds all 24 against a case of each (`docs/qa/entry-18-screens.md`); two of them core never gives.
 
 ## The numbers in core's sentences
 
@@ -203,9 +203,10 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
   | --------------------------------------------------------------- | ---------------- |
   | a side of its box is free of print, so a number can stand there | 596 of 615 (97%) |
 
-- **Answers stay in this browser** under one key, tied to these readings by a hash. What comes back is checked first: what is none, or belongs to no field or line of the paper, is dropped alone. A text that core refused is kept, so that a dispute survives closing the page. Without a storage the page says so and goes on.
-- **Two tabs share the answers.** Before the page writes, it reads what is there and changes only the paper it is on, and it takes over what another tab has written. Where both answer the same field of the same paper, the later answer stands.
-- **"Clear my answers" can be undone** until the next answer is given, in this tab or another. Opening the page anew ends that too.
+- **Answers stay in this browser** under one key, tied to these readings by a hash. What comes back is checked first: what is none, or belongs to no field or line of the paper, is dropped alone. A text that core refused is kept, so that a dispute survives closing the page. Where the browser keeps nothing, or no more, the page says so and goes on; the answers then hold until it is closed.
+- **Two tabs share the answers.** Before the page writes, it reads what is there and changes only the paper it is on, and it takes over what another tab has written. Where both answer the same field of the same paper, the later answer stands. A tab whose own answers could not be kept loses them to those of the other tab, and says so.
+- **"Clear my answers" can be undone** until the next answer is given, in this tab or another. Then the page says "What you cleared is gone." Opening the page anew ends it too.
+- **An answer taken back leads to its question:** in the table to its cell, and for a whole column to the question about the column.
 - **What happened is said aloud:** taken, not taken and why, or taken back, and how many questions are left. After a refusal the focus stays in the field that refused.
 - **The title** names the paper, with a question mark behind a name or number in question, or the queue with the papers that are left.
 - **A reader without a reading is named with its reason.** Two papers of calibration lack B's; neither is in the queue, so only a test shows it.
@@ -219,10 +220,10 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 
 `tools/site_run.py` serves the built site for as long as it runs and starts every way at the queue with an empty storage. It clicks where a pointer would, checks that nothing lies over what it clicks, and types with keys. CI runs it as a job of its own with the Chrome of GitHub's image, whose version it prints; it is not a required check until Kane says so.
 
-- **133 states,** at 390 and 1,280 pixels, most of them in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
+- **135 states,** at 390 and 1,280 pixels, most of them in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
 - **What the page says** is held in each of them against the stamp and the count of open questions: the heading, the last sentence, the spoken sentence, the title and the order of the lines. What a visitor must see has to be visible, and no text may lie under something else.
 - **Where a box stands** is measured in the screenshot and not in the styles: on each side of the place that `placed.json` names there has to be the colour of a box. That holds for the 127 boxes of questions on the sixteen papers and on one large page. 29 cuts are compared with the print of their page.
-- **The ways a visitor takes:** an invoice released, by pointer and by keys alone; a table answered by single taps; answers taken back, cleared and brought back; two tabs; a browser that keeps nothing; text twice as large at 390 pixels; forced colours.
+- **The ways a visitor takes:** an invoice released, by pointer and by keys alone; a table answered by single taps; answers taken back, cleared and brought back; two tabs; a browser that keeps nothing; text twice as large at 390 pixels, and every paper so at 320; forced colours.
 - **What else axe does not see:** nothing wider than its window at 320, 390, 768, 1,024 and 1,280 pixels; the room of each supplier's name and whether it is cut; where the focus goes after an answer, that it is in sight and that it is seen; the order of the headings; that nothing is asked of another host; that the page stays beside the questions; and the contrast of some 720 texts that axe leaves open because something overlaps them.
 - **Contrast on the pictures** is measured by `tools/contrast.py` from the tokens, since no tool can tell it from a picture.
 
@@ -230,6 +231,7 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 
 ## Limits
 
+- **Answers can be lost in two corners, and the page says so in each.** Neither releases a paper. Where the browser's storage is full and later has room again, the answers of another tab take the place of those that were never kept. And answers of more than a million characters together are not kept: they hold until the page is closed, and the last ones that were kept come back after that.
 - **The boxes on a picture are small.** A box is as high as its print, 7 to 36 pixels at 1,280 and half of them under 16, where WCAG 2.2 asks for 24. Each has its card or its row in the list, which is the exception that the rule names (2.5.8, equivalent). axe names one such box, and the run excuses boxes alone.
 - No one who uses a screen reader has used the page.
 - These are papers that were already read. Nothing here reads a new one.
