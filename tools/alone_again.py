@@ -56,15 +56,16 @@ class Paper(NamedTuple):
     values: list[Value]
 
 
-def read(path: str) -> Any:
-    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+def read(path: str) -> dict[str, Any]:
+    found: dict[str, Any] = json.loads((ROOT / path).read_text(encoding="utf-8"))
+    return found
 
 
-def value_of(field: dict[str, Any] | None) -> Any:
+def value_of(field: dict[str, Any] | None) -> object:
     return field.get("value") if field and field["status"] == "read" else None
 
 
-def plain(name: str, value: Any) -> Any:
+def plain(name: str, value: object) -> object:
     if isinstance(value, dict):
         if "id" in value:
             return value["id"]
@@ -85,7 +86,7 @@ def plain(name: str, value: Any) -> Any:
     return " ".join(re.split(r"[\s,]+", text)).strip() if name in ADDRESSES else text
 
 
-def same(name: str, truth: Any, given: Any) -> bool:
+def same(name: str, truth: object, given: object) -> bool:
     return bool(plain(name, truth) == plain(name, given))
 
 
