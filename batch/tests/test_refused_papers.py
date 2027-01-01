@@ -264,3 +264,34 @@ def test_refused_and_unasked_papers_go_through_the_joining_and_move_no_other(
     assert capsys.readouterr().out.endswith(
         f"2 left out since A has no reading of them: {', '.join(nobody_can_say)}\n"
     )
+
+
+def test_a_paper_that_neither_reader_read_is_not_told_as_left_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    read_by_a = invented.read_by_a(SPLIT)
+    by_b_alone, by_nobody = list(read_by_a)[3], list(read_by_a)[5]
+    prediction = committed("predictions", "b")
+    for one in prediction["documents"]:
+        if one["id"] == by_nobody:
+            del one["document"]
+            one["refused"] = Word.BROKEN
+    (tmp_path / "predictions").mkdir()
+    (tmp_path / path_of("predictions", "b")).write_text(json.dumps(prediction))
+    written: list[str] = []
+    monkeypatch.setattr(invented, "EVALS", tmp_path)
+    monkeypatch.setattr(
+        invented,
+        "read_by_a",
+        lambda _: {
+            one: words
+            for one, words in read_by_a.items()
+            if one not in (by_b_alone, by_nobody)
+        },
+    )
+    monkeypatch.setattr(invented, "not_on_the_paper", lambda *_: [])
+    monkeypatch.setattr(invented, "saved", lambda _, text: written.append(text))
+    invented.main(SPLIT, "b")
+    held = json.loads(written[0])
+    assert held["leftOut"] == [by_b_alone]
+    assert not {by_b_alone, by_nobody} & {one["id"] for one in held["documents"]}

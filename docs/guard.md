@@ -73,7 +73,7 @@ The second is the likelier, since only B has a clock. A screen has to look into 
 
 **A limit: two tables take "no reading" for "nothing was given"** and do not say how many papers that is. The review took ten papers of calibration away from A, and "B alone right" went from 526 to 805 in the table of both readers together. It took ten away from B, and B's made-up fields went from 1,045 to 1,018 of the same 4,741. How many papers have no reading stands as `withoutReading` in the scorer's results file and in none of its tables. Whoever reads a run with refusals looks at that number first.
 
-**What B gives is held to the words of the paper only where A has read it.** For FATURA those words are the label's and A's. A paper that A lacks is left out of B's count by name, in the file, in the command's line and in the table. Without that its values would have counted as made up.
+**What B gives is held to the words of the paper only where A has read it.** For FATURA those words are the label's and A's. A paper that A lacks is left out of B's count by name, in the file, in the command's line and in the table. Without that its values would have counted as made up. A limit: a FATURA paper that A did read without finding a line on it is not left out, so B's values on it still count as made up and nobody is told; calibration has no such paper.
 
 **The joining step takes such papers.** B's step once ended for the whole split as soon as one paper of ours or of FATURA had no answer. A test sends refused and unasked papers of each source through both joinings up to the prediction, and every other line comes out as committed. What was refused or not asked does not count against its shard when the values found are counted, and it is named with its word. A shard in which nothing was read is refused by name and has to be read again alone.
 
@@ -121,7 +121,7 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 ## What came of it
 
-**In front of the readers.** 40 pictures, 16 documents and 18 pages of print are held to the tables above. Every rule with a number has an honest file just inside it, but for the limits on time and memory: their honest twin is the heaviest picture the other limits let in (below), which stays well inside both, and the PDF that ends its process has no near twin at all.
+**In front of the readers.** 42 pictures, 17 documents and 18 pages of print are held to the tables above. Every rule with a number has an honest file just inside it, but for the limits on time and memory: their honest twin is the heaviest picture the other limits let in (below), which stays well inside both, and the PDF that ends its process has no near twin at all.
 
 - **A bomb is refused before it is opened.** A PNG of 109 kilobytes with 30,000 by 30,000 pixels is refused with next to no memory taken; the same bytes handed to OpenCV without the look ask for 2.7 gigabytes. A PNG whose colour profile unpacks to two gigabytes is refused after one mebibyte of it.
 - **A PDF of 3 megabytes ends the process that opens it,** under the limit on memory, with signal 6. That is the reason for the process of its own.
