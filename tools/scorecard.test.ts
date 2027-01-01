@@ -105,7 +105,7 @@ describe("the figures of the page", () => {
 
   it("stand in the README with what is known of the additions", () => {
     expect(text("README.md")).toContain(
-      additionsSaid(made.sources.cord.faults, made.additions.test),
+      additionsSaid(made.sources.cord.faults, made.printedAsAdditions.test),
     );
   });
 
@@ -155,14 +155,13 @@ describe("the figures of the page", () => {
         given.additions = null;
       }),
     );
-    expect(without.additions).toEqual({ test: null, calibration: null });
+    expect(without.printedAsAdditions).toEqual({
+      test: null,
+      calibration: null,
+    });
     expect(without.sources.cord.line).toBe("over");
     const surely = figures(withAdditions(shareWith(601, 18877, 0.021, 0.06)));
-    expect(surely.additions.test).toEqual({
-      faults: 18,
-      values: 192,
-      printed: 13,
-    });
+    expect(surely.printedAsAdditions.test).toBe(13);
     expect(surely.sources.cord.line).toBe("over");
     const notSurely = figures(
       withAdditions(shareWith(601, 18877, 0.005, 0.06)),

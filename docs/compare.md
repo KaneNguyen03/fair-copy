@@ -179,6 +179,8 @@ A gap shows; a value with the right look does not. The oracle line gives a value
 | **values made up**                                                                                         | **45**      | **36** |
 | rows made up, all on CORD: a line of the receipt that its label does not count as an item                  | 55          | 22     |
 
+The table counts entry 12's readings. On those made again with the rules of entry 13 the scorer counts 63 rows on CORD as made up on calibration and 23 on test, and at least 11 and 7 of these are printed on the receipt as additions, for which our key has no place ([metrics.md](metrics.md#a-receipts-additions)).
+
 ## How the mapper falls with broken words
 
 Oracle words are kinder than an OCR's. The spike's OCR joined words, dropped a digit, missed keywords and read look-alikes (`docs/qa/spike-1.md`), so the calibration words were broken, from five seeds, at a rate r: a word joined to its neighbour with chance r when they stand close, a word of four letters or more cut in two with chance r/2, a line cut in two with chance r/2, its second part dropping most of a line, each digit dropped with chance r/4, a look-alike character swapped with chance r/4 each, a word's accents lost with chance r, a strip of the page lost with chance r, and every word out of order. Not modelled: a whole word missed on its own, words made up, and a wrong letter that is no look-alike.

@@ -131,7 +131,7 @@ const Lane = ({
 
 const ticks = [0, 0.25, 0.5, 0.75, 1];
 
-const Faults = ({ aim, sources, additions }: Figures) => {
+const Faults = ({ aim, sources, printedAsAdditions }: Figures) => {
   const top = scaleTop(sourceNames.map((name) => sources[name].faults));
   return (
     <figure className="faults">
@@ -150,7 +150,12 @@ const Faults = ({ aim, sources, additions }: Figures) => {
             isPart={name === "vietnamese"}
           >
             {name === "cord" ? (
-              <>{additionsSaid(sources.cord.faults, additions.test)} </>
+              <>
+                {additionsSaid(
+                  sources.cord.faults,
+                  printedAsAdditions.test,
+                )}{" "}
+              </>
             ) : null}
           </Lane>
         ))}
@@ -290,7 +295,10 @@ const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
             On calibration {percent(source.onCalibration)},{" "}
             <Interval share={source.onCalibration} />;{" "}
             {name === "cord"
-              ? additionsSaid(source.onCalibration, all.additions.calibration)
+              ? additionsSaid(
+                  source.onCalibration,
+                  all.printedAsAdditions.calibration,
+                )
               : `${shownOf(source.onCalibration)}.`}
           </span>
         </Row>

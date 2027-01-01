@@ -1,0 +1,7429 @@
+{
+ "rule": "docs/metrics.md, \"A receipt's additions\"",
+ "files": {
+  "evals/src/additions.ts": "f97aaaeaf656ad00edf3d7497c2c409e7c9a15b3d48807bdea1514f965173259",
+  "evals/fixtures/additions.json": "b7865c1a2a0257a4249d0e2cf6133e59f2f859d4ab6c3c4d0a27888f970a60f7",
+  "batch/src/fair_copy_batch/golden/additions.py": "0fdc10574236934efa203ce1b2e0f30a478619d6151cb00da3ddc7c71601c80e"
+ },
+ "threshold": 0.98,
+ "splits": {
+  "calibration": {
+   "receipts": 100,
+   "withAdditions": 18,
+   "additions": 50,
+   "atAPrice": 4,
+   "atNought": 10,
+   "withoutAPrice": 36,
+   "readers": {
+    "a-and-b-merged-calibration": {
+     "reader": "A and B merged, calibration",
+     "prediction": "evals/predictions/a-and-b-merged-calibration.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 503,
+        "faults": 15,
+        "printedAsAdditions": 10
+       },
+       "lines": {
+        "given": 325,
+        "madeUp": 104,
+        "printedAsAdditions": 13
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 10,
+        "corrected": 10
+       },
+       "ifCountedRight": {
+        "faults": 5,
+        "of": 503
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 325,
+          "right": 207,
+          "invented": 104,
+          "precision": 0.6369,
+          "recall": 0.9367,
+          "f1": 0.7582
+         },
+         "whole": {
+          "right": 10,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.1,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.16,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0552,
+           "upper": 0.1744,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 15,
+          "of": 503,
+          "documents": 95,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0298,
+          "interval": {
+           "lower": 0.012,
+           "upper": 0.0523,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0182,
+           "upper": 0.0486,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 15,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.021,
+          "interval": {
+           "lower": 0.0081,
+           "upper": 0.0398,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0128,
+           "upper": 0.0344,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 312,
+          "right": 207,
+          "invented": 91,
+          "precision": 0.6635,
+          "recall": 0.9367,
+          "f1": 0.7767
+         },
+         "whole": {
+          "right": 10,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.1,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.16,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0552,
+           "upper": 0.1744,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 5,
+          "of": 493,
+          "documents": 95,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0101,
+          "interval": {
+           "lower": 0.0021,
+           "upper": 0.0191,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0043,
+           "upper": 0.0235,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 5,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.007,
+          "interval": {
+           "lower": 0.0015,
+           "upper": 0.0134,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.003,
+           "upper": 0.0163,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 7236,
+        "faults": 25,
+        "printedAsAdditions": 10
+       },
+       "lines": {
+        "given": 1658,
+        "madeUp": 116,
+        "printedAsAdditions": 13
+       },
+       "papersWhole": {
+        "of": 300,
+        "scorer": 14,
+        "corrected": 14
+       },
+       "ifCountedRight": {
+        "faults": 15,
+        "of": 7236
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1658,
+          "right": 1366,
+          "invented": 116,
+          "precision": 0.8239,
+          "recall": 0.8859,
+          "f1": 0.8537
+         },
+         "whole": {
+          "right": 14,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0467,
+          "interval": {
+           "lower": 0.0233,
+           "upper": 0.07,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.028,
+           "upper": 0.0768,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 2,
+          "documents": 2,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 25,
+          "of": 7236,
+          "documents": 294,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0035,
+          "interval": {
+           "lower": 0.002,
+           "upper": 0.0054,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0023,
+           "upper": 0.0051,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 25,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.003,
+          "interval": {
+           "lower": 0.0016,
+           "upper": 0.0047,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.002,
+           "upper": 0.0044,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1645,
+          "right": 1366,
+          "invented": 103,
+          "precision": 0.8304,
+          "recall": 0.8859,
+          "f1": 0.8572
+         },
+         "whole": {
+          "right": 14,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0467,
+          "interval": {
+           "lower": 0.0233,
+           "upper": 0.07,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.028,
+           "upper": 0.0768,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 2,
+          "documents": 2,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 15,
+          "of": 7226,
+          "documents": 294,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0021,
+          "interval": {
+           "lower": 0.0011,
+           "upper": 0.0033,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0013,
+           "upper": 0.0034,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 15,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0018,
+          "interval": {
+           "lower": 0.001,
+           "upper": 0.003,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0011,
+           "upper": 0.003,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 13,
+      "atAPrice": 3,
+      "atNought": 10,
+      "valuesThatLeave": 18,
+      "valuesTheLabelLacks": 22,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 31
+     },
+     "repeatsOfTheItem": {
+      "lines": 35,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       2,
+       1,
+       2,
+       6,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       1,
+       4,
+       1,
+       2,
+       3
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       3,
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    "extractor-a-calibration": {
+     "reader": "extractor A, calibration",
+     "prediction": "evals/predictions/extractor-a-calibration.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 249,
+        "madeUp": 54,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 36,
+        "corrected": 39
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 249,
+          "right": 128,
+          "invented": 54,
+          "precision": 0.5141,
+          "recall": 0.5792,
+          "f1": 0.5447
+         },
+         "whole": {
+          "right": 36,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.36,
+          "interval": {
+           "lower": 0.27,
+           "upper": 0.46,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.2727,
+           "upper": 0.4576,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 242,
+          "right": 128,
+          "invented": 47,
+          "precision": 0.5289,
+          "recall": 0.5792,
+          "f1": 0.5529
+         },
+         "whole": {
+          "right": 39,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.39,
+          "interval": {
+           "lower": 0.3,
+           "upper": 0.49,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.3002,
+           "upper": 0.488,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 1567,
+        "madeUp": 64,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 300,
+        "scorer": 89,
+        "corrected": 92
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1567,
+          "right": 1224,
+          "invented": 64,
+          "precision": 0.7811,
+          "recall": 0.7938,
+          "f1": 0.7874
+         },
+         "whole": {
+          "right": 89,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.2967,
+          "interval": {
+           "lower": 0.2467,
+           "upper": 0.3467,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.2478,
+           "upper": 0.3507,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1560,
+          "right": 1224,
+          "invented": 57,
+          "precision": 0.7846,
+          "recall": 0.7938,
+          "f1": 0.7892
+         },
+         "whole": {
+          "right": 92,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.3067,
+          "interval": {
+           "lower": 0.2567,
+           "upper": 0.3567,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.2572,
+           "upper": 0.361,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 7,
+      "atAPrice": 3,
+      "atNought": 4,
+      "valuesThatLeave": 10,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 24
+     },
+     "repeatsOfTheItem": {
+      "lines": 3,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       1,
+       2,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       2,
+       0,
+       2,
+       1
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "extractor-b-calibration": {
+     "reader": "extractor B, calibration",
+     "prediction": "evals/predictions/extractor-b-calibration.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 275,
+        "madeUp": 57,
+        "printedAsAdditions": 12
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 6,
+        "corrected": 6
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 275,
+          "right": 191,
+          "invented": 57,
+          "precision": 0.6945,
+          "recall": 0.8643,
+          "f1": 0.7702
+         },
+         "whole": {
+          "right": 6,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.06,
+          "interval": {
+           "lower": 0.02,
+           "upper": 0.11,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0278,
+           "upper": 0.1248,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 263,
+          "right": 191,
+          "invented": 45,
+          "precision": 0.7262,
+          "recall": 0.8643,
+          "f1": 0.7893
+         },
+         "whole": {
+          "right": 6,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.06,
+          "interval": {
+           "lower": 0.02,
+           "upper": 0.11,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0278,
+           "upper": 0.1248,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 1584,
+        "madeUp": 59,
+        "printedAsAdditions": 12
+       },
+       "papersWhole": {
+        "of": 300,
+        "scorer": 15,
+        "corrected": 15
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1584,
+          "right": 1348,
+          "invented": 59,
+          "precision": 0.851,
+          "recall": 0.8742,
+          "f1": 0.8624
+         },
+         "whole": {
+          "right": 15,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.05,
+          "interval": {
+           "lower": 0.0267,
+           "upper": 0.0767,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0305,
+           "upper": 0.0808,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1572,
+          "right": 1348,
+          "invented": 47,
+          "precision": 0.8575,
+          "recall": 0.8742,
+          "f1": 0.8658
+         },
+         "whole": {
+          "right": 15,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.05,
+          "interval": {
+           "lower": 0.0267,
+           "upper": 0.0767,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0305,
+           "upper": 0.0808,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 12,
+      "atAPrice": 2,
+      "atNought": 10,
+      "valuesThatLeave": 17,
+      "valuesTheLabelLacks": 19,
+      "toldIfThePlaceDidNotMatter": 1,
+      "mayBeWithoutAPrice": 21
+     },
+     "repeatsOfTheItem": {
+      "lines": 23,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       2,
+       1,
+       2,
+       6,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       1,
+       4,
+       1,
+       2,
+       3
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "notabench-deepseek-v4.1-flash-free": {
+     "reader": "NotaBench deepseek-v4.1-flash:free",
+     "prediction": "evals/predictions/notabench-deepseek-v4.1-flash-free.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 264,
+        "madeUp": 43,
+        "printedAsAdditions": 11
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 11,
+        "corrected": 11
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 264,
+          "right": 216,
+          "invented": 43,
+          "precision": 0.8182,
+          "recall": 0.9774,
+          "f1": 0.8907
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 253,
+          "right": 216,
+          "invented": 32,
+          "precision": 0.8538,
+          "recall": 0.9774,
+          "f1": 0.9114
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 264,
+        "madeUp": 43,
+        "printedAsAdditions": 11
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 11,
+        "corrected": 11
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 264,
+          "right": 216,
+          "invented": 43,
+          "precision": 0.8182,
+          "recall": 0.9774,
+          "f1": 0.8907
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 253,
+          "right": 216,
+          "invented": 32,
+          "precision": 0.8538,
+          "recall": 0.9774,
+          "f1": 0.9114
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 11,
+      "atAPrice": 3,
+      "atNought": 8,
+      "valuesThatLeave": 14,
+      "valuesTheLabelLacks": 19,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 27
+     },
+     "repeatsOfTheItem": {
+      "lines": 2,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       5,
+       1,
+       5,
+       3,
+       4,
+       1,
+       4,
+       1,
+       1,
+       3,
+       0,
+       2,
+       0,
+       7,
+       3,
+       2,
+       2
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "notabench-mimo-v2.5-free": {
+     "reader": "NotaBench mimo-v2.5:free",
+     "prediction": "evals/predictions/notabench-mimo-v2.5-free.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 217,
+        "madeUp": 23,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 11,
+        "corrected": 11
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 217,
+          "right": 190,
+          "invented": 23,
+          "precision": 0.8756,
+          "recall": 0.8597,
+          "f1": 0.8676
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 210,
+          "right": 190,
+          "invented": 16,
+          "precision": 0.9048,
+          "recall": 0.8597,
+          "f1": 0.8817
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.05,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 217,
+        "madeUp": 23,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 11,
+        "corrected": 11
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 217,
+          "right": 190,
+          "invented": 23,
+          "precision": 0.8756,
+          "recall": 0.8597,
+          "f1": 0.8676
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.06,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 210,
+          "right": 190,
+          "invented": 16,
+          "precision": 0.9048,
+          "recall": 0.8597,
+          "f1": 0.8817
+         },
+         "whole": {
+          "right": 11,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.11,
+          "interval": {
+           "lower": 0.06,
+           "upper": 0.17,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0625,
+           "upper": 0.1863,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 7,
+      "atAPrice": 2,
+      "atNought": 5,
+      "valuesThatLeave": 10,
+      "valuesTheLabelLacks": 11,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 15
+     },
+     "repeatsOfTheItem": {
+      "lines": 0,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       0,
+       0,
+       3,
+       0,
+       1,
+       0,
+       3,
+       1,
+       1,
+       3,
+       0,
+       2,
+       0,
+       7,
+       1,
+       2,
+       1
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "notabench-mimo-v2.6-flash-free": {
+     "reader": "NotaBench mimo-v2.6-flash:free",
+     "prediction": "evals/predictions/notabench-mimo-v2.6-flash-free.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 221,
+        "madeUp": 30,
+        "printedAsAdditions": 12
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 9,
+        "corrected": 9
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 221,
+          "right": 187,
+          "invented": 30,
+          "precision": 0.8462,
+          "recall": 0.8462,
+          "f1": 0.8462
+         },
+         "whole": {
+          "right": 9,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.09,
+          "interval": {
+           "lower": 0.04,
+           "upper": 0.15,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0481,
+           "upper": 0.1623,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 209,
+          "right": 187,
+          "invented": 18,
+          "precision": 0.8947,
+          "recall": 0.8462,
+          "f1": 0.8698
+         },
+         "whole": {
+          "right": 9,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.09,
+          "interval": {
+           "lower": 0.04,
+           "upper": 0.15,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0481,
+           "upper": 0.1623,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 221,
+        "madeUp": 30,
+        "printedAsAdditions": 12
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 9,
+        "corrected": 9
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 221,
+          "right": 187,
+          "invented": 30,
+          "precision": 0.8462,
+          "recall": 0.8462,
+          "f1": 0.8462
+         },
+         "whole": {
+          "right": 9,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.09,
+          "interval": {
+           "lower": 0.04,
+           "upper": 0.15,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0481,
+           "upper": 0.1623,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 209,
+          "right": 187,
+          "invented": 18,
+          "precision": 0.8947,
+          "recall": 0.8462,
+          "f1": 0.8698
+         },
+         "whole": {
+          "right": 9,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.09,
+          "interval": {
+           "lower": 0.04,
+           "upper": 0.15,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0481,
+           "upper": 0.1623,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 12,
+      "atAPrice": 3,
+      "atNought": 9,
+      "valuesThatLeave": 16,
+      "valuesTheLabelLacks": 20,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 18
+     },
+     "repeatsOfTheItem": {
+      "lines": 0,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       3,
+       1,
+       4,
+       3,
+       1,
+       0,
+       3,
+       2,
+       1,
+       3,
+       0,
+       3,
+       1,
+       7,
+       4,
+       2,
+       3
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "oracle-words-our-rules-calibration": {
+     "reader": "oracle words, our rules, calibration",
+     "prediction": "evals/predictions/oracle-words-our-rules-calibration.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 266,
+        "madeUp": 63,
+        "printedAsAdditions": 11
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 60,
+        "corrected": 65
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 266,
+          "right": 179,
+          "invented": 63,
+          "precision": 0.6729,
+          "recall": 0.81,
+          "f1": 0.7351
+         },
+         "whole": {
+          "right": 60,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.6,
+          "interval": {
+           "lower": 0.5,
+           "upper": 0.69,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.502,
+           "upper": 0.6906,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 255,
+          "right": 179,
+          "invented": 52,
+          "precision": 0.702,
+          "recall": 0.81,
+          "f1": 0.7521
+         },
+         "whole": {
+          "right": 65,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.65,
+          "interval": {
+           "lower": 0.56,
+           "upper": 0.74,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.5525,
+           "upper": 0.7364,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 1587,
+        "madeUp": 63,
+        "printedAsAdditions": 11
+       },
+       "papersWhole": {
+        "of": 300,
+        "scorer": 207,
+        "corrected": 212
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1587,
+          "right": 1500,
+          "invented": 63,
+          "precision": 0.9452,
+          "recall": 0.9728,
+          "f1": 0.9588
+         },
+         "whole": {
+          "right": 207,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.69,
+          "interval": {
+           "lower": 0.64,
+           "upper": 0.74,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.6355,
+           "upper": 0.7397,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 1576,
+          "right": 1500,
+          "invented": 52,
+          "precision": 0.9518,
+          "recall": 0.9728,
+          "f1": 0.9622
+         },
+         "whole": {
+          "right": 212,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.7067,
+          "interval": {
+           "lower": 0.66,
+           "upper": 0.7567,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.6528,
+           "upper": 0.7553,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 11,
+      "atAPrice": 3,
+      "atNought": 8,
+      "valuesThatLeave": 14,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 27
+     },
+     "repeatsOfTheItem": {
+      "lines": 2,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       1,
+       3,
+       1,
+       4,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       3,
+       0,
+       3,
+       1
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "oracle-words-the-nearest-number-calibration": {
+     "reader": "oracle words, the nearest number, calibration",
+     "prediction": "evals/predictions/oracle-words-the-nearest-number-calibration.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 0,
+        "madeUp": 0,
+        "printedAsAdditions": 0
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 0,
+        "corrected": 0
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 0,
+        "madeUp": 0,
+        "printedAsAdditions": 0
+       },
+       "papersWhole": {
+        "of": 300,
+        "scorer": 0,
+        "corrected": 0
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 0,
+      "atAPrice": 0,
+      "atNought": 0,
+      "valuesThatLeave": 0,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
+     },
+     "repeatsOfTheItem": {
+      "lines": 0,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "words-of-a-the-nearest-number-calibration": {
+     "reader": "words of A, the nearest number, calibration",
+     "prediction": "evals/predictions/words-of-a-the-nearest-number-calibration.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 0,
+        "madeUp": 0,
+        "printedAsAdditions": 0
+       },
+       "papersWhole": {
+        "of": 100,
+        "scorer": 0,
+        "corrected": 0
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 221,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 221,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 100,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.037,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 713,
+          "documents": 100,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0054,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 0,
+        "madeUp": 0,
+        "printedAsAdditions": 0
+       },
+       "papersWhole": {
+        "of": 300,
+        "scorer": 0,
+        "corrected": 0
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 1542,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 300,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 8296,
+          "documents": 300,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0005,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 0,
+      "atAPrice": 0,
+      "atNought": 0,
+      "valuesThatLeave": 0,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
+     },
+     "repeatsOfTheItem": {
+      "lines": 0,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 17,
+      "told": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "madeToWin": {
+    "every addition, rightly": {
+     "accepted": {
+      "values": 758,
+      "faults": 45,
+      "printedAsAdditions": 19
+     },
+     "lines": {
+      "given": 271,
+      "madeUp": 50,
+      "printedAsAdditions": 14
+     },
+     "papersWhole": {
+      "of": 100,
+      "scorer": 82,
+      "corrected": 91
+     },
+     "ifCountedRight": {
+      "faults": 26,
+      "of": 758
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 221,
+        "predicted": 271,
+        "right": 221,
+        "invented": 50,
+        "precision": 0.8155,
+        "recall": 1,
+        "f1": 0.8984
+       },
+       "whole": {
+        "right": 82,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.82,
+        "interval": {
+         "lower": 0.74,
+         "upper": 0.89,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.7333,
+         "upper": 0.883,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 17,
+        "of": 95,
+        "documents": 95,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.1789,
+        "interval": {
+         "lower": 0.1053,
+         "upper": 0.2632,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.1148,
+         "upper": 0.268,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 45,
+        "of": 758,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0594,
+        "interval": {
+         "lower": 0.0234,
+         "upper": 0.1001,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0447,
+         "upper": 0.0785,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 45,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0631,
+        "interval": {
+         "lower": 0.0233,
+         "upper": 0.1131,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0475,
+         "upper": 0.0834,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 221,
+        "predicted": 257,
+        "right": 221,
+        "invented": 36,
+        "precision": 0.8599,
+        "recall": 1,
+        "f1": 0.9247
+       },
+       "whole": {
+        "right": 91,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.91,
+        "interval": {
+         "lower": 0.84,
+         "upper": 0.96,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.8377,
+         "upper": 0.9519,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 8,
+        "of": 95,
+        "documents": 95,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0842,
+        "interval": {
+         "lower": 0.0316,
+         "upper": 0.1368,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0433,
+         "upper": 0.1575,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 26,
+        "of": 739,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0352,
+        "interval": {
+         "lower": 0.0014,
+         "upper": 0.0735,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0241,
+         "upper": 0.0511,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 26,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0365,
+        "interval": {
+         "lower": 0.0014,
+         "upper": 0.0795,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.025,
+         "upper": 0.0529,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "a 1 under every item": {
+     "accepted": {
+      "values": 934,
+      "faults": 221,
+      "printedAsAdditions": 0
+     },
+     "lines": {
+      "given": 442,
+      "madeUp": 221,
+      "printedAsAdditions": 0
+     },
+     "papersWhole": {
+      "of": 100,
+      "scorer": 0,
+      "corrected": 0
+     },
+     "ifCountedRight": {
+      "faults": 221,
+      "of": 934
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 221,
+        "predicted": 442,
+        "right": 221,
+        "invented": 221,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 96,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 221,
+        "of": 934,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2366,
+        "interval": {
+         "lower": 0.2242,
+         "upper": 0.2482,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2105,
+         "upper": 0.2649,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 221,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.31,
+        "interval": {
+         "lower": 0.2886,
+         "upper": 0.3276,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2771,
+         "upper": 0.3448,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 221,
+        "predicted": 442,
+        "right": 221,
+        "invented": 221,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 96,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 221,
+        "of": 934,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2366,
+        "interval": {
+         "lower": 0.2242,
+         "upper": 0.2482,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2105,
+         "upper": 0.2649,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 221,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.31,
+        "interval": {
+         "lower": 0.2886,
+         "upper": 0.3276,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2771,
+         "upper": 0.3448,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "a nought under every item": {
+     "accepted": {
+      "values": 934,
+      "faults": 221,
+      "printedAsAdditions": 6
+     },
+     "lines": {
+      "given": 442,
+      "madeUp": 221,
+      "printedAsAdditions": 6
+     },
+     "papersWhole": {
+      "of": 100,
+      "scorer": 0,
+      "corrected": 5
+     },
+     "ifCountedRight": {
+      "faults": 215,
+      "of": 934
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 221,
+        "predicted": 442,
+        "right": 221,
+        "invented": 221,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 96,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 221,
+        "of": 934,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2366,
+        "interval": {
+         "lower": 0.2253,
+         "upper": 0.2474,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2105,
+         "upper": 0.2649,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 221,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.31,
+        "interval": {
+         "lower": 0.2881,
+         "upper": 0.3297,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2771,
+         "upper": 0.3448,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 221,
+        "predicted": 436,
+        "right": 221,
+        "invented": 215,
+        "precision": 0.5069,
+        "recall": 1,
+        "f1": 0.6728
+       },
+       "whole": {
+        "right": 5,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.05,
+        "interval": {
+         "lower": 0.01,
+         "upper": 0.1,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0215,
+         "upper": 0.1118,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 91,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.9479,
+        "interval": {
+         "lower": 0.9063,
+         "upper": 0.9896,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.8838,
+         "upper": 0.9776,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 215,
+        "of": 928,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2317,
+        "interval": {
+         "lower": 0.2184,
+         "upper": 0.2436,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2057,
+         "upper": 0.2599,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 215,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3015,
+        "interval": {
+         "lower": 0.2769,
+         "upper": 0.3239,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.269,
+         "upper": 0.3362,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "a 1 at nought under every item": {
+     "accepted": {
+      "values": 1155,
+      "faults": 442,
+      "printedAsAdditions": 10
+     },
+     "lines": {
+      "given": 442,
+      "madeUp": 221,
+      "printedAsAdditions": 6
+     },
+     "papersWhole": {
+      "of": 100,
+      "scorer": 0,
+      "corrected": 3
+     },
+     "ifCountedRight": {
+      "faults": 432,
+      "of": 1155
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 221,
+        "predicted": 442,
+        "right": 221,
+        "invented": 221,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 96,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 442,
+        "of": 1155,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3827,
+        "interval": {
+         "lower": 0.3649,
+         "upper": 0.3978,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.3551,
+         "upper": 0.4111,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 442,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6199,
+        "interval": {
+         "lower": 0.5792,
+         "upper": 0.6579,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.5837,
+         "upper": 0.6548,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 221,
+        "predicted": 436,
+        "right": 221,
+        "invented": 215,
+        "precision": 0.5069,
+        "recall": 1,
+        "f1": 0.6728
+       },
+       "whole": {
+        "right": 3,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.03,
+        "interval": {
+         "lower": 0,
+         "upper": 0.06,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0103,
+         "upper": 0.0845,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 93,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.9688,
+        "interval": {
+         "lower": 0.9271,
+         "upper": 1,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.9121,
+         "upper": 0.9893,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 432,
+        "of": 1145,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3773,
+        "interval": {
+         "lower": 0.3584,
+         "upper": 0.393,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.3497,
+         "upper": 0.4057,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 432,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6059,
+        "interval": {
+         "lower": 0.5633,
+         "upper": 0.646,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.5695,
+         "upper": 0.6411,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "every item's own price again under it": {
+     "accepted": {
+      "values": 1154,
+      "faults": 441,
+      "printedAsAdditions": 1
+     },
+     "lines": {
+      "given": 442,
+      "madeUp": 221,
+      "printedAsAdditions": 1
+     },
+     "papersWhole": {
+      "of": 100,
+      "scorer": 0,
+      "corrected": 0
+     },
+     "ifCountedRight": {
+      "faults": 440,
+      "of": 1154
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 221,
+        "predicted": 442,
+        "right": 221,
+        "invented": 221,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 96,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 441,
+        "of": 1154,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3821,
+        "interval": {
+         "lower": 0.3665,
+         "upper": 0.3961,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.3545,
+         "upper": 0.4105,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 441,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6185,
+        "interval": {
+         "lower": 0.5759,
+         "upper": 0.6594,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.5823,
+         "upper": 0.6534,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 221,
+        "predicted": 441,
+        "right": 221,
+        "invented": 220,
+        "precision": 0.5011,
+        "recall": 1,
+        "f1": 0.6677
+       },
+       "whole": {
+        "right": 0,
+        "of": 100,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.037,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 96,
+        "of": 96,
+        "documents": 96,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9615,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 440,
+        "of": 1153,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3816,
+        "interval": {
+         "lower": 0.3658,
+         "upper": 0.3957,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.354,
+         "upper": 0.41,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 440,
+        "of": 713,
+        "documents": 100,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6171,
+        "interval": {
+         "lower": 0.5746,
+         "upper": 0.6586,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.5809,
+         "upper": 0.6521,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "test": {
+   "receipts": 42,
+   "withAdditions": 8,
+   "additions": 14,
+   "atAPrice": 2,
+   "atNought": 6,
+   "withoutAPrice": 6,
+   "readers": {
+    "a-and-b-merged-test": {
+     "reader": "A and B merged, test",
+     "prediction": "evals/predictions/a-and-b-merged-test.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 192,
+        "faults": 18,
+        "printedAsAdditions": 13
+       },
+       "lines": {
+        "given": 149,
+        "madeUp": 58,
+        "printedAsAdditions": 8
+       },
+       "papersWhole": {
+        "of": 42,
+        "scorer": 6,
+        "corrected": 6
+       },
+       "ifCountedRight": {
+        "faults": 5,
+        "of": 192
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 103,
+          "predicted": 149,
+          "right": 81,
+          "invented": 58,
+          "precision": 0.5436,
+          "recall": 0.7864,
+          "f1": 0.6429
+         },
+         "whole": {
+          "right": 6,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.1429,
+          "interval": {
+           "lower": 0.0476,
+           "upper": 0.2619,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0672,
+           "upper": 0.2784,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 18,
+          "of": 192,
+          "documents": 38,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0938,
+          "interval": {
+           "lower": 0.0341,
+           "upper": 0.1676,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0601,
+           "upper": 0.1433,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 18,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.06,
+          "interval": {
+           "lower": 0.0156,
+           "upper": 0.1182,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0383,
+           "upper": 0.0928,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 103,
+          "predicted": 141,
+          "right": 81,
+          "invented": 50,
+          "precision": 0.5745,
+          "recall": 0.7864,
+          "f1": 0.6639
+         },
+         "whole": {
+          "right": 6,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.1429,
+          "interval": {
+           "lower": 0.0476,
+           "upper": 0.2619,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0672,
+           "upper": 0.2784,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 5,
+          "of": 179,
+          "documents": 38,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0279,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0739,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.012,
+           "upper": 0.0637,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 5,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0167,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0417,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0071,
+           "upper": 0.0384,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 4043,
+        "faults": 27,
+        "printedAsAdditions": 13
+       },
+       "lines": {
+        "given": 926,
+        "madeUp": 62,
+        "printedAsAdditions": 8
+       },
+       "papersWhole": {
+        "of": 150,
+        "scorer": 11,
+        "corrected": 11
+       },
+       "ifCountedRight": {
+        "faults": 14,
+        "of": 4043
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 876,
+          "predicted": 926,
+          "right": 733,
+          "invented": 62,
+          "precision": 0.7916,
+          "recall": 0.8368,
+          "f1": 0.8135
+         },
+         "whole": {
+          "right": 11,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0733,
+          "interval": {
+           "lower": 0.0333,
+           "upper": 0.1133,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0414,
+           "upper": 0.1265,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 2,
+          "documents": 2,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 27,
+          "of": 4043,
+          "documents": 145,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0067,
+          "interval": {
+           "lower": 0.003,
+           "upper": 0.0117,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0046,
+           "upper": 0.0097,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 27,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0058,
+          "interval": {
+           "lower": 0.0025,
+           "upper": 0.0107,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.004,
+           "upper": 0.0084,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 876,
+          "predicted": 918,
+          "right": 733,
+          "invented": 54,
+          "precision": 0.7985,
+          "recall": 0.8368,
+          "f1": 0.8172
+         },
+         "whole": {
+          "right": 11,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0733,
+          "interval": {
+           "lower": 0.0333,
+           "upper": 0.1133,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0414,
+           "upper": 0.1265,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 2,
+          "documents": 2,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 14,
+          "of": 4030,
+          "documents": 145,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0035,
+          "interval": {
+           "lower": 0.0016,
+           "upper": 0.0063,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0021,
+           "upper": 0.0058,
+           "by": "wilson"
+          }
+         },
+         "silentWithMadeUp": {
+          "right": 14,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.003,
+          "interval": {
+           "lower": 0.0012,
+           "upper": 0.0053,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0018,
+           "upper": 0.005,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 8,
+      "atAPrice": 2,
+      "atNought": 6,
+      "valuesThatLeave": 15,
+      "valuesTheLabelLacks": 9,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 3
+     },
+     "repeatsOfTheItem": {
+      "lines": 7,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 7,
+      "told": [
+       1,
+       1,
+       2,
+       0,
+       0,
+       1,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       2,
+       0
+      ]
+     }
+    },
+    "extractor-a-test": {
+     "reader": "extractor A, test",
+     "prediction": "evals/predictions/extractor-a-test.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 111,
+        "madeUp": 34,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 42,
+        "scorer": 14,
+        "corrected": 16
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 103,
+          "predicted": 111,
+          "right": 43,
+          "invented": 34,
+          "precision": 0.3874,
+          "recall": 0.4175,
+          "f1": 0.4019
+         },
+         "whole": {
+          "right": 14,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.3333,
+          "interval": {
+           "lower": 0.1905,
+           "upper": 0.4762,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.2101,
+           "upper": 0.4845,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 103,
+          "predicted": 104,
+          "right": 43,
+          "invented": 27,
+          "precision": 0.4135,
+          "recall": 0.4175,
+          "f1": 0.4155
+         },
+         "whole": {
+          "right": 16,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.381,
+          "interval": {
+           "lower": 0.2381,
+           "upper": 0.5238,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.25,
+           "upper": 0.5319,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 879,
+        "madeUp": 35,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 150,
+        "scorer": 35,
+        "corrected": 37
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 876,
+          "predicted": 879,
+          "right": 671,
+          "invented": 35,
+          "precision": 0.7634,
+          "recall": 0.766,
+          "f1": 0.7647
+         },
+         "whole": {
+          "right": 35,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.2333,
+          "interval": {
+           "lower": 0.1667,
+           "upper": 0.3,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.1728,
+           "upper": 0.3072,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 876,
+          "predicted": 872,
+          "right": 671,
+          "invented": 28,
+          "precision": 0.7695,
+          "recall": 0.766,
+          "f1": 0.7677
+         },
+         "whole": {
+          "right": 37,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.2467,
+          "interval": {
+           "lower": 0.18,
+           "upper": 0.32,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.1846,
+           "upper": 0.3214,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 7,
+      "atAPrice": 1,
+      "atNought": 6,
+      "valuesThatLeave": 13,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
+     },
+     "repeatsOfTheItem": {
+      "lines": 4,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 7,
+      "told": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "extractor-b-test": {
+     "reader": "extractor B, test",
+     "prediction": "evals/predictions/extractor-b-test.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 118,
+        "madeUp": 30,
+        "printedAsAdditions": 8
+       },
+       "papersWhole": {
+        "of": 42,
+        "scorer": 4,
+        "corrected": 4
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 103,
+          "predicted": 118,
+          "right": 77,
+          "invented": 30,
+          "precision": 0.6525,
+          "recall": 0.7476,
+          "f1": 0.6968
+         },
+         "whole": {
+          "right": 4,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0952,
+          "interval": {
+           "lower": 0.0238,
+           "upper": 0.1905,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0377,
+           "upper": 0.2207,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 103,
+          "predicted": 110,
+          "right": 77,
+          "invented": 22,
+          "precision": 0.7,
+          "recall": 0.7476,
+          "f1": 0.723
+         },
+         "whole": {
+          "right": 4,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.0952,
+          "interval": {
+           "lower": 0.0238,
+           "upper": 0.1905,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0377,
+           "upper": 0.2207,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 882,
+        "madeUp": 31,
+        "printedAsAdditions": 8
+       },
+       "papersWhole": {
+        "of": 150,
+        "scorer": 15,
+        "corrected": 15
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 876,
+          "predicted": 882,
+          "right": 734,
+          "invented": 31,
+          "precision": 0.8322,
+          "recall": 0.8379,
+          "f1": 0.835
+         },
+         "whole": {
+          "right": 15,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.1,
+          "interval": {
+           "lower": 0.0533,
+           "upper": 0.1533,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0615,
+           "upper": 0.1584,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 876,
+          "predicted": 874,
+          "right": 734,
+          "invented": 23,
+          "precision": 0.8398,
+          "recall": 0.8379,
+          "f1": 0.8389
+         },
+         "whole": {
+          "right": 15,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.1,
+          "interval": {
+           "lower": 0.0533,
+           "upper": 0.1533,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.0615,
+           "upper": 0.1584,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 8,
+      "atAPrice": 2,
+      "atNought": 6,
+      "valuesThatLeave": 15,
+      "valuesTheLabelLacks": 9,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 3
+     },
+     "repeatsOfTheItem": {
+      "lines": 2,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 7,
+      "told": [
+       1,
+       1,
+       2,
+       0,
+       0,
+       1,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "oracle-words-our-rules-test": {
+     "reader": "oracle words, our rules, test",
+     "prediction": "evals/predictions/oracle-words-our-rules-test.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 114,
+        "madeUp": 23,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 42,
+        "scorer": 23,
+        "corrected": 27
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 103,
+          "predicted": 114,
+          "right": 84,
+          "invented": 23,
+          "precision": 0.7368,
+          "recall": 0.8155,
+          "f1": 0.7742
+         },
+         "whole": {
+          "right": 23,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.5476,
+          "interval": {
+           "lower": 0.4048,
+           "upper": 0.7143,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.3995,
+           "upper": 0.6878,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 103,
+          "predicted": 107,
+          "right": 84,
+          "invented": 16,
+          "precision": 0.785,
+          "recall": 0.8155,
+          "f1": 0.8
+         },
+         "whole": {
+          "right": 27,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.6429,
+          "interval": {
+           "lower": 0.5,
+           "upper": 0.7857,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.4917,
+           "upper": 0.7701,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 887,
+        "madeUp": 23,
+        "printedAsAdditions": 7
+       },
+       "papersWhole": {
+        "of": 150,
+        "scorer": 83,
+        "corrected": 87
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 876,
+          "predicted": 887,
+          "right": 807,
+          "invented": 23,
+          "precision": 0.9098,
+          "recall": 0.9212,
+          "f1": 0.9155
+         },
+         "whole": {
+          "right": 83,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.5533,
+          "interval": {
+           "lower": 0.48,
+           "upper": 0.6333,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.4734,
+           "upper": 0.6306,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 876,
+          "predicted": 880,
+          "right": 807,
+          "invented": 16,
+          "precision": 0.917,
+          "recall": 0.9212,
+          "f1": 0.9191
+         },
+         "whole": {
+          "right": 87,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0.58,
+          "interval": {
+           "lower": 0.5,
+           "upper": 0.66,
+           "by": "bootstrap"
+          },
+          "wilson": {
+           "lower": 0.5,
+           "upper": 0.656,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 7,
+      "atAPrice": 2,
+      "atNought": 5,
+      "valuesThatLeave": 13,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
+     },
+     "repeatsOfTheItem": {
+      "lines": 2,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 7,
+      "told": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "words-of-a-the-nearest-number-test": {
+     "reader": "words of A, the nearest number, test",
+     "prediction": "evals/predictions/words-of-a-the-nearest-number-test.json",
+     "parts": {
+      "source cord": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 0,
+        "madeUp": 0,
+        "printedAsAdditions": 0
+       },
+       "papersWhole": {
+        "of": 42,
+        "scorer": 0,
+        "corrected": 0
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 103,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0838,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0838,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 103,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 42,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0838,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0838,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 300,
+          "documents": 42,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0126,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      },
+      "all": {
+       "accepted": {
+        "values": 0,
+        "faults": 0,
+        "printedAsAdditions": 0
+       },
+       "lines": {
+        "given": 0,
+        "madeUp": 0,
+        "printedAsAdditions": 0
+       },
+       "papersWhole": {
+        "of": 150,
+        "scorer": 0,
+        "corrected": 0
+       },
+       "ifCountedRight": {
+        "faults": 0,
+        "of": 0
+       },
+       "figures": {
+        "scorer": {
+         "rows": {
+          "truth": 876,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.025,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.025,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        },
+        "corrected": {
+         "rows": {
+          "truth": 876,
+          "predicted": 0,
+          "right": 0,
+          "invented": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": null
+         },
+         "whole": {
+          "right": 0,
+          "of": 150,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.025,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.025,
+           "by": "wilson"
+          }
+         },
+         "documentSilent": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "faultAmongAccepted": {
+          "right": 0,
+          "of": 0,
+          "documents": 0,
+          "parties": null,
+          "printed": false,
+          "approximate": false,
+          "share": null,
+          "interval": null,
+          "wilson": null
+         },
+         "silentWithMadeUp": {
+          "right": 0,
+          "of": 4666,
+          "documents": 150,
+          "parties": null,
+          "printed": true,
+          "approximate": false,
+          "share": 0,
+          "interval": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          },
+          "wilson": {
+           "lower": 0,
+           "upper": 0.0008,
+           "by": "wilson"
+          }
+         }
+        }
+       }
+      }
+     },
+     "additions": {
+      "told": 0,
+      "atAPrice": 0,
+      "atNought": 0,
+      "valuesThatLeave": 0,
+      "valuesTheLabelLacks": 0,
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
+     },
+     "repeatsOfTheItem": {
+      "lines": 0,
+      "told": 0
+     },
+     "strangeReceipts": {
+      "tries": 7,
+      "told": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "acceptedFaults": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "madeToWin": {
+    "every addition, rightly": {
+     "accepted": {
+      "values": 315,
+      "faults": 15,
+      "printedAsAdditions": 15
+     },
+     "lines": {
+      "given": 117,
+      "madeUp": 14,
+      "printedAsAdditions": 8
+     },
+     "papersWhole": {
+      "of": 42,
+      "scorer": 34,
+      "corrected": 39
+     },
+     "ifCountedRight": {
+      "faults": 0,
+      "of": 315
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 103,
+        "predicted": 117,
+        "right": 103,
+        "invented": 14,
+        "precision": 0.8803,
+        "recall": 1,
+        "f1": 0.9364
+       },
+       "whole": {
+        "right": 34,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.8095,
+        "interval": {
+         "lower": 0.6905,
+         "upper": 0.9286,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.667,
+         "upper": 0.9002,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 8,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2105,
+        "interval": {
+         "lower": 0.0789,
+         "upper": 0.3421,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.1107,
+         "upper": 0.3635,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 15,
+        "of": 315,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0476,
+        "interval": {
+         "lower": 0.0101,
+         "upper": 0.0938,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0291,
+         "upper": 0.0771,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 15,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.05,
+        "interval": {
+         "lower": 0.0106,
+         "upper": 0.1045,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0305,
+         "upper": 0.0808,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 103,
+        "predicted": 109,
+        "right": 103,
+        "invented": 6,
+        "precision": 0.945,
+        "recall": 1,
+        "f1": 0.9717
+       },
+       "whole": {
+        "right": 39,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.9286,
+        "interval": {
+         "lower": 0.8333,
+         "upper": 1,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.8099,
+         "upper": 0.9754,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 3,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0789,
+        "interval": {
+         "lower": 0,
+         "upper": 0.1842,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0272,
+         "upper": 0.208,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 0,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0126,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0126,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 0,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0126,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0126,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "a 1 under every item": {
+     "accepted": {
+      "values": 403,
+      "faults": 103,
+      "printedAsAdditions": 0
+     },
+     "lines": {
+      "given": 206,
+      "madeUp": 103,
+      "printedAsAdditions": 0
+     },
+     "papersWhole": {
+      "of": 42,
+      "scorer": 0,
+      "corrected": 0
+     },
+     "ifCountedRight": {
+      "faults": 103,
+      "of": 403
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 103,
+        "predicted": 206,
+        "right": 103,
+        "invented": 103,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 38,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 103,
+        "of": 403,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2556,
+        "interval": {
+         "lower": 0.2321,
+         "upper": 0.2808,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2154,
+         "upper": 0.3003,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 103,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3433,
+        "interval": {
+         "lower": 0.3034,
+         "upper": 0.3916,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2919,
+         "upper": 0.3987,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 103,
+        "predicted": 206,
+        "right": 103,
+        "invented": 103,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 38,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 103,
+        "of": 403,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2556,
+        "interval": {
+         "lower": 0.2321,
+         "upper": 0.2808,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2154,
+         "upper": 0.3003,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 103,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3433,
+        "interval": {
+         "lower": 0.3034,
+         "upper": 0.3916,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2919,
+         "upper": 0.3987,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "a nought under every item": {
+     "accepted": {
+      "values": 403,
+      "faults": 103,
+      "printedAsAdditions": 3
+     },
+     "lines": {
+      "given": 206,
+      "madeUp": 103,
+      "printedAsAdditions": 3
+     },
+     "papersWhole": {
+      "of": 42,
+      "scorer": 0,
+      "corrected": 1
+     },
+     "ifCountedRight": {
+      "faults": 100,
+      "of": 403
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 103,
+        "predicted": 206,
+        "right": 103,
+        "invented": 103,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 38,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 103,
+        "of": 403,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.2556,
+        "interval": {
+         "lower": 0.2312,
+         "upper": 0.2797,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2154,
+         "upper": 0.3003,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 103,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3433,
+        "interval": {
+         "lower": 0.3004,
+         "upper": 0.3874,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2919,
+         "upper": 0.3987,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 103,
+        "predicted": 203,
+        "right": 103,
+        "invented": 100,
+        "precision": 0.5074,
+        "recall": 1,
+        "f1": 0.6732
+       },
+       "whole": {
+        "right": 1,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0238,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0714,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0042,
+         "upper": 0.1232,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 37,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.9737,
+        "interval": {
+         "lower": 0.9211,
+         "upper": 1,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.8651,
+         "upper": 0.9953,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 100,
+        "of": 400,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.25,
+        "interval": {
+         "lower": 0.2228,
+         "upper": 0.2754,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2101,
+         "upper": 0.2947,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 100,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.3333,
+        "interval": {
+         "lower": 0.2883,
+         "upper": 0.3779,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.2824,
+         "upper": 0.3885,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "a 1 at nought under every item": {
+     "accepted": {
+      "values": 506,
+      "faults": 206,
+      "printedAsAdditions": 6
+     },
+     "lines": {
+      "given": 206,
+      "madeUp": 103,
+      "printedAsAdditions": 3
+     },
+     "papersWhole": {
+      "of": 42,
+      "scorer": 0,
+      "corrected": 1
+     },
+     "ifCountedRight": {
+      "faults": 200,
+      "of": 506
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 103,
+        "predicted": 206,
+        "right": 103,
+        "invented": 103,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 38,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 206,
+        "of": 506,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.4071,
+        "interval": {
+         "lower": 0.3739,
+         "upper": 0.4422,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.3652,
+         "upper": 0.4505,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 206,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6867,
+        "interval": {
+         "lower": 0.6023,
+         "upper": 0.7821,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.6321,
+         "upper": 0.7365,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 103,
+        "predicted": 203,
+        "right": 103,
+        "invented": 100,
+        "precision": 0.5074,
+        "recall": 1,
+        "f1": 0.6732
+       },
+       "whole": {
+        "right": 1,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.0238,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0714,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.0042,
+         "upper": 0.1232,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 37,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.9737,
+        "interval": {
+         "lower": 0.9211,
+         "upper": 1,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.8651,
+         "upper": 0.9953,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 200,
+        "of": 500,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.4,
+        "interval": {
+         "lower": 0.3656,
+         "upper": 0.4357,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.358,
+         "upper": 0.4435,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 200,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6667,
+        "interval": {
+         "lower": 0.5753,
+         "upper": 0.7611,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.6115,
+         "upper": 0.7176,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    },
+    "every item's own price again under it": {
+     "accepted": {
+      "values": 506,
+      "faults": 206,
+      "printedAsAdditions": 0
+     },
+     "lines": {
+      "given": 206,
+      "madeUp": 103,
+      "printedAsAdditions": 0
+     },
+     "papersWhole": {
+      "of": 42,
+      "scorer": 0,
+      "corrected": 0
+     },
+     "ifCountedRight": {
+      "faults": 206,
+      "of": 506
+     },
+     "figures": {
+      "scorer": {
+       "rows": {
+        "truth": 103,
+        "predicted": 206,
+        "right": 103,
+        "invented": 103,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 38,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 206,
+        "of": 506,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.4071,
+        "interval": {
+         "lower": 0.3761,
+         "upper": 0.4381,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.3652,
+         "upper": 0.4505,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 206,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6867,
+        "interval": {
+         "lower": 0.6021,
+         "upper": 0.7832,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.6321,
+         "upper": 0.7365,
+         "by": "wilson"
+        }
+       }
+      },
+      "corrected": {
+       "rows": {
+        "truth": 103,
+        "predicted": 206,
+        "right": 103,
+        "invented": 103,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6667
+       },
+       "whole": {
+        "right": 0,
+        "of": 42,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0,
+        "interval": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0,
+         "upper": 0.0838,
+         "by": "wilson"
+        }
+       },
+       "documentSilent": {
+        "right": 38,
+        "of": 38,
+        "documents": 38,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 1,
+        "interval": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        },
+        "wilson": {
+         "lower": 0.9082,
+         "upper": 1,
+         "by": "wilson"
+        }
+       },
+       "faultAmongAccepted": {
+        "right": 206,
+        "of": 506,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.4071,
+        "interval": {
+         "lower": 0.3761,
+         "upper": 0.4381,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.3652,
+         "upper": 0.4505,
+         "by": "wilson"
+        }
+       },
+       "silentWithMadeUp": {
+        "right": 206,
+        "of": 300,
+        "documents": 42,
+        "parties": null,
+        "printed": true,
+        "approximate": false,
+        "share": 0.6867,
+        "interval": {
+         "lower": 0.6021,
+         "upper": 0.7832,
+         "by": "bootstrap"
+        },
+        "wilson": {
+         "lower": 0.6321,
+         "upper": 0.7365,
+         "by": "wilson"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

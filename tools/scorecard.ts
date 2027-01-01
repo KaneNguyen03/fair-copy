@@ -10,7 +10,6 @@ import {
   wilson,
 } from "../evals/src/intervals.ts";
 import {
-  type Additions,
   type ByReader,
   damageLevels,
   type Figure,
@@ -258,7 +257,7 @@ export const headlineOf = (
   return { ours: "nearly always right", others: "wrong more often" };
 };
 
-type Told = { said: Additions; corrected: Share };
+type Told = { printed: number; corrected: Share };
 
 const additionsOn = (
   { additions, confidence }: Inputs,
@@ -280,7 +279,7 @@ const additionsOn = (
   agree({ right: faults, of: values }, frozen, what);
   agree(part.figures.scorer.faultAmongAccepted, frozen, what);
   return {
-    said: { faults, values, printed: printedAsAdditions },
+    printed: printedAsAdditions,
     corrected: shareOf(part.figures.corrected.faultAmongAccepted, what),
   };
 };
@@ -508,9 +507,9 @@ export const figures = (given: Inputs): Figures => {
     ]),
     overAll: shareOf(all.faultAmongAccepted, "the faults over all papers"),
     sources,
-    additions: {
-      test: told.test?.said ?? null,
-      calibration: told.calibration?.said ?? null,
+    printedAsAdditions: {
+      test: told.test?.printed ?? null,
+      calibration: told.calibration?.printed ?? null,
     },
     withoutB: without("b"),
     records: recordsOn(given),

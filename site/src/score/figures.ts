@@ -14,7 +14,6 @@ export type SourceName = (typeof sourceNames)[number];
 export type Reader = "a" | "b" | "merge";
 export type ByReader = Record<Reader, Figure>;
 export type Line = "over" | "across" | "under" | "disputed";
-export type Additions = { faults: number; values: number; printed: number };
 
 export type Source = {
   papers: number;
@@ -54,7 +53,7 @@ export type Figures = {
   headline: { ours: "nearly always right"; others: "wrong more often" };
   overAll: Share;
   sources: Record<SourceName, Source>;
-  additions: { test: Additions | null; calibration: Additions | null };
+  printedAsAdditions: { test: number | null; calibration: number | null };
   withoutB: number;
   records: {
     papers: number;

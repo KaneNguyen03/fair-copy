@@ -1,7 +1,6 @@
 import { fieldLabel } from "../desk/labels.ts";
 import { nameIn } from "../desk/fields.ts";
 import type {
-  Additions,
   ByReader,
   Figure,
   Figures,
@@ -64,13 +63,10 @@ export const lineWords: Record<Line, string> = {
 
 const noPlace = "for which our key has no place";
 
-export const additionsSaid = (
-  { right, of }: Share,
-  additions: Additions | null,
-): string =>
-  additions === null
-    ? `${shownOf({ right, of, why: "a count" })} count as faults; how many of these the receipt prints as additions, ${noPlace}, is not counted yet.`
-    : `${grouped(additions.faults)} of ${grouped(additions.values)} count as faults, and at least ${grouped(additions.printed)} of these are printed on the receipt as additions, ${noPlace}.`;
+export const additionsSaid = (faults: Share, printed: number | null): string =>
+  printed === null
+    ? `${shownOf(faults)} count as faults; how many of these the receipt prints as additions, ${noPlace}, is not counted yet.`
+    : `${shownOf(faults)} count as faults, and at least ${grouped(printed)} of these are printed on the receipt as additions, ${noPlace}.`;
 
 const ahead = (
   by: ByReader,

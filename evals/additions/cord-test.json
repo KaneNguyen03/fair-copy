@@ -1,0 +1,16 @@
+{
+ "source": "cord",
+ "split": "test",
+ "attribution": "CORD v2 by Seunghyun Park et al. (NAVER Clova AI), CC BY 4.0, https://github.com/clovaai/cord. Values of amounts and quantities only; no text of a receipt.",
+ "receipts": 42,
+ "documents": [
+  {"id":"cord-test-0002","additions":[{"under":0,"cells":{"amount":{"status":"read","text":"withheld","value":{"minor":400000,"currency":"IDR"}}}}]},
+  {"id":"cord-test-0016","additions":[{"under":0,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":0,"currency":"IDR"}}}},{"under":0,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":0,"currency":"IDR"}}}},{"under":0,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":0,"currency":"IDR"}}}}]},
+  {"id":"cord-test-0029","additions":[{"under":1,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":0,"currency":"IDR"}}}},{"under":1,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":0,"currency":"IDR"}}}}]},
+  {"id":"cord-test-0046","additions":[{"under":0,"cells":{}},{"under":1,"cells":{}}]},
+  {"id":"cord-test-0048","additions":[{"under":0,"cells":{}},{"under":0,"cells":{}}]},
+  {"id":"cord-test-0078","additions":[{"under":0,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":500000,"currency":"IDR"}}}}]},
+  {"id":"cord-test-0080","additions":[{"under":0,"cells":{}},{"under":0,"cells":{}}]},
+  {"id":"cord-test-0089","additions":[{"under":0,"cells":{"quantity":{"status":"read","text":"withheld","value":{"milli":1000}},"amount":{"status":"read","text":"withheld","value":{"minor":0,"currency":"IDR"}}}}]}
+ ]
+}

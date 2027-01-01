@@ -86,8 +86,6 @@ const marked = (): Marked => {
   return { all, marks };
 };
 
-const counted = { faults: 18, values: 192, printed: 13 };
-
 describe("the scorecard", () => {
   const html = pageOf(figures);
 
@@ -227,15 +225,10 @@ describe("the scorecard", () => {
     const { faults } = figures.sources.cord;
     const without = {
       ...figures,
-      additions: { test: null, calibration: null },
+      printedAsAdditions: { test: null, calibration: null },
     };
     expect(wordsOf(pageOf(without))).toContain(additionsSaid(faults, null));
-    const page = wordsOf(
-      pageOf({
-        ...figures,
-        additions: { test: counted, calibration: counted },
-      }),
-    );
+    const page = wordsOf(html);
     expect(page).toContain(
       "18 of 192 count as faults, and at least 13 of these are printed on the receipt as additions, for which our key has no place.",
     );
