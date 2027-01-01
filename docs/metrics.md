@@ -117,7 +117,7 @@ A **value** is a scored header field or a scored cell of a paired or unpaired tr
 
 ## A receipt's additions
 
-_Plan entry 26b. This section and the expectations in `evals/fixtures/additions.json` were pushed before the code that follows them. **Calibration and test had been seen by then:** entry 15 had read the accepted faults on both, value by value. What this rule changes there is a correction of our key and no gain of a reader._
+_Plan entry 26b. This section and 25 of the 26 expectations in `evals/fixtures/additions.json` were pushed before the code that follows them. **Calibration and test had been seen by then:** entry 15 had read the accepted faults on both, value by value. What this rule changes there is a correction of our key and no gain of a reader._
 
 CORD labels what is printed under an item, such as an extra shot or a side dish, as a sub-item (`menu.sub`) with a count and a price of its own. Our key has no place for it. So a reader that gives such a line rightly is told that it made it up.
 

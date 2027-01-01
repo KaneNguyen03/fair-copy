@@ -2,7 +2,7 @@
  "rule": "docs/metrics.md, \"A receipt's additions\"",
  "files": {
   "evals/src/additions.ts": "f97aaaeaf656ad00edf3d7497c2c409e7c9a15b3d48807bdea1514f965173259",
-  "evals/fixtures/additions.json": "0a23efbf97a687d43d3e40dcace5be9208715a68dc7be5586f374bce80229ec5",
+  "evals/fixtures/additions.json": "9a75eb3aa2ea217cb5e06d4095f6a5d45d9809cf34e568a4ad1233c35c4a807f",
   "batch/src/fair_copy_batch/golden/additions.py": "c56d479a7e895ec85250fec821c44077e725ba62e31fb65300b998e9fabbd0cb",
   "tools/additions.ts": "5bcedabbe9fcb9c49fe6d65a82281902b00371dea48f2830c4566ff1b5a4121f"
  },
