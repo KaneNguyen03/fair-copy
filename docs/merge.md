@@ -155,6 +155,26 @@ Every one stands by itself in the tables: 25 on 21 papers of calibration, 27 on 
 
 The fit that was not chosen would have accepted 84.0% on test with 22 faults, 0.56%, for 86.1% with 27. That reopens nothing.
 
+## One reader alone
+
+_Written on 1 January 2027, in entry 20 and after the look at test, before any figure of it was counted. Calibration alone is counted._
+
+No value of one reader passes, and that was chosen: all six candidates need both. What one reader could let pass by its own scores was not measured. The reviewer of the scorecard measured it once, with the threshold drawn on the papers it was then read on. Here it is drawn so that no paper is read by a threshold it helped to draw.
+
+**A score of its own** is what the reader says of a value without the other. For A it is the lowest recognition score of the lines the value came from, for B the lowest probability of the tokens inside the quotation marks: a value is no surer than its weakest part, and the merge takes the same two as each reader's own figure. Each reader has others, and a better one shall not stay hidden. So the same is counted for A's mean score, and for B's mean probability, for the probability of the token that opens the value, which tells a made-up value better than a misread one, and for the lower of that and the lowest. The marks of `core` are no score of a reader and take no part. A value without a score never passes; the command that reads the scores stops when one is missing, so today there is none.
+
+**A threshold is drawn** over the values the key can judge. Every score that occurs is tried, and a value passes from that score upwards. At fault are the values that count as faults among the accepted ([metrics.md](metrics.md)): misread ones, ones where the key has nothing, and ones in a line the key does not have. Of the scores at which at most 2% of what passes is at fault, the one is taken that lets most right values pass, and of two that let as many pass the higher. Where there is none, nothing passes. The 2% is held as it stands and not at the upper end of an interval, which favours the one reader.
+
+**In five parts.** The threshold that reads a paper is drawn on the four other parts. A group stays whole: ours that share a supplier or a buyer, directly or through others, and one layout of FATURA. Within each source the groups go by size, and then by name, each to the part with the fewest papers of that source. Ours are four groups of 90, 46, 9 and 5 papers, so one part has none of ours, and the largest is read by what the 60 others gave. **Of two receipts nobody knows whether they come from one shop,** since CORD labels none; each is a group of its own, which favours the one reader there.
+
+**Two ways to draw it.** One threshold for all papers, as the merge has one rule for all: a program does not know from which source a paper comes. And one for each source, drawn on that source's papers alone, which no program could use on a strange paper, but which answers what the scores are worth on it.
+
+**Beside each figure read in parts** stands the one drawn on all the papers it is read on. It is the kinder one, and it is the reviewer's way.
+
+**What it may lead to, written before the count.** A reader keeps the 2% on a source when, read in parts with a threshold of that source, at most 2% of what passes is at fault. It lets nearly as much pass as both when it is at least nine tenths of what the merge lets pass there. Where a reader keeps the 2% and lets nearly as much pass, by any of its scores, the scorecard says so. Otherwise it says what the reader could let pass, how much of it was at fault, and what both let pass. The merge does not change, whatever comes out: its rule is frozen, and test was scored with it.
+
+`node tools/alone.ts` counts it, and `tools/alone_again.py` counts it a second time from the keys, the predictions and the features, by other code.
+
 ## What a clerk is asked
 
 Nine and eight questions on a paper in the middle, 4 to 13 and 4 to 14 on half of them, 80 and 55 at most. On test 933 are about a faulty value, 321 about a right one, 383 the key cannot judge (calibration 1,725, 613 and 826).
