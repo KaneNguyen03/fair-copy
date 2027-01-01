@@ -612,6 +612,11 @@ export const Paper = ({
                 ? ""
                 : `Taken. ${counted(settled.open.length, "question")} left.`}
             </p>
+            {items.length === 0 && again === null ? null : (
+              <p className="small muted">
+                Reader A is a text recogniser, reader B a vision model.
+              </p>
+            )}
             {again === null ? null : (
               <section aria-labelledby="again">
                 <h2 id="again">Look again</h2>

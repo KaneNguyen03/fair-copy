@@ -2,7 +2,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from check_mockups import MOCKUPS, check
+from check_mockups import MOCKUPS, SITE_STYLES, check
 
 repository = Path(__file__).resolve().parents[1]
 
@@ -106,3 +106,28 @@ def test_a_planted_fault_is_reported(tmp_path: Path, fault: str) -> None:
     path.write_text(text.replace(old, new, 1), encoding="utf-8")
     problems, _ = check(tmp_path)
     assert any(expected in problem for problem in problems), problems
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ("width: var(--size-thumb);", "width: 48px;", "width '48px' is not a token"),
+        ("color: var(--stamp);", "color: #b3261e;", "raw colour"),
+        ("font-size: var(--text-xs);", "font-size: 12px;", "font-size"),
+    ],
+)
+def test_a_raw_size_or_colour_of_the_site_is_reported(
+    tmp_path: Path, old: str, new: str, expected: str
+) -> None:
+    for folder in (MOCKUPS, SITE_STYLES):
+        shutil.copytree(repository / folder, tmp_path / folder)
+    assert check(tmp_path)[0] == []
+    path = tmp_path / SITE_STYLES / "queue.css"
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+    problems, _ = check(tmp_path)
+    assert any(
+        problem.startswith("site/src/styles/queue.css") and expected in problem
+        for problem in problems
+    ), problems

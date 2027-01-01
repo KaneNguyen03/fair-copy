@@ -117,6 +117,30 @@ JSON.stringify(performance.getEntriesByType('resource').map(({ name }) => name)
   .filter((name) => !name.startsWith('data:')))
 """
 IS_ONE = "(([one, kind]) => document.querySelector(one).matches(kind))(%s)"
+CONTRAST = """
+((one) => {
+  const found = document.querySelector(one);
+  const parts = (colour) => colour.match(/[\\d.]+/g).map(Number);
+  const light = (colour) => {
+    const [r, g, b] = parts(colour).slice(0, 3).map((part) => {
+      const share = part / 255;
+      return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  let under = found;
+  const back = (at) => getComputedStyle(at).backgroundColor;
+  while (under !== null && (parts(back(under))[3] ?? 1) === 0) {
+    under = under.parentElement;
+  }
+  const style = getComputedStyle(found);
+  const ground = under === null ? 'rgb(255, 255, 255)' : back(under);
+  const two = [light(style.color), light(ground)].sort((a, b) => b - a);
+  const size = parseFloat(style.fontSize);
+  const isLarge = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+  return (two[0] + 0.05) / (two[1] + 0.05) >= (isLarge ? 3 : 4.5);
+})(%s)
+"""
 KIND = """
 ((one) => {
   const found = document.querySelector(one);
@@ -157,6 +181,7 @@ class Visitor:
         self.incomplete: Counter[str] = Counter()
         self.excused: Counter[str] = Counter()
         self.states = 0
+        self.measured = 0
         browser.call("Page.enable")
         browser.call("Page.addScriptToEvaluateOnNewDocument", source=WATCH)
 
@@ -283,6 +308,11 @@ class Visitor:
                 seen.append(f"axe, {rule}: {len(found_here)}, first {found_here[0]}")
         for rule, nodes in incomplete:
             for one in nodes:
+                if rule == "color-contrast":
+                    self.measured += 1
+                    if self.say(CONTRAST % json.dumps(one)) is not True:
+                        seen.append(f"contrast of {one}")
+                    continue
                 kind = self.say(KIND % json.dumps(one))
                 self.incomplete[f"{rule}, {kind}"] += 1
         self.faults += [f"{where}: {one}" for one in seen]
@@ -317,6 +347,14 @@ SUMMARY = (
 
 
 OPEN = "parseInt(document.querySelector('.paper-stands .small').textContent) || 0"
+
+
+IN_VIEW = """
+(() => {
+  const { top, bottom } = document.querySelector('.viewer').getBoundingClientRect();
+  return scrollY > 200 && top >= 0 && bottom <= innerHeight;
+})()
+"""
 
 
 def stands(word: str) -> str:
@@ -419,6 +457,10 @@ def a_foreign_paper(visitor: Visitor) -> None:
         "FATURA's line is missing",
     )
     visitor.check("a paper of FATURA")
+    if visitor.say("innerWidth") == DESK:
+        visitor.say("document.querySelector('.questions').scrollIntoView()")
+        visitor.settle()
+        visitor.expect(IN_VIEW, "the page does not stay beside the questions")
 
 
 def by_keys_alone(visitor: Visitor) -> None:
@@ -536,6 +578,7 @@ def main(arguments: list[str]) -> int:
         finally:
             browser.close()
     print(f"{visitor.states} states in {time.monotonic() - started:.0f} seconds")
+    print(f"contrasts axe leaves open, worked out here: {visitor.measured}")
     for rule, count in sorted(visitor.incomplete.items()):
         print(f"axe cannot tell, {rule}: {count}")
     for rule, count in sorted(visitor.excused.items()):

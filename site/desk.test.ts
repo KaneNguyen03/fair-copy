@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { addressIn, paperAt, queueAt } from "./src/desk/address.ts";
+import { type Answers, settle } from "./src/desk/clerk.ts";
 import { drawn } from "./src/desk/data.ts";
-import { fieldAt } from "./src/desk/fields.ts";
+import { fieldAt, hasValue } from "./src/desk/fields.ts";
+import { headlineOf } from "./src/desk/headline.ts";
 import {
   keptIn,
   putOn,
@@ -10,6 +12,7 @@ import {
   takeFrom,
   withAnswers,
 } from "./src/desk/kept.ts";
+import { spelled } from "./src/desk/labels.ts";
 import { deskOf, rowsOn } from "./src/desk/queue.ts";
 
 const papers = deskOf(drawn).map(({ opened }) => opened);
@@ -165,6 +168,82 @@ describe("the answers in the browser's storage", () => {
     expect(withAnswers(changed, id, { total: null })).toEqual({
       [long]: { bankAccount: { from: "a" } },
     });
+  });
+});
+
+describe("the headline", () => {
+  const desk = deskOf(drawn);
+  const answered = (most: number, hold = 0): ReturnType<typeof rowsOn> => {
+    let kept = {};
+    for (const { opened } of desk.slice(hold, hold + most)) {
+      for (;;) {
+        const { open } = settle(
+          opened,
+          (kept as Record<string, Answers>)[opened.paper.id] ?? {},
+          drawn.records,
+        );
+        if (open.length === 0) {
+          break;
+        }
+        kept = withAnswers(
+          kept,
+          opened.paper.id,
+          Object.fromEntries(
+            open.map(({ path, b }) => [
+              path,
+              { from: hasValue(b) ? "b" : "nobody" } as const,
+            ]),
+          ),
+        );
+      }
+    }
+    return rowsOn(desk, drawn.records, kept);
+  };
+
+  it("counts what is still to be done", () => {
+    expect(headlineOf(answered(0))).toEqual({
+      desk: "Sixteen papers are on the desk.",
+      next: "Six wait for a single answer.",
+    });
+    expect(headlineOf(answered(3)).desk).toBe(
+      "Thirteen papers are on the desk.",
+    );
+    expect(headlineOf(answered(15)).desk).toBe("One paper is on the desk.");
+  });
+
+  it("says what waits when nothing waits for a single answer", () => {
+    const rows = answered(0);
+    const waiting = (count: (waits: number) => boolean) =>
+      rows.filter(
+        ({ paper, settled }) =>
+          paper.hasRecords && count(settled.waitsFor.length),
+      );
+    expect(headlineOf(waiting((waits) => waits > 1)).next).toBe(
+      "Two wait for your answers.",
+    );
+    expect(headlineOf(waiting((waits) => waits === 0)).next).toBe(
+      "No decision waits for an answer.",
+    );
+    expect(headlineOf(waiting((waits) => waits === 1).slice(0, 1)).next).toBe(
+      "One waits for a single answer.",
+    );
+  });
+
+  it("tells the end as it is", () => {
+    const rows = answered(16);
+    const done = rows.filter(({ settled: { standing } }) =>
+      ["matches", "settled"].includes(standing),
+    );
+    expect(done.length).toBeGreaterThan(0);
+    expect(done.length).toBeLessThan(16);
+    const { desk: first, next } = headlineOf(rows);
+    expect(first).toBe("Every question is answered.");
+    expect(next.toLowerCase()).toBe(
+      `${spelled(done.length)} released or settled. ${spelled(16 - done.length)} stay for a closer look.`,
+    );
+    expect(headlineOf(done).next.toLowerCase()).toBe(
+      `${spelled(done.length)} released or settled.`,
+    );
   });
 });
 

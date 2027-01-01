@@ -138,6 +138,7 @@
   --on-sheet-tick: #2c6b3f;
   --on-sheet-focus: #1f2a44;
   --on-sheet-label: #fdfbf6;
+  --on-sheet-veil: rgb(253 251 246 / 0.86);
 }
 
 @media (prefers-color-scheme: dark) {

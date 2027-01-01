@@ -17,7 +17,11 @@ describe("the site", () => {
       .join("");
 
     expect(html).toContain("<title>Fair Copy</title>");
-    expect(script).toContain("papers are on the desk.");
+    expect(script).toContain("Every question is answered.");
     expect(script).toContain("The paper has no such column");
+    const everything = files
+      .map((file) => (file.type === "chunk" ? file.code : String(file.source)))
+      .join("");
+    expect(everything).not.toMatch(/axe-core|axe\.run|Deque/u);
   });
 });

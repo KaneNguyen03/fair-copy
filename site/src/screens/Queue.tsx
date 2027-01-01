@@ -12,6 +12,7 @@ import {
   spelled,
   totalOn,
 } from "../desk/labels.ts";
+import { headlineOf } from "../desk/headline.ts";
 import { type Counts, countsOf, type Row } from "../desk/queue.ts";
 import { InDoubt, Stamp } from "./Marks.tsx";
 import { Attribution } from "./Page.tsx";
@@ -24,13 +25,6 @@ const onTheDesk = [
 const firstOnHold = "generated-000372";
 const rulePage =
   "https://github.com/KaneNguyen03/fair-copy/blob/main/docs/screens.md";
-
-const whatWaits = ({ waitForOne, waitForMore }: Counts): string =>
-  waitForOne > 0
-    ? `${capital(spelled(waitForOne))} ${waitForOne === 1 ? "waits" : "wait"} for a single answer.`
-    : waitForMore > 0
-      ? `${capital(spelled(waitForMore))} ${waitForMore === 1 ? "waits" : "wait"} for your answers.`
-      : "No decision waits for an answer.";
 
 const smallPicture = (id: string): string =>
   `papers/${placedBy.get(id)?.small ?? ""}`;
@@ -71,12 +65,12 @@ const nextOf = (rows: readonly Row[]): { id: string; says: string } | null => {
 
 const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => {
   const next = nextOf(rows);
+  const headline = headlineOf(rows);
   return (
     <section className="hero" aria-labelledby="title">
       <div className="hero-words">
         <h1 className="title" id="title" tabIndex={-1}>
-          {capital(spelled(counts.papers))} papers are on the desk.{" "}
-          <em>{whatWaits(counts)}</em>
+          {headline.desk} <em>{headline.next}</em>
         </h1>
         <p className="lede">
           Two models have read every paper: a text recogniser and a vision
