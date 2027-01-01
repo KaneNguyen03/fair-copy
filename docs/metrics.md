@@ -117,13 +117,13 @@ A **value** is a scored header field or a scored cell of a paired or unpaired tr
 
 ## A receipt's additions
 
-_Plan entry 26b. This section and 25 of the 26 expectations in `evals/fixtures/additions.json` were pushed before the code that follows them. **Calibration and test had been seen by then:** entry 15 had read the accepted faults on both, value by value. What this rule changes there is a correction of our key and no gain of a reader._
+_Plan entry 26b. This section and 25 of the 27 expectations in `evals/fixtures/additions.json` were pushed before the code that follows them. **Calibration and test had been seen by then:** entry 15 had read the accepted faults on both, value by value. What this rule changes there is a correction of our key and no gain of a reader._
 
 CORD labels what is printed under an item, such as an extra shot or a side dish, as a sub-item (`menu.sub`) with a count and a price of its own. Our key has no place for it. So a reader that gives such a line rightly is told that it made it up.
 
 **The decision: a rule that stands beside the scorer.** The plan names two ways, a place in the schema or a rule in the scorer. The schema, the key and the scorer are all held by the frozen records of entries 15 and 16, and no reader gives an addition as such. So they stay as they are, with every result they gave. The additions stand in a key of their own, and the correction takes what the scorer returns and says which of the lines it calls made up are printed on the receipt.
 
-**What CORD's labels hold.** On 800 receipts of its train file 122 have additions, 321 of them; on calibration 18 of 100 have 50. Of the 371 on both together 370 stand under their item and above the next one. Of 142 labelled counts on train 125 are a 1. 198 of the 321 have no price in the label, and neither have 36 of calibration's 50. The label is not quite steady: 17 of 195 names are an item's on another receipt.
+**What CORD's labels hold.** On 800 receipts of its train file 122 have additions, 321 of them; on calibration 18 of 100 have 50. Of the 371 on both together 370 stand under their item and above the next one. Of 142 labelled counts on train 125 are a 1. 198 of the 321 have no price in the label, and neither have 36 of calibration's 50. The label is not quite steady: 14 of the 191 names that additions have on train are an item's on another receipt, letters and figures compared.
 
 **The rule.**
 
@@ -136,9 +136,11 @@ CORD labels what is printed under an item, such as an extra shot or a side dish,
 
 **Who gets which, when lines and additions can be paired in more than one way.** The order of the lines decides nothing. The way is taken in which the most values are the label's; then the one that leaves the fewest values the label lacks; then the one that tells the fewest lines; then the one by which the fewest accepted values leave; then the one with the fewest prices other than nought. What is still alike after that gives the same figures.
 
-**Where it can only err against a reader.** A line for an addition without a price in the label, a line whose item was misread, and a line that the scorer paired with an item the reader left out all stay what they are today. How many lines more would be told if the place did not matter is printed beside the figures.
+**No name is compared,** since no key of CORD holds one. A name that a reader gives on a told line is a value that the label lacks and stays what it is today.
 
-**Which figure leads.** On calibration and on test, which were seen before this rule was written, the scorer's own figure leads everywhere, and the correction stands in the same sentence. The corrected share never stands alone. The gates of CI stay on the scorer's figures. On the sealed papers the rule is older than the look, and entry 27 may lead with the corrected one.
+**Where it can only err against a reader.** So the additions it tells are the least there are, and a page says "at least". A line for an addition without a price in the label, a line whose item was misread, and a line that the scorer paired with an item the reader left out all stay what they are today. How many lines more would be told if the place did not matter is printed beside the figures, and how many of the lines that stay made up may be additions without a price: those that stand under an item, up to the number of such additions it has. On calibration these are 31 of the merge's 91, 24 of A's 47 and 21 of B's 45.
+
+**Which figure leads.** On calibration and on test, which were seen before this rule was written, the scorer's own figure leads everywhere, and the correction stands in the same sentence: so many of so many accepted values count as faults, and at least so many of these are printed on the receipt as additions, for which our key has no place. The corrected share never stands alone. **Test is counted once.** The command counts the split it is asked for and takes the other as it stands, and it refuses both when test was counted by another rule than the one that lies there. The gates of CI stay on the scorer's figures. On the sealed papers the rule is older than the look, and entry 27 may lead with the corrected one.
 
 ## What a count that says nothing is wrong leaves out
 

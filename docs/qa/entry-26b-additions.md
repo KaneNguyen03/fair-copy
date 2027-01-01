@@ -26,12 +26,12 @@ Plan entry 26b. Branch `KaneNguyen03/fc-26b-additions` from `main` at `74f5431`.
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | `npm run additions -- calibration`                                                         | the key of 18 receipts with 50 additions, and `evals/results/additions.json` and `.md`                 |
 | `PYTHONPATH=batch/src uv run python -m fair_copy_batch.golden.recount --split calibration` | the same counts for nine readers, from the labels; the key says what the labels say on all 18 receipts |
-| `npx --no-install vitest run evals/src/additions.test.ts tools/additions.test.ts`          | the 26 expectations, the order of the lines, and the count made again                                  |
+| `npx --no-install vitest run evals/src/additions.test.ts tools/additions.test.ts`          | the 27 expectations, the order of the lines, the lock on test, and the count made again                |
 | `uv run pytest batch/tests/test_additions.py`                                              | the maker on invented receipts, the key, and the second count from the key                             |
 
 ## Calibration
 
-The table is [evals/results/additions.md](../../evals/results/additions.md). In short, for the merge on CORD: 15 of 503 accepted values count as faults, and 10 of these are printed on the receipt as additions, for which our key has no place. Entry 15 had found ten by hand. They stand on six receipts: `cord-valid-0036` 1, `-0053` 4, `-0071` 2, `-0084` 1, `-0091` 1 and `-0099` 1. Five stay: a line on `-0041` that the reader gives twice, a 1 on `-0093`, a wrong amount on `-0005`, and on `-0021` and `-0096` a value where the paper has none.
+The table is [evals/results/additions.md](../../evals/results/additions.md). In short, for the merge on CORD: 15 of 503 accepted values count as faults, and at least 10 of these are printed on the receipt as additions, for which our key has no place. Entry 15 had found ten by hand. They stand on six receipts: `cord-valid-0036` 1, `-0053` 4, `-0071` 2, `-0084` 1, `-0091` 1 and `-0099` 1. Five stay: a line on `-0041` that the reader gives twice, a 1 on `-0093`, a wrong amount on `-0005`, and on `-0021` and `-0096` a value where the paper has none.
 
 - **What the rule cannot tell.** 36 of the 50 additions have no price in the label. Of the lines that stand where such an addition is, over seven readers, one gives no value that the label lacks (counted by a script outside the repository).
 - **What a misread item costs:** one of the 14 priced additions for B, none for the other readers.
@@ -76,6 +76,44 @@ One fault planted at a time in a copy, in a group with at most 2 GB and a limit 
 | of two prices one is taken                                            | 1         | test_a_price_that_nobody_can_settle_has_no_value[two prices]                     |
 | an addition hangs under the next item                                 | 1         | test_an_addition_hangs_under_its_item_and_holds_its_numbers_alone                |
 | the second count lets a count tell                                    | 1         | test_a_second_count_from_the_words_of_the_rule_gives_the_same[calibration]       |
+
+## After the review
+
+An independent review of `f90e3d6` passed with conditions: no Blocker, two Should-fix and five Notes, none of them about the rule. Fifteen receipts of the reviewer's came out as written down beforehand, and a program of their own tells the same lines on every receipt of calibration. Each point was made to happen here first, and all are mended in `eac837f` and the commit of this page. Test was still not counted.
+
+**The one look, rehearsed.** In a copy calibration's receipts stood in test's place, with their key, labels and readings. Test's own key of CORD and its readings were replaced there by a script that shows nothing of them, and its labels were never in the copy.
+
+| What happened                                                               | At `f90e3d6`                                                | Now                                                                                          |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| stopped after the key of test, then `additions -- calibration`              | test counted and written                                    | refused: "`evals/additions/cord-test.json` is there and test is not counted"                 |
+| test counted, then a count may tell a line, then `additions -- calibration` | 38 told lines written over 13 for the merge, without a word | refused: "test was counted with another `evals/src/additions.ts`", and the file is as it was |
+| the key of test lies there without a count, and the tests run               | 77 lines with a figure of test in the output                | one test red in Vitest and one in pytest, each with the name of the file and no figure       |
+| `additions -- test` after the broken run, and once more                     |                                                             | counted once, then refused; every test green, and the second count the same                  |
+| `additions -- calibration` beside a counted test                            | test counted again                                          | the file comes out byte for byte                                                             |
+
+- **The sealed.** The second count broke on a receipt that our key does not have and whose label cannot be read. So it had read those labels; the sealed ones of test would have been among them. It passes them by now.
+- **The last way to break a tie,** turned round, left every test green. Expectation a27 holds it.
+- **A discount on an addition** was written into the key and would have divided the programs. It stands on none of the 900 receipts. The maker passes it by and says how many there were.
+- **"At least".** Of the lines that stay made up, as many as 31 of the merge's 91 may be additions without a price, 24 of A's 47 and 21 of B's 45. The reviewer has 27 for A: three more lines stand under items whose additions all have a price, and give another one (`cord-valid-0004`, `-0036`, `-0047`). One of the merge's five accepted faults that stay is such a line, on `cord-valid-0093`.
+- **The names.** "17 of 195 names" had counted names that an item has on the same receipt, and validation with train. It is 14 of 191 on train, letters and figures compared, as the reviewer has it, and 14 of 203 with validation.
+
+**What moved in `additions.json`:** the hash of the maker and of the expectations; the hash of the command is out, since the command is no part of the rule; and each reader has one number more, `mayBeWithoutAPrice`. Every other number is as it was, and the key of calibration is byte for byte the same.
+
+| Planted                                                                    | Tests red | The first of them                                                   |
+| -------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------- |
+| calibration's command counts every split                                   | 1         | counts the split that is asked for and takes the other as it stands |
+| the other split is dropped                                                 | 2         | counts the split that is asked for and takes the other as it stands |
+| a key of test without a count is passed over                               | 2         | does not count test by asking for calibration after a broken run    |
+| another rule than the one test was counted with is passed over             | 3         | refuses calibration once test was counted by another rule           |
+| test is counted beside a calibration by another rule                       | 1         | does not count test beside a calibration by another rule            |
+| test can be counted twice                                                  | 1         | refuses test once test was counted by another rule                  |
+| of two ways the one with money is taken                                    | 1         | expectation a27                                                     |
+| the maker writes a discount                                                | 1         | test_a_discount_on_an_addition_is_passed_by                         |
+| the second count reads a receipt that our key lacks                        | 1         | test_the_second_count_does_not_read_a_receipt_that_our_key_lacks    |
+| the second count counts a split that was not counted                       | 1         | test_nothing_is_counted_again_that_was_not_counted                  |
+| lines that may be additions without a price are counted with the told ones | 1         | are none that is told, and no more than there are such additions    |
+
+The last one was green at first. No told line of calibration stands beside such an addition, so the committed count cannot hold it. It has a test of its own now.
 
 ## Not checked
 
