@@ -1,0 +1,566 @@
+{
+  "about": "Plan entry 26b, worked out by hand from the rule in docs/metrics.md, \"A receipt's additions\", before the code. A line is its count, unit price and amount in rupiah; null is not given or not labelled, \"?\" is printed and cannot be read. An addition begins with the place of its item in the key. Every receipt has a total that is given rightly and accepted, which is one more right value. A pair of figures is the scorer's own and the corrected one. Every value is accepted but those of the lines in unsure. \"elsewhere\" counts the additions whose price stands on a made-up line under another item or under none.",
+  "threshold": 0.5,
+  "cases": [
+    {
+      "id": "a01",
+      "why": "a free addition given rightly is no fault, and the paper is wholly right",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [1, 0],
+        "linesGiven": [2, 1],
+        "faults": [2, 0],
+        "acceptedValues": [5, 3],
+        "whole": [false, true],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a02",
+      "why": "the same nought as unit price and as amount, where the label has the amount alone: the unit price stays a fault",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, 0, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 1,
+        "linesMadeUp": [1, 0],
+        "linesGiven": [2, 1],
+        "faults": [3, 1],
+        "acceptedValues": [6, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.1.unitPrice"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a03",
+      "why": "an addition that is not given is not missing",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [[1, null, 100]],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [0, 0],
+        "linesGiven": [1, 1],
+        "faults": [0, 0],
+        "acceptedValues": [3, 3],
+        "whole": [true, true],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a04",
+      "why": "a wrong price: the line stays made up with both its values",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 300]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a05",
+      "why": "a count alone tells nothing, though the label has the same",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, null]],
+      "given": [
+        [1, null, 100],
+        [1, null, null]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [1, 1],
+        "acceptedValues": [4, 4],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a06",
+      "why": "the right price with another count contradicts the label",
+      "key": [[1, null, 100]],
+      "additions": [[0, 2, null, 500]],
+      "given": [
+        [1, null, 100],
+        [1, null, 500]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a07",
+      "why": "one addition answers for one of two equal lines",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [2, 1],
+        "linesGiven": [3, 2],
+        "faults": [4, 2],
+        "acceptedValues": [7, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a08",
+      "why": "a line under the second item is no addition of the first",
+      "key": [
+        [1, null, 100],
+        [1, null, 200]
+      ],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 200],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [3, 3],
+        "faults": [2, 2],
+        "acceptedValues": [7, 7],
+        "whole": [false, false],
+        "elsewhere": 1
+      }
+    },
+    {
+      "id": "a09",
+      "why": "the item was misread, so no line above has a partner and the addition stays made up",
+      "key": [[1, null, 100]],
+      "additions": [[0, null, null, 50]],
+      "given": [
+        [null, null, 700],
+        [null, null, 50]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [2, 2],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [3, 3],
+        "whole": [false, false],
+        "elsewhere": 1
+      }
+    },
+    {
+      "id": "a10",
+      "why": "two additions at the same price are told apart by their counts, though the lines stand the other way round",
+      "key": [[1, null, 100]],
+      "additions": [
+        [0, 1, null, 0],
+        [0, 2, null, 0]
+      ],
+      "given": [
+        [1, null, 100],
+        [2, null, 0],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 2,
+        "leaves": 4,
+        "leftOver": 0,
+        "linesMadeUp": [2, 0],
+        "linesGiven": [3, 1],
+        "faults": [4, 0],
+        "acceptedValues": [7, 3],
+        "whole": [false, true],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a11",
+      "why": "of two lines at the price, the one with the right count gets the addition",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [null, null, 0],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [2, 1],
+        "linesGiven": [3, 2],
+        "faults": [3, 1],
+        "acceptedValues": [6, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.1.amount"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a12",
+      "why": "the same two lines in the other order give the same figures",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0],
+        [null, null, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [2, 1],
+        "linesGiven": [3, 2],
+        "faults": [3, 1],
+        "acceptedValues": [6, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.2.amount"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a13",
+      "why": "of two equal lines, one accepted, the accepted one stays a fault",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0],
+        [1, null, 0]
+      ],
+      "unsure": [1],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [2, 1],
+        "linesGiven": [3, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "stays": ["lineItems.2.amount", "lineItems.2.quantity"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a14",
+      "why": "the same with the accepted line first",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0],
+        [1, null, 0]
+      ],
+      "unsure": [2],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [2, 1],
+        "linesGiven": [3, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "stays": ["lineItems.1.amount", "lineItems.1.quantity"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a15",
+      "why": "the label's amount given as a unit price tells nothing",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 500]],
+      "given": [
+        [1, null, 100],
+        [1, 500, null]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a16",
+      "why": "the right unit price with a wrong amount contradicts the label",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, 500, 500]],
+      "given": [
+        [1, null, 100],
+        [1, 500, 700]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [3, 3],
+        "acceptedValues": [6, 6],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a17",
+      "why": "told by its unit price; an amount that the label lacks stays a fault",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, 500, null]],
+      "given": [
+        [1, null, 100],
+        [1, 500, 500]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 1,
+        "linesMadeUp": [1, 0],
+        "linesGiven": [2, 1],
+        "faults": [3, 1],
+        "acceptedValues": [6, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.1.amount"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a18",
+      "why": "the scorer pairs the addition with an item that the reader left out: nothing is made up, and its wrong amount stays wrong",
+      "key": [
+        [1, null, 100],
+        [1, null, 200]
+      ],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [0, 0],
+        "linesGiven": [2, 2],
+        "faults": [1, 1],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a19",
+      "why": "two lines could be told, and then a count would be left over: one line is told instead",
+      "key": [[1, null, 100]],
+      "additions": [
+        [0, 1, 500, 0],
+        [0, null, null, 0]
+      ],
+      "given": [
+        [1, null, 100],
+        [1, null, 0],
+        [null, 500, null]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 2,
+        "leftOver": 0,
+        "linesMadeUp": [2, 1],
+        "linesGiven": [3, 2],
+        "faults": [3, 1],
+        "acceptedValues": [6, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.2.unitPrice"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a20",
+      "why": "a line that gives no value is told by nothing",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 100],
+        [null, null, null]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [0, 0],
+        "acceptedValues": [3, 3],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a21",
+      "why": "the label's count cannot be read, so a count given there is one the label lacks",
+      "key": [[1, null, 100]],
+      "additions": [[0, "?", null, 0]],
+      "given": [
+        [1, null, 100],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 1,
+        "leftOver": 1,
+        "linesMadeUp": [1, 0],
+        "linesGiven": [2, 1],
+        "faults": [2, 1],
+        "acceptedValues": [5, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.1.quantity"],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a22",
+      "why": "a receipt without additions keeps its made-up line",
+      "key": [[1, null, 100]],
+      "additions": [],
+      "given": [
+        [1, null, 100],
+        [1, null, 0]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a23",
+      "why": "two additions that cost something, under the second item, in two lines",
+      "key": [
+        [1, null, 100],
+        [2, null, 400]
+      ],
+      "additions": [
+        [1, 1, null, 50],
+        [1, null, null, 30]
+      ],
+      "given": [
+        [1, null, 100],
+        [2, null, 400],
+        [1, null, 50],
+        [null, null, 30]
+      ],
+      "expect": {
+        "told": 2,
+        "leaves": 3,
+        "leftOver": 0,
+        "linesMadeUp": [2, 0],
+        "linesGiven": [4, 2],
+        "faults": [3, 0],
+        "acceptedValues": [8, 5],
+        "whole": [false, true],
+        "elsewhere": 0
+      }
+    },
+    {
+      "id": "a24",
+      "why": "a line above the first item has no item",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, 0]],
+      "given": [
+        [1, null, 0],
+        [1, null, 100]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 1
+      }
+    },
+    {
+      "id": "a25",
+      "why": "a line that repeats the item's own price under it is no addition",
+      "key": [[1, null, 100]],
+      "additions": [[0, 1, null, null]],
+      "given": [
+        [1, null, 100],
+        [1, null, 100]
+      ],
+      "expect": {
+        "told": 0,
+        "leaves": 0,
+        "leftOver": 0,
+        "linesMadeUp": [1, 1],
+        "linesGiven": [2, 2],
+        "faults": [2, 2],
+        "acceptedValues": [5, 5],
+        "whole": [false, false],
+        "elsewhere": 0
+      }
+    }
+  ]
+}
