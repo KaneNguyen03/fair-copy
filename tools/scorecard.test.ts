@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Figure, Figures, Share } from "../site/src/score/figures.ts";
-import { percent } from "../site/src/score/words.ts";
+import { additionsSaid, percent } from "../site/src/score/words.ts";
 import {
   figures,
   figuresPath,
@@ -101,6 +101,12 @@ describe("the figures of the page", () => {
 
   it("name the thirty papers of the plan that are sealed", () => {
     expect(made.papers.sealed).toBe(30);
+  });
+
+  it("stand in the README with what is known of the additions", () => {
+    expect(text("README.md")).toContain(
+      additionsSaid(made.sources.cord.faults, made.additions.test),
+    );
   });
 
   it("stand in the results' own tables, digit for digit", () => {

@@ -46,7 +46,7 @@ There is no figure over all sources but one: the plan's gate is set over all pap
 | B alone reads more, A alone writes fewer, A alone has more | the count is higher, or lower                                                                                         | nothing is said                   |
 | nothing is released that must not be                       | the count is nought                                                                                                   | the count                         |
 
-**The receipts' additions.** What a receipt prints under an item, such as a choice of sauce, has no place in our key, so it counts as made up when both readers give it. Entry 26b counts these without moving the scorer. The frozen figure leads, and how many of its faults are such additions stands in the same sentence; the corrected share stands nowhere. Until the count is there the page says that it is not.
+**The receipts' additions.** What a receipt prints under an item, such as a choice of sauce, has no place in our key, so it counts as made up when both readers give it. Entry 26b counts these without moving the scorer. Its rule tells only additions that have a price in the label, so the page says "at least". The frozen figure leads, and how many of its faults are such additions stands in the same sentence; the corrected share stands nowhere. Until the count is there the page says that it is not.
 
 ## The papers opened
 
@@ -59,7 +59,7 @@ The plan asks for the curve of documents opened. Across: papers opened, those wi
 | three quarters | 91.0% (87.3 to 93.3) | 85.1% (80.7 to 87.6) | 93.7% (92.0 to 94.7) |
 | all            | 97.6% (95.8 to 98.9) | 96.1% (92.5 to 98.7) | 99.6% (99.1 to 99.9) |
 
-Intervals are drawn by paper. No table of the results says this: the faults are spread over nearly all papers, so there is no small pile whose opening would do. Test's curve would be a new look at test and comes with entry 27.
+On receipts the faults include what is printed as an addition and has no place in our key. Intervals are drawn by paper. No table of the results says this: the faults are spread over nearly all papers, so there is no small pile whose opening would do. Test's curve would be a new look at test and comes with entry 27.
 
 ## The notes of the plan
 

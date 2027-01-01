@@ -70,7 +70,7 @@ export const additionsSaid = (
 ): string =>
   additions === null
     ? `${shownOf({ right, of, why: "a count" })} count as faults; how many of these the receipt prints as additions, ${noPlace}, is not counted yet.`
-    : `${grouped(additions.faults)} of ${grouped(additions.values)} count as faults, and ${grouped(additions.printed)} of these are printed on the receipt as additions, ${noPlace}.`;
+    : `${grouped(additions.faults)} of ${grouped(additions.values)} count as faults, and at least ${grouped(additions.printed)} of these are printed on the receipt as additions, ${noPlace}.`;
 
 const ahead = (
   by: ByReader,

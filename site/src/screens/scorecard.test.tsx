@@ -237,7 +237,7 @@ describe("the scorecard", () => {
       }),
     );
     expect(page).toContain(
-      "18 of 192 count as faults, and 13 of these are printed on the receipt as additions, for which our key has no place.",
+      "18 of 192 count as faults, and at least 13 of these are printed on the receipt as additions, for which our key has no place.",
     );
     expect(page).not.toContain("is not counted yet");
     const head = wordsOf(html.slice(0, html.indexOf("</h1>")));
