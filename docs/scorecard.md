@@ -1,6 +1,6 @@
 # The scorecard
 
-Plan entry 19, the page at `#/scorecard`. It says how good the readers are, on which papers, with how much certainty, and where they are bad. This page says which file each figure comes from, which words of the page are worked out and by what rule, what the command refuses, and what was left out. The pictures 13 to 16 in [screens/](screens) show it.
+Plan entry 19, the page at `#/scorecard`. It says how good the readers are, on which papers, with how much certainty, and where they are bad. This page says which file each figure comes from, which words of the page are worked out and by what rule, what the command refuses, and what was left out. The pictures 13 to 17 in [screens/](screens) show it.
 
 ## What a visitor reads, in this order
 
@@ -102,6 +102,6 @@ These stood in the results files and were not on the page before its review, and
 - The colours say nothing: no gate has a badge and no figure is green or red.
 - **"Errs more often" looks at the shares and not at the intervals** of the other sources: a share of 1 in 500 with an interval that reaches down to nought would still be called so. Today the lower ends of both lie above our own papers' upper end; for the receipts with their additions set aside the lower end is nought.
 - Where the page says "more" it compares two counts and not two intervals: A alone has 46 right decisions for the 45 of both, and the row names it. Whether a difference is more than chance is for `npm run compare`.
-- On a phone the page is some 5,900 pixels long with its folds shut. The four blocks are a third of it.
+- On a phone the page is some 6,600 pixels long with its folds shut. The four blocks are a third of it. At 320 pixels, or with large text on a phone, the rows of its tables are stacked and it gets longer.
 - Nobody has used it with a screen reader. In the order it is read, each figure is followed by its counts and its interval; the drawings are hidden from it.
 - Printed, the folds are open in Chrome and Edge. Another browser may print them shut.

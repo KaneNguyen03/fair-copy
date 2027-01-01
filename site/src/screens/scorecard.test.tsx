@@ -411,8 +411,11 @@ describe("the scorecard", () => {
         ([, y]) => Number(y),
       );
       const [none, , all] = grid as [number, number, number];
-      const [left] = some(line[0]);
-      const [right] = some(line.at(-1));
+      const [, left, right] = some(
+        /curve-grid" x1="([\d.]+)" x2="([\d.]+)"/u.exec(one),
+      ).map(Number) as [number, number, number];
+      expect(right).toBeGreaterThan(left);
+      expect(none).toBeGreaterThan(all);
       const shares = line.map(([x, y]) => [
         (x - left) / (right - left),
         (none - y) / (none - all),

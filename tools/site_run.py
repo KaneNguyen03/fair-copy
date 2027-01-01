@@ -40,10 +40,12 @@ AXE = Path("node_modules/axe-core/axe.min.js")
 PHONE, DESK = 390, 1280
 NARROWEST = 320
 WIDTHS = (NARROWEST, PHONE, 768, 1024, DESK)
+STACKED_AND_NOT = (PHONE, 768)
 SCHEMES = ("light", "dark")
 HEIGHTS = {True: 844, False: 900}
 WHOLE_PAGES = 2600
 USUAL_TEXT, LARGE_TEXT = 16, 32
+TALLEST_SHOT = 16_000
 TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice")
 LONGEST_WAIT = 20
 MOST_TABS = 400
@@ -519,11 +521,11 @@ class Visitor:
         self.settle()
         height = self.say("document.documentElement.scrollHeight")
         width = self.say("innerWidth")
-        assert isinstance(width, int)
+        assert isinstance(width, int) and isinstance(height, int)
         phone = width < 600
         metrics = {
             "width": width,
-            "deviceScaleFactor": 2 if phone else 1,
+            "deviceScaleFactor": min(2 if phone else 1, TALLEST_SHOT / height),
             "mobile": phone,
         }
         self.browser.call(
@@ -884,6 +886,8 @@ def with_large_text(visitor: Visitor) -> None:
         for width in WIDTHS:
             visitor.look(width, "light")
             words_stay_whole(visitor, f"{width} px, text twice as large")
+            if width in STACKED_AND_NOT:
+                visitor.check("the scorecard with every fold open, text twice as large")
     finally:
         visitor.write_as_large_as(USUAL_TEXT)
 
@@ -1174,6 +1178,7 @@ SHOTS: tuple[tuple[str, Callable[[Visitor], None], int, str, str], ...] = (
     ("14-scorecard", on_the_scorecard, DESK, "light", "generated"),
     ("15-scorecard-open", on_the_open_scorecard, DESK, "light", "generated"),
     ("16-scorecard", on_the_scorecard, DESK, "dark", "generated"),
+    ("17-scorecard-open", on_the_open_scorecard, PHONE, "light", "generated"),
 )
 LICENCES = {"FATURA": "CC-BY-4.0", "generated": "MIT"}
 
