@@ -17,14 +17,16 @@ import {
   additionsSaid,
   along,
   between,
+  counted,
   fewerWritten,
   fieldTitle,
   grouped,
+  hasFewer,
+  hasMore,
   inHundred,
   level,
   lineWords,
   moreRead,
-  moreWhole,
   percent,
   scaleTop,
   shareOf,
@@ -136,8 +138,15 @@ const Faults = ({ aim, sources, printedAsAdditions }: Figures) => {
   return (
     <figure className="faults">
       <figcaption>
-        Not right, of the values that pass without a person
+        Not right, of the values that pass without a person and that our answer
+        key can judge
       </figcaption>
+      <p className="small muted">
+        <span className="aim-key" aria-hidden="true" />
+        The line stands at {inHundred(aim)}%, the most that our plan allows over
+        all papers. By source it is a comparison. Not right is a misread value,
+        and one where the key has nothing.
+      </p>
       <ul className="lanes">
         {sourceNames.map((name) => (
           <Lane
@@ -165,30 +174,30 @@ const Faults = ({ aim, sources, printedAsAdditions }: Figures) => {
           <span key={tick}>{inHundred(tick * top)}%</span>
         ))}
       </p>
-      <p className="small muted">
-        <span className="aim-key" aria-hidden="true" />
-        The line stands at {inHundred(aim)}%, the most that our plan allows over
-        all papers. By source it is a comparison. Not right is a misread value,
-        and one where the key has nothing.
-      </p>
     </figure>
   );
 };
+
+const heldSaid = (count: number): string =>
+  count === 0
+    ? ""
+    : `On ${grouped(count)} no reading is in question, and the shop's records hold ${count === 1 ? "it" : count === 2 ? "both" : "them"}. `;
 
 const Top = ({ papers, headline }: Figures) => (
   <div className="score-head">
     <h1 className="title" id="title" tabIndex={-1}>
       What both readers give alike passes without a person.{" "}
       <em>
-        On our own papers it is {headline.ours}, on the papers of others it is{" "}
+        On our own papers it is {headline.ours}, on the papers of others it{" "}
         {headline.others}.
       </em>
     </h1>
     <p className="lede">
       <strong>
-        {papers.toAPerson} of {papers.read} papers still go to a person.
+        No paper of the {papers.read} goes through without a person.
       </strong>{" "}
-      Half of the papers have {papers.questions} questions or fewer.
+      {heldSaid(papers.withoutAQuestion)}Half of the papers have{" "}
+      {counted(papers.questions, "question", "questions")} or fewer.
     </p>
   </div>
 );
@@ -223,8 +232,7 @@ const Row = ({
   <div>
     <dt>{name}</dt>
     <dd>
-      <Amount figure={figure} />
-      {children}
+      <Amount figure={figure} /> {children}
     </dd>
   </div>
 );
@@ -254,12 +262,18 @@ const kindOf = ({ papers, sources }: Figures): Record<SourceName, Kind> => ({
   },
 });
 
-const Passed = ({ passes, faults }: Source) => {
+const Passed = ({ passes, faults, beyondTheKey }: Source) => {
   const elsewhere = faults.of - passes.right;
-  return elsewhere === 0 ? null : (
+  return (
     <span className="small muted note">
-      {grouped(faults.of)} pass: the {grouped(passes.right)} above, and{" "}
-      {grouped(elsewhere)} where the key has nothing.
+      {grouped(faults.of)} that the key can judge pass
+      {elsewhere === 0
+        ? ""
+        : `: the ${grouped(passes.right)} above, and ${grouped(elsewhere)} where the key has nothing`}
+      .
+      {beyondTheKey === 0
+        ? ""
+        : ` ${grouped(beyondTheKey)} more pass that it cannot judge.`}
     </span>
   );
 };
@@ -288,7 +302,14 @@ const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
             </span>
           ) : null}
         </Row>
-        <Row name="Pass without a person" figure={source.passes} />
+        <Row name="Pass without a person" figure={source.passes}>
+          {source.untold === 0 ? null : (
+            <span className="small muted note">
+              Neither reader gives {grouped(source.untold)} of those printed,
+              and nobody is asked.
+            </span>
+          )}
+        </Row>
         <Row name="Not right, of what passes" figure={source.faults}>
           <Passed {...source} />
           <span className="small muted note">
@@ -303,7 +324,19 @@ const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
           </span>
         </Row>
         <Row name="Papers read wholly right" figure={source.whole} />
-        <Row name="Papers that need no person" figure={source.withoutAPerson} />
+        <Row
+          name="Papers on which no reading is in question"
+          figure={source.withoutAQuestion}
+        >
+          {name === "cord" ? (
+            <span className="small muted note">
+              None can pass: this project withholds their texts.
+              {all.papers.openForTheirTextsAlone === 0
+                ? ""
+                : ` On ${grouped(all.papers.openForTheirTextsAlone)} nothing else is open.`}
+            </span>
+          ) : null}
+        </Row>
       </dl>
       <p className="caveat">{note}</p>
     </section>
@@ -314,12 +347,13 @@ const Blocks = (all: Figures) => (
   <section className="score" aria-labelledby="sources">
     <h2 id="sources">Source by source</h2>
     <p className="small muted">
-      The same five figures in the same order. Sources are not added up. The
-      plan sets its gate over all papers, at most {inHundred(all.aim)}% not
-      right of what passes, and there it is {percent(all.overAll)}:{" "}
-      {shownOf(all.overAll)}, <Interval share={all.overAll} />.{" "}
-      {grouped(all.sources.ours.faults.of)} of these values are on our own
-      papers.
+      The same five figures in the same order. Sources are not added up.{" "}
+      <a href={`${docs}docs/metrics.md`}>How a value is counted as right</a>.
+      The plan sets its gate over all papers, at most {inHundred(all.aim)}% not
+      right of what passes and the key can judge, and there it is{" "}
+      {percent(all.overAll)}: {shownOf(all.overAll)},{" "}
+      <Interval share={all.overAll} />. {grouped(all.sources.ours.faults.of)} of
+      these values are on our own papers.
     </p>
     <div className="blocks">
       {sourceNames.map((name) => (
@@ -434,12 +468,15 @@ const TwoReaders = (all: Figures) => {
           {between(sourceNames.map((name) => sources[name].passes))} of 100
           printed values, by source.
         </strong>{" "}
-        One reader does not tell well enough which of its own values are wrong.
+        That no value of one reader passes is our choice: B does not tell its
+        wrong values from its right ones well enough, and for A that was not
+        measured.
       </p>
       <p>
-        A is a text recogniser with our rules, B a vision model. Where they
-        differ, A's value is taken until a person answers. Where one of them
-        alone does better, the row says so.
+        A is PP-OCRv5, a text recogniser, with our rules; B is Qwen3-VL-2B, a
+        vision model. Where they differ, A's value is taken until a person
+        answers. Where one of them alone does better, the row says so, here and
+        in the tables further down.
       </p>
       <ByReaders
         name="Printed values read right"
@@ -457,7 +494,7 @@ const TwoReaders = (all: Figures) => {
         </p>
         <ByReaders
           name="Papers read wholly right"
-          rows={rowsOf(({ readWhole }) => readWhole, moreWhole)}
+          rows={rowsOf(({ readWhole }) => readWhole, hasMore)}
         />
         <WithoutB {...all} />
       </Fold>
@@ -468,6 +505,7 @@ const TwoReaders = (all: Figures) => {
 const Records = (all: Figures) => {
   const { records } = all;
   const released = records.wronglyReleasedAfterAnswers;
+  const other = records.rightForOtherReasons;
   return (
     <section className="score" aria-labelledby="records">
       <h2 id="records">Against the shop's records</h2>
@@ -480,31 +518,67 @@ const Records = (all: Figures) => {
       <ByReaders
         name="Held, released and decided"
         rows={[
-          { title: "A changed bank account is held", by: records.bank },
-          { title: "Released, and must not be", by: records.wronglyReleased },
-          { title: "The right decision at once", by: records.right },
+          {
+            title: "A changed bank account is held",
+            by: records.bank,
+            says: hasMore(records.bank),
+          },
+          {
+            title: "Released, and must not be",
+            by: records.wronglyReleased,
+            says: hasFewer(records.wronglyReleased),
+          },
+          {
+            title: "The right decision at once",
+            by: records.right,
+            says: hasMore(records.right),
+          },
         ]}
       />
+      <p>
+        Of the {grouped(records.right.merge.right)} that both together decide
+        rightly at once, {grouped(other.merge)} are right for another reason
+        than their case's; of A's {grouped(records.right.a.right)} it is{" "}
+        {grouped(other.a)}, and of B's {grouped(records.right.b.right)} it is{" "}
+        {grouped(other.b)}.
+      </p>
       <p>
         After right answers to what both together ask,{" "}
         {shownOf(records.rightAfterAnswers)} decisions are right,{" "}
         <Interval share={records.rightAfterAnswers} />, and{" "}
-        {released === 0 ? "nothing is" : `${grouped(released)} are`} released
-        that must not be.
+        {released === 0 ? "nothing is" : counted(released, "is", "are")}{" "}
+        released that must not be.
       </p>
       <WithoutB {...all} />
       <Fold title="What is asked and what is held for nothing">
         <ByReaders
           name="Held and asked"
           rows={[
-            { title: "A second copy is held", by: records.copy },
-            { title: "Held, and need not be", by: records.wronglyHeld },
+            {
+              title: "A second copy is held",
+              by: records.copy,
+              says: hasMore(records.copy),
+            },
+            {
+              title: "Held, and need not be",
+              by: records.wronglyHeld,
+              says: hasFewer(records.wronglyHeld),
+            },
+            {
+              title: "Released at once, of those that need nobody",
+              by: records.released,
+              says: hasMore(records.released),
+            },
             {
               title: "Decided without a question",
               by: records.withoutAQuestion,
+              says: hasMore(records.withoutAQuestion),
             },
           ]}
         />
+        <p className="small muted">
+          One reader alone is taken at its word, so it has less to ask.
+        </p>
         <WithoutB {...all} />
       </Fold>
     </section>
@@ -578,8 +652,10 @@ const OpenedPapers = ({ opened, papers }: Figures) => (
     <p>
       Whoever opens the half with the most questions, and answers rightly, finds{" "}
       {between(inThree.flatMap((name) => opened[name].at.slice(1, 2)))} of 100
-      faults; any half would give half of them. Whoever opens every paper misses
-      only those that passed.
+      faults; a half drawn at random would find about half. Whoever opens every
+      paper misses those that passed, and the{" "}
+      {grouped(papers.untoldOnCalibration)} printed values that neither reader
+      gives, which the curve does not count.
     </p>
     <div className="curves">
       {inThree.map((name) => (
@@ -595,10 +671,10 @@ const OpenedPapers = ({ opened, papers }: Figures) => (
       }))}
     />
     <p className="small muted">
-      The papers with the most questions come first; the dotted line is any
-      order. These are the {papers.calibration} papers of calibration: test's
-      curve is drawn when the sealed papers are opened. On receipts, printed
-      additions count as faults here too.
+      The papers with the most questions come first; the dotted line is an order
+      drawn at random. These are the {papers.calibration} papers of calibration:
+      test's curve is drawn when the sealed papers are opened. On receipts,
+      printed additions count as faults here too.
     </p>
   </Fold>
 );
@@ -640,10 +716,15 @@ const Damage = ({ damage }: Figures) => (
         figures: damageLevels.map((one) => damage[one][which]),
       }))}
     />
+    <p className="small muted">
+      Damage may have made more values unreadable. They are not counted here:{" "}
+      {damage.light.unsure} on the light papers, {damage.medium.unsure} on the
+      medium and {damage.heavy.unsure} on the heavy.
+    </p>
   </Fold>
 );
 
-const NotSaid = ({ papers }: Figures) => (
+const NotSaid = ({ papers, sources }: Figures) => (
   <section className="score" aria-labelledby="not-said">
     <h2 id="not-said">What these figures do not say</h2>
     <ul className="not-said small">
@@ -657,6 +738,11 @@ const NotSaid = ({ papers }: Figures) => (
       <li>
         Anything new where calibration is named: the rule was chosen on{" "}
         {papers.fitted} of its {papers.calibration} papers.
+      </li>
+      <li>
+        That all the rest is asked about: neither reader gives{" "}
+        {grouped(papers.untold)} printed values, {grouped(sources.cord.untold)}{" "}
+        of them on real receipts, and nobody is asked about those.
       </li>
       <li>
         How likely a single value is to be right. Where both readers agree, the
@@ -675,7 +761,8 @@ const NotSaid = ({ papers }: Figures) => (
         the results files
       </a>
       , which are made again from committed readings at each change, with no
-      model running.
+      model running; but for the sealed papers, which are counted in{" "}
+      <a href={`${docs}docs/golden/sets.json`}>the list of the sets</a>.
     </p>
   </section>
 );

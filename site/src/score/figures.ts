@@ -19,11 +19,13 @@ export type Source = {
   papers: number;
   read: Share;
   passes: Share;
+  untold: number;
   faults: Share;
+  beyondTheKey: number;
   line: Line;
   onCalibration: Share;
   whole: Figure;
-  withoutAPerson: WithoutShare;
+  withoutAQuestion: WithoutShare;
   readRight: ByReader;
   writtenIn: ByReader;
   readWhole: ByReader;
@@ -42,7 +44,10 @@ export type Figures = {
   papers: {
     read: number;
     sealed: number;
-    toAPerson: number;
+    withoutAQuestion: number;
+    openForTheirTextsAlone: number;
+    untold: number;
+    untoldOnCalibration: number;
     questions: number;
     calibration: number;
     fitted: number;
@@ -50,7 +55,7 @@ export type Figures = {
     heldOut: number;
   };
   aim: number;
-  headline: { ours: "nearly always right"; others: "wrong more often" };
+  headline: { ours: "nearly always right"; others: "errs more often" };
   overAll: Share;
   sources: Record<SourceName, Source>;
   printedAsAdditions: { test: number | null; calibration: number | null };
@@ -63,7 +68,9 @@ export type Figures = {
     wronglyReleased: ByReader;
     wronglyHeld: ByReader;
     withoutAQuestion: ByReader;
+    released: ByReader;
     right: ByReader;
+    rightForOtherReasons: Record<Reader, number>;
     rightAfterAnswers: Share;
     wronglyReleasedAfterAnswers: number;
   };
@@ -74,6 +81,12 @@ export type Figures = {
   }[];
   damage: Record<
     (typeof damageLevels)[number],
-    { papers: number; read: Share; passes: Share; faults: Share }
+    {
+      papers: number;
+      read: Share;
+      passes: Share;
+      faults: Share;
+      unsure: number;
+    }
   >;
 };

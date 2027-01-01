@@ -57,9 +57,13 @@ type Group = {
   faultAmongAccepted: Scored;
   whole: Scored;
   papersAccepted: number;
+  untold: number;
+  unchecked: number;
+  acceptedDoubtful: number;
 };
 type Confidence = {
   threshold: number;
+  stops: Record<string, { papers: number; alone: number }>;
   groups: Record<string, Group>;
   kinds: Record<string, { papers: number }>;
   questions: { median: number };
@@ -76,14 +80,22 @@ type Counted = { right: number; of: number };
 type Decided = {
   papers: number;
   rightDecision: BySupplier;
-  cases: { rule: string; caught: BySupplier }[];
+  rightForWrongReasons: number;
+  cases: { rule: string; caught: BySupplier; matched: number }[];
   falseHolds: BySupplier;
   wrongMatches: number;
+  trueMatches: { found: number; of: number };
   withoutAQuestion: BySupplier;
 };
 type Reconciled = {
   papers: number;
   suppliers: number;
+  papersOneByOne: {
+    id: string;
+    case: string;
+    asked: string;
+    atOnce: string;
+  }[];
   atOnce: Record<string, { all: Decided }>;
   answers: Record<
     string,
@@ -149,6 +161,7 @@ const slices: Record<SourceName, { group: string; block: string }> = {
   ours: { group: "our papers", block: "source generated" },
   vietnamese: { group: "our Vietnamese papers", block: "language vi" },
 };
+export const withheld = "a receipt's text, which this project withholds itself";
 const engines: Record<Reader, string> = {
   a: "A alone",
   b: "B alone",
@@ -251,10 +264,10 @@ export const headlineOf = (
   }
   if (others.some((one) => partOf(one) <= ours.upper)) {
     throw new Refused(
-      "the headline says that others' papers are wrong more often, and one figure does not",
+      "the headline says that the program errs more often on others' papers, and one figure does not",
     );
   }
-  return { ours: "nearly always right", others: "wrong more often" };
+  return { ours: "nearly always right", others: "errs more often" };
 };
 
 type Told = { printed: number; corrected: Share };
@@ -307,6 +320,33 @@ const readRight = (given: Inputs, name: SourceName): ByReader => {
   });
 };
 
+const heldWithoutAQuestion = (
+  { reconciled }: Inputs,
+  { papersAccepted }: Group,
+): number => {
+  const released = found(
+    reconciled.atOnce["hold when any question stands"],
+    "the papers without a question",
+  ).all.cases.reduce((sum, { matched }) => sum + matched, 0);
+  const isHeld = reconciled.papersOneByOne
+    .filter((one) => one.case.startsWith("on hold") && one.asked === "nothing")
+    .every(({ atOnce }) => atOnce.startsWith("on hold"));
+  if (released !== papersAccepted || !isHeld) {
+    throw new Refused(
+      "the page says that the records hold every paper without a question, and they do not",
+    );
+  }
+  return papersAccepted;
+};
+
+const openForTheirTextsAlone = ({ confidence: { test } }: Inputs): number => {
+  const { papers, alone } = found(test.stops[withheld], withheld);
+  if (papers !== test.groups[slices.cord.group]?.papers) {
+    throw new Refused("the page says that no receipt can pass, and one may");
+  }
+  return alone;
+};
+
 const sourceOf = (
   given: Inputs,
   name: SourceName,
@@ -328,14 +368,16 @@ const sourceOf = (
     papers: on.papers,
     read: shareOf(on.values, `the values, ${name}`),
     passes: shareOf(on.coverage, `what passes, ${name}`),
+    untold: on.untold,
     faults,
+    beyondTheKey: on.unchecked + on.acceptedDoubtful,
     line: lineOf(faults, corrected, given.choice.aim),
     onCalibration: shareOf(
       before.faultAmongAccepted,
       `the faults on calibration, ${name}`,
     ),
     whole: figureOf(on.whole, `the papers wholly right, ${name}`),
-    withoutAPerson: count(on.papersAccepted, on.papers),
+    withoutAQuestion: count(on.papersAccepted, on.papers),
     readRight: readRight(given, name),
     writtenIn: byReader((reader) => {
       const { invented, of } = blockOf(given, reader, block).invented;
@@ -391,7 +433,16 @@ const recordsOn = ({ reconciled }: Inputs): Figures["records"] => {
     ),
     wronglyHeld: by("falseHolds"),
     withoutAQuestion: by("withoutAQuestion"),
+    released: byReader((reader) => {
+      const { found: released, of: all } = of(reader).trueMatches;
+      return count(released, all);
+    }),
     right: by("rightDecision"),
+    rightForOtherReasons: {
+      a: of("a").rightForWrongReasons,
+      b: of("b").rightForWrongReasons,
+      merge: of("merge").rightForWrongReasons,
+    },
     rightAfterAnswers: after,
     wronglyReleasedAfterAnswers: clerk.wrongMatches,
   };
@@ -423,6 +474,7 @@ const damageOn = (given: Inputs): Figures["damage"] => {
       read: shareOf(block.values, `the values, ${level}`),
       passes: shareOf(block.coverage, `what passes, ${level}`),
       faults: shareOf(block.faultAmongAccepted, `the faults, ${level}`),
+      unsure: block.doubtful,
     };
   };
   const all = { light: on("light"), medium: on("medium"), heavy: on("heavy") };
@@ -454,6 +506,10 @@ export const figures = (given: Inputs): Figures => {
   sameBasis(given);
   const { confidence, readers, choice, sets } = given;
   const all = found(confidence.test.groups["all papers"], "all papers");
+  const before = found(
+    confidence.calibration.groups["all papers"],
+    "calibration",
+  );
   const told = {
     test: additionsOn(given, "test"),
     calibration: additionsOn(given, "calibration"),
@@ -483,12 +539,12 @@ export const figures = (given: Inputs): Figures => {
       sealed:
         sets.filter(({ split, state }) => split === "test" && state !== "empty")
           .length - all.papers,
-      toAPerson: all.papers - all.papersAccepted,
+      withoutAQuestion: heldWithoutAQuestion(given, all),
+      openForTheirTextsAlone: openForTheirTextsAlone(given),
+      untold: all.untold,
+      untoldOnCalibration: before.untold,
       questions: confidence.test.questions.median,
-      calibration: found(
-        confidence.calibration.groups["all papers"],
-        "calibration",
-      ).papers,
+      calibration: before.papers,
       fitted: found(choice.choice.tried[0], "the choice").all.papers,
       withAnInstruction: found(
         confidence.test.kinds["English invoice with a hidden instruction"],

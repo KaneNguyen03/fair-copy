@@ -31,7 +31,10 @@ export const span = ({ lower, upper }: Share): string =>
   `${tenths(lower)} to ${tenths(upper)}%`;
 
 export const inHundred = (share: number): string =>
-  String(Math.round(share * 100));
+  String(Number(tenths(share)));
+
+export const counted = (count: number, one: string, many: string): string =>
+  `${grouped(count)} ${count === 1 ? one : many}`;
 
 export const shownOf = ({ right, of }: Figure): string =>
   `${grouped(right)} of ${grouped(of)}`;
@@ -85,24 +88,28 @@ const aloneSaid = (
     ? null
     : `${names.join(" and ")} alone ${names.length === 1 ? one : both}`;
 
-export const moreRead = (by: ByReader): string | null =>
-  aloneSaid(
-    ahead(by, (one, merge) => one.right > merge.right),
-    "reads more",
-    "read more",
-  );
-export const fewerWritten = (by: ByReader): string | null =>
-  aloneSaid(
-    ahead(by, (one, merge) => one.right < merge.right),
-    "writes fewer",
-    "write fewer",
-  );
-export const moreWhole = (by: ByReader): string | null =>
-  aloneSaid(
-    ahead(by, (one, merge) => one.right > merge.right),
-    "has more",
-    "have more",
-  );
+type Said = (by: ByReader) => string | null;
+const more =
+  (one: string, both: string): Said =>
+  (by) =>
+    aloneSaid(
+      ahead(by, (alone, merge) => alone.right > merge.right),
+      one,
+      both,
+    );
+const fewer =
+  (one: string, both: string): Said =>
+  (by) =>
+    aloneSaid(
+      ahead(by, (alone, merge) => alone.right < merge.right),
+      one,
+      both,
+    );
+
+export const moreRead = more("reads more", "read more");
+export const fewerWritten = fewer("writes fewer", "write fewer");
+export const hasMore = more("has more", "have more");
+export const hasFewer = fewer("has fewer", "have fewer");
 
 export const between = (shares: readonly Share[]): string => {
   const all = shares.map((one) => Math.round(shareOf(one) * 100));

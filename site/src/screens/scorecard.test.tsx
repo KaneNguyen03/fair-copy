@@ -35,10 +35,13 @@ const wordsOf = (html: string): string =>
     .replace(/<[^>]*>/gu, "")
     .replace(/&#x27;/gu, "'")
     .replace(/\s+/gu, " ");
+const modelNames = /PP-OCRv5|Qwen3-VL-2B/gu;
 const numbersIn = (html: string): string[] =>
-  (wordsOf(html).match(/\d[\d,.]*\d|\d/gu) ?? []).map((one) =>
-    one.replaceAll(",", ""),
-  );
+  (
+    wordsOf(html)
+      .replace(modelNames, "")
+      .match(/\d[\d,.]*\d|\d/gu) ?? []
+  ).map((one) => one.replaceAll(",", ""));
 
 type Marked = { all: Figures; marks: Map<string, string> };
 const marked = (): Marked => {
@@ -86,6 +89,13 @@ const marked = (): Marked => {
   return { all, marks };
 };
 
+const some = <T,>(value: T | undefined | null): T => {
+  if (value === undefined || value === null) {
+    throw new Error("the page has moved");
+  }
+  return value;
+};
+
 describe("the scorecard", () => {
   const html = pageOf(figures);
 
@@ -101,7 +111,8 @@ describe("the scorecard", () => {
     const others = shown.filter((one) => !known.has(one));
     const axis = ["0", "5", "10", "15", "20"];
     const curve = "0501000";
-    const madeOfTwo = ["35", "99.9"];
+    const { faults, passes } = all.sources.cord;
+    const madeOfTwo = [String(faults.of - passes.right), "99.9"];
     const level = "95";
     expect([...new Set(others)].toSorted()).toEqual(
       [...axis, curve, "100", ...madeOfTwo, level].toSorted(),
@@ -145,7 +156,7 @@ describe("the scorecard", () => {
         `Not right, of what passes ${printed(source.faults)}`,
         `On calibration ${percent(source.onCalibration)}`,
         `Papers read wholly right ${printed(source.whole)}`,
-        `Papers that need no person ${printed(source.withoutAPerson)}`,
+        `Papers on which no reading is in question ${printed(source.withoutAQuestion)}`,
       ].map((one) => block.indexOf(one));
       expect(places).not.toContain(-1);
       expect(places).toEqual(places.toSorted((one, other) => one - other));
@@ -174,16 +185,152 @@ describe("the scorecard", () => {
       `Real receiptsA alone has more ${line(cord.readWhole)}`,
     );
     const { records } = figures;
-    for (const [title, by] of [
-      ["A changed bank account is held", records.bank],
-      ["Released, and must not be", records.wronglyReleased],
-      ["The right decision at once", records.right],
+    const open = "Held, released and decided";
+    const folded = "Held and asked";
+    for (const [table, title, says, by] of [
+      [open, "A changed bank account is held", "", records.bank],
+      [open, "Released, and must not be", "", records.wronglyReleased],
+      [
+        open,
+        "The right decision at once",
+        "A and B alone have more",
+        records.right,
+      ],
+      [folded, "A second copy is held", "", records.copy],
+      [
+        folded,
+        "Held, and need not be",
+        "B alone has fewer",
+        records.wronglyHeld,
+      ],
+      [
+        folded,
+        "Released at once, of those that need nobody",
+        "A and B alone have more",
+        records.released,
+      ],
+      [
+        folded,
+        "Decided without a question",
+        "A and B alone have more",
+        records.withoutAQuestion,
+      ],
     ] as const) {
-      const cells = row("Held, released and decided", title);
-      expect(cells.replaceAll(" one supplier alone", "")).toBe(
-        `${title} ${line(by)}`,
+      expect(row(table, title).replaceAll(" one supplier alone", "")).toBe(
+        `${title}${says} ${line(by)}`,
       );
     }
+  });
+
+  const page = wordsOf(html);
+  const pageWith = (change: (all: Figures) => void): string => {
+    const all = structuredClone(figures);
+    change(all);
+    return wordsOf(pageOf(all));
+  };
+
+  it("says that no paper goes through, and what the two are", () => {
+    expect(page).toContain(
+      "No paper of the 150 goes through without a person. On 2 no reading is in question, and the shop's records hold both. Half of the papers have 8 questions or fewer.",
+    );
+    expect(after('id="source-cord"', "</section>")).toContain(
+      "0 of 42 None can pass: this project withholds their texts. On 1 nothing else is open.",
+    );
+    expect(page.split("None can pass").length).toBe(2);
+    expect(page).not.toMatch(/need no person|still go to a person/u);
+    const one = pageWith(({ papers, records }) => {
+      papers.withoutAQuestion = 1;
+      papers.questions = 1;
+      records.wronglyReleasedAfterAnswers = 1;
+    });
+    expect(one).toContain("and the shop's records hold it.");
+    expect(one).toContain("Half of the papers have 1 question or fewer.");
+    expect(one).toContain("and 1 is released that must not be.");
+    const none = pageWith(({ papers }) => {
+      papers.withoutAQuestion = 0;
+    });
+    expect(none).not.toContain("the shop's records hold");
+  });
+
+  it("names what nobody is asked about", () => {
+    const silent = (name: string): string | undefined =>
+      /Neither reader gives ([\d,]+) of those printed, and nobody is asked\./u.exec(
+        after(`id="source-${name}"`, "</section>"),
+      )?.[1];
+    expect(sourceNames.map(silent)).toEqual(["16", undefined, "2", undefined]);
+    expect(page).toContain(
+      "misses those that passed, and the 6 printed values that neither reader gives",
+    );
+    expect(page).toContain(
+      "neither reader gives 18 printed values, 16 of them on real receipts, and nobody is asked about those.",
+    );
+  });
+
+  it("says what the key can judge wherever it counts what passes", () => {
+    const said = {
+      cord: "192 that the key can judge pass: the 177 above, and 15 where the key has nothing. 4 more pass that it cannot judge.",
+      fatura:
+        "151 that the key can judge pass: the 144 above, and 7 where the key has nothing. 258 more pass that it cannot judge.",
+      ours: "3,700 that the key can judge pass. 192 more pass that it cannot judge.",
+      vietnamese:
+        "601 that the key can judge pass. 6 more pass that it cannot judge.",
+    };
+    for (const name of sourceNames) {
+      expect(after(`id="source-${name}"`, "</section>")).toContain(said[name]);
+    }
+    expect(page).toContain("and that our answer key can judge");
+    expect(page).toContain("not right of what passes and the key can judge");
+    expect(after("<summary><h3>By level of damage", "</details>")).toContain(
+      "Damage may have made more values unreadable. They are not counted here: 21 on the light papers, 45 on the medium and 274 on the heavy.",
+    );
+  });
+
+  it("says what weakens the figure for both, and who is taken at its word", () => {
+    expect(page).toContain(
+      "Of the 45 that both together decide rightly at once, 21 are right for another reason than their case's; of A's 46 it is 8, and of B's 60 it is 14.",
+    );
+    expect(page).toContain("One reader alone is taken at its word");
+  });
+
+  it("calls nothing real but the receipts, and says what may be memory", () => {
+    const blocks = html.split('<section class="block').slice(1);
+    const labels = blocks.map((one) => wordsOf(`<p${one}`).trim());
+    expect(blocks.map((one) => one.startsWith(" block-real"))).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
+    expect(labels.map((one) => one.startsWith("Real"))).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
+    expect(labels.map((one) => one.startsWith("Synthetic"))).toEqual([
+      false,
+      true,
+      true,
+      true,
+    ]);
+    expect(after('id="source-cord"', "</section>")).toContain(
+      "The readers may have seen these receipts in training",
+    );
+    expect(after('id="records"', "</section>")).toContain(
+      "No real document has records.",
+    );
+  });
+
+  it("names the models, the choice and where the counting is told", () => {
+    expect(page).toContain("A is PP-OCRv5, a text recogniser, with our rules");
+    expect(page).toContain("B is Qwen3-VL-2B, a vision model");
+    expect(page).toContain("is our choice");
+    expect(page).toContain("for A that was not measured");
+    expect(html).toContain("docs/metrics.md");
+    expect(page).toContain("the sealed papers, which are counted in");
+    expect(html).toContain("docs/golden/sets.json");
+    expect(page).toContain("a half drawn at random would find about half");
+    expect(page).toContain("the dotted line is an order drawn at random");
   });
 
   it("says what right answers lead to, and what they release", () => {
@@ -219,6 +366,86 @@ describe("the scorecard", () => {
     expect(marks).toEqual(shares.map((one) => along(shareOf(one), top)));
     expect(html).toContain("<span>0%</span>");
     expect(shares.every(({ upper }) => upper <= top)).toBe(true);
+    const lines = [...html.matchAll(/lane-aim" style="left:([\d.]+%)"/gu)];
+    expect(lines.map(([, left]) => left)).toEqual(
+      shares.map(() => along(figures.aim, top)),
+    );
+    const finer = pageWith(({ sources }) => {
+      for (const { faults } of Object.values(sources)) {
+        faults.upper = Math.min(faults.upper, 0.1);
+      }
+    });
+    expect(finer).toContain("0% 2.5% 5% 7.5% 10%".replaceAll(" ", ""));
+  });
+
+  it("says aloud on which side of the line each source stands", () => {
+    const lanes = html.split('<li class="lane').slice(1);
+    const all = structuredClone(figures);
+    all.sources.cord.line = "over";
+    const surely = pageOf(all).split('<li class="lane').slice(1);
+    expect(lanes.map((one) => wordsOf(`<li${one}`).trim())).toEqual([
+      expect.stringContaining("Its side of the line depends on the additions."),
+      expect.stringContaining("Its interval reaches across the line."),
+      expect.stringContaining("Under the line."),
+      expect.stringContaining("Under the line."),
+    ]);
+    expect(wordsOf(`<li${some(surely[0])}`)).toContain("Over the line.");
+    expect(html.indexOf("The line stands at")).toBeLessThan(
+      html.indexOf('<li class="lane'),
+    );
+    expect(html.indexOf("The line stands at")).toBeGreaterThan(0);
+  });
+
+  it("draws each curve from its own counts, from nought up and to the right", () => {
+    const drawn = html.split('<figure class="curve">').slice(1);
+    const inThree = ["cord", "fatura", "ours"] as const;
+    expect(drawn).toHaveLength(inThree.length);
+    for (const [at, name] of inThree.entries()) {
+      const { papers, faults, found, at: marks } = figures.opened[name];
+      const one = some(drawn[at]);
+      expect(wordsOf(`<figure${one}`)).toContain(sourceTitles[name]);
+      const line = some(/curve-line" d="M([^"]+)"/u.exec(one)?.[1])
+        .split("L")
+        .map((pair) => pair.split(" ").map(Number) as [number, number]);
+      const grid = [...one.matchAll(/curve-grid"[^>]*y1="([\d.]+)"/gu)].map(
+        ([, y]) => Number(y),
+      );
+      const [none, , all] = grid as [number, number, number];
+      const [left] = some(line[0]);
+      const [right] = some(line.at(-1));
+      const shares = line.map(([x, y]) => [
+        (x - left) / (right - left),
+        (none - y) / (none - all),
+      ]);
+      expect(shares).toHaveLength(papers + 1);
+      for (const [opens, count] of [0, ...found].entries()) {
+        const [x, y] = some(shares[opens]) as [number, number];
+        expect(x).toBeCloseTo(opens / papers, 2);
+        expect(y).toBeCloseTo(count / faults, 2);
+      }
+      const dot = some(/<circle cx="([\d.]+)" cy="([\d.]+)"/u.exec(one));
+      expect((Number(dot[1]) - left) / (right - left)).toBeCloseTo(0.5, 2);
+      expect((none - Number(dot[2])) / (none - all)).toBeCloseTo(
+        shareOf(some(marks[1])),
+        2,
+      );
+    }
+  });
+
+  it("puts each level of damage under its own name", () => {
+    const fold = html.slice(html.indexOf("<h3>By level of damage"));
+    const heads = [...fold.matchAll(/<th scope="col">([^<]+)</gu)].map(
+      ([, head]) => head,
+    );
+    const { light, medium, heavy } = figures.damage;
+    expect(heads).toEqual([
+      `Light, ${String(light.papers)} papers`,
+      `Medium, ${String(medium.papers)} papers`,
+      `Heavy, ${String(heavy.papers)} papers`,
+    ]);
+    expect(after("<h3>By level of damage", "</details>")).toContain(
+      [light, medium, heavy].map(({ read }) => printed(read)).join(" "),
+    );
   });
 
   it("never gives the receipts' share without what is known of additions", () => {
@@ -228,7 +455,6 @@ describe("the scorecard", () => {
       printedAsAdditions: { test: null, calibration: null },
     };
     expect(wordsOf(pageOf(without))).toContain(additionsSaid(faults, null));
-    const page = wordsOf(html);
     expect(page).toContain(
       "18 of 192 count as faults, and at least 13 of these are printed on the receipt as additions, for which our key has no place.",
     );

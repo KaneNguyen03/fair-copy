@@ -14,6 +14,7 @@ import {
   openedPath,
   Refused,
   sideOf,
+  withheld,
   written,
 } from "./scorecard.ts";
 
@@ -99,6 +100,53 @@ describe("the figures of the page", () => {
     expect(text(figuresPath)).toBe(written(made));
   });
 
+  it("say what passes, or is left out, where nobody can judge it", () => {
+    const { ours, cord, fatura } = made.sources;
+    const passing = [cord, fatura, ours].map(
+      ({ faults, beyondTheKey }) => faults.of + beyondTheKey,
+    );
+    expect(passing).toEqual([196, 409, 3892]);
+    expect([cord.untold, fatura.untold, ours.untold]).toEqual([16, 0, 2]);
+    expect(made.papers.untold).toBe(18);
+    const table = text("evals/results/confidence-calibration.md");
+    expect(table).toContain(
+      `| printed, and left out without a word | ${String(made.papers.untoldOnCalibration)} |`,
+    );
+    expect(Object.values(made.damage).map(({ unsure }) => unsure)).toEqual([
+      21, 45, 274,
+    ]);
+  });
+
+  it("take the records' intervals by supplier, as the page says", () => {
+    const { records } = made;
+    const table = text("evals/results/reconcile-test.md").split("\n");
+    const lineOfAll = (given: string): string =>
+      some(table.find((line) => line.startsWith(`| ${given} | all |`)));
+    for (const [reader, given] of [
+      ["a", "A alone"],
+      ["b", "B alone"],
+      ["merge", "the merge"],
+    ] as const) {
+      for (const by of [
+        records.right,
+        records.wronglyHeld,
+        records.withoutAQuestion,
+      ]) {
+        const { right, of, ...rest } = by[reader];
+        const ends = "lower" in rest ? [rest.lower, rest.upper] : [];
+        const interval = ends
+          .map((end) => `${(end * 100).toFixed(1)}%`)
+          .join(" to ");
+        expect(lineOfAll(given)).toMatch(
+          new RegExp(
+            `\\| ${String(right)} of ${String(of)}, [^|]* \\| ${interval}, \\d \\|`,
+            "u",
+          ),
+        );
+      }
+    }
+  });
+
   it("name the thirty papers of the plan that are sealed", () => {
     expect(made.papers.sealed).toBe(30);
   });
@@ -107,6 +155,22 @@ describe("the figures of the page", () => {
     expect(text("README.md")).toContain(
       additionsSaid(made.sources.cord.faults, made.printedAsAdditions.test),
     );
+    const { faults } = made.sources.cord;
+    const atLeast = `at least ${String(some(made.printedAsAdditions.test))}`;
+    for (const path of [
+      "README.md",
+      "docs/scorecard.md",
+      "docs/merge.md",
+      "docs/evals/results.md",
+    ]) {
+      const saying = text(path)
+        .split(/\n|(?<=[.!?]\)?\**) (?=[A-Z*_[])/u)
+        .filter(
+          (one) => one.includes(percent(faults)) && /CORD|real/iu.test(one),
+        );
+      expect(saying.filter((one) => !one.includes(atLeast))).toEqual([]);
+      expect(saying.length > 0 || path === "docs/scorecard.md").toBe(true);
+    }
   });
 
   it("stand in the results' own tables, digit for digit", () => {
@@ -227,6 +291,76 @@ describe("the command refuses", () => {
       /scored on other keys/u,
     ],
     [
+      "another threshold in one file",
+      () =>
+        withChange((given) => {
+          given.confidence.test.threshold = 0.9;
+        }),
+      /another threshold/u,
+    ],
+    [
+      "a reader scored at another threshold",
+      () =>
+        withChange((given) => {
+          given.readers.b.threshold = 0.9;
+        }),
+      /scored on other keys/u,
+    ],
+    [
+      "two files that disagree on what passes",
+      () =>
+        withChange((given) => {
+          groupOf(given, "FATURA").coverage.right -= 1;
+        }),
+      /two files disagree on what passes, fatura/u,
+    ],
+    [
+      "two files that disagree on the papers wholly right",
+      () =>
+        withChange((given) => {
+          groupOf(given, "our papers").whole.right += 1;
+        }),
+      /two files disagree on the papers wholly right, ours/u,
+    ],
+    [
+      "right answers that lead to a share without an interval",
+      () =>
+        withChange((given) => {
+          some(
+            given.reconciled.answers["answers rightly"],
+          ).all.rightDecision.suppliers = 1;
+        }),
+      /after right answers have no interval/u,
+    ],
+    [
+      "a paper without a question that the records do not hold",
+      () =>
+        withChange((given) => {
+          groupOf(given, "all papers").papersAccepted += 1;
+        }),
+      /hold every paper without a question, and they do not/u,
+    ],
+    [
+      "a paper without a question that somebody only has to look at",
+      () =>
+        withChange((given) => {
+          some(
+            given.reconciled.papersOneByOne.find(
+              ({ id }) => id === "generated-hi-000001",
+            ),
+          ).atOnce = "needs review: bank account";
+        }),
+      /hold every paper without a question, and they do not/u,
+    ],
+    [
+      "a receipt that is not stopped by its withheld texts",
+      () =>
+        withChange((given) => {
+          some(given.confidence.test.stops[withheld]).papers -= 1;
+        }),
+      /no receipt can pass, and one may/u,
+    ],
+    [
       "papers that A has no reading of",
       () =>
         withChange((given) => {
@@ -235,10 +369,18 @@ describe("the command refuses", () => {
       /without a reading of A/u,
     ],
     [
-      "a value of one reader alone that passes",
+      "a value of A alone that passes",
       () =>
         withChange((given) => {
           blockOf(given, "a", "all").coverage.right = 1;
+        }),
+      /one reader alone passes/u,
+    ],
+    [
+      "a value of B alone that passes",
+      () =>
+        withChange((given) => {
+          blockOf(given, "b", "all").coverage.right = 1;
         }),
       /one reader alone passes/u,
     ],
@@ -274,7 +416,7 @@ describe("the command refuses", () => {
     [
       "the headline, when the corrected figure does not bear it out",
       () => withAdditions(shareWith(0, 179, 0, 0.02)),
-      /wrong more often, and one figure does not/u,
+      /errs more often on others' papers, and one figure does not/u,
     ],
   ])("%s", (_, given, message) => {
     const broken = given();
@@ -313,7 +455,7 @@ describe("where a figure stands to the line", () => {
     const ours = shareWith(2, 3700, 0, 0.0018);
     const words: Figures["headline"] = {
       ours: "nearly always right",
-      others: "wrong more often",
+      others: "errs more often",
     };
     expect(headlineOf(ours, [shareWith(3, 94, 0.001, 0.06)])).toEqual(words);
     expect(() => headlineOf(ours, [shareWith(1, 900, 0, 0.01)])).toThrow(
