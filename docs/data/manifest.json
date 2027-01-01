@@ -143,6 +143,40 @@
       "sha256": "00b3ff20859662777d8670ca3c963a90d7a339fcf5445e8ea674237868216554"
     },
     "md5": "4c9404462f22c5241eb1a290a02eb2a2",
+    "pictures": [
+      {
+        "bytes": 53403,
+        "fetched": "2027-01-01",
+        "length": 44974,
+        "offset": 451103243,
+        "path": "invoices_dataset_final/images/Template13_Instance79.jpg",
+        "sha256": "c3d748d09e49901f05f808687665641fa73aff6d63c39c6428b5fb0a5f479abd"
+      },
+      {
+        "bytes": 41462,
+        "fetched": "2027-01-01",
+        "length": 34034,
+        "offset": 427456364,
+        "path": "invoices_dataset_final/images/Template14_Instance184.jpg",
+        "sha256": "29bd4285039415c0228e8f2d4fa2f9e07a260b7c05db5142220d1bab0771e626"
+      },
+      {
+        "bytes": 32386,
+        "fetched": "2027-01-01",
+        "length": 24269,
+        "offset": 437527348,
+        "path": "invoices_dataset_final/images/Template42_Instance185.jpg",
+        "sha256": "07752a9581a38c7dc0607e67403719eaab895bdab3e5bb879ad2525dc9a53d49"
+      },
+      {
+        "bytes": 38639,
+        "fetched": "2027-01-01",
+        "length": 28499,
+        "offset": 353885069,
+        "path": "invoices_dataset_final/images/Template7_Instance8.jpg",
+        "sha256": "8b9449379897006c249bd38966bab4119fbf281bf9bb6c49a88b0ae42d24e61d"
+      }
+    ],
     "size": 690717658,
     "spans": [
       {

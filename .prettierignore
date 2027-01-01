@@ -10,3 +10,4 @@ evals/results/
 evals/words/
 evals/answers/
 evals/invented/
+site/src/desk/*.json

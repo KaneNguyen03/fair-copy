@@ -1,5 +1,203 @@
 [
   {
+    "path": "site/public/papers/fatura-07-008-1.jpg",
+    "sha256": "8b9449379897006c249bd38966bab4119fbf281bf9bb6c49a88b0ae42d24e61d",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-07-008-small.webp",
+    "sha256": "fe5547b97db37de439b720fe5c658b2a35319bd62170ea8e8ed4c47a9300407f",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-13-079-1.jpg",
+    "sha256": "c3d748d09e49901f05f808687665641fa73aff6d63c39c6428b5fb0a5f479abd",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-13-079-small.webp",
+    "sha256": "1a8ea461d48079ccb3aca5f16f8c38764ecb649c04f201295424167c83d5dce8",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-14-184-1.jpg",
+    "sha256": "29bd4285039415c0228e8f2d4fa2f9e07a260b7c05db5142220d1bab0771e626",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-14-184-small.webp",
+    "sha256": "58c243a402e3b6ad1f37f00f48b6ab5458db239e7ab8b230d624c3e05c004e96",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-42-185-1.jpg",
+    "sha256": "07752a9581a38c7dc0607e67403719eaab895bdab3e5bb879ad2525dc9a53d49",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/fatura-42-185-small.webp",
+    "sha256": "50567b55ba462ad4963e27f42ef6a68b7d9150b286f46ca20c8f9d9b7294ec80",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/papers/generated-000049-1.webp",
+    "sha256": "69ec21c7ffad6a154ebd2cbdedae2e61e1dc231d0ec0ccf490b1cbdc52e246da",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000049-small.webp",
+    "sha256": "a7dcc0d319116356b1fb7885194af5a41b7a54e97536f51f578ea6e533bf8c54",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000070-1.webp",
+    "sha256": "2282ae7af732e2f75efb7dc1e69af64b471329e50454fcd8f31f8179bfff4f39",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000070-small.webp",
+    "sha256": "bb8b84b40927e62e02641dece4c58b773c93d7a66431c0e9981f2ea81974e755",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000338-1.webp",
+    "sha256": "0ad5362f0dc3415b7381ca90ab314654f736ef5102b097d402cad1e325c98c97",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000338-small.webp",
+    "sha256": "36756e13c0794b848f7860fa1a71e752988040bd6431787c9fa14c4215183767",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000360-1.webp",
+    "sha256": "ca16629e6aefa29bb768966300df1e553dc5d8e888a6e0b491af9d5ca1d92aa3",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000360-small.webp",
+    "sha256": "08411dc02a2ef2798e62d587eb5eed51841d8e79fd03c712ab392a6602c3afdb",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000372-1.webp",
+    "sha256": "f7ebf1369efeb65a8ebcaff5858d8e8d6f8ec3a9bacb555a42ade0e10cea90c5",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-000372-small.webp",
+    "sha256": "0ae51c844ff2c7d745025716787f15de94857e7ea49d801f7bf2d00eb4b05a5b",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-long-000026-1.webp",
+    "sha256": "508f04ecfbfedf75b67762203812326673867685fc02103f3f03f419b3973fc2",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-long-000026-2.webp",
+    "sha256": "330ffbd188e0e12c3d54eda4134c72cf4bb45a8614730ba23ec1c8fa5ef488fc",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-long-000026-small.webp",
+    "sha256": "62bf58c80d4002b3834e82fdd7cea604518b9043d930ab37f9a4c697245e9fbc",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-order-000021-1.webp",
+    "sha256": "4a179681bb42d8382efd11cbc9eeafd834562dd886ac44490ce5c48a162f20d5",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-order-000021-small.webp",
+    "sha256": "140df9c421f2a4753137b84fe38c76d7b794859eb6ca9b65b2843d18f7ed9e74",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-receipt-000016-1.webp",
+    "sha256": "ab6e556ff0f5eb6fe0fc6d78f92d4bdcc36d167ab23b81f66bb1364c73f6dbb7",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-receipt-000016-small.webp",
+    "sha256": "a53778601c25c7a1eafbcb893bd30805fd09ee79272de02a82f21e0087671c03",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000006-1.webp",
+    "sha256": "dd2d10561f38588173548d5cc7921620a0788044246b562f4e301e4a5eb10324",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000006-small.webp",
+    "sha256": "c9c2d0c5218b3b88749d8d274d2c8162cd27c903fe6b5bf52f9cdb86ff032fc8",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000095-1.webp",
+    "sha256": "d4c4da962c61f16ff5eecef384cebdb3e7768faec7889dfe10c27e7c2bb8f7e4",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000095-small.webp",
+    "sha256": "4bdc4046e0528149eed2e97e50a9bf248fd27c477f09268edefd540a6723ef24",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000107-1.webp",
+    "sha256": "19a722b15e03c42d00924089906bebb5ad5e42864708bbaa398d0a1ba389287f",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000107-small.webp",
+    "sha256": "d4646b8eb9a98c4729196f56403ac57c31ae418331a01fb725311723de3de926",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000134-1.webp",
+    "sha256": "44c8a43d7f90caefd4b5af97c84269cd49807611804ede122e5f0da689d231ec",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "site/public/papers/generated-vn1-000134-small.webp",
+    "sha256": "d79d7c1bcac6b1fb0b1e7c06410d8472babc8b0efa07899deb2cdef70ea9bfd5",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
     "path": "docs/generator/samples/generated-000015.pdf",
     "sha256": "b703eff4f707fb287b1dfd845a04ac4219eef352b9cccb70016f8cead987ad8f",
     "source": "generated",
