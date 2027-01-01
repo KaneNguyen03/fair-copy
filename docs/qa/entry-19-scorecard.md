@@ -116,9 +116,85 @@ One more was green: the curve without its colours for forced colours. It was no 
 
 No model ran. Of test nothing was opened but the files in `evals/results/`; the papers opened were counted on calibration. `core/`, `evals/src/`, the keys, the predictions and the frozen records did not move.
 
+## After the review of pull request 23
+
+An independent review at `3a6a8b4` held 169 figures of the page against their files and found none that differs, and four places where the page was kinder than the results. Entry 26b was merged in between, so the receipts' additions on test are on the page too: at least 13 of the 18. With them the headline holds, and the receipts' side of the plan's line depends on them, which the page says.
+
+| Finding                                             | Before                                                                                              | Now                                                                                                                                                                                                   |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1, the papers that need nobody                     | "148 of 150 papers still go to a person", and a row "Papers that need no person: 2 of 83"           | "No paper of the 150 goes through without a person." On two no reading is in question, and the shop's records hold both. The command stops when that is not so. The receipts' nought names its reason |
+| S2, values that nobody is asked about               | not on the page                                                                                     | 16 in the receipts' block, 2 in our own papers', 18 in the last section, calibration's 6 in the fold on the papers opened                                                                             |
+| S3, values that the key cannot judge                | "151 pass"                                                                                          | "151 that the key can judge pass", and how many more pass that it cannot; under the table of damage the values that damage leaves out                                                                 |
+| S4, where one reader alone is better at the records | promised above the tables and not done in the tables of the records                                 | each row says it. How many right decisions are right for another reason, and how many papers that need nobody are released                                                                            |
+| N1, bends that no test saw                          | sixteen green                                                                                       | fifteen red; the other is no fault, below                                                                                                                                                             |
+| N2, why no value of one reader passes               | "One reader does not tell well enough which of its own values are wrong."                           | it is our choice; B does not tell them well enough, and for A it was not measured. The count comes with entry 20                                                                                      |
+| N3, "wrong more often"                              | could be read as more often wrong than right                                                        | "errs more often"                                                                                                                                                                                     |
+| N4, small words                                     | "1 questions", "1 are released", 3% for 2.5% on a finer axis, "any half", the sealed papers' source | each mended; that "more often" looks at shares alone is a limit in `docs/scorecard.md`                                                                                                                |
+| N5, by ear and with large text                      | the line was named before it was explained; words of the tables broke                               | the line is explained first; no word breaks at 320, 390, 768, 1,024 and 1,280 pixels, in both sizes of text                                                                                           |
+| N6, what was missing                                | the models' names, how a value is counted                                                           | both                                                                                                                                                                                                  |
+
+**Two sentences are not worded as the review asked.** It spoke of values "that damage made unreadable". The rule that leaves them out finds what is surely readable, and nothing it calls unreadable has been shown to be (`docs/damage.md`), so the page says "may have made". And on one receipt nothing is in question but the texts that this project withholds itself, so beside "0 of 42" stands that on one nothing else is open.
+
+**What the mending showed.** The measure for broken words found them at 320 pixels with text as it is as well, and the longer name of the last row broke in the blocks. With large text the labels of the curves grew twice and were cut, which nothing had looked at, since the run opened the folds only in the usual size. And a count that stood twice in the page's file, once as a figure and once with the additions, stands once.
+
+**A quarter of 50 papers** is 12.5. The command takes 13 and the reviewer's bend took 12; neither is false, and `docs/scorecard.md` says which is taken.
+
+| Planted                                                | Red | The first of them                                                                        |
+| ------------------------------------------------------ | --- | ---------------------------------------------------------------------------------------- |
+| the records' intervals are by paper                    | 1   | take the records' intervals by supplier, as the page says                                |
+| the most questions for the median                      | 1   | says that no paper goes through, and what the two are                                    |
+| the line at 2% is drawn at 4%                          | 1   | draws every mark on a scale that begins at nought                                        |
+| the dot stands at the quarter's height                 | 1   | draws each curve from its own counts, from nought up and to the right                    |
+| the curve is drawn the wrong way round                 | 1   | draws each curve from its own counts, from nought up and to the right                    |
+| one curve has another's points                         | 1   | draws each curve from its own counts, from nought up and to the right                    |
+| the curves change names                                | 1   | draws each curve from its own counts, from nought up and to the right                    |
+| over and under the line are not said aloud             | 1   | says aloud on which side of the line each source stands                                  |
+| the line is explained after its rows                   | 1   | says aloud on which side of the line each source stands                                  |
+| the note on training is gone                           | 1   | calls nothing real but the receipts, and says what may be memory                         |
+| FATURA is called real                                  | 1   | calls nothing real but the receipts, and says what may be memory                         |
+| FATURA has the frame of the real papers                | 1   | calls nothing real but the receipts, and says what may be memory                         |
+| that no real document has records is gone              | 1   | calls nothing real but the receipts, and says what may be memory                         |
+| light and heavy change names                           | 1   | puts each level of damage under its own name                                             |
+| another threshold is taken                             | 1   | another threshold in one file                                                            |
+| two files may disagree on what passes                  | 1   | two files that disagree on what passes                                                   |
+| two files may disagree on the papers wholly right      | 1   | two files that disagree on the papers wholly right                                       |
+| B alone may let values pass                            | 1   | a value of B alone that passes                                                           |
+| the records after right answers need no interval       | 1   | right answers that lead to a share without an interval                                   |
+| S1 the two papers need not be held                     | 2   | a paper without a question that the records do not hold                                  |
+| S1 the two papers may be a look                        | 1   | a paper without a question that somebody only has to look at                             |
+| S1 a receipt may pass                                  | 1   | a receipt that is not stopped by its withheld texts                                      |
+| S1 the receipts' nought has no reason                  | 1   | says that no paper goes through, and what the two are                                    |
+| S1 the row is called as before                         | 2   | gives each source its own figures, in one order                                          |
+| S2 what neither reader gives is not told in its block  | 2   | shows every number of its file, and none that is not there                               |
+| S2 the count is the made-up values'                    | 1   | say what passes, or is left out, where nobody can judge it                               |
+| S3 what the key cannot judge is left out               | 1   | say what passes, or is left out, where nobody can judge it                               |
+| S3 what passes is not said to be judged                | 1   | says what the key can judge wherever it counts what passes                               |
+| S3 the heavy papers' count is the light ones'          | 3   | shows every number of its file, and none that is not there                               |
+| S4 the records' rows do not say who is ahead           | 1   | gives A, B and both together their own figures, and says who is ahead                    |
+| S4 fewer false holds are not called better             | 1   | gives A, B and both together their own figures, and says who is ahead                    |
+| S4 right for another reason is A's for B               | 1   | says what weakens the figure for both, and who is taken at its word                      |
+| N4 one question is questions                           | 1   | says that no paper goes through, and what the two are                                    |
+| N4 the axis is rounded to whole numbers                | 1   | draws every mark on a scale that begins at nought                                        |
+| the receipts' share stands alone in docs/merge.md      | 1   | stand in the README with what is known of the additions                                  |
+| the receipts' share stands alone in the README's table | 1   | stand in the README with what is known of the additions                                  |
+| browser: N5 four columns stay four columns             | 2   | 320 px, text twice as large: words break, ['alone', 'Both', 'Real']                      |
+| browser: N5 the same, text as it is                    | 1   | 320 px: words break, ['Vietnamese', 'approximate', "Supplier's"]                         |
+| browser: N5 the blocks' rows do not wrap               | 4   | the scorecard, text twice as large, 644 px, light: 254 px wider than the window          |
+| browser: N5 the curves' labels grow twice              | 2   | the scorecard with every fold open, 768 px, text twice as large: undefined lies over 100 |
+
+Two of them were green at first. The test of the curves took left and right from the curve itself, so a mirrored one passed; it takes them from the grid now. And the run did not look for texts that lie over each other while the folds are open in large text; it does now.
+
+| Command                                                                                   | Result                                                                                                        |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npm run build`, then `uv run python tools/site_run.py --browser <a Chromium>`            | 146 states, no fault, 556 seconds on a busy machine                                                           |
+| the same with `--shots`                                                                   | the pictures 13 to 16 taken again, and 17, every fold open on a phone; the other twelve came out as they were |
+| `npx --no-install vitest run tools/scorecard.test.ts site/src/screens/scorecard.test.tsx` | 56 passed                                                                                                     |
+| `npm run lint`, `npm run typecheck`                                                       | clean                                                                                                         |
+
+CI at `f966445`: 1,254 tests of Vitest and 2,053 of pytest passed, and the run in a browser has 146 states without a fault in 134 seconds.
+
 ## Not verified
 
-- Nobody has used the page with a screen reader, and only Chromium has run it.
+- Nobody has used the page with a screen reader, and only Chromium has run it. That a stacked table stays a table was read from Chromium's own tree for such readers: as many rows, cells and heads at 320 pixels as at 1,280.
 - Print was held in the browser's print mode and not on paper.
-- The receipts' additions on test are not counted yet. The sentence that takes them is tested with made-up counts, and was looked at once with calibration's.
 - Whether a visitor understands the page in a minute was judged by the coordinator and by nobody who had not seen it before.
