@@ -468,6 +468,12 @@ const WithoutB = ({
   return says === null ? null : <p className="small muted">{says}</p>;
 };
 
+const Told = ({ figure }: { figure: Share }) => (
+  <>
+    {percent(figure)}, {shownOf(figure)}, <Interval share={figure} />
+  </>
+);
+
 const OneAlone = (all: Figures) => (
   <Fold title="What one reader alone could let pass">
     <p>
@@ -502,6 +508,19 @@ const OneAlone = (all: Figures) => (
       additions count as faults for one reader too.{" "}
       <a href={`${docs}docs/merge.md#one-reader-alone`}>How it was counted</a>
     </p>
+    <p>
+      Of A's {grouped(all.alone.ours.faults.a.right)} faults on our own papers{" "}
+      {grouped(all.aOnOurs.vietnamese.faults.right)} stand on the{" "}
+      {all.aOnOurs.vietnamese.papers} Vietnamese invoices, which are read by a
+      threshold drawn without them: of what passes there{" "}
+      <Told figure={all.aOnOurs.vietnamese.faults} />, is not right. On the{" "}
+      {all.aOnOurs.largest.papers} English papers of the largest group{" "}
+      <Told figure={all.aOnOurs.largest.passes} />, would pass, and of these{" "}
+      <Told figure={all.aOnOurs.largest.faults} />, are not right. Both together
+      need no threshold, which is why their rule carries over: of what they let
+      pass on the Vietnamese invoices{" "}
+      <Told figure={all.sources.vietnamese.onCalibration} />, is not right.
+    </p>
     <WithoutB {...all} on="calibration" />
   </Fold>
 );
@@ -528,8 +547,9 @@ const TwoReaders = (all: Figures) => {
           printed values, by source.
         </strong>{" "}
         That no value of one reader passes is our choice, and calibration bears
-        it out: by its own scores A alone lets less pass than both and misses
-        the {inHundred(all.aim)}%, and B alone lets nothing pass.
+        it out: by its own scores and one threshold over all papers A alone lets
+        less pass than both and misses the {inHundred(all.aim)}%, and B alone
+        lets nothing pass.
       </p>
       <p>
         A is PP-OCRv5, a text recogniser, with our rules; B is Qwen3-VL-2B, a

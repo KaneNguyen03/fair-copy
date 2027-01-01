@@ -16,7 +16,7 @@ The order: the rule, the command and a second count by other code were committed
 
 **Against the reviewer's figures.** The reviewer of pull request 23 had 75.8%, 82.2%, 34.4% and 3.6% for A, drawn and read on the same papers; here these are 70.6%, 78.8%, 14.2% and 3.6%. Four meanings of a fault were tried after the count. With a value in a line that the key does not have left out of the faults, all four come out to the digit. For B neither finds a threshold.
 
-**What the tests do not hold.** The reasons given for the outcome, such as the 279 faults on the 46 Vietnamese invoices, were told once by a script and stand in no results file.
+**Told by group since.** That 279 of A's 296 faults on our papers stand on the 46 Vietnamese invoices was first found by a script after the count. The coordinator asked for it on the page, so the command counts our four groups now and the second count does too. No row of the first count moved by it.
 
 | Planted                                                       | Red | The first of them                                                      |
 | ------------------------------------------------------------- | --- | ---------------------------------------------------------------------- |

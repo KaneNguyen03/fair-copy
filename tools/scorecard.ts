@@ -541,6 +541,36 @@ const aloneBesideBoth = (given: Inputs): Alone => {
   };
 };
 
+const aOnOurs = ({ alone, confidence }: Inputs): Figures["aOnOurs"] => {
+  const groups = alone.aOnOurGroups;
+  const [largest] = groups;
+  const vietnamese = groups.filter(({ languages }) => languages.includes("vi"));
+  const [only] = vietnamese;
+  const { papers } = found(
+    confidence.calibration.groups[slices.vietnamese.group],
+    slices.vietnamese.group,
+  );
+  if (
+    largest?.languages.join() !== "en" ||
+    only?.languages.join() !== "vi" ||
+    only.papers !== papers
+  ) {
+    throw new Refused(
+      "the page tells A's faults by a Vietnamese and an English group, and the groups are others",
+    );
+  }
+  const faultsOn = ({ faults }: typeof only): Share =>
+    shareOf(faults, "A's faults on a group of ours");
+  return {
+    vietnamese: { papers, faults: faultsOn(only) },
+    largest: {
+      papers: largest.papers,
+      passes: shareOf(largest.passes, "what A alone lets pass of a group"),
+      faults: faultsOn(largest),
+    },
+  };
+};
+
 const fieldsOn = (given: Inputs): Figures["fields"] =>
   fieldOrder.flatMap((field) => {
     const on = (name: SourceName): Figure => {
@@ -668,6 +698,7 @@ export const figures = (given: Inputs): Figures => {
       ).withoutReading,
     },
     alone: aloneBesideBoth(given),
+    aOnOurs: aOnOurs(given),
     records: recordsOn(given),
     opened: given.opened,
     fields: fieldsOn(given),

@@ -334,17 +334,42 @@ def counted_again() -> dict[tuple[str, str, str, str], Row]:
     return rows
 
 
-def reported() -> dict[tuple[str, str, str, str], Row]:
-    def counts(outcome: dict[str, Any]) -> Counts:
-        passes, faults = outcome["passes"], outcome["faults"]
-        return passes["right"], passes["of"], faults["right"], faults["of"]
+Group = tuple[int, float | None, Counts]
 
+
+def groups_again() -> list[Group]:
+    papers = papers_by("a")
+    score = SCORES["a"]["lowest score of its lines"]
+    part = parts_of(papers)
+    ours = [one for one in papers if one.source == "generated"]
+    found = []
+    for name in {one.group for one in ours}:
+        least = threshold([one for one in ours if one.group != name], score)
+        members = [one for one in ours if one.group == name]
+        bounds = [least] * PARTS
+        found.append((len(members), least, passing(members, score, part, bounds)))
+    return sorted(found, key=lambda one: -one[0])
+
+
+def groups_reported() -> list[Group]:
+    return [
+        (one["papers"], one["bound"], counts_of(one))
+        for one in read("evals/results/alone-calibration.json")["aOnOurGroups"]
+    ]
+
+
+def counts_of(outcome: dict[str, Any]) -> Counts:
+    passes, faults = outcome["passes"], outcome["faults"]
+    return passes["right"], passes["of"], faults["right"], faults["of"]
+
+
+def reported() -> dict[tuple[str, str, str, str], Row]:
     return {
         (row["reader"], row["score"], row["drawnOn"], row["papers"]): (
             row["bounds"]["parts"],
             row["bounds"]["whole"],
-            counts(row["inParts"]),
-            counts(row["onTheSame"]),
+            counts_of(row["inParts"]),
+            counts_of(row["onTheSame"]),
         )
         for row in read("evals/results/alone-calibration.json")["rows"]
     }
@@ -358,7 +383,10 @@ def main() -> int:
     for name in others:
         print(f"another count, {name}: {again.get(name)} and {before.get(name)}")
     print(f"{len(again)} rows counted again, {len(others)} of them otherwise")
-    return 1 if others else 0
+    groups, groups_before = groups_again(), groups_reported()
+    is_same = groups == groups_before
+    print(f"our groups: {'the same' if is_same else (groups, groups_before)}")
+    return 1 if others or not is_same else 0
 
 
 if __name__ == "__main__":

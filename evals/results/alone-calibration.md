@@ -84,3 +84,14 @@ Papers in each part: generated 90, 46, 9, 5, 0; cord 20, 20, 20, 20, 20; fatura 
 | its own source | our papers | 1.2%, 86 of 7224 (0.4% to 2.3%) | 79 of 165, too few to print | 0.0%, 0 of 7224 (0.0% to 0.1%) | nothing passes | none, none, 0.9999, none, none, none |
 | its own source | CORD, possibly seen in training | 0.0%, 0 of 713 (0.0% to 0.5%) | nothing passes | 0.0%, 0 of 713 (0.0% to 0.5%) | nothing passes | none, none, none, none, none, none |
 | its own source | FATURA | 10.6%, 38 of 359 (4.9% to 16.8%) | 15.6%, 7 of 45 (9.1% to 21.6%) | 0.0%, 0 of 359 (0.0% to 1.1%) | nothing passes | none, none, none, none, 0.9999, none |
+
+## A alone on our papers, group by group
+
+By the lowest score of its lines and the threshold of our own papers, read in parts. A group holds the papers that share a supplier or a buyer, and its threshold is drawn without it.
+
+| Papers | Language | Threshold | Passes | At fault of it |
+| --- | --- | --- | --- | --- |
+| 90 | en | 0.9985 | 61.9%, 3476 of 5619 (58.6% to 64.7%) | 0.3%, 12 of 3488 (0.1% to 0.6%) |
+| 46 | vi | 0.8523 | 76.3%, 1009 of 1322 (73.9% to 78.5%) | 21.7%, 279 of 1288 (19.4% to 23.6%) |
+| 9 | en | 0.9853 | 138 of 200, too few to print | 5 of 143, too few to print |
+| 5 | en | 0.9855 | 63 of 83, too few to print | 0 of 63, too few to print |

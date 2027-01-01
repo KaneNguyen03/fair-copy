@@ -319,6 +319,13 @@ describe("the scorecard", () => {
       );
     }
     expect(fold).toContain("These are the 300 papers of calibration.");
+    expect(fold).toContain(
+      "Of A's 296 faults on our own papers 279 stand on the 46 Vietnamese invoices, which are read by a threshold drawn without them: of what passes there 21.7%, 279 of 1,288, 95% interval: 19.4 to 23.6%, is not right.",
+    );
+    expect(fold).toContain(
+      "61.9%, 3,476 of 5,619, 95% interval: 58.6 to 64.7%, would pass, and of these 0.3%, 12 of 3,488, 95% interval: 0.1 to 0.6%, are not right. Both together need no threshold",
+    );
+    expect(fold).toContain("0.3%, 3 of 964, 95% interval: 0.0 to 0.7%");
     expect(fold).toContain("on other papers than it is read on");
   });
 
@@ -362,7 +369,7 @@ describe("the scorecard", () => {
     expect(page).toContain("A is PP-OCRv5, a text recogniser, with our rules");
     expect(page).toContain("B is Qwen3-VL-2B, a vision model");
     expect(page).toContain(
-      "That no value of one reader passes is our choice, and calibration bears it out: by its own scores A alone lets less pass than both and misses the 2%, and B alone lets nothing pass.",
+      "That no value of one reader passes is our choice, and calibration bears it out: by its own scores and one threshold over all papers A alone lets less pass than both and misses the 2%, and B alone lets nothing pass.",
     );
     expect(page).not.toContain("was not measured");
     expect(html).toContain("docs/metrics.md");

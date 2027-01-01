@@ -511,6 +511,14 @@ describe("the command refuses", () => {
       /one reader alone was counted on other values/u,
     ],
     [
+      "another group of ours with a Vietnamese paper",
+      () =>
+        withChange((given) => {
+          some(given.alone.aOnOurGroups[0]).languages = ["en", "vi"];
+        }),
+      /the groups are others/u,
+    ],
+    [
       "papers that A has no reading of",
       () =>
         withChange((given) => {

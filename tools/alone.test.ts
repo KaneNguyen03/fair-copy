@@ -4,6 +4,7 @@ import {
   alonePath,
   aloneTable,
   boundOf,
+  groupsOfOurs,
   parts,
   partsOf,
   type Read,
@@ -81,6 +82,7 @@ const paper = (
   printed: number,
 ): Read => ({
   source,
+  language: "en",
   group,
   printed,
   given: given.map(([score, right]) => ({ figures: [score], right })),
@@ -113,6 +115,33 @@ describe("what a reader lets pass", () => {
     expect([faults.right, faults.of]).toEqual([4, 4]);
     expect([row.onTheSame.passes.right, row.onTheSame.faults.of]).toEqual([
       0, 0,
+    ]);
+  });
+
+  it("is told group by group, each by the threshold drawn without it", () => {
+    const ours = [
+      paper("generated", "large", many(0.5, true, 10), 20),
+      paper("generated", "large", many(0.9, true, 10), 20),
+      {
+        ...paper("generated", "small", many(0.9, false, 4), 9),
+        language: "vi",
+      },
+      paper("fatura", "x", many(0.9, true, 1), 1),
+    ];
+    const groups = groupsOfOurs(ours, {
+      bounds: { parts: [0.9, 0.5, null, null, null], whole: null },
+    });
+    expect(
+      groups.map(({ papers: size, languages, bound, passes, faults }) => [
+        size,
+        languages,
+        bound,
+        [passes.right, passes.of],
+        [faults.right, faults.of],
+      ]),
+    ).toEqual([
+      [2, ["en"], 0.9, [10, 40], [0, 10]],
+      [1, ["vi"], 0.5, [0, 9], [4, 4]],
     ]);
   });
 

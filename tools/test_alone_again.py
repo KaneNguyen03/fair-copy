@@ -2,6 +2,8 @@ from alone_again import (
     Paper,
     Value,
     counted_again,
+    groups_again,
+    groups_reported,
     paired,
     parts_of,
     reported,
@@ -55,3 +57,4 @@ def test_a_group_stays_in_one_part() -> None:
 
 def test_every_row_of_the_report_is_counted_again() -> None:
     assert counted_again() == reported()
+    assert groups_again() == groups_reported()

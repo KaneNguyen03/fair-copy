@@ -3601,5 +3601,155 @@
     }
    }
   }
+ ],
+ "aOnOurGroups": [
+  {
+   "papers": 90,
+   "languages": [
+    "en"
+   ],
+   "bound": 0.9985,
+   "passes": {
+    "right": 3476,
+    "of": 5619,
+    "documents": 90,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.6186,
+    "interval": {
+     "lower": 0.5858,
+     "upper": 0.647,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.6058,
+     "upper": 0.6312,
+     "by": "wilson"
+    }
+   },
+   "faults": {
+    "right": 12,
+    "of": 3488,
+    "documents": 89,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.0034,
+    "interval": {
+     "lower": 0.0015,
+     "upper": 0.0057,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.002,
+     "upper": 0.006,
+     "by": "wilson"
+    }
+   }
+  },
+  {
+   "papers": 46,
+   "languages": [
+    "vi"
+   ],
+   "bound": 0.8523,
+   "passes": {
+    "right": 1009,
+    "of": 1322,
+    "documents": 46,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.7632,
+    "interval": {
+     "lower": 0.7389,
+     "upper": 0.7847,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.7396,
+     "upper": 0.7854,
+     "by": "wilson"
+    }
+   },
+   "faults": {
+    "right": 279,
+    "of": 1288,
+    "documents": 46,
+    "parties": null,
+    "printed": true,
+    "approximate": false,
+    "share": 0.2166,
+    "interval": {
+     "lower": 0.1943,
+     "upper": 0.2358,
+     "by": "bootstrap"
+    },
+    "wilson": {
+     "lower": 0.195,
+     "upper": 0.2399,
+     "by": "wilson"
+    }
+   }
+  },
+  {
+   "papers": 9,
+   "languages": [
+    "en"
+   ],
+   "bound": 0.9853,
+   "passes": {
+    "right": 138,
+    "of": 200,
+    "documents": 9,
+    "parties": null,
+    "printed": false,
+    "approximate": false,
+    "share": null,
+    "interval": null,
+    "wilson": null
+   },
+   "faults": {
+    "right": 5,
+    "of": 143,
+    "documents": 9,
+    "parties": null,
+    "printed": false,
+    "approximate": false,
+    "share": null,
+    "interval": null,
+    "wilson": null
+   }
+  },
+  {
+   "papers": 5,
+   "languages": [
+    "en"
+   ],
+   "bound": 0.9855,
+   "passes": {
+    "right": 63,
+    "of": 83,
+    "documents": 5,
+    "parties": null,
+    "printed": false,
+    "approximate": false,
+    "share": null,
+    "interval": null,
+    "wilson": null
+   },
+   "faults": {
+    "right": 0,
+    "of": 63,
+    "documents": 5,
+    "parties": null,
+    "printed": false,
+    "approximate": false,
+    "share": null,
+    "interval": null,
+    "wilson": null
+   }
+  }
  ]
 }

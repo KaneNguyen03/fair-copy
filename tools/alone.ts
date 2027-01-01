@@ -47,6 +47,7 @@ type Slice = keyof typeof slices;
 export type Given = { figures: readonly number[]; right: boolean };
 export type Read = {
   source: string;
+  language: string;
   group: string;
   printed: number;
   given: readonly Given[];
@@ -71,6 +72,7 @@ export const readBy = (reader: ReaderName, paper: Paper): Read => {
   });
   return {
     source: paper.entry.source,
+    language: paper.entry.language,
     group: paper.group,
     printed: values.filter(({ verdict }) => printed.has(verdict)).length,
     given: [
@@ -134,11 +136,17 @@ export type Row = {
   inParts: Outcome;
   onTheSame: Outcome;
 };
+export type GroupOfOurs = Outcome & {
+  papers: number;
+  languages: string[];
+  bound: number | null;
+};
 export type Alone = {
   split: "calibration";
   aim: number;
   parts: Record<string, number[]>;
   rows: Row[];
+  aOnOurGroups: GroupOfOurs[];
 };
 
 const shareOf = (units: readonly Unit[], name: string): Figure => {
@@ -153,9 +161,65 @@ const shareOf = (units: readonly Unit[], name: string): Figure => {
   );
 };
 
+type ScoreOf = (figures: readonly number[]) => number;
+
+const outcomeOf = (
+  papers: readonly Read[],
+  score: ScoreOf,
+  boundFor: (one: Read) => number | null,
+  name: string,
+): Outcome => {
+  const counts = papers.map((one) => {
+    const least = boundFor(one) ?? Number.POSITIVE_INFINITY;
+    const passing = one.given.filter(({ figures }) => score(figures) >= least);
+    const right = passing.filter((value) => value.right).length;
+    return { right, passing: passing.length, printed: one.printed };
+  });
+  return {
+    passes: shareOf(
+      counts.map((one) => ({ right: one.right, of: one.printed })),
+      `${name}/passes`,
+    ),
+    faults: shareOf(
+      counts.map(({ right, passing }) => ({
+        right: passing - right,
+        of: passing,
+      })),
+      `${name}/faults`,
+    ),
+  };
+};
+
+const lowestOfA = "lowest score of its lines";
+
+export const groupsOfOurs = (
+  papers: readonly Read[],
+  { bounds }: Pick<Row, "bounds">,
+): GroupOfOurs[] => {
+  const part = partsOf(papers);
+  const ours = papers.filter(({ source }) => source === "generated");
+  return [...new Set(ours.map(({ group }) => group))]
+    .map((name) => {
+      const members = ours.filter(({ group }) => group === name);
+      const bound = bounds.parts[part.get(name) ?? 0] ?? null;
+      return {
+        papers: members.length,
+        languages: [...new Set(members.map(({ language }) => language))].sort(),
+        bound,
+        ...outcomeOf(
+          members,
+          scores.a[lowestOfA],
+          () => bound,
+          `a/${lowestOfA}/our groups/${String(members.length)}`,
+        ),
+      };
+    })
+    .sort((one, other) => other.papers - one.papers);
+};
+
 export const rowOf = (
   papers: readonly Read[],
-  score: (figures: readonly number[]) => number,
+  score: ScoreOf,
   {
     drawnOn,
     papers: slice,
@@ -178,32 +242,13 @@ export const rowOf = (
     ),
     whole: bound(drawn),
   };
-  const outcome = (of: (one: Read) => number | null, name: string): Outcome => {
-    const counts = papers
-      .filter(({ source }) => isRead(source))
-      .map((one) => {
-        const least = of(one) ?? Number.POSITIVE_INFINITY;
-        const passing = one.given.filter(
-          ({ figures }) => score(figures) >= least,
-        );
-        const right = passing.filter((value) => value.right).length;
-        return { right, passing: passing.length, printed: one.printed };
-      });
-    const named = `${names.reader}/${names.score}/${drawnOn}/${slice}/${name}`;
-    return {
-      passes: shareOf(
-        counts.map((one) => ({ right: one.right, of: one.printed })),
-        `${named}/passes`,
-      ),
-      faults: shareOf(
-        counts.map(({ right, passing }) => ({
-          right: passing - right,
-          of: passing,
-        })),
-        `${named}/faults`,
-      ),
-    };
-  };
+  const outcome = (of: (one: Read) => number | null, name: string): Outcome =>
+    outcomeOf(
+      papers.filter(({ source }) => isRead(source)),
+      score,
+      of,
+      `${names.reader}/${names.score}/${drawnOn}/${slice}/${name}`,
+    );
   return {
     ...names,
     drawnOn,
@@ -235,30 +280,38 @@ export const alone = (): Alone => {
     all[at] = (all[at] ?? 0) + 1;
   }
   const names = Object.keys(slices) as Slice[];
+  const rows = (Object.keys(scores) as ReaderName[]).flatMap((reader) =>
+    Object.entries(scores[reader]).flatMap(([name, score]) => [
+      ...names.map((papers) =>
+        rowOf(read[reader], score, {
+          reader,
+          score: name,
+          drawnOn: "all papers",
+          papers,
+        }),
+      ),
+      ...names.slice(1).map((papers) =>
+        rowOf(read[reader], score, {
+          reader,
+          score: name,
+          drawnOn: "its own source",
+          papers,
+        }),
+      ),
+    ]),
+  );
+  const ownOfOurs = rowOf(read.a, scores.a[lowestOfA], {
+    reader: "a",
+    score: lowestOfA,
+    drawnOn: "its own source",
+    papers: "our papers",
+  });
   return {
     split: "calibration",
     aim,
     parts: held,
-    rows: (Object.keys(scores) as ReaderName[]).flatMap((reader) =>
-      Object.entries(scores[reader]).flatMap(([name, score]) => [
-        ...names.map((papers) =>
-          rowOf(read[reader], score, {
-            reader,
-            score: name,
-            drawnOn: "all papers",
-            papers,
-          }),
-        ),
-        ...names.slice(1).map((papers) =>
-          rowOf(read[reader], score, {
-            reader,
-            score: name,
-            drawnOn: "its own source",
-            papers,
-          }),
-        ),
-      ]),
-    ),
+    rows,
+    aOnOurGroups: groupsOfOurs(read.a, ownOfOurs),
   };
 };
 
@@ -277,7 +330,12 @@ const said = ({ right, of, interval }: Figure): string =>
 
 const line = (cells: readonly string[]): string => `| ${cells.join(" | ")} |`;
 
-export const aloneTable = ({ aim: most, parts: held, rows }: Alone): string => {
+export const aloneTable = ({
+  aim: most,
+  parts: held,
+  rows,
+  aOnOurGroups,
+}: Alone): string => {
   const both = JSON.parse(
     readFileSync("evals/results/confidence-calibration.json", "utf8"),
   ) as Both;
@@ -343,6 +401,22 @@ export const aloneTable = ({ aim: most, parts: held, rows }: Alone): string => {
           ),
       ];
     }),
+    "",
+    "## A alone on our papers, group by group",
+    "",
+    "By the lowest score of its lines and the threshold of our own papers, read in parts. A group holds the papers that share a supplier or a buyer, and its threshold is drawn without it.",
+    "",
+    line(["Papers", "Language", "Threshold", "Passes", "At fault of it"]),
+    line(["---", "---", "---", "---", "---"]),
+    ...aOnOurGroups.map(({ papers, languages, bound, passes, faults }) =>
+      line([
+        String(papers),
+        languages.join(", "),
+        String(bound ?? "none"),
+        said(passes),
+        said(faults),
+      ]),
+    ),
   ].join("\n")}\n`;
 };
 

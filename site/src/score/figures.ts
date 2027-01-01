@@ -73,6 +73,10 @@ export type Figures = {
   printedAsAdditions: { test: number | null; calibration: number | null };
   withoutB: { test: number; calibration: number };
   alone: Alone;
+  aOnOurs: {
+    vietnamese: { papers: number; faults: Share };
+    largest: { papers: number; passes: Share; faults: Share };
+  };
   records: {
     papers: number;
     suppliers: number;
