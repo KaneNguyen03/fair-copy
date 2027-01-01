@@ -161,3 +161,75 @@ describe("a receipt's additions, worked out by hand", () => {
     },
   );
 });
+
+const randomFrom = (seed: number): (() => number) => {
+  let state = seed;
+  return () => {
+    state = (state * 48271) % 2147483647;
+    return state / 2147483647;
+  };
+};
+
+const pick = <T>(from: readonly T[], random: () => number): T =>
+  from[Math.floor(random() * from.length)] as T;
+
+const shuffled = <T>(all: readonly T[], random: () => number): T[] =>
+  all
+    .map((one) => ({ one, at: random() }))
+    .sort((left, right) => left.at - right.at)
+    .map(({ one }) => one);
+
+type Under = { line: Line; unsure: boolean }[];
+
+const caseOf = (
+  lines: readonly Under[],
+  additions: Case["additions"],
+): Case => {
+  const given = lines.flatMap((under, item) => [
+    { line: [null, null, 1000 * (item + 1)] as Line, unsure: false },
+    ...under,
+  ]);
+  return {
+    id: "any",
+    why: "any",
+    key: lines.map((_, item) => [null, null, 1000 * (item + 1)]),
+    additions,
+    given: given.map(({ line }) => line),
+    unsure: given.flatMap(({ unsure }, at) => (unsure ? [at] : [])),
+    expect: cases[0]?.expect as Case["expect"],
+  };
+};
+
+describe("the order of the lines", () => {
+  const random = randomFrom(26);
+  const lineOf = (): Line => [
+    pick([null, 1, 2], random),
+    pick([null, 0, 500], random),
+    pick([null, 0, 500], random),
+  ];
+  const several = <T>(most: number, make: () => T): T[] =>
+    Array.from({ length: Math.floor(random() * (most + 1)) }, make);
+
+  it("decides nothing, and neither does that of the additions", () => {
+    let told = 0;
+    for (let run = 0; run < 1500; run += 1) {
+      const items = [0, 1].slice(0, 1 + Math.floor(random() * 2));
+      const lines = items.map(() =>
+        several(4, () => ({ line: lineOf(), unsure: random() < 0.4 })),
+      );
+      const additions = items.flatMap((item) =>
+        several(4, (): [number, ...Line] => [item, ...lineOf()]),
+      );
+      const one = figuresOf(caseOf(lines, additions));
+      const other = figuresOf(
+        caseOf(
+          lines.map((under) => shuffled(under, random)),
+          shuffled(additions, random),
+        ),
+      );
+      expect(other, JSON.stringify({ lines, additions })).toEqual(one);
+      told += one.told;
+    }
+    expect(told).toBeGreaterThan(500);
+  });
+});

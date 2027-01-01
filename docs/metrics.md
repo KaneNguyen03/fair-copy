@@ -136,7 +136,7 @@ CORD labels what is printed under an item, such as an extra shot or a side dish,
 
 **Who gets which, when lines and additions can be paired in more than one way.** The order of the lines decides nothing. The way is taken in which the most values are the label's; then the one that leaves the fewest values the label lacks; then the one that tells the fewest lines; then the one by which the fewest accepted values leave; then the one with the fewest prices other than nought. What is still alike after that gives the same figures.
 
-**Where it can only err against a reader.** A line for an addition without a price in the label, a line whose item was misread, and a line that the scorer paired with an item the reader left out all stay what they are today. How many additions stand at their price under another item or under none is printed beside the figures.
+**Where it can only err against a reader.** A line for an addition without a price in the label, a line whose item was misread, and a line that the scorer paired with an item the reader left out all stay what they are today. How many lines more would be told if the place did not matter is printed beside the figures.
 
 **Which figure leads.** On calibration and on test, which were seen before this rule was written, the scorer's own figure leads everywhere, and the correction stands in the same sentence. The corrected share never stands alone. The gates of CI stay on the scorer's figures. On the sealed papers the rule is older than the look, and entry 27 may lead with the corrected one.
 

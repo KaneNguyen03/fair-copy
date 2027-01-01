@@ -1,5 +1,5 @@
 {
-  "about": "Plan entry 26b, worked out by hand from the rule in docs/metrics.md, \"A receipt's additions\", before the code. A line is its count, unit price and amount in rupiah; null is not given or not labelled, \"?\" is printed and cannot be read. An addition begins with the place of its item in the key. Every receipt has a total that is given rightly and accepted, which is one more right value. A pair of figures is the scorer's own and the corrected one. Every value is accepted but those of the lines in unsure. \"elsewhere\" counts the additions whose price stands on a made-up line under another item or under none.",
+  "about": "Plan entry 26b, worked out by hand from the rule in docs/metrics.md, \"A receipt's additions\", before the code. A line is its count, unit price and amount in rupiah; null is not given or not labelled, \"?\" is printed and cannot be read. An addition begins with the place of its item in the key. Every receipt has a total that is given rightly and accepted, which is one more right value. A pair of figures is the scorer's own and the corrected one. Every value is accepted but those of the lines in unsure. \"elsewhere\" is how many lines more would be told if the place did not matter.",
   "threshold": 0.5,
   "cases": [
     {
