@@ -10,6 +10,7 @@ MEBIBYTE = 1 << 20
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 FILLER = "Thank you for your order"
 CAPITALS = "H" * 20
+DAMAGED_TEXTS_HELD = MOST_PACKED // (64 << 10)
 Build = Callable[[], bytes]
 
 
@@ -362,6 +363,14 @@ PICTURES: dict[str, tuple[Build, Word | None]] = {
         lambda: png(None, packed_text(MOST_PACKED + 1, bytes(70_000))),
         Word.TOO_MUCH_PACKED,
     ),
+    "a PNG with as many short damaged texts as the bound holds": (
+        lambda: png(None, *([damaged(b"zTXt")] * DAMAGED_TEXTS_HELD)),
+        None,
+    ),
+    "a PNG with one short damaged text more": (
+        lambda: png(None, *([damaged(b"zTXt")] * (DAMAGED_TEXTS_HELD + 1))),
+        Word.TOO_MUCH_PACKED,
+    ),
     "a PNG with a damaged packed text": (lambda: png(None, damaged(b"zTXt")), None),
     "a PNG with a damaged profile": (lambda: png(None, damaged(b"iCCP")), None),
     "a PNG with a text that only says it is packed": (
@@ -423,6 +432,10 @@ DOCUMENTS: dict[str, tuple[Build, Word | None]] = {
     ),
     "a page a point wider than a PNG may be": (
         lambda: pdf((Sheet(width=480_000, height=1),)),
+        Word.TOO_MANY_PIXELS,
+    ),
+    "a page a point taller than a PNG may be": (
+        lambda: pdf((Sheet(width=1, height=480_000),)),
         Word.TOO_MANY_PIXELS,
     ),
     "a large page behind a small one": (

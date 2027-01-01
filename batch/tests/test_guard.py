@@ -443,6 +443,7 @@ OPENED = {
     "damage/document.py: imdecode": (1, OWN),
     "damage/kinds.py: imdecode": (1, OWN),
     "damage/eye.py: imread": (1, OWN),
+    "desk/pictures.py: imdecode": (1, "opens our own page, or one the door let in"),
     "generator/render.py: PdfDocument": (1, OWN),
     "mapper/words.py: PdfDocument": (1, OWN),
     "spike/images.py: open": (1, "cuts a crop out of the picture the door gave"),
@@ -464,8 +465,8 @@ IMPORTED = {
     "cv2": {
         *("damage/command.py", "damage/document.py", "damage/eye.py"),
         *("damage/geometry.py", "damage/hashes.py", "damage/kinds.py"),
-        *("damage/readable.py", "golden/readable.py", "guard/child.py"),
-        *("guard/trial.py", "reader/pictures.py"),
+        *("damage/readable.py", "desk/pictures.py", "golden/readable.py"),
+        *("guard/child.py", "guard/trial.py", "reader/pictures.py"),
     },
     "PIL": {"guard/child.py", "guard/trial.py", "spike/images.py"},
     "pypdfium2": {"generator/render.py", "guard/child.py", "mapper/words.py"},

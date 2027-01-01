@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import struct
@@ -176,6 +177,47 @@ def test_fatura_comes_out_of_its_archive_by_ranges_and_resumes(
     asked = len(server.asked)
     fetch.fetch_fatura(client(), tmp_path, manifest)
     assert len(server.asked) == asked + 2
+
+
+IMAGES = "invoices_dataset_final/images/"
+
+
+def test_single_pictures_of_fatura_are_pinned_when_first_taken(
+    server: Server, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    names = {f"{IMAGES}Template1_Instance{n}.jpg": bytes([n]) * 500 for n in range(3)}
+    serve_fatura(server, monkeypatch, names)
+    wanted = ["Template1_Instance0.jpg", "Template1_Instance2.jpg"]
+    manifest: dict[str, Any] = {"fatura": {}}
+    fetch.fetch_fatura_pictures(client(), tmp_path, manifest, wanted)
+    folder = tmp_path / "fatura-pictures"
+    assert sorted(path.name for path in folder.iterdir()) == wanted
+    assert (folder / wanted[1]).read_bytes() == bytes([2]) * 500
+    pinned = manifest["fatura"]["pictures"]
+    assert [one["path"] for one in pinned] == [IMAGES + name for name in wanted]
+    asked = len(server.asked)
+    fetch.fetch_fatura_pictures(client(), tmp_path, manifest, wanted)
+    assert len(server.asked) == asked + 2
+    pinned[1]["sha256"] = "0" * 64
+    with pytest.raises(Refused, match="differs from the manifest"):
+        fetch.fetch_fatura_pictures(client(), tmp_path, manifest, wanted)
+    with pytest.raises(Refused, match="holds 0 of 1 pictures"):
+        fetch.fetch_fatura_pictures(client(), tmp_path, manifest, ["Template9.jpg"])
+
+
+def test_a_picture_that_lies_there_is_held_against_the_archive_before_it_is_pinned(
+    server: Server, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    name = "Template1_Instance0.jpg"
+    serve_fatura(server, monkeypatch, {f"{IMAGES}{name}": b"from the archive" * 30})
+    folder = tmp_path / "fatura-pictures"
+    folder.mkdir()
+    (folder / name).write_bytes(b"from somewhere else!" * 24)
+    manifest: dict[str, Any] = {"fatura": {}}
+    fetch.fetch_fatura_pictures(client(), tmp_path, manifest, [name])
+    assert (folder / name).read_bytes() == b"from the archive" * 30
+    pinned = hashlib.sha256(b"from the archive" * 30).hexdigest()
+    assert manifest["fatura"]["pictures"][0]["sha256"] == pinned
 
 
 def test_a_path_in_the_archive_that_points_outside_is_refused(
@@ -588,6 +630,7 @@ ALLOWED_KEYS = {
     "cord",
     "fatura",
     "metadata",
+    "pictures",
 }
 
 

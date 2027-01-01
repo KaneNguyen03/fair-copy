@@ -1,0 +1,1043 @@
+import {
+  type CurrencyCode,
+  frozen,
+  homeLocale,
+  parseAmount,
+  parseQuantity,
+  sameValue,
+} from "@fair-copy/core";
+import {
+  paperFrom,
+  paperOf,
+  type Reason,
+  reconcile,
+  type Records,
+} from "@fair-copy/core/reconcile";
+import { build } from "vite";
+import { describe, expect, it } from "vitest";
+import { straight } from "../evals/src/bends.ts";
+import type { Paper } from "../evals/src/choice.ts";
+import { afterTheAnswers } from "../evals/src/reconciliation.ts";
+import { scoreRows } from "../evals/src/rows.ts";
+import {
+  type Answer,
+  type Answers,
+  open,
+  type Opened,
+  type Question,
+  settle,
+  type Settled,
+} from "../site/src/desk/clerk.ts";
+import {
+  fieldAt,
+  hasValue,
+  nameIn,
+  rowIn,
+  rowsOf,
+  withFields,
+  withoutRows,
+} from "../site/src/desk/fields.ts";
+import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
+import { shownFor } from "../site/src/desk/places.ts";
+import { countsOf, rowsOn } from "../site/src/desk/queue.ts";
+import { readable, sentenceOf } from "../site/src/desk/words.ts";
+import {
+  deskPapers,
+  draw,
+  drawn,
+  drawnPath,
+  drawnText,
+  kinds,
+  members,
+  placedPath,
+  report,
+  shares,
+} from "./desk.ts";
+import { papersOf, told } from "./merge.ts";
+import { casesOf, recordsOf, roundsOf } from "./reconcile.ts";
+
+type Files = {
+  readdirSync: (path: string) => string[];
+  readFileSync: (path: string, encoding: "utf8") => string;
+};
+const filesWithoutNodeTypes = "node:fs";
+const { readdirSync, readFileSync }: Files = await import(
+  filesWithoutNodeTypes
+);
+type Commands = {
+  execFileSync: (
+    name: string,
+    given: string[],
+    how: { input: string },
+  ) => object;
+};
+const commandsWithoutNodeTypes = "node:child_process";
+const { execFileSync }: Commands = await import(commandsWithoutNodeTypes);
+const text = (path: string): string => readFileSync(path, "utf8");
+
+const once = <T>(make: () => T): (() => T) => {
+  let made: { value: T } | undefined;
+  return () => (made ??= { value: make() }).value;
+};
+
+const papers = papersOf("calibration");
+const desks = deskPapers(papers);
+const kept = JSON.parse(text(drawnPath)) as Drawn;
+const placed = JSON.parse(text(placedPath)) as Placed[];
+const onDesk = (id: string): DeskPaper => {
+  const paper = kept.papers.find((one) => one.id === id);
+  if (paper === undefined) {
+    throw new Error(`${id} is not on the desk`);
+  }
+  return paper;
+};
+const opened = (paper: DeskPaper): Opened => {
+  const one = open(paper);
+  if (one === null) {
+    throw new Error(`${paper.id} has no reading`);
+  }
+  return one;
+};
+
+describe("the papers of the queue", () => {
+  it("are as many of each kind as the rule gives", () => {
+    expect(Object.fromEntries(shares(members()))).toEqual({
+      cord: 8,
+      fatura: 4,
+      invoice: 5,
+      long: 1,
+      vn1: 4,
+      receipt: 1,
+      order: 1,
+    });
+  });
+
+  it("are all calibration's, each once", () => {
+    const chosen = draw(members());
+    expect(new Set(chosen.map(({ id }) => id)).size).toBe(24);
+    expect(new Set(chosen.map(({ split }) => split))).toEqual(
+      new Set(["calibration"]),
+    );
+  });
+
+  it("stand in the committed file as the draw makes them", () => {
+    expect(text(drawnPath)).toBe(drawnText(drawn()));
+  });
+
+  it("carry FATURA's line with its authors, its licence and what was changed", () => {
+    expect(kept.attribution).toMatch(
+      /^FATURA by Mahmoud Limam.+CC BY 4\.0, https:.+converted.+scaled down\.$/u,
+    );
+  });
+
+  it("have their places in the same order", () => {
+    expect(placed.map(({ id }) => id)).toEqual(kept.papers.map(({ id }) => id));
+  });
+});
+
+const squeezed = (line: string): string =>
+  line.replace(/\s+/gu, " ").replace(/-{2,}/gu, "-").trim();
+
+it("docs/screens.md holds every line of the report", () => {
+  const page = text("docs/screens.md").split("\n").map(squeezed);
+  expect(
+    report()
+      .map(squeezed)
+      .filter((line) => !page.includes(line)),
+  ).toEqual([]);
+});
+
+describe("nothing of a CORD receipt is in what the site is built from", () => {
+  const strings = (value: unknown): string[] =>
+    typeof value === "string"
+      ? [value]
+      : typeof value === "object" && value !== null
+        ? Object.values(value).flatMap(strings)
+        : [];
+  const receipts = papers.filter(({ entry }) => entry.source === "cord");
+  const ofOthers = new Set(
+    papers
+      .filter(({ entry }) => entry.source !== "cord")
+      .flatMap(({ a, b }) => strings([a.document, b.document])),
+  );
+  const wordsOfCore = ["document.schema.json", "reference.json"]
+    .map((name) => text(`core/src/${name}`))
+    .join("");
+  const onlyTheirs = [
+    ...new Set(
+      receipts.flatMap(({ entry, a, b }) => [
+        entry.id,
+        ...strings([a.document, b.document, entry.truth]),
+      ]),
+    ),
+  ].filter(
+    (one) => !ofOthers.has(one) && !wordsOfCore.includes(JSON.stringify(one)),
+  );
+  const findingsIn = (built: string): string[] =>
+    [/cord-(train|valid|test)/u, /currency\W{1,4}IDR/u]
+      .filter((one) => one.test(built))
+      .map(String)
+      .concat(onlyTheirs.filter((one) => built.includes(JSON.stringify(one))));
+
+  it("knows what is theirs", () => {
+    expect(receipts).toHaveLength(100);
+    expect(onlyTheirs.length).toBeGreaterThan(100);
+    const [receipt] = receipts;
+    expect(findingsIn(JSON.stringify(receipt?.a.document))).not.toEqual([]);
+  });
+
+  it("only three counts of them stand in the data", () => {
+    expect(Object.keys(kept)).toEqual([
+      "closed",
+      "records",
+      "attribution",
+      "papers",
+    ]);
+    expect(Object.values(kept.closed).every(Number.isInteger)).toBe(true);
+    expect(new Set(kept.papers.map(({ source }) => source))).toEqual(
+      new Set(["generated", "fatura"]),
+    );
+    expect(findingsIn(text(drawnPath))).toEqual([]);
+    expect(findingsIn(text(placedPath))).toEqual([]);
+  });
+
+  it("no picture is there but of a paper that can be opened", () => {
+    expect(readdirSync("site/public/papers").toSorted()).toEqual(
+      placed
+        .flatMap(({ pages, small }) => [
+          ...pages.map(({ picture }) => picture),
+          small,
+        ])
+        .toSorted(),
+    );
+  });
+
+  it("the built files hold none of it, and the desk runs in a browser", async () => {
+    const result = await build({
+      root: "site",
+      configFile: "site/vite.config.ts",
+      logLevel: "silent",
+      build: {
+        write: false,
+        rollupOptions: {
+          input: ["index.html", "src/desk/data.ts", "src/desk/queue.ts"].map(
+            (name) => `site/${name}`,
+          ),
+          preserveEntrySignatures: "strict",
+        },
+      },
+    });
+    const files = "output" in result ? result.output : [];
+    const built = files
+      .map((file) => (file.type === "chunk" ? file.code : String(file.source)))
+      .join("\n");
+    expect(built).toContain("generated-vn1-000107");
+    expect(built).not.toMatch(/["'`]node:|browser-external/u);
+    expect(findingsIn(built)).toEqual([]);
+    expect(
+      String(
+        execFileSync(
+          "uv",
+          ["run", "python", "tools/cord_lines.py", "--stdin"],
+          { input: built },
+        ),
+      ),
+    ).toBe("no line of CORD\n");
+  });
+});
+
+const truthIn = (
+  { merged }: Opened,
+  { entry, doubtful }: Paper,
+): { hasTheSameLines: boolean; of: (path: string) => string | null } => {
+  const [mine, theirs] = [rowsOf(merged.document), rowsOf(entry.truth)];
+  const hasTheSameLines = mine.length === theirs.length;
+  const partners = new Map(
+    hasTheSameLines
+      ? mine.map((_, row) => [row, row])
+      : scoreRows(
+          theirs as Parameters<typeof scoreRows>[0],
+          mine as Parameters<typeof scoreRows>[1],
+          doubtful,
+          straight,
+        ).truth.flatMap(({ pair }, row) =>
+          pair === null ? [] : [[pair, row]],
+        ),
+  );
+  return {
+    hasTheSameLines,
+    of: (path) => {
+      const row = rowIn(path);
+      if (row === null) {
+        return path;
+      }
+      const partner = partners.get(row);
+      return partner === undefined
+        ? null
+        : `lineItems.${String(partner)}.${nameIn(path)}`;
+    },
+  };
+};
+
+const rightAnswer = (
+  { paper, pathIn }: Opened,
+  path: string,
+  truth: ReturnType<typeof fieldAt>,
+): Answer => {
+  if (!hasValue(truth)) {
+    return { from: "nobody" };
+  }
+  const reader = (["a", "b"] as const).find((one) => {
+    const field = fieldAt(paper.readings[one], pathIn(path)[one]);
+    return hasValue(field) && sameValue(field.value, truth.value);
+  });
+  return reader === undefined ? { typed: truth.text ?? "" } : { from: reader };
+};
+
+const answeredRightly = (
+  one: Opened,
+  paper: Paper,
+  records: Records,
+  asked: (settled: Settled) => Question[] = ({ waitsFor }) => waitsFor,
+): { answers: Answers; settled: Settled } => {
+  const inTruth = truthIn(one, paper);
+  const everyQuantity = rowsOf(one.merged.document).map(
+    (_, row) => `lineItems.${String(row)}.quantity`,
+  );
+  const lookedAt = (paths: readonly string[]): readonly string[] =>
+    !inTruth.hasTheSameLines && paths.some((path) => rowIn(path) !== null)
+      ? [...new Set([...paths, ...everyQuantity])]
+      : paths;
+  let answers: Answers = {};
+  for (;;) {
+    const settled = settle(one, answers, records);
+    const questions = asked(settled);
+    if (questions.length === 0) {
+      return { answers, settled };
+    }
+    if (settled.problems.size > 0) {
+      throw new Error(
+        `${paper.entry.id}: ${[...settled.problems.keys()].join(", ")}`,
+      );
+    }
+    answers = {
+      ...answers,
+      ...Object.fromEntries(
+        lookedAt(questions.map(({ path }) => path)).map((path) => {
+          const there = inTruth.of(path);
+          return there === null
+            ? [`lineItems.${String(rowIn(path))}`, { from: "nobody" } as const]
+            : [path, rightAnswer(one, path, fieldAt(paper.entry.truth, there))];
+        }),
+      ),
+    };
+  }
+};
+
+const withRecords = new Map(
+  papers.flatMap((paper, at) => {
+    const desk = desks[at];
+    return desk?.hasRecords === true
+      ? [[paper.entry.id, { paper, desk, one: opened(desk) }] as const]
+      : [];
+  }),
+);
+const cases = roundsOf.calibration.flatMap((round) => {
+  const records = recordsOf(round);
+  return casesOf(round).flatMap(({ id }) => {
+    const found = withRecords.get(id);
+    return found === undefined ? [] : [{ id, round, records, ...found }];
+  });
+});
+const merged = (paper: Paper): Parameters<typeof reconcile>[0] => {
+  const { document, confidence, evidence } = told(paper);
+  if (document === null) {
+    throw new Error(`${paper.entry.id} has no reading`);
+  }
+  return paperFrom(
+    { document, places: evidence },
+    paper.a.document,
+    paper.b.document,
+    (path) => (confidence[path] ?? 0) >= frozen.threshold,
+  );
+};
+const settledCases = once(() =>
+  cases.map(({ one, paper, records, ...rest }) => ({
+    ...rest,
+    one,
+    paper,
+    records,
+    atOnce: settle(one, {}, records),
+    after: answeredRightly(one, paper, records),
+  })),
+);
+
+describe("the desk decides as core does", () => {
+  it("accepts what the merge accepts, without the readers' own figures", () => {
+    expect(
+      papers.flatMap((paper, at) => {
+        const { evidence, confidence } = told(paper);
+        const desk = desks[at];
+        const mine = desk === undefined ? null : open(desk);
+        const theirs = evidence
+          .map(({ path }) => path)
+          .filter((path) => (confidence[path] ?? 0) >= frozen.threshold);
+        return JSON.stringify([...(mine?.accepted ?? [])]) ===
+          JSON.stringify(theirs)
+          ? []
+          : [paper.entry.id];
+      }),
+    ).toEqual([]);
+  });
+
+  it("over every dealt case of calibration, before any answer", () => {
+    expect(settledCases()).toHaveLength(516);
+    expect(
+      settledCases().flatMap(({ id, round, paper, records, atOnce }) =>
+        JSON.stringify(atOnce.decided) ===
+        JSON.stringify(reconcile(merged(paper), records))
+          ? []
+          : [`${id} in ${round}`],
+      ),
+    ).toEqual([]);
+  });
+
+  it("and after a clerk who answers rightly", () => {
+    expect(
+      settledCases().flatMap(({ id, round, paper, records, after }) => {
+        const { decision, reasons } = afterTheAnswers(
+          merged(paper),
+          records,
+          paperOf(paper.entry.truth),
+          "answers rightly",
+        );
+        return JSON.stringify(after.settled.decided) ===
+          JSON.stringify({ decision, reasons })
+          ? []
+          : [`${id} in ${round}`];
+      }),
+    ).toEqual([]);
+  });
+
+  it("lets one paper pass without a person, and only against round 2", () => {
+    const passing = roundsOf.calibration.flatMap((round) => {
+      const records = recordsOf(round);
+      return desks.flatMap((desk) =>
+        ["matches", "settled"].includes(
+          settle(opened(desk), {}, records).standing,
+        )
+          ? [`${desk.id} against ${round}`]
+          : [],
+      );
+    });
+    expect(passing).toEqual(["generated-000457 against calibration-2"]);
+  });
+
+  it("with every way to answer used", () => {
+    const given = settledCases().flatMap(({ after }) =>
+      Object.entries(after.answers).map(([path, answer]) =>
+        "typed" in answer
+          ? "typed"
+          : path === `lineItems.${String(rowIn(path))}`
+            ? "line dropped"
+            : answer.from,
+      ),
+    );
+    expect(new Set(given)).toEqual(
+      new Set(["a", "b", "typed", "nobody", "line dropped"]),
+    );
+  });
+});
+
+const reasonsSeen = once((): Reason[] =>
+  settledCases().flatMap(({ atOnce, after }) => [
+    ...(atOnce.decided?.reasons ?? []),
+    ...(after.settled.decided?.reasons ?? []),
+  ]),
+);
+
+const pieces = (
+  told: string,
+  shown: string,
+  number: RegExp,
+): [string[], string][] | null => {
+  const found: [string[], string][] = [];
+  let [from, at] = [0, 0];
+  const between = (upTo: number): boolean => {
+    const same = told.slice(from, upTo);
+    const is = shown.startsWith(same, at);
+    at += same.length;
+    return is;
+  };
+  for (const match of told.matchAll(number)) {
+    if (!between(match.index)) {
+      return null;
+    }
+    from = match.index + match[0].length;
+    const [next = ""] = told.slice(from).split(number);
+    const end = next === "" ? shown.length : shown.indexOf(next, at + 1);
+    found.push([[...match], shown.slice(at, end)]);
+    at = end;
+  }
+  return between(told.length) && at === shown.length ? found : null;
+};
+
+const readBack = (rule: Reason["rule"], [found, shown]: [string[], string]) => {
+  const [whole = "", minor = "", code = ""] = found;
+  if (rule === "line items") {
+    const read = parseQuantity(shown, {
+      locale: "en-GB",
+      currency: null,
+      country: "GB",
+    });
+    return read.kind === "ok" && read.value.milli === Number(whole);
+  }
+  const currency = code as CurrencyCode;
+  const read = parseAmount(shown, {
+    locale: homeLocale[currency],
+    currency,
+    country: null,
+  });
+  return (
+    read.kind === "ok" &&
+    sameValue(read.value, { minor: Number(minor), currency })
+  );
+};
+
+describe("the numbers in core's reasons", () => {
+  const numbersIn: Record<string, RegExp> = {
+    "line items": /-?\d+/gu,
+    supplier: /(?!)/gu,
+    "bank account": /(?!)/gu,
+  };
+  const amounts = /(-?\d+) (VND|IDR|GBP|USD|EUR)\b/gu;
+
+  it("are the only thing that changes, and each reads back as it was", () => {
+    let numbers = 0;
+    const wrong = reasonsSeen().flatMap((reason) => {
+      const shown = readable(reason, "en-GB");
+      const { rule } = reason;
+      const sides = (["paper", "record"] as const).map((side) =>
+        pieces(reason[side], shown[side], numbersIn[rule] ?? amounts),
+      );
+      numbers += sides.flatMap((side) => side ?? []).length;
+      const isWhole =
+        JSON.stringify({ ...shown, paper: "", record: "" }) ===
+        JSON.stringify({ ...reason, paper: "", record: "" });
+      return isWhole &&
+        sides.every(
+          (side) => side?.every((piece) => readBack(rule, piece)) === true,
+        )
+        ? []
+        : [[reason, shown]];
+    });
+    expect(wrong).toEqual([]);
+    expect(reasonsSeen().length).toBeGreaterThan(1000);
+    expect(numbers).toBeGreaterThan(1000);
+    expect(new Set(reasonsSeen().map(({ rule }) => rule)).size).toBe(8);
+  });
+
+  it("are written as the paper's own country writes them", () => {
+    const reason: Reason = {
+      rule: "line items",
+      level: "look",
+      state: "told",
+      paper: "5500, 1250000",
+      record: "5000 ordered, 5500 received",
+      id: "order 1",
+      waitsFor: [],
+      unchecked: [],
+      oneReadingFits: false,
+    };
+    expect(readable(reason, "vi-VN")).toMatchObject({
+      paper: "5,5, 1.250",
+      record: "5 ordered, 5,5 received",
+    });
+    expect(readable(reason, "en-GB")).toMatchObject({
+      paper: "5.5, 1,250",
+      record: "5 ordered, 5.5 received",
+    });
+  });
+
+  it("read as a person writes them", () => {
+    const reason: Reason = {
+      rule: "duplicate",
+      level: "hold",
+      state: "in doubt",
+      paper:
+        "number A reads 12 USD-9, B reads 12; total A reads 418000 GBP, B reads 34920720 VND",
+      record: "number 12 USD; total 413000 GBP; date 2026-07-09",
+      id: "invoice 3",
+      waitsFor: ["total"],
+      unchecked: [],
+      oneReadingFits: false,
+    };
+    expect(sentenceOf(reason, "en-GB")).toBe(
+      "duplicate, in doubt. The paper: number A reads 12 USD-9, B reads 12; total A reads £4,180.00, B reads 34.920.720 ₫. The record: number 12 USD; total £4,130.00; date 2026-07-09 (invoice 3). Please check the total.",
+    );
+  });
+});
+
+describe("the clerk", () => {
+  const { records } = kept;
+  const waitingForOne = opened(onDesk("generated-vn1-000095"));
+  const settledWith = (one: Opened, answers: Answers): Settled =>
+    settle(one, answers, records);
+
+  it("releases a paper only when it matches and nothing is left to ask", () => {
+    const ends = kept.papers
+      .filter(({ hasRecords }) => hasRecords)
+      .map((desk) => {
+        const found = withRecords.get(desk.id);
+        if (found === undefined) {
+          throw new Error(desk.id);
+        }
+        const { one, paper } = found;
+        const standing = (asked?: (settled: Settled) => Question[]) =>
+          answeredRightly(one, paper, records, asked).settled.standing;
+        const { decided } = answeredRightly(one, paper, records).settled;
+        return [
+          decided?.decision,
+          standing(),
+          standing(({ open: left }) => left),
+        ].join(", then ");
+      });
+    const times = <T>(count: number, one: T): T[] =>
+      Array.from({ length: count }, () => one);
+    expect(ends.toSorted()).toEqual([
+      ...times(3, "auto-accepted, then needs review, then matches"),
+      ...times(2, "needs review, then needs review, then needs review"),
+      ...times(5, "on hold, then on hold, then on hold"),
+    ]);
+  });
+
+  it("is asked first for what the decision waits for, and each answer moves it", () => {
+    const before = settledWith(waitingForOne, {});
+    const [first] = before.waitsFor;
+    expect(before.open.slice(0, before.waitsFor.length)).toEqual(
+      before.waitsFor,
+    );
+    const after = settledWith(waitingForOne, {
+      [first?.path ?? ""]: { from: "b" },
+    });
+    expect(after.open).toHaveLength(before.open.length - 1);
+    expect(after.waitsFor.map(({ path }) => path)).not.toContain(first?.path);
+    expect(before.decided).not.toEqual(after.decided);
+  });
+
+  it("keeps a question open when what was typed is no value, and says why", () => {
+    const before = settledWith(waitingForOne, {});
+    const typed = (text: string) =>
+      settledWith(waitingForOne, { total: { typed: text } });
+    for (const text of ["", "twelve", "12,34.56,7", "9".repeat(4000)]) {
+      const { problems, decided, document } = typed(text);
+      expect(problems.get("total")?.kind).toBe("invalid");
+      expect(decided).toEqual(before.decided);
+      expect(document).toEqual(before.document);
+    }
+    const { problems, document } = typed(" 34.920.720 ");
+    expect(problems.size).toBe(0);
+    expect(fieldAt(document, "total")?.value).toEqual({
+      minor: 34920720,
+      currency: "VND",
+    });
+  });
+
+  const end = (
+    one: Opened,
+    from: Records,
+    answer: (question: Question) => Answer,
+  ): { answers: Answers; settled: Settled } => {
+    let answers: Answers = {};
+    for (;;) {
+      const settled = settle(one, answers, from);
+      const asked = settled.open.filter(({ path }) => !(path in answers));
+      if (asked.length === 0) {
+        return { answers, settled };
+      }
+      answers = {
+        ...answers,
+        ...Object.fromEntries(asked.map((one) => [one.path, answer(one)])),
+      };
+    }
+  };
+  const takesB = ({ b }: Question): Answer => ({
+    from: hasValue(b) ? "b" : "nobody",
+  });
+
+  it.each([
+    ["generated-000338", "total", "banana", "matches", "invalid"],
+    ["generated-000338", "issueDate", "31/02/2026", "matches", "invalid"],
+    ["fatura-42-185", "issueDate", "03/04/2016", "settled", "ambiguous"],
+  ] as const)(
+    "%s: an accepted %s that is disputed with %s holds the paper",
+    (id, path, typed, before, kind) => {
+      const one = opened(onDesk(id));
+      const { answers, settled } =
+        before === "matches"
+          ? end(one, records, takesB)
+          : end(one, records, () => ({ from: "nobody" }));
+      expect(one.accepted.has(path)).toBe(true);
+      expect(settled.standing).toBe(before);
+      const disputed = settle(one, { ...answers, [path]: { typed } }, records);
+      expect(disputed.standing).toBe("needs review");
+      expect(disputed.problems.get(path)?.kind).toBe(kind);
+      expect(disputed.open).toMatchObject([
+        { path, why: "an answer that is not taken" },
+      ]);
+      expect(disputed.decided).toEqual(settled.decided);
+      expect(disputed.document).toEqual(settled.document);
+      expect(settle(one, answers, records)).toEqual(settled);
+      const typedRight = settle(
+        one,
+        { ...answers, [path]: { from: "a" } },
+        records,
+      );
+      expect(typedRight.open).toEqual([]);
+      expect(typedRight.standing).toBe(before);
+    },
+  );
+
+  it("does not release what does not add up", () => {
+    const held = cases.flatMap(({ id, one, records: from }) => {
+      const { settled } = end(one, from, takesB);
+      return settled.decided?.decision === "auto-accepted" &&
+        settled.open.length === 0 &&
+        settled.marks.length > 0
+        ? [{ id, standing: settled.standing }]
+        : [];
+    });
+    expect(held).toHaveLength(11);
+    expect(new Set(held.map(({ id }) => id)).size).toBe(7);
+    expect(new Set(held.map(({ standing }) => standing))).toEqual(
+      new Set(["needs review"]),
+    );
+  });
+
+  it("calls a paper without records settled and never a match", () => {
+    const ends = desks
+      .filter(({ hasRecords }) => !hasRecords)
+      .map((desk) => end(opened(desk), records, takesB).settled.standing);
+    expect(new Set(ends)).toEqual(new Set(["settled", "needs review"]));
+  });
+
+  it("asks for a field the paper needs and neither reader gives", () => {
+    const desk = onDesk("generated-000049");
+    const without = (document: DeskPaper["readings"]["a"]) =>
+      document === null
+        ? null
+        : withFields(document, new Map([["total", { status: "absent" }]]));
+    const { a, b } = desk.readings;
+    const one = opened({
+      ...desk,
+      readings: { a: without(a), b: without(b) },
+    });
+    expect(one.questions.filter(({ path }) => path === "total")).toMatchObject([
+      { why: "neither reader gives it" },
+    ]);
+    expect(opened(desk).questions.some(({ path }) => path === "total")).toBe(
+      false,
+    );
+  });
+
+  it("gives the ways in which a text can be read", () => {
+    const one = opened(onDesk("fatura-42-185"));
+    const { problems } = settledWith(one, {
+      issueDate: { typed: "03/04/2016" },
+    });
+    expect(problems.get("issueDate")).toEqual({
+      kind: "ambiguous",
+      candidates: ["2016-04-03", "2016-03-04"],
+    });
+  });
+
+  it("cannot take a reading that a reader did not give", () => {
+    const missing = waitingForOne.questions.find(({ a }) => !hasValue(a));
+    expect(missing).toBeDefined();
+    const { problems, open: left } = settledWith(waitingForOne, {
+      [missing?.path ?? ""]: { from: "a" },
+    });
+    expect(problems.get(missing?.path ?? "")?.kind).toBe("invalid");
+    expect(left.map(({ path }) => path)).toContain(missing?.path);
+  });
+
+  it("leaves the marks of the other lines where they were when one is dropped", () => {
+    const ofOneLine = ({ marks }: Settled): string[] =>
+      marks.flatMap(({ flag, paths }) => {
+        const [row, ...others] = new Set(paths.map(rowIn));
+        return typeof row === "number" && row > 0 && others.length === 0
+          ? [`${flag.rule} ${paths.join(" ")}`]
+          : [];
+      });
+    const marked = desks
+      .map(opened)
+      .filter((one) => ofOneLine(settledWith(one, {})).length > 0);
+    expect(marked.length).toBeGreaterThan(5);
+    for (const one of marked) {
+      const after = settledWith(one, { "lineItems.0": { from: "nobody" } });
+      expect(ofOneLine(after)).toEqual(ofOneLine(settledWith(one, {})));
+    }
+  });
+
+  it("drops a line with all its questions", () => {
+    const one = opened(onDesk("generated-000070"));
+    const before = settledWith(one, {});
+    const row = rowIn(
+      before.open.find(({ path }) => rowIn(path) !== null)?.path ?? "",
+    );
+    const after = settledWith(one, {
+      [`lineItems.${String(row)}`]: { from: "nobody" },
+    });
+    expect(rowsOf(after.document)).toHaveLength(
+      rowsOf(before.document).length - 1,
+    );
+    expect(after.open.map(({ path }) => rowIn(path))).not.toContain(row);
+    expect(after.marks.flatMap(({ paths }) => paths.map(rowIn))).not.toContain(
+      row,
+    );
+  });
+
+  it("works on a paper that one reader gave nothing for", () => {
+    const silent = desks.filter(
+      ({ readings }) => readings.a === null || readings.b === null,
+    );
+    expect(silent.map(({ refused }) => refused.b)).toEqual([
+      "the answer was cut off at the limit",
+      "the answer was cut off at the limit",
+    ]);
+    for (const desk of silent) {
+      const one = opened(desk);
+      expect(one.accepted.size).toBe(0);
+      expect(one.questions.length).toBeGreaterThan(0);
+      expect(one.questions.every(({ b }) => b === null)).toBe(true);
+    }
+    const [desk] = silent;
+    expect(
+      desk === undefined
+        ? undefined
+        : open({ ...desk, readings: { a: null, b: null } }),
+    ).toBeNull();
+  });
+});
+
+describe("the queue", () => {
+  const before = rowsOn(kept, {});
+
+  it("stands with those on hold first, then those with records", () => {
+    const groups = before.map(({ paper, settled }) =>
+      settled?.standing === "on hold" ? 0 : paper.hasRecords ? 1 : 2,
+    );
+    expect(groups).toEqual(groups.toSorted());
+    expect(new Set(groups)).toEqual(new Set([0, 1, 2]));
+  });
+
+  it("counts what the page says", () => {
+    expect(countsOf(before)).toEqual({
+      papers: 16,
+      values: 729,
+      alike: 520,
+      open: before.reduce(
+        (sum, { settled }) => sum + (settled?.open.length ?? 0),
+        0,
+      ),
+      onHold: 3,
+      withRecords: 10,
+      waitForNothing: 2,
+      waitForOne: 6,
+      waitForMore: 2,
+    });
+    expect(kept.closed).toEqual({ papers: 8, values: 126, alike: 47 });
+  });
+
+  it("counts anew with one paper fewer, and after one answer more", () => {
+    const fewer = countsOf(
+      rowsOn({ ...kept, papers: kept.papers.slice(1) }, {}),
+    );
+    expect(fewer.papers).toBe(15);
+    expect(fewer.values).toBeLessThan(729);
+    const one = before.find(({ settled }) => settled?.waitsFor.length === 1);
+    const path = one?.settled?.waitsFor[0]?.path ?? "";
+    const answer: Answer = hasValue(one?.settled?.waitsFor[0]?.b ?? null)
+      ? { from: "b" }
+      : { from: "nobody" };
+    const after = rowsOn(kept, { [one?.paper.id ?? ""]: { [path]: answer } });
+    expect(countsOf(after).waitForOne).toBe(5);
+    expect(after.map(({ paper }) => paper.id)).toEqual(
+      before.map(({ paper }) => paper.id),
+    );
+  });
+});
+
+describe("where a question points", () => {
+  const kindsShown = kept.papers.map((desk) => {
+    const one = opened(desk);
+    const places = placed.find(({ id }) => id === desk.id);
+    if (places === undefined) {
+      throw new Error(`${desk.id} has no places`);
+    }
+    return { one, places };
+  });
+
+  it("is A's place, the table's strip or the page, and never B's", () => {
+    const shown = kindsShown.flatMap(({ one, places }) =>
+      one.questions.map(({ path, a }) => ({
+        path,
+        a,
+        how: shownFor(one, places, path),
+      })),
+    );
+    expect(new Set(shown.map(({ how }) => how.kind))).toEqual(
+      new Set(["place", "table", "page"]),
+    );
+    expect(
+      shown.filter(({ how, a }) => how.kind === "place" && a === null),
+    ).toEqual([]);
+    expect(
+      shown.filter(
+        ({ how, path }) => how.kind === "table" && rowIn(path) === null,
+      ),
+    ).toEqual([]);
+  });
+
+  it("is found by A's own number of the line, where the merge has another", () => {
+    const [first] = kindsShown.filter(({ places }) => places.table.length > 0);
+    if (first === undefined) {
+      throw new Error("no paper has a table");
+    }
+    const { paper } = first.one;
+    const { a, b } = paper.readings;
+    if (a === null) {
+      throw new Error(`${paper.id} has no reading of A`);
+    }
+    const one = opened({
+      ...paper,
+      readings: { a: withoutRows(a, new Set([0])), b },
+    });
+    const inA = "lineItems.0.amount";
+    const path = one.merged.places
+      .map((place) => place.path)
+      .find((merged) => one.pathIn(merged).a === inA);
+    expect(path).toBe("lineItems.1.amount");
+    const place = [1, 0.1, 0.1, 0.2, 0.1, 0.2, 0.2, 0.1, 0.2];
+    const placesOfA = { ...first.places, values: { [inA]: [place] } };
+    expect(shownFor(one, placesOfA, path ?? "")).toEqual({
+      kind: "place",
+      places: [place],
+    });
+    expect(shownFor(one, placesOfA, inA).kind).not.toBe("place");
+  });
+
+  it("names the value that each reader gave, on every paper", () => {
+    const wrong = desks.flatMap((desk) => {
+      const { merged, pathIn } = opened(desk);
+      return merged.places.flatMap(({ path, situation }) => {
+        const shown = fieldAt(merged.document, path)?.value;
+        const given = (reader: "a" | "b"): "shown" | "another" | "none" => {
+          const field = fieldAt(desk.readings[reader], pathIn(path)[reader]);
+          return !hasValue(field)
+            ? "none"
+            : sameValue(field.value, shown)
+              ? "shown"
+              : "another";
+        };
+        const both = [given("a"), given("b")].join(" and ");
+        const isRight = {
+          same: ["shown and shown", "shown and another", "another and shown"],
+          differ: ["shown and another", "another and shown"],
+          "only A": ["shown and none"],
+          "only B": ["none and shown"],
+        }[situation].includes(both);
+        return isRight ? [] : [`${desk.id} ${path} ${situation}`];
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it("carries the readings of its own line, on every paper", () => {
+    let elsewhere = 0;
+    const wrong = desks.flatMap((desk) => {
+      const one = opened(desk);
+      const situations = new Map(
+        one.merged.places.map(({ path, situation }) => [path, situation]),
+      );
+      return one.questions.flatMap(({ path, a, b }) => {
+        const inA = one.pathIn(path).a;
+        elsewhere += inA !== path || one.pathIn(path).b !== path ? 1 : 0;
+        const shown = fieldAt(one.merged.document, path)?.value;
+        const has = [a, b].map(
+          (field) => hasValue(field) && sameValue(field.value, shown),
+        );
+        const isRight = {
+          differ: has[0] !== has[1] && hasValue(a) && hasValue(b),
+          "only A": has[0] === true && !hasValue(b),
+          "only B": has[1] === true && !hasValue(a),
+          same: false,
+          none: !hasValue(a) && !hasValue(b),
+        }[situations.get(path) ?? "none"];
+        return isRight ? [] : [`${desk.id} ${path}`];
+      });
+    });
+    expect(wrong).toEqual([]);
+    expect(elsewhere).toBeGreaterThan(500);
+  });
+
+  it("shows every box of a value that stands on several lines", () => {
+    const several = kindsShown.flatMap(({ one, places }) =>
+      one.merged.places.flatMap(({ path }) => {
+        const inA = places.values[one.pathIn(path).a ?? ""] ?? [];
+        return inA.length > 1 ? [[shownFor(one, places, path), inA]] : [];
+      }),
+    );
+    expect(several.length).toBeGreaterThan(20);
+    for (const [shown, inA] of several) {
+      expect(shown).toEqual({ kind: "place", places: inA });
+    }
+  });
+
+  it("lies on the page", () => {
+    const edges = placed.flatMap(({ pages, values, table }) =>
+      [...Object.values(values).flat(), ...table].map(
+        ([page = 0, ...rest]) => ({
+          isPage: page >= 1 && page <= pages.length,
+          rest,
+        }),
+      ),
+    );
+    expect(edges.every(({ isPage }) => isPage)).toBe(true);
+    expect(
+      edges.flatMap(({ rest }) => rest).filter((edge) => edge < 0 || edge > 1),
+    ).toEqual([]);
+  });
+
+  it("is the page when the table's first or last line has no place", () => {
+    const found = kindsShown.find(({ places }) => places.table.length > 0);
+    if (found === undefined) {
+      throw new Error("no paper has a table");
+    }
+    const { one, places } = found;
+    const last = Math.max(
+      ...one.merged.places.map(({ path }) => rowIn(path) ?? 0),
+    );
+    const inA = one.merged.places
+      .filter(({ path }) => rowIn(path) === last)
+      .map(({ path }) => one.pathIn(path).a);
+    const values = Object.fromEntries(
+      Object.entries(places.values).filter(([path]) => !inA.includes(path)),
+    );
+    const path = `lineItems.${String(last)}.quantity`;
+    expect(shownFor(one, { ...places, values }, path).kind).toBe("page");
+    expect(
+      shownFor(
+        one,
+        { ...places, values: { ...values, [inA[0] ?? ""]: [] } },
+        path,
+      ).kind,
+    ).toBe("page");
+  });
+});
+
+it("names every kind of paper", () => {
+  expect(new Set(desks.map(({ kind }) => kind))).toEqual(
+    new Set(Object.keys(kinds)),
+  );
+});

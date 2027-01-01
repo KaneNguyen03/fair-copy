@@ -33,6 +33,7 @@ FATURA_FOLDER = "invoices_dataset_final/"
 FATURA_WANTED = re.compile(
     r"invoices_dataset_final/Annotations/Original_Format/Template\d+_Instance\d+\.json"
 )
+FATURA_IMAGES = "invoices_dataset_final/images/"
 FATURA_TAIL = 65536
 FATURA_SPAN = 4_000_000
 
@@ -194,11 +195,9 @@ def fetch_cord(client: Client, root: Path, manifest: dict[str, object]) -> None:
     entry["files"] = kept_files
 
 
-def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> None:
-    entry = manifest.setdefault(
-        "fatura", {"url": FATURA_URL, "size": FATURA_SIZE, "md5": FATURA_MD5}
-    )
-    assert isinstance(entry, dict)
+def fatura_members(
+    client: Client, entry: dict[str, object]
+) -> tuple[bytes, int, list[Member]]:
     tail_start = FATURA_SIZE - FATURA_TAIL
     tail = client.get(
         FATURA_URL,
@@ -212,6 +211,7 @@ def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> Non
         (offset, offset + size - 1, FATURA_SIZE),
     )
     pinned = entry.get("directory")
+    assert pinned is None or isinstance(pinned, dict)
     matches(pinned, directory, "FATURA's central directory")
     everything = members(directory)
     if len(everything) != count:
@@ -223,6 +223,16 @@ def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> Non
     if strays:
         message = f"FATURA's archive holds a path outside its folder: {strays[0]}"
         raise Refused(message)
+    return directory, offset, everything
+
+
+def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> None:
+    entry = manifest.setdefault(
+        "fatura", {"url": FATURA_URL, "size": FATURA_SIZE, "md5": FATURA_MD5}
+    )
+    assert isinstance(entry, dict)
+    pinned = entry.get("directory")
+    directory, offset, everything = fatura_members(client, entry)
     chosen = [member for member in everything if FATURA_WANTED.fullmatch(member.name)]
     folder = root / "fatura"
     folder.mkdir(parents=True, exist_ok=True)
@@ -264,3 +274,41 @@ def fetch_fatura(client: Client, root: Path, manifest: dict[str, object]) -> Non
             "fetched": entry.get("fetched", date.today().isoformat()),
         }
     )
+
+
+def fetch_fatura_pictures(
+    client: Client, root: Path, manifest: dict[str, object], names: list[str]
+) -> None:
+    entry = manifest["fatura"]
+    assert isinstance(entry, dict)
+    _, offset, everything = fatura_members(client, entry)
+    wanted = {FATURA_IMAGES + name for name in names}
+    chosen = [member for member in everything if member.name in wanted]
+    if len(chosen) != len(wanted):
+        message = f"FATURA's archive holds {len(chosen)} of {len(wanted)} pictures"
+        raise Refused(message)
+    folder = root / "fatura-pictures"
+    folder.mkdir(parents=True, exist_ok=True)
+    kept = {picture["path"]: picture for picture in entry.get("pictures", [])}
+    for first, last, inside in spans(chosen, everything, offset, 0):
+        for member in inside:
+            target = folder / member.name.rsplit("/", 1)[1]
+            if not intact(target, member):
+                data = client.get(
+                    FATURA_URL, "application/octet-stream", (first, last, FATURA_SIZE)
+                )
+                target.write_bytes(unpacked(first, data, member, member.size))
+            body = target.read_bytes()
+            matches(kept.get(member.name), body, member.name, "bytes")
+            kept.setdefault(
+                member.name,
+                {
+                    "path": member.name,
+                    "offset": first,
+                    "length": last - first + 1,
+                    "bytes": len(body),
+                    "sha256": sha256(body),
+                    "fetched": date.today().isoformat(),
+                },
+            )
+    entry["pictures"] = [kept[path] for path in sorted(kept)]
