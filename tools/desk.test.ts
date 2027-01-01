@@ -24,6 +24,7 @@ import { scoreRows } from "../evals/src/rows.ts";
 import {
   type Answer,
   type Answers,
+  askedAgain,
   columnsInDoubt,
   lineFromB,
   open,
@@ -37,6 +38,7 @@ import {
   fieldAt,
   hasValue,
   nameIn,
+  pathsOf,
   rowIn,
   rowsOf,
   withFields,
@@ -1083,6 +1085,32 @@ describe("where a question points", () => {
     expect(wrong).toEqual([]);
   });
 
+  it("says of every value who gives it, as the two readings have it", () => {
+    const wrong = desks.flatMap((desk) => {
+      const one = opened(desk);
+      return pathsOf(one.merged.document).flatMap((path) => {
+        const question = askedAgain(one, path);
+        const given = [question?.a ?? null, question?.b ?? null].map((field) =>
+          hasValue(field) ? "a value" : field?.text === undefined ? "" : "text",
+        );
+        const isRight =
+          {
+            "the readers differ": given.every((side) => side === "a value"),
+            "both readers give it": given.every((side) => side === "a value"),
+            "only A gives it": given[0] === "a value" && given[1] !== "a value",
+            "only B gives it": given[1] === "a value" && given[0] !== "a value",
+            "a text that is no value":
+              !given.includes("a value") && given.includes("text"),
+            "neither reader gives it": given.every((side) => side === ""),
+            "an answer that is not taken": false,
+          }[question?.why ?? "an answer that is not taken"] &&
+          (question?.why === "both readers give it") === one.accepted.has(path);
+        return isRight ? [] : [`${desk.id} ${path} ${String(question?.why)}`];
+      });
+    });
+    expect(wrong).toEqual([]);
+  });
+
   it("carries the readings of its own line, on every paper", () => {
     let elsewhere = 0;
     const wrong = desks.flatMap((desk) => {
@@ -1186,6 +1214,80 @@ describe("what a row says", () => {
       [],
     );
   });
+
+  it.each<[string, string, string, Answers, Reason["rule"], RegExp, string]>([
+    [
+      "two suppliers share the name",
+      "calibration-1",
+      "generated-000360",
+      { supplierName: { from: "b" }, supplierTaxId: { from: "nobody" } },
+      "supplier",
+      /^several fit: /u,
+      "supplier is not one on record, or not only one",
+    ],
+    [
+      "only the delivery differs",
+      "calibration-1",
+      "generated-000039",
+      {},
+      "line items",
+      /; 12000 ordered, 11000 received$/u,
+      "ordered, received and invoiced quantities differ",
+    ],
+    [
+      "core compared what was read",
+      "calibration-1",
+      "generated-000070",
+      { number: { typed: "X-1" } },
+      "duplicate",
+      /^no earlier invoice with what was read$/u,
+      "not fully compared with earlier invoices",
+    ],
+    [
+      "two orders fit",
+      "calibration-3",
+      "generated-000468",
+      {},
+      "no order named",
+      /^2 open orders near this total$/u,
+      "names no order, and perhaps no single one fits",
+    ],
+    [
+      "every quantity is sure and a line is missing",
+      "calibration-1",
+      "generated-000338",
+      { "lineItems.0": { from: "nobody" } },
+      "line items",
+      /^1000 ordered, /u,
+      "quantities not fully compared with the order",
+    ],
+    [
+      "the supplier has no account on record",
+      "calibration-1",
+      "generated-vn1-000113",
+      {
+        supplierTaxId: { from: "nobody" },
+        supplierName: { typed: "Công ty Cổ phần Wận tải Thạch Vĩ" },
+        bankAccount: { from: "b" },
+      },
+      "bank account",
+      /^no account$/u,
+      "bank account is not on record for this supplier",
+    ],
+  ])(
+    "says no more than core found: %s",
+    (_, round, id, answers, rule, record, phrase) => {
+      const found = withRecords.get(id);
+      const reason =
+        found === undefined
+          ? undefined
+          : settle(found.one, answers, recordsOf(round)).decided?.reasons.find(
+              (one) => one.rule === rule,
+            );
+      expect(reason?.record).toMatch(record);
+      expect(reason === undefined ? "" : phraseOf(reason)).toBe(phrase);
+    },
+  );
 
   it("shows, of a value in question, the reading that is right more often", () => {
     const found = rightInQuestion(papers.filter(isOurs));

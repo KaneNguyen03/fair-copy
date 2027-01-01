@@ -214,7 +214,6 @@ input {
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-stamp);
   text-transform: uppercase;
-  white-space: nowrap;
   color: var(--stamp);
   border: var(--stroke-mark) solid currentColor;
   border-radius: var(--radius-stamp);
@@ -241,6 +240,14 @@ input {
   border-width: 0 var(--stroke-mark) var(--stroke-mark) 0;
   rotate: 40deg;
   translate: 0 calc(-1 * var(--space-px));
+}
+
+.clearing {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
 }
 
 .stamp-large {

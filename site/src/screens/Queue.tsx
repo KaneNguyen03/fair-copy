@@ -75,8 +75,8 @@ const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => {
         <p className="lede">
           Two models have read every paper: a text recogniser and a vision
           model. Where both give the same value, it stands: {counts.alike} of{" "}
-          {counts.values} values. You are asked about the rest, and each answer
-          is held against the shop's records at once.
+          {counts.values} values. You are asked about the rest. Where the shop
+          has records, each answer is held against them at once.
         </p>
         {next === null ? null : (
           <p>
@@ -127,12 +127,14 @@ const PaperRow = ({
         loading="lazy"
       />
       <div className="row-words">
-        <h4 lang={name === null ? undefined : languageOf(opened)}>
+        <h4>
           <a href={paperAt(paper.id)}>
             {name === null ? (
               kindOf(paper)
             ) : (
-              <InDoubt isAsked={name.isAsked}>{name.text}</InDoubt>
+              <InDoubt isAsked={name.isAsked}>
+                <span lang={languageOf(opened)}>{name.text}</span>
+              </InDoubt>
             )}
           </a>
         </h4>
@@ -163,19 +165,21 @@ const PaperRow = ({
           <InDoubt isAsked={total.isAsked}>{total.text}</InDoubt>
         )}
       </p>
-      <p className="row-open">
-        <strong>
-          {settled.open.length === 0
-            ? "nothing to answer"
-            : `${String(settled.open.length)} to answer`}
-        </strong>
-        {settled.waitsFor.length === 0 ? null : (
-          <span>the decision waits for {settled.waitsFor.length}</span>
-        )}
-      </p>
-      <p className="row-stands">
-        <Stamp standing={settled.standing} />
-      </p>
+      <div className="row-state">
+        <p className="row-open">
+          <strong>
+            {settled.open.length === 0
+              ? "nothing to answer"
+              : `${String(settled.open.length)} to answer`}
+          </strong>
+          {settled.waitsFor.length === 0 ? null : (
+            <span>the decision waits for {settled.waitsFor.length}</span>
+          )}
+        </p>
+        <p className="row-stands">
+          <Stamp standing={settled.standing} />
+        </p>
+      </div>
     </li>
   );
 };
@@ -268,10 +272,11 @@ export const Queue = ({ rows }: { rows: readonly Row[] }) => {
         })}
         <div className="notes small muted">
           <p>
-            These are calibration papers: the readers were tuned on them and 276
-            others, so they prove nothing about new ones.{" "}
+            These sixteen are calibration papers: on them and 184 others it was
+            set when a reading may stand without a person, and how two readings
+            become one. So they prove nothing about new papers.{" "}
             <a href={rulePage}>A rule written before the draw</a> picked them,
-            not their looks. Our own papers are invented.
+            not their looks. Our own papers and the shop's records are invented.
           </p>
           <p id="credit" ref={credit} tabIndex={-1}>
             <Attribution />

@@ -78,3 +78,32 @@ export const itemsOf = (
       .sort((one, other) => one.line - other.line),
   };
 };
+
+const openIn = (items: Items, line: number): string[] =>
+  allOf(items).flatMap((item) =>
+    item.kind === "line" && item.line === line
+      ? item.questions.map(({ path }) => path)
+      : [],
+  );
+
+export const nextAfter = (
+  given: readonly string[],
+  before: Items,
+  after: Items,
+): string | null => {
+  const [line = null, ...others] = new Set(given.map(rowIn));
+  if (line === null || others.length > 0) {
+    return null;
+  }
+  const [cells, left] = [openIn(before, line), openIn(after, line)];
+  const last = Math.max(...given.map((path) => cells.indexOf(path)));
+  const lines = allOf(after)
+    .filter((item) => item.kind === "line")
+    .sort((one, other) => one.line - other.line);
+  return (
+    cells.slice(last + 1).find((path) => left.includes(path)) ??
+    left[0] ??
+    (lines.find((item) => item.line > line) ?? lines[0])?.path ??
+    null
+  );
+};

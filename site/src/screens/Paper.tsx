@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { Reason } from "@fair-copy/core/reconcile";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import type { Input, Reason } from "@fair-copy/core/reconcile";
 import { paperAt, queueAt } from "../desk/address.ts";
 import {
   type Answer,
   type Answers,
+  askedAgain,
   type Mark,
-  questionAt,
   settle,
   type Settled,
 } from "../desk/clerk.ts";
@@ -18,7 +18,7 @@ import {
   rowIn,
   rowsOf,
 } from "../desk/fields.ts";
-import { allOf, type Item, itemAt, itemsOf } from "../desk/items.ts";
+import { allOf, type Item, itemAt, itemsOf, nextAfter } from "../desk/items.ts";
 import {
   capital,
   counted,
@@ -28,6 +28,7 @@ import {
   languageOf,
   pathLabel,
   phraseOf,
+  refusalOf,
   shownOn,
   spelled,
   totalOn,
@@ -36,16 +37,27 @@ import type { Placed } from "../desk/papers.ts";
 import type { Row } from "../desk/queue.ts";
 import { around } from "../desk/region.ts";
 import { readable } from "../desk/words.ts";
-import { type Give, ItemCard, type Work } from "./Cards.tsx";
-import { InDoubt, Stamp } from "./Marks.tsx";
+import { type Given, ItemCard, typedAt, type Work } from "./Cards.tsx";
+import { InDoubt, Stamp, WithNames } from "./Marks.tsx";
 import { type Box, Credit, PageDialog, PageView } from "./Page.tsx";
 
-const Parts = ({ text }: { text: string }) =>
+const Parts = ({
+  work: { opened, settled },
+  text,
+}: {
+  work: Work;
+  text: string;
+}) =>
   text.split("; ").map((part, at) => (
     <span className="part" key={at}>
-      {part}
+      <WithNames opened={opened} settled={settled} text={part} />
     </span>
   ));
+
+const isOpenOn = ({ waitsFor }: Settled, input: Input): boolean =>
+  waitsFor.some(({ path }) =>
+    input === "quantities" ? nameIn(path) === "quantity" : path === input,
+  );
 
 const ReasonItem = ({ work, reason }: { work: Work; reason: Reason }) => {
   const { paper } = work.opened;
@@ -56,27 +68,34 @@ const ReasonItem = ({ work, reason }: { work: Work; reason: Reason }) => {
     id,
     unchecked,
   } = readable(reason, "en-GB");
+  const waitsFor = reason.waitsFor.filter((input) =>
+    isOpenOn(work.settled, input),
+  );
   return (
     <li className={`reason reason-${level}`}>
       <h3>{capital(phraseOf(reason))}</h3>
       <dl>
-        <dt>The paper</dt>
-        <dd>
-          <Parts text={printed} />
-        </dd>
-        <dt>The record</dt>
-        <dd>
-          <Parts text={record} />
-          {id === null ? null : <span className="muted part">{id}</span>}
-        </dd>
+        <div>
+          <dt>The paper</dt>
+          <dd>
+            <Parts work={work} text={printed} />
+          </dd>
+        </div>
+        <div>
+          <dt>The record</dt>
+          <dd>
+            <Parts work={work} text={record} />
+            {id === null ? null : <span className="muted part">{id}</span>}
+          </dd>
+        </div>
       </dl>
       {reason.oneReadingFits ? (
         <p className="small">One reading is the record's account.</p>
       ) : null}
-      {reason.waitsFor.length === 0 ? null : (
+      {waitsFor.length === 0 ? null : (
         <p className="small">
           Waits for{" "}
-          {reason.waitsFor.map((input, at) => (
+          {waitsFor.map((input, at) => (
             <span key={input}>
               {at === 0 ? null : ", "}
               {input === "quantities" ? (
@@ -120,7 +139,7 @@ const headingOf = ({ decided, standing }: Settled): string => {
   return holds > 0
     ? `On hold for ${holds === 1 ? "one reason" : `${spelled(holds)} reasons`}`
     : standing === "matches"
-      ? "It matches the shop's records"
+      ? "Nothing in the shop's records speaks against it"
       : decided === null
         ? "No records are kept for this paper"
         : "Held against the shop's records";
@@ -138,7 +157,8 @@ const Why = ({ work }: { work: Work }) => {
       <h2 id="why">{headingOf(settled)}</h2>
       {settled.decided === null ? (
         <p className="small muted">
-          Its values are checked against each other and against nothing else.
+          Its values are checked against each other and against general rules,
+          such as the check digits of a tax number.
         </p>
       ) : null}
       {reasons.length === 0 ? null : (
@@ -170,34 +190,52 @@ const Why = ({ work }: { work: Work }) => {
 };
 
 const endOf = ({ standing, decided, marks }: Settled): string => {
-  const phrases = (level: string): string =>
-    (decided?.reasons ?? [])
-      .filter((reason) => reason.level === level)
-      .map(phraseOf)
-      .join(", ");
+  const why = (level: Reason["level"]): string =>
+    [
+      ...new Set([
+        ...(decided?.reasons ?? [])
+          .filter((reason) => reason.level === level)
+          .map(phraseOf),
+        ...(marks.length === 0 ? [] : ["it does not add up"]),
+      ]),
+    ].join("; ");
   return standing === "on hold"
-    ? `It stays on hold: ${phrases("hold")}.`
+    ? `It stays on hold: ${why("hold")}.`
     : standing === "matches"
-      ? "Everything matches the records, so the paper is released."
+      ? "Nothing in the records speaks against it, so the paper is released."
       : standing === "settled"
         ? "The paper is settled. There is no record to hold it against."
-        : marks.length > 0
-          ? "It stays to be looked at: it does not add up."
-          : `It stays to be looked at: ${phrases("look")}.`;
+        : `It stays to be looked at: ${why("look")}.`;
 };
 
-type Given = { key: string; label: string; said: string; paths: string[] };
+type Said = { key: string; label: string; said: ReactNode; paths: string[] };
 
-const saidOf = (answer: Answer, work: Work, path: string): string =>
-  "typed" in answer
-    ? work.settled.problems.has(path)
-      ? `“${answer.typed.trim()}” is not taken, the question stays open`
-      : `${answer.typed.trim()}, typed by you`
-    : answer.from === "nobody"
-      ? "the paper prints none"
-      : `${fieldAt(work.settled.document, path)?.text ?? ""}, as reader ${answer.from.toUpperCase()} has it`;
+const saidOf = (answer: Answer, work: Work, path: string): ReactNode => {
+  const read = (text: string) => (
+    <span lang={languageOf(work.opened)}>{text}</span>
+  );
+  return "typed" in answer ? (
+    work.settled.problems.has(path) ? (
+      <>“{read(answer.typed.trim())}” is not taken, the question stays open</>
+    ) : (
+      <>{read(answer.typed.trim())}, typed by you</>
+    )
+  ) : answer.from === "nobody" ? (
+    "the paper prints none"
+  ) : (
+    <>
+      {read(
+        fieldAt(
+          work.opened.paper.readings[answer.from],
+          work.opened.pathIn(path)[answer.from],
+        )?.text ?? "",
+      )}
+      , as reader {answer.from.toUpperCase()} has it
+    </>
+  );
+};
 
-const givenOn = (work: Work): Given[] => {
+const givenOn = (work: Work): Said[] => {
   const { kind } = work.opened.merged.document;
   const entries = Object.entries(work.answers);
   const isNone = ([path, answer]: [string, Answer]): boolean =>
@@ -235,7 +273,7 @@ const givenOn = (work: Work): Given[] => {
 const takenBack = (paths: readonly string[]): Record<string, null> =>
   Object.fromEntries(paths.map((path) => [path, null]));
 
-const Given = ({ work }: { work: Work }) => {
+const AnsweredByYou = ({ work }: { work: Work }) => {
   const given = givenOn(work);
   return given.length === 0 ? null : (
     <section aria-labelledby="given">
@@ -393,25 +431,15 @@ const Silent = ({ work }: { work: Work }) => {
 };
 
 const againAt = (work: Work, path: string | null): Item | null => {
-  const { opened } = work;
-  const field = fieldAt(opened.merged.document, path);
-  return path === null || field === null
+  const question = path === null ? null : askedAgain(work.opened, path);
+  return question === null
     ? null
-    : {
-        kind: "field",
-        path,
-        question: questionAt(
-          opened.paper,
-          opened.pathIn,
-          path,
-          "neither reader gives it",
-        ),
-      };
+    : { kind: "field", path: question.path, question };
 };
 
 const boxesOn = (
   work: Work,
-  numberOf: (path: string) => number,
+  numberOf: (path: string) => number | null,
   asked: ReadonlySet<string>,
 ): Box[] => {
   const { opened, placed } = work;
@@ -484,51 +512,53 @@ const Head = ({
   const damage = damageOf(paper);
   return (
     <header className="paper-head">
-      <div className="paper-name">
-        <p className="label">
-          {[
-            kindOf(paper),
-            paper.source === "fatura" ? "FATURA" : "invented",
-            ...(damage === null ? [] : [`damaged: ${damage}`]),
-            counted(placed.pages.length, "page"),
-          ].join(" · ")}
-        </p>
-        <h1 className="title" id="title" tabIndex={-1}>
-          {name === null ? (
-            kindOf(paper)
-          ) : (
-            <span lang={languageOf(opened)}>
-              <InDoubt isAsked={name.isAsked}>{name.text}</InDoubt>
-            </span>
-          )}
-        </h1>
-        <p className="paper-number">
-          {fieldLabel("number", opened.merged.document.kind)}{" "}
-          {number === null ? (
-            "not read"
-          ) : (
-            <InDoubt isAsked={number.isAsked}>
-              <span className="figure">{number.text}</span>
-            </InDoubt>
-          )}
-        </p>
-      </div>
-      <div className="paper-stands">
-        <Stamp standing={settled.standing} isLarge />
-        <p className="small">
-          {toAnswer === undefined ? (
-            "Nothing left to answer"
-          ) : (
-            <a href={paperAt(paper.id, toAnswer)}>{leftOn(settled)}</a>
-          )}
-        </p>
-        <p className="figure paper-total">
-          {total === null ? (
-            "no total read"
-          ) : (
-            <InDoubt isAsked={total.isAsked}>{total.text}</InDoubt>
-          )}
-        </p>
+      <div className="paper-words">
+        <div className="paper-name">
+          <p className="label">
+            {[
+              kindOf(paper),
+              paper.source === "fatura" ? "FATURA" : "invented",
+              ...(damage === null ? [] : [`damaged: ${damage}`]),
+              counted(placed.pages.length, "page"),
+            ].join(" · ")}
+          </p>
+          <h1 className="title" id="title" tabIndex={-1}>
+            {name === null ? (
+              kindOf(paper)
+            ) : (
+              <InDoubt isAsked={name.isAsked}>
+                <span lang={languageOf(opened)}>{name.text}</span>
+              </InDoubt>
+            )}
+          </h1>
+          <p className="paper-number">
+            {fieldLabel("number", opened.merged.document.kind)}{" "}
+            {number === null ? (
+              "not read"
+            ) : (
+              <InDoubt isAsked={number.isAsked}>
+                <span className="figure">{number.text}</span>
+              </InDoubt>
+            )}
+          </p>
+        </div>
+        <div className="paper-stands">
+          <Stamp standing={settled.standing} isLarge />
+          <p className="small">
+            {toAnswer === undefined ? (
+              "Nothing left to answer"
+            ) : (
+              <a href={paperAt(paper.id, toAnswer)}>{leftOn(settled)}</a>
+            )}
+          </p>
+          <p className="figure paper-total">
+            {total === null ? (
+              "no total read"
+            ) : (
+              <InDoubt isAsked={total.isAsked}>{total.text}</InDoubt>
+            )}
+          </p>
+        </div>
       </div>
       <a className="paper-small" href={paperAt(paper.id, current, true)}>
         <img
@@ -544,6 +574,13 @@ const Head = ({
   );
 };
 
+const goTo = (address: string): void => {
+  window.location.hash = address;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+};
+
+type Told = { on: Answers; refused: string | null; says: string };
+
 export const Paper = ({
   row,
   rows,
@@ -557,10 +594,10 @@ export const Paper = ({
   answers: Answers;
   path: string | null;
   isPageOpen: boolean;
-  give: Give;
+  give: (given: Given) => Answers;
 }) => {
   const { paper, opened, settled } = row;
-  const [answered, setAnswered] = useState(0);
+  const [told, setTold] = useState<Told | null>(null);
   const questions = useRef<HTMLDivElement>(null);
   const placed = placedBy.get(paper.id);
   const atFirst = useMemo(() => {
@@ -569,30 +606,57 @@ export const Paper = ({
   }, [opened]);
 
   useEffect(() => {
-    if (answered > 0 || path !== null) {
-      questions.current
-        ?.querySelector<HTMLElement>(".card-current h3, .end")
-        ?.focus();
+    if (told === null && path === null) {
+      return;
     }
-  }, [answered, path]);
+    const refused =
+      told !== null && told.refused === path && path !== null
+        ? document.getElementById(typedAt(path))
+        : null;
+    const find = (one: string) =>
+      questions.current?.querySelector<HTMLElement>(one);
+    (
+      refused ??
+      find(".cell-chosen h4") ??
+      find(".card-current h3, .end")
+    )?.focus();
+  }, [told, path]);
 
   if (placed === undefined) {
     return null;
   }
+  const grouped = itemsOf(opened, answers, settled);
+  const answer = (given: Given): void => {
+    const now = give(given);
+    const after = settle(opened, now, drawn.records);
+    const paths = Object.keys(given);
+    const refused = paths.find((one) => after.problems.has(one)) ?? null;
+    const problem = after.problems.get(refused ?? "");
+    const isTakenBack = Object.values(given).every((one) => one === null);
+    const outcome =
+      problem !== undefined
+        ? `Not taken: ${refusalOf(problem)}.`
+        : isTakenBack
+          ? "Taken back."
+          : "Taken.";
+    setTold({
+      on: now,
+      refused,
+      says: `${outcome} ${counted(after.open.length, "question")} left.`,
+    });
+    const next = isTakenBack
+      ? null
+      : nextAfter(paths, grouped, itemsOf(opened, now, after));
+    goTo(paperAt(paper.id, refused ?? next));
+  };
   const work: Work = {
     opened,
     placed,
     answers,
     settled,
-    give: (given, refusedAt) => {
-      give(given);
-      if (refusedAt === undefined) {
-        setAnswered((count) => count + 1);
-      }
-      window.location.hash = paperAt(paper.id, refusedAt);
-    },
+    chosen: path,
+    give: answer,
   };
-  const grouped = itemsOf(opened, answers, settled);
   const { first, rest, lines } = grouped;
   const items = allOf(grouped);
   const wanted = path === null ? null : itemAt(path);
@@ -607,11 +671,16 @@ export const Paper = ({
     ...atFirst,
     ...items.map((item) => item.path).filter((one) => !atFirst.includes(one)),
   ];
-  const numberOf = (one: string): number => numbers.indexOf(one) + 1;
+  const numberOf = (one: string): number | null =>
+    numbers.includes(one) ? numbers.indexOf(one) + 1 : null;
   const asked = new Set(settled.open.map((question) => question.path));
   const boxes = boxesOn(work, numberOf, asked);
-  const inCurrent = boxes.find((box) => itemAt(box.path) === current?.path);
-  const currentPath = path ?? inCurrent?.path ?? null;
+  const inCurrent = boxes.find(
+    (box) => box.number !== null && itemAt(box.path) === current?.path,
+  );
+  const currentPath = boxes.some((box) => box.path === path)
+    ? path
+    : (inCurrent?.path ?? path);
   const list = (some: readonly Item[]) => (
     <ol className="cards">
       {some.map((item) => (
@@ -619,7 +688,7 @@ export const Paper = ({
           <ItemCard
             work={work}
             item={item}
-            number={numberOf(item.path)}
+            number={item === again ? null : numberOf(item.path)}
             isCurrent={item.path === current?.path}
           />
         </li>
@@ -645,16 +714,14 @@ export const Paper = ({
           placed={placed}
           boxes={boxes}
           current={currentPath}
-          isChosen={path !== null || answered > 0}
+          isChosen={path !== null || told !== null}
         />
         <div className="paper-work">
           <Silent work={work} />
           <Why work={work} />
           <div ref={questions} className="questions">
             <p className="visually-hidden" role="status">
-              {answered === 0
-                ? ""
-                : `Taken. ${counted(settled.open.length, "question")} left.`}
+              {told?.on === answers ? told.says : ""}
             </p>
             {items.length === 0 && again === null ? null : (
               <p className="small muted">
@@ -704,7 +771,7 @@ export const Paper = ({
                 <a href={queueAt}>Back to the queue</a>
               </p>
             )}
-            <Given work={work} />
+            <AnsweredByYou work={work} />
           </div>
           <Alike work={work} />
           <Missing work={work} />

@@ -439,6 +439,24 @@ export const rightInQuestion = (
 export const isOurs = ({ entry }: Paper): boolean =>
   entry.source === "generated";
 
+const numbersOnThePages = (placed: readonly Placed[]): string[] => {
+  const count = (of: (one: Placed) => object): number =>
+    placed.reduce((total, one) => total + Object.keys(of(one)).length, 0);
+  const values = count((one) => one.values);
+  return rows(
+    [`A value with a place, on the ${String(placed.length)} papers`, "Of"],
+    [
+      [
+        "a side of its box is free of print, so a number can stand there",
+        partOf(
+          count(({ sides }) => sides),
+          values,
+        ),
+      ],
+    ],
+  );
+};
+
 export const report = (): string[] => {
   const papers = papersOf(split);
   const chosen = new Set(draw(members()).map(({ id }) => id));
@@ -502,6 +520,8 @@ export const report = (): string[] => {
         ],
       ),
     ),
+    "",
+    ...numbersOnThePages(json<Placed[]>(placedPath)),
   ];
 };
 

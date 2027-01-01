@@ -2,14 +2,18 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { App } from "../App.tsx";
 import { paperAt, queueAt } from "../desk/address.ts";
-import { drawn } from "../desk/data.ts";
+import { type Answers, settle } from "../desk/clerk.ts";
+import { drawn, placedBy } from "../desk/data.ts";
+import { hasValue, rowIn } from "../desk/fields.ts";
 import { itemAt } from "../desk/items.ts";
 import { shelfKey } from "../desk/kept.ts";
 import {
   capital,
   fieldLabel,
+  noValueIn,
   phraseOf,
   reasonPhrases,
+  shownOn,
   whyWords,
 } from "../desk/labels.ts";
 import { countsOf, deskOf, rowsOn } from "../desk/queue.ts";
@@ -42,10 +46,110 @@ const wordsOf = (html: string): string =>
   html
     .replace(/<[^>]*>/gu, " ")
     .replace(/&(?:amp|lt|gt|quot|#x27);/gu, (one) => entities[one] ?? one)
-    .replace(/\s+/gu, " ");
-const flat = (text: string): string => text.replace(/\s+/gu, " ").trim();
+    .replace(/\s+/gu, " ")
+    .replace(/ ([,.])/gu, "$1");
+const flat = (text: string): string =>
+  text
+    .replace(/\s+/gu, " ")
+    .replace(/ ([,.])/gu, "$1")
+    .trim();
+
+const openedOn = (id: string) => {
+  const row = rows.find(({ paper }) => paper.id === id);
+  if (row === undefined) {
+    throw new Error(`${id} is not on the desk`);
+  }
+  return row.opened;
+};
+const answeredToTheEnd = (id: string, start: Answers = {}): Answers => {
+  let answers = start;
+  for (;;) {
+    const { open } = settle(openedOn(id), answers, drawn.records);
+    if (open.length === 0) {
+      return answers;
+    }
+    answers = {
+      ...answers,
+      ...Object.fromEntries(
+        open.map(({ path, b }) => [
+          path,
+          { from: hasValue(b) ? ("b" as const) : ("nobody" as const) },
+        ]),
+      ),
+    };
+  }
+};
+const rightName = { typed: "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VĨ" };
+const paperPage = (
+  id: string,
+  answers: Answers = {},
+  path: string | null = null,
+): string => {
+  const [row] = rowsOn([{ opened: openedOn(id), turn: 0 }], drawn.records, {
+    [id]: answers,
+  });
+  return row === undefined
+    ? ""
+    : renderToStaticMarkup(
+        <Paper
+          row={row}
+          rows={rows}
+          answers={answers}
+          path={path}
+          isPageOpen={false}
+          give={() => ({})}
+        />,
+      );
+};
+
+const currentCard = (html: string): string => {
+  const card = html.slice(html.indexOf('<article class="card card-current"'));
+  return card.slice(0, card.indexOf("</article>"));
+};
+
+type Said = { text: string; language: string | undefined };
+const textsIn = (html: string): Said[] => {
+  const languages: (string | undefined)[] = [undefined];
+  return html.split(/(<[^>]*>)/u).flatMap((part) => {
+    if (!part.startsWith("<")) {
+      return part.trim() === ""
+        ? []
+        : [{ text: wordsOf(part), language: languages.at(-1) }];
+    }
+    if (part.startsWith("</")) {
+      languages.pop();
+    } else if (!/^<(?:img|input|br)\b/u.test(part)) {
+      languages.push(/ lang="(\w+)"/u.exec(part)?.[1] ?? languages.at(-1));
+    }
+    return [];
+  });
+};
 
 describe("the queue's page", () => {
+  it("marks each name, number and total in question, and no other", () => {
+    const html = pageAt(queueAt);
+    for (const { paper, settled } of rows) {
+      const row =
+        html
+          .split('<li class="row">')
+          .slice(1)
+          .find((part) => part.includes(`href="${paperAt(paper.id)}"`)) ?? "";
+      const name = shownOn(settled, "supplierName");
+      const number = shownOn(settled, "number");
+      const heading = wordsOf(row.slice(0, row.indexOf("</h4>")));
+      expect(heading.includes("in question")).toBe(name?.isAsked === true);
+      const meta = wordsOf(
+        row.slice(row.indexOf("row-meta"), row.indexOf("row-total")),
+      );
+      expect(meta.includes("in question")).toBe(number?.isAsked === true);
+    }
+    expect(
+      rows.some(
+        ({ settled }) => shownOn(settled, "supplierName")?.isAsked === true,
+      ),
+    ).toBe(true);
+  });
+
   it("counts what the rows hold, and moves with them", () => {
     for (const some of [rows, rows.slice(1), rows.slice(9)]) {
       const { alike, values, open } = countsOf(some);
@@ -136,7 +240,7 @@ describe("a paper's page", () => {
           answers={{}}
           path={null}
           isPageOpen={false}
-          give={() => undefined}
+          give={() => ({})}
         />,
       ),
     );
@@ -163,6 +267,219 @@ describe("a paper's page", () => {
         expect(html).toContain(paperAt(paper.id, itemAt(path)));
       }
     }
+  });
+
+  it("says of every value that stands that both readers give it", () => {
+    let count = 0;
+    for (const { paper, opened } of rows) {
+      for (const path of opened.accepted) {
+        const card = currentCard(paperPage(paper.id, {}, path));
+        expect(card).toContain("Both readers give it");
+        expect(card).not.toContain("Neither reader");
+        expect(card).not.toContain("card-number");
+        count += 1;
+      }
+    }
+    expect(count).toBe(520);
+  });
+
+  it("says that no value was made of a text, and why", () => {
+    let count = 0;
+    for (const { paper, settled } of rows) {
+      for (const { path, a, b } of settled.open) {
+        for (const field of [a, b]) {
+          if (field?.text !== undefined && !hasValue(field)) {
+            const card = wordsOf(currentCard(paperPage(paper.id, {}, path)));
+            expect(card).toContain(`${flat(field.text)}, ${noValueIn(field)}`);
+            count += 1;
+          }
+        }
+      }
+    }
+    expect(count).toBe(44);
+  });
+
+  it("heads and ends each paper with how it stands", () => {
+    const standings = {
+      "on hold": [/On hold for \w+ reasons?/u, /It stays on hold: /u],
+      "needs review": [
+        /Held against the shop's records|No records are kept for this paper/u,
+        /It stays to be looked at: /u,
+      ],
+      matches: [
+        /Nothing in the shop's records speaks against it/u,
+        /Nothing in the records speaks against it, so the paper is released\./u,
+      ],
+      settled: [
+        /No records are kept for this paper/u,
+        /The paper is settled\. There is no record to hold it against\./u,
+      ],
+    } as const;
+    const seen = new Map<string, number>();
+    const starts = (id: string): Answers[] => [
+      {},
+      { "lineItems.0": { from: "nobody" } },
+      ...(id.includes("-vn1-") ? [{ supplierName: rightName }] : []),
+      ...(openedOn(id).paper.hasRecords
+        ? [{ bankAccount: { from: "a" as const } }]
+        : []),
+    ];
+    for (const { paper, opened } of rows) {
+      for (const start of starts(paper.id)) {
+        for (const answers of [start, answeredToTheEnd(paper.id, start)]) {
+          const { standing, open, decided, marks } = settle(
+            opened,
+            answers,
+            drawn.records,
+          );
+          const page = wordsOf(paperPage(paper.id, answers));
+          for (const [other, [heading, end]] of Object.entries(standings)) {
+            const isThis = other === standing;
+            const isSameHeading =
+              other === "settled" && standing === "needs review";
+            if (isThis || !isSameHeading) {
+              expect(
+                heading.test(page) &&
+                  !(other === "needs review" && standing === "settled"),
+              ).toBe(isThis);
+            }
+            expect(end.test(page)).toBe(isThis && open.length === 0);
+          }
+          const level = { "on hold": "hold", "needs review": "look" }[
+            standing as string
+          ];
+          if (open.length === 0 && level !== undefined) {
+            const end = page.slice(page.indexOf("It stays "));
+            for (const reason of decided?.reasons ?? []) {
+              if (reason.level === level) {
+                expect(end).toContain(phraseOf(reason));
+              }
+            }
+            expect(end.includes("it does not add up")).toBe(marks.length > 0);
+          }
+          seen.set(standing, (seen.get(standing) ?? 0) + 1);
+        }
+      }
+    }
+    expect([...seen.keys()].toSorted()).toEqual(
+      Object.keys(standings).toSorted(),
+    );
+  });
+
+  it("waits for nothing when nothing is left to ask", () => {
+    const id = "generated-000338";
+    const answers = {
+      ...answeredToTheEnd(id),
+      "lineItems.0": { from: "nobody" as const },
+    };
+    const { decided } = settle(openedOn(id), answers, drawn.records);
+    expect(decided?.reasons[0]?.waitsFor).toEqual(["quantities"]);
+    const page = wordsOf(paperPage(id, answers));
+    expect(page).toContain("Nothing is left to ask.");
+    expect(page).not.toContain("Waits for");
+    expect(page).toContain(
+      `It stays to be looked at: ${reasonPhrases["line items"]["not told"]}; it does not add up.`,
+    );
+    expect(wordsOf(paperPage("generated-vn1-000095"))).toContain(
+      "Waits for supplier",
+    );
+  });
+
+  it("names beside an answer the reader whose reading it is", () => {
+    for (const reader of ["a", "b"] as const) {
+      for (const { paper, settled } of rows) {
+        const given = settled.open.filter((question) =>
+          hasValue(question[reader]),
+        );
+        const page = wordsOf(
+          paperPage(
+            paper.id,
+            Object.fromEntries(
+              given.map(({ path }) => [path, { from: reader }]),
+            ),
+          ),
+        );
+        for (const question of given) {
+          expect(page).toContain(
+            `${flat(question[reader]?.text ?? "")}, as reader ${reader.toUpperCase()} has it`,
+          );
+        }
+        expect(page).not.toContain(
+          `as reader ${reader === "a" ? "B" : "A"} has it`,
+        );
+      }
+    }
+  });
+
+  it("marks what is Vietnamese, and nothing else, as Vietnamese", () => {
+    const own = /[\u1ea0-\u1ef9ăđơư]/iu;
+    const english =
+      /in question|typed by you|as reader|no value|Line \d|Description|Tax rate|Supplier/u;
+    const pages = rows
+      .filter(({ paper }) => paper.language === "vi")
+      .flatMap(({ paper, settled }) => [
+        paperPage(paper.id),
+        paperPage(
+          paper.id,
+          {
+            ...answeredToTheEnd(paper.id, { supplierName: rightName }),
+            total: { typed: "Một trăm" },
+          },
+          "supplierName",
+        ),
+        ...settled.open.map(({ path }) => paperPage(paper.id, {}, path)),
+      ]);
+    expect(pages.length).toBeGreaterThan(20);
+    for (const { text, language } of [pageAt(queueAt), ...pages].flatMap(
+      textsIn,
+    )) {
+      if (own.test(text)) {
+        expect([text, language]).toEqual([text, "vi"]);
+      }
+      if (english.test(text)) {
+        expect([text, language]).toEqual([text, undefined]);
+      }
+    }
+  });
+
+  it("offers both answers to a column, and the second opens the table", () => {
+    const html = pageAt(paperAt("fatura-42-185"));
+    const card = currentCard(html);
+    expect(wordsOf(card)).toContain("Is there a column “Unit price”?");
+    const cell = paperAt("fatura-42-185", "lineItems.0.unitPrice");
+    expect(card).toMatch(
+      new RegExp(`<a class="button" href="${cell}">There is one</a>`, "u"),
+    );
+    expect(html).not.toContain('<details class="lines" open');
+    const table = pageAt(cell);
+    expect(table).toContain('<details class="lines" open');
+    expect(wordsOf(table.slice(table.indexOf("cell-chosen")))).toMatch(
+      /^cell-chosen"> Unit price/u,
+    );
+  });
+
+  it("shows the record's account on the card of the bank account", () => {
+    const html = pageAt(paperAt("generated-000372", "bankAccount"));
+    expect(wordsOf(currentCard(html))).toContain(
+      "On record GB84EXMP41375301242486 (supplier 3)",
+    );
+  });
+
+  it("cuts a place on page two out of page two", () => {
+    const id = "generated-long-000026";
+    const { accepted, pathIn } = openedOn(id);
+    const placed = placedBy.get(id);
+    let second = 0;
+    for (const path of accepted) {
+      const [place] = placed?.values[pathIn(path).a ?? ""] ?? [];
+      const picture = placed?.pages[(place?.[0] ?? 0) - 1]?.picture;
+      if (picture !== undefined && (place?.[0] === 2 || rowIn(path) === null)) {
+        const card = currentCard(paperPage(id, {}, path));
+        expect(card).toContain(`<img src="papers/${picture}"`);
+        second += place?.[0] === 2 ? 1 : 0;
+      }
+    }
+    expect(second).toBe(20);
   });
 
   it("says which reader is silent, and why", () => {
@@ -193,7 +510,7 @@ describe("a paper's page", () => {
           answers={{}}
           path={null}
           isPageOpen={false}
-          give={() => undefined}
+          give={() => ({})}
         />,
       ),
     );
@@ -227,6 +544,7 @@ describe("a paper's page", () => {
     expect(page).toContain("1 to answer");
     expect(page).toContain("Your answer is not taken");
     expect(html).toContain('value="banana"');
+    expect(page).toContain("Not taken: it is not an amount.");
     expect(page).not.toContain("Released");
   });
 

@@ -1,35 +1,62 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { addressIn, queueAt } from "./desk/address.ts";
-import type { Answer } from "./desk/clerk.ts";
+import type { Answers } from "./desk/clerk.ts";
 import { drawn } from "./desk/data.ts";
+import { titleOf } from "./desk/headline.ts";
 import {
   type Kept,
   putOn,
   type Shelf,
+  shelfKey,
   takeFrom,
   withAnswers,
 } from "./desk/kept.ts";
 import { deskOf, rowsOn } from "./desk/queue.ts";
+import type { Given } from "./screens/Cards.tsx";
 import { Paper } from "./screens/Paper.tsx";
 import { Queue } from "./screens/Queue.tsx";
 
 const desk = deskOf(drawn);
-const ids = desk.map(({ opened }) => opened.paper.id);
+const papers = desk.map(({ opened }) => opened);
+const ids = papers.map(({ paper }) => paper.id);
+const none: Answers = {};
+const isEmpty = (kept: Kept): boolean => Object.keys(kept).length === 0;
+
+type Clearing = { says: string; undo: Kept | null };
 
 export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
-  const [kept, setKept] = useState<Kept>(() =>
-    takeFrom(
-      shelf,
-      drawn.version,
-      desk.map(({ opened }) => opened),
-    ),
+  const [kept, setKept] = useState<Kept>(
+    () => takeFrom(shelf, drawn.version, papers) ?? {},
   );
   const [isKept, setIsKept] = useState(true);
+  const [clearing, setClearing] = useState<Clearing | null>(null);
   const main = useRef<HTMLElement>(null);
   const isFirst = useRef(true);
   const rows = useMemo(() => rowsOn(desk, drawn.records, kept), [kept]);
   const address = addressIn(hash, ids);
   const screen = address.screen === "paper" ? address.id : address.screen;
+  const title = titleOf(address, rows);
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  useEffect(() => {
+    const takeOver = ({ key }: StorageEvent): void => {
+      const theirs =
+        key === null || key === shelfKey
+          ? takeFrom(shelf, drawn.version, papers)
+          : null;
+      if (theirs !== null) {
+        setKept(theirs);
+        setClearing((before) => (isEmpty(theirs) ? before : null));
+      }
+    };
+    window.addEventListener("storage", takeOver);
+    return () => {
+      window.removeEventListener("storage", takeOver);
+    };
+  }, [shelf]);
 
   useEffect(() => {
     if (isFirst.current) {
@@ -43,6 +70,23 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
   const keep = (next: Kept): void => {
     setKept(next);
     setIsKept(putOn(shelf, drawn.version, next));
+  };
+  const latest = (): Kept =>
+    (isKept ? takeFrom(shelf, drawn.version, papers) : null) ?? kept;
+  const giveOn = (id: string, given: Given): Answers => {
+    const next = withAnswers(latest(), id, given);
+    setClearing(null);
+    keep(next);
+    return next[id] ?? none;
+  };
+  const clearOrUndo = (): void => {
+    const undo = clearing?.undo ?? null;
+    setClearing(
+      undo === null
+        ? { says: "Your answers are cleared.", undo: latest() }
+        : { says: "Your answers are back.", undo: null },
+    );
+    keep(undo ?? {});
   };
   const row =
     address.screen === "paper"
@@ -66,17 +110,21 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
             <span className="wordmark-mark" aria-hidden="true" />
             Fair Copy
           </a>
-          {Object.keys(kept).length === 0 ? null : (
-            <button
-              type="button"
-              className="button button-quiet"
-              onClick={() => {
-                keep({});
-              }}
-            >
-              Clear my answers
-            </button>
-          )}
+          <span className="clearing">
+            <span role="status">{clearing?.says}</span>{" "}
+            {isEmpty(kept) && clearing === null ? null : (
+              <button
+                type="button"
+                className="button button-quiet"
+                onClick={(event) => {
+                  clearOrUndo();
+                  event.currentTarget.focus();
+                }}
+              >
+                {clearing?.undo ? "Undo" : "Clear my answers"}
+              </button>
+            )}
+          </span>
         </p>
       </header>
       <main className="page" id="main" ref={main} tabIndex={-1}>
@@ -102,12 +150,10 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
             key={row.paper.id}
             row={row}
             rows={rows}
-            answers={kept[row.paper.id] ?? {}}
+            answers={kept[row.paper.id] ?? none}
             path={address.path}
             isPageOpen={address.isPageOpen}
-            give={(given: Readonly<Record<string, Answer | null>>) => {
-              keep(withAnswers(kept, row.paper.id, given));
-            }}
+            give={(given) => giveOn(row.paper.id, given)}
           />
         )}
       </main>

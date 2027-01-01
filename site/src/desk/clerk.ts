@@ -43,7 +43,8 @@ export type Why =
   | "only B gives it"
   | "a text that is no value"
   | "neither reader gives it"
-  | "an answer that is not taken";
+  | "an answer that is not taken"
+  | "both readers give it";
 
 export type Question = {
   path: string;
@@ -115,6 +116,22 @@ export const questionAt = (
     a: fieldAt(readings.a, places.a),
     b: fieldAt(readings.b, places.b),
   };
+};
+
+export const askedAgain = (
+  { paper, merged, pathIn, questions }: Opened,
+  path: string,
+): Question | null => {
+  if (fieldAt(merged.document, path) === null) {
+    return null;
+  }
+  const again = questionAt(paper, pathIn, path, "neither reader gives it");
+  return (
+    questions.find((one) => one.path === path) ??
+    (hasValue(again.a) && hasValue(again.b)
+      ? { ...again, why: "both readers give it" }
+      : again)
+  );
 };
 
 export const open = (paper: DeskPaper): Opened | null => {

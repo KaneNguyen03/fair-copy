@@ -1,17 +1,14 @@
-import { type FormEvent, type ReactNode, useId } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { paperAt } from "../desk/address.ts";
 import {
   type Answer,
   type Answers,
   lineFromB,
   type Opened,
-  type Problem,
   type Question,
-  settle,
   type Settled,
   withoutColumn,
 } from "../desk/clerk.ts";
-import { drawn } from "../desk/data.ts";
 import { type AnyField, fieldAt, hasValue, rowIn } from "../desk/fields.ts";
 import type { Item } from "../desk/items.ts";
 import {
@@ -19,26 +16,28 @@ import {
   counted,
   fieldLabel,
   languageOf,
+  noValueIn,
   pathLabel,
+  refusalOf,
   whyWords,
 } from "../desk/labels.ts";
 import type { Placed, Reader } from "../desk/papers.ts";
 import { shownFor, tableOf } from "../desk/places.ts";
+import { WithNames } from "./Marks.tsx";
 import { LineCut, PlaceCut, TableCut } from "./Page.tsx";
 
-export type Give = (given: Readonly<Record<string, Answer | null>>) => void;
-type GiveAndStay = (
-  given: Readonly<Record<string, Answer | null>>,
-  refusedAt?: string,
-) => void;
+export type Given = Readonly<Record<string, Answer | null>>;
 
 export type Work = {
   opened: Opened;
   placed: Placed;
   answers: Answers;
   settled: Settled;
-  give: GiveAndStay;
+  chosen: string | null;
+  give: (given: Given) => void;
 };
+
+export const typedAt = (path: string): string => `typed-${path}`;
 
 const snippet = (field: AnyField | null): string | null =>
   field?.text === undefined || field.text === "" ? null : field.text;
@@ -62,7 +61,13 @@ const Reading = ({
     return (
       <p className="reading reading-none">
         <span className="label">{name} reads</span>
-        {text === null ? "nothing" : <s lang={language}>{text}</s>}
+        {field === null || text === null ? (
+          "nothing"
+        ) : (
+          <span className="reading-refused">
+            <s lang={language}>{text}</s>, {noValueIn(field)}
+          </span>
+        )}
       </p>
     );
   }
@@ -79,15 +84,6 @@ const Reading = ({
   );
 };
 
-const problemWith = (
-  { opened, answers }: Work,
-  path: string,
-  typed: string,
-): Problem | undefined =>
-  settle(opened, { ...answers, [path]: { typed } }, drawn.records).problems.get(
-    path,
-  );
-
 const Typing = ({
   work,
   path,
@@ -97,16 +93,14 @@ const Typing = ({
   path: string;
   label: string;
 }) => {
-  const field = useId();
+  const field = typedAt(path);
   const answer = work.answers[path];
   const typed = answer !== undefined && "typed" in answer ? answer.typed : "";
   const problem = work.settled.problems.get(path);
   const use = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
     const text = new FormData(event.currentTarget).get("typed");
-    const given = typeof text === "string" ? text : "";
-    const isRefused = problemWith(work, path, given) !== undefined;
-    work.give({ [path]: { typed: given } }, isRefused ? path : undefined);
+    work.give({ [path]: { typed: typeof text === "string" ? text : "" } });
   };
   return (
     <form className="typing" onSubmit={use} noValidate>
@@ -127,12 +121,9 @@ const Typing = ({
         Use
       </button>
       {problem === undefined ? null : (
-        <p className="problem" id={`${field}-problem`} role="alert">
-          Not taken:{" "}
-          {problem.kind === "ambiguous"
-            ? `it can be read as ${problem.candidates.map((one) => (typeof one === "string" ? one : JSON.stringify(one))).join(" or ")}`
-            : problem.reason}
-          . The question stays open until you mend it or take it back.
+        <p className="problem" id={`${field}-problem`}>
+          Not taken: {refusalOf(problem)}. The question stays open until you
+          mend it or take it back.
         </p>
       )}
     </form>
@@ -148,11 +139,6 @@ const onRecord = (
       waitsFor.some((input) => input === path) && record !== "",
   );
 
-const markOn = ({ settled: { marks } }: Work, path: string): string | null =>
-  marks.find(
-    ({ flag, paths }) => flag.rule === "value-invalid" && paths.includes(path),
-  )?.flag.detail ?? null;
-
 const Ways = ({
   work,
   question: { path, a, b },
@@ -163,7 +149,6 @@ const Ways = ({
   const { opened, give } = work;
   const label = fieldLabel(path, opened.merged.document.kind).toLowerCase();
   const language = languageOf(opened);
-  const wrong = markOn(work, path);
   return (
     <>
       <div className="readings">
@@ -183,7 +168,6 @@ const Ways = ({
           );
         })}
       </div>
-      {wrong === null ? null : <p className="small">{wrong}.</p>}
       <div className="other-ways">
         <Typing work={work} path={path} label={label} />
         <button
@@ -244,14 +228,18 @@ const CardHead = ({
   title,
   why,
 }: {
-  number: number;
+  number: number | null;
   title: string;
   why: string;
 }) => (
-  <header className="card-head">
-    <span className="card-number" aria-hidden="true">
-      {number}
-    </span>
+  <header
+    className={number === null ? "card-head card-head-alone" : "card-head"}
+  >
+    {number === null ? null : (
+      <span className="card-number" aria-hidden="true">
+        {number}
+      </span>
+    )}
     <h3 tabIndex={-1}>{title}</h3>
     <p>{why}</p>
   </header>
@@ -264,9 +252,10 @@ const FieldCard = ({
 }: {
   work: Work;
   question: Question;
-  number: number;
+  number: number | null;
 }) => {
-  const { kind } = work.opened.merged.document;
+  const { opened, settled } = work;
+  const { kind } = opened.merged.document;
   return (
     <>
       <CardHead
@@ -277,7 +266,8 @@ const FieldCard = ({
       <Sight work={work} path={question.path} />
       {onRecord(work, question.path).map(({ record, id }) => (
         <p className="on-record" key={`${record} ${id ?? ""}`}>
-          <span className="label">On record</span> {record}
+          <span className="label">On record</span>{" "}
+          <WithNames opened={opened} settled={settled} text={record} />
           {id === null ? null : <span className="muted"> ({id})</span>}
         </p>
       ))}
@@ -293,7 +283,7 @@ const ColumnCard = ({
 }: {
   work: Work;
   item: Extract<Item, { kind: "column" }>;
-  number: number;
+  number: number | null;
 }) => {
   const { opened, placed, give } = work;
   const { column } = item;
@@ -309,19 +299,26 @@ const ColumnCard = ({
       <TableCut placed={placed} strips={strips} />
       <Larger work={work} path={item.path} />
       <p>
-        If the table prints no such column, one tap answers all of them. Each
-        can still be changed alone. If there is one, go line by line below.
+        If the table prints no such column, one tap answers all of them, and
+        each can still be changed alone. If there is one, the table opens at its
+        first open cell.
       </p>
-      <p>
+      <p className="two-ways">
         <button
           type="button"
-          className="button button-primary"
+          className="button"
           onClick={() => {
             give(withoutColumn(column));
           }}
         >
           The paper has no such column: answer {column.open.length}
         </button>
+        <a
+          className="button"
+          href={paperAt(opened.paper.id, column.open[0] ?? item.path)}
+        >
+          There is one
+        </a>
       </p>
     </>
   );
@@ -346,7 +343,7 @@ const LineCard = ({
 }: {
   work: Work;
   item: Extract<Item, { kind: "line" }>;
-  number: number;
+  number: number | null;
 }) => {
   const { opened, placed, settled, give } = work;
   const { kind } = opened.merged.document;
@@ -396,8 +393,13 @@ const LineCard = ({
       )}
       <ol className="cells">
         {questions.map((question) => (
-          <li key={question.path}>
-            <h4>
+          <li
+            key={question.path}
+            className={
+              question.path === work.chosen ? "cell-chosen" : undefined
+            }
+          >
+            <h4 tabIndex={-1}>
               {fieldLabel(question.path, kind)}{" "}
               <span className="muted">{whyWords[question.why]}</span>
             </h4>
@@ -431,6 +433,7 @@ const titleOf = (item: Item, { opened }: Work): string => {
 };
 
 const gistOf = (item: Item, { opened }: Work): ReactNode => {
+  const language = languageOf(opened);
   if (item.kind === "column") {
     return counted(item.column.open.length, "cell");
   }
@@ -443,23 +446,22 @@ const gistOf = (item: Item, { opened }: Work): ReactNode => {
         .join(", "),
     );
   }
-  const [a, b] = [snippet(item.question.a), snippet(item.question.b)];
-  return (
-    <>
-      {(
-        [
-          ["A", a],
-          ["B", b],
-        ] as const
-      ).map(([name, text]) =>
-        text === null ? null : (
-          <span key={name} className="gist-reading">
-            <span className="label">{name}</span> {text}
-          </span>
-        ),
-      )}
-    </>
-  );
+  return (["a", "b"] as const).map((reader) => {
+    const field = item.question[reader];
+    const text = snippet(field);
+    return text === null ? null : (
+      <span key={reader} className="gist-reading">
+        <span className="label">{reader.toUpperCase()}</span>{" "}
+        {hasValue(field) ? (
+          <span lang={language}>{text}</span>
+        ) : (
+          <>
+            <s lang={language}>{text}</s>, no value
+          </>
+        )}
+      </span>
+    );
+  });
 };
 
 export const ItemCard = ({
@@ -470,11 +472,10 @@ export const ItemCard = ({
 }: {
   work: Work;
   item: Item;
-  number: number;
+  number: number | null;
   isCurrent: boolean;
-}) => {
-  const language = languageOf(work.opened);
-  return isCurrent ? (
+}) =>
+  isCurrent ? (
     <article className="card card-current" key={item.path}>
       {item.kind === "field" ? (
         <FieldCard work={work} question={item.question} number={number} />
@@ -493,9 +494,6 @@ export const ItemCard = ({
         {number}
       </span>
       <strong>{titleOf(item, work)}</strong>
-      <span className="gist" lang={language}>
-        {gistOf(item, work)}
-      </span>
+      <span className="gist">{gistOf(item, work)}</span>
     </a>
   );
-};

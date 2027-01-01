@@ -42,6 +42,7 @@
   top: 40%;
   left: 50%;
   font-size: var(--text-2xs);
+  white-space: nowrap;
   color: var(--on-sheet-flag);
   background: var(--on-sheet-veil);
   rotate: -9deg;
@@ -161,8 +162,15 @@
   font-weight: var(--weight-figure-strong);
 }
 
-.row-open {
+.row-state {
+  display: flex;
+  flex-wrap: wrap;
   grid-area: stands;
+  gap: var(--space-1-5) var(--space-3);
+  justify-content: space-between;
+}
+
+.row-open {
   font-size: var(--text-sm);
 }
 
@@ -173,8 +181,8 @@
 }
 
 .row-stands {
-  grid-area: stands;
-  justify-self: end;
+  min-width: 0;
+  margin-left: auto;
 }
 
 .row .stamp:not(.stamp-hold, .stamp-done) {
@@ -197,6 +205,7 @@
 
 .notes {
   display: grid;
+  overflow-wrap: anywhere;
   gap: var(--space-2);
   max-width: var(--measure);
   margin-top: var(--space-6);
@@ -232,11 +241,16 @@
     padding-left: var(--space-5);
   }
 
+  .row-state {
+    display: contents;
+  }
+
   .row-open {
     grid-area: open;
   }
 
   .row-stands {
+    grid-area: stands;
     align-self: start;
   }
 
@@ -259,6 +273,7 @@
   .row-stands {
     align-self: center;
     justify-self: start;
+    margin-left: 0;
   }
 
   .row-total {

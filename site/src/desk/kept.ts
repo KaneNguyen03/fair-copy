@@ -1,4 +1,3 @@
-import { textLimit } from "@fair-copy/core";
 import { type Answer, type Answers, type Opened, settle } from "./clerk.ts";
 import { pathsOf, rowsOf } from "./fields.ts";
 
@@ -21,7 +20,7 @@ const answerIn = (value: unknown): Answer | null => {
     return null;
   }
   const { from, typed } = value;
-  return typeof typed === "string" && typed.length <= textLimit
+  return typeof typed === "string"
     ? { typed }
     : from === "a" || from === "b" || from === "nobody"
       ? { from }
@@ -56,14 +55,17 @@ export const keptIn = (
   text: string | null,
   version: string,
   papers: readonly Opened[],
-): Kept => {
-  if (text === null || text.length > mostKept) {
+): Kept | null => {
+  if (text === null) {
     return {};
+  }
+  if (text.length > mostKept) {
+    return null;
   }
   try {
     const value: unknown = JSON.parse(text);
     if (!isRecord(value) || value["version"] !== version) {
-      return {};
+      return null;
     }
     const answers = value["answers"];
     return Object.fromEntries(
@@ -77,7 +79,7 @@ export const keptIn = (
       }),
     );
   } catch {
-    return {};
+    return null;
   }
 };
 
@@ -85,11 +87,13 @@ export const takeFrom = (
   shelf: Shelf | null,
   version: string,
   papers: readonly Opened[],
-): Kept => {
+): Kept | null => {
   try {
-    return keptIn(shelf?.getItem(shelfKey) ?? null, version, papers);
+    return shelf === null
+      ? null
+      : keptIn(shelf.getItem(shelfKey), version, papers);
   } catch {
-    return {};
+    return null;
   }
 };
 
