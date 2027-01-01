@@ -36,12 +36,19 @@ export const kinds = [
 type Sort = (typeof kinds)[number];
 export type Given = { field: string; sort: Sort };
 type Counts = Record<Sort, number>;
-type Group = { papers: number; fields: Record<string, Counts> };
+type Group = {
+  papers: number;
+  leftOut?: string[];
+  fields: Record<string, Counts>;
+};
 export type Report = {
   split: string;
   readers: Record<string, Record<string, Group>>;
 };
-type Absent = { documents: { id: string; paths: string[] }[] };
+export type Absent = {
+  leftOut?: string[];
+  documents: { id: string; paths: string[] }[];
+};
 
 const nothing: AnyField = { status: "not-looked-for" };
 const empty: AnyField = { status: "absent" };
@@ -152,23 +159,24 @@ const counted = (given: readonly Given[]): Counts =>
     ]),
   ) as Counts;
 
-const reported = (reader: string, split: string): Record<string, Group> => {
+export const heldTo = (
+  reader: string,
+  split: string,
+  kept: Absent,
+): Record<string, Group> => {
   const readings = readingsOf(
     checkedPrediction(`evals/predictions/extractor-${reader}-${split}.json`),
   );
   const absent = new Map(
-    (
-      JSON.parse(
-        readFileSync(
-          `evals/invented/extractor-${reader}-${split}.json`,
-          "utf8",
-        ),
-      ) as Absent
-    ).documents.map(({ id, paths }) => [id, new Set(paths)]),
+    kept.documents.map(({ id, paths }) => [id, new Set(paths)]),
   );
+  const away = new Set(kept.leftOut ?? []);
   const doubtful = doubt();
-  const papers = entries()
-    .filter((entry) => entry.split === split && entry.source !== "cord")
+  const every = entries().filter(
+    (entry) => entry.split === split && entry.source !== "cord",
+  );
+  const papers = every
+    .filter((entry) => !away.has(entry.id))
     .map((entry) => {
       const document = readings.get(entry.id)?.document ?? null;
       const notPrinted = absent.get(entry.id);
@@ -192,6 +200,9 @@ const reported = (reader: string, split: string): Record<string, Group> => {
     Object.entries(groups).flatMap(([name, belongs]) => {
       const members = papers.filter(({ entry }) => belongs(entry));
       const given = members.flatMap((paper) => paper.given);
+      const leftOut = every
+        .filter((entry) => belongs(entry) && away.has(entry.id))
+        .map((entry) => entry.id);
       return members.length === 0
         ? []
         : [
@@ -199,6 +210,7 @@ const reported = (reader: string, split: string): Record<string, Group> => {
               name,
               {
                 papers: members.length,
+                ...(leftOut.length > 0 ? { leftOut } : {}),
                 fields: Object.fromEntries(
                   everyField
                     .filter((field) => given.some((one) => one.field === field))
@@ -213,6 +225,15 @@ const reported = (reader: string, split: string): Record<string, Group> => {
     }),
   );
 };
+
+const reported = (reader: string, split: string): Record<string, Group> =>
+  heldTo(
+    reader,
+    split,
+    JSON.parse(
+      readFileSync(`evals/invented/extractor-${reader}-${split}.json`, "utf8"),
+    ) as Absent,
+  );
 
 export const inventedReport = (split: string): Report => ({
   split,
@@ -250,6 +271,12 @@ export const inventedTable = (report: Report): string => {
         "",
         `## ${name}: ${String(b.papers)} papers`,
         "",
+        ...(b.leftOut === undefined
+          ? []
+          : [
+              `Left out of B's count, since A has no reading of them and nobody can say what is printed there: ${b.leftOut.join(", ")}.`,
+              "",
+            ]),
         ...head,
         row("all, extractor A", Object.values(a.fields)),
         row("all, extractor B", Object.values(b.fields)),

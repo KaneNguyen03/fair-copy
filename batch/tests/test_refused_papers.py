@@ -221,6 +221,8 @@ def lines_of(path: Path, away: dict[str, Word]) -> list[str]:
 
 def test_refused_and_unasked_papers_go_through_the_joining_and_move_no_other(
     joining: Joining,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     by_both = of_each_source(3, Word.BROKEN)
     by_a_alone = of_each_source(7, Word.TOO_LONG)
@@ -247,8 +249,18 @@ def test_refused_and_unasked_papers_go_through_the_joining_and_move_no_other(
             if one != before[identifier]
         } == away
     assert not set(joining.refused_by_a) & set(checks.seen_by_a(SPLIT))
-    assert {
-        identifier: text
-        for identifier, text in invented.read_by_a(SPLIT).items()
-        if not text
-    } == {one: "" for one in joining.refused_by_a if one.startswith("fatura")}
+    written: list[str] = []
+    monkeypatch.setattr(invented, "saved", lambda _, text: written.append(text))
+    monkeypatch.setattr(invented, "not_on_the_paper", lambda *_: [])
+    invented.main(SPLIT, "b")
+    held = json.loads(written[0])
+    nobody_can_say = [one for one in joining.refused_by_a if one.startswith("fatura")]
+    assert held["leftOut"] == nobody_can_say
+    assert len(nobody_can_say) == 2
+    printed = [one["id"] for one in committed("invented", "b")["documents"]]
+    assert [one["id"] for one in held["documents"]] == [
+        one for one in printed if one not in nobody_can_say
+    ]
+    assert capsys.readouterr().out.endswith(
+        f"2 left out since A has no reading of them: {', '.join(nobody_can_say)}\n"
+    )
