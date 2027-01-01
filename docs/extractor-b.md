@@ -100,6 +100,8 @@ The table counts every text B gives, the summary above only what is a value in a
 - **Copies.** What stands on the paper and not in that place is the greater part: the amount as the unit price of a line that prints one figure, the tax rate of the paper on every line, the invoice number again as the series, the look-up code of a Vietnamese invoice as the order number, the total again as the amount due.
 - **On the first page of a paper of two,** where no sum is printed, a development run gave a subtotal of 1000.00, a tax of 200.00 and a total of 1200.00 (`generated-long-000024`). Sums are taken from the last page, so it did not count; a paper whose second page is lost would show it.
 
+- **Lines of a receipt,** which the table leaves out. On test the scorer counts 30 of B's 118 lines on CORD as made up, and at least 8 of these are printed on the receipt as additions, for which our key has no place; on calibration 57 of 275, and at least 12 (entry 26b, [metrics.md](metrics.md#a-receipts-additions)). No more of B's receipts come out whole by that, 4 of 42 and 6 of 100: on each of these lines B also gives a unit price that the label lacks, and that stays a fault.
+
 ## Does anything in its answer say so?
 
 | Probability, right against                         | Test, ours | Test, CORD | Test, FATURA |
@@ -122,7 +124,7 @@ The table counts every text B gives, the summary above only what is a value in a
 | test                                   | 3,697 of 3,699 | 174 of 179 | 144 of 151 | 4,015 of 4,029 |
 | calibration                            | 6,420 of 6,422 | 489 of 490 | 305 of 311 | 7,214 of 7,223 |
 
-This is counted in the places of the key only: on receipts the two also agree on 13 values on test and 10 on calibration of lines the key does not have, and whether those are printed cannot be told from the files. (Entry 15 held test's 13 against the labels: all are printed, as sub-items of a line, [merge.md](merge.md).) The plan's warning stands beside it: agreement on CORD may be overconfident, since either model may have seen those receipts in training. Of the 23 exceptions 13 are values that FATURA's key calls absent.
+This is counted in the places of the key only: on receipts the two also agree on 13 values on test and 10 on calibration of lines the key does not have, and whether those are printed cannot be told from the files. (Test's 13 are all printed, as additions under an item: entry 15 held them against the labels by hand, [merge.md](merge.md), and entry 26b tells as many by a rule, [metrics.md](metrics.md#a-receipts-additions).) The plan's warning stands beside it: agreement on CORD may be overconfident, since either model may have seen those receipts in training. Of the 23 exceptions 13 are values that FATURA's key calls absent.
 
 **What A's silence says depends on the field:**
 

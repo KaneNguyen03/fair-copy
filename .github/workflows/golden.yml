@@ -39,8 +39,14 @@ jobs:
       - run: uv run python -m fair_copy_batch.public import cord
       - run: uv run python -m fair_copy_batch.public import fatura
       - run: npm run golden
-      - run: sha256sum docs/golden/*.json db/*.sql evals/keys/*.json
-      - run: git diff --stat --exit-code -- docs/golden db evals/keys
+      - run: |
+          for split in calibration test; do
+            if [ -f "evals/additions/cord-$split.json" ]; then
+              uv run python -m fair_copy_batch.golden.additions --split "$split"
+            fi
+          done
+      - run: sha256sum docs/golden/*.json db/*.sql evals/keys/*.json evals/additions/*.json
+      - run: git diff --stat --exit-code -- docs/golden db evals/keys evals/additions
 
   readability:
     strategy:
