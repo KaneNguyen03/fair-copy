@@ -148,9 +148,11 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 ## What the screens have to know
 
 - **The attribution line stands beside each FATURA picture.** It is `attribution` in the data, taken from `docs/data/licences.md`.
+- **The order of the queue** is made in `queue.ts`: the papers on hold, then the others with records, then the rest, as they stood before any answer, so that no paper jumps away under the visitor's hand.
 - **These are calibration's papers, drawn by a rule;** the page says so in one line. What test says belongs to entry 19.
 - **Why a reader is silent** stands in `refused`. Two papers of calibration lack B's reading; neither is in the queue, so only a test meets one.
 - **Of the 248 questions on the 16 papers, 95 have a place, 85 the strip of the table and 68 nothing but the page.** Most of the 68 are header fields that only B gives. 22 of the places are several boxes, such as an address of two lines.
+- **Where there is only the page, it opens at a width at which its print can be read.**
 - **The card of a question without a place says why:** only B gives this, and B names no place.
 - **The supplier's name can be a wrong reading or none at all.** What the queue shows as the name of a paper must not look surer than its value.
 

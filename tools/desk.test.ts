@@ -34,6 +34,7 @@ import {
   nameIn,
   rowIn,
   rowsOf,
+  withoutRows,
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
 import { shownFor } from "../site/src/desk/places.ts";
@@ -751,6 +752,60 @@ describe("where a question points", () => {
         ({ how, path }) => how.kind === "table" && rowIn(path) === null,
       ),
     ).toEqual([]);
+  });
+
+  it("is found by A's own number of the line, where the merge has another", () => {
+    const [first] = kindsShown.filter(({ places }) => places.table.length > 0);
+    if (first === undefined) {
+      throw new Error("no paper has a table");
+    }
+    const { paper } = first.one;
+    const { a, b } = paper.readings;
+    if (a === null) {
+      throw new Error(`${paper.id} has no reading of A`);
+    }
+    const one = opened({
+      ...paper,
+      readings: { a: withoutRows(a, new Set([0])), b },
+    });
+    const inA = "lineItems.0.amount";
+    const path = one.merged.places
+      .map((place) => place.path)
+      .find((merged) => one.pathIn(merged).a === inA);
+    expect(path).toBe("lineItems.1.amount");
+    const place = [1, 0.1, 0.1, 0.2, 0.1, 0.2, 0.2, 0.1, 0.2];
+    const placesOfA = { ...first.places, values: { [inA]: [place] } };
+    expect(shownFor(one, placesOfA, path ?? "")).toEqual({
+      kind: "place",
+      places: [place],
+    });
+    expect(shownFor(one, placesOfA, inA).kind).not.toBe("place");
+  });
+
+  it("names the value that each reader gave, on every paper", () => {
+    const wrong = desks.flatMap((desk) => {
+      const { merged, pathIn } = opened(desk);
+      return merged.places.flatMap(({ path, situation }) => {
+        const shown = fieldAt(merged.document, path)?.value;
+        const given = (reader: "a" | "b"): "shown" | "another" | "none" => {
+          const field = fieldAt(desk.readings[reader], pathIn(path)[reader]);
+          return !hasValue(field)
+            ? "none"
+            : sameValue(field.value, shown)
+              ? "shown"
+              : "another";
+        };
+        const both = [given("a"), given("b")].join(" and ");
+        const isRight = {
+          same: ["shown and shown", "shown and another", "another and shown"],
+          differ: ["shown and another", "another and shown"],
+          "only A": ["shown and none"],
+          "only B": ["none and shown"],
+        }[situation].includes(both);
+        return isRight ? [] : [`${desk.id} ${path} ${situation}`];
+      });
+    });
+    expect(wrong).toEqual([]);
   });
 
   it("lies on the page", () => {

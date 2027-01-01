@@ -30,7 +30,7 @@ Each was seen red under its own fault before it was committed: a damaged text in
 | the same with `pictures`                                            | `33 files: pages 1005502 bytes, small ones 164064`  |
 | the same with `measure`, then `npm run desk -- measure`             | the table of places in `docs/screens.md`            |
 | `npm run desk -- report`                                            | the two other tables there; a test makes them again |
-| `npx --no-install vitest run tools/desk.test.ts`                    | 29 passed                                           |
+| `npx --no-install vitest run tools/desk.test.ts`                    | 32 passed                                           |
 | `uv run pytest batch/tests/test_desk.py`                            | 12 passed                                           |
 
 ## What the tests hold
@@ -41,6 +41,7 @@ Each was seen red under its own fault before it was committed: a damaged text in
 - **The release.** The queue's ten papers with records, answered rightly to the end: three match, two stay to be looked at, five are on hold. None is released while a question is open.
 - **The numbers in the reasons.** Every reason of the 516 cases, before and after: only numbers change, and each reads back.
 - **The counts.** One paper fewer and one answer more, and they move.
+- **Where a question points.** A's place by A's own number of the line, the strip only where its condition holds, the page otherwise, and never a place for what only B gives.
 - **The pictures.** Each page of ours is drawn again and is closer to its own picture than to any other paper's, by at least twice; FATURA's are the pinned bytes.
 
 ## What was wrong on the way
@@ -57,7 +58,56 @@ Each was seen red under its own fault before it was committed: a damaged text in
 
 One fault planted at a time in a copy outside this repository, held against the tests that should see it, then taken out again.
 
-The table follows in a later commit of this pull request.
+| Planted                                             | Tests red | The first of them                                                        |
+| --------------------------------------------------- | --------- | ------------------------------------------------------------------------ |
+| the queue is drawn with another word                | 1         | stand in the committed file as the draw makes them                       |
+| the rest goes to the smallest remainders            | 2         | are as many of each kind as the rule gives                               |
+| a receipt's identifier stands in the data           | 1         | only three counts of them stand in the data                              |
+| one value of a receipt stands in the data           | 1         | only three counts of them stand in the data                              |
+| the page's figure is another one                    | 1         | docs/screens.md holds every line of the report                           |
+| a value is accepted below the threshold             | 1         | accepts what the merge accepts, without the readers' own figures         |
+| an answered value stays a question for core         | 1         | and after a clerk who answers rightly                                    |
+| 'the paper prints none' does not reach core         | 1         | and after a clerk who answers rightly                                    |
+| a dropped line still counts for core                | 1         | and after a clerk who answers rightly                                    |
+| a paper is released with a question open            | 1         | releases a paper only when it matches and nothing is left to ask         |
+| a hold is not shown as one                          | 1         | releases a paper only when it matches and nothing is left to ask         |
+| a typed text that is no value is taken              | 1         | keeps a question open when what was typed is no value, and says why      |
+| a reading that is not there can be taken            | 1         | cannot take a reading that a reader did not give                         |
+| the marks keep the rows they had after a drop       | 1         | leaves the marks of the other lines where they were when one is dropped  |
+| the decision's questions do not come first          | 1         | is asked first for what the decision waits for, and each answer moves it |
+| a number is changed on the way                      | 2         | are the only thing that changes, and each reads back as it was           |
+| a quantity is taken for units                       | 1         | are the only thing that changes, and each reads back as it was           |
+| any number before a currency is money               | 1         | read as a person writes them                                             |
+| a sign may follow the currency                      | 1         | read as a person writes them                                             |
+| a picture is not held against the manifest          | 1         | test_single_pictures_of_fatura_are_pinned_when_first_taken               |
+| a picture that is not in the archive is passed over | 1         | test_single_pictures_of_fatura_are_pinned_when_first_taken               |
+| a bank account is formatted too                     | 1         | are the only thing that changes, and each reads back as it was           |
+| the holds do not stand first                        | 1         | stands with those on hold first, then those with records                 |
+| no answer counts as one                             | 2         | counts what the page says                                                |
+| the counts do not follow the answers                | 1         | counts anew with one paper fewer, and after one answer more              |
+| the strip stands on every paper                     | 1         | is the page when the table's first or last line has no place             |
+| B's value is shown at A's place of the same number  | 1         | is found by A's own number of the line, where the merge has another      |
+| the desk needs Node                                 | 1         | the built files hold none of it, and the desk runs in a browser          |
+| the attribution has lost its licence                | 1         | stand in the committed file as the draw makes them                       |
+| one place is moved                                  | 1         | test_the_places_are_what_the_frozen_mapper_makes_of_the_committed_words  |
+| a box is cut out of its line without room           | 1         | test_the_places_are_what_the_frozen_mapper_makes_of_the_committed_words  |
+| the strip ends inside its first and its last line   | 1         | test_the_places_are_what_the_frozen_mapper_makes_of_the_committed_words  |
+| any page passes for the one that was read           | 1         | test_a_page_the_readers_did_not_read_is_refused                          |
+| FATURA's page is packed anew                        | 1         | test_faturas_pictures_are_the_pinned_ones_unchanged                      |
+| FATURA's page does not pass the guard               | 1         | test_faturas_small_copy_is_made_behind_the_door                          |
+| FATURA is listed as ours                            | 1         | test_every_picture_is_listed_under_its_own_licence                       |
+| the new files are listed last                       | 1         | test_listing_again_leaves_the_other_files_as_they_are                    |
+| the picture opener is not on the guard's list       | 1         | test_nobody_opens_a_file_without_the_guard                               |
+| a picture too many lies beside the others           | 1         | no picture is there but of a paper that can be opened                    |
+| two papers have each other's picture                | 1         | test_no_page_passes_for_another                                          |
+
+Three faults were green at first and showed what the tests did not hold:
+
+- **The marks after a dropped line.** The test asked only that no mark stands on the line that is gone. It holds now, on every paper of calibration with a mark on a later line, that the marks of the other lines stay where they were.
+- **An amount known by its currency alone.** The sign after the amount still protected the one example. The example now has an invoice number that needs the words before it and one that needs the sign after it.
+- **A's place by the merge's number of the line.** On none of the sixteen papers do the two numbers differ. A paper whose first line A does not give is made for it, and on all 300 papers the value that each reader is said to have given is held against its own reading.
+
+**One test was dangerous when it failed.** It gave FATURA's way in a PNG of 30,000 by 30,000. With the guard taken out, the test's own process opened it without any limit and held 5.1 GB, until the system ended it. Its file is now a PNG of 40 by 30 whose second header says 50 by 40: the door refuses it, and opening it costs nothing. The other tests of `test_desk.py` and `test_public.py` open only this repository's own pages and files of a few hundred bytes. The faults since then ran one at a time with at most 2 GB of memory and a time limit, those in Python also with 3 GB of address space; Vitest does not start under the latter.
 
 ## For the next time core is opened
 

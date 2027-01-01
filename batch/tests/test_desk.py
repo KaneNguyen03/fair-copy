@@ -36,7 +36,7 @@ from fair_copy_batch.desk.pictures import (
 )
 from fair_copy_batch.desk.places import Read
 from fair_copy_batch.guard import hostile
-from fair_copy_batch.guard.rules import RefusedFile
+from fair_copy_batch.guard.rules import RefusedFile, Word
 from fair_copy_batch.reader.pictures import damaged
 from fair_copy_batch.reader.stored import ROOT, sha256
 
@@ -169,10 +169,11 @@ def test_a_page_the_readers_did_not_read_is_refused() -> None:
 
 
 def test_faturas_small_copy_is_made_behind_the_door() -> None:
-    build, word = hostile.PICTURES["a PNG of 30,000 by 30,000"]
+    two_sizes = hostile.png(None, hostile.Grid(50, 40).header())
+    assert len(two_sizes) < 1000
     with pytest.raises(RefusedFile) as refused:
-        dict(files_of("fatura-07-008", [build()]))
-    assert refused.value.word == word
+        dict(files_of("fatura-07-008", [two_sizes]))
+    assert refused.value.word == Word.TWO_SIZES
 
 
 def test_a_picture_that_is_small_already_is_not_made_larger() -> None:
