@@ -2,11 +2,13 @@ import argparse
 import json
 import re
 import subprocess
+from collections import Counter
 from functools import cache
 from typing import Any
 
 from fair_copy_batch.generator.truth import ROOT
-from fair_copy_batch.golden.additions import FILES, LABELS, OUT
+from fair_copy_batch.golden.additions import FILES, LABELS, OUT, identifier_of
+from fair_copy_batch.golden.keys import KEYS
 from fair_copy_batch.spike.amounts import parse_amount
 
 EVALS = ROOT / "evals"
@@ -52,9 +54,14 @@ def number_of(name: str, text: str) -> int | None:
 
 
 def from_the_labels(split: str) -> dict[str, list[Addition]]:
+    key = json.loads((KEYS / f"cord-{split}.json").read_text())["documents"]
+    ours = {one["id"] for one in key}
     found: dict[str, list[Addition]] = {}
     for path in sorted(LABELS.glob(FILES[split])):
         for row in json.loads(path.read_text(encoding="utf-8")):
+            identifier = identifier_of(row)
+            if identifier not in ours:
+                continue
             items: list[int] = []
             additions: dict[tuple[int, int], Numbers] = {}
             for line in row["valid_line"]:
@@ -74,9 +81,6 @@ def from_the_labels(split: str) -> dict[str, list[Addition]]:
                 elif names[0] in ("nm", "discountprice", *NAMES):
                     items += [line["group_id"]] * (line["group_id"] not in items)
             if additions:
-                identifier = (
-                    f"cord-{row['meta']['split']}-{int(row['meta']['image_id']):04d}"
-                )
                 found[identifier] = [
                     (items.index(item) if item in items else None, numbers)
                     for (item, _), numbers in additions.items()
@@ -165,6 +169,12 @@ def counted_on(
     )
     anywhere = best_way(scores)
     kept = [scores[pair] for pair in told.items()]
+    left = Counter(item for line, item in lines if line not in told)
+    unpriced = Counter(
+        under
+        for under, label in additions
+        if all(label.get(name) is None for name in PRICES)
+    )
     return {
         "told": len(told),
         "atAPrice": sum(-score[4] for score in kept),
@@ -172,6 +182,11 @@ def counted_on(
         "valuesThatLeave": sum(score[0] for score in kept),
         "valuesTheLabelLacks": sum(-score[1] for score in kept),
         "toldIfThePlaceDidNotMatter": max(0, len(anywhere) - len(told)),
+        "mayBeWithoutAPrice": sum(
+            min(left[item], number)
+            for item, number in unpriced.items()
+            if item is not None
+        ),
         "acceptedFaultsThatLeave": sum(-score[3] for score in kept),
     }
 
@@ -205,8 +220,15 @@ def recounted(
     return found
 
 
+def report_as_kept() -> dict[str, Any]:
+    found: dict[str, Any] = json.loads(
+        (EVALS / "results" / "additions.json").read_text()
+    )
+    return found
+
+
 def reported(split: str) -> dict[str, dict[str, int]]:
-    report = json.loads((EVALS / "results" / "additions.json").read_text())
+    report = report_as_kept()
     return {
         name: {
             **one["additions"],
@@ -222,6 +244,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="fair_copy_batch.golden.recount")
     parser.add_argument("--split", choices=tuple(FILES), required=True)
     split = parser.parse_args().split
+    if split not in report_as_kept()["splits"]:
+        print(f"{split} is not counted, so there is nothing to count again")
+        return 2
     key, labels = from_the_key(split), from_the_labels(split)
     other = sorted(one for one in key if key[one] != labels.get(one))
     again, before = recounted(split, labels), reported(split)

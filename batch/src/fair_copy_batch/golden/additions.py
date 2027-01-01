@@ -11,7 +11,12 @@ from fair_copy_batch.public.drafts import draft
 LABELS = ROOT / "data" / "fetched" / "cord"
 OUT = ROOT / "evals" / "additions"
 FILES = {"calibration": "validation-*.json", "test": "test-*.json"}
-SUB = "menu.sub."
+NUMBERS = {
+    "menu.sub.cnt": "quantity",
+    "menu.sub.unitprice": "unitPrice",
+    "menu.sub.price": "amount",
+}
+DISCOUNT = "menu.sub.discountprice"
 MOST_RUPIAH = 100_000_000
 WITHHELD = {"status": "read", "text": "withheld", "value": None}
 Label = dict[str, Any]
@@ -37,11 +42,10 @@ def texts_of(row: Label) -> tuple[list[int], dict[tuple[int, int], Texts]]:
             continue
         if category in CELL_OF and item not in items:
             items.append(item)
-        if category.startswith(SUB):
+        if category.startswith("menu.sub."):
             cells = additions[item, line["sub_group_id"]]
-            cell = CELL_OF.get(f"menu.{category.removeprefix(SUB)}")
-            if cell is not None and cell != "description":
-                cells[cell].add(found[0])
+            if category in NUMBERS:
+                cells[NUMBERS[category]].add(found[0])
     return items, additions
 
 
@@ -136,7 +140,14 @@ def made(split: str) -> dict[str, int]:
         for additions in found.values()
         for one in additions
     )
-    return {"receipts with additions": len(found), **counts}
+    discounts = sum(
+        line["category"] == DISCOUNT for row in rows for line in row["valid_line"]
+    )
+    return {
+        "receipts with additions": len(found),
+        **counts,
+        "discounts on an addition, passed by": discounts,
+    }
 
 
 def main() -> None:

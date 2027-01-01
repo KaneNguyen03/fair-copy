@@ -584,6 +584,31 @@
         "stays": ["lineItems.1.amount", "lineItems.1.quantity"],
         "elsewhere": 0
       }
+    },
+    {
+      "id": "a27",
+      "why": "one line at the price of two additions, a nought as its amount and money as its unit price: it is told by the nought, and the money stays a fault; added after the code",
+      "key": [[1, null, 100]],
+      "additions": [
+        [0, null, 500, null],
+        [0, null, null, 0]
+      ],
+      "given": [
+        [1, null, 100],
+        [null, 500, 0]
+      ],
+      "expect": {
+        "told": 1,
+        "leaves": 1,
+        "leftOver": 1,
+        "linesMadeUp": [1, 0],
+        "linesGiven": [2, 1],
+        "faults": [2, 1],
+        "acceptedValues": [5, 4],
+        "whole": [false, false],
+        "stays": ["lineItems.1.unitPrice"],
+        "elsewhere": 0
+      }
     }
   ]
 }

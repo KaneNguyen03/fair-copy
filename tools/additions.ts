@@ -51,7 +51,6 @@ const ruleFiles = [
   "evals/src/additions.ts",
   "evals/fixtures/additions.json",
   "batch/src/fair_copy_batch/golden/additions.py",
-  "tools/additions.ts",
 ];
 
 const moving = [
@@ -80,6 +79,7 @@ export type Reader = {
     valuesThatLeave: number;
     valuesTheLabelLacks: number;
     toldIfThePlaceDidNotMatter: number;
+    mayBeWithoutAPrice: number;
   };
   repeatsOfTheItem: { lines: number; told: number };
   strangeReceipts: { tries: number; told: number[]; acceptedFaults: number[] };
@@ -216,6 +216,23 @@ const repeatsOn = ({ entry, reading, correction }: Put): number[] => {
   return [repeats.length, repeats.filter((line) => told.has(line)).length];
 };
 
+export const mayBeWithoutAPrice = (
+  { entry, reading, correction }: Put,
+  additions: readonly Addition[],
+): number => {
+  const { madeUp, itemOf } = itemsAbove(entry.truth, reading);
+  const told = new Set(correction.told.map(({ line }) => line));
+  const items = madeUp.filter((line) => !told.has(line)).map(itemOf);
+  const under = (item: number): number =>
+    Math.min(
+      items.filter((one) => one === item).length,
+      additions.filter(
+        (one) => one.under === item && noughtOrPrice(one) === null,
+      ).length,
+    );
+  return sum(rowsOf(entry.truth).map((_, item) => under(item)));
+};
+
 const strangeTo = (
   papers: readonly Paper[],
   labelled: readonly Labelled[],
@@ -277,6 +294,11 @@ const readerOf = (
       valuesThatLeave: count(({ leaves }) => leaves.length),
       valuesTheLabelLacks: count(({ leftOver }) => leftOver.length),
       toldIfThePlaceDidNotMatter: count(({ elsewhere }) => elsewhere),
+      mayBeWithoutAPrice: sum(
+        receipts.map((paper) =>
+          mayBeWithoutAPrice(paper, additions.get(paper.entry.id) ?? []),
+        ),
+      ),
     },
     repeatsOfTheItem: {
       lines: sum(repeats.map(([lines]) => lines ?? 0)),
@@ -370,7 +392,7 @@ const predictionsWith = (): { path: string; prediction: Prediction }[] =>
 const membersOf = (prediction: Prediction, split: string): KeyEntry[] =>
   touchedBy(prediction).filter((entry) => entry.split === split);
 
-const counted = (split: Split): Counted => {
+export const counted = (split: string): Counted => {
   const { receipts, documents } = json<Key>(keyPath(split));
   const kinds = documents.flatMap(({ additions }) =>
     additions.map(noughtOrPrice),
@@ -407,18 +429,73 @@ const counted = (split: Split): Counted => {
   };
 };
 
-export const reported = (): Report => ({
-  rule: 'docs/metrics.md, "A receipt\'s additions"',
+export type Lies = {
+  kept: Report | null;
+  files: Record<string, string>;
+  keys: readonly string[];
+};
+
+export const lying = (): Lies => ({
+  kept: existsSync(resultPath("json"))
+    ? json<Report>(resultPath("json"))
+    : null,
   files: Object.fromEntries(
     ruleFiles.map((path) => [path, sha256(readFileSync(path, "utf8"))]),
   ),
-  threshold,
-  splits: Object.fromEntries(
-    splits
-      .filter((split) => existsSync(keyPath(split)))
-      .map((split) => [split, counted(split)]),
-  ),
+  keys: splits.filter((split) => existsSync(keyPath(split))),
 });
+
+const byAnotherRule = (split: Split, { kept, files }: Lies): string | null => {
+  const before = kept?.files ?? {};
+  const other = Object.keys({ ...before, ...files }).filter(
+    (path) => before[path] !== files[path],
+  );
+  return kept?.splits[split] === undefined || other.length === 0
+    ? null
+    : `${split} was counted with another ${other.join(" and another ")}`;
+};
+
+export const complaint = (lies: Lies): string | null => {
+  const isCounted = lies.kept?.splits.test !== undefined;
+  return lies.keys.includes("test") === isCounted
+    ? byAnotherRule("test", lies)
+    : isCounted
+      ? `test is counted and ${keyPath("test")} is not there`
+      : `${keyPath("test")} is there and test is not counted: only "npm run additions -- test" may go on from here`;
+};
+
+export const refusal = (asked: string, lies: Lies): string | null =>
+  asked === "calibration"
+    ? complaint(lies)
+    : asked !== "test"
+      ? "npm run additions -- calibration|test"
+      : lies.kept?.splits.test === undefined
+        ? byAnotherRule("calibration", lies)
+        : `${resultPath("json")} holds test already: it is counted once`;
+
+export const afterCounting = (
+  asked: string,
+  lies: Lies,
+  makeTheKey: (split: string) => void,
+  count: (split: string) => Counted,
+): Report => {
+  const refused = refusal(asked, lies);
+  if (refused !== null) {
+    throw new Error(refused);
+  }
+  makeTheKey(asked);
+  const found = { ...lies.kept?.splits, [asked]: count(asked) };
+  return {
+    rule: 'docs/metrics.md, "A receipt\'s additions"',
+    files: lies.files,
+    threshold,
+    splits: Object.fromEntries(
+      splits.flatMap((split) =>
+        found[split] === undefined ? [] : [[split, found[split]]],
+      ),
+    ),
+  };
+};
 
 const line = (cells: readonly (string | number)[]): string =>
   `| ${cells.map(String).join(" | ")} |`;
@@ -437,7 +514,7 @@ const meanAndMost = (tries: readonly number[]): string =>
 const sentence = ({ accepted }: Part): string =>
   accepted.values === 0
     ? "It gives no confidence, so nothing is accepted."
-    : `${accepted.faults} of ${accepted.values} accepted values count as faults, and ${accepted.printedAsAdditions} of these are printed on the receipt as additions, for which our key has no place.`;
+    : `${accepted.faults} of ${accepted.values} accepted values count as faults, and at least ${accepted.printedAsAdditions} of these are printed on the receipt as additions, for which our key has no place.`;
 
 const tableOf = (split: string, found: Counted): string[] => [
   "",
@@ -450,6 +527,7 @@ const tableOf = (split: string, found: Counted): string[] => [
     "Accepted values",
     "Lines it makes up, of those it gives",
     "Of them additions: at a price, at nought",
+    "Of those that stay made up, as many may be additions without a price",
     "Papers wholly right",
   ),
   ...Object.values(found.readers).map(({ reader, parts, additions }) => {
@@ -459,6 +537,7 @@ const tableOf = (split: string, found: Counted): string[] => [
       sentence(part),
       `${part.lines.madeUp} of ${part.lines.given}`,
       `${additions.told}: ${additions.atAPrice}, ${additions.atNought}`,
+      `${additions.mayBeWithoutAPrice} of ${part.lines.madeUp - part.lines.printedAsAdditions}`,
       `${beside(part.papersWhole.scorer, part.papersWhole.corrected)} of ${part.papersWhole.of}`,
     ]);
   }),
@@ -569,13 +648,6 @@ export const linesForTheSecondCount = (
     }),
   );
 
-export const refusal = (split: string, isCounted: boolean): string | null =>
-  !(splits as readonly string[]).includes(split)
-    ? "npm run additions -- calibration|test"
-    : split === "test" && isCounted
-      ? `${resultPath("json")} holds test already: it is counted once`
-      : null;
-
 type Runs = {
   execFileSync: (
     command: string,
@@ -596,27 +668,25 @@ if (argv[1]?.endsWith("tools/additions.ts")) {
       JSON.stringify(linesForTheSecondCount(which)),
     );
   } else {
-    const split = what ?? "";
-    const before = existsSync(resultPath("json"))
-      ? json<Report>(resultPath("json")).splits
-      : {};
-    const refused = refusal(split, Object.hasOwn(before, split));
-    if (refused !== null) {
-      throw new Error(refused);
-    }
-    execFileSync(
-      "uv",
-      [
-        "run",
-        "python",
-        "-m",
-        "fair_copy_batch.golden.additions",
-        "--split",
-        split,
-      ],
-      { stdio: "inherit" },
+    const report = afterCounting(
+      what ?? "",
+      lying(),
+      (split) => {
+        execFileSync(
+          "uv",
+          [
+            "run",
+            "python",
+            "-m",
+            "fair_copy_batch.golden.additions",
+            "--split",
+            split,
+          ],
+          { stdio: "inherit" },
+        );
+      },
+      counted,
     );
-    const report = reported();
     writeFileSync(resultPath("json"), `${JSON.stringify(report, null, 1)}\n`);
     writeFileSync(resultPath("md"), additionsTable(report));
   }

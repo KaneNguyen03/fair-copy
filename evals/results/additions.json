@@ -2,9 +2,8 @@
  "rule": "docs/metrics.md, \"A receipt's additions\"",
  "files": {
   "evals/src/additions.ts": "f97aaaeaf656ad00edf3d7497c2c409e7c9a15b3d48807bdea1514f965173259",
-  "evals/fixtures/additions.json": "9a75eb3aa2ea217cb5e06d4095f6a5d45d9809cf34e568a4ad1233c35c4a807f",
-  "batch/src/fair_copy_batch/golden/additions.py": "c56d479a7e895ec85250fec821c44077e725ba62e31fb65300b998e9fabbd0cb",
-  "tools/additions.ts": "5bcedabbe9fcb9c49fe6d65a82281902b00371dea48f2830c4566ff1b5a4121f"
+  "evals/fixtures/additions.json": "b7865c1a2a0257a4249d0e2cf6133e59f2f859d4ab6c3c4d0a27888f970a60f7",
+  "batch/src/fair_copy_batch/golden/additions.py": "0fdc10574236934efa203ce1b2e0f30a478619d6151cb00da3ddc7c71601c80e"
  },
  "threshold": 0.98,
  "splits": {
@@ -389,7 +388,8 @@
       "atNought": 10,
       "valuesThatLeave": 18,
       "valuesTheLabelLacks": 22,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 31
      },
      "repeatsOfTheItem": {
       "lines": 35,
@@ -778,7 +778,8 @@
       "atNought": 4,
       "valuesThatLeave": 10,
       "valuesTheLabelLacks": 0,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 24
      },
      "repeatsOfTheItem": {
       "lines": 3,
@@ -1167,7 +1168,8 @@
       "atNought": 10,
       "valuesThatLeave": 17,
       "valuesTheLabelLacks": 19,
-      "toldIfThePlaceDidNotMatter": 1
+      "toldIfThePlaceDidNotMatter": 1,
+      "mayBeWithoutAPrice": 21
      },
      "repeatsOfTheItem": {
       "lines": 23,
@@ -1556,7 +1558,8 @@
       "atNought": 8,
       "valuesThatLeave": 14,
       "valuesTheLabelLacks": 19,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 27
      },
      "repeatsOfTheItem": {
       "lines": 2,
@@ -1945,7 +1948,8 @@
       "atNought": 5,
       "valuesThatLeave": 10,
       "valuesTheLabelLacks": 11,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 15
      },
      "repeatsOfTheItem": {
       "lines": 0,
@@ -2334,7 +2338,8 @@
       "atNought": 9,
       "valuesThatLeave": 16,
       "valuesTheLabelLacks": 20,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 18
      },
      "repeatsOfTheItem": {
       "lines": 0,
@@ -2723,7 +2728,8 @@
       "atNought": 8,
       "valuesThatLeave": 14,
       "valuesTheLabelLacks": 0,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 27
      },
      "repeatsOfTheItem": {
       "lines": 2,
@@ -3112,7 +3118,8 @@
       "atNought": 0,
       "valuesThatLeave": 0,
       "valuesTheLabelLacks": 0,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
      },
      "repeatsOfTheItem": {
       "lines": 0,
@@ -3501,7 +3508,8 @@
       "atNought": 0,
       "valuesThatLeave": 0,
       "valuesTheLabelLacks": 0,
-      "toldIfThePlaceDidNotMatter": 0
+      "toldIfThePlaceDidNotMatter": 0,
+      "mayBeWithoutAPrice": 0
      },
      "repeatsOfTheItem": {
       "lines": 0,
