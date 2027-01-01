@@ -1,9 +1,10 @@
-import gzip
 import struct
+import zlib
 from dataclasses import dataclass
 
 from fair_copy_batch.public.web import Refused
 
+MOST_UNPACKED = 64 << 20
 MAGIC = b"PAR1"
 Struct = dict[int, object]
 
@@ -138,12 +139,20 @@ def column_chunks(metadata: bytes, column: str) -> list[Chunk]:
     return found
 
 
-def snappy(data: bytes) -> bytes:
+def no_more_than(size: int, most: int) -> None:
+    if size > most:
+        message = f"a page of a Parquet column unpacks to more than {most} bytes"
+        raise Refused(message)
+
+
+def snappy(data: bytes, most: int = MOST_UNPACKED) -> bytes:
     reader = Thrift(data)
     size = reader.varint()
+    no_more_than(size, most)
     out = bytearray()
     at = reader.at
     while at < len(data):
+        no_more_than(len(out), size)
         tag = data[at]
         at += 1
         kind = tag & 3
@@ -180,13 +189,19 @@ def snappy(data: bytes) -> bytes:
     return bytes(out)
 
 
-def unpack(codec: int, data: bytes) -> bytes:
+def unpack(codec: int, data: bytes, most: int = MOST_UNPACKED) -> bytes:
     if codec == 0:
         return data
     if codec == 1:
-        return snappy(data)
+        return snappy(data, most)
     if codec == 2:
-        return gzip.decompress(data)
+        unpacker = zlib.decompressobj(31)
+        page = unpacker.decompress(data, most + 1)
+        no_more_than(len(page), most)
+        if not unpacker.eof:
+            message = "a gzip page of a Parquet column breaks off"
+            raise Refused(message)
+        return page
     message = f"the Parquet column uses codec {codec}, which is not read here"
     raise Refused(message)
 
@@ -223,24 +238,29 @@ def plain_strings(data: bytes, count: int) -> list[bytes]:
     return found
 
 
-def strings(chunk: Chunk, data: bytes, depth: int = 1) -> list[bytes | None]:
+def strings(
+    chunk: Chunk, data: bytes, depth: int = 1, most: int = MOST_UNPACKED
+) -> list[bytes | None]:
     reader = Thrift(data)
     dictionary: list[bytes] = []
     values: list[bytes | None] = []
     while reader.at < len(data):
         header = reader.structure()
         size = integer(header, 3)
+        if size < 0:
+            message = "a page of a Parquet column has a size below nought"
+            raise Refused(message)
         body = data[reader.at : reader.at + size]
         reader.at += size
         kind = integer(header, 1)
         if kind == 2:
-            page = unpack(chunk.codec, body)
+            page = unpack(chunk.codec, body, most)
             dictionary = plain_strings(page, integer(part(header, 7), 1))
             continue
         if kind != 0:
             message = f"the Parquet column has a page of type {kind}, not read here"
             raise Refused(message)
-        page = unpack(chunk.codec, body)
+        page = unpack(chunk.codec, body, most)
         count = integer(part(header, 5), 1)
         encoding = integer(part(header, 5), 2)
         (levels_length,) = struct.unpack("<I", page[:4])

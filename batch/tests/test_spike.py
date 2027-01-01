@@ -304,6 +304,26 @@ def test_failure_summary_withholds_messages_it_does_not_own() -> None:
     ]
 
 
+def test_failure_summary_names_a_fault_of_the_guard_and_no_path() -> None:
+    kind = "fair_copy_batch.guard.rules.OwnFaultError"
+    told = {
+        "OSError: [Errno 28] No space left on device: '/runner/work/page.png'": (
+            "OSError: [Errno 28]"
+        ),
+        "ModuleNotFoundError: No module named 'PIL'": "ModuleNotFoundError",
+        "OwnFault: a drawn page could not be written: '/runner/work/page.png'": (
+            "OwnFault: a drawn page could not be written"
+        ),
+        "the process with the limits could not write its answer": (
+            "the process with the limits could not write its answer"
+        ),
+        "Harbour soup": "(message withheld)",
+    }
+    assert summary("\n".join(f"{kind}: {one}" for one in told)) == [
+        f"{kind}: {one}" for one in told.values()
+    ]
+
+
 def test_selects_fatura_pages_by_template_position() -> None:
     names = [
         f"data/images/Template{t}_Instance{i}.jpg"

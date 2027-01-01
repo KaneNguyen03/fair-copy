@@ -3,7 +3,13 @@ import { describe, expect, it } from "vitest";
 import { type AnyField, fieldNames } from "../evals/src/fields.ts";
 import { readingsOf } from "../evals/src/prediction.ts";
 import { type KeyEntry, type Results, scorecards } from "../evals/src/score.ts";
-import { givenOn, inventedReport, inventedTable } from "./invented.ts";
+import {
+  type Absent,
+  givenOn,
+  heldTo,
+  inventedReport,
+  inventedTable,
+} from "./invented.ts";
 import { bound, inOrder, signals, signalsTable } from "./signals.ts";
 import { checkedPrediction, doubt, entries, threshold } from "./score.ts";
 import { pairsOf, together, togetherTable } from "./together.ts";
@@ -183,6 +189,36 @@ describe("a probability", () => {
     const right = Array.from({ length: 100 }, (_, index) => index / 100);
     const least = bound(right);
     expect(right.filter((figure) => figure >= least)).toHaveLength(95);
+  });
+});
+
+describe("a paper of FATURA that A has no reading of", () => {
+  const split = "calibration";
+  const kept = JSON.parse(
+    readFileSync(`evals/invented/extractor-b-${split}.json`, "utf8"),
+  ) as Absent;
+  const isGone = ({ id }: { id: string }): boolean => id === "fatura-07-026";
+  const documents = kept.documents.filter((one) => !isGone(one));
+
+  it("is left out of B's count by name, and no other paper's moves", () => {
+    const before = heldTo("b", split, kept);
+    const after = heldTo("b", split, { leftOut: ["fatura-07-026"], documents });
+    expect(before["FATURA"]?.papers).toBe(50);
+    expect(after["FATURA"]?.papers).toBe(49);
+    expect(after["FATURA"]?.leftOut).toEqual(["fatura-07-026"]);
+    expect({ ...after, FATURA: undefined }).toEqual({
+      ...before,
+      FATURA: undefined,
+    });
+    const table = inventedTable({ split, readers: { A: before, B: after } });
+    expect(table).toContain("## FATURA: 49 papers\n\nLeft out of B's count");
+    expect(table).toContain("printed there: fatura-07-026.");
+  });
+
+  it("may not be missing without its name", () => {
+    expect(() => heldTo("b", split, { documents })).toThrow(
+      "fatura-07-026: its values were not held to its paper",
+    );
   });
 });
 

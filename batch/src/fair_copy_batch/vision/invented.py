@@ -32,7 +32,7 @@ def read_by_a(split: str) -> dict[str, str]:
             line[0] for page in paper["pages"] for line in page["lines"]
         )
         for paper in json.loads(words_file(split).read_text())["papers"]
-        if paper["source"] == "fatura"
+        if paper["source"] == "fatura" and paper["pages"]
     }
 
 
@@ -52,6 +52,11 @@ def main(split: str, reader: str) -> None:
     )
     documents = {one["id"]: one.get("document") for one in prediction["documents"]}
     also = read_by_a(split)
+    left_out = [
+        str(item["id"])
+        for item in papers_of(split, "fatura")
+        if documents[str(item["id"])] is not None and str(item["id"]) not in also
+    ]
     members: list[Item] = [
         {
             "id": item["id"],
@@ -60,12 +65,19 @@ def main(split: str, reader: str) -> None:
         for source in OWN_WORDS
         for item in papers_of(split, source)
         if (document := documents[str(item["id"])]) is not None
+        and item["id"] not in left_out
     ]
+    head: Item = {"split": split, "reader": reader}
+    if left_out:
+        head["leftOut"] = left_out
     saved(
         EVALS / "invented" / f"extractor-{reader}-{split}.json",
-        one_a_line({"split": split, "reader": reader}, "documents", members),
+        one_a_line(head, "documents", members),
     )
-    print(f"{reader}, {split}: {len(members)} papers")
+    print(
+        f"{reader}, {split}: {len(members)} papers, {len(left_out)} left out since"
+        f" A has no reading of them{': ' if left_out else ''}{', '.join(left_out)}"
+    )
 
 
 if __name__ == "__main__":

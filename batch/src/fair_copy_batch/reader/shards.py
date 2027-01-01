@@ -13,7 +13,8 @@ from fair_copy_batch.reader.stored import (
 
 Item = dict[str, object]
 Paper = dict[str, object]
-NO_PICTURE = [{"sha256": "no picture was laid out", "bytes": 0}]
+NO_PICTURE: list[Item] = [{"sha256": "no picture was laid out", "bytes": 0}]
+NO_RESULT = "the reader gave no result"
 
 
 class LeakError(Exception):
@@ -26,6 +27,15 @@ def stored_pages(folder: Path) -> dict[str, Page]:
         for path in sorted(folder.glob("*.json"))
     ]
     return {page.picture: page for page in pages}
+
+
+def why_missing(entry: Paper | None, seen: list[str], private: Path) -> str:
+    if entry is not None and "refused" in entry:
+        return str(entry["refused"])
+    path = private / "refused.json"
+    refused = json.loads(path.read_text()) if path.is_file() else {}
+    words = [str(refused[picture]["refused"]) for picture in seen if picture in refused]
+    return words[0] if words else NO_RESULT
 
 
 def papers_read(source: str, items: list[Item], private: Path) -> list[Paper]:
@@ -44,8 +54,9 @@ def papers_read(source: str, items: list[Item], private: Path) -> list[Paper]:
                 {
                     "id": identifier,
                     "source": source,
-                    "missing": "the reader gave no result",
+                    "missing": why_missing(entry, seen, private),
                     "pictures": entry["pages"] if entry else NO_PICTURE,
+                    "pages": [],
                 }
             )
             continue

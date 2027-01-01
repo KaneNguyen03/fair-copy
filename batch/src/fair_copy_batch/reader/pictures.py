@@ -9,6 +9,8 @@ from fair_copy_batch.damage.document import Base, Damaged, base_from, damage
 from fair_copy_batch.generator.generate import build
 from fair_copy_batch.generator.truth import fill
 from fair_copy_batch.golden.sets import OUT
+from fair_copy_batch.guard.door import let_in
+from fair_copy_batch.guard.rules import MOST_BYTES, RefusedFile
 from fair_copy_batch.mapper.command import items_of
 from fair_copy_batch.public.parquet import column_chunks, footer_length, strings
 from fair_copy_batch.reader.stored import sha256
@@ -19,6 +21,7 @@ CORD_DEV_RECEIPTS = 200
 FATURA_FILE = "FATURA2.zip"
 FATURA_FOLDER = "invoices_dataset_final/images"
 READABILITY = OUT / "readability.json"
+MOST_COLUMN = 1 << 30
 
 
 class WrongPicture(Exception):
@@ -78,7 +81,7 @@ def column(data: bytes, name: str, depth: int) -> list[bytes | None]:
         value
         for chunk in column_chunks(data[-8 - length : -8], name)
         for value in strings(
-            chunk, data[chunk.start : chunk.start + chunk.length], depth
+            chunk, data[chunk.start : chunk.start + chunk.length], depth, MOST_COLUMN
         )
     ]
 
@@ -103,7 +106,8 @@ def fatura_pictures(items: list[Item], data: Path) -> Iterator[tuple[str, list[b
         for item in items:
             _, template, instance = str(item["id"]).split("-")
             name = f"Template{int(template)}_Instance{int(instance)}.jpg"
-            yield str(item["id"]), [archive.read(f"{FATURA_FOLDER}/{name}")]
+            with archive.open(f"{FATURA_FOLDER}/{name}") as member:
+                yield str(item["id"]), [member.read(MOST_BYTES + 1)]
 
 
 def drawn(
@@ -116,6 +120,15 @@ def drawn(
     return fatura_pictures(items, data)
 
 
+def refusal_of(pages: list[bytes]) -> RefusedFile | None:
+    try:
+        for page in pages:
+            let_in(page)
+    except RefusedFile as refusal:
+        return refusal
+    return None
+
+
 def written(
     split: str, source: str, items: list[Item], data: Path, private: Path
 ) -> list[dict[str, object]]:
@@ -123,10 +136,15 @@ def written(
     folder.mkdir(parents=True, exist_ok=True)
     index: list[dict[str, object]] = []
     for identifier, pages in drawn(split, source, items, data):
-        for page in pages:
-            (folder / sha256(page)).write_bytes(page)
+        refusal = refusal_of(pages)
+        if refusal is None:
+            for page in pages:
+                (folder / sha256(page)).write_bytes(page)
+        else:
+            print(f"{identifier} is refused: {refusal}")
         index.append(
             {
+                **({} if refusal is None else refusal.told()),
                 "id": identifier,
                 "source": source,
                 "split": split,

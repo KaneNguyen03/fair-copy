@@ -6,7 +6,7 @@ from fair_copy_batch.reader.pictures import papers_of
 from fair_copy_batch.reader.runs import EVALS, BrokenRunError, one_a_line, saved
 from fair_copy_batch.reader.stored import ROOT
 from fair_copy_batch.reader.truths import truths_of
-from fair_copy_batch.vision.checks import problems
+from fair_copy_batch.vision.checks import problems, turned_away
 from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.form import (
     CELLS,
@@ -120,7 +120,7 @@ def joined(
     return shards, papers, documents, features
 
 
-def collected(split: str, folder: Path) -> dict[str, int]:
+def collected(split: str, folder: Path) -> dict[str, object]:
     shards, papers, documents, features = joined(split, folder)
     found = problems(split, papers, documents, features)
     if found:
@@ -144,4 +144,5 @@ def collected(split: str, folder: Path) -> dict[str, int]:
     return {
         "papers": len(papers),
         "refused": sum(1 for one in documents.values() if "refused" in one),
+        "not read": turned_away(papers),
     }

@@ -12,7 +12,7 @@ from fair_copy_batch.reader.pictures import papers_of
 from fair_copy_batch.reader.stored import ROOT
 from fair_copy_batch.reader.truths import truths_of
 from fair_copy_batch.vision import frozen
-from fair_copy_batch.vision.checks import problems
+from fair_copy_batch.vision.checks import problems, too_little_found
 from fair_copy_batch.vision.fits import fits_of
 from fair_copy_batch.vision.read import MOST_REPEATS
 from fair_copy_batch.vision.runs import as_said
@@ -205,6 +205,65 @@ def test_a_broken_run_is_refused_by_name(
     run = copy.deepcopy(calibration)
     bend(run)
     assert any(said in one for one in said_of(run))
+
+
+LATE = "not asked, the time was up"
+
+
+def cut_after(run: Run, pages: int) -> str:
+    shard = [one for one in run.papers if one["shard"] == "generated/6/10"]
+    pictures = sorted(page["sha256"] for one in shard for page in one["pictures"])
+    late = [
+        one
+        for one in shard
+        if any(page["sha256"] in pictures[pages:] for page in one["pictures"])
+    ]
+    for paper in late:
+        paper["answers"], paper["missing"] = [], LATE
+        paper["fits"] = [0, paper["fits"][1], 0]
+    return "; ".join(f"{one['id']}: {LATE}" for one in shard if one in late)
+
+
+@pytest.mark.parametrize("pages", [10, 12, 13])
+def test_a_paper_that_was_not_asked_does_not_count_against_its_shard(
+    pages: int, calibration: Run
+) -> None:
+    run = copy.deepcopy(calibration)
+    assert cut_after(run, pages)
+    assert too_little_found(run.papers) == []
+
+
+def test_a_shard_that_gave_too_little_names_what_was_not_asked_beside_it(
+    calibration: Run,
+) -> None:
+    run = copy.deepcopy(calibration)
+    beside = cut_after(run, 12)
+    for paper in run.papers:
+        if paper["shard"] == "generated/6/10" and "missing" not in paper:
+            paper["fits"][0] = 0
+    (said,) = too_little_found(run.papers)
+    assert said == f"shard generated/6/10: 0 of 212 printed values found; {beside}"
+
+
+def test_a_shard_of_nothing_but_papers_not_asked_is_named(calibration: Run) -> None:
+    run = copy.deepcopy(calibration)
+    beside = cut_after(run, 0)
+    assert too_little_found(run.papers) == [
+        f"shard generated/6/10: no paper was read; {beside}"
+    ]
+
+
+def test_a_paper_without_a_result_still_counts_against_its_shard(
+    calibration: Run,
+) -> None:
+    run = copy.deepcopy(calibration)
+    cut_after(run, 0)
+    for paper in run.papers:
+        if "missing" in paper:
+            paper["missing"] = "the reader gave no result"
+    assert too_little_found(run.papers) == [
+        "shard generated/6/10: 0 of 425 printed values found"
+    ]
 
 
 def test_a_form_that_moved_after_the_freeze_is_refused(

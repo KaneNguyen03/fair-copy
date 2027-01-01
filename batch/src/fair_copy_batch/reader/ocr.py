@@ -5,6 +5,8 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
+from fair_copy_batch.guard.door import read_in
+from fair_copy_batch.guard.rules import RefusedFile
 from fair_copy_batch.reader.stored import (
     RECOGNITION,
     SETTINGS,
@@ -74,8 +76,9 @@ def main(arguments: list[str]) -> int:
         options.models, RECOGNITION[options.recognition], options.box_threshold
     )
     read, kept = 0, 0
+    refused: dict[str, dict[str, str]] = {}
     for picture in sorted(options.pictures.iterdir()):
-        source = picture.read_bytes()
+        source = read_in(picture)
         digest = sha256(source)
         if digest != picture.name:
             raise RuntimeError(f"picture {picture.name} does not match its name")
@@ -84,7 +87,11 @@ def main(arguments: list[str]) -> int:
         if target.is_file():
             kept += 1
             continue
-        png = normalised_png(source, options.longest_side)
+        try:
+            png = normalised_png(source, options.longest_side)
+        except RefusedFile as refusal:
+            refused[digest] = refusal.told()
+            continue
         upright = options.work / "page.png"
         upright.write_bytes(png)
         result, seconds = paddle.predict(pipeline, upright)
@@ -102,6 +109,7 @@ def main(arguments: list[str]) -> int:
         partial.write_text(json.dumps(as_json(page), ensure_ascii=False))
         partial.replace(target)
         read += 1
+    (options.report.parent / "refused.json").write_text(json.dumps(refused))
     options.report.write_text(
         json.dumps(
             {
@@ -117,7 +125,7 @@ def main(arguments: list[str]) -> int:
             }
         )
     )
-    print(f"read {read} pictures, {kept} already read")
+    print(f"read {read} pictures, {kept} already read, {len(refused)} refused")
     return 0
 
 
