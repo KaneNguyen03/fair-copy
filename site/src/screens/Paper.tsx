@@ -1,4 +1,11 @@
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Input, Reason } from "@fair-copy/core/reconcile";
 import { paperAt, queueAt } from "../desk/address.ts";
 import {
@@ -404,12 +411,14 @@ const Missing = ({ work }: { work: Work }) => {
         Neither reader gives these. If the paper prints one, add it:
       </span>{" "}
       {missing.map((path, at) => (
-        <span key={path}>
-          {at === 0 ? null : ", "}
-          <a href={paperAt(opened.paper.id, path)}>
-            {fieldLabel(path, kind).toLowerCase()}
-          </a>
-        </span>
+        <Fragment key={path}>
+          <span className="missing-one">
+            <a href={paperAt(opened.paper.id, path)}>
+              {fieldLabel(path, kind).toLowerCase()}
+            </a>
+            {at === missing.length - 1 ? null : ","}
+          </span>{" "}
+        </Fragment>
       ))}
     </p>
   );
@@ -579,7 +588,12 @@ const goTo = (address: string): void => {
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 };
 
-type Told = { on: Answers; refused: string | null; says: string };
+type Told = {
+  turn: number;
+  on: Answers;
+  refused: string | null;
+  says: string;
+};
 
 export const Paper = ({
   row,
@@ -639,11 +653,12 @@ export const Paper = ({
         : isTakenBack
           ? "Taken back."
           : "Taken.";
-    setTold({
+    setTold((before) => ({
+      turn: (before?.turn ?? 0) + 1,
       on: now,
       refused,
       says: `${outcome} ${counted(after.open.length, "question")} left.`,
-    });
+    }));
     const next = isTakenBack
       ? null
       : nextAfter(paths, grouped, itemsOf(opened, now, after));
@@ -721,7 +736,9 @@ export const Paper = ({
           <Why work={work} />
           <div ref={questions} className="questions">
             <p className="visually-hidden" role="status">
-              {told?.on === answers ? told.says : ""}
+              {told?.on === answers ? (
+                <span key={told.turn}>{told.says}</span>
+              ) : null}
             </p>
             {items.length === 0 && again === null ? null : (
               <p className="small muted">

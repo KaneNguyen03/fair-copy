@@ -614,7 +614,8 @@ button.reading:hover {
   border-bottom: var(--stroke-hair) solid var(--rule);
 }
 
-.missing a {
+.missing a,
+.missing-one {
   display: inline-block;
   min-height: var(--size-target);
 }

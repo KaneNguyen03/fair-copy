@@ -461,6 +461,7 @@ READING = """
   .querySelector('.reading-text').innerText.replace(/\\s+/g, ' ').trim())(%s)
 """
 SAYS = "document.querySelector('.questions [role=status]').textContent"
+SPOKEN = "document.querySelector('.questions [role=status]').firstElementChild"
 IS_IN_SIGHT = """
 (() => {
   const { top, bottom } = document.activeElement.getBoundingClientRect();
@@ -523,6 +524,9 @@ def a_paper_is_released(visitor: Visitor) -> None:
         f"{SAYS}.startsWith('Not taken: it holds no account number.')", "nobody says so"
     )
     visitor.check("a typed answer that is refused")
+    visitor.say(f"(window.before = {SPOKEN}) !== null")
+    visitor.click("Use", ".card-current")
+    visitor.expect(f"{SPOKEN} !== window.before", "a second refusal is not said")
     visitor.take("A")
     visitor.expect(f"{SAYS}.startsWith('Taken. ')", "nobody says that it is taken")
     visitor.expect(stands("Needs review"), "the hold is not lifted")
@@ -652,6 +656,10 @@ def a_table_by_single_taps(visitor: Visitor) -> None:
             visitor.click("The paper prints none", cell)
         visitor.expect(f"({OPEN}) < {before}", "one tap is not one answer")
         count += 1
+    visitor.expect(
+        "document.querySelector('.lines') === null",
+        f"after {count} answers a line is open and the visitor is not in the table",
+    )
     print(f"the receipt's table: {count} answers, {count} taps and one to open it")
     visitor.check("a table answered to its end")
 

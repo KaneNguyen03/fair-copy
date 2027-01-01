@@ -41,6 +41,7 @@ h2 {
   font-size: var(--text-xl);
   font-weight: var(--weight-strong);
   line-height: var(--leading-snug);
+  text-wrap: balance;
 }
 
 h3 {
