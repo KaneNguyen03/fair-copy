@@ -275,7 +275,7 @@ class Visitor:
                 " ?? document.activeElement.textContent).trim()"
             )
             if self.say(f"{name}.startsWith({wanted})") is True:
-                if self.say("document.activeElement.matches(':focus-visible')") is True:
+                if self.say(IS_SEEN) is True:
                     return count
                 raise FailedRun(f"{text!r} has the focus and does not show it")
         raise FailedRun(f"no Tab leads to {text!r}")
@@ -310,7 +310,8 @@ class Visitor:
                 if excused is None
                 or self.say(IS_ONE % json.dumps([one, excused])) is False
             ]
-            self.excused[rule] += len(nodes) - len(found_here)
+            if excused is not None:
+                self.excused[rule] += len(nodes) - len(found_here)
             if found_here:
                 seen.append(f"axe, {rule}: {len(found_here)}, first {found_here[0]}")
         for rule, nodes in incomplete:
@@ -358,6 +359,12 @@ SUMMARY = (
 OPEN = "parseInt(document.querySelector('.paper-stands .small').textContent) || 0"
 
 
+IS_SEEN = """
+(() => {
+  const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement);
+  return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+})()
+"""
 IN_VIEW = """
 (() => {
   const { top, bottom } = document.querySelector('.viewer').getBoundingClientRect();

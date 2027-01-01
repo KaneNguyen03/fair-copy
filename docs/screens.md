@@ -1,6 +1,6 @@
 # The queue and the review
 
-Plan entry 18, built in two pull requests. This page says which papers stand in the queue and by what rule, what a question and an answer are, where a question points on the paper, and what the data holds. The first pull request, 18a, holds the data, the places, the pictures and the clerk's logic, and no screen; the two screens are 18b.
+Plan entry 18, built in two pull requests. This page says which papers stand in the queue and by what rule, what a question and an answer are, where a question points on the paper, and what the data holds. The first pull request, 18a, held the data, the places, the pictures and the clerk's logic; the second, 18b, the two screens and their run in a browser. The pictures in [screens/](screens) show them.
 
 ## Which papers stand in the queue
 
@@ -169,28 +169,42 @@ Core's `inWords` prints money in its smallest unit and quantities in thousandths
 | the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                            | 164,064   |         |
 
 - The heaviest page is 288 kB (`generated-000070`, a noisy one). A page loads when its paper is opened.
-- The small copies belong to the first view, and so do four font files of 406 kB. With React, the logic and the data gzipped that makes about 690 kB if all sixteen are loaded at once. 18b measures it in the browser.
+- **The first view weighs 785 kB at 1,280 pixels,** measured in the browser, with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 130 kB the script with React, core and the data, 5 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
 - Each page of ours is drawn again from its seed and held against the golden set's hash and against the hash of the picture that A read. FATURA's are held against the manifest and against what A read, and are decoded only after the guard has let them in.
 - All files are listed in `tools/allowed_media.json`.
 
 To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with `places`, `fetch` (asks Zenodo) and `pictures`.
 
-## What the screens have to know
+## The two screens
 
-- **The attribution line stands beside each FATURA picture.** It is `attribution` in the data, taken from `docs/data/licences.md`.
-- **The order of the queue** is made in `queue.ts`: the papers that are surely on hold, then those on hold in doubt, then the others with records, then the rest, as they stood before any answer, so that no paper jumps away under the visitor's hand.
-- **These are calibration's papers, drawn by a rule;** the page says so in one line. What test says belongs to entry 19.
-- **Why a reader is silent** stands in `refused`. Two papers of calibration lack B's reading; neither is in the queue, so only a test meets one.
-- **Of the 248 questions on the 16 papers, 95 have a place, 85 the strip of the table and 68 nothing but the page.** Most of the 68 are header fields that only B gives. 22 of the places are several boxes, such as an address of two lines.
-- **Where there is only the page, it opens at a width at which its print can be read.**
-- **The card of a question without a place says why:** only B gives this, and B names no place.
-- **The supplier's name can be a wrong reading or none at all.** What the queue shows as the name of a paper must not look surer than its value.
+**The queue.** One sentence counts the papers that still have a question and how many of them wait for a single answer; one button opens a paper on hold. Below stand three groups: on hold, held against the shop's records, and no records to hold them against. A paper moves to the second group when its hold is lifted. Within a group the order is that of the untouched queue (`queue.ts`), so nothing jumps while the visitor works. The eight closed receipts are the last row, without a link.
 
-- **Answers that come out of the browser's storage have to be checked before `settle` sees them.** It throws on an answer that is none (`null`, a text, `{"from":"c"}`) and on a reading taken for a field that the paper does not have, and the queue goes over all papers, so one broken entry would leave no row at all. A typed text on such a field, or on a line that is not there, does not throw: it opens a question that nobody can see, and holds the paper. So every path that the paper does not have is dropped, lines included, and a broken entry costs that entry alone. Nothing of an answer is ever set as HTML.
-- **"CC BY 4.0" in FATURA's line links to the licence.** The line in the data is plain text; the licence asks for its text or a link.
+**A paper.** What core found stands first, each reason with the paper's side and the record's; then what does not add up; then the questions, one open at a time and the decision's first. An answer opens the next one. The lines of the table are folded into one group, and a question about a whole column comes before the single fields. Below stand what the visitor answered, each to be taken back, what both readers agree on, and the fields that neither gives; every one of them can be opened and answered.
+
+- **Nothing asks for what it does not show.** A question has the place, the table over its whole width, or the small page, and the large page is one tap away.
+- **A box is a link to its question.** Its number stands where it covers no print that A found (590 of 615 values have such a side), and is left out where there is none. Boxes of settled values are for the pointer alone; a keyboard reaches the same values in the list, without stepping through some 140 boxes on the long invoice.
+- **Answers stay in this browser** under one key, tied to these readings by a hash. What comes back is checked first: what is none, or belongs to no field or line of the paper, is dropped alone. A text that core refused is kept, so that a dispute survives closing the page. Without a storage the page says so and goes on.
+- **A reader without a reading is named with its reason.** Two papers of calibration lack B's; neither is in the queue, so only a test shows it.
+- **These are calibration papers,** and the page says that they prove nothing about new ones. What test says belongs to entry 19.
+- **FATURA's line** stands under the picture on the paper's page; in the queue each of its rows leads to it. It links to the licence.
+- Of the 248 questions on the 16 papers, 95 have a place, 85 the strip of the table and 68 nothing but the page. Most of the 68 are header fields that only B gives.
+
+**What differs from the mock-ups of entry 3:** no paper is auto-accepted, and there is no button to hold or to accept: a tap on a reading is the answer, and core holds. There are no dates of arrival, no filters and no letter keys. Single letters as keys would need a switch to turn them off (WCAG 2.1.4); Tab and Enter do everything. On a phone the whole page stands small beside the name instead of large above the questions, so that the stamp and the first reason are in the first 844 pixels.
+
+## The run in a browser
+
+`tools/site_run.py` serves the built site for as long as it runs and starts every way at the queue with an empty storage. It clicks where a pointer would, checks that nothing lies over what it clicks, and types with keys. CI runs it as a job of its own with the Chrome of GitHub's image, whose version it prints; it is not a required check until Kane says so.
+
+- **112 states,** at 390 and 1,280 pixels and in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
+- **What axe does not see** is checked beside it: nothing wider than its window at 320, 390, 768, 1,024 and 1,280 pixels; the room of each supplier's name and whether it is cut; where the focus goes after an answer, and that it is seen; an invoice released by keys alone; the order of the headings; that nothing is asked of another host; that the page stays beside the questions; and the contrast of the 603 texts that axe leaves open because something overlaps them.
+- **Contrast on the pictures** is measured by `tools/contrast.py` from the tokens, since no tool can tell it from a picture.
+
+`--shots` takes the pictures in `docs/screens/` by the same clicks.
 
 ## Limits
 
+- **The boxes on a picture are small.** A box is as high as its print, 7 to 36 pixels at 1,280 and half of them under 16, where WCAG 2.2 asks for 24. Each has its card or its row in the list, which is the exception that the rule names (2.5.8, equivalent). axe names one such box, and the run excuses boxes alone.
+- No one who uses a screen reader has used the page.
 - These are papers that were already read. Nothing here reads a new one.
 - The clerk of the tests answers rightly. What visitors answer is not known, and a wrong answer is taken as it is given.
 - A paper whose table has too many lines is asked about only through its open cells. On calibration there is always one where the decision waits for it; that is a fact of these papers and not a rule.

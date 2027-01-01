@@ -20,15 +20,16 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - **Merge and confidence** (`core/`). One value out of the two readings, and whether it may pass without a person: it may when both readers give the same. The rule was chosen among six on the calibration papers, written down before the first was tried, frozen, and scored once on the test set. [merge.md](docs/merge.md)
 - **The reconciliation** (`core/`). An invoice that has been read is held against the shop's suppliers, orders and earlier invoices: it matches, somebody has to look, or it is on hold, with a reason for each. Only a value that both readers give clears a rule. The rules and the gate were written down before the engine, everything was frozen, seven readers tried to break it, and the test cases were decided once. No real document has records. [reconcile.md](docs/reconcile.md)
 - **The guard** (`batch/`). Before a reader opens a file its size, its first bytes and its header are looked at, and it is decoded in a process of its own with a limit on memory and time. A refused file keeps the reason up to the prediction. A command tells the text that a PDF hides; no reader takes a PDF yet. Of three values that a printed instruction moved on the test papers none reaches the end without a question to a person; a line that is well printed and only asks for something is not found. [guard.md](docs/guard.md)
+- **The queue and the review** (`site/`). Sixteen damaged papers that the readers were tuned on, as a bookkeeper would meet them: what holds a paper and why, each question beside its place on the page, both readings, and the decision made again by `core` in the browser after every answer. Nothing but a match releases a paper. A run in a real browser walks through 112 states with clicks and keys and holds `axe-core` on each. It is not deployed. [screens.md](docs/screens.md)
 - **The spike** that chose the extractors: PaddleOCR with simple rules, and Qwen3-VL-2B on llama.cpp, on the same runners.
-- **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 32 generated files and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
+- **Gates in `npm run lint`** that refuse an image, a PDF or OCR text outside the allow list of 77 files, each with its hash and licence, and Kane's sign-off list (empty today), and any longer line of a CORD label in a tracked file or the last commit message.
 
 ## Not built yet
 
 - Generated papers printed and photographed (plan entry 23).
 - The FCC slice of real invoices has left the plan: in entry 9 none of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose robots.txt refuses all automated requests, and the FCC's API names no other way to a file ([licences.md](docs/data/licences.md)).
 - A place for a receipt's additions in the schema or the scorer (entry 26b), Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
-- The site beyond one placeholder page. Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
+- The scorecard and the gallery of the site; the queue and the review are built (`docs/screens.md`). Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
 
 ## How it works
 

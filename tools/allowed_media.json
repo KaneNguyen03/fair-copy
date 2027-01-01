@@ -331,25 +331,25 @@
   },
   {
     "path": "docs/screens/03-on-hold-390-light.webp",
-    "sha256": "2b304c81aabf605ac190f2d857ec7fcf46d9a600dbdffb840c6f5d64121244d3",
+    "sha256": "8d8bac3cc3d58ec98507a3a13a962e13dd744cb060cf307b1cb93084c7f1744d",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/04-on-hold-1280-light.webp",
-    "sha256": "eb14e29e462b96d4f53807484698cf9d853a33417394c2991ac707e4cccd2172",
+    "sha256": "c5999547b7ba35c34d86e5d0203af90ccce20843fe6dd973cd20c89cd8ac003a",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/05-vietnamese-390-light.webp",
-    "sha256": "91417644dfedf3e9f89fde08d88ac98d99f66e61d98d69e0936c76c15027c6f0",
+    "sha256": "1dd6f99f531fe69d442122ebab70fee472953382fb7f3cf4073023e8beefaa1c",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/06-fatura-1280-light.webp",
-    "sha256": "e48174d15a4d8905fa076e9a636cb06f263d4604b1deb5ac0d26cc4d2fda2fdb",
+    "sha256": "55f42842dd1c88fd4aa4c712e2652920d74364f5eb79c0f3ab1dd63745cb44df",
     "source": "FATURA",
     "licence": "CC-BY-4.0"
   },
@@ -361,7 +361,7 @@
   },
   {
     "path": "docs/screens/08-released-1280-light.webp",
-    "sha256": "988315ebd62f3a9a16ac9f67beb9f4f2979a64b3a83a405b914559464e59afa7",
+    "sha256": "b6dbe3544fa340fda8792902ae05bfa80b5d69d5c596f0544cbe7ea4d4ea6180",
     "source": "generated",
     "licence": "MIT"
   },
@@ -379,13 +379,13 @@
   },
   {
     "path": "docs/screens/11-on-hold-390-dark.webp",
-    "sha256": "d64738353aeb563947ff6a90e65885c1f3dcdfea93f1d6431200f3f91b4a032d",
+    "sha256": "48df2edcc4c295413d0ee23346d809ff2a2b9d2ebd29fa869add7b4ca43a5457",
     "source": "generated",
     "licence": "MIT"
   },
   {
     "path": "docs/screens/12-on-hold-1280-dark.webp",
-    "sha256": "9511af4699c8f3b52806b497c172d383c356a6275248d4292dbbeffd03bd6088",
+    "sha256": "3d54d110c45b779ea744a8654bafce46444e2a46db91a889fbe57c33f52d319d",
     "source": "generated",
     "licence": "MIT"
   },

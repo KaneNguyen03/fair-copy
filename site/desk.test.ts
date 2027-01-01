@@ -88,6 +88,8 @@ describe("the answers in the browser's storage", () => {
       [id]: {
         ...good[id],
         nowhere: { from: "a" },
+        nope: { typed: "1" },
+        "lineItems.99.amount": { typed: "1" },
         total: { from: "c" },
         number: { typed: "9".repeat(5000) },
         buyerName: null,

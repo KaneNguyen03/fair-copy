@@ -1,6 +1,6 @@
 # Entry 18: the queue and the review
 
-Plan entry 18, in two pull requests. This log holds **18a**: the papers of the queue, their places and pictures, and the clerk's logic. There is no screen in it, and nothing for Kane to look at yet. Branch `KaneNguyen03/fc-18-screens` from `main` at `0544ca2`, after pull request 19 was merged. [screens.md](../screens.md) says what the figures mean.
+Plan entry 18, in two pull requests. This log holds **18a** first: the papers of the queue, their places and pictures, and the clerk's logic, without a screen. [**18b**](#18b-the-two-screens), the two screens, stands at the end. Branch `KaneNguyen03/fc-18-screens` from `main` at `0544ca2`, after pull request 19 was merged. [screens.md](../screens.md) says what the figures mean.
 
 No model ran and neither extractor read anything. No picture, key or reading of test was opened. The frozen records of entries 13 to 16 did not move, and no package was added.
 
@@ -161,3 +161,114 @@ One at a time, in a copy, with at most 2 GB of memory and a time limit. The comm
 - The places were counted once; the measure needs the true boxes of 150 papers and is not in CI. CI holds the twelve papers of ours in the queue: their places byte for byte, and every printed cell inside the strip.
 - FATURA's four pages were looked at by one pair of eyes.
 - The weight of the first view is an estimate from the files.
+
+# 18b: the two screens
+
+Branch `KaneNguyen03/fc-18b-screens` from `main` at `210d809`, after pull request 20 was merged. No model ran, nothing of test was opened, and nothing in `core/`, `evals/` or `db/` moved. One package was added, `axe-core` 4.14.1 (MPL-2.0), as Kane allowed for tests only; the lock gained that one, and a test looks for it in the built site.
+
+## The order of the work, on 1 January 2027 (UTC)
+
+| Time  | What                                                                                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 06:20 | the logic the screens needed first, and **the two screens on three papers; the first pictures went to the coordinator** before anything else was built |
+| 06:45 | six things mended, three questions answered, and the first full run in the browser                                                                     |
+| 07:20 | the review of 18a came first; 18b was then moved onto it                                                                                               |
+| 07:39 | the second pictures; they went to Kane                                                                                                                 |
+| 07:54 | the headline that counts what is left, the run as a CI job, the tests of the rendered screens                                                          |
+| 08:01 | the silent reader, the values nobody gives, twelve pictures; then the notes of the second look at 18a and the planted faults                           |
+
+## Commands
+
+| Command                                                                        | Result                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `npx --no-install vitest run site tools/desk.test.ts`                          | 78 passed                                                     |
+| `npm run build`, then `uv run python tools/site_run.py --browser <a Chromium>` | 112 states, no fault, in two to four minutes                  |
+| the same with `--shots`                                                        | twelve pictures in `docs/screens/`, listed with their licence |
+| `npm run desk -- report`, `npm run desk -- measure`                            | the tables of `docs/screens.md`                               |
+
+**How wide the supplier's name stands,** with the longest Vietnamese and the longest English name of the queue:
+
+| Window | CÔNG TY TNHH THIẾT BỊ VĂN PHÒNG VỌNG CẦM | Ashgrove Facilities Management and Cleaning Services Ltd |
+| ------ | ---------------------------------------- | -------------------------------------------------------- |
+| 320    | 213 px                                   | 213 px                                                   |
+| 390    | 283 px                                   | 283 px                                                   |
+| 768    | 425 px                                   | 425 px                                                   |
+| 1,024  | 353 px                                   | 377 px                                                   |
+| 1,280  | 609 px                                   | 633 px                                                   |
+
+No name is cut at any of them; long ones break onto a second line.
+
+**By keys alone** the front invoice is released after 3, 4, 2 and 3 Tabs at 390 pixels and 3, 7, 2 and 2 at 1,280.
+
+## What was wrong on the way
+
+- **The supplier's column was 54 pixels wide at 768,** found by the first full run. The row has two storeys there now.
+- **The fault of 18a came back in the form.** The screen said "not taken" and kept the refused answer to itself, so a disputed paper would have stayed released. The type check pointed there, since the new kind of question had no words yet.
+- **The run crashed when it had something to report.** A violation that no exception names ended it with an error instead of a sentence. Three planted faults showed it.
+- **"The focus is seen" looked at the wrong thing.** It asked whether the browser would draw a focus, not whether the styles leave it there. It reads the outline now.
+- **The page did not stay beside the questions** on FATURA's papers, where the line under it made it taller than the window.
+- **The question about a column** was asked about descriptions that both readers give on every line, and cut the table off at the right. Both are mended.
+- **The fonts weigh more than was said:** five files and 486 kB, not four and 406.
+
+## What axe says, and what it cannot say
+
+No violation in 112 states but one: a box on a picture smaller than 24 pixels, which the run excuses, since the card of the same question does the same. axe leaves 171 more such boxes open, and the contrast of 603 texts that something overlaps; the run works these out from the computed colours. The accessibility tree that was planned in its place was not taken up: axe checks names and roles, and the run finds every control by its name.
+
+## Each new gate seen failing
+
+One at a time, in a copy, with at most 2 GB of memory and a time limit. Those that begin with "browser" were held against the run with the built site.
+
+| Planted                                                              | Red | The first of them                                                                             |
+| -------------------------------------------------------------------- | --- | --------------------------------------------------------------------------------------------- |
+| answers of other readings are taken                                  | 1   | are dropped whole when they are old, cut off or something else                                |
+| an answer for a field that is not there is taken                     | 1   | lose what does not fit and keep the rest                                                      |
+| an answer that is none is handed on                                  | 1   | lose what does not fit and keep the rest                                                      |
+| a browser without a storage stops the page                           | 1   | are not needed: the page goes on without a storage                                            |
+| a refused text is forgotten when the page is opened again            | 1   | keep a typed text that core refuses, so that a dispute stands                                 |
+| a field is looked up by any name                                     | 1   | names no field                                                                                |
+| any address opens a paper                                            | 1   | are unknown when nobody here made them                                                        |
+| the headline counts all papers                                       | 1   | counts what is still to be done                                                               |
+| the headline knows no end                                            | 1   | tells the end as it is                                                                        |
+| a column is asked about that one reader's word shares with the other | 1   | is not offered for a column that both readers or the clerk have seen                          |
+| a tap for a line takes the next line too                             | 1   | takes B's for the open cells of one line and no other                                         |
+| a row shows the number as B has it                                   | 1   | shows, of a value in question, the reading that is right more often                           |
+| one phrase is missing                                                | 1   | has a phrase for every rule and state that core can give                                      |
+| a count on the page is written down                                  | 1   | counts what the rows hold, and moves with them                                                |
+| a hold is offered that is none                                       | 2   | counts what the rows hold, and moves with them                                                |
+| the closed receipts have a picture                                   | 1   | says three counts of the closed receipts and nothing else                                     |
+| a reason loses the record's side                                     | 1   | shows every reason of core, its two sides and what it waits for                               |
+| a question shows one reading twice                                   | 1   | opens each question at its address, with both readings                                        |
+| the licence is not linked                                            | 1   | credits FATURA beside its picture, with a link to the licence                                 |
+| what was typed is set as markup                                      | 1   | writes what was typed as text and never as markup                                             |
+| axe-core gets into the built site                                    | 1   | builds the queue and the review into one page                                                 |
+| a number stands on print                                             | 1   | test_the_places_are_what_the_frozen_mapper_makes_of_the_committed_words                       |
+| a raw size in the site's sheets                                      | 1   | test_the_mockups_add_up_and_use_only_tokens                                                   |
+| a picture of the screens is not listed                               | 1   | test_every_picture_of_the_screens_is_listed_and_no_other_lies_there                           |
+| browser: something is wider than its window                          | 2   | 320 px, queue: 379 px wide                                                                    |
+| browser: the supplier's column has no room                           | 2   | 768 px: a name has 193 px                                                                     |
+| browser: a name is cut                                               | 4   | 320 px: cut names ['Ashgrove Facilities Management and Cleaning Services Ltd in question', '… |
+| browser: print is too pale                                           | 2   | a paper of FATURA, 390 px, light: axe, color-contrast: 10, first .head-credit > .credit.mute… |
+| browser: a field to type in has no label                             | 10  | a paper on hold, 390 px, light: axe, label: 1, first #_r_0_                                   |
+| browser: a level of headings is left out                             | 8   | the queue, 390 px, light: headings [1, 4, 3, 4, 4, 4, 3, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4,… |
+| browser: an answer does not move the focus                           | 1   | a_paper_is_released ends: the focus is not on the next question; the page says #/paper/gener… |
+| browser: the focus is not seen                                       | 1   | by_keys_alone ends: 'Open an invoice on hold' has the focus and does not show it              |
+| browser: an answer needs a mouse                                     | 1   | by_keys_alone ends: no Tab leads to 'A reads'                                                 |
+| browser: a font comes from elsewhere                                 | 2   | a paper of FATURA, 390 px, light: asked the host/font.css                                     |
+| browser: a picture is missing                                        | 12  | a paper on hold, 390 px, light: no picture: the host/papers/none-generated-000372-1.webp      |
+| browser: the page scrolls away from the questions                    | 1   | a_foreign_paper ends: the page does not stay beside the questions; the page says #/paper/fat… |
+| browser: a layer lies over the buttons                               | 1   | a_paper_is_released ends: 'FATURA, CC BY 4.0' is covered                                      |
+| a silent reader is not named                                         | 1   | says which reader is silent, and why                                                          |
+| a value that nobody gives cannot be reached                          | 1   | leads to every header field, asked, settled or given by nobody                                |
+| a refused answer on a line that is left out is asked about           | 1   | asks nothing about a line that is left out, whatever was typed there                          |
+| a refused answer stands twice                                        | 1   | asks about a disputed value once, behind what the decision waits for                          |
+| a disputed value stands before what the decision waits for           | 1   | asks about a disputed value once, behind what the decision waits for                          |
+| a disputed value counts as what the decision waits for               | 1   | asks about a disputed value once, behind what the decision waits for                          |
+
+Two were green at first: the focus, told above, and the supplier's column, where the planted fault left 200 pixels; a harder one was planted. The last four are those that the second look at 18a had bent green.
+
+## Not verified
+
+- Nobody has used the page with a screen reader.
+- Only Chromium has run it, here 159 and in CI the Chrome of GitHub's image. No Firefox and no Safari.
+- No visitor has been watched. What the ten seconds tell was judged by the coordinator and is now asked of Kane.
+- The site is not deployed, so its headers, its caching and its weight over a network are entry 28's.
