@@ -27,11 +27,12 @@ import {
   moreWhole,
   percent,
   scaleTop,
+  shareOf,
   shownOf,
   sourceTitles,
   span,
   whyNoShare,
-  withoutReadingSaid,
+  withoutBSaid,
 } from "../score/words.ts";
 
 const docs = "https://github.com/KaneNguyen03/fair-copy/blob/main/";
@@ -63,7 +64,7 @@ const Amount = ({
   isNamedAbove?: boolean;
 }) => {
   const why = whyNoShare(figure);
-  return "share" in figure ? (
+  return "lower" in figure ? (
     <>
       <span className="amount">{percent(figure)}</span>{" "}
       <span className="backing">
@@ -110,7 +111,10 @@ const Lane = ({
           width: along(figure.upper - figure.lower, top),
         }}
       />
-      <span className="lane-mark" style={{ left: along(figure.share, top) }} />
+      <span
+        className="lane-mark"
+        style={{ left: along(shareOf(figure), top) }}
+      />
     </span>
     <span className="lane-side small muted">
       {children}
@@ -185,7 +189,7 @@ const Top = ({ papers, headline }: Figures) => (
 );
 
 const WhatWasRead = ({ papers, sources }: Figures) => (
-  <section className="score" aria-labelledby="read">
+  <section className="score-read" aria-labelledby="read">
     <h2 id="read">What was read</h2>
     <p>
       These results come from {papers.read} test documents:{" "}
@@ -283,15 +287,11 @@ const Block = ({ name, all }: { name: SourceName; all: Figures }) => {
         <Row name="Not right, of what passes" figure={source.faults}>
           <Passed {...source} />
           <span className="small muted note">
-            On calibration{" "}
-            {name === "cord" ? (
-              additionsSaid(source.onCalibration, all.additions.calibration)
-            ) : (
-              <>
-                {percent(source.onCalibration)}: {shownOf(source.onCalibration)}
-                , <Interval share={source.onCalibration} />
-              </>
-            )}
+            On calibration {percent(source.onCalibration)},{" "}
+            <Interval share={source.onCalibration} />;{" "}
+            {name === "cord"
+              ? additionsSaid(source.onCalibration, all.additions.calibration)
+              : `${shownOf(source.onCalibration)}.`}
           </span>
         </Row>
         <Row name="Papers read wholly right" figure={source.whole} />
@@ -340,7 +340,7 @@ const Table = ({
     <caption>
       {name}
       {lines.some(({ figures: cells }) =>
-        cells.some((one) => "share" in one),
+        cells.some((one) => "lower" in one),
       ) ? (
         <span className="muted">, with {level} intervals</span>
       ) : null}
@@ -400,8 +400,8 @@ const Fold = ({ title, children }: { title: string; children: ReactNode }) => (
   </details>
 );
 
-const WithoutReading = ({ withoutReading }: Figures) => {
-  const says = withoutReadingSaid(withoutReading);
+const WithoutB = (all: Figures) => {
+  const says = withoutBSaid(all);
   return says === null ? null : <p className="small muted">{says}</p>;
 };
 
@@ -437,7 +437,7 @@ const TwoReaders = (all: Figures) => {
         name="Printed values read right"
         rows={rowsOf(({ readRight }) => readRight, moreRead)}
       />
-      <WithoutReading {...all} />
+      <WithoutB {...all} />
       <Fold title="What two readers cost">
         <ByReaders
           name="Written where the key has nothing"
@@ -451,7 +451,7 @@ const TwoReaders = (all: Figures) => {
           name="Papers read wholly right"
           rows={rowsOf(({ readWhole }) => readWhole, moreWhole)}
         />
-        <WithoutReading {...all} />
+        <WithoutB {...all} />
       </Fold>
     </section>
   );
@@ -459,6 +459,7 @@ const TwoReaders = (all: Figures) => {
 
 const Records = (all: Figures) => {
   const { records } = all;
+  const released = records.wronglyReleasedAfterAnswers;
   return (
     <section className="score" aria-labelledby="records">
       <h2 id="records">Against the shop's records</h2>
@@ -476,6 +477,14 @@ const Records = (all: Figures) => {
           { title: "The right decision at once", by: records.right },
         ]}
       />
+      <p>
+        After right answers to what both together ask,{" "}
+        {shownOf(records.rightAfterAnswers)} decisions are right,{" "}
+        <Interval share={records.rightAfterAnswers} />, and{" "}
+        {released === 0 ? "nothing is" : `${grouped(released)} are`} released
+        that must not be.
+      </p>
+      <WithoutB {...all} />
       <Fold title="What is asked and what is held for nothing">
         <ByReaders
           name="Held and asked"
@@ -488,12 +497,7 @@ const Records = (all: Figures) => {
             },
           ]}
         />
-        <p>
-          After right answers to what both together ask,{" "}
-          {shownOf(records.afterAnswers)} decisions are right,{" "}
-          <Interval share={records.afterAnswers} />.
-        </p>
-        <WithoutReading {...all} />
+        <WithoutB {...all} />
       </Fold>
     </section>
   );
@@ -543,7 +547,7 @@ const Curve = ({ name, opened }: { name: OfThree; opened: Opened }) => {
         <path className="curve-any" d={`M${point(0, 0)}L${point(1, end)}`} />
         <path className="curve-line" d={`M${line.join("L")}`} />
         {half === undefined ? null : (
-          <circle cx={across(0.5)} cy={up(half.share)} r={4} />
+          <circle cx={across(0.5)} cy={up(shareOf(half))} r={4} />
         )}
         <text x={plot.left} y={138} textAnchor="middle">
           0
@@ -673,8 +677,8 @@ export const Scorecard = ({ all = figures }: { all?: Figures }) => (
     <div className="score-top">
       <Top {...all} />
       <Faults {...all} />
+      <WhatWasRead {...all} />
     </div>
-    <WhatWasRead {...all} />
     <Blocks {...all} />
     <TwoReaders {...all} />
     <Records {...all} />

@@ -1,6 +1,5 @@
 export type Counts = { right: number; of: number };
 export type Share = Counts & {
-  share: number;
   lower: number;
   upper: number;
   approximate: boolean;
@@ -56,8 +55,7 @@ export type Figures = {
   overAll: Share;
   sources: Record<SourceName, Source>;
   additions: { test: Additions | null; calibration: Additions | null };
-  passingAlone: Record<"a" | "b", number>;
-  withoutReading: Record<"a" | "b", number>;
+  withoutB: number;
   records: {
     papers: number;
     suppliers: number;
@@ -67,7 +65,8 @@ export type Figures = {
     wronglyHeld: ByReader;
     withoutAQuestion: ByReader;
     right: ByReader;
-    afterAnswers: Share;
+    rightAfterAnswers: Share;
+    wronglyReleasedAfterAnswers: number;
   };
   opened: Record<Exclude<SourceName, "vietnamese">, Opened>;
   fields: {

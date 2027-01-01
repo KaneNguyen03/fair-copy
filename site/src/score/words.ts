@@ -14,10 +14,13 @@ export const level = "95%";
 
 export const grouped = (count: number): string => count.toLocaleString("en-GB");
 
+export const shareOf = ({ right, of }: Share): number => right / of;
+
 const tenths = (share: number): string => (share * 100).toFixed(1);
 
-export const percent = ({ share, right, of }: Share): string => {
-  const shown = tenths(share);
+export const percent = (figure: Share): string => {
+  const { right, of } = figure;
+  const shown = tenths(shareOf(figure));
   return right > 0 && shown === "0.0"
     ? "under 0.1%"
     : right < of && shown === "100.0"
@@ -106,7 +109,7 @@ export const moreWhole = (by: ByReader): string | null =>
   );
 
 export const between = (shares: readonly Share[]): string => {
-  const all = shares.map(({ share }) => Math.round(share * 100));
+  const all = shares.map((one) => Math.round(shareOf(one) * 100));
   const [least, most] = [Math.min(...all), Math.max(...all)];
   return least === most ? String(least) : `${String(least)} to ${String(most)}`;
 };
@@ -126,9 +129,7 @@ export const fieldTitle = (field: string): string => {
     : title;
 };
 
-export const withoutReadingSaid = ({
-  b,
-}: Figures["withoutReading"]): string | null =>
-  b === 0
+export const withoutBSaid = ({ withoutB, papers }: Figures): string | null =>
+  withoutB === 0
     ? null
-    : `B has no reading of ${String(b)} ${b === 1 ? "paper" : "papers"}; what ${b === 1 ? "it prints" : "they print"} counts as missed.`;
+    : `B has no reading of ${grouped(withoutB)} of the ${grouped(papers.read)} papers; what they print counts as missed.`;

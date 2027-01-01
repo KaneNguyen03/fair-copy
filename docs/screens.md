@@ -171,7 +171,7 @@ Core's `inWords` prints money in its smallest unit and quantities in thousandths
 | the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                            | 164,064   |         |
 
 - The heaviest page is 288 kB (`generated-000070`, a noisy one). A page loads when its paper is opened.
-- **The first view weighs 787 kB at 1,280 pixels,** with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 131 kB the script with React, core and the data, 5 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
+- **The first view weighs 799 kB at 1,280 pixels,** with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 142 kB the script with React, core, the data and the scorecard, 6 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
 - Each page of ours is drawn again from its seed and held against the golden set's hash and against the hash of the picture that A read. FATURA's are held against the manifest and against what A read, and are decoded only after the guard has let them in.
 - All files are listed in `tools/allowed_media.json`.
 
@@ -210,7 +210,7 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 - **What happened is said aloud:** taken, not taken and why, or taken back, and how many questions are left. After a refusal the focus stays in the field that refused.
 - **The title** names the paper, with a question mark behind a name or number in question, or the queue with the papers that are left.
 - **A reader without a reading is named with its reason.** Two papers of calibration lack B's; neither is in the queue, so only a test shows it.
-- **These are calibration papers,** and the page says that they prove nothing about new ones. What test says belongs to entry 19.
+- **These are calibration papers,** and the page says that they prove nothing about new ones. What test says stands on the [scorecard](scorecard.md), one link away.
 - **FATURA's line** stands under the picture on the paper's page; in the queue each of its rows leads to it. It links to the licence.
 - Of the 248 questions on the 16 papers, 95 have a place, 85 the strip of the table and 68 nothing but the page. Most of the 68 are header fields that only B gives.
 
@@ -220,10 +220,10 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 
 `tools/site_run.py` serves the built site for as long as it runs and starts every way at the queue with an empty storage. It clicks where a pointer would, checks that nothing lies over what it clicks, and types with keys. CI runs it as a job of its own with the Chrome of GitHub's image, whose version it prints; it is not a required check until Kane says so.
 
-- **135 states,** at 390 and 1,280 pixels, most of them in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
+- **144 states,** at 390 and 1,280 pixels, most of them in both schemes: `axe-core` with the rules of WCAG 2.0 to 2.2 A and AA and its best practices.
 - **What the page says** is held in each of them against the stamp and the count of open questions: the heading, the last sentence, the spoken sentence, the title and the order of the lines. What a visitor must see has to be visible, and no text may lie under something else.
 - **Where a box stands** is measured in the screenshot and not in the styles: on each side of the place that `placed.json` names there has to be the colour of a box. That holds for the 127 boxes of questions on the sixteen papers and on one large page. 29 cuts are compared with the print of their page.
-- **The ways a visitor takes:** an invoice released, by pointer and by keys alone; a table answered by single taps; answers taken back, cleared and brought back; two tabs; a browser that keeps nothing; text twice as large at 390 pixels, and every paper so at 320; forced colours.
+- **The ways a visitor takes:** an invoice released, by pointer and by keys alone; a table answered by single taps; answers taken back, cleared and brought back; two tabs; a browser that keeps nothing; text twice as large at 390 pixels, and every page so at 320; forced colours; the scorecard from the queue and back, with every fold open, and printed.
 - **What else axe does not see:** nothing wider than its window at 320, 390, 768, 1,024 and 1,280 pixels; the room of each supplier's name and whether it is cut; where the focus goes after an answer, that it is in sight and that it is seen; the order of the headings; that nothing is asked of another host; that the page stays beside the questions; and the contrast of some 720 texts that axe leaves open because something overlaps them.
 - **Contrast on the pictures** is measured by `tools/contrast.py` from the tokens, since no tool can tell it from a picture.
 

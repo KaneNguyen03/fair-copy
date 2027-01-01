@@ -86,7 +86,10 @@ type Reconciled = {
   papers: number;
   suppliers: number;
   atOnce: Record<string, { all: Decided }>;
-  answers: Record<string, { all: { rightDecision: BySupplier } }>;
+  answers: Record<
+    string,
+    { all: { rightDecision: BySupplier; wrongMatches: number } }
+  >;
 };
 type Part = {
   accepted: { values: number; faults: number; printedAsAdditions: number };
@@ -160,6 +163,21 @@ const found = <T>(value: T | undefined, what: string): T => {
   return value;
 };
 
+const withInterval = (
+  { right, of }: Counted,
+  share: number | null,
+  interval: Interval | null,
+  what: string,
+): Interval => {
+  if (share === null || interval === null) {
+    throw new Refused(`${what} is a share without an interval`);
+  }
+  if (Math.abs(share - right / of) > 0.0001) {
+    throw new Refused(`${what} is a share that its counts do not give`);
+  }
+  return interval;
+};
+
 export const figureOf = (
   { right, of, printed, share, interval, approximate }: Scored,
   what: string,
@@ -167,16 +185,13 @@ export const figureOf = (
   if (!printed) {
     return { right, of, why: "too few" };
   }
-  if (share === null || interval === null) {
-    throw new Refused(`${what} is a share without an interval`);
-  }
-  const { lower, upper } = interval;
-  return { right, of, share, lower, upper, approximate };
+  const { lower, upper } = withInterval({ right, of }, share, interval, what);
+  return { right, of, lower, upper, approximate };
 };
 
 const shareOf = (figure: Scored, what: string): Share => {
   const one = figureOf(figure, what);
-  if (!("share" in one)) {
+  if (!("lower" in one)) {
     throw new Refused(
       `${what} is too small to print, and the page leads with it`,
     );
@@ -191,11 +206,8 @@ const bySupplier = (
   if (suppliers < 2) {
     return { right, of, why: "one supplier" };
   }
-  if (share === null || interval === null) {
-    throw new Refused(`${what} is a share without an interval`);
-  }
-  const { lower, upper } = interval;
-  return { right, of, share, lower, upper, approximate: false };
+  const { lower, upper } = withInterval({ right, of }, share, interval, what);
+  return { right, of, lower, upper, approximate: false };
 };
 
 const count = (right: number, of: number): WithoutShare => ({
@@ -226,18 +238,19 @@ export const lineOf = (
     : "disputed";
 };
 
+const partOf = ({ right, of }: Counted): number => right / of;
 const mostOfOurs = { share: 0.005, upper: 0.01 };
 
 export const headlineOf = (
   ours: Share,
   others: readonly Share[],
 ): Figures["headline"] => {
-  if (ours.share > mostOfOurs.share || ours.upper > mostOfOurs.upper) {
+  if (partOf(ours) > mostOfOurs.share || ours.upper > mostOfOurs.upper) {
     throw new Refused(
       "the headline calls our own papers nearly always right, and they are not",
     );
   }
-  if (others.some(({ share }) => share <= ours.upper)) {
+  if (others.some((one) => partOf(one) <= ours.upper)) {
     throw new Refused(
       "the headline says that others' papers are wrong more often, and one figure does not",
     );
@@ -358,12 +371,15 @@ const recordsOn = ({ reconciled }: Inputs): Figures["records"] => {
     byReader((reader) =>
       bySupplier(of(reader)[name], `${name}, ${engines[reader]}`),
     );
+  const clerk = found(
+    answers["answers rightly"],
+    "the clerk who answers rightly",
+  ).all;
   const after = bySupplier(
-    found(answers["answers rightly"], "the clerk who answers rightly").all
-      .rightDecision,
+    clerk.rightDecision,
     "the decisions after right answers",
   );
-  if (!("share" in after)) {
+  if (!("lower" in after)) {
     throw new Refused("the decisions after right answers have no interval");
   }
   return {
@@ -377,7 +393,8 @@ const recordsOn = ({ reconciled }: Inputs): Figures["records"] => {
     wronglyHeld: by("falseHolds"),
     withoutAQuestion: by("withoutAQuestion"),
     right: by("rightDecision"),
-    afterAnswers: after,
+    rightAfterAnswers: after,
+    wronglyReleasedAfterAnswers: clerk.wrongMatches,
   };
 };
 
@@ -451,8 +468,8 @@ export const figures = (given: Inputs): Figures => {
   ) as Figures["sources"];
   const without = (reader: Reader): number =>
     found(readers[reader].splits["test"], `test, ${reader}`).withoutReading;
-  if (without("merge") > 0) {
-    throw new Refused("papers without a merged reading are named nowhere");
+  if (without("merge") + without("a") > 0) {
+    throw new Refused("papers without a reading of A are named nowhere");
   }
   const passing = (reader: "a" | "b"): number =>
     blockOf(given, reader, "all").coverage.right;
@@ -493,8 +510,7 @@ export const figures = (given: Inputs): Figures => {
       test: told.test?.said ?? null,
       calibration: told.calibration?.said ?? null,
     },
-    passingAlone: { a: passing("a"), b: passing("b") },
-    withoutReading: { a: without("a"), b: without("b") },
+    withoutB: without("b"),
     records: recordsOn(given),
     opened: given.opened,
     fields: fieldsOn(given),
@@ -544,7 +560,6 @@ export const openedOn = (papers: readonly Paper[], name: string): Opened => {
       return {
         right,
         of: faults,
-        share: rounded(right / faults),
         lower: rounded(lower),
         upper: rounded(upper),
         approximate: false,
