@@ -125,7 +125,7 @@ B's answer to a page can run on to its limit, which takes ten to thirteen minute
 
 - **A bomb is refused before it is opened.** A PNG of 109 kilobytes with 30,000 by 30,000 pixels is refused with next to no memory taken; the same bytes handed to OpenCV without the look ask for 2.7 gigabytes. A PNG whose colour profile unpacks to two gigabytes is refused after one mebibyte of it.
 - **A PDF of 3 megabytes ends the process that opens it,** under the limit on memory, with signal 6. That is the reason for the process of its own.
-- **The most that an honest picture takes** at 64 million pixels is a turned, progressive photograph in four colours: at most 1,035 MB and 2.5 to 4.4 seconds with Pillow. OpenCV held 715 MB for a picture of that kind. 16 bits and four channels take less, 757 MB and about 420.
+- **The most that an honest picture takes** at 64 million pixels is a turned, progressive photograph in four colours: 1,027 to 1,041 MB and 2.5 to 4.4 seconds with Pillow, in the runs so far. OpenCV held 715 MB for a picture of that kind. 16 bits and four channels take less, 757 MB and about 420.
 - **Honest pictures come out as before.** On a runner, with the Pillow that the jobs have, all 407 pictures of dev and all 318 of calibration went through the old way and through the door: 278 pages of ours, 297 receipts and 150 pages of FATURA. All are the same byte for byte, and none was refused at either door. So the door would change nothing in a new reading of calibration.
 - The same trial on hostile files, with Pillow, runs before each reader from now on and takes 26 to 40 seconds. With `guard_only` a run lays a split's pictures out, holds them against how they came before, prints what was refused and ends red when anything was.
 
