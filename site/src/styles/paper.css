@@ -577,6 +577,18 @@ button.reading:hover {
   border-bottom: var(--stroke-hair) solid var(--rule);
 }
 
+.missing a {
+  display: inline-block;
+  min-height: var(--size-target);
+}
+
+.silent {
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-raised);
+  border: var(--stroke-hair) dashed var(--line);
+  border-radius: var(--radius-card);
+}
+
 .page-dialog {
   width: 100vw;
   max-width: none;

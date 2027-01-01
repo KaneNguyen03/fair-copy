@@ -318,6 +318,78 @@
     "licence": "MIT"
   },
   {
+    "path": "docs/screens/01-queue-390-light.webp",
+    "sha256": "4e86432b4ec4cf53d9ab5a1281237253769fd5e4f5c51cbbac4ec575cf00a11a",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/02-queue-1280-light.webp",
+    "sha256": "3cac10ba49483ca6196252114589f14c153fc483442631712e47d9e0a6d747e4",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/03-on-hold-390-light.webp",
+    "sha256": "2b304c81aabf605ac190f2d857ec7fcf46d9a600dbdffb840c6f5d64121244d3",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/04-on-hold-1280-light.webp",
+    "sha256": "eb14e29e462b96d4f53807484698cf9d853a33417394c2991ac707e4cccd2172",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/05-vietnamese-390-light.webp",
+    "sha256": "91417644dfedf3e9f89fde08d88ac98d99f66e61d98d69e0936c76c15027c6f0",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/06-fatura-1280-light.webp",
+    "sha256": "e48174d15a4d8905fa076e9a636cb06f263d4604b1deb5ac0d26cc4d2fda2fdb",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/07-queue-three-released-1280-light.webp",
+    "sha256": "2b6a509da989e3a3f05d47193885bb4609a8e14c52c91577929eaabc3750fef6",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/08-released-1280-light.webp",
+    "sha256": "988315ebd62f3a9a16ac9f67beb9f4f2979a64b3a83a405b914559464e59afa7",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/09-queue-390-dark.webp",
+    "sha256": "c96e09aa11225582080856d56d8d17177b3dc453361e2113eaeb3edec04b725d",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/10-queue-1280-dark.webp",
+    "sha256": "a18bf8107fbd821795a54c5a4e2c567941168fcf004bb7e3e5396acba8471a23",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/11-on-hold-390-dark.webp",
+    "sha256": "d64738353aeb563947ff6a90e65885c1f3dcdfea93f1d6431200f3f91b4a032d",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/12-on-hold-1280-dark.webp",
+    "sha256": "9511af4699c8f3b52806b497c172d383c356a6275248d4292dbbeffd03bd6088",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
     "path": "docs/design/screenshots/01-queue-390-light.png",
     "sha256": "b66a35357933504c439dda316f761c6704bb31edf192509b46311b7fc79e4d24",
     "source": "generated",

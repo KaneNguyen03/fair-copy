@@ -1,6 +1,7 @@
 import argparse
 import base64
 import functools
+import hashlib
 import http.server
 import itertools
 import json
@@ -14,9 +15,11 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from design_screenshots import Browser
+from design_screenshots import ALLOWED, Browser
+from design_screenshots import SCREENSHOTS as MOCKED
 
 SITE = Path("site/dist")
+SCREENS = Path("docs/screens")
 AXE = Path("node_modules/axe-core/axe.min.js")
 PHONE, DESK = 390, 1280
 WIDTHS = (320, PHONE, 768, 1024, DESK)
@@ -25,6 +28,7 @@ HEIGHTS = {True: 844, False: 900}
 TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice")
 LONGEST_WAIT = 20
 MOST_TABS = 400
+SHOT_QUALITY = 82
 LEAST_COLUMN = 200
 SAME_ELSEWHERE = {"target-size": ".box"}
 KEYS = {"Tab": 9, "Enter": 13, "Escape": 27}
@@ -32,6 +36,9 @@ KEYS = {"Tab": 9, "Enter": 13, "Escape": 27}
 ON_HOLD = "generated-000372"
 VIETNAMESE = "generated-vn1-000095"
 FATURA = "fatura-13-079"
+SECOND = "generated-000338"
+A_NAME_AS_READ = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VÍ"
+A_NAME = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VĨ"
 
 WATCH = """
 window.faults = [];
@@ -332,7 +339,9 @@ class Visitor:
             "Emulation.setDeviceMetricsOverride", height=height, **metrics
         )
         self.settle()
-        shot = self.browser.call("Page.captureScreenshot", format="png")
+        shot = self.browser.call(
+            "Page.captureScreenshot", format="webp", quality=SHOT_QUALITY
+        )
         path.write_bytes(base64.b64decode(shot["data"]))
         self.browser.call(
             "Emulation.setDeviceMetricsOverride", height=HEIGHTS[phone], **metrics
@@ -412,7 +421,7 @@ def a_paper_is_released(visitor: Visitor) -> None:
 
 def a_table_is_answered(visitor: Visitor) -> None:
     visitor.arrive()
-    visitor.click("CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VÍ", ".ledger")
+    visitor.click(A_NAME_AS_READ, ".ledger")
     visitor.expect(
         f"location.hash.includes('{VIETNAMESE}')", "another paper was opened"
     )
@@ -434,6 +443,13 @@ def a_table_is_answered(visitor: Visitor) -> None:
         "an agreed value does not open",
     )
     visitor.check("an agreed value, asked again")
+    visitor.click("due date", ".missing")
+    visitor.expect(
+        "document.querySelector('.card-current h3').textContent === 'Due date'",
+        "a value that nobody gives does not open",
+    )
+    visitor.check("a value that neither reader gives")
+    visitor.click("Total", ".alike")
     left = visitor.say(OPEN)
     visitor.click("Or type it", ".card-current")
     visitor.write("banana")
@@ -541,11 +557,128 @@ WAYS: tuple[Callable[[Visitor], None], ...] = (
 )
 
 
+CURRENT = "document.querySelector('.card-current')"
+
+
+def three_released(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.click("Open an invoice on hold")
+    for reading in ("A reads", "B reads", "B reads"):
+        visitor.click(reading, ".card-current")
+    visitor.click("Back to the queue")
+    visitor.say(f"location.hash = '#/paper/{SECOND}'")
+    visitor.settle()
+    for reading in ("B reads", "B reads"):
+        visitor.click(reading, ".card-current")
+    visitor.click("Back to the queue")
+    visitor.click(A_NAME_AS_READ, ".ledger")
+    visitor.click("Or type it", ".card-current")
+    visitor.write(A_NAME)
+    visitor.key("Enter")
+    visitor.settle()
+    while visitor.say(f"{CURRENT} !== null") is True:
+        heading = str(visitor.say(f"{CURRENT}.querySelector('h3').textContent"))
+        way = (
+            "The paper has no such column"
+            if "column" in heading
+            else "The paper prints none"
+            if heading == "Purchase order"
+            else "B reads"
+        )
+        visitor.click(way, ".card-current")
+    visitor.expect(stands("Released"), "the third paper is not released")
+
+
+def on_the_queue(visitor: Visitor) -> None:
+    visitor.arrive()
+
+
+def on_hold(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.say("document.querySelector('.row h4 a').click()")
+    visitor.settle()
+    visitor.expect(stands("On hold"), "the first paper is not on hold")
+
+
+def on_a_vietnamese_paper(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.click(A_NAME_AS_READ, ".ledger")
+
+
+def on_a_foreign_paper(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.click("Fernandez PLC", ".ledger")
+
+
+def back_on_the_queue(visitor: Visitor) -> None:
+    three_released(visitor)
+    visitor.click("Back to the queue")
+
+
+SHOTS: tuple[tuple[str, Callable[[Visitor], None], int, str, str], ...] = (
+    ("01-queue", on_the_queue, PHONE, "light", "FATURA"),
+    ("02-queue", on_the_queue, DESK, "light", "FATURA"),
+    ("03-on-hold", on_hold, PHONE, "light", "generated"),
+    ("04-on-hold", on_hold, DESK, "light", "generated"),
+    ("05-vietnamese", on_a_vietnamese_paper, PHONE, "light", "generated"),
+    ("06-fatura", on_a_foreign_paper, DESK, "light", "FATURA"),
+    ("07-queue-three-released", back_on_the_queue, DESK, "light", "FATURA"),
+    ("08-released", three_released, DESK, "light", "generated"),
+    ("09-queue", on_the_queue, PHONE, "dark", "FATURA"),
+    ("10-queue", on_the_queue, DESK, "dark", "FATURA"),
+    ("11-on-hold", on_hold, PHONE, "dark", "generated"),
+    ("12-on-hold", on_hold, DESK, "dark", "generated"),
+)
+LICENCES = {"FATURA": "CC-BY-4.0", "generated": "MIT"}
+
+
+def shot_name(name: str, width: int, scheme: str) -> str:
+    return f"{name}-{width}-{scheme}.webp"
+
+
+def shots(visitor: Visitor, folder: Path) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, way, width, scheme, _ in SHOTS:
+        visitor.look(width, scheme)
+        way(visitor)
+        path = folder / shot_name(name, width, scheme)
+        visitor.shoot(path)
+        print(f"{path.name} {path.stat().st_size} bytes")
+
+
+def allowed_entries(root: Path) -> list[dict[str, str]]:
+    kept = [
+        entry
+        for entry in json.loads((root / ALLOWED).read_text(encoding="utf-8"))
+        if not entry["path"].startswith(f"{SCREENS.as_posix()}/")
+    ]
+    mine = [
+        {
+            "path": path.as_posix(),
+            "sha256": hashlib.sha256((root / path).read_bytes()).hexdigest(),
+            "source": source,
+            "licence": LICENCES[source],
+        }
+        for name, _, width, scheme, source in SHOTS
+        for path in (SCREENS / shot_name(name, width, scheme),)
+    ]
+    mockups = [one for one in kept if one["path"].startswith(f"{MOCKED.as_posix()}/")]
+    return [*(one for one in kept if one not in mockups), *mine, *mockups]
+
+
 def walk(visitor: Visitor, way: Callable[[Visitor], None]) -> None:
     try:
         way(visitor)
     except FailedRun as failure:
         visitor.faults.append(f"{way.__name__} ends: {failure}")
+
+
+def run_only(visitor: Visitor, names: list[str]) -> None:
+    for way in (*WAYS, by_keys_alone, every_paper, every_width):
+        if way.__name__ in names:
+            for width in (PHONE, DESK):
+                visitor.look(width, "light")
+                walk(visitor, way)
 
 
 def run(visitor: Visitor) -> None:
@@ -564,6 +697,10 @@ def run(visitor: Visitor) -> None:
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--browser", required=True, help="a Chromium or Chrome binary")
+    parser.add_argument(
+        "--shots", action="store_true", help=f"only take the pictures in {SCREENS}"
+    )
+    parser.add_argument("--only", action="append", help="one way, by its name")
     options = parser.parse_args(arguments)
     version = subprocess.run(
         [options.browser, "--version"], capture_output=True, text=True, check=True
@@ -574,7 +711,15 @@ def main(arguments: list[str]) -> int:
         browser = Browser(options.browser, profile)
         visitor = Visitor(browser, base, AXE.read_text(encoding="utf-8"))
         try:
-            run(visitor)
+            if options.shots:
+                shots(visitor, SCREENS)
+                entries = json.dumps(allowed_entries(Path.cwd()), indent=2)
+                ALLOWED.write_text(entries + "\n", encoding="utf-8")
+                return 0
+            if options.only:
+                run_only(visitor, options.only)
+            else:
+                run(visitor)
         finally:
             browser.close()
     print(f"{visitor.states} states in {time.monotonic() - started:.0f} seconds")

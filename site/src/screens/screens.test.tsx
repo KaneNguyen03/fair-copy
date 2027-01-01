@@ -165,6 +165,55 @@ describe("a paper's page", () => {
     }
   });
 
+  it("says which reader is silent, and why", () => {
+    const [paper] = drawn.papers;
+    if (paper === undefined) {
+      throw new Error("no paper");
+    }
+    const why = "the answer was cut off at the limit";
+    const silent = {
+      ...drawn,
+      papers: [
+        {
+          ...paper,
+          readings: { ...paper.readings, b: null },
+          refused: { a: null, b: why },
+        },
+      ],
+    };
+    const [row] = rowsOn(deskOf(silent), drawn.records, {});
+    if (row === undefined) {
+      throw new Error("the paper is gone");
+    }
+    const page = wordsOf(
+      renderToStaticMarkup(
+        <Paper
+          row={row}
+          rows={[row]}
+          answers={{}}
+          path={null}
+          isPageOpen={false}
+          give={() => undefined}
+        />,
+      ),
+    );
+    expect(page).toContain(
+      `Reader B has no reading of this paper : ${why}. So nothing stands without you.`,
+    );
+    expect(page).toContain("Both readers agree on 0 of");
+  });
+
+  it("leads to every header field, asked, settled or given by nobody", () => {
+    for (const { paper, opened } of rows) {
+      const html = pageAt(paperAt(paper.id));
+      const unreached = Object.keys(opened.merged.document.fields).filter(
+        (path) => !html.includes(`href="${paperAt(paper.id, path)}"`),
+      );
+      const current = /card-current/u.test(html) ? 1 : 0;
+      expect(unreached.length).toBeLessThanOrEqual(current);
+    }
+  });
+
   it("keeps a refused answer in sight and the question open", () => {
     const html = pageAt(paperAt("generated-000338", "total"), {
       "generated-000338": {

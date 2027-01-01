@@ -349,6 +349,49 @@ const Alike = ({ work }: { work: Work }) => {
   );
 };
 
+const Missing = ({ work }: { work: Work }) => {
+  const { opened, settled, answers } = work;
+  const { kind, fields } = opened.merged.document;
+  const asked = new Set(settled.open.map(({ path }) => path));
+  const missing = Object.entries(fields).flatMap(([path, { status }]) =>
+    ["absent", "not-looked-for"].includes(status) &&
+    !asked.has(path) &&
+    answers[path] === undefined
+      ? [path]
+      : [],
+  );
+  return missing.length === 0 ? null : (
+    <p className="small missing">
+      <span className="muted">
+        Neither reader gives these. If the paper prints one, add it:
+      </span>{" "}
+      {missing.map((path, at) => (
+        <span key={path}>
+          {at === 0 ? null : ", "}
+          <a href={paperAt(opened.paper.id, path)}>
+            {fieldLabel(path, kind).toLowerCase()}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+};
+
+const Silent = ({ work }: { work: Work }) => {
+  const { refused, readings } = work.opened.paper;
+  return (["a", "b"] as const).map((reader) =>
+    readings[reader] === null ? (
+      <p key={reader} className="silent">
+        <strong>
+          Reader {reader.toUpperCase()} has no reading of this paper
+        </strong>
+        {refused[reader] === null ? "." : `: ${refused[reader]}.`} So nothing
+        stands without you.
+      </p>
+    ) : null,
+  );
+};
+
 const againAt = (work: Work, path: string | null): Item | null => {
   const { opened } = work;
   const field = fieldAt(opened.merged.document, path);
@@ -605,6 +648,7 @@ export const Paper = ({
           isChosen={path !== null || answered > 0}
         />
         <div className="paper-work">
+          <Silent work={work} />
           <Why work={work} />
           <div ref={questions} className="questions">
             <p className="visually-hidden" role="status">
@@ -663,6 +707,7 @@ export const Paper = ({
             <Given work={work} />
           </div>
           <Alike work={work} />
+          <Missing work={work} />
         </div>
       </div>
       <PageDialog
