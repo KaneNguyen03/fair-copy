@@ -1,6 +1,13 @@
 # Public data: sources, licences, what is shown
 
-Plan entry 8 brings in two outside sources as documents of the schema (`docs/schema.md`); plan entry 9 tried a third, the FCC's political files, and could not have it (below). Both are under the Creative Commons Attribution 4.0 International licence. Neither is committed: the fetchers write under `data/fetched/`, the importers under `data/imported/`, and git ignores both. What was taken, from which revision and with which hash stands in `docs/data/manifest.json`, which holds addresses, sizes and hashes and no content.
+Plan entry 8 brings in two outside sources as documents of the schema (`docs/schema.md`); plan entry 9 tried a third, the FCC's political files, and could not have it (below). Both are under the Creative Commons Attribution 4.0 International licence ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+**Something of both stands in this repository,** under that licence and with the attribution line of each:
+
+- **CORD v2** by Seunghyun Park et al. (NAVER Clova AI), <https://github.com/clovaai/cord>: amounts and quantities, those of the labels of 142 receipts, what the readers gave for these, and the sums of 40 more from the spike. No picture of a receipt, and no text of one.
+- **FATURA** by Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini (Digital Research Center of Sfax), <https://doi.org/10.5281/zenodo.10371464>: 10 whole pages, 10 small copies and cuts of them and 10 pictures of our site that show some of them, the labels of 75 invoices, and what the readers read on these.
+
+Each section below names the places under "What is committed". What was fetched is not among it: the fetchers write under `data/fetched/`, the importers under `data/imported/`, and git ignores both. What was taken, from which revision and with which hash stands in `docs/data/manifest.json`, which holds addresses, sizes and hashes and no content.
 
 ## CORD v2: photographs of real receipts
 
@@ -12,7 +19,18 @@ Plan entry 8 brings in two outside sources as documents of the schema (`docs/sch
 - **What was changed.** Each label became a draft of the schema, and `core`'s own filling read its values. The texts stand as labelled; the boxes are the labelled words' quads over the image's size. The mapping, the refusals and the counts are in `docs/qa/entry-08-public-data.md`.
 - **Attribution line the site shows:** "CORD v2 by Seunghyun Park et al. (NAVER Clova AI), CC BY 4.0, https://github.com/clovaai/cord. Labels converted to Fair Copy's schema; possibly seen in training by the models scored."
 - **What is shown.** Nothing of a CORD receipt, image or text, before Kane has signed it off (below). After that, only the signed-off receipts, each with the attribution line and the words "possibly seen in training" (plan, section 4). Figures computed over CORD, counts and accuracies, contain nothing of a receipt and can be shown.
-- **What is committed.** The manifest; `tools/cord_lines.json`, salted hashes of the labels' longer lines, which the gate uses; counts. Never: an image, a label's text, a word of OCR, a document under `data/imported/cord/`.
+- **What is committed.** Amounts, quantities, unit prices and rates, and never a text: where a label or a reader has one, `withheld` stands in its place.
+  - `evals/keys/`: those of the labels of 142 receipts, 100 of calibration and 42 of test.
+  - `evals/additions/`: those of what these receipts print under an item.
+  - `evals/predictions/`: those that our readers, our lines of comparison and three public models gave for the same receipts.
+  - `evals/results/`: counts, and in the tables `confidence-*` the single amounts that passed and count as wrong.
+  - `docs/qa/spike-1/results/`: the totals, subtotals, taxes and services of 40 more receipts, as labelled and as read.
+  - `docs/`: a few single amounts in the pages that speak of a fault.
+
+  Without an amount: `evals/words/` and `evals/answers/` (where each word stood and how sure the reader was), `evals/features/` and `evals/losses/` (how sure, and why a value was lost), `docs/golden/` and `docs/data/manifest.json` (identifiers, sizes and hashes), and `tools/cord_lines.json` (salted hashes of the labels' longer lines, for the gate that lets no such line in).
+
+  Never: an image, a label's text, a word of OCR, a document under `data/imported/cord/`.
+
 - **Privacy.** CC BY does not license privacy rights ([deed](https://creativecommons.org/licenses/by/4.0/)). CORD shows real shops' goods and real purchases, so it is handled as real-document material under `AGENTS.md` rule 6.
 
 ## FATURA: made-up invoices on layouts copied from real ones
@@ -24,7 +42,14 @@ Plan entry 8 brings in two outside sources as documents of the schema (`docs/sch
 - **What was changed.** Each annotation became a draft of the schema. A parser strips the caption of each region: after the last colon when a figure follows, otherwise the caption the template's 200 instances share; an invoice or order number also loses the caption words before it in each instance ("Invoice number", "INVOICE ID", "INVOICE #"), and keeps letters of its own. Core's own filling then read each field. The templates were split once from a seed (`docs/data/fatura-templates.json`): 10 for test, 10 for calibration, 30 for dev, and none crosses. Two of the calibration templates, 25 and 29, print two taxes and are refused, so calibration holds 8 templates and 1,600 documents; the split was drawn before the refusals were known and is kept as drawn, so that no template is moved after its documents were seen.
 - **Attribution line the site shows:** "FATURA by Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini (Digital Research Center of Sfax), CC BY 4.0, https://doi.org/10.5281/zenodo.10371464. Synthetic invoices on layouts copied from real ones; annotations converted to Fair Copy's schema; the small pictures are scaled down or cut out." `node tools/desk.ts draw` takes the line from here into the site's data.
 - **What is shown.** FATURA images may be shown with the attribution line, once `tools/allowed_media.json` lists each file with its hash, the source `FATURA` and the licence `CC-BY-4.0`. Entry 18 shows four, all of calibration: `Template7_Instance8`, `Template13_Instance79`, `Template14_Instance184` and `Template42_Instance185`. Each was fetched alone on 1 January 2027, by range requests (about 130 kB of the archive besides its directory), and is pinned under `pictures` in the manifest by its place in the archive, its size and its SHA-256. The pages stand in `site/public/papers/` byte for byte; beside each is a small copy, scaled down. Entry 20 shows six more, of calibration too, all of `Template48`: `Instance53`, `Instance67`, `Instance88`, `Instance153`, `Instance190` and `Instance196`. They were fetched and pinned in the same way and stand in `site/public/gallery/` byte for byte, each with a picture cut out around the place the page speaks of. That makes ten.
-- **What is committed.** The manifest, the template split, counts, the answer keys, extractor A's words and readings of the calibration and test invoices (`evals/words/`, `evals/predictions/`), and images only as `allowed_media.json` lists them.
+- **What is committed.** Texts may stand here, and images only as `tools/allowed_media.json` lists them.
+  - `site/public/papers/` and `site/public/gallery/`: 10 whole pages byte for byte, and of each a small copy or a cut; `docs/screens/`: 10 pictures of our site that show some of them.
+  - `evals/keys/`: the labels of 75 invoices, 50 of calibration and 25 of test.
+  - `evals/words/`, `evals/answers/`, `evals/predictions/`, `evals/features/`, `evals/losses/`, `evals/invented/` and `evals/results/`: the words that extractor A read on these, what each reader made of them, how sure it was, and the counts.
+  - `site/src/desk/` and `site/src/gallery/`: the readings and places of the ten that the site shows.
+  - `docs/golden/` and `docs/data/`: identifiers, sizes and hashes, and the split of the templates.
+  - `docs/qa/spike-1/results/`: what both readers gave for five pages.
+  - `docs/`: single values in the pages that speak of a fault.
 
 ## FCC political-advertising files: tried on 28 December 2026, not taken
 

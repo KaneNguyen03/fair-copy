@@ -110,4 +110,4 @@ Look at nine kinds of damage at three levels beside the truth, and the sources, 
 
 ## Opening the mock-ups
 
-The mock-ups load `../../../site/src/styles/tokens.css`, which loads the fonts from `site/src/styles/fonts/`. Chromium loads them straight from the file system, as the screenshots show; other browsers were not tried and may refuse fonts from another folder. To be sure in any browser, serve the repository root with `python3 -m http.server --bind 127.0.0.1` and open `docs/design/mockups/queue.html` through it.
+The mock-ups load `../../../site/src/styles/tokens.css`, which loads the fonts from `site/src/styles/fonts/`. Chromium loads them straight from the file system, as the screenshots show, which were taken with its headless shell; other browsers were not tried and may refuse fonts from another folder. To be sure in any browser, serve the repository root with `python3 -m http.server --bind 127.0.0.1` and open `docs/design/mockups/queue.html` through it.

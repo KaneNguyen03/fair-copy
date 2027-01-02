@@ -387,6 +387,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
     - The damage thumbnails fit their frames at every width, as the other documents do; in the mock-up the tilted and pitched ones are cut on the right. *Added on 26 December 2026, after the review of entry 3.*
     - *Built on 2 January 2027, in entry 20 (`docs/gallery.md`): "Papers" and not "test-set gallery", since no paper of test is shown. It has all ten papers of calibration, ours and FATURA's, on which a value passed that the key calls wrong, what these ten leave out, and one invoice under 27 damages. "How it works" follows one of those 27, a development paper that both frozen readers had read, through nine steps to the decision. The hidden-instruction papers are all in test and are named nowhere here; the receipts wait for the sign-off.*
 21. **Independent QA, round 1.** A fresh agent rebuilds and replays everything. Verifiable: `docs/qa/round-1.md`. Depends on: 17, 19, 20.
+    - *Done on 2 January 2027 (`docs/qa/round-1.md`); what it found is mended, and `docs/qa/entry-21-round-1-mended.md` says how, finding by finding.*
 
 **▶ Gate P, Owner: his time.** The privacy sign-off on about 12 CORD images (15 min), a FATURA truth check of one document per template used, at most 25 documents (25 min), the print-and-capture photos (1 h 45 min), and optionally his own receipts (1 h 20 min). **21 entries before it.**
 
@@ -413,6 +414,7 @@ Each entry is one pull request. A fresh agent reviews it and sets `qa-review`; t
 
 28. **Deploy and case study** with screenshots. Verifiable: the live URL serves the site, and the deploy log is in `docs/qa/`. Depends on: Gate L, 27.
     - *Added on 1 January 2027, in entry 18: five font files are 486 of the 787 kB of the first view (799 since entry 19), more than everything else together (`docs/screens.md`). Look at them first when the page has to become lighter: the pages need 134 characters and the files hold 919 to 1,372 each, and the italic serves one sentence of the headline. A cut has to keep every Vietnamese letter, since a visitor types names, and needs a tool.*
+    - *Added on 2 January 2027, after round 1 of the quality rounds: the built script carries no licence notice of React and React DOM, whose MIT licence asks for its notice in every copy. Before the site goes out, put the notices of everything that is bundled into one file, serve it beside the site, link it from the foot of every page, and let a test fail when a bundled package is missing in it.*
 29. **Owner, optional: "open your own document"** in the browser (D2). Verifiable: hostile fixtures rejected in a browser test, and the accuracy row shown. Depends on: 28.
     - *Added on 31 December 2026, in entry 17: take the rules, the numbers and the words of `docs/guard.md` over into the browser. There no process of its own limits the memory, so the look at the header has to come before any decoder, and a PDF needs a worker that can be ended.*
 30. **Launch QA** by a fresh agent: links, licences, attributions. Verifiable: `docs/qa/launch.md`. Depends on: 28.

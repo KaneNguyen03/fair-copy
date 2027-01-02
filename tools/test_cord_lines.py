@@ -3,7 +3,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from cord_lines import Kept, build, findings, lines_found, loaded
+from cord_lines import LIST, Kept, build, findings, lines_found, loaded, main
 
 LINE = "Nasi Goreng Contoh Istimewa"
 
@@ -71,6 +71,27 @@ def test_a_cord_line_planted_in_a_tracked_file_is_refused(
         "add notes",
     )
     assert findings(root, kept) == [f"{name}: 1 line(s) of a CORD receipt"]
+
+
+def test_what_is_refused_is_a_text_line_and_not_every_number_of_a_receipt(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    invented(tmp_path / "cord")
+    root = tmp_path / "repository"
+    kept = json.dumps(build(tmp_path / "cord"))
+    amounts = '{"subtotal": 7319, "amount": 25000}'
+    repository(root, {LIST.as_posix(): kept, "keys.json": amounts}, "add the keys")
+    monkeypatch.chdir(root)
+    assert main([]) == 0
+    assert capsys.readouterr().out == ""
+    (root / "notes.md").write_text(LINE)
+    assert main([]) == 1
+    assert capsys.readouterr().out == (
+        "refused, notes.md: 1 line(s) of a CORD receipt:"
+        " no text line of a CORD label may be committed\n"
+    )
 
 
 def test_a_cord_line_planted_in_the_commit_message_is_refused(tmp_path: Path) -> None:

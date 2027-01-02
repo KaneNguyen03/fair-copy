@@ -31,7 +31,7 @@ There is no figure over all sources but one: the plan's gate is set over all pap
 | the plan's 2% and the 200 papers of the choice           | `merge-choice.json`                                                                    |
 | the thirty sealed papers                                 | `docs/golden/sets.json`, the papers of test that are there, less those that were read  |
 
-`node tools/scorecard.ts page` takes them into `site/src/score/figures.json` (15 kB, 3 kB gzipped), and a test makes that file again. So a results file that moves turns CI red until the page moves too. A figure is either right, of how many, both ends of its interval and whether the interval is approximate, or it is two counts and the reason why no share stands there: too few, one supplier alone, a count, no label, printed on none. One component prints both, and the types give it nothing less.
+`node tools/scorecard.ts page` takes them into `site/src/score/figures.json` (17.5 kB, 4 kB gzipped), and a test makes that file again. So a results file that moves turns CI red until the page moves too. A figure is either right, of how many, both ends of its interval and whether the interval is approximate, or it is two counts and the reason why no share stands there: too few, one supplier alone, a count, no label, printed on none. One component prints both, and the types give it nothing less.
 
 - **A share is worked out from its two counts** and not from the rounded share of the file. Rounded twice, 1,346 of 1,445 became 93.2% where the table of the results says 93.1%.
 - **Intervals of the records are by supplier,** seven on test. The one by paper is narrower and stays in the file.

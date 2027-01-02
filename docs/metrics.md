@@ -325,7 +325,7 @@ The calibration split, twice the size, prints all but the bank account, the serv
 
 ## Limits
 
-- The thirty expectations and the scorer come from one hand; the twenty broken scorers, the spike, NotaBench and the made readers check them from other sides, but no other person worked the expectations out. The review's reader worked the thirty out again, agreed on every count, and found what `review.json` now holds.
+- The thirty expectations and the scorer come from one hand; the twenty-eight broken scorers, the spike, NotaBench and the made readers check them from other sides, but no other person worked the expectations out. The review's reader worked the thirty out again, agreed on every count, and found what `review.json` now holds.
 - A party field's interval on eleven parties or fewer is approximate: 87 in 100 at a misread chance of 0.3, 89 at 0.2, in the simulation on the test keys' suppliers above.
 - Two CORD readers' published predictions were scored, on 100 receipts, and one dataset's labels compared; no published predictions on FATURA or on Vietnamese papers were found.
 - The threshold of 0.5 in the fixtures is no choice; entry 15 froze 0.98 for everything that is read.

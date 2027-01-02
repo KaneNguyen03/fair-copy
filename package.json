@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace site",
+    "site": "npm run build && vite preview site --open",
     "schema:types": "node tools/write-schema-types.ts",
     "generate": "PYTHONPATH=batch/src uv run python -m fair_copy_batch.generator",
     "damage": "PYTHONPATH=batch/src uv run python -m fair_copy_batch.damage",
