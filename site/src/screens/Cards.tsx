@@ -17,6 +17,8 @@ import {
   counted,
   fieldLabel,
   languageOf,
+  meaningOf,
+  noneOn,
   noValueIn,
   pathLabel,
   refusalOf,
@@ -178,7 +180,7 @@ const Ways = ({
             give({ [path]: { from: "nobody" } });
           }}
         >
-          The paper prints none
+          The paper {noneOn(path)}
           <span className="visually-hidden">: {label}</span>
         </button>
       </div>
@@ -254,6 +256,7 @@ const FieldCard = ({
 }) => {
   const { opened, settled } = work;
   const { kind } = opened.merged.document;
+  const meaning = meaningOf(question.path, kind);
   return (
     <>
       <CardHead
@@ -261,6 +264,7 @@ const FieldCard = ({
         title={pathLabel(question.path, kind)}
         why={whyWords[question.why]}
       />
+      {meaning === null ? null : <p className="small">{meaning}</p>}
       <Sight work={work} path={question.path} />
       {onRecord(work, question.path).map(({ record, id }) => (
         <p className="on-record" key={`${record} ${id ?? ""}`}>

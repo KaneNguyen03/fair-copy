@@ -24,7 +24,7 @@ export type Drawn = {
   papers: DeskPaper[];
   closed: Closed;
   records: Records;
-  attribution: string;
+  attribution: Record<"fatura" | "cord", string>;
 };
 
 export type Placed = {

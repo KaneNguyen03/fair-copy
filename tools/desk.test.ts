@@ -49,6 +49,7 @@ import {
   phraseOf,
   readerShown,
   reasonPhrases,
+  shownOn,
 } from "../site/src/desk/labels.ts";
 import { shownFor } from "../site/src/desk/places.ts";
 import { countsOf, deskOf, rowsOn } from "../site/src/desk/queue.ts";
@@ -62,6 +63,7 @@ import {
   isOurs,
   kinds,
   members,
+  misplacedByB,
   placedPath,
   report,
   rightInQuestion,
@@ -138,9 +140,12 @@ describe("the papers of the queue", () => {
     expect(text(drawnPath)).toBe(drawnText(drawn()));
   });
 
-  it("carry FATURA's line with its authors, its licence and what was changed", () => {
-    expect(kept.attribution).toMatch(
+  it("carry the line of each source with its authors, its licence and what was changed", () => {
+    expect(kept.attribution.fatura).toMatch(
       /^FATURA by Mahmoud Limam.+CC BY 4\.0, https:.+converted.+scaled down or cut out\.$/u,
+    );
+    expect(kept.attribution.cord).toMatch(
+      /^CORD v2 by Seunghyun Park et al\..+CC BY 4\.0, https:.+converted/u,
     );
   });
 
@@ -200,7 +205,7 @@ describe("nothing of a CORD receipt is in what the site is built from", () => {
     expect(findingsIn(JSON.stringify(receipt?.a.document))).not.toEqual([]);
   });
 
-  it("only three counts of them stand in the data", () => {
+  it("only three counts of them and their authors' line stand in the data", () => {
     expect(Object.keys(kept)).toEqual([
       "version",
       "closed",
@@ -747,6 +752,87 @@ describe("the clerk", () => {
     expect(open({ ...typed, "lineItems.1": { from: "nobody" } })).toEqual(
       open({ "lineItems.1": { from: "nobody" } }),
     );
+  });
+
+  const ratesInLines = (one: Opened): Set<string> =>
+    new Set(
+      rowsOf(one.merged.document).flatMap((row, at) =>
+        one.accepted.has(`lineItems.${String(at)}.taxRate`)
+          ? [row.taxRate.text ?? ""]
+          : [],
+      ),
+    );
+
+  it("releases a paper of several rates when no single one is given, and core marks nothing when one is", () => {
+    const asked = papers.flatMap((paper, at) => {
+      const desk = desks[at];
+      const one = desk === undefined ? null : open(desk);
+      return one !== null &&
+        isOurs(paper) &&
+        fieldAt(paper.entry.truth, "taxRate")?.status === "absent" &&
+        one.questions.some(({ path, b }) => path === "taxRate" && hasValue(b))
+        ? [one]
+        : [];
+    });
+    expect(asked).toHaveLength(31);
+    expect(asked.filter((one) => ratesInLines(one).size > 1).length).toBe(30);
+    for (const one of asked) {
+      const marked = (from: "b" | "nobody") =>
+        settledWith(one, { taxRate: { from } }).marks.map(
+          ({ flag: { rule, detail } }) => `${rule}: ${detail}`,
+        );
+      expect(marked("b")).toEqual(marked("nobody"));
+    }
+    for (const id of ["generated-000372", "generated-000338"]) {
+      const found = withRecords.get(id);
+      if (found === undefined) {
+        throw new Error(id);
+      }
+      const { answers, settled } = answeredRightly(
+        found.one,
+        found.paper,
+        records,
+        ({ open: left }) => left,
+      );
+      expect(answers["taxRate"]).toEqual({ from: "nobody" });
+      expect(settled.standing).toBe("matches");
+      const taken = settledWith(found.one, {
+        ...answers,
+        taxRate: { from: "b" },
+      });
+      expect([taken.standing, taken.marks]).toEqual(["matches", []]);
+    }
+  });
+
+  it("is told what a field means wherever its name leads B to something else", () => {
+    const namesThatTell = [
+      "Buyer",
+      "Buyer's address",
+      "Buyer's tax number",
+      "Supplier's tax number",
+    ];
+    const misled = misplacedByB(papers.filter(isOurs)).filter(
+      ({ times, printed }) => printed > times / 2,
+    );
+    expect(
+      misled.flatMap(({ label, hasMeaning }) => (hasMeaning ? [] : [label])),
+    ).toEqual(expect.arrayContaining(namesThatTell));
+    expect(misled.filter(({ hasMeaning }) => !hasMeaning)).toHaveLength(
+      namesThatTell.length,
+    );
+  });
+
+  it("sees an order by its own number", () => {
+    const one = opened(onDesk("generated-order-000021"));
+    const { b } = one.questions.find(({ path }) => path === "poNumber") ?? {};
+    const answered = settledWith(one, {
+      number: { from: "nobody" },
+      poNumber: { from: "b" },
+    });
+    expect(shownOn(answered, "number")).toEqual({
+      text: b?.text,
+      isAsked: false,
+    });
   });
 
   it("does not release what does not add up", () => {

@@ -278,7 +278,10 @@ export const Queue = ({ rows }: { rows: readonly Row[] }) => {
             are, and drawn by this project, MIT.
           </p>
           <p id="credit" ref={credit} tabIndex={-1}>
-            <Attribution />
+            <Attribution of="fatura" />
+          </p>
+          <p>
+            <Attribution of="cord" />
           </p>
         </div>
       </section>

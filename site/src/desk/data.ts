@@ -7,8 +7,12 @@ export const placedBy: ReadonlyMap<string, Placed> = new Map(
   (placedPapers as unknown as Placed[]).map((one) => [one.id, one]),
 );
 
-export const smallPicture = (placed: Placed | undefined) => ({
-  src: `papers/${placed?.small ?? ""}`,
-  width: placed?.pages[0]?.width,
-  height: placed?.pages[0]?.height,
-});
+export const smallPicture = (placed: Placed | undefined) => {
+  const { width, height } = placed?.pages[0] ?? {};
+  return {
+    src: `papers/${placed?.small ?? ""}`,
+    width,
+    height,
+    style: { aspectRatio: `${String(width)} / ${String(height)}` },
+  };
+};

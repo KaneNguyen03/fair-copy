@@ -657,13 +657,14 @@ const Sources = () => (
       <div>
         <dt>FATURA</dt>
         <dd>
-          <Attribution />
+          <Attribution of="fatura" />
         </dd>
       </div>
       <div>
         <dt>CORD</dt>
         <dd>
-          Photographs of real receipts, CC BY 4.0. Counted, and not shown.{" "}
+          <Attribution of="cord" /> Photographs of real receipts: counted, and
+          not shown.{" "}
           <a href={`${docs}docs/data/licences.md`}>
             What was taken from whom, and what is shown
           </a>

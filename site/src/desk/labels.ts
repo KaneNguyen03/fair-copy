@@ -111,6 +111,34 @@ export const fieldLabel = (path: string, kind: Document["kind"]): string => {
   return name === "number" ? numbers[kind] : (fields[name] ?? name);
 };
 
+const ofTheOrder =
+  "A second number beside the order's own, which is asked for as “Purchase order”.";
+
+const meanings: Record<string, string> = {
+  taxRate:
+    "The one tax rate of the whole paper. If it prints several, choose “The paper prints none, or several”.",
+  amountDue: "What the paper itself calls the amount due, not its total again.",
+  subtotal: "A sum that the paper prints before tax, not its total again.",
+  series:
+    "The symbol that Vietnamese VAT invoices print beside their number, not the number again.",
+  periodStart:
+    "The first day of the time that the paper bills for, not its own date.",
+  periodEnd:
+    "The last day of the time that the paper bills for, not the day by which to pay.",
+  dueDate:
+    "The day by which to pay, not the paper's own date or a day of delivery.",
+  poNumber: "The number of the buyer's order, not a code of the tax office.",
+};
+
+export const meaningOf = (
+  path: string,
+  kind: Document["kind"],
+): string | null =>
+  path === "number" && kind === "order" ? ofTheOrder : (meanings[path] ?? null);
+
+export const noneOn = (path: string): string =>
+  path === "taxRate" ? "prints none, or several" : "prints none";
+
 export const pathLabel = (path: string, kind: Document["kind"]): string => {
   const row = rowIn(path);
   if (row === null) {
@@ -187,7 +215,9 @@ const readingIn = (question: Question): AnyField | null => {
     : question[first === "a" ? "b" : "a"];
 };
 
-export const shownOn = (settled: Settled, path: string): Shown | null => {
+export const shownOn = (settled: Settled, name: string): Shown | null => {
+  const path =
+    name === "number" && settled.document.kind === "order" ? "poNumber" : name;
   const question = questionOn(settled, path);
   const field =
     question === undefined
