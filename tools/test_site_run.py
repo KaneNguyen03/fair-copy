@@ -1,8 +1,19 @@
 import json
 from pathlib import Path
+from typing import cast
 
+import pytest
 from design_screenshots import ALLOWED
-from site_run import LICENCES, SCREENS, SHOTS, allowed_entries, shot_name
+from site_run import (
+    LICENCES,
+    SCREENS,
+    SHOTS,
+    FailedRun,
+    Visitor,
+    allowed_entries,
+    pictures_have_their_room,
+    shot_name,
+)
 
 repository = Path(__file__).resolve().parents[1]
 
@@ -21,3 +32,25 @@ def test_a_picture_that_shows_fatura_is_listed_under_its_licence() -> None:
             shown in name for shown in ("queue", "fatura", "papers")
         )
     assert LICENCES["FATURA"] == "CC-BY-4.0"
+
+
+class StoppedHalfway:
+    def __init__(self) -> None:
+        self.browser, self.base = self, "http://nowhere/"
+        self.calls: list[tuple[str, dict[str, object]]] = []
+
+    def call(self, method: str, **given: object) -> None:
+        self.calls.append((method, given))
+
+    def until(self, expression: str, what: str) -> None:
+        raise FailedRun(f"{expression} {what}")
+
+
+def test_the_step_that_holds_pictures_back_lets_them_go_when_it_fails() -> None:
+    visitor = StoppedHalfway()
+    with pytest.raises(FailedRun):
+        pictures_have_their_room(cast(Visitor, visitor))
+    assert visitor.calls[-2:] == [
+        ("Fetch.disable", {}),
+        ("Network.setCacheDisabled", {"cacheDisabled": False}),
+    ]

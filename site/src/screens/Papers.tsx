@@ -295,9 +295,9 @@ const Head = ({ all }: { all: Gallery }) => {
             the value passes and no person is asked. The key is the list of
             right answers.
           </strong>{" "}
-          We set the rule for passing on these same papers, so expect more
-          faults on new ones. <a href={scorecardAt}>The scorecard</a> has the
-          test.
+          We set the rule for passing on these same papers, called calibration,
+          so expect more faults on new ones.{" "}
+          <a href={scorecardAt}>The scorecard</a> has the test.
         </p>
         <p>
           Of the values that passed and that the key can judge, it is wrong:
@@ -350,9 +350,9 @@ const Wrong = ({ all, open }: { all: Gallery; open: Opens }) => {
         <p>
           The Vietnamese VAT invoice numbers its columns in a row under the
           headings. The row is printed on all {papers} of these invoices in
-          calibration. On {passed} both programs took its 1 for a quantity, so
-          it passed. On at least {byOneReader} more one of them did, and it did
-          not pass.
+          calibration. On {passed} both programs gave a quantity of 1 that the
+          paper does not print, so it passed. On {byOneReader} more one of them
+          did, and it did not pass.
         </p>
       </section>
       {first?.twice === null || first === undefined ? null : (
@@ -530,23 +530,29 @@ const TruthPanel = () => {
   );
 };
 
+const kindsOf = (pages: readonly Damaged[]): string[] => [
+  ...new Set(pages.map(({ kind }) => kind)),
+];
+
+const namesOf = (pages: readonly Damaged[]): string =>
+  capital(
+    kindsOf(pages)
+      .map((kind) => (kindsOfDamage[kind]?.[0] ?? kind).toLowerCase())
+      .join(" and "),
+  );
+
 const DamagedPaper = ({ open }: { open: Opens }) => {
   const { clean, values, pages } = damage;
-  const tallestFirst = pages.toSorted(
-    (one, other) => Number(other.isWhole) - Number(one.isWhole),
-  );
-  const kinds = [...new Set(tallestFirst.map(({ kind }) => kind))];
+  const whole = pages.filter(({ part: [, , , height] }) => height === 1);
+  const details = pages.filter(({ part: [, , width] }) => width < 1);
+  const kinds = kindsOf([...whole, ...pages]);
   const lower = pages.filter(({ surely }) => surely < values).length;
   const read = pages.filter(({ isRead }) => isRead);
-  const whole = pages.filter(({ isWhole }) => isWhole);
-  const wholeKinds = [...new Set(whole.map(({ kind }) => kind))].map((kind) =>
-    (kindsOfDamage[kind]?.[0] ?? kind).toLowerCase(),
-  );
   return (
     <section className="gallery" aria-labelledby="damaged">
       <h2 id="damaged">One invoice, damaged on purpose</h2>
       <div className="clean-and-truth">
-        <figure className="clean">
+        <figure className="clean" style={{ maxWidth: clean.large.width }}>
           <button
             type="button"
             className="thumb-page"
@@ -596,10 +602,13 @@ const DamagedPaper = ({ open }: { open: Opens }) => {
             too strict. All the others keep {values}.
           </p>
           <p>
-            {capital(wholeKinds.join(" and "))} are shown on the whole page,
-            since some of that damage lies below the print. The other{" "}
-            {pages.length - whole.length} show the upper part of their page,
-            where the print stands. Press one to open the page large.
+            {namesOf(whole)} are shown on the whole page, since some of that
+            damage lies below the print. {namesOf(details)} is shown on a
+            detail, the last amounts, since it cannot be seen on a page this
+            small. The other {pages.length - whole.length - details.length} show
+            the upper part of their page, where the print stands. The heavy fade
+            looks nearly empty there; opened large, its print can still be read.
+            Press one to open the page large.
           </p>
           <TruthPanel />
         </div>
@@ -663,7 +672,7 @@ const Sources = () => (
     </dl>
     <p className="small muted">
       No paper of the test set is shown, only papers of calibration and
-      development. Sixteen more papers of calibration, drawn by a rule, can be
+      development. Sixteen more papers of calibration, picked by a rule, can be
       worked through in <a href={queueAt}>the queue</a>.
     </p>
   </section>

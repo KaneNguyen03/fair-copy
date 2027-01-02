@@ -116,12 +116,12 @@ describe("how it works", () => {
     );
   });
 
-  it("says how the paper was taken, and what stands on it", () => {
+  it("says how the paper was taken, and that no score counts it", () => {
     expect(steps[0]).toContain(
       "A hash picked it among the development invoices that both programs had read, before anybody had looked at how it came out.",
     );
     expect(steps[0]).toContain(
-      "No score of this site counts it. Only the numbers under its 27 damaged pages, on Papers, stand on it.",
+      "No score of this site counts it. Our rule's estimate is that all of its 22 values can surely still be read.",
     );
   });
 
@@ -261,7 +261,7 @@ describe("how it works", () => {
       "B also gives a series, which the paper does not print. A gives none, so it did not pass, and a person is asked once.",
     );
     expect(steps[8]).toContain(
-      "That is what it costs on an easy paper: half of our 150 papers in calibration leave 8 questions or more.",
+      "That is what it costs on an easy paper. Half of the 150 calibration papers that we drew ourselves leave 8 questions or more.",
     );
     expect(steps[8]).toContain(
       "One paper proves nothing. The scorecard counts 150 others. The papers show ten others, from calibration, on which a value passed that our key calls wrong. Those on real receipts are counted there and not shown.",

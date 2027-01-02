@@ -39,8 +39,10 @@ DAMAGE = SITE / "damage.json"
 FOLDER = Path("site/public/gallery")
 ALLOWED = Path("tools/allowed_media.json")
 THUMB = 400
-PRINTED_TO = 0.48
-SHOWN_WHOLE = ("stain", "shadow")
+WHOLE_PAGE: list[float] = [0, 0, 1, 1]
+PRINTED: list[float] = [0, 0, 1, 0.48]
+DETAIL: list[float] = [0.8, 0.392, 0.15, 0.072]
+PARTS = {"stain": WHOLE_PAGE, "shadow": WHOLE_PAGE, "blur": DETAIL}
 LARGE = 960
 LEAST_WIDTH = 0.5
 ROOM_ASIDE = 0.08
@@ -144,15 +146,15 @@ def cuts() -> tuple[Files, list[Item]]:
     return files, found
 
 
-def thumb(picture: Picture, is_whole: bool) -> bytes:
-    height, width = picture.shape[:2]
-    shown = height if is_whole else round(PRINTED_TO * height)
-    return webp(picture[:shown], round(THUMB * max(1, shown / width)))
+def thumb(picture: Picture, part: list[float]) -> bytes:
+    shown = cut_of(picture, part)
+    height, width = shown.shape[:2]
+    return webp(shown, round(THUMB * max(1, height / width)))
 
 
-def both_sizes(picture: Picture, name: str, is_whole: bool) -> tuple[Files, Item]:
+def both_sizes(picture: Picture, name: str, part: list[float]) -> tuple[Files, Item]:
     made = {
-        "small": (f"{name}-small.webp", thumb(picture, is_whole)),
+        "small": (f"{name}-small.webp", thumb(picture, part)),
         "large": (f"{name}.webp", webp(picture, LARGE)),
     }
     return dict(made.values()), {
@@ -167,15 +169,15 @@ def surely_readable(record: Item) -> int:
 
 
 def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
-    files, clean = both_sizes(base.pages[0], f"{base.id}-clean", False)
+    files, clean = both_sizes(base.pages[0], f"{base.id}-clean", PRINTED)
     pages: list[Item] = []
     values = 0
     for kind in KINDS:
-        is_whole = kind in SHOWN_WHOLE
+        part = PARTS.get(kind, PRINTED)
         for level in LEVELS:
             made = damage(base, kind, level)
             name = f"{base.id}-{kind}-{level}"
-            more, sizes = both_sizes(made.pages[0], name, is_whole)
+            more, sizes = both_sizes(made.pages[0], name, part)
             files.update(more)
             held_values = made.record["values"]
             assert isinstance(held_values, dict)
@@ -185,7 +187,7 @@ def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
                     "kind": kind,
                     "level": level,
                     **sizes,
-                    "isWhole": is_whole,
+                    "part": part,
                     "surely": surely_readable(made.record),
                     "isRead": sha256(png(made.pages[0])) == read,
                 }

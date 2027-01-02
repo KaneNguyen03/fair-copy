@@ -175,32 +175,27 @@ const wrongOn = (given: Inputs, one: One): WrongPaper[] => {
   });
 };
 
-const quantityOf = (document: Document | null, row: number): string | null =>
-  fieldAt(document, `lineItems.${String(row)}.quantity`)?.text ?? null;
-
-const digitsOf = (text: string | null | undefined): string =>
-  (text ?? "").replace(/\D/gu, "");
+const onesIn = (document: Document | null): number =>
+  rowsOf(document).filter(
+    ({ quantity }) =>
+      (quantity as AnyField | undefined)?.text?.replace(/\D/gu, "") === "1",
+  ).length;
 
 const numberedOn = (all: readonly One[]): Gallery["numbered"] => {
   const papers = all.filter(({ paper }) => paper.entry.language === "vi");
   const took = papers.map(({ paper: { entry, a, b }, given }) => {
-    const isLineOfA = rowsOf(a.document).some(
-      ({ quantity, unitPrice }) =>
-        digitsOf((quantity as AnyField | undefined)?.text) === "1" &&
-        digitsOf((unitPrice as AnyField | undefined)?.text) === "2",
-    );
-    const isFirstOfB =
-      digitsOf(quantityOf(b.document, 0)) === "1" &&
-      quantityOf(entry.truth, 0) !== "1";
+    const readers = [a, b].filter(
+      ({ document }) => onesIn(document) > onesIn(entry.truth),
+    ).length;
     const passed = given.some(
       ({ path, alike: isAlike, right }) =>
         nameIn(path) === "quantity" && isAlike && !right,
     );
-    return { readers: Number(isLineOfA) + Number(isFirstOfB), passed };
+    return { readers, passed };
   });
   if (took.some(({ readers, passed }) => passed !== (readers === 2))) {
     throw new Refused(
-      "the page says that the column's number passed where both took it, and alone there",
+      "the page says that a 1 too many passed where both gave it, and alone there",
     );
   }
   return {

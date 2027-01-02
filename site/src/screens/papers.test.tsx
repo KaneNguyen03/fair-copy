@@ -63,7 +63,7 @@ describe("the papers", () => {
     expect(told).toBeLessThan(page.indexOf("A reads"));
     expect(page).toContain("The key is the list of right answers.");
     expect(page).toContain(
-      "We set the rule for passing on these same papers, so expect more faults on new ones. The scorecard has the test.",
+      "We set the rule for passing on these same papers, called calibration, so expect more faults on new ones. The scorecard has the test.",
     );
   });
 
@@ -172,7 +172,7 @@ describe("the papers", () => {
 
   it("say of the form, and not of the language, where its numbers were taken", () => {
     expect(page).toContain(
-      "The row is printed on all 46 of these invoices in calibration. On 2 both programs took its 1 for a quantity, so it passed. On at least 8 more one of them did, and it did not pass.",
+      "The row is printed on all 46 of these invoices in calibration. On 2 both programs gave a quantity of 1 that the paper does not print, so it passed. On 8 more one of them did, and it did not pass.",
     );
   });
 
@@ -189,6 +189,12 @@ describe("the papers", () => {
     );
     expect(spotOf({ ...cut, centre: [1, 0] })).toBe(
       "the top right of the page",
+    );
+  });
+
+  it("say how the sixteen of the queue were picked", () => {
+    expect(page).toContain(
+      "Sixteen more papers of calibration, picked by a rule, can be worked through in the queue.",
     );
   });
 
@@ -219,14 +225,14 @@ describe("the damaged invoice", () => {
       "The number under four of them is our rule's estimate of how many of the 22 values can surely still be read. It may be too strict. All the others keep 22.",
     );
     expect(said).toContain(
-      "Stain and shadow are shown on the whole page, since some of that damage lies below the print. The other 21 show the upper part of their page, where the print stands. Press one to open the page large.",
+      "Stain and shadow are shown on the whole page, since some of that damage lies below the print. Blur is shown on a detail, the last amounts, since it cannot be seen on a page this small. The other 18 show the upper part of their page, where the print stands. The heavy fade looks nearly empty there; opened large, its print can still be read. Press one to open the page large.",
     );
-    for (const { kind, small, large, isWhole } of damage.pages) {
-      const wholeHeight = (small.width * large.height) / large.width;
-      expect(
-        Math.abs(small.height / wholeHeight - (isWhole ? 1 : 0.48)),
-        kind,
-      ).toBeLessThan(0.01);
+    for (const { kind, small, large, part } of damage.pages) {
+      const [, , width, height] = part;
+      expect(small.height / small.width, kind).toBeCloseTo(
+        (height * large.height) / (width * large.width),
+        1,
+      );
     }
   });
 
@@ -244,21 +250,31 @@ describe("the damaged invoice", () => {
             ],
           ];
     });
-    expect(shown.toSorted()).toEqual(
-      damage.pages
-        .map(({ kind, level, surely }) => [
-          kind,
-          level,
-          surely === damage.values ? null : String(surely),
-        ])
-        .toSorted(),
-    );
-    expect(shown).toHaveLength(27);
-    expect([...new Set(shown.map(([kind]) => kind))].slice(0, 3)).toEqual([
+    const inTheirOrder = [
       "stain",
       "shadow",
-      "blur",
-    ]);
+      ...["blur", "tilt", "camera", "fold", "stamp", "fade", "noise"],
+    ].flatMap((kind) =>
+      ["light", "medium", "heavy"].map((level) =>
+        some(
+          damage.pages.find((one) => one.kind === kind && one.level === level),
+        ),
+      ),
+    );
+    expect(shown).toEqual(
+      inTheirOrder.map(({ kind, level, surely }) => [
+        kind,
+        level,
+        surely === damage.values ? null : String(surely),
+      ]),
+    );
+    expect(shown).toHaveLength(27);
+  });
+
+  it("does not draw the clean page larger than its picture is", () => {
+    expect(section).toContain(
+      `<figure class="clean" style="max-width:${String(damage.clean.large.width)}px">`,
+    );
   });
 
   it("names each kind above its pictures", () => {

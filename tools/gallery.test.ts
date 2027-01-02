@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldAt, rowsOf } from "../site/src/desk/fields.ts";
+import { type AnyField, fieldAt, rowsOf } from "../site/src/desk/fields.ts";
 import { damage } from "../site/src/gallery/data.ts";
 import { everyOne } from "./confidence.ts";
 import {
@@ -89,38 +89,51 @@ describe("the papers on which a wrong value passed", () => {
     expect(made.of.withoutALabel + made.of.unsure).toBe(715);
   });
 
-  it("count a line of numbers also where a speck stands beside one", () => {
-    const priceOf = (row: unknown): number =>
-      Number(
-        (row as { unitPrice?: { text?: string } }).unitPrice?.text?.replace(
-          /\D/gu,
-          "",
-        ) || Infinity,
-      );
+  it("count each 1 too many, and know of six that it is the column's", () => {
+    const digits = (text: string | undefined): string =>
+      (text ?? "").replace(/\D/gu, "");
+    const rowsIn = (document: Parameters<typeof rowsOf>[0]) =>
+      rowsOf(document) as { quantity?: AnyField; unitPrice?: AnyField }[];
     const forms = all.filter(({ paper }) => paper.entry.language === "vi");
-    const least = Math.min(
-      ...forms.flatMap(({ paper }) => rowsOf(paper.entry.truth).map(priceOf)),
-    );
-    expect(least).toBeGreaterThan(1000);
-    const withALineOfNumbers = forms
-      .filter(({ paper }) =>
-        rowsOf(paper.a.document).some((row) => priceOf(row) < 10),
+    const tookTheRow = (reader: "a" | "b"): string[] =>
+      forms
+        .filter(({ paper }) =>
+          rowsIn(paper[reader].document).some(
+            ({ quantity, unitPrice }) =>
+              digits(quantity?.text) === "1" && digits(unitPrice?.text) === "2",
+          ),
+        )
+        .map(({ paper }) => paper.entry.id.slice(-3));
+    expect(tookTheRow("a")).toEqual([
+      "015",
+      "029",
+      "064",
+      "066",
+      "089",
+      "093",
+      "102",
+    ]);
+    expect(tookTheRow("b")).toEqual(["105"]);
+    const firstOfB = forms
+      .filter(
+        ({ paper: { entry, b } }) =>
+          fieldAt(b.document, "lineItems.0.quantity")?.text === "1" &&
+          fieldAt(entry.truth, "lineItems.0.quantity")?.text !== "1",
       )
-      .map(({ paper }) => paper.entry.id);
-    expect(withALineOfNumbers).toContain("generated-vn1-000029");
-    expect(withALineOfNumbers).toHaveLength(7);
-    const byB = ["15", "19", "87", "102", "105"].map(
-      (number) => `generated-vn1-${number.padStart(6, "0")}`,
-    );
-    expect(new Set([...withALineOfNumbers, ...byB]).size).toBe(
+      .map(({ paper }) => paper.entry.id.slice(-3));
+    expect(firstOfB).toEqual(["015", "019", "087", "102", "105"]);
+    expect(new Set([...tookTheRow("a"), ...firstOfB]).size).toBe(
       made.numbered.passed + made.numbered.byOneReader,
     );
-    expect(
-      forms.filter(
-        ({ paper }) =>
-          fieldAt(paper.entry.truth, "lineItems.0.quantity")?.text === "1",
-      ),
-    ).toHaveLength(9);
+  });
+
+  it("count a 1 too many also with a speck beside it", () => {
+    const withASpeck = all.map((one) =>
+      one.paper.entry.id === "generated-vn1-000019"
+        ? { ...one, paper: { ...one.paper, b: withFirstQuantity(one, "1.") } }
+        : one,
+    );
+    expect(gallery(inputs(), withASpeck).numbered).toEqual(made.numbered);
   });
 
   it("have one on which A made a line of the numbers and B did not", () => {
@@ -265,7 +278,7 @@ describe("the command refuses", () => {
       /both readers give the total of fatura-48-053 as well, and one does not/u,
     ],
     [
-      "a column's number that one reader took, and that passed",
+      "a 1 too many that one reader gave, and that passed",
       () => [
         inputs(),
         all.map((one) =>
@@ -277,10 +290,10 @@ describe("the command refuses", () => {
             : one,
         ),
       ],
-      /passed where both took it, and alone there/u,
+      /passed where both gave it, and alone there/u,
     ],
     [
-      "a column's number that both took, and that did not pass",
+      "a 1 too many that both gave, and that did not pass",
       () => [
         inputs(),
         all.map((one) =>
@@ -292,7 +305,7 @@ describe("the command refuses", () => {
             : one,
         ),
       ],
-      /passed where both took it, and alone there/u,
+      /passed where both gave it, and alone there/u,
     ],
     [
       "another middle number of questions than the results have",

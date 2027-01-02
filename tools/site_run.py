@@ -287,7 +287,7 @@ EACH_LARGE = """
     await new Promise((done) => setTimeout(done, 0));
     const large = document.querySelector('dialog img')?.getAttribute('src') ?? '';
     if (page === null || !large.endsWith(page)) faults.push(`${name} opens ${large}`);
-    document.querySelector('dialog button').click();
+    document.querySelector('dialog button')?.click();
     await new Promise((done) => setTimeout(done, 0));
   }
   return JSON.stringify(
@@ -1249,10 +1249,8 @@ def the_papers(visitor: Visitor) -> None:
     visitor.expect(f"!{LARGE}", "the page of FATURA stays large")
 
 
-def pictures_have_their_room(visitor: Visitor) -> None:
-    visitor.browser.call("Network.enable")
-    visitor.browser.call("Network.setCacheDisabled", cacheDisabled=True)
-    for address in ("#/papers", "#/how"):
+def room_of_pictures(visitor: Visitor, address: str) -> None:
+    try:
         visitor.browser.call("Fetch.enable", patterns=[{"resourceType": "Image"}])
         visitor.browser.call("Page.navigate", url="about:blank")
         visitor.browser.call("Page.navigate", url=visitor.base + address)
@@ -1267,12 +1265,28 @@ def pictures_have_their_room(visitor: Visitor) -> None:
         )
         room = json.loads(str(visitor.say(ROOM)))
         visitor.browser.call("Page.navigate", url="about:blank")
+        visitor.until("location.href === 'about:blank'", f"the end of {address}")
+    finally:
         visitor.browser.call("Fetch.disable")
-        visitor.arrive(address)
-        taken = json.loads(str(visitor.say(ROOM)))
-        if room != taken:
-            visitor.faults.append(f"{address}: pictures move it, {room} to {taken}")
-    visitor.browser.call("Network.setCacheDisabled", cacheDisabled=False)
+    visitor.arrive(address)
+    visitor.expect(
+        "[...document.querySelectorAll('main img')].every((one) =>"
+        " one.complete && one.naturalWidth > 0)",
+        f"{address}: a picture has not come",
+    )
+    taken = json.loads(str(visitor.say(ROOM)))
+    if room != taken:
+        visitor.faults.append(f"{address}: pictures move it, {room} to {taken}")
+
+
+def pictures_have_their_room(visitor: Visitor) -> None:
+    visitor.browser.call("Network.enable")
+    visitor.browser.call("Network.setCacheDisabled", cacheDisabled=True)
+    try:
+        for address in ("#/papers", "#/how"):
+            room_of_pictures(visitor, address)
+    finally:
+        visitor.browser.call("Network.setCacheDisabled", cacheDisabled=False)
 
 
 def how_it_works(visitor: Visitor) -> None:

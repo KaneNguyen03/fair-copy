@@ -176,8 +176,34 @@ One test of the queue's screens took longer than its minute here while other wor
 | the earlier invoices are those of all suppliers                             | 1   | says that the record has another name, and lets the records speak                 |
 | walk.py: B's answer keeps the names of our schema                           | 1   | test_the_answer_has_the_names_that_the_model_was_asked_for                        |
 
+## After a second reading
+
+Two fresh readers and a third who tried to refute them read `7f7650b`. What they found and what was done:
+
+- **"Only the numbers under its 27 damaged pages stand on it" was not true.** The page itself is full of this paper's numbers. The sentence went; that no score counts the paper stays.
+- **The cost named no group.** The 8 is the middle of the 150 papers we drew ourselves, and the sentence says so now.
+- **Blur could not be seen.** At the size shown each level kept 80 to 89% of the sharpness of the one before. On the detail it keeps 31 to 49%.
+- **The count of the 1s said more than was known.** It counts a quantity of 1 that the paper does not print, and says nothing of where it came from. The same ten invoices come out, 2 and 8, and "at least" is not needed.
+- **The step that opens every page large was deaf to a button that does nothing.** The page threw an error inside the browser and the step took the empty answer for none. It names the button now.
+- **The step on the pictures' room** cleans up when it fails, and asks that every picture has come before it compares.
+- **The clean page was drawn larger than its picture** where there was room. It has a greatest width.
+- **The order light, medium, heavy** was held by no test any more, and is again.
+
+| Planted                                                           | Red | The first of them                                                          |
+| ----------------------------------------------------------------- | --- | -------------------------------------------------------------------------- |
+| gallery.ts: as many 1s as the paper prints count as too many      | 1   | the page says that a 1 too many passed where both gave it, and alone there |
+| gallery.ts: a speck beside the 1 hides it                         | 1   | count a 1 too many also with a speck beside it                             |
+| browser: one button opens nothing                                 | 1   | generated-000312-cut.webp opens nothing; by the old step: no fault         |
+| browser: a picture of the page never comes                        | 1   | #/papers: a picture has not come                                           |
+| site_run.py: the step leaves the pictures held back when it fails | 1   | test_the_step_that_holds_pictures_back_lets_them_go_when_it_fails          |
+| the clean page has no greatest width                              | 1   | does not draw the clean page larger than its picture is                    |
+| the levels stand in another order                                 | 1   | has a number where it is lower, and no other                               |
+| gallery.py: the detail of blur misses the amount due              | 1   | test_the_detail_of_blur_holds_the_last_amounts                             |
+| a small picture is not of the part that the file names            | 1   | test_a_small_picture_is_the_part_of_its_page_that_the_file_names           |
+| gallery.py: blur is shown like the other kinds                    | 1   | test_each_level_of_blur_is_seen_to_be_softer_than_the_one_before           |
+
 ## Not verified
 
 - Nobody who uses a screen reader has used the two pages.
-- Whether the sentences are understood was tried with readers who had not seen the project, before the last round of changes. It was not tried again after it.
+- Whether the sentences are understood was tried with fresh readers twice, the last time on `7f7650b`. The sentences that changed after it were not tried again.
 - FATURA's licence and its line were taken from entry 8 and not looked up again.

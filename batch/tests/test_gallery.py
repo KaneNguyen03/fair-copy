@@ -1,18 +1,31 @@
 import json
+from itertools import pairwise
 from pathlib import Path
 
 import cv2
 import numpy as np
 import pytest
-from fair_copy_batch.desk import gallery, pictures
-from fair_copy_batch.desk.pictures import decoded, fatura_file, is_fatura, page_name
+from fair_copy_batch.desk import gallery, pictures, walk
+from fair_copy_batch.desk.pictures import (
+    Picture,
+    decoded,
+    fatura_file,
+    is_fatura,
+    page_name,
+)
 from fair_copy_batch.desk.places import Place
+from fair_copy_batch.desk.walk import item
 from fair_copy_batch.public.command import MANIFEST
+from fair_copy_batch.reader.pictures import damaged
 from fair_copy_batch.reader.stored import ROOT, sha256
 from numpy.typing import NDArray
 
 ALIKE = 5.0
 LEAST_SEEN = 0.4
+SOFTER = 0.6
+BESIDE = 0.01
+NEARER = 0.6
+AS_SHOWN = (182, 124)
 SHOWN = ROOT / gallery.FOLDER
 Made = tuple[dict[str, bytes], str, str]
 
@@ -51,22 +64,69 @@ def test_every_picture_shown_is_the_one_that_is_made(made: Made) -> None:
         assert float(np.abs(shown - other).mean()) < ALIKE, name
 
 
+def page_of(one: dict[str, dict[str, str]], size: str) -> Picture:
+    return decoded((SHOWN / one[size]["picture"]).read_bytes())
+
+
+def resized(picture: Picture, width: int, height: int) -> NDArray[np.float64]:
+    small = cv2.resize(picture, (width, height), interpolation=cv2.INTER_AREA)
+    return np.asarray(small, dtype=np.float64)
+
+
+def apart(small: Picture, place: Picture) -> float:
+    height, width = place.shape[:2]
+    return float(np.abs(resized(small, width, height) - place).mean())
+
+
+def test_a_small_picture_is_the_part_of_its_page_that_the_file_names() -> None:
+    for one in json.loads(gallery.DAMAGE.read_text())["pages"]:
+        small, large = page_of(one, "small"), page_of(one, "large")
+        left, top, width, height = one["part"]
+        own = apart(small, gallery.cut_of(large, one["part"]))
+        beside = gallery.cut_of(large, [left, top + BESIDE, width, height])
+        found = own / apart(small, beside)
+        assert found < NEARER, f"{one['kind']}, {one['level']}: {found:.2f}"
+
+
 def test_the_damage_of_each_page_is_in_its_small_picture() -> None:
     damage = json.loads(gallery.DAMAGE.read_text())
-
-    size = (damage["clean"]["large"]["width"], damage["clean"]["large"]["height"])
-
-    def page_of(one: dict[str, dict[str, str]]) -> NDArray[np.float64]:
-        page = decoded((SHOWN / one["large"]["picture"]).read_bytes())
-        return np.asarray(cv2.resize(page, size), dtype=np.float64)
-
-    clean = page_of(damage["clean"])
+    width, height = (damage["clean"]["large"][side] for side in ("width", "height"))
+    clean = resized(page_of(damage["clean"], "large"), width, height)
     for one in damage["pages"]:
-        small, large = one["small"], one["large"]
-        changed = np.abs(page_of(one) - clean).sum(axis=(1, 2))
-        part = small["height"] * large["width"] / small["width"] / large["height"]
-        seen = changed[: round(part * len(changed))].sum() / changed.sum()
-        assert seen > LEAST_SEEN, f"{one['kind']}, {one['level']}: {seen:.2f}"
+        changed = np.abs(resized(page_of(one, "large"), width, height) - clean)
+        seen = gallery.cut_of(changed, one["part"]).sum() / changed.sum()
+        if one["kind"] != "blur":
+            assert seen > LEAST_SEEN, f"{one['kind']}, {one['level']}: {seen:.2f}"
+
+
+def sharpness(picture: Picture) -> float:
+    grey = resized(picture, *AS_SHOWN).mean(axis=2)
+    return float((np.diff(grey, axis=1) ** 2).mean())
+
+
+def test_each_level_of_blur_is_seen_to_be_softer_than_the_one_before() -> None:
+    ((_, base, _),) = damaged([item()])
+    pages = [
+        one
+        for one in json.loads(gallery.DAMAGE.read_text())["pages"]
+        if one["kind"] == "blur"
+    ]
+    (part,) = {tuple(one["part"]) for one in pages}
+    levels = [gallery.cut_of(base.pages[0], list(part))]
+    levels += [page_of(one, "small") for one in pages]
+    found = [sharpness(one) for one in levels]
+    assert [one["level"] for one in pages] == ["light", "medium", "heavy"]
+    for before, after in pairwise(found):
+        assert after < SOFTER * before, found
+
+
+def test_the_detail_of_blur_holds_the_last_amounts() -> None:
+    left, top, width, height = gallery.DETAIL
+    fields = json.loads(walk.MADE.read_text())["truth"]["fields"]
+    for name in ("tax", "total", "amountDue"):
+        ((start, upper, end, lower),) = (one["box"] for one in fields[name]["at"])
+        assert left < start < end < left + width, name
+        assert top < upper < lower < top + height, name
 
 
 def test_every_picture_shown_is_listed_with_its_source() -> None:

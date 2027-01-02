@@ -50,7 +50,7 @@ export type Damaged = {
   level: string;
   small: Picture;
   large: Picture;
-  isWhole: boolean;
+  part: Box;
   surely: number;
   isRead: boolean;
 };
