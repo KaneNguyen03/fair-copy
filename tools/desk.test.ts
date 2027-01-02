@@ -46,6 +46,8 @@ import {
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
 import {
+  fieldLabel,
+  meaningOf,
   phraseOf,
   readerShown,
   reasonPhrases,
@@ -804,6 +806,124 @@ describe("the clerk", () => {
     }
   });
 
+  it("gives one wrong answer to each field of a paper that may be released, and docs/screens.md says what becomes of it", () => {
+    type Value = { text: string; value: unknown };
+    const ours = papers.filter(isOurs);
+    const standIn: Record<string, string> = {
+      amountDue: "total",
+      buyerTaxId: "supplierTaxId",
+      discount: "tax",
+      dueDate: "issueDate",
+      periodEnd: "issueDate",
+      periodStart: "issueDate",
+      poNumber: "number",
+      rounding: "tax",
+      series: "number",
+      serviceCharge: "tax",
+    };
+    const inLines: Record<string, string> = { discount: "amount" };
+    const valuesIn = (language: string, name: string, row: boolean): Value[] =>
+      ours
+        .filter(({ entry }) => entry.language === language)
+        .flatMap(({ entry }) =>
+          row
+            ? rowsOf(entry.truth).map(
+                (cells) => cells[name as keyof typeof cells],
+              )
+            : [fieldAt(entry.truth, name)],
+        )
+        .flatMap((field) =>
+          field !== null && hasValue(field)
+            ? [{ text: field.text ?? "", value: field.value }]
+            : [],
+        );
+    const known = new Map<string, Value[]>();
+    const anotherValue = (
+      language: string,
+      path: string,
+      truth: ReturnType<typeof fieldAt>,
+      turn: number,
+    ): string => {
+      const [name, isRow] = [nameIn(path), rowIn(path) !== null];
+      if (name === "currency") {
+        return language === "en" ? "USD" : "GBP";
+      }
+      const key = `${language} ${String(isRow || name === "taxRate")} ${name}`;
+      const values =
+        known.get(key) ??
+        [language, language === "en" ? "vi" : "en"]
+          .map((each) =>
+            valuesIn(
+              each,
+              (isRow ? inLines : standIn)[name] ?? name,
+              isRow || name === "taxRate",
+            ),
+          )
+          .find((some) => some.length > 0) ??
+        [];
+      known.set(key, values);
+      const from = (turn * 7) % values.length;
+      const other = [...values.slice(from), ...values.slice(0, from)].find(
+        ({ value }) => !hasValue(truth) || !sameValue(value, truth.value),
+      );
+      if (other === undefined) {
+        throw new Error(`there is no other value for ${path}`);
+      }
+      return other.text;
+    };
+    const wronglyReleased = new Map<string, number>();
+    let released = 0;
+    for (const [turn, { one, paper, records: from }] of cases.entries()) {
+      const { answers, settled } = answeredRightly(
+        one,
+        paper,
+        from,
+        ({ open: left }) => left,
+      );
+      if (settled.standing !== "matches") {
+        continue;
+      }
+      released += 1;
+      const row = rowsOf(one.merged.document).findIndex(
+        (_, at) => answers[`lineItems.${String(at)}`] === undefined,
+      );
+      for (const path of pathsOf(one.merged.document).filter((each) =>
+        [null, row].includes(rowIn(each)),
+      )) {
+        const typed = anotherValue(
+          paper.entry.language,
+          path,
+          fieldAt(settled.document, path),
+          turn,
+        );
+        const after = settle(one, { ...answers, [path]: { typed } }, from);
+        expect(after.problems.size).toBe(0);
+        const label = `${rowIn(path) === null ? "" : "a line's "}${fieldLabel(path, "invoice").toLowerCase()}`;
+        wronglyReleased.set(
+          label,
+          (wronglyReleased.get(label) ?? 0) +
+            (after.standing === "matches" ? 1 : 0),
+        );
+      }
+    }
+    expect(released).toBe(120);
+    const those = (is: (count: number) => boolean) =>
+      [...wronglyReleased].filter(([, count]) => is(count));
+    const page = text("docs/screens.md").split("\n").map(squeezed);
+    for (const [when, named] of [
+      ["in all 120 cases", those((count) => count === released)],
+      ["in none", those((count) => count === 0)],
+    ] as const) {
+      expect(page).toContain(
+        `| ${when} | ${named.map(([label]) => label).join(", ")} |`,
+      );
+    }
+    const some = those((count) => count > 0 && count < released)
+      .sort(([, one], [, other]) => other - one)
+      .map(([label, count]) => `${label} ${String(count)}`);
+    expect(page).toContain(`| in some of them | ${some.join(", ")} |`);
+  });
+
   it("is told what a field means wherever its name leads B to something else", () => {
     const namesThatTell = [
       "Buyer",
@@ -820,6 +940,29 @@ describe("the clerk", () => {
     expect(misled.filter(({ hasMeaning }) => !hasMeaning)).toHaveLength(
       namesThatTell.length,
     );
+  });
+
+  it("is told that the rate of a line stands in the line, where a table of one line has none", () => {
+    const ofOneLine = papers.filter((paper, at) => {
+      const desk = desks[at];
+      const one = desk === undefined ? null : open(desk);
+      return (
+        one !== null &&
+        isOurs(paper) &&
+        rowsOf(one.merged.document).length === 1 &&
+        one.questions.some(
+          ({ path, b }) => path === "lineItems.0.taxRate" && hasValue(b),
+        )
+      );
+    });
+    expect(ofOneLine).toHaveLength(17);
+    expect(
+      ofOneLine.filter(
+        ({ entry }) =>
+          fieldAt(entry.truth, "lineItems.0.taxRate")?.status !== "absent",
+      ),
+    ).toEqual([]);
+    expect(meaningOf("lineItems.0.taxRate", "invoice")).not.toBeNull();
   });
 
   it("sees an order by its own number", () => {

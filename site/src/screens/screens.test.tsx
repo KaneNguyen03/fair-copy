@@ -606,12 +606,14 @@ describe("a paper's page", () => {
   });
 
   it("says what a field means where its name does not, and nowhere else", () => {
-    const meaningsOn = (path: string, kind: "invoice" | "order"): string => {
+    const htmlOn = (path: string, kind: "invoice" | "order"): string => {
       const id =
         kind === "order" ? "generated-order-000021" : "generated-000372";
-      return wordsOf(pageAt(paperAt(id, path)));
+      return pageAt(paperAt(id, path));
     };
-    expect(meaningOf("lineItems.0.taxRate", "invoice")).toBeNull();
+    const meaningsOn = (path: string, kind: "invoice" | "order"): string =>
+      wordsOf(htmlOn(path, kind));
+    expect(meaningOf("lineItems.0.amount", "invoice")).toBeNull();
     expect(meaningOf("number", "invoice")).toBeNull();
     for (const [path, kind] of [
       ["taxRate", "invoice"],
@@ -619,10 +621,15 @@ describe("a paper's page", () => {
       ["amountDue", "invoice"],
       ["number", "order"],
       ["poNumber", "order"],
+      ["lineItems.0.taxRate", "order"],
     ] as const) {
       const meaning = meaningOf(path, kind);
       expect(meaning).not.toBeNull();
       expect(meaningsOn(path, kind)).toContain(meaning);
+      const tied = `aria-describedby="meaning-${path}"`;
+      const html = htmlOn(path, kind);
+      expect(html.split(tied)).toHaveLength(2);
+      expect(html).toContain(`<p class="small" id="meaning-${path}">`);
     }
     const rate = meaningsOn("taxRate", "invoice");
     expect(rate.split("The paper prints none, or several")).toHaveLength(3);

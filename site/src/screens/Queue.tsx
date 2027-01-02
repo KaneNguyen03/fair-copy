@@ -73,7 +73,7 @@ const Hero = ({ rows, counts }: { rows: readonly Row[]; counts: Counts }) => {
           Two models have read every paper: a text recogniser and a vision
           model. Where both give the same value, it stands: {counts.alike} of{" "}
           {counts.values} values. You are asked about the rest. Where the shop
-          has records, each answer is held against them at once.
+          has a value on record, your answer is held against it at once.
         </p>
         {next === null ? null : (
           <p>

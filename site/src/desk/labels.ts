@@ -130,11 +130,20 @@ const meanings: Record<string, string> = {
   poNumber: "The number of the buyer's order, not a code of the tax office.",
 };
 
+const meaningsInLines: Record<string, string> = {
+  taxRate:
+    "The tax rate that stands in the line itself, not one that stands below the table.",
+};
+
 export const meaningOf = (
   path: string,
   kind: Document["kind"],
 ): string | null =>
-  path === "number" && kind === "order" ? ofTheOrder : (meanings[path] ?? null);
+  rowIn(path) !== null
+    ? (meaningsInLines[nameIn(path)] ?? null)
+    : path === "number" && kind === "order"
+      ? ofTheOrder
+      : (meanings[path] ?? null);
 
 export const noneOn = (path: string): string =>
   path === "taxRate" ? "prints none, or several" : "prints none";

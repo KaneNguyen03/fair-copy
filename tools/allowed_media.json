@@ -781,13 +781,13 @@
   },
   {
     "path": "docs/screens/01-queue-390-light.webp",
-    "sha256": "562d4f64dd6b8f6d08e9958afdf3667c11f5ee0d262657538be260b39a35fa96",
+    "sha256": "43b91e75a6f84322b96714a9d7c119f89c616f6d7e433d7e1fe729aee544af45",
     "source": "FATURA",
     "licence": "CC-BY-4.0"
   },
   {
     "path": "docs/screens/02-queue-1280-light.webp",
-    "sha256": "56846a17f974f946fc3867caf88138dad5f12df414d162f6fb671284aeef74c0",
+    "sha256": "bf412f5ac820ce79f4f2c68fd8d5bde98df0fcc0ef215c20b740697f52b81a2c",
     "source": "FATURA",
     "licence": "CC-BY-4.0"
   },
@@ -817,7 +817,7 @@
   },
   {
     "path": "docs/screens/07-queue-three-released-1280-light.webp",
-    "sha256": "a8875943b0dc4b625d7bcdc1fd593e76fc6b6d4ae59219795c1ed97f4203dcc8",
+    "sha256": "237656202d9135ca17b9b2bec4e6fe584a2fddaac21e154b00fdb146102e2212",
     "source": "FATURA",
     "licence": "CC-BY-4.0"
   },
@@ -829,13 +829,13 @@
   },
   {
     "path": "docs/screens/09-queue-390-dark.webp",
-    "sha256": "330578abcc055b4ba7a96a29390edb36b5c8558a29949945c2c136d2d25b2ca2",
+    "sha256": "2304341c83ff3d29c27848a4bcbb1283eeefb4b355521e442d1fbeea06c731e4",
     "source": "FATURA",
     "licence": "CC-BY-4.0"
   },
   {
     "path": "docs/screens/10-queue-1280-dark.webp",
-    "sha256": "82c598d3f92b6f1af76581f043c192f6e1f41a604874510ca1398e2e15dfcb06",
+    "sha256": "5c490c317d60401faf666ce04fc6b408e8d2c7a41ae5f72272f13c6e711fce9c",
     "source": "FATURA",
     "licence": "CC-BY-4.0"
   },
