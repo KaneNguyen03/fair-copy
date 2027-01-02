@@ -94,6 +94,38 @@ One fault at a time in a copy, each in a group of its own with at most 2 GB and 
 
 **Seen before the tests were there:** with 8.4% for 9.4% in the README's table, and with an action by its version, nothing was red; the round says so, and it was so.
 
+## After the review of `81967e5`
+
+The review passed the pull request with conditions ([on GitHub](https://github.com/KaneNguyen03/fair-copy/pull/27#pullrequestreview-6589801965)). It found no text of a receipt by four ways of its own. Each point was tried again before it was mended, and each was so.
+
+- **S1, three sentences about what stands here.** Of the spike's 40 receipts 20 are among the 142 of the keys: their identifiers are the heads of picture hashes in `evals/words/`. So 20 more stand here. Dates stand here as well, 138 values on 18 receipts in four predictions. And FATURA's ten pages were fetched and are committed; what is not committed are the files of labels. The test counts the spike's receipts less those of the keys, and the receipts with a date.
+- **N1, by ear.** The half sentence describes the heading that takes the focus. The browser run reads it in Chromium's tree for readers by ear, on the tax rate's card.
+- **N2, the rate of a line** has a half sentence too. One that is true of every paper could be found, since the field means what stands in the line itself. On 17 papers of ours with one line B gives the rate from below the table, and the key has none in the line on any of them.
+- **N3.** `docs/screens.md` names every field by what one wrong value does on the 120 cases that are released rightly, and a test makes that table again. It is more than the review found: a line's discount is never noticed, one wrong of the supplier's name and tax number often is not, and a wrong invoice number seldom is. The queue says that an answer is held against a value on record.
+- **N4.** The test reads every file that is tracked or would be added. The 15 code files that name a paper are listed one by one. Every named place has to hold something of its source. In every JSON file with an entry of a receipt each string has to be one of our words, a field's name, a code, a date or a hash, and so has each cell of a result's row that names one.
+- **N5.** The README says that the port can be another.
+- **The README's first paragraph** says what it does, for whom, and one result with its limit, and a test holds its figures.
+
+**Found on the way.** With one sentence more in a line of the receipt's table the next heading landed 0.08 pixels above the window on a phone, and the run was red: a heading that takes the focus was scrolled to the very edge. It has some room now.
+
+| Planted                                                                       | Red | The first of them                                                                                                 |
+| ----------------------------------------------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------- |
+| the reviewer's 1: a new file with a receipt's amounts in `tools/fixtures/`    | 1   | every file that holds something lies in a named place                                                             |
+| the reviewer's 2: a new file with a text of FATURA in `batch/tests/fixtures/` | 1   | every file that holds something lies in a named place                                                             |
+| the reviewer's 3: a named place that is empty                                 | 1   | every named place holds something                                                                                 |
+| the same, a place of another source                                           | 1   | every named place holds something                                                                                 |
+| the reviewer's 4: a short text in place of `withheld` in a prediction         | 1   | and no text of one, in no file that has an entry of a receipt                                                     |
+| an amount as it was printed, in a result                                      | 1   | and no text of one, in no file that has an entry of a receipt                                                     |
+| a text in a row of a result's table                                           | 1   | nor in the rows of the results that name one                                                                      |
+| 40 receipts more from the spike                                               | 1   | with the counts of the allow list and of the keys                                                                 |
+| no word of the dates                                                          | 1   | with the counts of the allow list and of the keys                                                                 |
+| dates on 17 receipts                                                          | 1   | with the counts of the allow list and of the keys                                                                 |
+| the README's first paragraph has 17 of 192                                    | 1   | and so is its first paragraph                                                                                     |
+| the heading is not tied to its sentence                                       | 1   | says what a field means where its name does not, and nowhere else                                                 |
+| browser: the same                                                             | 1   | `a_paper_is_released`: by ear "Tax rate" is described as [""]                                                     |
+| the rate of a line has no sentence                                            | 1   | is told that the rate of a line stands in the line, where a table of one line has none                            |
+| docs/screens.md says that a wrong series is never released                    | 1   | gives one wrong answer to each field of a paper that may be released, and docs/screens.md says what becomes of it |
+
 ## Not checked
 
 - No one who uses a screen reader has heard the new half sentences.

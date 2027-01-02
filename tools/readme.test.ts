@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { cellNames, fieldNames } from "../evals/src/fields.ts";
 import { wilson } from "../evals/src/intervals.ts";
 
 type Files = {
@@ -120,6 +121,28 @@ const filled = ({ empty }: Together, reader: "A" | "B"): number =>
     .reduce((sum, [, count]) => sum + count, 0);
 
 describe("the README's tables are those of the results files", () => {
+  it("and so is its first paragraph", () => {
+    const [, , first = ""] = readme.split("\n");
+    const { groups } = json<{ groups: Record<string, Group> }>(
+      "evals/results/confidence-test.json",
+    );
+    const faultsOn = (name: Layout) =>
+      ofLayout(groups, name).faultAmongAccepted;
+    const receipts = faultsOn("CORD, possibly seen in training");
+    const { printedAsAdditions } = json<{
+      printedAsAdditions: { test: number };
+    }>("site/src/score/figures.json");
+    expect(first).toContain(
+      `${partOf(faultsOn("our papers"))} are wrong on the test papers that we made`,
+    );
+    expect(first).toContain(
+      `${partOf(receipts)} on real receipts, where at least ${String(printedAsAdditions.test)} of the ${String(receipts.right)} are additions`,
+    );
+    expect(first).toContain(
+      `none of the ${String(some(groups["all papers"]).papers)} test papers goes through without a person`,
+    );
+  });
+
   const together = json<{ groups: Record<string, Together> }>(
     "evals/results/together-test.json",
   ).groups;
@@ -276,11 +299,58 @@ describe("the README's tables are those of the results files", () => {
   });
 });
 
-type Media = { path: string; source: string };
-type Keys = {
-  attribution: string;
-  documents: { truth: unknown }[];
+const identifiers = {
+  cord: "cord-(valid|test|train)-[0-9]{4}",
+  fatura: "fatura-[0-9]{2}-[0-9]{3}|Template[0-9]+_Instance[0-9]+",
 };
+const namedAlone = [
+  "batch/tests/test_additions.py",
+  "batch/tests/test_desk.py",
+  "batch/tests/test_guard.py",
+  "batch/tests/test_public.py",
+  "batch/tests/test_reader.py",
+  "batch/tests/test_vision.py",
+  "evals/src/choice.test.ts",
+  "site/desk.test.ts",
+  "site/src/screens/papers.test.tsx",
+  "site/src/screens/screens.test.tsx",
+  "tools/additions.test.ts",
+  "tools/desk.test.ts",
+  "tools/gallery.test.ts",
+  "tools/site_run.py",
+  "tools/together.test.ts",
+];
+const ourFields = [...fieldNames, ...cellNames].join("|");
+const ourWords = [
+  ...["withheld", "read", "absent", "not-looked-for", "invalid"],
+  ...["cord", "receipt", "calibration", "test", "dev", "train", "spike-1"],
+  ...["id", "ID", "IDR", "USD", "id-ID", "latin", "stop", "length", "a"],
+  ...["is not an amount", "not published", "their status: failed"],
+  ...["the answer was cut off at the limit", "the word was not found"],
+  ...["the word was read wrong", "the words were right and the mapper failed"],
+  "the words were right and the paper's language was taken wrongly",
+  ...["wrong", "invented", "in a line not there"],
+  ...["no-keyword", "no-amount", "same-row", "largest-amount"],
+  ...["rule", "reader", "label-sum", "unread-value"],
+];
+const stringsIn = (value: unknown): string[] =>
+  typeof value === "string"
+    ? [value]
+    : typeof value === "object" && value !== null
+      ? Object.values(value).flatMap(stringsIn)
+      : [];
+const receiptsIn = (value: unknown): unknown[] => {
+  if (typeof value !== "object" || value === null) {
+    return [];
+  }
+  const { id, kind } = value as { id?: unknown; kind?: unknown };
+  return (typeof id === "string" && id.startsWith("cord-")) || kind === "cord"
+    ? [value]
+    : Object.values(value).flatMap(receiptsIn);
+};
+
+type Media = { path: string; source: string };
+type Keys = { documents: { truth: unknown }[] };
 
 describe("what stands here of CORD and of FATURA is said where the licences are", () => {
   const media = json<Media[]>("tools/allowed_media.json");
@@ -290,12 +360,6 @@ describe("what stands here of CORD and of FATURA is said where the licences are"
     );
   const labels = (source: string): number =>
     keysOf(source).reduce((sum, { documents }) => sum + documents.length, 0);
-  const textsIn = (value: unknown): string[] =>
-    typeof value === "object" && value !== null
-      ? Object.entries(value).flatMap(([name, one]) =>
-          name === "text" ? [String(one)] : textsIn(one),
-        )
-      : [];
   const [head = ""] = licences.split("\n## ");
   const ofReadme = some(readme.split("\n## Licences\n")[1]);
 
@@ -309,8 +373,8 @@ describe("what stands here of CORD and of FATURA is said where the licences are"
     );
     const said = [
       `${String(whole.length)} whole pages, ${String(inSite.length - whole.length)} small copies and cuts of them and ${String(ours.length)} pictures of our site that show some of them, the labels of ${String(labels("fatura"))} invoices`,
-      "amounts and quantities",
-      `the labels of ${String(labels("cord"))} receipts`,
+      "amounts, quantities, rates and dates",
+      `the amounts and quantities of the labels of ${String(labels("cord"))} receipts`,
     ];
     for (const place of [head, ofReadme]) {
       for (const sentence of said) {
@@ -332,52 +396,157 @@ describe("what stands here of CORD and of FATURA is said where the licences are"
         .filter(({ kind }) => kind === "cord")
         .flatMap(({ receipts = [] }) => receipts.map(({ id }) => id)),
     );
+    const keyed = new Set(
+      ["calibration", "test"].flatMap((split) =>
+        json<{
+          papers: { source: string; pictures: { sha256: string }[] }[];
+        }>(`evals/words/extractor-a-${split}.json`)
+          .papers.filter(({ source }) => source === "cord")
+          .flatMap(({ pictures }) =>
+            pictures.map(({ sha256 }) => sha256.slice(0, 12)),
+          ),
+      ),
+    );
+    expect(keyed.size).toBe(labels("cord"));
+    const more = [...spiked].filter((id) => !keyed.has(id)).length;
     for (const place of [head, ofReadme]) {
       expect(place).toContain(
-        `the sums of ${String(spiked.size)} more from the spike`,
+        `the sums of ${String(more)} more from the spike`,
       );
     }
+    expect(licences).toContain(
+      `of ${String(spiked.size)} receipts, as labelled and as read; ${String(spiked.size - more)} of them are among the ${String(labels("cord"))}`,
+    );
+    const dated = new Set(
+      filesOf("evals/predictions/*.json").flatMap((path) =>
+        receiptsIn(json<unknown>(path))
+          .filter((one) =>
+            stringsIn(one).some((text) => /^\d{4}-\d\d-\d\d$/u.test(text)),
+          )
+          .map((one) => (one as { id: string }).id),
+      ),
+    );
+    expect(licences).toContain(`what B read on ${String(dated.size)} of them`);
     expect(readme).toContain(`allow list of ${String(media.length)} files`);
   });
 
-  it("and no picture of a receipt and no text of one is among it", () => {
+  it("and no picture of a receipt is among it", () => {
     expect(new Set(media.map(({ source }) => source))).toEqual(
       new Set(["FATURA", "generated"]),
     );
-    const texts = keysOf("cord").flatMap(({ documents }) => textsIn(documents));
-    expect(texts.length).toBeGreaterThan(1000);
-    expect(new Set(texts)).toEqual(new Set(["withheld"]));
   });
 
-  it.each([
-    ["CORD", "cord-(valid|test|train)-[0-9]{4}"],
-    ["FATURA", "fatura-[0-9]{2}-[0-9]{3}|Template[0-9]+_Instance[0-9]+"],
-  ])("names every place that holds something of %s", (name, identifier) => {
+  it("and no text of one, in no file that has an entry of a receipt", () => {
+    const isOurs = new RegExp(
+      [
+        "[0-9a-f]{8,64}",
+        identifiers.cord,
+        "\\d{4}-\\d\\d-\\d\\d",
+        "cord/\\d/\\d",
+        `(?:lineItems\\.(?:rows\\.)?\\d+\\.)?(?:${ourFields})`,
+        "wrong-row:(?:menu|sub_total|total)\\.[a-z_]+",
+      ]
+        .map((one) => `^(?:${one})$`)
+        .join("|"),
+      "u",
+    );
+    const isWord = new Set(ourWords);
+    const withEntries = git(
+      ...["grep", "--untracked", "-lE"],
+      `${identifiers.cord}|"kind": ?"cord"`,
+      ...["--", "*.json"],
+    );
+    expect(withEntries.length).toBeGreaterThan(30);
+    const found = withEntries.flatMap((path) =>
+      receiptsIn(json<unknown>(path))
+        .flatMap(stringsIn)
+        .filter((one) => !isWord.has(one) && !isOurs.test(one))
+        .map(() => path),
+    );
+    expect([...new Set(found)]).toEqual([]);
+  });
+
+  it("nor in the rows of the results that name one", () => {
+    const rows = git(
+      ...["grep", "--untracked", "-hE", `^\\|.*${identifiers.cord}`],
+      ...["--", "evals/*.md"],
+    );
+    const isOurs = new RegExp(
+      `^(?:|${identifiers.cord}|\\d+|(?:Rp |\\$)[\\d,.]+|(?:line \\d+, )?(?:${ourFields}))$`,
+      "u",
+    );
+    const words = new Set([
+      "wrong",
+      "in a line not there",
+      "the paper has none",
+    ]);
+    expect(rows.length).toBeGreaterThan(20);
+    expect(
+      rows.filter((row) =>
+        row
+          .split("|")
+          .map((cell) => cell.trim())
+          .some((cell) => !words.has(cell) && !isOurs.test(cell)),
+      ),
+    ).toHaveLength(0);
+  });
+
+  describe.each(["CORD", "FATURA"] as const)("of %s", (name) => {
+    const identifier = identifiers[name === "CORD" ? "cord" : "fatura"];
     const [, section = ""] = licences.split(`\n## ${name}`);
-    const committed = some(
+    const [committed = ""] = some(
       /\*\*What is committed\.\*\*[\s\S]*?(?=\n- \*\*|\n## |$)/u.exec(
         section,
       )?.[0],
+    ).split("\n  Never:");
+    const places = [...committed.matchAll(/`([^`]+\/[^`]*)`/gu)].map(
+      ([, one]) => some(one),
     );
-    const places = [...committed.matchAll(/`([^`]+)`/gu)].map(([, one]) =>
-      some(one),
-    );
-    const isSaid = (path: string): boolean =>
-      places.some((place) =>
-        place === "docs/"
-          ? path.endsWith(".md")
-          : place === path || (place.endsWith("/") && path.startsWith(place)),
-      );
-    const holding = git(
-      ...["grep", "-lE", identifier, "--", "evals", "docs", "site", "db"],
-    ).filter((path) => !/\.tsx?$/u.test(path));
-    expect(holding.length).toBeGreaterThan(20);
-    expect(holding.filter((path) => !isSaid(path))).toEqual([]);
+    const holding = [
+      ...git("grep", "--untracked", "-lE", identifier),
+      ...media.filter(({ source }) => source === name).map(({ path }) => path),
+      ...(name === "CORD"
+        ? git(
+            ...[
+              "grep",
+              "--untracked",
+              "-lE",
+              '"(kind|dataset)": "[a-z/-]*cord',
+            ],
+            ...["--", "*.json"],
+          )
+        : []),
+      ...(name === "CORD" ? ["tools/cord_lines.json"] : []),
+    ];
+    const isIn = (place: string, path: string): boolean =>
+      place === "docs/"
+        ? /^docs\/.*\.md$/u.test(path)
+        : place === path || (place.endsWith("/") && path.startsWith(place));
+
+    it("every file that holds something lies in a named place", () => {
+      expect(holding.length).toBeGreaterThan(20);
+      expect(
+        holding.filter(
+          (path) =>
+            !namedAlone.includes(path) &&
+            !places.some((place) => isIn(place, path)),
+        ),
+      ).toEqual([]);
+    });
+
+    it("every named place holds something", () => {
+      expect(places.length).toBeGreaterThan(8);
+      expect(
+        places.filter((place) => !holding.some((path) => isIn(place, path))),
+      ).toEqual([]);
+    });
   });
 
-  it("and the old sentence stands nowhere", () => {
+  it("and the old sentences stand nowhere", () => {
     for (const page of [readme, licences]) {
-      expect(page).not.toMatch(/Neither is (?:in the repository|committed)/u);
+      expect(page).not.toMatch(
+        /Neither is (?:in the repository|committed)|What was fetched is not/u,
+      );
     }
   });
 });
