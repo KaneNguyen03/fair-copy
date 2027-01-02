@@ -63,6 +63,15 @@ def test_every_picture_shown_is_listed_with_its_source() -> None:
         assert (one["source"], one["licence"]) == (source, pictures.LICENCES[source])
 
 
+def test_the_list_keeps_its_order_when_the_pictures_are_made_again() -> None:
+    before = json.loads((ROOT / gallery.ALLOWED).read_text())
+    files = {one.name: one.read_bytes() for one in SHOWN.iterdir()}
+    assert gallery.listed(files, before) == before
+    folder = f"{gallery.FOLDER.as_posix()}/"
+    without = [one for one in before if not one["path"].startswith(folder)]
+    assert gallery.listed(files, without)[: len(without)] == without
+
+
 def test_a_page_of_fatura_is_the_one_in_the_manifest() -> None:
     kept = {
         one["path"].rsplit("/", 1)[1]: one["sha256"]

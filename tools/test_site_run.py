@@ -17,5 +17,7 @@ def test_every_picture_of_the_screens_is_listed_and_no_other_lies_there() -> Non
 def test_a_picture_that_shows_fatura_is_listed_under_its_licence() -> None:
     sources = {name: source for name, _, _, _, source in SHOTS}
     for name, source in sources.items():
-        assert (source == "FATURA") == ("queue" in name or "fatura" in name)
+        assert (source == "FATURA") == any(
+            shown in name for shown in ("queue", "fatura", "papers")
+        )
     assert LICENCES["FATURA"] == "CC-BY-4.0"

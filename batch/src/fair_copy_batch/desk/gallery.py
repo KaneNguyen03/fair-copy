@@ -206,10 +206,12 @@ def listed(files: Files, before: list[Item]) -> list[Item]:
         for name, data in sorted(files.items())
         for source in ("FATURA" if is_fatura(name) else "generated",)
     ]
-    return [
-        *(one for one in before if not str(one["path"]).startswith(folder)),
-        *mine,
+    is_mine = [str(one["path"]).startswith(folder) for one in before]
+    at = is_mine.index(True) if any(is_mine) else len(before)
+    others = [
+        one for one, mine_before in zip(before, is_mine, strict=True) if not mine_before
     ]
+    return [*others[:at], *mine, *others[at:]]
 
 
 def text_of(value: object) -> str:
