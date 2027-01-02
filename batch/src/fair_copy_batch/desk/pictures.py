@@ -56,6 +56,12 @@ def smaller(picture: Picture, longest: int) -> Picture:
     return np.asarray(cv2.resize(picture, size, interpolation=cv2.INTER_AREA), np.uint8)
 
 
+def png(picture: Picture) -> bytes:
+    done, packed = cv2.imencode(".png", picture)
+    assert done
+    return packed.tobytes()
+
+
 def webp(picture: Picture, longest: int) -> bytes:
     done, packed = cv2.imencode(
         ".webp", smaller(picture, longest), [cv2.IMWRITE_WEBP_QUALITY, QUALITY]

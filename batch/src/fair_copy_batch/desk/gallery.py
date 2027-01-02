@@ -3,8 +3,6 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-import cv2
-
 from fair_copy_batch.damage.document import Base, damage
 from fair_copy_batch.damage.kinds import KINDS, LEVELS
 from fair_copy_batch.desk.command import PICTURES, one_a_line, pictures_read, words
@@ -17,6 +15,7 @@ from fair_copy_batch.desk.pictures import (
     held,
     is_fatura,
     page_name,
+    png,
     smaller,
     webp,
 )
@@ -164,12 +163,6 @@ def surely_readable(record: Item) -> int:
     return sum(not one["doubtful"] for one in values.values())
 
 
-def as_read(picture: Picture) -> str:
-    done, packed = cv2.imencode(".png", picture)
-    assert done
-    return sha256(packed.tobytes())
-
-
 def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
     files, clean = both_sizes(base.pages[0], f"{base.id}-clean")
     pages: list[Item] = []
@@ -188,7 +181,7 @@ def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
                     "level": level,
                     **sizes,
                     "surely": surely_readable(made.record),
-                    "isRead": as_read(made.pages[0]) == read,
+                    "isRead": sha256(png(made.pages[0])) == read,
                 }
             )
     return files, {"id": base.id, "values": values, "clean": clean, "pages": pages}
