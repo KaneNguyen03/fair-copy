@@ -6,6 +6,7 @@ import "./styles/tokens.css";
 import "./styles/site.css";
 import "./styles/queue.css";
 import "./styles/paper.css";
+import "./styles/scorecard.css";
 
 const container = document.getElementById("root");
 if (container === null) {

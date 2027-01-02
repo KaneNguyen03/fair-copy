@@ -38,11 +38,14 @@ PLACED = Path("site/src/desk/placed.json")
 SCREENS = Path("docs/screens")
 AXE = Path("node_modules/axe-core/axe.min.js")
 PHONE, DESK = 390, 1280
-WIDTHS = (320, PHONE, 768, 1024, DESK)
+NARROWEST = 320
+WIDTHS = (NARROWEST, PHONE, 768, 1024, DESK)
+STACKED_AND_NOT = (PHONE, 768)
 SCHEMES = ("light", "dark")
 HEIGHTS = {True: 844, False: 900}
 WHOLE_PAGES = 2600
 USUAL_TEXT, LARGE_TEXT = 16, 32
+TALLEST_SHOT = 16_000
 TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice")
 LONGEST_WAIT = 20
 MOST_TABS = 400
@@ -55,11 +58,20 @@ ON_HOLD = "generated-000372"
 VIETNAMESE = "generated-vn1-000095"
 FATURA = "fatura-13-079"
 SECOND = "generated-000338"
+LONG_NAMES = ("generated-000360", "generated-order-000021")
 LONG = "generated-long-000026"
 RECEIPT = "generated-receipt-000016"
 WITH_COLUMNS = "fatura-42-185"
 A_NAME_AS_READ = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VÍ"
 A_NAME = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VĨ"
+
+FOLDS = (
+    "What two readers cost",
+    "What is asked and what is held for nothing",
+    "How many papers must be opened",
+    "Field by field",
+    "By level of damage",
+)
 
 WATCH = """
 window.faults = [];
@@ -126,6 +138,98 @@ WIDE = """
   const root = document.documentElement;
   return Math.max(0, root.scrollWidth - root.clientWidth);
 })()
+"""
+MARKS = """
+(() => {
+  const faults = [];
+  const ends = [...document.querySelectorAll('.axis span')]
+    .map((one) => parseFloat(one.textContent));
+  if (ends[0] !== 0) faults.push(`the scale begins at ${ends[0]}`);
+  for (const lane of document.querySelectorAll('.lane')) {
+    const name = lane.querySelector('.lane-name').textContent;
+    const text = lane.querySelector('.backing').textContent;
+    const [right, of, , lower, upper] = text.replace(/,/g, '')
+      .match(/[\\d.]+/g).map(Number);
+    const track = lane.querySelector('.lane-track');
+    const [start, width] = [track.getBoundingClientRect().left + track.clientLeft,
+      track.clientWidth];
+    const at = (share) => start + width * share / ends.at(-1);
+    const most = 1 + width * 0.05 / ends.at(-1);
+    const mark = lane.querySelector('.lane-mark').getBoundingClientRect();
+    const range = lane.querySelector('.lane-range').getBoundingClientRect();
+    const pairs = [
+      ['mark', mark.left + mark.width / 2, at(100 * right / of)],
+      ['lower end', range.left, at(lower)], ['upper end', range.right, at(upper)],
+    ];
+    for (const [what, is, should] of pairs) {
+      const off = Math.round(is - should);
+      if (Math.abs(is - should) > most) faults.push(`${what} of ${name} is ${off} off`);
+    }
+  }
+  return JSON.stringify(faults);
+})()
+"""
+DRAWN = """
+(() => {
+  const light = (colour) => {
+    const [r, g, b] = colour.match(/[\\d.]+/g).slice(0, 3).map((part) => part / 255);
+    return 0.2126 * r ** 2.2 + 0.7152 * g ** 2.2 + 0.0722 * b ** 2.2;
+  };
+  const ground = light(getComputedStyle(document.documentElement).backgroundColor);
+  const seen = (colour) => {
+    const two = [light(colour), ground].sort((a, b) => b - a);
+    return (two[0] + 0.05) / (two[1] + 0.05) >= 3;
+  };
+  const inks = [
+    ...[...document.querySelectorAll('.curve-line, .curve circle')]
+      .map((one) => [one, getComputedStyle(one).stroke]),
+    ...[...document.querySelectorAll('.lane-mark')]
+      .map((one) => [one, getComputedStyle(one).borderTopColor]),
+    ...[...document.querySelectorAll('.lane-range')]
+      .map((one) => [one, getComputedStyle(one, '::before').borderTopColor]),
+  ];
+  const faults = inks.filter(([, colour]) => !seen(colour))
+    .map(([one, colour]) => `${one.getAttribute('class')} in ${colour} is not seen`);
+  return JSON.stringify(inks.length === 14 ? [...new Set(faults)]
+    : [`${inks.length} marks are drawn`]);
+})()
+"""
+BROKEN = """
+(() => {
+  const isClipped = (one) => one !== null
+    && (getComputedStyle(one).clipPath !== 'none' || isClipped(one.parentElement));
+  const broken = new Set();
+  const range = document.createRange();
+  const texts = document.createTreeWalker(
+    document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode;
+    if (isClipped(text.parentElement)) continue;
+    for (const { 0: word, index } of text.data.matchAll(/[^\\s-]+/g)) {
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      const lines = [...range.getClientRects()].map(({ top }) => Math.round(top));
+      if (new Set(lines).size > 1) broken.add(word);
+    }
+  }
+  return JSON.stringify([...broken]);
+})()
+"""
+COLUMNS = """
+JSON.stringify([...document.querySelectorAll('.figures')].map((table) => {
+  const heads = [...table.querySelectorAll('thead th')].map((one) => one.textContent);
+  const drawn = [...table.querySelectorAll('tbody td')].map((one, at) => [
+    getComputedStyle(one, '::before').content, heads[at % heads.length]]);
+  const row = getComputedStyle(table.querySelector('tbody tr'));
+  const isStacked = row.display === 'block';
+  const others = drawn.filter(([name, head]) =>
+    isStacked ? name.split('"')[1] !== head : name !== 'none');
+  return [heads, others.slice(0, 2)];
+}))
+"""
+UNFOLDED = """
+[...document.querySelectorAll('.fold-in')].every((one) =>
+  one.checkVisibility() && one.getBoundingClientRect().height > 40)
 """
 NAMES = """
 JSON.stringify([...document.querySelectorAll('.row h4 a')].map((name) => {
@@ -421,15 +525,19 @@ class Visitor:
                 self.incomplete[f"{rule}, {kind}"] += 1
         self.faults += [f"{where}: {one}" for one in seen]
 
+    def marks_stand(self) -> None:
+        for measure in (MARKS, DRAWN):
+            self.faults += json.loads(str(self.say(measure)))
+
     def shoot(self, path: Path) -> None:
         self.settle()
         height = self.say("document.documentElement.scrollHeight")
         width = self.say("innerWidth")
-        assert isinstance(width, int)
+        assert isinstance(width, int) and isinstance(height, int)
         phone = width < 600
         metrics = {
             "width": width,
-            "deviceScaleFactor": 2 if phone else 1,
+            "deviceScaleFactor": min(2 if phone else 1, TALLEST_SHOT / height),
             "mobile": phone,
         }
         self.browser.call(
@@ -550,6 +658,10 @@ def a_paper_is_released(visitor: Visitor) -> None:
     visitor.click("Take back", ".given")
     visitor.expect("!(" + stands("Released") + ")", "an answer taken back stays")
     visitor.expect(f"{SAYS}.startsWith('Taken back. ')", "nobody says: taken back")
+    visitor.expect(
+        "location.hash.endsWith('/bankAccount') && " + is_focused(".card-current h3"),
+        "what was taken back is not the question now",
+    )
     visitor.check("an answer taken back")
     left = visitor.say(OPEN)
     visitor.click("Clear my answers")
@@ -567,6 +679,7 @@ def a_paper_is_released(visitor: Visitor) -> None:
     visitor.click("Clear my answers")
     visitor.take("A")
     visitor.expect("!" + HAS_BUTTON % "'Undo'", "an old way back stays")
+    visitor.sees("What you cleared is gone.", ".masthead")
 
 
 def a_table_is_answered(visitor: Visitor) -> None:
@@ -717,9 +830,52 @@ def two_tabs(visitor: Visitor) -> None:
         turn_to(two["sessionId"])
         visitor.click("Clear my answers")
         visitor.sees("Your answers are cleared.", ".masthead")
+        turn_to(one)
+        visitor.say(f"location.hash = '#/paper/{SECOND}/total'")
+        visitor.settle()
+        visitor.take("A")
+        turn_to(two["sessionId"])
+        visitor.until("!" + HAS_BUTTON % "'Undo'", "the end of the way back")
+        visitor.sees("What you cleared is gone.", ".masthead")
+        visitor.click("Clear my answers")
+        visitor.click("Undo")
+        visitor.sees("Your answers are back.", ".masthead")
+        turn_to(one)
+        visitor.click("Clear my answers")
+        turn_to(two["sessionId"])
+        visitor.until(
+            "!document.querySelector('.clearing').textContent.includes('back')",
+            "the end of an old sentence",
+        )
     finally:
         turn_to(one)
         browser.call("Target.closeTarget", targetId=other)
+
+
+def columns_keep_their_names(visitor: Visitor, where: str) -> None:
+    tables = json.loads(str(visitor.say(COLUMNS)))
+    for _, others in tables:
+        for name, head in others:
+            visitor.faults.append(f"{where}: {name} is drawn in the column {head}")
+    tree = visitor.browser.call("Accessibility.getFullAXTree")["nodes"]
+    heard = [
+        one["name"]["value"]
+        for one in tree
+        if not one["ignored"] and one["role"]["value"] == "columnheader"
+    ]
+    if heard != [head for heads, _ in tables for head in heads]:
+        visitor.faults.append(f"{where}: by ear the columns are {heard[:4]}")
+
+
+def words_stay_whole(visitor: Visitor, where: str) -> None:
+    on_the_open_scorecard(visitor)
+    columns_keep_their_names(visitor, where)
+    broken = json.loads(str(visitor.say(BROKEN)))
+    if broken:
+        visitor.faults.append(f"{where}: words break, {broken[:3]}")
+    wide = visitor.say(WIDE)
+    if wide != 0:
+        visitor.faults.append(f"{where}, every fold open: {wide} px wide")
 
 
 def with_large_text(visitor: Visitor) -> None:
@@ -734,6 +890,8 @@ def with_large_text(visitor: Visitor) -> None:
             (f"#/paper/{VIETNAMESE}/column.taxRate", "a column"),
             (f"#/paper/{RECEIPT}/lineItems.0", "a line"),
             (f"#/paper/{FATURA}", "a paper of FATURA"),
+            ("#/scorecard", "the scorecard"),
+            *((f"#/paper/{one}", "a long word in a name") for one in LONG_NAMES),
             (f"#/paper/{SECOND}/total", "an agreed value"),
         ):
             visitor.arrive(address)
@@ -742,6 +900,22 @@ def with_large_text(visitor: Visitor) -> None:
         visitor.check("a refusal, text twice as large")
         visitor.click("Clear my answers")
         visitor.check("the answers cleared, text twice as large")
+        visitor.look(NARROWEST, "light")
+        placed = json.loads(PLACED.read_text(encoding="utf-8"))
+        papers = [f"#/paper/{paper['id']}" for paper in placed]
+        for address in ("", "#/scorecard", *papers):
+            visitor.arrive(address)
+            wide = visitor.say(WIDE)
+            if wide != 0:
+                visitor.faults.append(
+                    f"{NARROWEST} px, {address or 'queue'}, text twice as large:"
+                    f" {wide} px wide"
+                )
+        for width in WIDTHS:
+            visitor.look(width, "light")
+            words_stay_whole(visitor, f"{width} px, text twice as large")
+            if width in STACKED_AND_NOT:
+                visitor.check("the scorecard with every fold open, text twice as large")
     finally:
         visitor.write_as_large_as(USUAL_TEXT)
 
@@ -822,7 +996,39 @@ def in_forced_colours(visitor: Visitor) -> None:
     visitor.arrive(f"#/paper/{ON_HOLD}", tall=True)
     visitor.expect("matchMedia('(forced-colors: active)').matches", "no forced colours")
     boxes_drawn(visitor, ".viewer", hold)
+    visitor.arrive("#/scorecard")
+    visitor.marks_stand()
     visitor.look(DESK, "light")
+
+
+def the_scorecard(visitor: Visitor) -> None:
+    visitor.arrive()
+    visitor.click("the scorecard", ".notes")
+    visitor.expect("location.hash === '#/scorecard'", "no way to the scorecard")
+    visitor.expect(is_focused("h1"), "the focus is not on the scorecard's headline")
+    visitor.expect(
+        "document.title === 'Scorecard · Fair Copy'", "the scorecard has another title"
+    )
+    visitor.check("the scorecard")
+    visitor.marks_stand()
+    for fold in FOLDS:
+        visitor.click(fold, ".fold")
+    visitor.expect(
+        "document.querySelector('.fold:not([open])') === null", "a fold stays shut"
+    )
+    visitor.check("the scorecard with every fold open")
+    visitor.click("Queue", ".ways")
+    visitor.expect("document.querySelector('.group') !== null", "no way to the queue")
+
+
+def the_scorecard_on_paper(visitor: Visitor) -> None:
+    visitor.arrive("#/scorecard")
+    visitor.expect(
+        f"!({UNFOLDED.strip()})", "the folds are open before they are printed"
+    )
+    visitor.browser.call("Emulation.setEmulatedMedia", media="print")
+    visitor.expect(UNFOLDED.strip(), "a fold is not printed")
+    visitor.browser.call("Emulation.setEmulatedMedia", media="")
 
 
 def by_keys_alone(visitor: Visitor) -> None:
@@ -892,6 +1098,7 @@ def every_width(visitor: Visitor) -> None:
             visitor.faults.append(f"{width} px: cut names {cut}")
         for address in (
             "",
+            "#/scorecard",
             *(f"#/paper/{one}" for one in (ON_HOLD, VIETNAMESE, FATURA)),
         ):
             visitor.arrive(address)
@@ -900,6 +1107,7 @@ def every_width(visitor: Visitor) -> None:
                 visitor.faults.append(
                     f"{width} px, {address or 'queue'}: {wide} px wide"
                 )
+        words_stay_whole(visitor, f"{width} px")
 
 
 WAYS: tuple[Callable[[Visitor], None], ...] = (
@@ -907,9 +1115,10 @@ WAYS: tuple[Callable[[Visitor], None], ...] = (
     a_table_is_answered,
     a_foreign_paper,
     nothing_to_lean_on,
+    the_scorecard,
 )
 ONCE_A_WIDTH = (by_keys_alone, a_table_by_single_taps, two_tabs, every_paper)
-AT_THE_DESK = (boxes_on_their_print, in_forced_colours)
+AT_THE_DESK = (boxes_on_their_print, in_forced_colours, the_scorecard_on_paper)
 
 
 CURRENT = "document.querySelector('.card-current')"
@@ -965,6 +1174,16 @@ def on_a_foreign_paper(visitor: Visitor) -> None:
     visitor.click("Fernandez PLC", ".ledger")
 
 
+def on_the_scorecard(visitor: Visitor) -> None:
+    visitor.arrive("#/scorecard")
+
+
+def on_the_open_scorecard(visitor: Visitor) -> None:
+    visitor.arrive("#/scorecard")
+    for fold in FOLDS:
+        visitor.click(fold, ".fold")
+
+
 def back_on_the_queue(visitor: Visitor) -> None:
     three_released(visitor)
     visitor.click("Back to the queue")
@@ -983,6 +1202,11 @@ SHOTS: tuple[tuple[str, Callable[[Visitor], None], int, str, str], ...] = (
     ("10-queue", on_the_queue, DESK, "dark", "FATURA"),
     ("11-on-hold", on_hold, PHONE, "dark", "generated"),
     ("12-on-hold", on_hold, DESK, "dark", "generated"),
+    ("13-scorecard", on_the_scorecard, PHONE, "light", "generated"),
+    ("14-scorecard", on_the_scorecard, DESK, "light", "generated"),
+    ("15-scorecard-open", on_the_open_scorecard, DESK, "light", "generated"),
+    ("16-scorecard", on_the_scorecard, DESK, "dark", "generated"),
+    ("17-scorecard-open", on_the_open_scorecard, PHONE, "light", "generated"),
 )
 LICENCES = {"FATURA": "CC-BY-4.0", "generated": "MIT"}
 

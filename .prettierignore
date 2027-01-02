@@ -12,3 +12,4 @@ evals/words/
 evals/answers/
 evals/invented/
 site/src/desk/*.json
+site/src/score/*.json

@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { addressIn, paperAt, queueAt } from "./src/desk/address.ts";
+import {
+  answered as afterAnAnswer,
+  cleared,
+  elsewhere,
+  undone,
+} from "./src/desk/clearing.ts";
 import { type Answers, settle } from "./src/desk/clerk.ts";
 import { drawn } from "./src/desk/data.ts";
 import { fieldAt, hasValue, rowIn } from "./src/desk/fields.ts";
 import { headlineOf, titleOf } from "./src/desk/headline.ts";
-import { itemsOf, nextAfter } from "./src/desk/items.ts";
+import { itemsOf, nextAfter, takenBackTo } from "./src/desk/items.ts";
 import {
   keptIn,
   putOn,
@@ -167,6 +173,13 @@ describe("the answers in the browser's storage", () => {
     expect(putOn(none, version, good)).toBe(false);
   });
 
+  it("are not kept when nobody would read them again", () => {
+    const shelf = shelfWith(text(good));
+    const tooMuch = { [id]: { total: { typed: "9".repeat(1_000_000) } } };
+    expect(putOn(shelf, version, tooMuch)).toBe(false);
+    expect(takeFrom(shelf, version, papers)).toEqual(good);
+  });
+
   it("are given, changed and taken back one at a time", () => {
     const one = withAnswers({}, id, { total: { from: "a" } });
     const two = withAnswers(one, long, { bankAccount: { from: "a" } });
@@ -178,6 +191,35 @@ describe("the answers in the browser's storage", () => {
     expect(withAnswers(changed, id, { total: null })).toEqual({
       [long]: { bankAccount: { from: "a" } },
     });
+  });
+});
+
+describe("cleared answers", () => {
+  const mine = { [id]: { total: { from: "a" } } } as const;
+  const theirs = { [long]: { total: { from: "b" } } } as const;
+
+  it("can be undone until somebody answers, and then the page says so", () => {
+    const offered = cleared(mine);
+    expect(offered).toEqual({ says: "Your answers are cleared.", undo: mine });
+    const over = { says: "What you cleared is gone.", undo: null };
+    expect(afterAnAnswer(offered)).toEqual(over);
+    expect(elsewhere(offered, theirs, {}, true)).toEqual(over);
+    expect(elsewhere(offered, {}, {}, true)).toEqual(offered);
+    expect(afterAnAnswer(over)).toBeNull();
+    expect(afterAnAnswer(null)).toBeNull();
+  });
+
+  it("are not called back when another tab has cleared them", () => {
+    expect(undone.says).toBe("Your answers are back.");
+    expect(elsewhere(undone, {}, mine, true)).toBeNull();
+    expect(elsewhere(undone, theirs, mine, true)).toBeNull();
+  });
+
+  it("that were never kept are not lost without a word", () => {
+    const lost = { says: "Another tab's answers replaced yours.", undo: null };
+    expect(elsewhere(null, theirs, mine, false)).toEqual(lost);
+    expect(elsewhere(null, theirs, {}, false)).toBeNull();
+    expect(elsewhere(null, theirs, mine, true)).toBeNull();
   });
 });
 
@@ -349,6 +391,30 @@ describe("the next question", () => {
     ).toBe("lineItems.1");
   });
 
+  it("is the line below, and not an open one above", () => {
+    const name = "generated-receipt-000016";
+    const [before, after] = [
+      standsAt(name, {}).items,
+      standsAt(name, { "lineItems.2": { from: "nobody" } }).items,
+    ];
+    expect(after.lines[0]?.path).toBe("lineItems.0");
+    expect(nextAfter(["lineItems.2"], before, after)).toBe("lineItems.3");
+  });
+
+  it("is the one that was taken back, in the table its cell", () => {
+    const { items } = standsAt("fatura-42-185", {});
+    const rates = ["lineItems.0.taxRate", "lineItems.1.taxRate"];
+    expect(takenBackTo(["total"], items)).toBe("total");
+    expect(takenBackTo(["lineItems.1.amount"], items)).toBe(
+      "lineItems.1.amount",
+    );
+    expect(takenBackTo(["lineItems.1"], items)).toBe("lineItems.1");
+    expect(takenBackTo(rates, items)).toBe("column.taxRate");
+    expect(takenBackTo(rates, { first: [], rest: [], lines: [] })).toBe(
+      rates[0],
+    );
+  });
+
   it("is the first of the list after a field, a column or the last line", () => {
     const name = "fatura-42-185";
     const { items } = standsAt(name, {});
@@ -441,7 +507,7 @@ describe("the addresses", () => {
       `#/paper/${id}/%3Cimg%3E`,
       "#/queue",
       "#main",
-      "#/scorecard",
+      "#/scorecard/more",
       "#/%",
     ]) {
       expect(addressIn(hash, ids)).toEqual({ screen: "unknown" });

@@ -88,11 +88,13 @@ COVERED = """
   const faults = new Set();
   const range = document.createRange();
   const texts = [];
+  const isClipped = (one) => one !== null
+    && (getComputedStyle(one).clipPath !== 'none' || isClipped(one.parentElement));
   while (walk.nextNode()) {
     const own = walk.currentNode.parentElement;
     if (walk.currentNode.data.trim() !== '' && !own.closest(aside)
       && !(within === document.body && own.closest('dialog'))
-      && own.checkVisibility()) texts.push(walk.currentNode);
+      && own.checkVisibility() && !isClipped(own)) texts.push(walk.currentNode);
   }
   const back = scrollY;
   const end = document.documentElement.scrollHeight;

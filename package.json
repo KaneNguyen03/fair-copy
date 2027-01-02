@@ -16,6 +16,7 @@
     "score": "node tools/score.ts",
     "compare": "node tools/compare.ts",
     "desk": "node tools/desk.ts",
+    "scorecard": "node tools/scorecard.ts",
     "additions": "PYTHONPATH=batch/src node tools/additions.ts",
     "lint": "eslint . && eslint --quiet --config eslint.no-comments.config.js . && prettier --check . && uv run ruff check && uv run ruff format --check && uv run python tools/no_comments.py && uv run python tools/privacy_gate.py && uv run python tools/cord_lines.py",
     "format": "prettier --write . && uv run ruff format",

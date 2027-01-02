@@ -6,7 +6,7 @@ import {
   type Question,
   type Settled,
 } from "./clerk.ts";
-import { rowIn } from "./fields.ts";
+import { nameIn, rowIn } from "./fields.ts";
 
 export type Item =
   | { kind: "field"; path: string; question: Question }
@@ -77,6 +77,17 @@ export const itemsOf = (
       .filter((one) => one.kind === "line")
       .sort((one, other) => one.line - other.line),
   };
+};
+
+export const takenBackTo = (
+  [first, ...others]: readonly string[],
+  after: Items,
+): string | null => {
+  const column =
+    first !== undefined && others.length > 0
+      ? allOf(after).find(({ path }) => path === `column.${nameIn(first)}`)
+      : undefined;
+  return column?.path ?? first ?? null;
 };
 
 const openIn = (items: Items, line: number): string[] =>

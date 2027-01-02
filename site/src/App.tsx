@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { addressIn, queueAt } from "./desk/address.ts";
+import {
+  type Address,
+  addressIn,
+  queueAt,
+  scorecardAt,
+} from "./desk/address.ts";
+import {
+  answered,
+  cleared,
+  type Clearing,
+  elsewhere,
+  isEmpty,
+  undone,
+} from "./desk/clearing.ts";
 import type { Answers } from "./desk/clerk.ts";
 import { drawn } from "./desk/data.ts";
 import { titleOf } from "./desk/headline.ts";
@@ -15,14 +28,31 @@ import { deskOf, rowsOn } from "./desk/queue.ts";
 import type { Given } from "./screens/Cards.tsx";
 import { Paper } from "./screens/Paper.tsx";
 import { Queue } from "./screens/Queue.tsx";
+import { Scorecard } from "./screens/Scorecard.tsx";
 
 const desk = deskOf(drawn);
 const papers = desk.map(({ opened }) => opened);
 const ids = papers.map(({ paper }) => paper.id);
 const none: Answers = {};
-const isEmpty = (kept: Kept): boolean => Object.keys(kept).length === 0;
 
-type Clearing = { says: string; undo: Kept | null };
+const Ways = ({ screen }: { screen: Address["screen"] }) => (
+  <nav className="ways" aria-label="Pages">
+    {(
+      [
+        ["Queue", queueAt, "queue"],
+        ["Scorecard", scorecardAt, "scorecard"],
+      ] as const
+    ).map(([name, href, own]) => (
+      <a
+        key={own}
+        href={href}
+        aria-current={screen === own ? "page" : undefined}
+      >
+        {name}
+      </a>
+    ))}
+  </nav>
+);
 
 export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
   const [kept, setKept] = useState<Kept>(
@@ -49,14 +79,15 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
           : null;
       if (theirs !== null) {
         setKept(theirs);
-        setClearing((before) => (isEmpty(theirs) ? before : null));
+        setIsKept(true);
+        setClearing((before) => elsewhere(before, theirs, kept, isKept));
       }
     };
     window.addEventListener("storage", takeOver);
     return () => {
       window.removeEventListener("storage", takeOver);
     };
-  }, [shelf]);
+  }, [shelf, kept, isKept]);
 
   useEffect(() => {
     if (isFirst.current) {
@@ -75,17 +106,13 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
     (isKept ? takeFrom(shelf, drawn.version, papers) : null) ?? kept;
   const giveOn = (id: string, given: Given): Answers => {
     const next = withAnswers(latest(), id, given);
-    setClearing(null);
+    setClearing(answered);
     keep(next);
     return next[id] ?? none;
   };
   const clearOrUndo = (): void => {
     const undo = clearing?.undo ?? null;
-    setClearing(
-      undo === null
-        ? { says: "Your answers are cleared.", undo: latest() }
-        : { says: "Your answers are back.", undo: null },
-    );
+    setClearing(undo === null ? cleared(latest()) : undone);
     keep(undo ?? {});
   };
   const row =
@@ -105,11 +132,12 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
         Skip to the content
       </a>
       <header className="masthead">
-        <p className="page">
+        <div className="page">
           <a className="wordmark" href={queueAt}>
             <span className="wordmark-mark" aria-hidden="true" />
             Fair Copy
           </a>
+          <Ways screen={address.screen} />
           <span className="clearing">
             <span role="status">{clearing?.says}</span>{" "}
             {isEmpty(kept) && clearing === null ? null : (
@@ -125,17 +153,19 @@ export const App = ({ hash, shelf }: { hash: string; shelf: Shelf | null }) => {
               </button>
             )}
           </span>
-        </p>
+        </div>
       </header>
       <main className="page" id="main" ref={main} tabIndex={-1}>
         {isKept ? null : (
           <p className="nothing" role="status">
-            This browser keeps nothing for this page. Your answers hold until
-            you close it.
+            This browser does not keep your new answers. They hold until you
+            close the page.
           </p>
         )}
         {address.screen === "queue" ? (
           <Queue rows={rows} />
+        ) : address.screen === "scorecard" ? (
+          <Scorecard />
         ) : row === undefined || address.screen !== "paper" ? (
           <section className="nothing">
             <h1 className="title" tabIndex={-1}>
