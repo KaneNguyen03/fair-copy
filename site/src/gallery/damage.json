@@ -27,6 +27,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -43,6 +44,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -59,6 +61,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 9,
    "isRead": false
   },
@@ -75,6 +78,7 @@
     "width": 694,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -91,6 +95,7 @@
     "width": 712,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -107,6 +112,7 @@
     "width": 751,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -123,6 +129,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -139,6 +146,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -155,6 +163,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 19,
    "isRead": false
   },
@@ -171,6 +180,7 @@
     "width": 683,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -187,6 +197,7 @@
     "width": 687,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -203,6 +214,7 @@
     "width": 680,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -212,13 +224,14 @@
    "small": {
     "picture": "generated-001207-stain-light-small.webp",
     "width": 400,
-    "height": 272
+    "height": 566
    },
    "large": {
     "picture": "generated-001207-stain-light.webp",
     "width": 679,
     "height": 960
    },
+   "isWhole": true,
    "surely": 22,
    "isRead": false
   },
@@ -228,13 +241,14 @@
    "small": {
     "picture": "generated-001207-stain-medium-small.webp",
     "width": 400,
-    "height": 272
+    "height": 566
    },
    "large": {
     "picture": "generated-001207-stain-medium.webp",
     "width": 679,
     "height": 960
    },
+   "isWhole": true,
    "surely": 22,
    "isRead": false
   },
@@ -244,13 +258,14 @@
    "small": {
     "picture": "generated-001207-stain-heavy-small.webp",
     "width": 400,
-    "height": 272
+    "height": 566
    },
    "large": {
     "picture": "generated-001207-stain-heavy.webp",
     "width": 679,
     "height": 960
    },
+   "isWhole": true,
    "surely": 22,
    "isRead": false
   },
@@ -267,6 +282,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -283,6 +299,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -299,6 +316,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -315,6 +333,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -331,6 +350,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -347,6 +367,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -356,13 +377,14 @@
    "small": {
     "picture": "generated-001207-shadow-light-small.webp",
     "width": 400,
-    "height": 272
+    "height": 566
    },
    "large": {
     "picture": "generated-001207-shadow-light.webp",
     "width": 679,
     "height": 960
    },
+   "isWhole": true,
    "surely": 22,
    "isRead": false
   },
@@ -372,13 +394,14 @@
    "small": {
     "picture": "generated-001207-shadow-medium-small.webp",
     "width": 400,
-    "height": 272
+    "height": 566
    },
    "large": {
     "picture": "generated-001207-shadow-medium.webp",
     "width": 679,
     "height": 960
    },
+   "isWhole": true,
    "surely": 22,
    "isRead": true
   },
@@ -388,13 +411,14 @@
    "small": {
     "picture": "generated-001207-shadow-heavy-small.webp",
     "width": 400,
-    "height": 272
+    "height": 566
    },
    "large": {
     "picture": "generated-001207-shadow-heavy.webp",
     "width": 679,
     "height": 960
    },
+   "isWhole": true,
    "surely": 22,
    "isRead": false
   },
@@ -411,6 +435,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 22,
    "isRead": false
   },
@@ -427,6 +452,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 20,
    "isRead": false
   },
@@ -443,6 +469,7 @@
     "width": 679,
     "height": 960
    },
+   "isWhole": false,
    "surely": 5,
    "isRead": false
   }

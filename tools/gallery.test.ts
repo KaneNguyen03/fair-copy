@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fieldAt, rowsOf } from "../site/src/desk/fields.ts";
 import { damage } from "../site/src/gallery/data.ts";
 import { everyOne } from "./confidence.ts";
 import {
@@ -84,8 +85,74 @@ describe("the papers on which a wrong value passed", () => {
   });
 
   it("count on how many papers the number of a column was taken", () => {
-    expect(made.numbered).toEqual({ papers: 46, passed: 2, byOneReader: 7 });
+    expect(made.numbered).toEqual({ papers: 46, passed: 2, byOneReader: 8 });
     expect(made.of.withoutALabel + made.of.unsure).toBe(715);
+  });
+
+  it("count a line of numbers also where a speck stands beside one", () => {
+    const priceOf = (row: unknown): number =>
+      Number(
+        (row as { unitPrice?: { text?: string } }).unitPrice?.text?.replace(
+          /\D/gu,
+          "",
+        ) || Infinity,
+      );
+    const forms = all.filter(({ paper }) => paper.entry.language === "vi");
+    const least = Math.min(
+      ...forms.flatMap(({ paper }) => rowsOf(paper.entry.truth).map(priceOf)),
+    );
+    expect(least).toBeGreaterThan(1000);
+    const withALineOfNumbers = forms
+      .filter(({ paper }) =>
+        rowsOf(paper.a.document).some((row) => priceOf(row) < 10),
+      )
+      .map(({ paper }) => paper.entry.id);
+    expect(withALineOfNumbers).toContain("generated-vn1-000029");
+    expect(withALineOfNumbers).toHaveLength(7);
+    const byB = ["15", "19", "87", "102", "105"].map(
+      (number) => `generated-vn1-${number.padStart(6, "0")}`,
+    );
+    expect(new Set([...withALineOfNumbers, ...byB]).size).toBe(
+      made.numbered.passed + made.numbered.byOneReader,
+    );
+    expect(
+      forms.filter(
+        ({ paper }) =>
+          fieldAt(paper.entry.truth, "lineItems.0.quantity")?.text === "1",
+      ),
+    ).toHaveLength(9);
+  });
+
+  it("have one on which A made a line of the numbers and B did not", () => {
+    const { entry, a, b } = some(
+      all.find(({ paper }) => paper.entry.id === "generated-vn1-000015"),
+    ).paper;
+    const first = (document: typeof a.document, name: string) =>
+      fieldAt(document, `lineItems.0.${name}`)?.text;
+    expect(rowsOf(a.document)).toHaveLength(rowsOf(entry.truth).length + 1);
+    expect([
+      first(a.document, "quantity"),
+      first(a.document, "unitPrice"),
+    ]).toEqual(["1", "2"]);
+    expect(rowsOf(b.document)).toHaveLength(rowsOf(entry.truth).length);
+    expect(first(b.document, "quantity")).toBe("1");
+    expect(first(entry.truth, "quantity")).not.toBe("1");
+    expect(first(b.document, "unitPrice")).toBe(
+      first(entry.truth, "unitPrice"),
+    );
+  });
+
+  it("say how many questions half of our papers leave", () => {
+    const asked = all
+      .filter(({ paper }) => paper.entry.source === "generated")
+      .map((one) => one.asked);
+    const { papers, half } = made.questions;
+    expect([papers, half]).toEqual([150, 8]);
+    expect(asked).toHaveLength(papers);
+    const withAtLeast = (count: number): number =>
+      asked.filter((one) => one >= count).length;
+    expect(withAtLeast(half)).toBeGreaterThanOrEqual(papers / 2);
+    expect(withAtLeast(half + 1)).toBeLessThan(papers / 2);
   });
 });
 
@@ -106,7 +173,10 @@ const withoutTheTotal = (one: OneOfAll): OneOfAll => {
     },
   };
 };
-const withoutARow = ({ paper }: OneOfAll): OneOfAll["paper"]["b"] => {
+const withFirstQuantity = (
+  { paper }: OneOfAll,
+  text: string,
+): OneOfAll["paper"]["b"] => {
   const document = some(paper.b.document ?? undefined);
   const { lineItems } = document;
   if (lineItems.status !== "read") {
@@ -122,7 +192,7 @@ const withoutARow = ({ paper }: OneOfAll): OneOfAll["paper"]["b"] => {
         rows: [
           {
             ...some(first),
-            quantity: { ...some(first).quantity, text: "5" } as never,
+            quantity: { ...some(first).quantity, text } as never,
           },
           ...rest,
         ],
@@ -200,11 +270,39 @@ describe("the command refuses", () => {
         inputs(),
         all.map((one) =>
           one.paper.entry.id === "generated-vn1-000015"
-            ? { ...one, paper: { ...one.paper, b: withoutARow(one) } }
+            ? {
+                ...one,
+                paper: { ...one.paper, b: withFirstQuantity(one, "5") },
+              }
             : one,
         ),
       ],
-      /passed where both took it, and alone there|is not there/u,
+      /passed where both took it, and alone there/u,
+    ],
+    [
+      "a column's number that both took, and that did not pass",
+      () => [
+        inputs(),
+        all.map((one) =>
+          one.paper.entry.id === "generated-vn1-000064"
+            ? {
+                ...one,
+                paper: { ...one.paper, b: withFirstQuantity(one, "1") },
+              }
+            : one,
+        ),
+      ],
+      /passed where both took it, and alone there/u,
+    ],
+    [
+      "another middle number of questions than the results have",
+      () => [
+        withChange((given) => {
+          given.confidence.questions.median += 1;
+        }),
+        all,
+      ],
+      /questions .* not as many as the results say/u,
     ],
   ])("%s", (_, broken, message) => {
     const [given, papers] = broken();

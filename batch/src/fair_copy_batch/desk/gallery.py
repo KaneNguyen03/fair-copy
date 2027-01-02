@@ -40,6 +40,7 @@ FOLDER = Path("site/public/gallery")
 ALLOWED = Path("tools/allowed_media.json")
 THUMB = 400
 PRINTED_TO = 0.48
+SHOWN_WHOLE = ("stain", "shadow")
 LARGE = 960
 LEAST_WIDTH = 0.5
 ROOM_ASIDE = 0.08
@@ -143,13 +144,15 @@ def cuts() -> tuple[Files, list[Item]]:
     return files, found
 
 
-def upper_part(picture: Picture) -> Picture:
-    return picture[: round(PRINTED_TO * picture.shape[0])]
+def thumb(picture: Picture, is_whole: bool) -> bytes:
+    height, width = picture.shape[:2]
+    shown = height if is_whole else round(PRINTED_TO * height)
+    return webp(picture[:shown], round(THUMB * max(1, shown / width)))
 
 
-def both_sizes(picture: Picture, name: str) -> tuple[Files, Item]:
+def both_sizes(picture: Picture, name: str, is_whole: bool) -> tuple[Files, Item]:
     made = {
-        "small": (f"{name}-small.webp", webp(upper_part(picture), THUMB)),
+        "small": (f"{name}-small.webp", thumb(picture, is_whole)),
         "large": (f"{name}.webp", webp(picture, LARGE)),
     }
     return dict(made.values()), {
@@ -164,13 +167,15 @@ def surely_readable(record: Item) -> int:
 
 
 def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
-    files, clean = both_sizes(base.pages[0], f"{base.id}-clean")
+    files, clean = both_sizes(base.pages[0], f"{base.id}-clean", False)
     pages: list[Item] = []
     values = 0
     for kind in KINDS:
+        is_whole = kind in SHOWN_WHOLE
         for level in LEVELS:
             made = damage(base, kind, level)
-            more, sizes = both_sizes(made.pages[0], f"{base.id}-{kind}-{level}")
+            name = f"{base.id}-{kind}-{level}"
+            more, sizes = both_sizes(made.pages[0], name, is_whole)
             files.update(more)
             held_values = made.record["values"]
             assert isinstance(held_values, dict)
@@ -180,6 +185,7 @@ def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
                     "kind": kind,
                     "level": level,
                     **sizes,
+                    "isWhole": is_whole,
                     "surely": surely_readable(made.record),
                     "isRead": sha256(png(made.pages[0])) == read,
                 }

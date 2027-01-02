@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import cv2
 import numpy as np
 import pytest
 from fair_copy_batch.desk import gallery, pictures
@@ -8,8 +9,10 @@ from fair_copy_batch.desk.pictures import decoded, fatura_file, is_fatura, page_
 from fair_copy_batch.desk.places import Place
 from fair_copy_batch.public.command import MANIFEST
 from fair_copy_batch.reader.stored import ROOT, sha256
+from numpy.typing import NDArray
 
 ALIKE = 5.0
+LEAST_SEEN = 0.4
 SHOWN = ROOT / gallery.FOLDER
 Made = tuple[dict[str, bytes], str, str]
 
@@ -46,6 +49,24 @@ def test_every_picture_shown_is_the_one_that_is_made(made: Made) -> None:
         other = decoded(data).astype(np.float64)
         assert shown.shape == other.shape, name
         assert float(np.abs(shown - other).mean()) < ALIKE, name
+
+
+def test_the_damage_of_each_page_is_in_its_small_picture() -> None:
+    damage = json.loads(gallery.DAMAGE.read_text())
+
+    size = (damage["clean"]["large"]["width"], damage["clean"]["large"]["height"])
+
+    def page_of(one: dict[str, dict[str, str]]) -> NDArray[np.float64]:
+        page = decoded((SHOWN / one["large"]["picture"]).read_bytes())
+        return np.asarray(cv2.resize(page, size), dtype=np.float64)
+
+    clean = page_of(damage["clean"])
+    for one in damage["pages"]:
+        small, large = one["small"], one["large"]
+        changed = np.abs(page_of(one) - clean).sum(axis=(1, 2))
+        part = small["height"] * large["width"] / small["width"] / large["height"]
+        seen = changed[: round(part * len(changed))].sum() / changed.sum()
+        assert seen > LEAST_SEEN, f"{one['kind']}, {one['level']}: {seen:.2f}"
 
 
 def test_every_picture_shown_is_listed_with_its_source() -> None:

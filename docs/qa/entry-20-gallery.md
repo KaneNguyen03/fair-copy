@@ -42,7 +42,7 @@ The third last was green at first, since nothing held a source to its own thresh
 
 ## The one paper of "how it works"
 
-No reading of a dev paper was committed, and no model may run. Two development runs had read dev papers after each reader was frozen, and GitHub keeps what they gave until 28 and 29 January 2027. Five papers were read by both, two of them invoices. `generated-001207` was taken, the first by the SHA-256 of `fair-copy/how-it-works/2027-01-01/` and the identifier, before anybody had looked at how either came out. Its two readings stand in `evals/walk/` with the run, the commit and the hash of the shard they came in.
+No reading of a dev paper was committed, and no model may run. Two development runs had read dev papers after each reader was frozen, and GitHub keeps what they gave until 28 and 29 January 2027. Five papers were read by both, three of them invoices. `generated-001207` was taken, the first by the SHA-256 of `fair-copy/how-it-works/2027-01-01/` and the identifier, before anybody had looked at how either came out. Its two readings stand in `evals/walk/` with the run, the commit and the hash of the shard they came in.
 
 **Is it what the program does?** Held on 1 January 2027, before anything was built on it:
 
@@ -128,7 +128,55 @@ Each alone, in a copy, under limits. "Browser" is the run of the built site.
 | gallery.py: a page counts as read by its level and not by its hash                | 1   | test_the_cuts_and_the_counts_come_out_as_committed                                                  |
 | gallery.py: a small picture shows its whole page                                  | 2   | test_the_cuts_and_the_counts_come_out_as_committed                                                  |
 
-### Not verified
+## After the independent review
+
+The review at `27e2e17` passed with conditions. What it found and what was done:
+
+- **The row of numbers was taken by one program on 8 more invoices, not 7.** On `generated-vn1-000029` a speck makes the 2 a "2.", and the rule asked for exactly "2". It compares the digits now, in A's line and in B's quantity. The test finds A's seven lines a second way, by a unit price of one digit where the lowest one printed has more than three. The other comparisons of that file are on values, but for the label "BALANCE DUE", which a test names on all six papers.
+- **The page did not say that its paper is an easy one.** It says so now, with the questions that half of our papers leave, and how the paper was taken.
+- **B's answer stood there with our names of the fields.** `walk.py` gives it with the names B was asked for, through `as_said`.
+- **Of the five papers both programs had read three were invoices,** and this log had said two. By the hash `generated-001207` is the first of the three.
+- **The cut hid some of the damage.** Of what the light stain changed nothing was in the small picture, of the medium shadow 1%, of the heavy stain 6% and of the heavy shadow 37%. Stain and shadow are shown on the whole page. The new test was red on the old pictures ("stain, light: 0.00").
+- **Ten bends of the reviewer had stayed green.** Each has a test or a measure of the browser run now.
+
+Two faults of the page came out while the new measures were written:
+
+- **The page jumped as its pictures came.** The frames of the 28 small pages had no height until then, so "Papers" grew by 1,221 pixels on a phone and by 1,032 at 1,280. They have their room from the start now. The queue has the same fault with its small pictures, 246 pixels at 1,280; that is entry 18's and stands on `main`, so it was told and not changed here.
+- **A page opened right after another was shut again,** since the dialog's `close` event comes late and was taken for the new page's. It was shown by opening a page before that event had come. It is also the likely reason why the run failed twice on the large page while the machine was busy; that could not be brought about at will. After the change the same steps went well 40 times out of 40.
+
+| Command                                                                           | Result                                                         |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Vitest over the eight touched files                                               | 215 passed                                                     |
+| pytest over the walk, the gallery, the desk, the guard, the run and the pictures  | 263 passed in 130 seconds                                      |
+| `npm run typecheck`                                                               | passed                                                         |
+| `tools/site_run.py --only the_papers`, `pictures_have_their_room`, `how_it_works` | no fault                                                       |
+| `tools/site_run.py --shots`                                                       | 16 of the 25 pictures differ: those with a changed word or cut |
+
+One test of the queue's screens took longer than its minute here while other work ran on the machine; it passed with more time.
+
+| Planted                                                                     | Red | The first of them                                                                 |
+| --------------------------------------------------------------------------- | --- | --------------------------------------------------------------------------------- |
+| gallery.ts: a line of numbers counts only where nothing stands beside the 2 | 3   | stand in the committed file as the readings of calibration give them              |
+| gallery.ts: both may take the column's number without its passing           | 1   | a column's number that both took, and that did not pass                           |
+| gallery.ts: the questions are not held against the results                  | 1   | another middle number of questions than the results have                          |
+| gallery.ts: the questions of all 300 papers are called ours                 | 2   | stand in the committed file as the readings of calibration give them              |
+| browser: all ten pages open large with the picture of the last              | 9   | generated-000312-cut.webp opens gallery/fatura-48-196-1.jpg                       |
+| browser: each damaged page opens large as the clean one                     | 27  | generated-001207-stain-light-small.webp opens gallery/generated-001207-clean.webp |
+| browser: a page opened right after another is shut with it                  | 1   | a page that is opened right after another is shut again                           |
+| browser: a picture on its way takes no room                                 | 2   | #/papers: pictures move it, 28 of them from a height of 0                         |
+| what A reads stands at B too                                                | 1   | give what A reads to A, and what B reads to B                                     |
+| the same on FATURA                                                          | 1   | give what A reads to A, and what B reads to B                                     |
+| "Printed" and "Is" change their heads                                       | 1   | has all its 22 values beside it, as a person writes them                          |
+| the same on a phone                                                         | 1   | has all its 22 values beside it, as a person writes them                          |
+| the picture at the top is the clean page's                                  | 1   | shows at the top the page that both programs read                                 |
+| the second stamp is made after B's series is taken                          | 1   | has a step that decides, and says what decided it                                 |
+| the link to A's run leads to B's                                            | 1   | links the run of each program beside that program                                 |
+| the link to B's run leads to A's                                            | 1   | links the run of each program beside that program                                 |
+| the code of step 5 is that of step 7                                        | 1   | The two are: its links lead to its own code and notes                             |
+| the earlier invoices are those of all suppliers                             | 1   | says that the record has another name, and lets the records speak                 |
+| walk.py: B's answer keeps the names of our schema                           | 1   | test_the_answer_has_the_names_that_the_model_was_asked_for                        |
+
+## Not verified
 
 - Nobody who uses a screen reader has used the two pages.
 - Whether the sentences are understood was tried with readers who had not seen the project, before the last round of changes. It was not tried again after it.

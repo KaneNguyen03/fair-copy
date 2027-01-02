@@ -6,6 +6,7 @@ import { howAt } from "../desk/address.ts";
 import { open, settle } from "../desk/clerk.ts";
 import { fieldAt } from "../desk/fields.ts";
 import { pathLabel } from "../desk/labels.ts";
+import { damage } from "../gallery/data.ts";
 import { followed, walk } from "../walk/data.ts";
 import type { Walk } from "../walk/walk.ts";
 import { How, recordsFor } from "./How.tsx";
@@ -34,6 +35,12 @@ const steps = some(html.split('<ol class="steps">')[1])
   .split(/<li><h2>/u)
   .slice(1)
   .map((step) => wordsOf(`<h2>${step}`).trim());
+const linksOf = (title: string): string[] =>
+  [
+    ...some(
+      html.split("<li><h2>").find((step) => step.startsWith(title)),
+    ).matchAll(/href="([^"]+)"/gu),
+  ].map(([, address]) => some(address));
 const pageOf = (change: (one: Walk) => void): string => {
   const one = structuredClone(walk);
   change(one);
@@ -92,6 +99,43 @@ describe("how it works", () => {
     }
   });
 
+  it.each([
+    ["The paper", "batch/src/fair_copy_batch/damage/kinds.py", "damage"],
+    ["The file is", "batch/src/fair_copy_batch/guard/door.py", "guard"],
+    ["Program A", "batch/src/fair_copy_batch/mapper/rules.py", "extractor-a"],
+    ["Program B", "batch/src/fair_copy_batch/vision/form.py", "extractor-b"],
+    ["The two are", "core/src/merge.ts", "merge"],
+    ["The values are", "core/src/rules.ts", "schema"],
+    ["The paper is held", "core/src/reconcile.ts", "reconcile"],
+    ["The decision", "site/src/desk/clerk.ts", "screens"],
+    ["Against", "evals/src/document.ts", "metrics"],
+  ])("%s: its links lead to its own code and notes", (title, code, notes) => {
+    const main = "https://github.com/KaneNguyen03/fair-copy/blob/main/";
+    expect(linksOf(title === "The paper" ? "The paper<" : title)).toEqual(
+      expect.arrayContaining([`${main}${code}`, `${main}docs/${notes}.md`]),
+    );
+  });
+
+  it("says how the paper was taken, and what stands on it", () => {
+    expect(steps[0]).toContain(
+      "A hash picked it among the development invoices that both programs had read, before anybody had looked at how it came out.",
+    );
+    expect(steps[0]).toContain(
+      "No score of this site counts it. Only the numbers under its 27 damaged pages, on Papers, stand on it.",
+    );
+  });
+
+  it("shows at the top the page that both programs read", () => {
+    const [top] = html.split('<ol class="steps">');
+    const pictures = [...some(top).matchAll(/<img src="([^"]+)"/gu)];
+    const read = some(damage.pages.find(({ isRead }) => isRead));
+    expect(read).toMatchObject(some(walk.paper.damage));
+    expect(pictures.map(([, src]) => src)).toEqual([
+      `gallery/${some(walk.placed.pages[0]).picture}`,
+    ]);
+    expect(some(walk.placed.pages[0]).picture).toBe(`${walk.paper.id}-1.webp`);
+  });
+
   it("says what the check of the file is for, and that it came later", () => {
     expect(steps[1]).toContain(
       "A file can be broken, enormous or something else than it says. So its first bytes, its size and its measures are looked at before any program opens it, and it is opened in a process of its own first. This one is a PNG of 266,603 bytes and 1,240 by 1,754 pixels; up to 25,000,000 bytes and 64,000,000 pixels may pass.",
@@ -115,6 +159,23 @@ describe("how it works", () => {
       "It was least sure of the series: the lowest probability in it is 0.60, where 1 is certain. That figure plays no part in the decision.",
     );
     expect(steps[3]).toContain('"series": "INV-2026-9522"');
+  });
+
+  it("gives B's answer with the names that B was asked for", () => {
+    expect(steps[3]).toContain(
+      '"supplier_name": "Harrowmere Office Supplies Ltd"',
+    );
+    expect(steps[3]).toContain('"order_number": "PO-14578"');
+    expect(steps[3]).toContain('"unit_price": "26.53"');
+    expect(steps[3]).not.toMatch(/"[a-z]+[A-Z][A-Za-z]*":/u);
+  });
+
+  it("links the run of each program beside that program", () => {
+    const runs = "https://github.com/KaneNguyen03/fair-copy/actions/runs/";
+    expect(linksOf("Program A")).toContain(`${runs}52566420167`);
+    expect(linksOf("Program A")).not.toContain(`${runs}52696995667`);
+    expect(linksOf("Program B")).toContain(`${runs}52696995667`);
+    expect(linksOf("Program B")).not.toContain(`${runs}52566420167`);
   });
 
   it("lays both readings side by side, and names what is asked", () => {
@@ -150,6 +211,12 @@ describe("how it works", () => {
 
   it("says that the record has another name, and lets the records speak", () => {
     const { supplier, order, earlier } = recordsFor(followed());
+    const ofAll = walk.records.invoices;
+    expect(earlier).toEqual(
+      ofAll.filter((one) => one.supplier === some(supplier).id),
+    );
+    expect(earlier.length).toBeGreaterThan(0);
+    expect(earlier.length).toBeLessThan(ofAll.length);
     expect(steps[6]).toContain(
       "The names differ, and the rule lets that pass, since the tax number and the bank account are the ones on record. We set this trap on purpose. It tests that a supplier is found by its number and not by its name, and the right outcome is a match. The other name is reported nowhere, and a bookkeeper may want to know of it.",
     );
@@ -182,6 +249,8 @@ describe("how it works", () => {
     expect(steps[7]).toContain(
       "Now Needs review Once the person has answered that none is printed Released",
     );
+    const { answered } = followed();
+    expect(fieldAt(answered.document, "series")?.status).toBe("absent");
     expect(steps[5]).toMatch(/^The values are checked/u);
     expect(steps[6]).toMatch(/^The paper is held/u);
   });
@@ -192,7 +261,7 @@ describe("how it works", () => {
       "B also gives a series, which the paper does not print. A gives none, so it did not pass, and a person is asked once.",
     );
     expect(steps[8]).toContain(
-      "That is what the program costs on a good paper.",
+      "That is what it costs on an easy paper: half of our 150 papers in calibration leave 8 questions or more.",
     );
     expect(steps[8]).toContain(
       "One paper proves nothing. The scorecard counts 150 others. The papers show ten others, from calibration, on which a value passed that our key calls wrong. Those on real receipts are counted there and not shown.",

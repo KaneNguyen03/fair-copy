@@ -32,12 +32,10 @@ type Made = {
   doubtful: string[];
   values: number;
   placed: Placed;
+  answer: string;
 };
 type Kept = Run & {
-  paper: {
-    pages?: { lines: unknown[] }[];
-    answers?: { content: string }[];
-  };
+  paper: { pages?: { lines: unknown[] }[] };
 };
 type Drafts = { documents: { features: Record<string, number[]> }[] };
 type Member = {
@@ -136,7 +134,7 @@ export const walk = (): Walk => {
     runs: { a: runOf(kept.a), b: runOf(kept.b) },
     door: made.door,
     lines: known(kept.a.paper.pages?.[0], "A's page").lines.length,
-    answer: known(kept.b.paper.answers?.[0], "B's answer").content,
+    answer: made.answer,
     figures: { a: a.figures, b: b.figures },
     placed: made.placed,
     truth: made.truth,

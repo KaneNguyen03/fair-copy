@@ -16,7 +16,7 @@ import {
   spelled,
 } from "../desk/labels.ts";
 import { around } from "../desk/region.ts";
-import { gallery } from "../gallery/data.ts";
+import { damage, gallery } from "../gallery/data.ts";
 import { kindsOfDamage } from "../gallery/words.ts";
 import { figures } from "../score/data.ts";
 import { grouped } from "../score/words.ts";
@@ -179,8 +179,13 @@ const Drawn = ({ seed, paper, readable }: Followed) => {
       <p>
         An invented invoice, drawn by our generator from the number {seed} and
         then damaged: {(kindsOfDamage[kind]?.[0] ?? kind).toLowerCase()},{" "}
-        {level}. It is a development paper: no figure of this site stands on it.
-        Our rule's estimate is that{" "}
+        {level}. A hash picked it among the development invoices that both
+        programs had read, before anybody had looked at how it came out.
+      </p>
+      <p>
+        No score of this site counts it. Only the numbers under its{" "}
+        {damage.pages.length} damaged pages, on <a href={papersAt}>Papers</a>,
+        stand on it. Our rule's estimate is that{" "}
         {readable.surely === readable.of ? "all" : String(readable.surely)} of
         its {readable.of} values can surely still be read.
       </p>
@@ -550,7 +555,11 @@ const Truth = ({ one }: { one: Followed }) => {
             is asked {settled.open.length === 1 ? "once" : "again"}.
           </>
         ) : null}{" "}
-        <strong>That is what the program costs on a good paper.</strong>
+        <strong>
+          That is what it costs on an easy paper: half of our{" "}
+          {gallery.questions.papers} papers in calibration leave{" "}
+          {gallery.questions.half} questions or more.
+        </strong>
       </p>
       <p>
         One paper proves nothing. <a href={scorecardAt}>The scorecard</a> counts{" "}

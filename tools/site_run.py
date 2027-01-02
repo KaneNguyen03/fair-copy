@@ -36,6 +36,8 @@ from site_truth import (
 SITE = Path("site/dist")
 PLACED = Path("site/src/desk/placed.json")
 CUT_PAPERS = Path("site/src/gallery/cuts.json")
+DAMAGED = Path("site/src/gallery/damage.json")
+WRONG_PAPERS = Path("site/src/gallery/wrong.json")
 WALKED = Path("site/src/walk/walk.json")
 SCREENS = Path("docs/screens")
 AXE = Path("node_modules/axe-core/axe.min.js")
@@ -270,6 +272,50 @@ WHOLE = """
   }
   return JSON.stringify(frames.length === 28 ? faults : [`${frames.length} pages`]);
 })()
+"""
+EACH_LARGE = """
+(async (wanted) => {
+  const faults = [];
+  const opens = [...document.querySelectorAll(
+    '.thumb-page, .wrong figcaption button, .others button')];
+  for (const button of opens) {
+    const own = button.closest('.thumb-page, .wrong, .others li');
+    const shown = own.querySelector('img')?.getAttribute('src');
+    const [name, page] = wanted.find(([sign]) => shown === undefined
+      ? own.textContent.includes(sign) : shown.endsWith(sign)) ?? [shown, null];
+    button.click();
+    await new Promise((done) => setTimeout(done, 0));
+    const large = document.querySelector('dialog img')?.getAttribute('src') ?? '';
+    if (page === null || !large.endsWith(page)) faults.push(`${name} opens ${large}`);
+    document.querySelector('dialog button').click();
+    await new Promise((done) => setTimeout(done, 0));
+  }
+  return JSON.stringify(
+    opens.length === wanted.length ? faults : [`${opens.length} pages open large`]);
+})(%s)
+"""
+ONE_AFTER_THE_OTHER = """
+(async () => {
+  const [one, other] = document.querySelectorAll('.thumb-page');
+  const dialog = document.querySelector('dialog');
+  const drawn = async () => { for (let i = 0; i < 20; i += 1) await null; };
+  const passed = () => new Promise((done) => setTimeout(done, 100));
+  one.click();
+  await passed();
+  dialog.querySelector('button').click();
+  await drawn();
+  const isShut = !dialog.open;
+  other.click();
+  await passed();
+  const isOpen = dialog.open;
+  dialog.querySelector('button')?.click();
+  await passed();
+  return isShut && isOpen && !dialog.open;
+})()
+"""
+ROOM = """
+JSON.stringify([...document.querySelectorAll('main img')]
+  .map((one) => Math.round(one.getBoundingClientRect().height)))
 """
 PLACES = """
 ((placed) => {
@@ -1143,10 +1189,39 @@ def every_fold_open(visitor: Visitor) -> None:
     raise FailedRun("a fold stays shut")
 
 
+def pages_by_their_small_ones() -> list[tuple[str, str]]:
+    damage = json.loads(DAMAGED.read_text("utf-8"))
+    clean = damage["clean"]["large"]["picture"]
+    cuts = {one["id"]: one for one in json.loads(CUT_PAPERS.read_text("utf-8"))}
+    wrong = json.loads(WRONG_PAPERS.read_text("utf-8"))["papers"]
+    twice = [one for one in wrong if one["twice"] is not None]
+    return [
+        (clean, clean),
+        *(
+            (one["small"]["picture"], one["large"]["picture"])
+            for one in damage["pages"]
+        ),
+        *(
+            (
+                one["printed"]
+                if one in twice[1:]
+                else cuts[one["id"]]["cut"]["picture"],
+                cuts[one["id"]]["page"]["picture"],
+            )
+            for one in wrong
+        ),
+    ]
+
+
 def the_papers(visitor: Visitor) -> None:
     came_to(visitor, "Papers", "#/papers", "Papers")
     visitor.hold(CUTS % json.dumps(json.loads(CUT_PAPERS.read_text("utf-8"))))
     visitor.hold(WHOLE)
+    visitor.hold(EACH_LARGE % json.dumps(pages_by_their_small_ones()))
+    visitor.expect(
+        ONE_AFTER_THE_OTHER.strip(),
+        "a page that is opened right after another is shut again",
+    )
     every_fold_open(visitor)
     visitor.check("the papers with the truth open")
     visitor.click("Open large: Noise, heavy", ".kinds")
@@ -1172,6 +1247,32 @@ def the_papers(visitor: Visitor) -> None:
     )
     visitor.click("Back to the papers", "dialog")
     visitor.expect(f"!{LARGE}", "the page of FATURA stays large")
+
+
+def pictures_have_their_room(visitor: Visitor) -> None:
+    visitor.browser.call("Network.enable")
+    visitor.browser.call("Network.setCacheDisabled", cacheDisabled=True)
+    for address in ("#/papers", "#/how"):
+        visitor.browser.call("Fetch.enable", patterns=[{"resourceType": "Image"}])
+        visitor.browser.call("Page.navigate", url="about:blank")
+        visitor.browser.call("Page.navigate", url=visitor.base + address)
+        visitor.until(
+            "document.querySelector('main img') !== null"
+            " && document.fonts.status === 'loaded'",
+            f"{address} without its pictures",
+        )
+        visitor.expect(
+            "[...document.images].every((one) => one.naturalWidth === 0)",
+            f"{address}: a picture came though it was held back",
+        )
+        room = json.loads(str(visitor.say(ROOM)))
+        visitor.browser.call("Page.navigate", url="about:blank")
+        visitor.browser.call("Fetch.disable")
+        visitor.arrive(address)
+        taken = json.loads(str(visitor.say(ROOM)))
+        if room != taken:
+            visitor.faults.append(f"{address}: pictures move it, {room} to {taken}")
+    visitor.browser.call("Network.setCacheDisabled", cacheDisabled=False)
 
 
 def how_it_works(visitor: Visitor) -> None:
@@ -1272,6 +1373,7 @@ WAYS: tuple[Callable[[Visitor], None], ...] = (
     nothing_to_lean_on,
     the_scorecard,
     the_papers,
+    pictures_have_their_room,
     how_it_works,
 )
 ONCE_A_WIDTH = (by_keys_alone, a_table_by_single_taps, two_tabs, every_paper)

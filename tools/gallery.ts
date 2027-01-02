@@ -9,7 +9,7 @@ import {
 } from "../site/src/desk/fields.ts";
 import type { Gallery, WrongPaper } from "../site/src/gallery/gallery.ts";
 import { everyOne } from "./confidence.ts";
-import { deskPapers } from "./desk.ts";
+import { deskPapers, middle } from "./desk.ts";
 
 type Files = {
   readFileSync: (path: string, encoding: "utf8") => string;
@@ -46,6 +46,7 @@ export type Inputs = {
   confidence: {
     groups: Record<string, Group>;
     faultsAccepted: { id: string; path: string }[];
+    questions: { median: number };
   };
   additions: {
     splits: Record<string, { readers: Record<string, Part> }>;
@@ -177,16 +178,20 @@ const wrongOn = (given: Inputs, one: One): WrongPaper[] => {
 const quantityOf = (document: Document | null, row: number): string | null =>
   fieldAt(document, `lineItems.${String(row)}.quantity`)?.text ?? null;
 
+const digitsOf = (text: string | null | undefined): string =>
+  (text ?? "").replace(/\D/gu, "");
+
 const numberedOn = (all: readonly One[]): Gallery["numbered"] => {
   const papers = all.filter(({ paper }) => paper.entry.language === "vi");
   const took = papers.map(({ paper: { entry, a, b }, given }) => {
     const isLineOfA = rowsOf(a.document).some(
       ({ quantity, unitPrice }) =>
-        (quantity as AnyField | undefined)?.text === "1" &&
-        (unitPrice as AnyField | undefined)?.text === "2",
+        digitsOf((quantity as AnyField | undefined)?.text) === "1" &&
+        digitsOf((unitPrice as AnyField | undefined)?.text) === "2",
     );
     const isFirstOfB =
-      quantityOf(b.document, 0) === "1" && quantityOf(entry.truth, 0) !== "1";
+      digitsOf(quantityOf(b.document, 0)) === "1" &&
+      quantityOf(entry.truth, 0) !== "1";
     const passed = given.some(
       ({ path, alike: isAlike, right }) =>
         nameIn(path) === "quantity" && isAlike && !right,
@@ -202,6 +207,22 @@ const numberedOn = (all: readonly One[]): Gallery["numbered"] => {
     papers: papers.length,
     passed: took.filter(({ readers }) => readers === 2).length,
     byOneReader: took.filter(({ readers }) => readers === 1).length,
+  };
+};
+
+const questionsOn = (
+  { confidence }: Inputs,
+  all: readonly One[],
+): Gallery["questions"] => {
+  if (middle(all.map(({ asked }) => asked)) !== confidence.questions.median) {
+    throw new Refused(
+      "the questions of the middle paper are not as many as the results say",
+    );
+  }
+  const ours = all.filter(({ paper }) => paper.entry.source === "generated");
+  return {
+    papers: ours.length,
+    half: middle(ours.map(({ asked }) => asked)),
   };
 };
 
@@ -249,6 +270,7 @@ export const gallery = (
       unsureAndOther: sum((group) => group.acceptedDoubtfulDiffers),
     },
     numbered: numberedOn(all),
+    questions: questionsOn(given, all),
     receipts: {
       papers: cord.papers,
       wrong: new Set(

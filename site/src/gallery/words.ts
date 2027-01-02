@@ -23,7 +23,7 @@ export const notes: Readonly<Record<string, Note>> = {
   "generated-vn1-000087": { cause: "One letter, đ read as d", says: null },
   "generated-vn1-000015": {
     cause: "A column's number read as a quantity",
-    says: "The boxed 1 numbers the column. No line of the table stands there.",
+    says: "The boxed 1 numbers the column, and no line of the table stands there. A made a line of it. B made none, and gave the 1 as the quantity of the first real line.",
   },
   "generated-vn1-000102": {
     cause: "A column's number read as a quantity, again",

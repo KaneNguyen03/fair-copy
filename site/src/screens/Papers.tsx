@@ -54,7 +54,11 @@ export const LargePage = ({
       ref={dialog}
       className="page-dialog"
       aria-label="The page, large"
-      onClose={close}
+      onClose={() => {
+        if (dialog.current?.open !== true) {
+          close();
+        }
+      }}
     >
       {page === null ? null : (
         <>
@@ -347,7 +351,8 @@ const Wrong = ({ all, open }: { all: Gallery; open: Opens }) => {
           The Vietnamese VAT invoice numbers its columns in a row under the
           headings. The row is printed on all {papers} of these invoices in
           calibration. On {passed} both programs took its 1 for a quantity, so
-          it passed. On {byOneReader} more one of them did, and it did not pass.
+          it passed. On at least {byOneReader} more one of them did, and it did
+          not pass.
         </p>
       </section>
       {first?.twice === null || first === undefined ? null : (
@@ -526,10 +531,17 @@ const TruthPanel = () => {
 };
 
 const DamagedPaper = ({ open }: { open: Opens }) => {
-  const kinds = [...new Set(damage.pages.map(({ kind }) => kind))];
   const { clean, values, pages } = damage;
+  const tallestFirst = pages.toSorted(
+    (one, other) => Number(other.isWhole) - Number(one.isWhole),
+  );
+  const kinds = [...new Set(tallestFirst.map(({ kind }) => kind))];
   const lower = pages.filter(({ surely }) => surely < values).length;
   const read = pages.filter(({ isRead }) => isRead);
+  const whole = pages.filter(({ isWhole }) => isWhole);
+  const wholeKinds = [...new Set(whole.map(({ kind }) => kind))].map((kind) =>
+    (kindsOfDamage[kind]?.[0] ?? kind).toLowerCase(),
+  );
   return (
     <section className="gallery" aria-labelledby="damaged">
       <h2 id="damaged">One invoice, damaged on purpose</h2>
@@ -584,8 +596,10 @@ const DamagedPaper = ({ open }: { open: Opens }) => {
             too strict. All the others keep {values}.
           </p>
           <p>
-            Each of the {pages.length} shows the upper part of its page, where
-            the print stands. Press one to open the page large.
+            {capital(wholeKinds.join(" and "))} are shown on the whole page,
+            since some of that damage lies below the print. The other{" "}
+            {pages.length - whole.length} show the upper part of their page,
+            where the print stands. Press one to open the page large.
           </p>
           <TruthPanel />
         </div>

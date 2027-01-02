@@ -24,6 +24,7 @@ export type Gallery = {
     unsureAndOther: number;
   };
   numbered: { papers: number; passed: number; byOneReader: number };
+  questions: { papers: number; half: number };
   receipts: {
     papers: number;
     wrong: number;
@@ -49,6 +50,7 @@ export type Damaged = {
   level: string;
   small: Picture;
   large: Picture;
+  isWhole: boolean;
   surely: number;
   isRead: boolean;
 };

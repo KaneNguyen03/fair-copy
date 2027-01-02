@@ -140,7 +140,7 @@ describe("the papers of the queue", () => {
 
   it("carry FATURA's line with its authors, its licence and what was changed", () => {
     expect(kept.attribution).toMatch(
-      /^FATURA by Mahmoud Limam.+CC BY 4\.0, https:.+converted.+scaled down\.$/u,
+      /^FATURA by Mahmoud Limam.+CC BY 4\.0, https:.+converted.+scaled down or cut out\.$/u,
     );
   });
 

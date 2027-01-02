@@ -878,5 +878,6 @@
     0.3569
    ]
   ]
- }
+ },
+ "answer": "{\n  \"title\": \"INVOICE\",\n  \"supplier_name\": \"Harrowmere Office Supplies Ltd\",\n  \"supplier_tax_id\": \"GB 502 6368 66\",\n  \"supplier_address\": \"Unit 4, Tanyard Court Harrowmere QE4 1NX\",\n  \"buyer_name\": \"Merriwell Housing Association\",\n  \"buyer_tax_id\": \"GB 870 8468 88\",\n  \"buyer_address\": \"Lantern House, 40 Abbey Row Merriwell QR3 7UZ\",\n  \"number\": \"INV-2026-9522\",\n  \"issue_date\": \"03/06/2026\",\n  \"order_number\": \"PO-14578\",\n  \"series\": \"INV-2026-9522\",\n  \"currency\": \"GBP\",\n  \"bank_account\": \"GB63 EXMP 4000 0001 2345 67\",\n  \"due_date\": \"03/07/2026\",\n  \"period_start\": null,\n  \"period_end\": null,\n  \"subtotal\": \"79.59\",\n  \"tax_rate\": \"20%\",\n  \"tax\": \"13.92\",\n  \"total\": \"83.51\",\n  \"discount\": \"-10.00\",\n  \"service_charge\": null,\n  \"rounding\": null,\n  \"amount_due\": \"83.51\",\n  \"lines\": [\n    {\n      \"description\": \"Shredder bags, pack of 50\",\n      \"quantity\": \"3\",\n      \"unit_price\": \"26.53\",\n      \"amount\": \"79.59\",\n      \"tax_rate\": null\n    }\n  ]\n}"
 }

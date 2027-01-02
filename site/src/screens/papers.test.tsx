@@ -114,6 +114,22 @@ describe("the papers", () => {
     expect(Object.keys(notes).sort()).toEqual(ours.map(({ id }) => id).sort());
   });
 
+  it("give what A reads to A, and what B reads to B", () => {
+    const apart: Gallery = {
+      ...gallery,
+      papers: gallery.papers.map((one) => ({ ...one, a: "aaa", b: "bbb" })),
+    };
+    const read = wordsOf(renderToStaticMarkup(<Papers all={apart} />));
+    expect(read.match(/A reads aaa/gu)).toHaveLength(cards.length);
+    expect(read.match(/B reads bbb/gu)).toHaveLength(cards.length);
+  });
+
+  it("say what each program did with the numbers of the columns", () => {
+    expect(wordsOf(cardOf("generated-vn1-000015"))).toContain(
+      "The boxed 1 numbers the column, and no line of the table stands there. A made a line of it. B made none, and gave the 1 as the quantity of the first real line.",
+    );
+  });
+
   it("mark what was read otherwise", () => {
     const marksOn = (id: string): string[] =>
       [...cardOf(id).matchAll(/<mark>([^<]*)<\/mark>/gu)].map(
@@ -156,7 +172,7 @@ describe("the papers", () => {
 
   it("say of the form, and not of the language, where its numbers were taken", () => {
     expect(page).toContain(
-      "The row is printed on all 46 of these invoices in calibration. On 2 both programs took its 1 for a quantity, so it passed. On 7 more one of them did, and it did not pass.",
+      "The row is printed on all 46 of these invoices in calibration. On 2 both programs took its 1 for a quantity, so it passed. On at least 8 more one of them did, and it did not pass.",
     );
   });
 
@@ -203,8 +219,15 @@ describe("the damaged invoice", () => {
       "The number under four of them is our rule's estimate of how many of the 22 values can surely still be read. It may be too strict. All the others keep 22.",
     );
     expect(said).toContain(
-      "Each of the 27 shows the upper part of its page, where the print stands. Press one to open the page large.",
+      "Stain and shadow are shown on the whole page, since some of that damage lies below the print. The other 21 show the upper part of their page, where the print stands. Press one to open the page large.",
     );
+    for (const { kind, small, large, isWhole } of damage.pages) {
+      const wholeHeight = (small.width * large.height) / large.width;
+      expect(
+        Math.abs(small.height / wholeHeight - (isWhole ? 1 : 0.48)),
+        kind,
+      ).toBeLessThan(0.01);
+    }
   });
 
   it("has a number where it is lower, and no other", () => {
@@ -221,14 +244,21 @@ describe("the damaged invoice", () => {
             ],
           ];
     });
-    expect(shown).toEqual(
-      damage.pages.map(({ kind, level, surely }) => [
-        kind,
-        level,
-        surely === damage.values ? null : String(surely),
-      ]),
+    expect(shown.toSorted()).toEqual(
+      damage.pages
+        .map(({ kind, level, surely }) => [
+          kind,
+          level,
+          surely === damage.values ? null : String(surely),
+        ])
+        .toSorted(),
     );
     expect(shown).toHaveLength(27);
+    expect([...new Set(shown.map(([kind]) => kind))].slice(0, 3)).toEqual([
+      "stain",
+      "shadow",
+      "blur",
+    ]);
   });
 
   it("names each kind above its pictures", () => {
@@ -250,9 +280,12 @@ describe("the damaged invoice", () => {
     const values = printedOn(truth);
     expect(values).toHaveLength(damage.values);
     const table = wordsOf(some(html.split('<table class="truth-table">')[1]));
+    expect(table).toContain("Value of the schema Printed Is ");
     for (const { text, value } of values) {
       expect(table).toContain(`${text} ${value ?? "as printed"}`);
     }
+    expect(html).toContain('<td data-head="Printed">£83.51</td>');
+    expect(html).toContain('<td data-head="Is">83.51 GBP</td>');
     for (const row of [
       "Total £83.51 83.51 GBP",
       "Date 03/06/2026 3 June 2026",

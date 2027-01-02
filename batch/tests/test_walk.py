@@ -4,6 +4,8 @@ from pathlib import Path
 import pytest
 from fair_copy_batch.desk import walk
 from fair_copy_batch.reader.stored import ROOT
+from fair_copy_batch.vision.form import CELLS, SCHEMA
+from fair_copy_batch.vision.shards import answers_of
 
 
 @pytest.fixture
@@ -20,6 +22,15 @@ def test_the_paper_and_its_drafts_come_out_of_the_kept_readings() -> None:
     assert walk.text_of(walk.made()) == walk.MADE.read_text(encoding="utf-8")
     for reader, draft in walk.drafts().items():
         assert walk.text_of(draft) == walk.DRAFTS[reader].read_text(encoding="utf-8")
+
+
+def test_the_answer_has_the_names_that_the_model_was_asked_for() -> None:
+    said = json.loads(str(walk.made()["answer"]))
+    (kept,) = answers_of(walk.paper_of("b"))
+    with_our_names = json.loads(str(kept["content"]))
+    assert list(said) == SCHEMA["required"]
+    assert [set(line) for line in said["lines"]] == [set(CELLS)]
+    assert list(said.values())[:-1] == list(with_our_names.values())[:-1]
 
 
 def test_the_page_drawn_again_is_the_one_both_read() -> None:

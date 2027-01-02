@@ -138,6 +138,7 @@ def made() -> Item:
     ((_, _, damage),) = damaged([item()])
     values = damage.record["values"]
     assert isinstance(values, dict)
+    (answer,) = answers_of(as_said([paper_of("b")])[0])
     return {
         "id": PAPER,
         "door": seen_at_the_door(page()),
@@ -145,6 +146,7 @@ def made() -> Item:
         "doubtful": [name for name, one in values.items() if one["doubtful"]],
         "values": len(values),
         "placed": placed(PAPER, paper_of("a")),
+        "answer": answer["content"],
     }
 
 

@@ -182,7 +182,11 @@
  "numbered": {
   "papers": 46,
   "passed": 2,
-  "byOneReader": 7
+  "byOneReader": 8
+ },
+ "questions": {
+  "papers": 150,
+  "half": 8
  },
  "receipts": {
   "papers": 100,

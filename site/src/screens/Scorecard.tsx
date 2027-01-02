@@ -517,8 +517,7 @@ const OneAlone = (all: Figures) => (
       {all.aOnOurs.largest.papers} English papers of the largest group{" "}
       <Told figure={all.aOnOurs.largest.passes} />, would pass, and of these{" "}
       <Told figure={all.aOnOurs.largest.faults} />, are not right. Both together
-      need no threshold, which is why their rule carries over: of what they let
-      pass on the Vietnamese invoices{" "}
+      need no threshold: of what they let pass on the Vietnamese invoices{" "}
       <Told figure={all.sources.vietnamese.onCalibration} />, is not right.
     </p>
     <WithoutB {...all} on="calibration" />
