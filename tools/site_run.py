@@ -314,8 +314,9 @@ ONE_AFTER_THE_OTHER = """
 })()
 """
 ROOM = """
-JSON.stringify([...document.querySelectorAll('main img')]
-  .map((one) => Math.round(one.getBoundingClientRect().height)))
+JSON.stringify([document.documentElement.scrollHeight,
+  ...[...document.querySelectorAll('main img')].map((one) =>
+    Math.round((one.closest('.cut-sheet') ?? one).getBoundingClientRect().height))])
 """
 PLACES = """
 ((placed) => {
@@ -1271,7 +1272,7 @@ def room_of_pictures(visitor: Visitor, address: str) -> None:
     visitor.arrive(address)
     visitor.expect(
         "[...document.querySelectorAll('main img')].every((one) =>"
-        " one.complete && one.naturalWidth > 0)",
+        " !one.checkVisibility() || (one.complete && one.naturalWidth > 0))",
         f"{address}: a picture has not come",
     )
     taken = json.loads(str(visitor.say(ROOM)))
@@ -1280,10 +1281,17 @@ def room_of_pictures(visitor: Visitor, address: str) -> None:
 
 
 def pictures_have_their_room(visitor: Visitor) -> None:
+    visitor.arrive()
     visitor.browser.call("Network.enable")
     visitor.browser.call("Network.setCacheDisabled", cacheDisabled=True)
     try:
-        for address in ("#/papers", "#/how"):
+        for address in (
+            "#/",
+            f"#/paper/{VIETNAMESE}",
+            f"#/paper/{VIETNAMESE}/poNumber",
+            "#/papers",
+            "#/how",
+        ):
             room_of_pictures(visitor, address)
     finally:
         visitor.browser.call("Network.setCacheDisabled", cacheDisabled=False)

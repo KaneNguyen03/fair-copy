@@ -16,7 +16,7 @@ import {
   settle,
   type Settled,
 } from "../desk/clerk.ts";
-import { drawn, placedBy } from "../desk/data.ts";
+import { drawn, placedBy, smallPicture } from "../desk/data.ts";
 import {
   fieldAt,
   hasValue,
@@ -578,7 +578,7 @@ const Head = ({
       </div>
       <a className="paper-small" href={paperAt(paper.id, current, true)}>
         <img
-          src={`papers/${placed.small}`}
+          {...smallPicture(placed)}
           alt={`The whole page${placed.pages.length > 1 ? ", the first of two or more" : ""}`}
         />
         <span>Open large</span>
