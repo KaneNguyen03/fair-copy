@@ -35,6 +35,10 @@ from site_truth import (
 
 SITE = Path("site/dist")
 PLACED = Path("site/src/desk/placed.json")
+CUT_PAPERS = Path("site/src/gallery/cuts.json")
+DAMAGED = Path("site/src/gallery/damage.json")
+WRONG_PAPERS = Path("site/src/gallery/wrong.json")
+WALKED = Path("site/src/walk/walk.json")
 SCREENS = Path("docs/screens")
 AXE = Path("node_modules/axe-core/axe.min.js")
 PHONE, DESK = 390, 1280
@@ -52,7 +56,7 @@ MOST_TABS = 400
 SHOT_QUALITY = 82
 LEAST_COLUMN = 200
 SAME_ELSEWHERE = {"target-size": ".box"}
-KEYS = {"Tab": 9, "Enter": 13, "Escape": 27}
+KEYS = {"Tab": 9, "Enter": 13, "Escape": 27, "ArrowRight": 39}
 
 ON_HOLD = "generated-000372"
 VIETNAMESE = "generated-vn1-000095"
@@ -66,6 +70,7 @@ A_NAME_AS_READ = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VÍ"
 A_NAME = "CÔNG TY CỔ PHẦN VẬN TẢI THẠCH VĨ"
 
 FOLDS = (
+    "What one reader alone could let pass",
     "What two readers cost",
     "What is asked and what is held for nothing",
     "How many papers must be opened",
@@ -209,7 +214,8 @@ BROKEN = """
       range.setStart(text, index);
       range.setEnd(text, index + word.length);
       const lines = [...range.getClientRects()].map(({ top }) => Math.round(top));
-      if (new Set(lines).size > 1) broken.add(word);
+      const isAddress = word.startsWith('https://');
+      if (new Set(lines).size > 1 && !isAddress) broken.add(word);
     }
   }
   return JSON.stringify([...broken]);
@@ -227,6 +233,119 @@ JSON.stringify([...document.querySelectorAll('.figures')].map((table) => {
   return [heads, others.slice(0, 2)];
 }))
 """
+CUTS = """
+((cuts) => {
+  const faults = [];
+  const shown = [...document.querySelectorAll('.wrong-cut')];
+  for (const one of shown) {
+    const picture = one.querySelector('img');
+    const cut = cuts.find((some) => picture.src.endsWith(some.cut.picture));
+    const [left, top, width, height] = cut.box;
+    const whole = picture.getBoundingClientRect();
+    const mark = one.querySelector('.cut-mark').getBoundingClientRect();
+    const off = [
+      whole.left + whole.width * (left + width / 2) - (mark.left + mark.width / 2),
+      whole.top + whole.height * (top + height / 2) - (mark.top + mark.height / 2),
+    ];
+    if (off.some((by) => Math.abs(by) > 1.5)) {
+      faults.push(`the box on ${cut.id} is ${off.map(Math.round)} off`);
+    }
+    if (mark.width < whole.width * width || mark.height < whole.height * height) {
+      faults.push(`the box on ${cut.id} covers what it shows`);
+    }
+  }
+  return JSON.stringify(shown.length === 5 ? faults : [`${shown.length} cuts`]);
+})(%s)
+"""
+WHOLE = """
+(() => {
+  const faults = [];
+  const frames = [...document.querySelectorAll('.thumb-frame')];
+  for (const frame of frames) {
+    const picture = frame.querySelector('img');
+    const [outer, inner] = [frame, picture].map((one) => one.getBoundingClientRect());
+    const isIn = inner.left >= outer.left && inner.right <= outer.right + 0.5
+      && inner.top >= outer.top && inner.bottom <= outer.bottom + 0.5;
+    const given = picture.getAttribute('width') / picture.getAttribute('height');
+    const isBent = Math.abs(inner.width / inner.height / given - 1) > 0.03;
+    if (!isIn || isBent) faults.push(`${picture.getAttribute('src')} is cut or bent`);
+  }
+  return JSON.stringify(frames.length === 28 ? faults : [`${frames.length} pages`]);
+})()
+"""
+EACH_LARGE = """
+(async (wanted) => {
+  const faults = [];
+  const opens = [...document.querySelectorAll(
+    '.thumb-page, .wrong figcaption button, .others button')];
+  for (const button of opens) {
+    const own = button.closest('.thumb-page, .wrong, .others li');
+    const shown = own.querySelector('img')?.getAttribute('src');
+    const [name, page] = wanted.find(([sign]) => shown === undefined
+      ? own.textContent.includes(sign) : shown.endsWith(sign)) ?? [shown, null];
+    button.click();
+    await new Promise((done) => setTimeout(done, 0));
+    const large = document.querySelector('dialog img')?.getAttribute('src') ?? '';
+    if (page === null || !large.endsWith(page)) faults.push(`${name} opens ${large}`);
+    document.querySelector('dialog button')?.click();
+    await new Promise((done) => setTimeout(done, 0));
+  }
+  return JSON.stringify(
+    opens.length === wanted.length ? faults : [`${opens.length} pages open large`]);
+})(%s)
+"""
+ONE_AFTER_THE_OTHER = """
+(async () => {
+  const [one, other] = document.querySelectorAll('.thumb-page');
+  const dialog = document.querySelector('dialog');
+  const drawn = async () => { for (let i = 0; i < 20; i += 1) await null; };
+  const passed = () => new Promise((done) => setTimeout(done, 100));
+  one.click();
+  await passed();
+  dialog.querySelector('button').click();
+  await drawn();
+  const isShut = !dialog.open;
+  other.click();
+  await passed();
+  const isOpen = dialog.open;
+  dialog.querySelector('button')?.click();
+  await passed();
+  return isShut && isOpen && !dialog.open;
+})()
+"""
+ROOM = """
+JSON.stringify([...document.querySelectorAll('main img')]
+  .map((one) => Math.round(one.getBoundingClientRect().height)))
+"""
+PLACES = """
+((placed) => {
+  const wanted = Object.values(placed.values).flat().map(([, ...at]) => {
+    const [across, down] = [0, 1].map((side) => at.filter((_, i) => i %% 2 === side));
+    return [across, down].map((some) => (Math.min(...some) + Math.max(...some)) / 2);
+  });
+  const [sheet, seen] = ['.steps .sheet img', '.steps .how-window']
+    .map((one) => document.querySelector(one).getBoundingClientRect());
+  const marks = [...document.querySelectorAll('.steps .cut-mark')]
+    .map((one) => one.getBoundingClientRect());
+  const off = marks.filter((mark, at) => {
+    const [across, down] = wanted[at] ?? [0, 0];
+    const [left, top] = [mark.left + mark.width / 2, mark.top + mark.height / 2];
+    return Math.abs(sheet.left + across * sheet.width - left) > 1.5
+      || Math.abs(sheet.top + down * sheet.height - top) > 1.5
+      || mark.bottom > seen.bottom || mark.right > seen.right;
+  });
+  return JSON.stringify(marks.length === wanted.length ? off.map(() => 'a box is off')
+    : [`${marks.length} boxes for ${wanted.length} places`]);
+})(%s)
+"""
+MARKED = """
+[...document.querySelectorAll('.cut-mark')].every((one) => {
+  const [r, g, b] = getComputedStyle(one).borderTopColor.match(/\\d+/g).map(Number);
+  return r > 120 && g < 90 && b < 90;
+}) && document.querySelector('.cut-mark') !== null
+"""
+LARGE = "document.querySelector('dialog').open"
+ASIDE = "document.querySelector('.page-dialog-pages').scrollLeft"
 UNFOLDED = """
 [...document.querySelectorAll('.fold-in')].every((one) =>
   one.checkVisibility() && one.getBoundingClientRect().height > 40)
@@ -525,9 +644,12 @@ class Visitor:
                 self.incomplete[f"{rule}, {kind}"] += 1
         self.faults += [f"{where}: {one}" for one in seen]
 
+    def hold(self, measure: str) -> None:
+        self.faults += json.loads(str(self.say(measure)))
+
     def marks_stand(self) -> None:
         for measure in (MARKS, DRAWN):
-            self.faults += json.loads(str(self.say(measure)))
+            self.hold(measure)
 
     def shoot(self, path: Path) -> None:
         self.settle()
@@ -867,12 +989,16 @@ def columns_keep_their_names(visitor: Visitor, where: str) -> None:
         visitor.faults.append(f"{where}: by ear the columns are {heard[:4]}")
 
 
-def words_stay_whole(visitor: Visitor, where: str) -> None:
-    on_the_open_scorecard(visitor)
-    columns_keep_their_names(visitor, where)
+def words_hold(visitor: Visitor, where: str) -> None:
     broken = json.loads(str(visitor.say(BROKEN)))
     if broken:
         visitor.faults.append(f"{where}: words break, {broken[:3]}")
+
+
+def words_stay_whole(visitor: Visitor, where: str) -> None:
+    on_the_open_scorecard(visitor)
+    columns_keep_their_names(visitor, where)
+    words_hold(visitor, where)
     wide = visitor.say(WIDE)
     if wide != 0:
         visitor.faults.append(f"{where}, every fold open: {wide} px wide")
@@ -891,6 +1017,8 @@ def with_large_text(visitor: Visitor) -> None:
             (f"#/paper/{RECEIPT}/lineItems.0", "a line"),
             (f"#/paper/{FATURA}", "a paper of FATURA"),
             ("#/scorecard", "the scorecard"),
+            ("#/papers", "the papers"),
+            ("#/how", "how it works"),
             *((f"#/paper/{one}", "a long word in a name") for one in LONG_NAMES),
             (f"#/paper/{SECOND}/total", "an agreed value"),
         ):
@@ -903,7 +1031,7 @@ def with_large_text(visitor: Visitor) -> None:
         visitor.look(NARROWEST, "light")
         placed = json.loads(PLACED.read_text(encoding="utf-8"))
         papers = [f"#/paper/{paper['id']}" for paper in placed]
-        for address in ("", "#/scorecard", *papers):
+        for address in ("", "#/scorecard", "#/papers", "#/how", *papers):
             visitor.arrive(address)
             wide = visitor.say(WIDE)
             if wide != 0:
@@ -914,6 +1042,9 @@ def with_large_text(visitor: Visitor) -> None:
         for width in WIDTHS:
             visitor.look(width, "light")
             words_stay_whole(visitor, f"{width} px, text twice as large")
+            for address in ("#/papers", "#/how"):
+                visitor.arrive(address)
+                words_hold(visitor, f"{address}, {width} px, text twice as large")
             if width in STACKED_AND_NOT:
                 visitor.check("the scorecard with every fold open, text twice as large")
     finally:
@@ -998,6 +1129,9 @@ def in_forced_colours(visitor: Visitor) -> None:
     boxes_drawn(visitor, ".viewer", hold)
     visitor.arrive("#/scorecard")
     visitor.marks_stand()
+    for address in ("#/papers", "#/how"):
+        visitor.arrive(address)
+        visitor.expect(MARKED, f"{address}: a box is not seen in forced colours")
     visitor.look(DESK, "light")
 
 
@@ -1029,6 +1163,140 @@ def the_scorecard_on_paper(visitor: Visitor) -> None:
     visitor.browser.call("Emulation.setEmulatedMedia", media="print")
     visitor.expect(UNFOLDED.strip(), "a fold is not printed")
     visitor.browser.call("Emulation.setEmulatedMedia", media="")
+
+
+def came_to(visitor: Visitor, name: str, address: str, title: str) -> None:
+    visitor.arrive()
+    visitor.click(name, ".ways")
+    visitor.expect(f"location.hash === {json.dumps(address)}", f"no way to {name}")
+    visitor.expect(is_focused("h1"), f"the focus is not on the headline of {name}")
+    visitor.expect(
+        f"document.title === {json.dumps(f'{title} · Fair Copy')}",
+        f"{name} has another title",
+    )
+    visitor.check(name)
+
+
+def every_fold_open(visitor: Visitor) -> None:
+    for _ in range(MOST_TABS):
+        shut = visitor.say(
+            "[...document.querySelectorAll('main .fold:not([open]) > summary')]"
+            ".find((one) => one.checkVisibility())?.textContent.trim() ?? null"
+        )
+        if shut is None:
+            return
+        visitor.click(str(shut), ".fold:not([open])")
+    raise FailedRun("a fold stays shut")
+
+
+def pages_by_their_small_ones() -> list[tuple[str, str]]:
+    damage = json.loads(DAMAGED.read_text("utf-8"))
+    clean = damage["clean"]["large"]["picture"]
+    cuts = {one["id"]: one for one in json.loads(CUT_PAPERS.read_text("utf-8"))}
+    wrong = json.loads(WRONG_PAPERS.read_text("utf-8"))["papers"]
+    twice = [one for one in wrong if one["twice"] is not None]
+    return [
+        (clean, clean),
+        *(
+            (one["small"]["picture"], one["large"]["picture"])
+            for one in damage["pages"]
+        ),
+        *(
+            (
+                one["printed"]
+                if one in twice[1:]
+                else cuts[one["id"]]["cut"]["picture"],
+                cuts[one["id"]]["page"]["picture"],
+            )
+            for one in wrong
+        ),
+    ]
+
+
+def the_papers(visitor: Visitor) -> None:
+    came_to(visitor, "Papers", "#/papers", "Papers")
+    visitor.hold(CUTS % json.dumps(json.loads(CUT_PAPERS.read_text("utf-8"))))
+    visitor.hold(WHOLE)
+    visitor.hold(EACH_LARGE % json.dumps(pages_by_their_small_ones()))
+    visitor.expect(
+        ONE_AFTER_THE_OTHER.strip(),
+        "a page that is opened right after another is shut again",
+    )
+    every_fold_open(visitor)
+    visitor.check("the papers with the truth open")
+    visitor.click("Open large: Noise, heavy", ".kinds")
+    visitor.expect(LARGE, "a damaged page is not large")
+    visitor.check("a damaged page, large")
+    if visitor.say("innerWidth") == PHONE:
+        visitor.tab_to("Noise, heavy")
+        for _ in range(5):
+            visitor.key("ArrowRight")
+        visitor.until(f"{ASIDE} > 0", "the page moves sideways by the keys")
+    visitor.key("Escape")
+    visitor.settle()
+    visitor.expect(f"!{LARGE}", "the page stays large")
+    visitor.expect(
+        "document.activeElement.textContent.includes('Noise, heavy')",
+        "the focus is not back on the page that was opened",
+    )
+    visitor.click("Open the page large", ".others")
+    visitor.expect(
+        "document.querySelector('dialog figcaption').textContent.includes("
+        "'FATURA, CC BY 4.0')",
+        "a page of FATURA is large without its licence",
+    )
+    visitor.click("Back to the papers", "dialog")
+    visitor.expect(f"!{LARGE}", "the page of FATURA stays large")
+
+
+def room_of_pictures(visitor: Visitor, address: str) -> None:
+    try:
+        visitor.browser.call("Fetch.enable", patterns=[{"resourceType": "Image"}])
+        visitor.browser.call("Page.navigate", url="about:blank")
+        visitor.browser.call("Page.navigate", url=visitor.base + address)
+        visitor.until(
+            "document.querySelector('main img') !== null"
+            " && document.fonts.status === 'loaded'",
+            f"{address} without its pictures",
+        )
+        visitor.expect(
+            "[...document.images].every((one) => one.naturalWidth === 0)",
+            f"{address}: a picture came though it was held back",
+        )
+        room = json.loads(str(visitor.say(ROOM)))
+        visitor.browser.call("Page.navigate", url="about:blank")
+        visitor.until("location.href === 'about:blank'", f"the end of {address}")
+    finally:
+        visitor.browser.call("Fetch.disable")
+    visitor.arrive(address)
+    visitor.expect(
+        "[...document.querySelectorAll('main img')].every((one) =>"
+        " one.complete && one.naturalWidth > 0)",
+        f"{address}: a picture has not come",
+    )
+    taken = json.loads(str(visitor.say(ROOM)))
+    if room != taken:
+        visitor.faults.append(f"{address}: pictures move it, {room} to {taken}")
+
+
+def pictures_have_their_room(visitor: Visitor) -> None:
+    visitor.browser.call("Network.enable")
+    visitor.browser.call("Network.setCacheDisabled", cacheDisabled=True)
+    try:
+        for address in ("#/papers", "#/how"):
+            room_of_pictures(visitor, address)
+    finally:
+        visitor.browser.call("Network.setCacheDisabled", cacheDisabled=False)
+
+
+def how_it_works(visitor: Visitor) -> None:
+    came_to(visitor, "How it works", "#/how", "How it works")
+    placed = json.loads(WALKED.read_text("utf-8"))["placed"]
+    visitor.hold(PLACES % json.dumps(placed))
+    every_fold_open(visitor)
+    visitor.check("how it works with every fold open")
+    visitor.click("The papers", ".steps")
+    visitor.expect("location.hash === '#/papers'", "no way from there to the papers")
 
 
 def by_keys_alone(visitor: Visitor) -> None:
@@ -1099,6 +1367,8 @@ def every_width(visitor: Visitor) -> None:
         for address in (
             "",
             "#/scorecard",
+            "#/papers",
+            "#/how",
             *(f"#/paper/{one}" for one in (ON_HOLD, VIETNAMESE, FATURA)),
         ):
             visitor.arrive(address)
@@ -1116,6 +1386,9 @@ WAYS: tuple[Callable[[Visitor], None], ...] = (
     a_foreign_paper,
     nothing_to_lean_on,
     the_scorecard,
+    the_papers,
+    pictures_have_their_room,
+    how_it_works,
 )
 ONCE_A_WIDTH = (by_keys_alone, a_table_by_single_taps, two_tabs, every_paper)
 AT_THE_DESK = (boxes_on_their_print, in_forced_colours, the_scorecard_on_paper)
@@ -1184,6 +1457,14 @@ def on_the_open_scorecard(visitor: Visitor) -> None:
         visitor.click(fold, ".fold")
 
 
+def on_how_it_works(visitor: Visitor) -> None:
+    visitor.arrive("#/how")
+
+
+def on_the_papers(visitor: Visitor) -> None:
+    visitor.arrive("#/papers")
+
+
 def back_on_the_queue(visitor: Visitor) -> None:
     three_released(visitor)
     visitor.click("Back to the queue")
@@ -1207,6 +1488,14 @@ SHOTS: tuple[tuple[str, Callable[[Visitor], None], int, str, str], ...] = (
     ("15-scorecard-open", on_the_open_scorecard, DESK, "light", "generated"),
     ("16-scorecard", on_the_scorecard, DESK, "dark", "generated"),
     ("17-scorecard-open", on_the_open_scorecard, PHONE, "light", "generated"),
+    ("18-how", on_how_it_works, PHONE, "light", "generated"),
+    ("19-how", on_how_it_works, DESK, "light", "generated"),
+    ("20-how", on_how_it_works, PHONE, "dark", "generated"),
+    ("21-how", on_how_it_works, DESK, "dark", "generated"),
+    ("22-papers", on_the_papers, PHONE, "light", "FATURA"),
+    ("23-papers", on_the_papers, DESK, "light", "FATURA"),
+    ("24-papers", on_the_papers, PHONE, "dark", "FATURA"),
+    ("25-papers", on_the_papers, DESK, "dark", "FATURA"),
 )
 LICENCES = {"FATURA": "CC-BY-4.0", "generated": "MIT"}
 

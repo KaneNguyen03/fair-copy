@@ -8,8 +8,11 @@ evals/keys/
 evals/losses/
 evals/predictions/
 evals/results/
+evals/walk/
 evals/words/
 evals/answers/
 evals/invented/
 site/src/desk/*.json
 site/src/score/*.json
+site/src/walk/*.json
+site/src/gallery/*.json

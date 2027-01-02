@@ -17,6 +17,7 @@ from fair_copy_batch.desk.command import (
     places_text,
     words,
 )
+from fair_copy_batch.desk.gallery import wrong
 from fair_copy_batch.desk.pictures import (
     FOLDER,
     LICENCES,
@@ -158,7 +159,10 @@ def test_faturas_pictures_are_the_pinned_ones_unchanged() -> None:
     }
     read = pictures_read(words())
     names = list(faturas())
-    assert sorted(pinned) == sorted(fatura_file(one) for one in names)
+    in_the_gallery = [str(one["id"]) for one in wrong() if is_fatura(str(one["id"]))]
+    assert sorted(pinned) == sorted(
+        fatura_file(one) for one in (*names, *in_the_gallery)
+    )
     for name in names:
         picture = committed(page_name(name, 1))
         assert sha256(picture) == pinned[fatura_file(name)]

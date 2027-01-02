@@ -7,6 +7,7 @@ import "./styles/site.css";
 import "./styles/queue.css";
 import "./styles/paper.css";
 import "./styles/scorecard.css";
+import "./styles/gallery.css";
 
 const container = document.getElementById("root");
 if (container === null) {

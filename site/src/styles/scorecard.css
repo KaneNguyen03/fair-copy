@@ -1,7 +1,8 @@
 .ways {
   display: flex;
-  flex: 1;
-  gap: var(--space-5);
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
   font-size: var(--text-sm);
 }
 

@@ -60,8 +60,11 @@ const pageName = (address: Address, rows: readonly Row[]): string => {
     const { length } = leftOf(rows);
     return `Queue, ${length === 0 ? "every question answered" : `${counted(length, "paper")} left`}`;
   }
-  if (address.screen === "scorecard") {
-    return "Scorecard";
+  if (address.screen === "scorecard" || address.screen === "papers") {
+    return capital(address.screen);
+  }
+  if (address.screen === "how") {
+    return "How it works";
   }
   const row =
     address.screen === "paper"

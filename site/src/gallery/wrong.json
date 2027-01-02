@@ -1,0 +1,198 @@
+{
+ "papers": [
+  {
+   "id": "generated-000312",
+   "source": "generated",
+   "kind": "invoice",
+   "language": "en",
+   "damage": {
+    "kind": "noise",
+    "level": "medium"
+   },
+   "path": "lineItems.2.description",
+   "inA": "lineItems.2.description",
+   "line": 3,
+   "printed": "Pastries and biscuits, per person",
+   "a": "Pastries and biscuits, per.person",
+   "b": "Pastries and biscuits, per.person",
+   "twice": null
+  },
+  {
+   "id": "generated-vn1-000015",
+   "source": "generated",
+   "kind": "vn1",
+   "language": "vi",
+   "damage": {
+    "kind": "tilt",
+    "level": "heavy"
+   },
+   "path": "lineItems.0.quantity",
+   "inA": "lineItems.0.quantity",
+   "line": null,
+   "printed": null,
+   "a": "1",
+   "b": "1",
+   "twice": null
+  },
+  {
+   "id": "generated-vn1-000087",
+   "source": "generated",
+   "kind": "vn1",
+   "language": "vi",
+   "damage": {
+    "kind": "camera",
+    "level": "light"
+   },
+   "path": "lineItems.7.description",
+   "inA": "lineItems.7.description",
+   "line": 8,
+   "printed": "Máy in đa năng (in, scan, photocopy)",
+   "a": "Máy in da năng (in, scan, photocopy)",
+   "b": "Máy in da năng (in, scan, photocopy)",
+   "twice": null
+  },
+  {
+   "id": "generated-vn1-000102",
+   "source": "generated",
+   "kind": "vn1",
+   "language": "vi",
+   "damage": {
+    "kind": "noise",
+    "level": "medium"
+   },
+   "path": "lineItems.0.quantity",
+   "inA": "lineItems.0.quantity",
+   "line": 1,
+   "printed": "2",
+   "a": "1",
+   "b": "1",
+   "twice": null
+  },
+  {
+   "id": "fatura-48-053",
+   "source": "fatura",
+   "kind": "fatura",
+   "language": "en",
+   "damage": null,
+   "path": "amountDue",
+   "inA": "amountDue",
+   "line": null,
+   "printed": "95.87 $",
+   "a": "95.87",
+   "b": "95.87",
+   "twice": {
+    "label": "BALANCE DUE",
+    "amount": "95.87 USD"
+   }
+  },
+  {
+   "id": "fatura-48-067",
+   "source": "fatura",
+   "kind": "fatura",
+   "language": "en",
+   "damage": null,
+   "path": "amountDue",
+   "inA": "amountDue",
+   "line": null,
+   "printed": "449.83 $",
+   "a": "449.83",
+   "b": "449.83",
+   "twice": {
+    "label": "BALANCE DUE",
+    "amount": "449.83 USD"
+   }
+  },
+  {
+   "id": "fatura-48-088",
+   "source": "fatura",
+   "kind": "fatura",
+   "language": "en",
+   "damage": null,
+   "path": "amountDue",
+   "inA": "amountDue",
+   "line": null,
+   "printed": "445.48 $",
+   "a": "445.48",
+   "b": "445.48",
+   "twice": {
+    "label": "BALANCE DUE",
+    "amount": "445.48 USD"
+   }
+  },
+  {
+   "id": "fatura-48-153",
+   "source": "fatura",
+   "kind": "fatura",
+   "language": "en",
+   "damage": null,
+   "path": "amountDue",
+   "inA": "amountDue",
+   "line": null,
+   "printed": "449.84 $",
+   "a": "449.84",
+   "b": "449.84",
+   "twice": {
+    "label": "BALANCE DUE",
+    "amount": "449.84 USD"
+   }
+  },
+  {
+   "id": "fatura-48-190",
+   "source": "fatura",
+   "kind": "fatura",
+   "language": "en",
+   "damage": null,
+   "path": "amountDue",
+   "inA": "amountDue",
+   "line": null,
+   "printed": "925.17 USD",
+   "a": "925.17 USD",
+   "b": "925.17",
+   "twice": {
+    "label": "BALANCE DUE",
+    "amount": "925.17 USD"
+   }
+  },
+  {
+   "id": "fatura-48-196",
+   "source": "fatura",
+   "kind": "fatura",
+   "language": "en",
+   "damage": null,
+   "path": "amountDue",
+   "inA": "amountDue",
+   "line": null,
+   "printed": "613.42 $",
+   "a": "613.42",
+   "b": "613.42",
+   "twice": {
+    "label": "BALANCE DUE",
+    "amount": "613.42 USD"
+   }
+  }
+ ],
+ "of": {
+  "papers": 200,
+  "passed": 6733,
+  "untold": 3,
+  "withoutALabel": 453,
+  "unsure": 262,
+  "unsureAndOther": 0
+ },
+ "numbered": {
+  "papers": 46,
+  "passed": 2,
+  "byOneReader": 8
+ },
+ "questions": {
+  "papers": 150,
+  "half": 8
+ },
+ "receipts": {
+  "papers": 100,
+  "wrong": 11,
+  "passed": 503,
+  "faults": 15,
+  "printedAsAdditions": 10
+ }
+}

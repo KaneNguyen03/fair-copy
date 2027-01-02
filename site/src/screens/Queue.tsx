@@ -277,7 +277,8 @@ export const Queue = ({ rows }: { rows: readonly Row[] }) => {
             become one. So they prove nothing about new papers;{" "}
             <a href={scorecardAt}>the scorecard</a> says what others showed.{" "}
             <a href={rulePage}>A rule written before the draw</a> picked them,
-            not their looks. Our own papers and the shop's records are invented.
+            not their looks. Our own papers are invented, as the shop's records
+            are, and drawn by this project, MIT.
           </p>
           <p id="credit" ref={credit} tabIndex={-1}>
             <Attribution />

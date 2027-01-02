@@ -223,7 +223,7 @@ const decisionIs =
   ({ settled }: Seen): boolean =>
     settled.decided?.decision === decision;
 
-const middle = (numbers: readonly number[]): number =>
+export const middle = (numbers: readonly number[]): number =>
   numbers.toSorted((one, other) => one - other)[
     Math.floor((numbers.length - 1) / 2)
   ] ?? 0;

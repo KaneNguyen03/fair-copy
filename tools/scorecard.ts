@@ -10,6 +10,8 @@ import {
   wilson,
 } from "../evals/src/intervals.ts";
 import {
+  type Alone,
+  aloneOn,
   type ByReader,
   damageLevels,
   type Figure,
@@ -24,6 +26,7 @@ import {
   sourceNames,
   type WithoutShare,
 } from "../site/src/score/figures.ts";
+import type { Alone as AloneCounted } from "./alone.ts";
 import { everyOne } from "./confidence.ts";
 
 type Files = {
@@ -125,6 +128,8 @@ export type Inputs = {
     choice: { tried: { all: { papers: number } }[] };
   };
   sets: { split: string; state?: string }[];
+  alone: AloneCounted;
+  bOnCalibration: Results;
   additions: AdditionsFile | null;
   opened: Figures["opened"];
 };
@@ -147,6 +152,8 @@ export const inputs = (): Inputs => ({
   reconciled: result("reconcile-test"),
   choice: result("merge-choice"),
   sets: json("docs/golden/sets.json"),
+  alone: result("alone-calibration"),
+  bOnCalibration: result("extractor-b-calibration"),
   additions: existsSync(`${results}/additions.json`)
     ? result("additions")
     : null,
@@ -461,6 +468,109 @@ const recordsOn = (given: Inputs): Figures["records"] => {
   };
 };
 
+const allPapers = "all papers";
+const ownScores = {
+  a: "lowest score of its lines",
+  b: "lowest probability inside it",
+} as const;
+const nearlyAsMuch = 0.9;
+
+const aloneBesideBoth = (given: Inputs): Alone => {
+  const { rows } = given.alone;
+  const both = (group: string): Group =>
+    found(given.confidence.calibration.groups[group], group);
+  const misses = ({ right, of }: Counted): boolean =>
+    of > 0 && right / of > given.choice.aim;
+  for (const { reader, papers, drawnOn, inParts } of rows) {
+    const { coverage } = both(papers);
+    const { passes, faults } = inParts;
+    if (passes.of !== coverage.of) {
+      throw new Refused("one reader alone was counted on other values");
+    }
+    if (!misses(faults) && passes.right >= nearlyAsMuch * coverage.right) {
+      throw new Refused(
+        "one reader alone could let nearly as much pass as both, and the page does not say so",
+      );
+    }
+    const isAsSaid =
+      reader === "a"
+        ? misses(faults) && passes.right < coverage.right
+        : passes.right === 0;
+    if (drawnOn === allPapers && papers === allPapers && !isAsSaid) {
+      throw new Refused(
+        "the page says that A alone misses the aim and B alone lets nothing pass, and one does not",
+      );
+    }
+  }
+  const on = (name: (typeof aloneOn)[number]): Alone["all"] => {
+    const group = name === "all" ? allPapers : slices[name].group;
+    const drawnOn = name === "all" ? allPapers : "its own source";
+    const beside = (
+      what: "passes" | "faults",
+      scored: "coverage" | "faultAmongAccepted",
+    ): ByReader =>
+      byReader((reader) => {
+        const which = `${what}, ${engines[reader]}, on calibration, ${name}`;
+        const figure =
+          reader === "merge"
+            ? both(group)[scored]
+            : found(
+                rows.find(
+                  (row) =>
+                    row.reader === reader &&
+                    row.score === ownScores[reader] &&
+                    row.papers === group &&
+                    row.drawnOn === drawnOn,
+                ),
+                which,
+              ).inParts[what];
+        return figure.of === 0
+          ? { right: 0, of: 0, why: "nothing passes" }
+          : figureOf(figure, which);
+      });
+    return {
+      passes: beside("passes", "coverage"),
+      faults: beside("faults", "faultAmongAccepted"),
+    };
+  };
+  return {
+    all: on("all"),
+    cord: on("cord"),
+    fatura: on("fatura"),
+    ours: on("ours"),
+  };
+};
+
+const aOnOurs = ({ alone, confidence }: Inputs): Figures["aOnOurs"] => {
+  const groups = alone.aOnOurGroups;
+  const [largest] = groups;
+  const vietnamese = groups.filter(({ languages }) => languages.includes("vi"));
+  const [only] = vietnamese;
+  const { papers } = found(
+    confidence.calibration.groups[slices.vietnamese.group],
+    slices.vietnamese.group,
+  );
+  if (
+    largest?.languages.join() !== "en" ||
+    only?.languages.join() !== "vi" ||
+    only.papers !== papers
+  ) {
+    throw new Refused(
+      "the page tells A's faults by a Vietnamese and an English group, and the groups are others",
+    );
+  }
+  const faultsOn = ({ faults }: typeof only): Share =>
+    shareOf(faults, "A's faults on a group of ours");
+  return {
+    vietnamese: { papers, faults: faultsOn(only) },
+    largest: {
+      papers: largest.papers,
+      passes: shareOf(largest.passes, "what A alone lets pass of a group"),
+      faults: faultsOn(largest),
+    },
+  };
+};
+
 const fieldsOn = (given: Inputs): Figures["fields"] =>
   fieldOrder.flatMap((field) => {
     const on = (name: SourceName): Figure => {
@@ -580,7 +690,15 @@ export const figures = (given: Inputs): Figures => {
       test: told.test?.printed ?? null,
       calibration: told.calibration?.printed ?? null,
     },
-    withoutB: without("b"),
+    withoutB: {
+      test: without("b"),
+      calibration: found(
+        given.bOnCalibration.splits["calibration"],
+        "calibration, b",
+      ).withoutReading,
+    },
+    alone: aloneBesideBoth(given),
+    aOnOurs: aOnOurs(given),
     records: recordsOn(given),
     opened: given.opened,
     fields: fieldsOn(given),
