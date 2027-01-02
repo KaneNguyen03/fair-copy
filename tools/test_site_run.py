@@ -42,6 +42,9 @@ class StoppedHalfway:
     def call(self, method: str, **given: object) -> None:
         self.calls.append((method, given))
 
+    def arrive(self) -> None:
+        self.calls = []
+
     def until(self, expression: str, what: str) -> None:
         raise FailedRun(f"{expression} {what}")
 

@@ -1,5 +1,6 @@
 import type { FormEvent, ReactNode } from "react";
 import { paperAt } from "../desk/address.ts";
+import { smallPicture } from "../desk/data.ts";
 import {
   type Answer,
   type Answers,
@@ -210,10 +211,7 @@ const Sight = ({ work, path }: { work: Work; path: string }) => {
   ) : (
     <div className="no-place">
       <a className="no-place-page" href={large}>
-        <img
-          src={`papers/${placed.small}`}
-          alt="The whole page, open it large"
-        />
+        <img {...smallPicture(placed)} alt="The whole page, open it large" />
       </a>
       <p>
         No place is known for this one: only reader A names places.{" "}

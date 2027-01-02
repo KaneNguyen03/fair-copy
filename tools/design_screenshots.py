@@ -32,6 +32,10 @@ shots = (
 )
 
 
+class ThrownInThePage(RuntimeError):
+    pass
+
+
 class Browser:
     def __init__(self, binary: str, profile: str) -> None:
         commands_read, self.commands = os.pipe()
@@ -94,6 +98,11 @@ class Browser:
             awaitPromise=True,
             returnByValue=True,
         )
+        if "exceptionDetails" in result:
+            thrown = result["exceptionDetails"]
+            raise ThrownInThePage(
+                thrown.get("exception", {}).get("description") or thrown["text"]
+            )
         return result["result"].get("value")
 
     def shoot(self, page: Path, width: int, scheme: str) -> bytes:

@@ -400,6 +400,39 @@ Those that begin with "browser" were held against the run. Two were green at fir
 
 `core/`, `evals/` and `db/` did not move.
 
+## The room of the small pictures, on 2 January 2027
+
+The queue's small pictures and the small page of the review had no size of their own, so they took no room until they had come. At 1,280 pixels the queue then grew from 2,652 to 2,898 pixels under the visitor. On a phone its height stayed, but the three papers at its head and the sixteen beside the rows came up from nearly nothing. The page beside the questions has its size, and a cut stands in a box with a fixed ratio; neither moved.
+
+Each small picture has the width and height of its first page now, from `placed.json`. The ratio differs from its own by less than half a pixel at any size it is shown.
+
+`pictures_have_their_room` in `tools/site_run.py` holds back every picture and measures the height of the page and the room of each picture, and again when all have come. It walked "Papers" and "How it works" before, and walks the queue and one review screen as well, at a question with a cut and at one without a place. On the old pages, rounded to pixels:
+
+| Where                                      | Width | Held back                         | When all have come |
+| ------------------------------------------ | ----- | --------------------------------- | ------------------ |
+| the queue, its height                      | 1,280 | 2,652                             | 2,898              |
+| its three papers at the head               | 1,280 | 24, 21 and 4                      | 306, 272 and 348   |
+| the same                                   | 390   | 17, 14 and 3                      | 208, 184 and 236   |
+| its sixteen small pictures                 | both  | 0                                 | 68, one of them 60 |
+| the review, the small page in the head     | 390   | 0                                 | 153                |
+| the review, the small page without a place | 390   | 0, and the page 37 pixels shorter | 102                |
+
+From 1,024 pixels on the review shows neither small page, since the whole one stands beside the questions. After the change nothing differs at either width. The 25 pictures in `docs/screens/` were taken again and are the same byte for byte.
+
+### An error inside the page is no answer
+
+`Browser.evaluate` in `tools/design_screenshots.py` gave back nothing when the page threw an error, and a step that asked for a list of faults took that for none. It raises now, and the run names the step and the error and goes on with the next. Both who use it were looked at: the run asks through `Visitor.say` alone, and the screenshots of the mock-ups ask four plain questions that cannot throw. The whole run was walked once with it, 168 states in 341 seconds: no step that was green turned red. The twelve screenshots of the mock-ups come out the same byte for byte.
+
+| Planted                                      | Red | The first of them                                                                           |
+| -------------------------------------------- | --- | ------------------------------------------------------------------------------------------- |
+| the small pictures lose their size           | 4   | #/: pictures move it                                                                        |
+| the page beside the questions loses its size | 2   | #/paper/generated-vn1-000095: pictures move it, from 0 to 917                               |
+| a cut takes its height from its picture      | 2   | #/paper/generated-vn1-000095: pictures move it, and the page grows from 2,322 to 3,370      |
+| a step of the run throws inside the page     | 1   | the_papers ends: the page threw TypeError: Cannot read properties of null (reading 'click') |
+| `evaluate` takes an error for an answer      | 1   | test_an_error_in_the_page_is_raised_and_not_taken_for_an_answer                             |
+
+A cut without its ratio was planted first and stayed green in this step: it has no height before or after, so nothing moves. The step on the boxes names it, "shows other print".
+
 ## Not verified
 
 - Nobody has used the page with a screen reader.

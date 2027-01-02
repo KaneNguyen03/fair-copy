@@ -1,6 +1,6 @@
 import { type MouseEvent, useRef } from "react";
 import { paperAt, scorecardAt } from "../desk/address.ts";
-import { drawn, placedBy } from "../desk/data.ts";
+import { drawn, placedBy, smallPicture } from "../desk/data.ts";
 import {
   capital,
   counted,
@@ -26,9 +26,6 @@ const firstOnHold = "generated-000372";
 const rulePage =
   "https://github.com/KaneNguyen03/fair-copy/blob/main/docs/screens.md";
 
-const smallPicture = (id: string): string =>
-  `papers/${placedBy.get(id)?.small ?? ""}`;
-
 const DeskPapers = ({ rows }: { rows: readonly Row[] }) => (
   <ul className="desk">
     {onTheDesk.flatMap((id) => {
@@ -41,7 +38,7 @@ const DeskPapers = ({ rows }: { rows: readonly Row[] }) => (
         <li key={id} className={`desk-paper desk-${paper.kind}`}>
           <a href={paperAt(id)}>
             <img
-              src={smallPicture(id)}
+              {...smallPicture(placedBy.get(id))}
               alt={`${kindOf(paper)}, ${damageOf(paper) ?? "clean"}`}
             />
             <Stamp standing={settled.standing} isLarge />
@@ -122,7 +119,7 @@ const PaperRow = ({
     <li className="row">
       <img
         className="thumb"
-        src={smallPicture(paper.id)}
+        {...smallPicture(placedBy.get(paper.id))}
         alt=""
         loading="lazy"
       />
