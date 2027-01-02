@@ -6,6 +6,8 @@ from alone_again import (
     groups_reported,
     paired,
     parts_of,
+    passed_where_unsure,
+    read,
     reported,
     same,
     threshold,
@@ -58,3 +60,8 @@ def test_a_group_stays_in_one_part() -> None:
 def test_every_row_of_the_report_is_counted_again() -> None:
     assert counted_again() == reported()
     assert groups_again() == groups_reported()
+
+
+def test_what_passed_where_damage_may_hide_it_is_counted_again() -> None:
+    of = read("site/src/gallery/wrong.json")["of"]
+    assert passed_where_unsure() == (of["unsure"], of["unsureAndOther"])

@@ -16,7 +16,9 @@ import {
   spelled,
 } from "../desk/labels.ts";
 import { around } from "../desk/region.ts";
+import { gallery } from "../gallery/data.ts";
 import { kindsOfDamage } from "../gallery/words.ts";
+import { figures } from "../score/data.ts";
 import { grouped } from "../score/words.ts";
 import { type Followed, followed } from "../walk/data.ts";
 import { Stamp } from "./Marks.tsx";
@@ -28,23 +30,27 @@ const file = (path: string): string => `${repository}blob/main/${path}`;
 const ThePage = ({
   one: { placed },
   alt,
+  isCut = false,
   children,
 }: {
   one: Followed;
   alt: string;
+  isCut?: boolean;
   children?: ReactNode;
 }) => {
   const [page] = placed.pages;
   return page === undefined ? null : (
-    <figure className="how-page">
-      <div className="sheet">
-        <img
-          src={`gallery/${page.picture}`}
-          width={page.width}
-          height={page.height}
-          alt={alt}
-        />
-        {children}
+    <figure className={isCut ? "how-page how-page-cut" : "how-page"}>
+      <div className="how-window">
+        <div className="sheet">
+          <img
+            src={`gallery/${page.picture}`}
+            width={page.width}
+            height={page.height}
+            alt={alt}
+          />
+          {children}
+        </div>
       </div>
       <figcaption className="small muted">
         <SourceOf source="generated" />
@@ -81,8 +87,33 @@ const wrongOn = ({ outcome }: Followed): string[] =>
     .filter(({ verdict }) => verdict === "wrong" || verdict === "invented")
     .map(({ path }) => path);
 
+const onceAnswered = "Once the person has answered that none is printed";
+
+const Stamps = ({
+  first,
+  one: { settled, answered },
+}: {
+  first: string;
+  one: Followed;
+}) => (
+  <dl className="how-ends">
+    <div>
+      <dt>{first}</dt>
+      <dd>
+        <Stamp standing={settled.standing} />
+      </dd>
+    </div>
+    <div>
+      <dt>{onceAnswered}</dt>
+      <dd>
+        <Stamp standing={answered.standing} />
+      </dd>
+    </div>
+  </dl>
+);
+
 const Head = ({ one }: { one: Followed }) => {
-  const { opened, settled, answered } = one;
+  const { opened, settled } = one;
   const passed = opened.accepted.size;
   const wrong = wrongOn(one).filter((path) => opened.accepted.has(path)).length;
   return (
@@ -96,24 +127,18 @@ const Head = ({ one }: { one: Followed }) => {
               : `${String(passed)} values passed, and ${spelled(wrong)} of them ${wrong === 1 ? "is" : "are"} wrong.`}
           </em>
         </h1>
-        <p className="lede">
-          Each step below shows what came out of it for this one paper. Nothing
-          was made up for this page.
+        {settled.open.some(({ path }) => path === "series") ? (
+          <p className="lede">
+            Two programs, A and B, read it. B also gave a series, the symbol
+            that Vietnamese VAT invoices print beside their number. This invoice
+            prints none, and A gave none. So a person is asked.
+          </p>
+        ) : null}
+        <Stamps first="The decision" one={one} />
+        <p>
+          The invoice and the shop's records are invented. What each step gave
+          is what the programs really gave, though not all on one day.
         </p>
-        <dl className="how-ends">
-          <div>
-            <dt>The decision</dt>
-            <dd>
-              <Stamp standing={settled.standing} />
-            </dd>
-          </div>
-          <div>
-            <dt>When the person has answered</dt>
-            <dd>
-              <Stamp standing={answered.standing} />
-            </dd>
-          </div>
-        </dl>
       </div>
       <ThePage one={one} alt="The invoice, with a shadow over half of it" />
     </div>
@@ -136,7 +161,8 @@ const Step = ({
     <div className="step-in">
       {children}
       <p className="small muted">
-        <a href={file(code)}>Its code</a> · <a href={file(doc)}>Its document</a>
+        <a href={file(code)}>Code of this step</a>,{" "}
+        <a href={file(doc)}>notes on this step</a>.
       </p>
     </div>
   </li>
@@ -162,37 +188,25 @@ const Drawn = ({ seed, paper, readable }: Followed) => {
   );
 };
 
-const Door = ({ door }: Followed) => (
+const FileChecked = ({ door }: Followed) => (
   <Step
-    title="The door"
+    title="The file is checked"
     code="batch/src/fair_copy_batch/guard/door.py"
     doc="docs/guard.md"
   >
     <p>
-      A file is looked at before any program opens it, and it is opened in a
-      process of its own first. This door was built on 31 December 2026, after
-      both programs had read this paper. Shown the same picture since, it let it
-      in. What it saw:
+      A file can be broken, enormous or something else than it says. So its
+      first bytes, its size and its measures are looked at before any program
+      opens it, and it is opened in a process of its own first. This one is a{" "}
+      {door.kind.toUpperCase()} of {grouped(door.bytes)} bytes and{" "}
+      {grouped(door.width)} by {grouped(door.height)} pixels; up to{" "}
+      {grouped(door.mostBytes)} bytes and {grouped(door.mostPixels)} pixels may
+      pass.
     </p>
-    <dl className="facts">
-      <div>
-        <dt>Kind</dt>
-        <dd>{door.kind.toUpperCase()}, by its first bytes</dd>
-      </div>
-      <div>
-        <dt>Size</dt>
-        <dd>
-          {grouped(door.bytes)} bytes, of at most {grouped(door.mostBytes)}
-        </dd>
-      </div>
-      <div>
-        <dt>Pixels</dt>
-        <dd>
-          {grouped(door.width)} by {grouped(door.height)}, of at most{" "}
-          {grouped(door.mostPixels)} in all
-        </dd>
-      </div>
-    </dl>
+    <p className="small muted">
+      This check was built on 31 December 2026, after both programs had read the
+      invoice. It has let the same picture in since.
+    </p>
   </Step>
 );
 
@@ -216,7 +230,8 @@ const ReadByA = ({ one }: { one: Followed }) => (
     </p>
     <ThePage
       one={one}
-      alt={`The invoice, with a box around the print of each value that A gives`}
+      isCut
+      alt="The printed part of the invoice, with a box around the print of each value that A gives"
     >
       <BoxesOfA one={one} />
     </ThePage>
@@ -246,8 +261,8 @@ const ReadByB = ({ one }: { one: Followed }) => {
         A's words, and filled in one form, the same for every paper. It gave{" "}
         {counted(given.length, "value")}. It was least sure of the{" "}
         {pathLabel(path, "invoice").toLowerCase()}: the lowest probability in it
-        is {lowest.toFixed(2)}, where 1 is certain. It read the paper on{" "}
-        {dayOf(one.runs.b.started)}, in{" "}
+        is {lowest.toFixed(2)}, where 1 is certain. That figure plays no part in
+        the decision. It read the paper on {dayOf(one.runs.b.started)}, in{" "}
         <a href={runAt(one.runs.b)}>another run</a>.
       </p>
       <details className="fold">
@@ -263,6 +278,11 @@ const ReadByB = ({ one }: { one: Followed }) => {
 };
 
 const textIn = (field: AnyField | null): string | null => field?.text ?? null;
+
+const isTheNumberAgain = (path: string, { paper }: Followed): boolean =>
+  path !== "number" &&
+  textIn(fieldAt(paper.readings.b, path)) ===
+    textIn(fieldAt(paper.readings.b, "number"));
 
 const Merged = ({ one }: { one: Followed }) => {
   const { opened } = one;
@@ -284,7 +304,10 @@ const Merged = ({ one }: { one: Followed }) => {
             <dt>{pathLabel(path, "invoice")}, asked</dt>
             <dd>
               A gives {textIn(inA) ?? "none"}, B gives{" "}
-              <span className="figure">{textIn(inB) ?? "none"}</span>
+              <span className="figure">{textIn(inB) ?? "none"}</span>.
+              {isTheNumberAgain(path, one)
+                ? " That is the invoice number once more, and no series. The person answers that none is printed."
+                : null}
             </dd>
           </div>
         ))}
@@ -379,6 +402,11 @@ const Held = ({ one }: { one: Followed }) => {
   const on = (path: string): string =>
     textIn(fieldAt(settled.document, path)) ?? "none";
   const reasons = settled.decided?.reasons ?? [];
+  const isOtherName =
+    supplier !== undefined &&
+    supplier.name !== on("supplierName") &&
+    supplier.bankAccount?.replaceAll(" ", "") ===
+      on("bankAccount").replaceAll(" ", "");
   const rows: [string, ReactNode, ReactNode][] = [
     [
       "Supplier",
@@ -432,15 +460,8 @@ const Held = ({ one }: { one: Followed }) => {
       doc="docs/reconcile.md"
     >
       <p>
-        The shop's records are invented too. A supplier is found by its tax
-        number, and by its name only where no number helps.
-        {supplier !== undefined && supplier.name !== on("supplierName") ? (
-          <>
-            {" "}
-            Here the number is on record under another firm's name, and that is
-            one of the traps we set. The rule goes by the number.
-          </>
-        ) : null}
+        A supplier is found by its tax number, and by its name only where no
+        number helps.
       </p>
       <table className="truth-table">
         <thead>
@@ -460,13 +481,46 @@ const Held = ({ one }: { one: Followed }) => {
           ))}
         </tbody>
       </table>
+      {isOtherName ? (
+        <p>
+          <strong>The names differ, and the rule lets that pass,</strong> since
+          the tax number and the bank account are the ones on record. We set
+          this trap on purpose. It tests that a supplier is found by its number
+          and not by its name, and the right outcome is a match. The other name
+          is reported nowhere, and a bookkeeper may want to know of it.
+        </p>
+      ) : null}
       <p>
-        <strong>
-          {reasons.length === 0
-            ? "Nothing in the records speaks against it."
-            : `${capital(spelled(reasons.length))} of the rules ${reasons.length === 1 ? "speaks" : "speak"} against it.`}
-        </strong>
+        {reasons.length === 0
+          ? "None of the rules objects."
+          : `${capital(spelled(reasons.length))} of the rules ${reasons.length === 1 ? "objects" : "object"}.`}
       </p>
+    </Step>
+  );
+};
+
+const Decided = ({ one }: { one: Followed }) => {
+  const { open, marks, decided } = one.settled;
+  const objections = decided?.reasons.length ?? 0;
+  return (
+    <Step
+      title="The decision"
+      code="site/src/desk/clerk.ts"
+      doc="docs/screens.md"
+    >
+      <p>
+        {marks.length === 0 && objections === 0 && open.length > 0 ? (
+          <>
+            {capital(spelled(open.length))}{" "}
+            {open.length === 1 ? "reading is" : "readings are"} open, and that
+            alone sends the invoice to a person.{" "}
+          </>
+        ) : null}
+        A mark in step 6 or an objection in step 7 would have done the same. The
+        gravest objections, such as another bank account than the one on record,
+        put an invoice on hold.
+      </p>
+      <Stamps first="Now" one={one} />
     </Step>
   );
 };
@@ -499,9 +553,11 @@ const Truth = ({ one }: { one: Followed }) => {
         <strong>That is what the program costs on a good paper.</strong>
       </p>
       <p>
-        One paper proves nothing. <a href={scorecardAt}>The scorecard</a> counts
-        150 others, and <a href={papersAt}>the papers</a> show every one on
-        which something wrong did pass.
+        One paper proves nothing. <a href={scorecardAt}>The scorecard</a> counts{" "}
+        {figures.papers.read} others. <a href={papersAt}>The papers</a> show{" "}
+        {spelled(gallery.papers.length)} others, from calibration, on which a
+        value passed that our key calls wrong. Those on real receipts are
+        counted there and not shown.
       </p>
     </Step>
   );
@@ -512,12 +568,13 @@ export const How = ({ one = followed() }: { one?: Followed }) => (
     <Head one={one} />
     <ol className="steps">
       <Drawn {...one} />
-      <Door {...one} />
+      <FileChecked {...one} />
       <ReadByA one={one} />
       <ReadByB one={one} />
       <Merged one={one} />
       <Checked {...one} />
       <Held one={one} />
+      <Decided one={one} />
       <Truth one={one} />
     </ol>
   </>

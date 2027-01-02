@@ -21,6 +21,7 @@ export type Gallery = {
     untold: number;
     withoutALabel: number;
     unsure: number;
+    unsureAndOther: number;
   };
   numbered: { papers: number; passed: number; byOneReader: number };
   receipts: {
@@ -49,6 +50,7 @@ export type Damaged = {
   small: Picture;
   large: Picture;
   surely: number;
+  isRead: boolean;
 };
 export type Damage = {
   id: string;

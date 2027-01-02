@@ -13,6 +13,7 @@ import {
   printedOn,
   spotOf,
 } from "../gallery/words.ts";
+import { walk } from "../walk/data.ts";
 import { LargePage, Papers } from "./Papers.tsx";
 
 const shelf = {
@@ -44,21 +45,15 @@ const cardOf = (id: string): string =>
   )[0] ?? "";
 
 describe("the papers", () => {
-  it("open with every fault, its bounds, and the worse figure beneath", () => {
+  it("open with every fault, and with both shares on one base", () => {
     expect(page).toContain(
       "On ten of the 200 papers that may be shown, a value passed that our answer key calls wrong, and nobody was asked. Here are all ten.",
-    );
-    expect(page).toContain(
-      "On 100 real receipts, which are not shown, it happened on 11: 15 of 503 values, and at least 10 of these are printed on the receipt as additions, for which our key has no place.",
     );
     expect(page).toContain(
       "Four are on papers of our own, misread or made up. Six are on papers of FATURA, a public set of invented invoices: the amount is read rightly and given under two names, and the key has one of them.",
     );
     expect(page).toContain(
-      "Another 715 values passed there that the key cannot judge: 453 on FATURA, whose key has no label for them, such as the lines of its tables, and 262 on our own papers, where damage may have made the value unreadable.",
-    );
-    expect(page).toContain(
-      "The ten are 10 of the 6,733 values that passed and that the key can judge. 3 printed values are given by neither program, and nobody is asked about them.",
+      "Of the values that passed and that the key can judge, it is wrong: On these 200 papers 10 of 6,733 On 100 real receipts 15 of 503, and at least 10 of these 15 are printed on the receipt as additions, such as a choice of sauce, for which our key has no place",
     );
   });
 
@@ -68,7 +63,31 @@ describe("the papers", () => {
     expect(told).toBeLessThan(page.indexOf("A reads"));
     expect(page).toContain("The key is the list of right answers.");
     expect(page).toContain(
-      "These are calibration papers: on these 200 it was chosen when a value may pass.",
+      "We set the rule for passing on these same papers, so expect more faults on new ones. The scorecard has the test.",
+    );
+  });
+
+  it("say after the ten what they leave out, the worst of it first", () => {
+    const left = some(html.split('<dl class="left-out">')[1]).split("</dl>")[0];
+    expect(html.indexOf('class="left-out"')).toBeGreaterThan(
+      html.indexOf("The same on five more"),
+    );
+    expect(page).toContain("What the ten leave out");
+    expect(
+      wordsOf(some(left))
+        .split(/(?= \d[\d,]* (?:printed )?values )/u)
+        .map((part) => part.trim()),
+    ).toEqual([
+      "3 printed values Neither program gives them, and nobody is asked about them.",
+      "453 values on FATURA They passed, and its key has no label for them, such as the lines of its tables. So nobody can say whether they are right.",
+      "262 values on our own papers They passed where damage may have made the value unreadable. We drew these papers and know what was printed: all 262 are what was printed. The scorecard leaves such places out all the same, right or wrong, since a program that gives nothing there may be doing the right thing.",
+    ]);
+    const other: Gallery = {
+      ...gallery,
+      of: { ...gallery.of, unsureAndOther: 4 },
+    };
+    expect(wordsOf(renderToStaticMarkup(<Papers all={other} />))).toContain(
+      "know what was printed: 4 of them are not what was printed.",
     );
   });
 
@@ -160,7 +179,7 @@ describe("the papers", () => {
   it("show no receipt, and say why, and what passed on them", () => {
     expect(html).not.toMatch(/cord-/u);
     expect(page).toContain(
-      "They are photographs of real purchases, and Kane Nguyen, whose project this is, has not yet approved showing any of them. On 11 of them a value passed that counts as a fault: 15 of 503 values, and at least 10 of these are printed on the receipt as additions, such as a choice of sauce, for which our key has no place.",
+      "They are photographs of real people's purchases. Their licence would allow showing them, and none is shown before Kane Nguyen, whose project this is, has checked it for personal details. The 15 values that count as wrong stand on 11 of them.",
     );
   });
 });
@@ -168,13 +187,23 @@ describe("the papers", () => {
 describe("the damaged invoice", () => {
   const section = some(html.split('aria-labelledby="damaged"')[1]);
 
-  it("says first that nobody has read its pages", () => {
+  it("says first which of its pages the programs have read", () => {
     const said = wordsOf(section);
-    expect(said.indexOf("No program has read these 27 pages.")).toBeLessThan(
-      said.indexOf("22 values"),
+    expect(said).toContain(
+      "The programs have read one of these 27 pages, the medium shadow: How it works follows it. The others show what our software does to one invented invoice: nine kinds of damage at three levels.",
     );
+    expect(
+      damage.pages
+        .filter(({ isRead }) => isRead)
+        .map(({ kind, level }) => ({ kind, level })),
+    ).toEqual([
+      { kind: walk.paper.damage?.kind, level: walk.paper.damage?.level },
+    ]);
     expect(said).toContain(
       "The number under four of them is our rule's estimate of how many of the 22 values can surely still be read. It may be too strict. All the others keep 22.",
+    );
+    expect(said).toContain(
+      "Each of the 27 shows the upper part of its page, where the print stands. Press one to open the page large.",
     );
   });
 
@@ -225,15 +254,16 @@ describe("the damaged invoice", () => {
       expect(table).toContain(`${text} ${value ?? "as printed"}`);
     }
     for (const row of [
-      "Total total £83.51 83.51 GBP",
-      "Date issueDate 03/06/2026 3 June 2026",
-      "Tax rate taxRate 20% as printed",
-      "Supplier's tax number supplierTaxId GB 502 6368 66 as printed",
-      "Line 1, unit price unitPrice £26.53 26.53 GBP",
-      "Line 1, quantity quantity 3 as printed",
+      "Total £83.51 83.51 GBP",
+      "Date 03/06/2026 3 June 2026",
+      "Tax rate 20% as printed",
+      "Supplier's tax number GB 502 6368 66 as printed",
+      "Line 1, unit price £26.53 26.53 GBP",
+      "Line 1, quantity 3 as printed",
     ]) {
       expect(table).toContain(row);
     }
+    expect(html).toMatch(/<details class="fold truth">/u);
     expect(table).toContain(
       "Not printed: series, period from, period to, service charge, rounding.",
     );
@@ -260,11 +290,14 @@ describe("every picture has its source and its licence", () => {
       <LargePage
         page={{
           picture: damage.clean.large,
-          name: "Clean",
+          name: "Blur, heavy",
           source: "generated",
         }}
         close={() => undefined}
       />,
+    );
+    expect(wordsOf(some(large.split("</p>")[0])).trim()).toBe(
+      "Back to the papers Blur, heavy",
     );
     for (const some_page of [html, large]) {
       for (const { src, at: place } of pictures(some_page)) {

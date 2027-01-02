@@ -36,7 +36,8 @@ type Group = Record<
   | "acceptedFaulty"
   | "untold"
   | "unchecked"
-  | "acceptedDoubtful",
+  | "acceptedDoubtful"
+  | "acceptedDoubtfulDiffers",
   number
 >;
 type Accepted = Record<"values" | "faults" | "printedAsAdditions", number>;
@@ -245,6 +246,7 @@ export const gallery = (
       untold: sum((group) => group.untold),
       withoutALabel: sum((group) => group.unchecked),
       unsure: sum((group) => group.acceptedDoubtful),
+      unsureAndOther: sum((group) => group.acceptedDoubtfulDiffers),
     },
     numbered: numberedOn(all),
     receipts: {

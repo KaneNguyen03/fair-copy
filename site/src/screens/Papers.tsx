@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { queueAt, scorecardAt } from "../desk/address.ts";
+import { howAt, queueAt, scorecardAt } from "../desk/address.ts";
 import {
   capital,
   counted,
@@ -65,7 +65,8 @@ export const LargePage = ({
               onClick={close}
             >
               Back to the papers
-            </button>
+            </button>{" "}
+            <span className="page-dialog-name">{page.name}</span>
           </p>
           <div
             className="page-dialog-pages"
@@ -276,11 +277,11 @@ const Head = ({ all }: { all: Gallery }) => {
           value passed that our answer key calls wrong, and nobody was asked.{" "}
           <em>Here are all {spelled(count)}.</em>
         </h1>
-        <p className="lede">
-          On {receipts.papers} real receipts, which are not shown, it happened
-          on {receipts.wrong}: {receipts.faults} of {grouped(receipts.passed)}{" "}
-          values, and at least {receipts.printedAsAdditions} of these are
-          printed on the receipt as additions, for which our key has no place.
+        <p>
+          {capital(spelled(count - twice))} are on papers of our own, misread or
+          made up. {capital(spelled(twice))} are on papers of FATURA, a public
+          set of invented invoices: the amount is read rightly and given under
+          two names, and the key has one of them.
         </p>
       </div>
       <div className="papers-words">
@@ -290,27 +291,32 @@ const Head = ({ all }: { all: Gallery }) => {
             the value passes and no person is asked. The key is the list of
             right answers.
           </strong>{" "}
-          These are calibration papers: on these {of.papers} it was chosen when
-          a value may pass.
+          We set the rule for passing on these same papers, so expect more
+          faults on new ones. <a href={scorecardAt}>The scorecard</a> has the
+          test.
         </p>
         <p>
-          {capital(spelled(count - twice))} are on papers of our own, misread or
-          made up. {capital(spelled(twice))} are on papers of FATURA, a public
-          set of invented invoices: the amount is read rightly and given under
-          two names, and the key has one of them.
+          Of the values that passed and that the key can judge, it is wrong:
         </p>
-        <p>
-          Another {of.withoutALabel + of.unsure} values passed there that the
-          key cannot judge: {of.withoutALabel} on FATURA, whose key has no label
-          for them, such as the lines of its tables, and {of.unsure} on our own
-          papers, where damage may have made the value unreadable.
-        </p>
-        <p className="small muted">
-          The {spelled(count)} are {count} of the {grouped(of.passed)} values
-          that passed and that the key can judge. {of.untold} printed values are
-          given by neither program, and nobody is asked about them.{" "}
-          <a href={scorecardAt}>The scorecard</a> has the shares.
-        </p>
+        <dl className="two-shares">
+          <div>
+            <dt>On these {of.papers} papers</dt>
+            <dd className="figure">
+              {count} of {grouped(of.passed)}
+            </dd>
+          </div>
+          <div>
+            <dt>On {receipts.papers} real receipts</dt>
+            <dd>
+              <span className="figure">
+                {receipts.faults} of {grouped(receipts.passed)}
+              </span>
+              , and at least {receipts.printedAsAdditions} of these{" "}
+              {receipts.faults} are printed on the receipt as additions, such as
+              a choice of sauce, for which our key has no place
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   );
@@ -391,17 +397,47 @@ const Wrong = ({ all, open }: { all: Gallery; open: Opens }) => {
   );
 };
 
+const LeftOut = ({ of }: Gallery) => (
+  <section className="gallery" aria-labelledby="left-out">
+    <h2 id="left-out">What the {spelled(gallery.papers.length)} leave out</h2>
+    <dl className="left-out">
+      <div>
+        <dt>{grouped(of.untold)} printed values</dt>
+        <dd>Neither program gives them, and nobody is asked about them.</dd>
+      </div>
+      <div>
+        <dt>{grouped(of.withoutALabel)} values on FATURA</dt>
+        <dd>
+          They passed, and its key has no label for them, such as the lines of
+          its tables. So nobody can say whether they are right.
+        </dd>
+      </div>
+      <div>
+        <dt>{grouped(of.unsure)} values on our own papers</dt>
+        <dd>
+          They passed where damage may have made the value unreadable. We drew
+          these papers and know what was printed:{" "}
+          <strong>
+            {of.unsureAndOther === 0
+              ? `all ${grouped(of.unsure)} are what was printed.`
+              : `${grouped(of.unsureAndOther)} of them are not what was printed.`}
+          </strong>{" "}
+          The scorecard leaves such places out all the same, right or wrong,
+          since a program that gives nothing there may be doing the right thing.
+        </dd>
+      </div>
+    </dl>
+  </section>
+);
+
 const Receipts = ({ receipts }: Gallery) => (
   <section className="gallery gallery-closed" aria-labelledby="closed">
     <h2 id="closed">Not shown: {receipts.papers} real receipts</h2>
     <p>
-      They are photographs of real purchases, and Kane Nguyen, whose project
-      this is, has not yet approved showing any of them. On {receipts.wrong} of
-      them a value passed that counts as a fault: {receipts.faults} of{" "}
-      {grouped(receipts.passed)} values, and at least{" "}
-      {receipts.printedAsAdditions} of these are printed on the receipt as
-      additions, such as a choice of sauce, for which our key has no place. Most
-      of the others are amounts put in another place than their own.
+      They are photographs of real people's purchases. Their licence would allow
+      showing them, and none is shown before Kane Nguyen, whose project this is,
+      has checked it for personal details. The {receipts.faults} values that
+      count as wrong stand on {receipts.wrong} of them.
     </p>
   </section>
 );
@@ -440,20 +476,13 @@ const Thumb = ({ page, open }: { page: Damaged; open: Opens }) => {
   );
 };
 
-const schemaName = (path: string): string => path.split(".").at(-1) ?? path;
-
-const isWide = (): boolean =>
-  typeof window === "undefined" ||
-  window.matchMedia("(min-width: 48rem)").matches;
-
 const TruthPanel = () => {
-  const [isOpen] = useState(isWide);
   const printed = printedOn(truth);
   const absent = Object.entries(truth.fields)
     .filter(([, { status }]) => status === "absent")
     .map(([name]) => fieldLabel(name, truth.kind).toLowerCase());
   return (
-    <details className="fold truth" open={isOpen}>
+    <details className="fold truth">
       <summary>
         <h3>Its truth, {counted(printed.length, "value")}</h3>
       </summary>
@@ -473,10 +502,7 @@ const TruthPanel = () => {
           <tbody>
             {printed.map(({ path, text, value }) => (
               <tr key={path}>
-                <th scope="row">
-                  {pathLabel(path, truth.kind)}{" "}
-                  <span className="figure muted">{schemaName(path)}</span>
-                </th>
+                <th scope="row">{pathLabel(path, truth.kind)}</th>
                 <td data-head="Printed">{text}</td>
                 <td data-head="Is">
                   {value ?? <span className="muted">as printed</span>}
@@ -503,21 +529,10 @@ const DamagedPaper = ({ open }: { open: Opens }) => {
   const kinds = [...new Set(damage.pages.map(({ kind }) => kind))];
   const { clean, values, pages } = damage;
   const lower = pages.filter(({ surely }) => surely < values).length;
+  const read = pages.filter(({ isRead }) => isRead);
   return (
     <section className="gallery" aria-labelledby="damaged">
       <h2 id="damaged">One invoice, damaged on purpose</h2>
-      <p>
-        <strong>No program has read these {pages.length} pages.</strong> They
-        show what our software does to one invented invoice of the development
-        papers: {spelled(kinds.length)} kinds of damage at three levels. What
-        damage does to the reading stands on{" "}
-        <a href={scorecardAt}>the scorecard</a>.
-      </p>
-      <p>
-        The number under {spelled(lower)} of them is our rule's estimate of how
-        many of the {values} values can surely still be read. It may be too
-        strict. All the others keep {values}.
-      </p>
       <div className="clean-and-truth">
         <figure className="clean">
           <button
@@ -547,7 +562,33 @@ const DamagedPaper = ({ open }: { open: Opens }) => {
             <SourceOf source="generated" />
           </figcaption>
         </figure>
-        <TruthPanel />
+        <div className="papers-words">
+          <p>
+            <strong>
+              The programs have read {spelled(read.length)} of these{" "}
+              {pages.length} pages
+              {read.map(
+                ({ kind, level }) =>
+                  `, the ${level} ${(kindsOfDamage[kind]?.[0] ?? kind).toLowerCase()}`,
+              )}
+              :
+            </strong>{" "}
+            <a href={howAt}>How it works</a> follows it. The others show what
+            our software does to one invented invoice: {spelled(kinds.length)}{" "}
+            kinds of damage at three levels. What damage does to the reading
+            stands on <a href={scorecardAt}>the scorecard</a>.
+          </p>
+          <p>
+            The number under {spelled(lower)} of them is our rule's estimate of
+            how many of the {values} values can surely still be read. It may be
+            too strict. All the others keep {values}.
+          </p>
+          <p>
+            Each of the {pages.length} shows the upper part of its page, where
+            the print stands. Press one to open the page large.
+          </p>
+          <TruthPanel />
+        </div>
       </div>
       <figure>
         <ul className="kinds">
@@ -620,6 +661,7 @@ export const Papers = ({ all = gallery }: { all?: Gallery }) => {
     <>
       <Head all={all} />
       <Wrong all={all} open={setPage} />
+      <LeftOut {...all} />
       <Receipts {...all} />
       <DamagedPaper open={setPage} />
       <Sources />

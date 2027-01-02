@@ -216,16 +216,20 @@ def groups_of(entries: list[dict[str, Any]]) -> dict[str, str]:
     }
 
 
+def unsure_places() -> dict[str, set[str]]:
+    return {
+        one["id"]: {name for name, mark in one["values"].items() if mark[1]}
+        for one in read("docs/golden/readability.json")["documents"]
+    }
+
+
 def papers_by(reader: str) -> list[Paper]:
     entries = [
         one
         for source in SOURCES.values()
         for one in read(f"evals/keys/{source}-calibration.json")["documents"]
     ]
-    unsure = {
-        one["id"]: {name for name, mark in one["values"].items() if mark[1]}
-        for one in read("docs/golden/readability.json")["documents"]
-    }
+    unsure = unsure_places()
     name = f"extractor-{reader}-calibration.json"
     given = {one["id"]: one for one in read(f"evals/predictions/{name}")["documents"]}
     own = {one["id"]: one for one in read(f"evals/features/{name}")["documents"]}
@@ -333,6 +337,28 @@ def counted_again() -> dict[tuple[str, str, str, str], Row]:
                         passing(here, score, part, [whole] * PARTS),
                     )
     return rows
+
+
+def passed_where_unsure() -> tuple[int, int]:
+    merged = {
+        one["id"]: one
+        for one in read("evals/predictions/a-and-b-merged-calibration.json")[
+            "documents"
+        ]
+    }
+    least = read("core/src/calibrator.json")["threshold"]
+    unsure = unsure_places()
+    passed = others = 0
+    for one in read("evals/keys/generated-calibration.json")["documents"]:
+        given = merged[one["id"]]
+        here = unsure.get(one["id"], set())
+        known = set(judged(one["truth"], given["document"], here))
+        for path, verdict in judged(one["truth"], given["document"], set()):
+            is_passed = given["confidence"].get(path, 0) >= least
+            if is_passed and (path, verdict) not in known:
+                passed += 1
+                others += verdict != "right"
+    return passed, others
 
 
 Group = tuple[int, float | None, Counts]

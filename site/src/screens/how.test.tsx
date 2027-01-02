@@ -46,36 +46,59 @@ describe("how it works", () => {
       "One invoice, from its picture to the decision. All 22 printed values passed and are right, and still a person is asked once.",
     );
     expect(page).toContain("The decision Needs review");
-    expect(page).toContain("When the person has answered Released");
+    expect(page).toContain(
+      "Once the person has answered that none is printed Released",
+    );
+    expect(page).not.toContain("made up for this page");
+    expect(page).toContain(
+      "The invoice and the shop's records are invented. What each step gave is what the programs really gave, though not all on one day.",
+    );
+  });
+
+  it("says at the top why a person is asked, and what a series is", () => {
+    const asked =
+      "B also gave a series, the symbol that Vietnamese VAT invoices print beside their number. This invoice prints none, and A gave none. So a person is asked.";
+    expect(page).toContain(asked);
+    expect(page.indexOf(asked)).toBeLessThan(page.indexOf("The decision"));
+    expect(
+      pageOf(({ paper }) => {
+        const { b } = paper.readings;
+        some(b).fields.series = structuredClone(
+          some(paper.readings.a).fields.series,
+        );
+      }),
+    ).not.toContain("gave a series");
   });
 
   it("has every step, one after the other, each with its code and document", () => {
     expect(
       steps.map(
         (step) =>
-          step.split(/ (?=An|A f|A is|B is|Where|Rules|The s|The g)/u)[0],
+          step.split(/ (?=An |A f|A is|B is|Where|Rules|A s|One r|The g)/u)[0],
       ),
     ).toEqual([
       "The paper",
-      "The door",
+      "The file is checked",
       "Program A reads the print",
       "Program B looks at the page",
       "The two are laid side by side",
       "The values are checked against each other",
       "The paper is held against the shop's records",
+      "The decision",
       "Against the truth",
     ]);
     for (const step of steps) {
-      expect(step).toContain("Its code · Its document");
+      expect(step).toContain("Code of this step, notes on this step.");
     }
   });
 
-  it("says that the door came later, and what it saw of this picture", () => {
+  it("says what the check of the file is for, and that it came later", () => {
     expect(steps[1]).toContain(
-      "This door was built on 31 December 2026, after both programs had read this paper. Shown the same picture since, it let it in.",
+      "A file can be broken, enormous or something else than it says. So its first bytes, its size and its measures are looked at before any program opens it, and it is opened in a process of its own first. This one is a PNG of 266,603 bytes and 1,240 by 1,754 pixels; up to 25,000,000 bytes and 64,000,000 pixels may pass.",
     );
-    expect(steps[1]).toContain("266,603 bytes, of at most 25,000,000");
-    expect(steps[1]).toContain("1,240 by 1,754, of at most 64,000,000 in all");
+    expect(steps[1]).toContain(
+      "This check was built on 31 December 2026, after both programs had read the invoice. It has let the same picture in since.",
+    );
   });
 
   it("gives what each program gave, and when", () => {
@@ -89,7 +112,7 @@ describe("how it works", () => {
     expect(boxes).toHaveLength(Object.values(walk.placed.values).flat().length);
     expect(steps[3]).toContain("It gave 23 values.");
     expect(steps[3]).toContain(
-      "It was least sure of the series: the lowest probability in it is 0.60, where 1 is certain.",
+      "It was least sure of the series: the lowest probability in it is 0.60, where 1 is certain. That figure plays no part in the decision.",
     );
     expect(steps[3]).toContain('"series": "INV-2026-9522"');
   });
@@ -97,7 +120,7 @@ describe("how it works", () => {
   it("lays both readings side by side, and names what is asked", () => {
     expect(steps[4]).toContain("22 of 23. A person is asked about the rest.");
     expect(steps[4]).toContain(
-      "Series, asked A gives none, B gives INV-2026-9522",
+      "Series, asked A gives none, B gives INV-2026-9522. That is the invoice number once more, and no series. The person answers that none is printed.",
     );
     const { opened } = followed();
     for (const { path } of opened.merged.places) {
@@ -128,7 +151,7 @@ describe("how it works", () => {
   it("says that the record has another name, and lets the records speak", () => {
     const { supplier, order, earlier } = recordsFor(followed());
     expect(steps[6]).toContain(
-      "Here the number is on record under another firm's name, and that is one of the traps we set. The rule goes by the number.",
+      "The names differ, and the rule lets that pass, since the tax number and the bank account are the ones on record. We set this trap on purpose. It tests that a supplier is found by its number and not by its name, and the right outcome is a match. The other name is reported nowhere, and a bookkeeper may want to know of it.",
     );
     expect(steps[6]).toContain(
       `Harrowmere Office Supplies Ltd, GB 502 6368 66 ${some(supplier).name}, GB 502 6368 66`,
@@ -140,26 +163,39 @@ describe("how it works", () => {
     expect(some(order).lines).toHaveLength(1);
     expect(steps[6]).toContain("3 ordered 3, received 3");
     expect(steps[6]).toContain(`${String(earlier.length)} earlier invoices`);
-    expect(steps[6]).toContain("Nothing in the records speaks against it.");
+    expect(steps[6]).toContain("None of the rules objects.");
     const held = pageOf(({ records }) => {
       for (const one of records.suppliers) {
         one.bankAccount = "GB00OTHER";
       }
     });
     expect(held).toContain("The decision On hold");
-    expect(held).toContain("One of the rules speaks against it.");
+    expect(held).toContain("One of the rules objects.");
+    expect(held).not.toContain("the rule lets that pass");
+    expect(held).not.toContain("that alone sends the invoice to a person");
+  });
+
+  it("has a step that decides, and says what decided it", () => {
+    expect(steps[7]).toContain(
+      "One reading is open, and that alone sends the invoice to a person. A mark in step 6 or an objection in step 7 would have done the same. The gravest objections, such as another bank account than the one on record, put an invoice on hold.",
+    );
+    expect(steps[7]).toContain(
+      "Now Needs review Once the person has answered that none is printed Released",
+    );
+    expect(steps[5]).toMatch(/^The values are checked/u);
+    expect(steps[6]).toMatch(/^The paper is held/u);
   });
 
   it("ends with what it cost, and sends on to where something went wrong", () => {
-    expect(steps[7]).toContain("All 22 values that passed are right.");
-    expect(steps[7]).toContain(
+    expect(steps[8]).toContain("All 22 values that passed are right.");
+    expect(steps[8]).toContain(
       "B also gives a series, which the paper does not print. A gives none, so it did not pass, and a person is asked once.",
     );
-    expect(steps[7]).toContain(
+    expect(steps[8]).toContain(
       "That is what the program costs on a good paper.",
     );
-    expect(steps[7]).toContain(
-      "One paper proves nothing. The scorecard counts 150 others, and the papers show every one on which something wrong did pass.",
+    expect(steps[8]).toContain(
+      "One paper proves nothing. The scorecard counts 150 others. The papers show ten others, from calibration, on which a value passed that our key calls wrong. Those on real receipts are counted there and not shown.",
     );
     const wrong = pageOf(({ outcome }) => {
       some(outcome.verdicts.find(({ path }) => path === "total")).verdict =

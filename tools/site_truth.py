@@ -84,7 +84,8 @@ COVERED = """
 (() => {
   const within = document.querySelector('dialog[open]') ?? document.body;
   const walk = document.createTreeWalker(within, NodeFilter.SHOW_TEXT);
-  const aside = '.visually-hidden, .skip, .viewer, .sheet, .alike-lines, .desk';
+  const aside = '.visually-hidden, .skip, .viewer, .sheet, .alike-lines, .desk,'
+    + ' .truth-whole';
   const faults = new Set();
   const range = document.createRange();
   const texts = [];

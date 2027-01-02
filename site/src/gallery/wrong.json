@@ -176,7 +176,8 @@
   "passed": 6733,
   "untold": 3,
   "withoutALabel": 453,
-  "unsure": 262
+  "unsure": 262,
+  "unsureAndOther": 0
  },
  "numbered": {
   "papers": 46,

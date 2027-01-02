@@ -3,6 +3,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import cv2
+
 from fair_copy_batch.damage.document import Base, damage
 from fair_copy_batch.damage.kinds import KINDS, LEVELS
 from fair_copy_batch.desk.command import PICTURES, one_a_line, pictures_read, words
@@ -37,7 +39,8 @@ CUTS = SITE / "cuts.json"
 DAMAGE = SITE / "damage.json"
 FOLDER = Path("site/public/gallery")
 ALLOWED = Path("tools/allowed_media.json")
-THUMB = 320
+THUMB = 400
+PRINTED_TO = 0.48
 LARGE = 960
 LEAST_WIDTH = 0.5
 ROOM_ASIDE = 0.08
@@ -141,9 +144,13 @@ def cuts() -> tuple[Files, list[Item]]:
     return files, found
 
 
+def upper_part(picture: Picture) -> Picture:
+    return picture[: round(PRINTED_TO * picture.shape[0])]
+
+
 def both_sizes(picture: Picture, name: str) -> tuple[Files, Item]:
     made = {
-        "small": (f"{name}-small.webp", webp(picture, THUMB)),
+        "small": (f"{name}-small.webp", webp(upper_part(picture), THUMB)),
         "large": (f"{name}.webp", webp(picture, LARGE)),
     }
     return dict(made.values()), {
@@ -157,7 +164,13 @@ def surely_readable(record: Item) -> int:
     return sum(not one["doubtful"] for one in values.values())
 
 
-def one_paper_damaged(base: Base) -> tuple[Files, Item]:
+def as_read(picture: Picture) -> str:
+    done, packed = cv2.imencode(".png", picture)
+    assert done
+    return sha256(packed.tobytes())
+
+
+def one_paper_damaged(base: Base, read: str) -> tuple[Files, Item]:
     files, clean = both_sizes(base.pages[0], f"{base.id}-clean")
     pages: list[Item] = []
     values = 0
@@ -175,6 +188,7 @@ def one_paper_damaged(base: Base) -> tuple[Files, Item]:
                     "level": level,
                     **sizes,
                     "surely": surely_readable(made.record),
+                    "isRead": as_read(made.pages[0]) == read,
                 }
             )
     return files, {"id": base.id, "values": values, "clean": clean, "pages": pages}
@@ -205,8 +219,9 @@ def text_of(value: object) -> str:
 def made() -> tuple[Files, str, str]:
     ((_, base, _),) = damaged([item()])
     files, found = cuts()
-    more, shown = one_paper_damaged(base)
-    read = decoded(page())
+    source = page()
+    more, shown = one_paper_damaged(base, sha256(source))
+    read = decoded(source)
     walked = {page_name(PAPER, 1): webp(read, max(smaller(read, 1600).shape[:2]))}
     return {**files, **more, **walked}, one_a_line(found), text_of(shown)
 

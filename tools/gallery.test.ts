@@ -159,12 +159,26 @@ describe("the command refuses", () => {
       /one paper has two faults/u,
     ],
     [
-      "receipts on which two files disagree",
+      "receipts on whose faults two files disagree, of as many values",
+      () => [
+        withChange((given) => {
+          const cord = some(
+            given.confidence.groups["CORD, possibly seen in training"],
+          );
+          cord.acceptedFaulty -= 1;
+          cord.acceptedRight += 1;
+        }),
+        all,
+      ],
+      /two files disagree on the receipts/u,
+    ],
+    [
+      "receipts on whose values two files disagree, with as many faults",
       () => [
         withChange((given) => {
           some(
             given.confidence.groups["CORD, possibly seen in training"],
-          ).acceptedFaulty -= 1;
+          ).acceptedRight += 1;
         }),
         all,
       ],

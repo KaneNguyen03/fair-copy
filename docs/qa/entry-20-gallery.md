@@ -1,6 +1,6 @@
 # Entry 20: the gallery and "how it works"
 
-Plan entry 20, test log. It begins with the count that the scorecard owed.
+Plan entry 20, test log. It begins with the count that the scorecard owed, then tells how the paper of "how it works" was taken, and ends with the two pages.
 
 ## What one reader alone could let pass
 
@@ -40,8 +40,6 @@ The order: the rule, the command and a second count by other code were committed
 
 The third last was green at first, since nothing held a source to its own threshold; a test does now. Each was planted alone, in a copy, under limits. Where the command was bent, its files were made again first for the second count.
 
-**Not done yet.** The scorecard's pictures 13 to 17 show the sentence of entry 19. They are taken again with the two new screens.
-
 ## The one paper of "how it works"
 
 No reading of a dev paper was committed, and no model may run. Two development runs had read dev papers after each reader was frozen, and GitHub keeps what they gave until 28 and 29 January 2027. Five papers were read by both, two of them invoices. `generated-001207` was taken, the first by the SHA-256 of `fair-copy/how-it-works/2027-01-01/` and the identifier, before anybody had looked at how either came out. Its two readings stand in `evals/walk/` with the run, the commit and the hash of the shard they came in.
@@ -62,3 +60,73 @@ The picture is drawn again from its two seeds, and its hash is the one in both r
 **What came out.** All 22 printed values are given alike by both readers and are right, the paper matches the records, and one question stays open: B gives the invoice number as a series, which the paper does not print. Nothing was chosen for it.
 
 **The door** was built on 31 December, after both runs. So it did not look at this picture when it was read. It has looked at it since, and the page says it that way.
+
+## The papers, and "how it works"
+
+What the pages say and where each figure comes from stands in [gallery.md](../gallery.md). Nothing of test was opened beside what the results files print, no model ran, and no key, prediction or frozen record moved.
+
+| Command                                                                                      | Result                                                                                                                               |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `node tools/gallery.ts`                                                                      | ten papers, and every count of the page                                                                                              |
+| `python -m fair_copy_batch.desk.gallery`                                                     | 77 files, 1,597,717 bytes, and their lines in the allow list                                                                         |
+| `npx --no-install vitest run site/src/screens/how.test.tsx site/src/screens/papers.test.tsx` | 29 passed                                                                                                                            |
+| `npx --no-install vitest run tools/gallery.test.ts`                                          | 11 passed                                                                                                                            |
+| `uv run python tools/site_run.py`, whole, on Arm with Chrome for Testing 159                 | 168 states in 714 seconds, no fault                                                                                                  |
+| `tools/site_run.py --shots`                                                                  | 25 pictures; 1 to 17 were taken again, since each has the line on the licence of our own papers or the new sentence of the scorecard |
+| `npm run typecheck`                                                                          | passed                                                                                                                               |
+
+**The 262** values that passed on our papers where damage may hide them: none differs from what was printed, by the merge's own results file and by the second count, which does not share its code.
+
+**Which of the 27 pages was read** was first told wrongly: the page said none. The hash of the medium shadow is the one in both readings (`6a270faf…fe77`), since the generator draws the same damage from the same seed. `gallery.py` compares the hashes now, and the page follows the file.
+
+### What was wrong on the way
+
+- **A cut shrank the sheet under its boxes.** "How it works" shows the printed part of the page. The first cut was laid on the element whose height the boxes are shares of, so each of them moved up. The run's measure compared the boxes with that same element and would have passed it; the eye saw it. It measures against the picture now, and that a box lies inside what is shown.
+- **"Printed once" was not true.** The invoice number stands twice on the paper, beside "Reference" too. The sentence went.
+- **Both cuts ended in the middle of the amount due.** They end at 48% of the page now.
+- **Text twice as large** made every page some 125 pixels wider than a phone, since four names do not fit beside each other, and broke words in three places. The names wrap now, and so do the readings and the three levels.
+- **The licence test was green on a picture without a credit,** since the footer says "MIT licence". It asks for the credit in the picture's own caption.
+- **Two files that count the receipts' faults differently, over as many values, passed the test of the refusal.** It covered the values alone. Each half has a case now.
+
+### Planted faults
+
+Each alone, in a copy, under limits. "Browser" is the run of the built site.
+
+| Planted                                                                           | Red | The first of them                                                                                   |
+| --------------------------------------------------------------------------------- | --- | --------------------------------------------------------------------------------------------------- |
+| gallery.ts: FATURA's amount is not looked at in B's reading                       | 1   | a total that one reader does not give as well                                                       |
+| gallery.ts: the column's number may pass where one reader took it                 | 1   | a column's number that one reader took, and that passed                                             |
+| gallery.ts: the faults are not held against the results                           | 1   | another number of faults than the results have                                                      |
+| gallery.ts: one paper may have two faults                                         | 1   | two faults on one paper                                                                             |
+| gallery.ts: two files may disagree on the receipts                                | 1   | receipts on whose faults two files disagree, of as many values                                      |
+| gallery.ts: two files may disagree on the receipts' values                        | 1   | receipts on whose values two files disagree, with as many faults                                    |
+| second count: what passed where damage may hide it is counted as other when right | 1   | test_what_passed_where_damage_may_hide_it_is_counted_again                                          |
+| a cut loses its source                                                            | 1   | in the caption of its own figure, on the page of the papers                                         |
+| a picture of "How it works" loses its source                                      | 1   | has the source of each of its pictures in its own caption                                           |
+| the ten's base is the receipts'                                                   | 1   | open with every fault, and with both shares on one base                                             |
+| the 262 are said to be right, whatever the file says                              | 1   | say after the ten what they leave out, the worst of it first                                        |
+| a number stands under every damaged page                                          | 1   | has a number where it is lower, and no other                                                        |
+| the pages nobody read are called read                                             | 1   | says first which of its pages the programs have read                                                |
+| what was read otherwise is not marked                                             | 1   | mark what was read otherwise                                                                        |
+| the large page does not say its name beside the way back                          | 1   | in the caption of its own figure, on the page of the papers                                         |
+| no step decides                                                                   | 3   | has every step, one after the other, each with its code and document                                |
+| the decision is laid on the open reading alone, also when a record objects        | 1   | says that the record has another name, and lets the records speak                                   |
+| the other name passes, also with another account                                  | 1   | says that the record has another name, and lets the records speak                                   |
+| the series is told at the top when nobody gave one                                | 1   | says at the top why a person is asked, and what a series is                                         |
+| browser: the cut shrinks the sheet that the boxes stand on                        | 1   | a box is off                                                                                        |
+| browser: the cut ends above the amount due                                        | 1   | a box is off                                                                                        |
+| browser: the box of a cut stands beside its place                                 | 5   | the box on generated-000312 is -6,-6 off                                                            |
+| browser: a damaged page is wider than its frame                                   | 40  | Papers, 405 px, light: 15 px wider than the window                                                  |
+| browser: a phone's keys do not move the large page                                | 3   | a damaged page, large, 390 px, light: axe, scrollable-region-focusable: 1, first .page-dialog-pages |
+| browser: a page of FATURA is large under our licence                              | 1   | a page of FATURA is large without its licence                                                       |
+| browser: forced colours take the boxes                                            | 1   | #/papers: a box is not seen in forced colours                                                       |
+| browser: the names of the screens do not wrap                                     | 15  | the queue, text twice as large, 516 px, light: 126 px wider than the window                         |
+| browser: three levels side by side at every size                                  | 2   | #/papers, 320 px, text twice as large: words break, ['medium']                                      |
+| gallery.py: a page counts as read by its level and not by its hash                | 1   | test_the_cuts_and_the_counts_come_out_as_committed                                                  |
+| gallery.py: a small picture shows its whole page                                  | 2   | test_the_cuts_and_the_counts_come_out_as_committed                                                  |
+
+### Not verified
+
+- Nobody who uses a screen reader has used the two pages.
+- Whether the sentences are understood was tried with readers who had not seen the project, before the last round of changes. It was not tried again after it.
+- FATURA's licence and its line were taken from entry 8 and not looked up again.

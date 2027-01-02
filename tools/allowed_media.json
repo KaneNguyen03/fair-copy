@@ -318,180 +318,6 @@
     "licence": "MIT"
   },
   {
-    "path": "docs/screens/01-queue-390-light.webp",
-    "sha256": "80658d44a4a010a663b4a34a2bb363daee7df9420912fc3820731a15769c4303",
-    "source": "FATURA",
-    "licence": "CC-BY-4.0"
-  },
-  {
-    "path": "docs/screens/02-queue-1280-light.webp",
-    "sha256": "a382cfb53dd7ea51565422114bf67a579d3f8313622ef717aa795cca7d26c711",
-    "source": "FATURA",
-    "licence": "CC-BY-4.0"
-  },
-  {
-    "path": "docs/screens/03-on-hold-390-light.webp",
-    "sha256": "0c6497147fff1638b4ad2fea060a2c6ec7ca17049b546e89b6cc74aa06091e15",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/04-on-hold-1280-light.webp",
-    "sha256": "fe5fd01c34d11fcf441c0d42eefa2801bc175266f9545b1e8813ccda91699978",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/05-vietnamese-390-light.webp",
-    "sha256": "2372b372f8a61b5c01afb2bf8ab748de06768656d5965a1c9354bd80d5f0c972",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/06-fatura-1280-light.webp",
-    "sha256": "6a2b16916fde34215422d4109adc490ff681338746aa902bef43fcd86800b9f2",
-    "source": "FATURA",
-    "licence": "CC-BY-4.0"
-  },
-  {
-    "path": "docs/screens/07-queue-three-released-1280-light.webp",
-    "sha256": "d51c0c64edc738e56d3f6f6fb8535911db32fae1d935fa3fe748fb30ea02f2cc",
-    "source": "FATURA",
-    "licence": "CC-BY-4.0"
-  },
-  {
-    "path": "docs/screens/08-released-1280-light.webp",
-    "sha256": "f776dad966b8e31126e8356bf6431a92607a1edc2bc6feac3c1b6772b2dcbfba",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/09-queue-390-dark.webp",
-    "sha256": "82b5b64fe0707c347b9ec788b405fcd85fed694faa7038b0783df1d49712e701",
-    "source": "FATURA",
-    "licence": "CC-BY-4.0"
-  },
-  {
-    "path": "docs/screens/10-queue-1280-dark.webp",
-    "sha256": "55f781521f22e44bb999d3b7264d9e4e2ad5459af1767c6e0b70b543f0b586d5",
-    "source": "FATURA",
-    "licence": "CC-BY-4.0"
-  },
-  {
-    "path": "docs/screens/11-on-hold-390-dark.webp",
-    "sha256": "6b5ee2d762a4ee26c1b48b83b0e4b3f106eefd7d69da93c17438e5356bf32417",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/12-on-hold-1280-dark.webp",
-    "sha256": "214f7c2bdf8fb85a2673780d1b9f9cc63f1de31d89a97ea257c2f4f609f3a37c",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/13-scorecard-390-light.webp",
-    "sha256": "b065933e19d7e06ff2e409f1b62421c1d6bcd06391aa9405bfea85db0bec610a",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/14-scorecard-1280-light.webp",
-    "sha256": "4aa19d542c9019f6aaf411e697b1a5664f37854f10fbcf0634804199547f7763",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/15-scorecard-open-1280-light.webp",
-    "sha256": "bee2e01416e744069f9fa94e0f6063576a8f5eaa0086be17aa1c42cdec04735e",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/16-scorecard-1280-dark.webp",
-    "sha256": "ec5567abb28eb530c6bb049cf5f4054298dfe084a30014211ec51900ca4feeee",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/screens/17-scorecard-open-390-light.webp",
-    "sha256": "045c678f91dac2af3f5d4b787994672752cf0f559ca8129abbfe49043447a4fa",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/01-queue-390-light.png",
-    "sha256": "b66a35357933504c439dda316f761c6704bb31edf192509b46311b7fc79e4d24",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/02-queue-1280-light.png",
-    "sha256": "10f5e161ab59688652b6ee17cff2dee5e289aab991f17d3482ac962b2336af39",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/03-review-390-light.png",
-    "sha256": "49baf1671124e86decd79e36ce000caef07fd3fd7b1a201f194c2a4faab525a9",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/04-review-1024-light.png",
-    "sha256": "53c396030533a41149b535cd1d5d082a83fa69cf4073d67a665bff83c26b481e",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/05-review-1280-light.png",
-    "sha256": "cb2309f7e6f254a6b2348ac27138d7c10f17eca7f078fe8a4846193712047de3",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/06-review-1280-dark.png",
-    "sha256": "5f3f722151d6ef76674072fad465801bc19261deb68e146663ed22f5858a126a",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/07-cases-390-light.png",
-    "sha256": "fc146d89cf241b9423948bf048f657c099c459dcf21c0256612309305d8a3b92",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/08-cases-1280-light.png",
-    "sha256": "e7be83143090e662cfaa55d478c381f4186c78ab924bf5ea8e1338f05031984f",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/09-scorecard-390-light.png",
-    "sha256": "4ebc0c39512d6614ca30c94f18202929b953bbd1b84cdddfa3865884f8271ee0",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/10-scorecard-1280-light.png",
-    "sha256": "6c91d0fec68ad69e4b0d236e74411e0650c8a3357c8b401723cff99095da4a93",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/11-test-set-390-light.png",
-    "sha256": "56b16c39bedf3712e50afc950aec5ea78e3446de9f6d69d88cf1db9f99522bf9",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
-    "path": "docs/design/screenshots/12-test-set-1280-light.png",
-    "sha256": "c8dee73ad6dd7db61fbebb02956461f08681f797e8d506f110b07354a3f97913",
-    "source": "generated",
-    "licence": "MIT"
-  },
-  {
     "path": "site/public/gallery/fatura-48-053-1.jpg",
     "sha256": "9fd024646f71b8f750a473b10043b44b6b54a2608a9d747a806461a61fe0488f",
     "source": "FATURA",
@@ -583,7 +409,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-blur-heavy-small.webp",
-    "sha256": "8b5075b66a4e4b2b75ff1ab6b501e2ce22758f1a8e618386527f6f553f2bb930",
+    "sha256": "e9ecbbaccc1af0254cec7901be853e908a1e451555cee23b18f81a43fd02a8f8",
     "source": "generated",
     "licence": "MIT"
   },
@@ -595,7 +421,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-blur-light-small.webp",
-    "sha256": "c80205c633a256ddf880dee2fb13449366866f0b3a2d3475e196e1ca2609f7dc",
+    "sha256": "d43b4f3e0f2527731a963ab006c6918152d530095adb1d591c39c979c27b63ed",
     "source": "generated",
     "licence": "MIT"
   },
@@ -607,7 +433,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-blur-medium-small.webp",
-    "sha256": "cb3cc1d9f79dac37a4d119f2bd7aa7b165436820f0a3318bcdcd54fc599c4deb",
+    "sha256": "8b2645e090badd18e57adebe672feb10dce902de0f27eb6a64740bd8a1cfca64",
     "source": "generated",
     "licence": "MIT"
   },
@@ -619,7 +445,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-camera-heavy-small.webp",
-    "sha256": "015ec27abf826b9750050b19d3c927f6b213edac6a4be46e5e176cf64a8c466d",
+    "sha256": "8c89798a5f334ef0b0535c031f381a03609a26ed047a67914666e6e7f10d181f",
     "source": "generated",
     "licence": "MIT"
   },
@@ -631,7 +457,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-camera-light-small.webp",
-    "sha256": "763d98112ff7534417f60dbb8d4b6c689854806c681f4237442a7c69cf1c63bd",
+    "sha256": "0e43ac18dba42ab51038dd2075e5992e64a0a58640fbf78cd7ca9fe9b77220b1",
     "source": "generated",
     "licence": "MIT"
   },
@@ -643,7 +469,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-camera-medium-small.webp",
-    "sha256": "348188ede6c4cc9b5cd24cb7c07107a1740a6840b69373aa8fbde2d0abc254f2",
+    "sha256": "15ac8d551836695b69a840093b05251d685ae94c0c46ba1769d2cfc0354eb4c5",
     "source": "generated",
     "licence": "MIT"
   },
@@ -655,7 +481,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-clean-small.webp",
-    "sha256": "45c36d8c65ae5f629d540c81de6f0b1bad0d5f4a1cb73d98f06830504a5f9d52",
+    "sha256": "14c7a47b5d47630e3c23497ec8b10409bcfd64b379571b5ebd25bef0ad0eb292",
     "source": "generated",
     "licence": "MIT"
   },
@@ -667,7 +493,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-fade-heavy-small.webp",
-    "sha256": "3cabcee4e98e8ebe996f800af924c2041829cefbdbef4fa6d36074a2a231c72d",
+    "sha256": "b72b99ae9a8b5df41887adb53b1eb6f3ff57dc740fb0ebe445d311d93574800a",
     "source": "generated",
     "licence": "MIT"
   },
@@ -679,7 +505,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-fade-light-small.webp",
-    "sha256": "7dac9c2dd2236e830dee11bf10877b8c38805bd3b61589c100572adbf6b6668f",
+    "sha256": "21137e0b5bb7627c432a234e8f2ed555d4b138847cee8d9e47789cbcaf10102e",
     "source": "generated",
     "licence": "MIT"
   },
@@ -691,7 +517,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-fade-medium-small.webp",
-    "sha256": "e101a0116b87cd513dabed14daaf6ab6df328635374e8795feec836ba2b34cfd",
+    "sha256": "f1b347f28813c8dc68c0e12683083c2a9ff55ed649517a0c9ff3d63a3b6c0846",
     "source": "generated",
     "licence": "MIT"
   },
@@ -703,7 +529,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-fold-heavy-small.webp",
-    "sha256": "49a922494379b60a35481e7b6b32b5e3aa2535c6b146e72ad01fe7b438edb983",
+    "sha256": "576542fa66f494ba047941679a8b1a591c8a881404e54e9e8eba4dba4d2d5c4b",
     "source": "generated",
     "licence": "MIT"
   },
@@ -715,7 +541,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-fold-light-small.webp",
-    "sha256": "2e1e4bcb67cfdb4bdcaea44fe96ad53b2df42645ebb74a0304bbc910b4660997",
+    "sha256": "f05e298064bb0cde4386e4a0e590035ccfe302a24b9b43107fe8e8b98f439d6b",
     "source": "generated",
     "licence": "MIT"
   },
@@ -727,7 +553,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-fold-medium-small.webp",
-    "sha256": "cb75da84c72526450fbce7a2d26dbaa9ee19c89314c51d026028dcfd2a3c9846",
+    "sha256": "16ab2d216ba6b02e0faff09971df12694fcda6cc6407bba0cd058f08ba691dcf",
     "source": "generated",
     "licence": "MIT"
   },
@@ -739,7 +565,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-noise-heavy-small.webp",
-    "sha256": "42a71a7942511a6249ec597334e365798f26a77fffba5ee226461a5a81d5d1ac",
+    "sha256": "e7f4b91c5fc3f60a2303d9153081faf5225008c43ff245d019c7f26a9c34ce0e",
     "source": "generated",
     "licence": "MIT"
   },
@@ -751,7 +577,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-noise-light-small.webp",
-    "sha256": "2d96b942092835a249e7592783471cacf15b931118b5a89b65425732bf41b0c6",
+    "sha256": "2fb4a82b37f175d66a4416d9656425993176b17a9245db340fd499b75852e77d",
     "source": "generated",
     "licence": "MIT"
   },
@@ -763,7 +589,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-noise-medium-small.webp",
-    "sha256": "d40c7bf028095cf23f4e76f4511190feb074dbbbf4930c2322055fd7e7969dec",
+    "sha256": "285a5e35db50ab84134ec4aca3b59c29252f64b127f950ca9e61a3c1406e57b4",
     "source": "generated",
     "licence": "MIT"
   },
@@ -775,7 +601,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-shadow-heavy-small.webp",
-    "sha256": "36bfd0eeadcaac4c67b1f47d19e38f1301ec07de3cfa8dfbb895aeb15291c0fc",
+    "sha256": "325dd2eddcf720ebaa1aaa9c1448de98b1221421c16d728f0f674e3242ecf9ef",
     "source": "generated",
     "licence": "MIT"
   },
@@ -787,7 +613,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-shadow-light-small.webp",
-    "sha256": "8e7230101347402e6f709019c842b658ae6a61e28a3dc1cd8642b1dd6d5b7d31",
+    "sha256": "72e26660986bfcd2112b230b7a970f0f2aa5cd1ca94bd641f6e4e4abc46dd3e0",
     "source": "generated",
     "licence": "MIT"
   },
@@ -799,7 +625,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-shadow-medium-small.webp",
-    "sha256": "60da4bc231792c413de6f66d7d0e84e21ea4a1b2792d162f768c0b8e168e1bbe",
+    "sha256": "3e80c4d44c4cd9413b03e8b4f639ccfe4eb02972b85f5026da2b9a3ecb30b9eb",
     "source": "generated",
     "licence": "MIT"
   },
@@ -811,7 +637,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-stain-heavy-small.webp",
-    "sha256": "153243d9e0743af84123630384c83618e4c316666c52bc452f646ab94d99719b",
+    "sha256": "dde400967e391d41710b0298c0f41491c642cc43bdf42f6da13c3dd2d54f685a",
     "source": "generated",
     "licence": "MIT"
   },
@@ -823,7 +649,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-stain-light-small.webp",
-    "sha256": "df07e751fbd3af0c068e2674f796186f6b14cda1d58215cfd85d0063c6bc274e",
+    "sha256": "14c7a47b5d47630e3c23497ec8b10409bcfd64b379571b5ebd25bef0ad0eb292",
     "source": "generated",
     "licence": "MIT"
   },
@@ -835,7 +661,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-stain-medium-small.webp",
-    "sha256": "f3aada02fd842ada931e20f0e4a9c21ef89e64f6270c3cb73006f66cc858daea",
+    "sha256": "ab12a7ec5aabc5578e158e7fe37a0147739632c5da6498857a5e9b70d6724092",
     "source": "generated",
     "licence": "MIT"
   },
@@ -847,7 +673,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-stamp-heavy-small.webp",
-    "sha256": "6b8eb383a96721e2fbc297e470088f48eea1071b033ac1c8b6427148d129b9db",
+    "sha256": "e7d4f514053c93ec12c5bd8493fecf300e520358fb610b71560b894a69eaf1c4",
     "source": "generated",
     "licence": "MIT"
   },
@@ -859,7 +685,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-stamp-light-small.webp",
-    "sha256": "2f002a32973535696a3e76c203639e131125c6c5f05e5e0cb398c1c86e64dad4",
+    "sha256": "27ce6fa5f55e4b41a6af676be35248d47a071b56a5cfc1d820357a9672a184f7",
     "source": "generated",
     "licence": "MIT"
   },
@@ -871,7 +697,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-stamp-medium-small.webp",
-    "sha256": "afc3ea9d0f43cfc3238a5740bf6bf89b56e5b6432d31b6687539aa14627bece3",
+    "sha256": "33dfbbae3aed8a3561485fd3d3863a377944fb1877f118b75b9edf44b3036f06",
     "source": "generated",
     "licence": "MIT"
   },
@@ -883,7 +709,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-tilt-heavy-small.webp",
-    "sha256": "310745d94b25e4f2ab4e89aed4f9aed88b93e6c35294369fc8c14aa61edd1369",
+    "sha256": "d952147e74fa06f089779600cb46c0b624c4dba31555efc8f772ba836223f969",
     "source": "generated",
     "licence": "MIT"
   },
@@ -895,7 +721,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-tilt-light-small.webp",
-    "sha256": "a2ca596b8186473b71c509ee016cbbb4b5074e3ec780860d66a94f974e9d5ad3",
+    "sha256": "dc65909188e7498db25a34d7c7bb787ec163874aa33046e8e1778ff65280e830",
     "source": "generated",
     "licence": "MIT"
   },
@@ -907,7 +733,7 @@
   },
   {
     "path": "site/public/gallery/generated-001207-tilt-medium-small.webp",
-    "sha256": "4ab9a976e4bba89cedb1b8535ff24a61da186f0defda703893c653fdbca99999",
+    "sha256": "f104598baeb5df11297a3d6f04381ef2099ab174eb64de9a8a1b7d0a1fe2e00a",
     "source": "generated",
     "licence": "MIT"
   },
@@ -950,6 +776,228 @@
   {
     "path": "site/public/gallery/generated-vn1-000102-cut.webp",
     "sha256": "05087993102c6f61ea15fca993a6009a2de44c9523b84552e037523db5d79410",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/01-queue-390-light.webp",
+    "sha256": "662976858f77fd71d89d75face99b4aa43dbaf6324777b6f6639614f507e4017",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/02-queue-1280-light.webp",
+    "sha256": "3151a25bee007d159b3729c336d476fbb8312e059303cab33b075f4917dd857d",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/03-on-hold-390-light.webp",
+    "sha256": "bcbd401050bad5e26ef959e1e67ddd2a3a2fc1457f5a7dea675486e61a19474c",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/04-on-hold-1280-light.webp",
+    "sha256": "3a458074171f6eecff5875947d4ce9c669ae11b07a08565560916adf32b97042",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/05-vietnamese-390-light.webp",
+    "sha256": "9e604e36509dcc443cf62977825c80d23e1a393980e2c2bec49ac90087a5ba3e",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/06-fatura-1280-light.webp",
+    "sha256": "0bc030eb58f1217947c70d2eb8359478e22c3b654f076c8b08bb488ae347578b",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/07-queue-three-released-1280-light.webp",
+    "sha256": "0b2785fc016c4f198353e2b7696488093fb2e4e8f48ccb25aeb8c22f354685b6",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/08-released-1280-light.webp",
+    "sha256": "0cd978aff35f54b6ed3ee00d2395bd0d8018a19215cd9b82773c60f695c596a5",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/09-queue-390-dark.webp",
+    "sha256": "358679436f09a52c1b28c38ab455ef7b55fee68b36d9e187ee0b854057915e59",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/10-queue-1280-dark.webp",
+    "sha256": "cf5df93dea24c09b31b47e16676fa9cb34eec41bb59a086bb7ab3132fae12dca",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/11-on-hold-390-dark.webp",
+    "sha256": "5deff44014aad4d2d7ed68c4d90a3fb37c294e1b275da6f002ee8890f347bc21",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/12-on-hold-1280-dark.webp",
+    "sha256": "56239799e6825151b7c84a68dfef7d8fd455c3b3a8ada72d6733276e6de2436e",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/13-scorecard-390-light.webp",
+    "sha256": "6530b67001b10f2bf38d2171dece34ab50451784eda9fdb9c6cd63f93a2c61b3",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/14-scorecard-1280-light.webp",
+    "sha256": "435ae0f238b8344222ffa03a3d9bbb0718f8ce85f5becd3e49c5c1ba338da2f0",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/15-scorecard-open-1280-light.webp",
+    "sha256": "70a1822faa65b3545e25ddfeb952713cc53cc0399c3a6006a81a9c468daa309d",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/16-scorecard-1280-dark.webp",
+    "sha256": "0b2cb5340217a087623a2e56576a849494d6ac0766ed15aaba4e885c84de92c0",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/17-scorecard-open-390-light.webp",
+    "sha256": "d474217c1bc0647f016fabbcad1dba009a16bc48e129dfb97ba5beff3718c836",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/18-how-390-light.webp",
+    "sha256": "d571d6c25e7e8e6f7caf92a79c13eab1a6ac7e1eb50a7468d45ee2d2de4be131",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/19-how-1280-light.webp",
+    "sha256": "7140308925917aca7048e4eb73877edd1e65579d36e85c9cdbeb03eff1796d7e",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/20-how-390-dark.webp",
+    "sha256": "4c3724fca9b12c62f92d21f84732d95b3a2a79956cd4fd091959d51d71c088c1",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/21-how-1280-dark.webp",
+    "sha256": "6e37a46faeac46eb12ae56bacda5ea6a1bfb4ce815ec578ba7f7d4771d8fbeae",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/screens/22-papers-390-light.webp",
+    "sha256": "e8654bb9e33357a1de4f44aea1af260e967d7117e409de6f8a5a3dc2a0577789",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/23-papers-1280-light.webp",
+    "sha256": "bf710476bdc0b6ba85fb18e3b55444e075beedcbb764d45f58284d4c84d66618",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/24-papers-390-dark.webp",
+    "sha256": "48b4f9dd07ca823ac4476722222a7ed090611af15c542bf864d2fda427d8e943",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/screens/25-papers-1280-dark.webp",
+    "sha256": "71893266c2fabec924e00c80a323652cac9e08d96b872bf4bcaa91d8799e0235",
+    "source": "FATURA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "docs/design/screenshots/01-queue-390-light.png",
+    "sha256": "b66a35357933504c439dda316f761c6704bb31edf192509b46311b7fc79e4d24",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/02-queue-1280-light.png",
+    "sha256": "10f5e161ab59688652b6ee17cff2dee5e289aab991f17d3482ac962b2336af39",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/03-review-390-light.png",
+    "sha256": "49baf1671124e86decd79e36ce000caef07fd3fd7b1a201f194c2a4faab525a9",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/04-review-1024-light.png",
+    "sha256": "53c396030533a41149b535cd1d5d082a83fa69cf4073d67a665bff83c26b481e",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/05-review-1280-light.png",
+    "sha256": "cb2309f7e6f254a6b2348ac27138d7c10f17eca7f078fe8a4846193712047de3",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/06-review-1280-dark.png",
+    "sha256": "5f3f722151d6ef76674072fad465801bc19261deb68e146663ed22f5858a126a",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/07-cases-390-light.png",
+    "sha256": "fc146d89cf241b9423948bf048f657c099c459dcf21c0256612309305d8a3b92",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/08-cases-1280-light.png",
+    "sha256": "e7be83143090e662cfaa55d478c381f4186c78ab924bf5ea8e1338f05031984f",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/09-scorecard-390-light.png",
+    "sha256": "4ebc0c39512d6614ca30c94f18202929b953bbd1b84cdddfa3865884f8271ee0",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/10-scorecard-1280-light.png",
+    "sha256": "6c91d0fec68ad69e4b0d236e74411e0650c8a3357c8b401723cff99095da4a93",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/11-test-set-390-light.png",
+    "sha256": "56b16c39bedf3712e50afc950aec5ea78e3446de9f6d69d88cf1db9f99522bf9",
+    "source": "generated",
+    "licence": "MIT"
+  },
+  {
+    "path": "docs/design/screenshots/12-test-set-1280-light.png",
+    "sha256": "c8dee73ad6dd7db61fbebb02956461f08681f797e8d506f110b07354a3f97913",
     "source": "generated",
     "licence": "MIT"
   }
