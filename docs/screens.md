@@ -76,6 +76,26 @@ First come the questions that the decision waits for, by the `waitsFor` of core'
 
 **An answer** is A's reading, B's reading, a typed text, or "the paper prints none". A line of the table can be dropped whole, since the merge has more lines than the paper on 10 of calibration's 150 papers of ours and fewer on none; a line cannot be added. Any value can be answered, an accepted one too. A typed text goes through core's `readField`. What core refuses or finds ambiguous is not taken: the question stays open with core's own reason. That holds for an accepted value too: whoever disputes it opens it, and it stands among the open questions until the answer is mended or taken back. An unanswered question holds its paper by itself.
 
+**What a field means, where its name does not say it,** stands in half a sentence on its card, the same for every paper (`meaningOf` in `site/src/desk/labels.ts`). Round 1 found the worst case: the question "Tax rate" means the one rate of a paper that has only one. On a paper that prints 20% and 0% B reads 20%, the 20% stands on the page, and the right answer is that there is no single one. So that card says what it asks, and its button reads "The paper prints none, or several". The others were found by a count over calibration's 150 papers of ours: where the key has nothing for a field of the header and B gives a value, how often does this value stand on the paper as something else?
+
+| A field that the paper of ours does not have, and B gives a value | It is printed there as something else |
+| ----------------------------------------------------------------- | ------------------------------------- |
+| series                                                            | 47 of 49 (96%)                        |
+| purchase order                                                    | 42 of 48 (88%)                        |
+| tax rate                                                          | 31 of 31 (100%)                       |
+| amount due                                                        | 27 of 27 (100%)                       |
+| due date                                                          | 17 of 18 (94%)                        |
+| subtotal                                                          | 14 of 14 (100%)                       |
+| period from                                                       | 8 of 8 (100%)                         |
+| period to                                                         | 8 of 8 (100%)                         |
+| order number                                                      | 7 of 7 (100%)                         |
+
+These nine have their half sentence, and it is tied to the heading of the card, so that whoever lands there by ear hears it before the choices. An order's own number is the field "Purchase order", and the field "Order number" means a second one; the queue and the head of an order show the order's own. Four more names lead B wrong in more than half of their 30 cases and have no sentence, since the name says what is meant: the buyer, the buyer's address, and the tax numbers of both, where B gives a telephone number or the other side's. A service charge, a discount or a rounding that B makes up is mostly a 0 that stands nowhere.
+
+Inside the table one field has such a sentence, the tax rate of a line: it means the rate that stands in the line itself. Where the table has several lines and no such column, the page asks for the column. On 17 papers of ours the table has one line, nobody asks for a column, B gives the rate that stands below the table, and the key has none in the line on any of them.
+
+On FATURA's four papers the tax rate is asked three times, and nothing that was read is one: 2.5% is the interest on late payment, 1.78% the discount, and the third is a 0. The card says the same there.
+
 **How a paper stands** comes from core's decision and from what is still open:
 
 | Standing       | When                                                                             |
@@ -163,15 +183,15 @@ Core's `inWords` prints money in its smallest unit and quantities in thousandths
 
 ## The data and the pictures
 
-| File                            | What                                                                                                                                                             | Bytes     | Gzipped |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
-| `site/src/desk/drawn.json`      | both readings of the 16, why a reader has none, the records of round 1, the three counts of CORD, FATURA's line, a hash that ties kept answers to these readings | 222,934   | 17,636  |
-| `site/src/desk/placed.json`     | A's places, where beside a box its number covers no print, the strips, the names and sizes of the pictures                                                       | 74,549    | 13,074  |
-| `site/public/papers/`, 17 pages | ours as WebP, 1,600 pixels long; FATURA's four JPEGs byte for byte                                                                                               | 1,005,502 |         |
-| the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                            | 164,064   |         |
+| File                            | What                                                                                                                                                                       | Bytes     | Gzipped |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------- |
+| `site/src/desk/drawn.json`      | both readings of the 16, why a reader has none, the records of round 1, the three counts of CORD, the line of each source, a hash that ties kept answers to these readings | 223,148   | 17,754  |
+| `site/src/desk/placed.json`     | A's places, where beside a box its number covers no print, the strips, the names and sizes of the pictures                                                                 | 74,549    | 13,074  |
+| `site/public/papers/`, 17 pages | ours as WebP, 1,600 pixels long; FATURA's four JPEGs byte for byte                                                                                                         | 1,005,502 |         |
+| the same, 16 small copies       | WebP, 480 pixels long                                                                                                                                                      | 164,064   |         |
 
 - The heaviest page is 288 kB (`generated-000070`, a noisy one). A page loads when its paper is opened.
-- **The first view weighs 817 kB at 1,280 pixels,** with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 158 kB the script with React, core and the data of all five pages, 7 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
+- **The first view weighs about 820 kB at 1,280 pixels,** with script and styles as gzip sends them: 486 kB are the five font files, 164 kB the sixteen small pictures, 162 kB the script with React, core and the data of all five pages, 7 kB the styles. On a phone the pictures of the lower rows come as one scrolls.
 - Each page of ours is drawn again from its seed and held against the golden set's hash and against the hash of the picture that A read. FATURA's are held against the manifest and against what A read, and are decoded only after the guard has let them in.
 - All files are listed in `tools/allowed_media.json`.
 
@@ -211,7 +231,7 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 - **The title** names the paper, with a question mark behind a name or number in question, or the queue with the papers that are left.
 - **A reader without a reading is named with its reason.** Two papers of calibration lack B's; neither is in the queue, so only a test shows it.
 - **These are calibration papers,** and the page says that they prove nothing about new ones. What test says stands on the [scorecard](scorecard.md), one link away.
-- **FATURA's line** stands under the picture on the paper's page; in the queue each of its rows leads to it. It links to the licence.
+- **FATURA's line** stands under the picture on the paper's page; in the queue each of its rows leads to it. It links to the licence. CORD's line stands under it in the queue, on the scorecard and on "Papers", since each of them prints counts of its receipts.
 - Of the 248 questions on the 16 papers, 95 have a place, 85 the strip of the table and 68 nothing but the page. Most of the 68 are header fields that only B gives.
 
 **What differs from the mock-ups of entry 3:** no paper is auto-accepted, and there is no button to hold or to accept: a tap on a reading is the answer, and core holds. There are no dates of arrival, no filters and no letter keys. Single letters as keys would need a switch to turn them off (WCAG 2.1.4); Tab and Enter do everything. On a phone the whole page stands small beside the name instead of large above the questions, so that the stamp and the first reason are in the first 844 pixels.
@@ -227,7 +247,7 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 - **What else axe does not see:** nothing wider than its window at 320, 390, 768, 1,024 and 1,280 pixels; no word of the scorecard, the papers or "how it works" broken at any of them, in both sizes of text, but a web address; beside each figure of a stacked table the name of its column, and every head of a column in Chromium's tree for readers by ear; the room of each supplier's name and whether it is cut; where the focus goes after an answer, that it is in sight and that it is seen; the order of the headings; that nothing is asked of another host; that no page moves when its pictures come; that the page stays beside the questions; and the contrast of some 840 texts that axe leaves open because something overlaps them.
 - **Contrast on the pictures** is measured by `tools/contrast.py` from the tokens, since no tool can tell it from a picture.
 
-`--shots` takes the pictures in `docs/screens/` by the same clicks.
+`--shots` takes the pictures in `docs/screens/` by the same clicks. **The committed ones come from Chromium's headless shell 159** (Playwright's build 1255) and come out byte for byte with it. The full Chrome of the same version gives other bytes for all 25, and it calls itself by the same name and number, so take them with the headless shell.
 
 ## Limits
 
@@ -235,6 +255,17 @@ To make them again: `node tools/desk.ts draw`, then `fair_copy_batch.desk` with 
 - **The boxes on a picture are small.** A box is as high as its print, 7 to 36 pixels at 1,280 and half of them under 16, where WCAG 2.2 asks for 24. Each has its card or its row in the list, which is the exception that the rule names (2.5.8, equivalent). axe names one such box, and the run excuses boxes alone.
 - No one who uses a screen reader has used the page.
 - These are papers that were already read. Nothing here reads a new one.
-- The clerk of the tests answers rightly. What visitors answer is not known, and a wrong answer is taken as it is given.
+- **A wrong answer is taken as it is given, and it can release a paper.** The clerk of the tests answers rightly; what visitors answer is not known. So this was tried on the 120 cases of calibration that a right clerk ends with a release: one field gets a value of another paper, and everything else stays right. How often is the paper released all the same, without a mark?
+
+  | Released with one wrong value | Field                                                                                                                                                                                     |
+  | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | in all 120 cases              | supplier's address, buyer, buyer's tax number, buyer's address, series, amount due, a line's description, a line's discount                                                               |
+  | in some of them               | period to 116, invoice number 113, period from 111, a line's tax rate 96, date 83, due date 67, supplier 55, supplier's tax number 54, tax rate 24, service charge 1, a line's quantity 1 |
+  | in none                       | purchase order, currency, subtotal, discount, tax, rounding, total, bank account, a line's unit price, a line's amount                                                                    |
+
+  What stands on no record and adds up with nothing else is taken on the visitor's word. A supplier is found by the name or by the tax number, so one of the two can be wrong. A wrong invoice number is noticed only when it is that of an earlier invoice, and a date only when it contradicts something else on the paper. A line's discount is never noticed, since core takes an amount before its discount as well as after it.
+
+  The tax rate is released in the 24 cases whose lines hold two rates: core's rule looks at the rates of the lines there and not at the one below. In the queue these are `generated-000372` and `generated-000338`, where a wrong 20% ends with "Released". On all 31 papers of ours of that kind core marks the same things with B's rate and without it. Until round 1 the browser run itself took the 20%. The third released paper in the pictures, `generated-vn1-000095`, is answered with B's readings, and some of these have a wrong letter: that is such a release too.
+
 - A paper whose table has too many lines is asked about only through its open cells. On calibration there is always one where the decision waits for it; that is a fact of these papers and not a rule.
 - The places are as good as A's words. They were measured on papers of ours and looked at on four of FATURA's.

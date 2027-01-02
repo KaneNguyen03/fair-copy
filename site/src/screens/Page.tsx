@@ -187,17 +187,19 @@ const Sheet = ({
 const licence = "CC BY 4.0";
 const licencePage = "https://creativecommons.org/licenses/by/4.0/";
 
-export const Attribution = () =>
-  drawn.attribution.split(/(CC BY 4\.0|https:\S+[^\s.,])/u).map((part, at) => {
-    const page = part === licence ? licencePage : part;
-    return page.startsWith("https:") ? (
-      <a key={at} href={page}>
-        {part}
-      </a>
-    ) : (
-      part
-    );
-  });
+export const Attribution = ({ of }: { of: keyof typeof drawn.attribution }) =>
+  drawn.attribution[of]
+    .split(/(CC BY 4\.0|https:\S+[^\s.,])/u)
+    .map((part, at) => {
+      const page = part === licence ? licencePage : part;
+      return page.startsWith("https:") ? (
+        <a key={at} href={page}>
+          {part}
+        </a>
+      ) : (
+        part
+      );
+    });
 
 const sources: Record<DeskPaper["source"], string> = {
   generated: "Drawn by this project, MIT",
@@ -209,7 +211,11 @@ export const SourceOf = ({ source }: { source: DeskPaper["source"] }) =>
 
 export const Credit = ({ paper: { source } }: { paper: DeskPaper }) => (
   <p className="small muted credit">
-    {source === "fatura" ? <Attribution /> : <SourceOf source={source} />}
+    {source === "fatura" ? (
+      <Attribution of="fatura" />
+    ) : (
+      <SourceOf source={source} />
+    )}
   </p>
 );
 

@@ -40,6 +40,7 @@ import {
   fieldLabel,
   kindOf,
   languageOf,
+  noneOn,
   pathLabel,
   phraseOf,
   refusalOf,
@@ -235,7 +236,7 @@ const saidOf = (answer: Answer, work: Work, path: string): ReactNode => {
       <>{read(answer.typed.trim())}, typed by you</>
     )
   ) : answer.from === "nobody" ? (
-    "the paper prints none"
+    `the paper ${noneOn(path)}`
   ) : (
     <>
       {read(

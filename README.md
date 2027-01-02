@@ -1,6 +1,21 @@
 # Fair Copy
 
-Fair Copy will read invoices and receipts into validated data, check them against suppliers and purchase orders, and send doubtful fields to a person, with every quality figure scored field by field and reported for each source on its own. Today it has the schema those readings must fit, a generator of papers whose truth is exact, two public datasets imported as labels, a frozen test set with its scorer, two extractors that read the pictures of the test set, a merge of the two that says which values a person need not look at, and an engine that holds what was read against a shop's records. The site stands, with a queue, the review of a paper, a scorecard, the papers on which a wrong value passed and the way of one invoice through every step. It is not deployed.
+Fair Copy reads invoices and receipts for a shop's bookkeeper. Two free models read every paper: where both give the same value it passes, and a person is asked about the rest, with each invoice held against the shop's own suppliers and orders. Of the values that pass and that our answer key can judge, 2 of 3,700 are wrong on the test papers that we made and damaged ourselves, and 18 of 192 on real receipts, where at least 13 of the 18 are additions that the key has no place for; and none of the 150 test papers goes through without a person.
+
+<img src="docs/screens/04-on-hold-1280-light.webp" width="560" alt="The review of an invoice on hold. On the left the faded page with a box on every value that was read; on the right the two reasons for the hold, the bank account with reader A's and reader B's reading, and the questions that are left.">
+
+<sub>An invoice on hold, as the site shows it. The paper is drawn by the generator, and everything on it is invented.</sub>
+
+## See the site
+
+```sh
+npm ci
+npm run site
+```
+
+The site is not deployed. This builds it and opens it in your browser at `http://localhost:4173/`, or at the next free port where that one is taken; the command prints the address. It needs Node 26 with npm and nothing else. Where no browser can be opened it prints an error and serves the page all the same; Ctrl+C ends it.
+
+## The papers it reads
 
 <img src="docs/generator/samples/generated-vn1-000009.png" width="300" alt="A generated Vietnamese VAT invoice: seller and buyer with tax codes, seven lines of goods at 8% and 10%, a table of tax by rate and the totals."> <img src="docs/generator/samples/generated-receipt-000010.png" width="260" alt="A generated till receipt from a cycle shop: six lines, VAT inside the prices, paid in cash with the change.">
 
@@ -11,7 +26,7 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - **The schema and its readers** (`core/`). One JSON Schema for invoices, receipts and purchase orders, 23 fields, each read or missing in one of three ways. Readers for amounts, dates, tax numbers and bank accounts in four locales (Vietnam, Indonesia, the United Kingdom and the United States) that report every reading of an ambiguous text instead of guessing, and 14 validators that flag (sums, tax rates, check digits, date order) and never change a value. It imports no DOM or Node API, so it runs in CI and in the browser of whoever opens the queue.
 - **The generator** (`batch/`). From a seed it writes the PDF, the page images and the truth, with the box of every field: an English invoice, a long invoice over two or three pages, a till receipt, a purchase order and two layouts of the Vietnamese VAT invoice, the second kept for the test split; and six documents, HI-1 to HI-6, that carry a hidden instruction. The committed samples, written on ARM, come out byte for byte the same on CI's x86 runner, and tests find every truth value in the PDF's text and inside its own box.
 - **Damaged pages** (`batch/`). From a generated document and a seed it writes the pages as a scanner, a phone, a fold, a cup, a stamp, failing toner, a shadow or a noisy line would leave them, nine kinds at three levels, with every box moved with the pixels. A rule on the pixels alone calls a value readable only where it surely reads; every other value, those it calls unreadable included, is marked doubtful, because an AI reviewer (no person) read exactly 37 of 41 crops that the rule had called unreadable. So these pages can show whether a reader reads what is readable, not whether it gives up when it should. The committed hashes of 45 damaged images come out byte for byte the same on GitHub's x86 and Arm runners.
-- **Two public sources imported as labels.** CORD v2's receipt labels (988 written, 12 refused) and FATURA's invoice annotations (9,400 written, 600 refused), fetched by range requests, mapped to the schema and written with their flags. Neither is committed; [`manifest.json`](docs/data/manifest.json) holds addresses, sizes and hashes.
+- **Two public sources imported as labels.** CORD v2's receipt labels (988 written, 12 refused) and FATURA's invoice annotations (9,400 written, 600 refused), fetched by range requests, mapped to the schema and written with their flags. The files of labels that were fetched are not committed; [`manifest.json`](docs/data/manifest.json) holds their addresses, sizes and hashes. What of both stands here is told under [Licences](#licences).
 - **The golden set** (`docs/golden/`). The test, calibration and dev splits drawn from seeds and from the imported labels, no party on two sides; the damage spread by a plan; thirty test documents sealed until the final run; and the reconciliation cases with their records (`db/seed.sql`, and `db/seed-dev.sql` to build on), which a decider written from the plan's rules gets all right. Of 28 named broken deciders, 26 get the decision or the reasons wrong on at least five of the 86 test papers, and 22 do on the 71 outside the sealed thirty; one that drops the 1% in VND no paper here can catch, and one that takes 1% of the invoice fails two. A broken decider not on the list is not shown to fail. These counts were taken once, on 29 December 2026; a test holds the table in [golden.md](docs/golden.md), not this sentence.
 - **The scorer** (`evals/`). Every figure is scored field by field and per source from committed predictions, with its interval, and CI makes every committed result again. What a receipt prints as an addition under an item, for which our key has no place, is counted beside the scorer's own figure. Rules, denominators and what this test set can never print are in [metrics.md](docs/metrics.md).
 - **`npm run compare`** (`evals/`). It pairs two readers on the same papers, figure by figure, says "no difference shown" where the interval holds nought, and refuses in words two runs on other keys, other doubtful values or another threshold. Sixteen broken comparisons each fail a comparison worked out by hand. [compare.md](docs/compare.md)
@@ -31,18 +46,33 @@ Fair Copy will read invoices and receipts into validated data, check them agains
 - Generated papers printed and photographed (plan entry 23).
 - The FCC slice of real invoices has left the plan: in entry 9 none of the 40 was found; the one document found in another sample, Deepform's 2020 labels, answered its download with a redirect to a host whose robots.txt refuses all automated requests, and the FCC's API names no other way to a file ([licences.md](docs/data/licences.md)).
 - Kane's own receipts, the runs over the new slices, the GPU run of Qwen3-VL-4B and the final comparison (entries 24 to 27).
-- Nothing is deployed, and nothing of a CORD receipt has been shown or signed off.
+- Pages on which a value surely cannot be read, with the cases of an unreadable bank account that wait for them (entry 10b).
+- The evidence check of the plan, whether a value stands among the words near its place ([merge.md](docs/merge.md#left-out)).
+- Nothing is deployed. No picture and no text of a CORD receipt is shown, and none is signed off.
 
 ## How it works
 
 ```mermaid
 flowchart TB
-  S[seed] --> G[generator: Typst PDF, PNG, draft truth]
-  P[CORD and FATURA labels] --> M[mappers]
-  G --> C[core: readers and validators]
-  M --> C
-  C --> D[documents in the schema, with their flags]
+  S["seed"] --> G["generator and damage: PDF, pictures, truth"]
+  P["CORD and FATURA"] --> I["pictures"]
+  P --> L["labels"]
+  G --> I
+  G --> T["answer keys in the schema"]
+  L --> T
+  I --> U["guard"]
+  U --> A["reader A: PP-OCRv5 and rules"]
+  U --> B["reader B: Qwen3-VL-2B and one form"]
+  A --> M["core: merge, confidence, validators"]
+  B --> M
+  M --> R["core: against the shop's records"]
+  M --> E["scorer: every figure by source"]
+  T --> E
+  R --> W["site: queue and review"]
+  E --> Z["site: scorecard"]
 ```
+
+The guard and the two readers run as batch jobs on GitHub's free runners; all that follows runs in CI, and `core` again in the visitor's browser.
 
 Python draws each paper and writes its truth as printed; the Node step fills each value with `core`'s own readers and refuses a document with a schema error or a flag. The public labels go through the same readers and are written with their flags, not refused: CORD's 988 truths carry 131 flags and FATURA's 9,400 carry 8,582, most of FATURA's because its pages' own totals and dates disagree ([counts](docs/qa/entry-08-public-data.md#what-the-labels-get-wrong-by-kind)). Models write predictions as JSON, and everything after them is deterministic TypeScript: the merge of the two readings, the confidence of each value, the reconciliation and the scorer.
 
@@ -128,5 +158,7 @@ The last line writes ten invoices into `data/generated/`, which git ignores. [AG
 ## Licences
 
 - Code and the generated samples: [MIT](LICENSE).
-- CORD v2 (Park et al., NAVER Clova AI) and FATURA (Limam, Dhiaf and Kessentini): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither is in the repository; [licences.md](docs/data/licences.md) gives what was taken, what was changed and the attribution lines.
+- **CORD v2** by Seunghyun Park et al. (NAVER Clova AI), <https://github.com/clovaai/cord>, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In this repository stand amounts, quantities, rates and dates: the amounts and quantities of the labels of 142 receipts, what the readers gave for these, and the sums of 20 more from the spike. No picture of a receipt is here, and no text of one.
+- **FATURA** by Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini (Digital Research Center of Sfax), <https://doi.org/10.5281/zenodo.10371464>, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In this repository stand 10 whole pages, 10 small copies and cuts of them and 10 pictures of our site that show some of them, the labels of 75 invoices, and what the readers read on these.
+- For both, [licences.md](docs/data/licences.md) gives what was taken, what was changed, and every place where something of them stands.
 - Generator fonts: Liberation 2.1.5 under the SIL Open Font License 1.1, and DejaVu Sans 2.37 under its own licence, both in `batch/src/fair_copy_batch/generator/fonts/`. Site fonts: Source Serif 4 and JetBrains Mono under the SIL Open Font License, in `site/src/styles/fonts/`.

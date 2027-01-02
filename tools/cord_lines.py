@@ -140,7 +140,7 @@ def main(arguments: list[str]) -> int:
         return 1 if count else 0
     found = findings(root, kept)
     for line in found:
-        print(f"refused, {line}: nothing of a CORD receipt is committed")
+        print(f"refused, {line}: no text line of a CORD label may be committed")
     return 1 if found else 0
 
 

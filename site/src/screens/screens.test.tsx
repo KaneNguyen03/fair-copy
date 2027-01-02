@@ -10,6 +10,7 @@ import { shelfKey } from "../desk/kept.ts";
 import {
   capital,
   fieldLabel,
+  meaningOf,
   noValueIn,
   phraseOf,
   reasonPhrases,
@@ -591,7 +592,7 @@ describe("a paper's page", () => {
     const html = pageAt(paperAt("generated-000338", "total"), {
       "generated-000338": {
         supplierAddress: { from: "b" },
-        taxRate: { from: "b" },
+        taxRate: { from: "nobody" },
         total: { typed: "banana" },
       },
     });
@@ -602,6 +603,40 @@ describe("a paper's page", () => {
     expect(html).toContain('value="banana"');
     expect(page).toContain("Not taken: it is not an amount.");
     expect(page).not.toContain("Released");
+  });
+
+  it("says what a field means where its name does not, and nowhere else", () => {
+    const htmlOn = (path: string, kind: "invoice" | "order"): string => {
+      const id =
+        kind === "order" ? "generated-order-000021" : "generated-000372";
+      return pageAt(paperAt(id, path));
+    };
+    const meaningsOn = (path: string, kind: "invoice" | "order"): string =>
+      wordsOf(htmlOn(path, kind));
+    expect(meaningOf("lineItems.0.amount", "invoice")).toBeNull();
+    expect(meaningOf("number", "invoice")).toBeNull();
+    for (const [path, kind] of [
+      ["taxRate", "invoice"],
+      ["series", "invoice"],
+      ["amountDue", "invoice"],
+      ["number", "order"],
+      ["poNumber", "order"],
+      ["lineItems.0.taxRate", "order"],
+    ] as const) {
+      const meaning = meaningOf(path, kind);
+      expect(meaning).not.toBeNull();
+      expect(meaningsOn(path, kind)).toContain(meaning);
+      const tied = `aria-describedby="meaning-${path}"`;
+      const html = htmlOn(path, kind);
+      expect(html.split(tied)).toHaveLength(2);
+      expect(html).toContain(`<p class="small" id="meaning-${path}">`);
+    }
+    const rate = meaningsOn("taxRate", "invoice");
+    expect(rate.split("The paper prints none, or several")).toHaveLength(3);
+    expect(meaningsOn("bankAccount", "invoice")).not.toContain("or several");
+    expect(
+      wordsOf(paperPage("generated-000372", { taxRate: { from: "nobody" } })),
+    ).toContain("Tax rate the paper prints none, or several");
   });
 
   it("writes what was typed as text and never as markup", () => {
@@ -616,6 +651,14 @@ describe("a paper's page", () => {
     expect(html).not.toContain("<img src=x");
   });
 
+  it("names the authors of the receipts wherever it counts them", () => {
+    for (const address of [queueAt, "#/papers", "#/scorecard"]) {
+      const html = pageAt(address);
+      expect(wordsOf(html)).toContain(flat(drawn.attribution.cord));
+      expect(html).toContain('<a href="https://github.com/clovaai/cord">');
+    }
+  });
+
   it("credits FATURA beside its picture, with a link to the licence", () => {
     for (const { paper } of rows) {
       const html = pageAt(paperAt(paper.id));
@@ -623,7 +666,7 @@ describe("a paper's page", () => {
       expect(html.includes(credit)).toBe(paper.source === "fatura");
       if (paper.source === "fatura") {
         expect(wordsOf(html).replace(/ ([,.])/gu, "$1")).toContain(
-          drawn.attribution,
+          drawn.attribution.fatura,
         );
       }
     }

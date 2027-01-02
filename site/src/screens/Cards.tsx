@@ -1,3 +1,4 @@
+import type { Document } from "@fair-copy/core";
 import type { FormEvent, ReactNode } from "react";
 import { paperAt } from "../desk/address.ts";
 import { smallPicture } from "../desk/data.ts";
@@ -17,6 +18,8 @@ import {
   counted,
   fieldLabel,
   languageOf,
+  meaningOf,
+  noneOn,
   noValueIn,
   pathLabel,
   refusalOf,
@@ -178,7 +181,7 @@ const Ways = ({
             give({ [path]: { from: "nobody" } });
           }}
         >
-          The paper prints none
+          The paper {noneOn(path)}
           <span className="visually-hidden">: {label}</span>
         </button>
       </div>
@@ -221,14 +224,33 @@ const Sight = ({ work, path }: { work: Work; path: string }) => {
   );
 };
 
+const meaningAt = (path: string): string => `meaning-${path}`;
+
+const Meaning = ({ path, kind }: { path: string; kind: Document["kind"] }) => {
+  const meaning = meaningOf(path, kind);
+  return meaning === null ? null : (
+    <p className="small" id={meaningAt(path)}>
+      {meaning}
+    </p>
+  );
+};
+
+const describedBy = (
+  path: string,
+  kind: Document["kind"],
+): string | undefined =>
+  meaningOf(path, kind) === null ? undefined : meaningAt(path);
+
 const CardHead = ({
   number,
   title,
   why,
+  description,
 }: {
   number: number | null;
   title: string;
   why: string;
+  description?: string | undefined;
 }) => (
   <header
     className={number === null ? "card-head card-head-alone" : "card-head"}
@@ -238,7 +260,9 @@ const CardHead = ({
         {number}
       </span>
     )}
-    <h3 tabIndex={-1}>{title}</h3>
+    <h3 tabIndex={-1} aria-describedby={description}>
+      {title}
+    </h3>
     <p>{why}</p>
   </header>
 );
@@ -260,7 +284,9 @@ const FieldCard = ({
         number={number}
         title={pathLabel(question.path, kind)}
         why={whyWords[question.why]}
+        description={describedBy(question.path, kind)}
       />
+      <Meaning path={question.path} kind={kind} />
       <Sight work={work} path={question.path} />
       {onRecord(work, question.path).map(({ record, id }) => (
         <p className="on-record" key={`${record} ${id ?? ""}`}>
@@ -397,10 +423,14 @@ const LineCard = ({
               question.path === work.chosen ? "cell-chosen" : undefined
             }
           >
-            <h4 tabIndex={-1}>
+            <h4
+              tabIndex={-1}
+              aria-describedby={describedBy(question.path, kind)}
+            >
               {fieldLabel(question.path, kind)}{" "}
               <span className="muted">{whyWords[question.why]}</span>
             </h4>
+            <Meaning path={question.path} kind={kind} />
             <CellCut work={work} path={question.path} />
             <Ways work={work} question={question} />
           </li>

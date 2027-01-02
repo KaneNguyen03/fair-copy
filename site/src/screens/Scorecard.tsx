@@ -37,6 +37,7 @@ import {
   whyNoShare,
   withoutBSaid,
 } from "../score/words.ts";
+import { Attribution } from "./Page.tsx";
 
 const docs = "https://github.com/KaneNguyen03/fair-copy/blob/main/";
 const inThree = ["cord", "fatura", "ours"] as const;
@@ -370,6 +371,9 @@ const Blocks = (all: Figures) => (
         <Block key={name} name={name} all={all} />
       ))}
     </div>
+    <p className="small muted">
+      <Attribution of="cord" />
+    </p>
   </section>
 );
 

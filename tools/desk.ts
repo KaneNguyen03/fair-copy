@@ -12,8 +12,14 @@ import {
   settle,
   type Settled,
 } from "../site/src/desk/clerk.ts";
-import { nameIn, rowIn, rowsOf } from "../site/src/desk/fields.ts";
-import { fieldLabel } from "../site/src/desk/labels.ts";
+import {
+  fieldAt,
+  hasValue,
+  nameIn,
+  rowIn,
+  rowsOf,
+} from "../site/src/desk/fields.ts";
+import { fieldLabel, meaningOf } from "../site/src/desk/labels.ts";
 import type {
   DeskPaper,
   Drawn,
@@ -175,7 +181,10 @@ export const drawn = (): Drawn => {
       alike: count((one) => one.evidence.filter(isAccepted(one)).length),
     },
     records: recordsOf(round),
-    attribution: attributionOf("FATURA"),
+    attribution: {
+      fatura: attributionOf("FATURA"),
+      cord: attributionOf("CORD"),
+    },
   };
 };
 
@@ -439,6 +448,51 @@ export const rightInQuestion = (
 export const isOurs = ({ entry }: Paper): boolean =>
   entry.source === "generated";
 
+type NotPrinted = { documents: { id: string; paths: string[] }[] };
+export type Misplaced = {
+  label: string;
+  hasMeaning: boolean;
+  times: number;
+  printed: number;
+};
+
+export const misplacedByB = (papers: readonly Paper[]): Misplaced[] => {
+  const notPrinted = new Map(
+    json<NotPrinted>(`evals/invented/extractor-b-${split}.json`).documents.map(
+      ({ id, paths }) => [id, new Set(paths)],
+    ),
+  );
+  const found = new Map<string, Misplaced>();
+  for (const { paper, opened } of seenOn(papers)) {
+    const { truth, id } = paper.entry;
+    for (const { path, b, in: places } of opened.questions) {
+      if (
+        rowIn(path) !== null ||
+        !hasValue(b) ||
+        fieldAt(truth, path)?.status !== "absent"
+      ) {
+        continue;
+      }
+      const label = fieldLabel(path, truth.kind);
+      const one = found.get(label) ?? {
+        label,
+        hasMeaning: meaningOf(path, truth.kind) !== null,
+        times: 0,
+        printed: 0,
+      };
+      const isPrinted = notPrinted.get(id)?.has(places.b ?? path) === false;
+      found.set(label, {
+        ...one,
+        times: one.times + 1,
+        printed: one.printed + (isPrinted ? 1 : 0),
+      });
+    }
+  }
+  return [...found.values()].sort(
+    (one, other) => other.printed - one.printed || other.times - one.times,
+  );
+};
+
 const numbersOnThePages = (placed: readonly Placed[]): string[] => {
   const count = (of: (one: Placed) => object): number =>
     placed.reduce((total, one) => total + Object.keys(of(one)).length, 0);
@@ -519,6 +573,19 @@ export const report = (): string[] => {
           partOf(b, of),
         ],
       ),
+    ),
+    "",
+    ...rows(
+      [
+        "A field that the paper of ours does not have, and B gives a value",
+        "It is printed there as something else",
+      ],
+      misplacedByB(papers.filter(isOurs))
+        .filter(({ hasMeaning }) => hasMeaning)
+        .map(({ label, times, printed }) => [
+          label.toLowerCase(),
+          partOf(printed, times),
+        ]),
     ),
     "",
     ...numbersOnThePages(json<Placed[]>(placedPath)),

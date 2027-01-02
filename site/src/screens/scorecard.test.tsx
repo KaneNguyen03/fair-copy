@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { App } from "../App.tsx";
 import { queueAt, scorecardAt } from "../desk/address.ts";
+import { drawn } from "../desk/data.ts";
 import { figures } from "../score/data.ts";
 import {
   type ByReader,
@@ -36,10 +37,12 @@ const wordsOf = (html: string): string =>
     .replace(/&#x27;/gu, "'")
     .replace(/\s+/gu, " ");
 const modelNames = /PP-OCRv5|Qwen3-VL-2B/gu;
+const receiptsBy = drawn.attribution.cord;
 const numbersIn = (html: string): string[] =>
   (
     wordsOf(html)
       .replace(modelNames, "")
+      .replace(receiptsBy, "")
       .match(/\d[\d,.]*\d|\d/gu) ?? []
   ).map((one) => one.replaceAll(",", ""));
 
@@ -98,6 +101,14 @@ const some = <T,>(value: T | undefined | null): T => {
 
 describe("the scorecard", () => {
   const html = pageOf(figures);
+
+  it("names the authors of the receipts that it counts, with their licence", () => {
+    expect(wordsOf(html)).toContain(receiptsBy);
+    expect(html).toContain(
+      '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>',
+    );
+    expect(html).toContain('<a href="https://github.com/clovaai/cord">');
+  });
 
   it("shows every number of its file, and none that is not there", () => {
     const { all, marks } = marked();

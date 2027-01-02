@@ -62,6 +62,7 @@ ON_HOLD = "generated-000372"
 VIETNAMESE = "generated-vn1-000095"
 FATURA = "fatura-13-079"
 SECOND = "generated-000338"
+NO_ONE_RATE = "The paper prints none, or several"
 LONG_NAMES = ("generated-000360", "generated-order-000021")
 LONG = "generated-long-000026"
 RECEIPT = "generated-receipt-000016"
@@ -769,7 +770,12 @@ def a_paper_is_released(visitor: Visitor) -> None:
     )
     visitor.check("one answer given")
     visitor.take("B")
-    visitor.take("B")
+    visitor.expect(
+        is_focused(".card-current h3"), "the focus is not on the last question"
+    )
+    is_told(visitor, "Tax rate", "The one tax rate of the whole paper.")
+    visitor.click(NO_ONE_RATE, ".card-current")
+    visitor.sees("the paper prints none, or several", ".given")
     visitor.expect(stands("Released"), "the paper is not released")
     visitor.expect(is_focused(".end"), "the focus is not on the end")
     visitor.check("a paper released")
@@ -991,6 +997,20 @@ def columns_keep_their_names(visitor: Visitor, where: str) -> None:
     ]
     if heard != [head for heads, _ in tables for head in heads]:
         visitor.faults.append(f"{where}: by ear the columns are {heard[:4]}")
+
+
+def is_told(visitor: Visitor, heading: str, meaning: str) -> None:
+    visitor.sees(meaning, ".card-current")
+    tree = visitor.browser.call("Accessibility.getFullAXTree")["nodes"]
+    heard = [
+        one.get("description", {}).get("value", "")
+        for one in tree
+        if not one["ignored"]
+        and one["role"]["value"] == "heading"
+        and one["name"]["value"] == heading
+    ]
+    if len(heard) != 1 or not heard[0].startswith(meaning):
+        raise FailedRun(f"by ear {heading!r} is described as {heard}")
 
 
 def words_hold(visitor: Visitor, where: str) -> None:
@@ -1315,8 +1335,8 @@ def by_keys_alone(visitor: Visitor) -> None:
     tabs = [visitor.tab_to("Open an invoice on hold")]
     visitor.key("Enter")
     visitor.settle()
-    for reading in ("A reads", "B reads", "B reads"):
-        tabs.append(visitor.tab_to(reading))
+    for answer in ("A reads", "B reads", NO_ONE_RATE):
+        tabs.append(visitor.tab_to(answer))
         visitor.key("Enter")
         visitor.settle()
     visitor.expect(stands("Released"), "keys alone do not release the paper")
@@ -1411,13 +1431,13 @@ CURRENT = "document.querySelector('.card-current')"
 def three_released(visitor: Visitor) -> None:
     visitor.arrive()
     visitor.click("Open an invoice on hold")
-    for reading in ("A reads", "B reads", "B reads"):
-        visitor.click(reading, ".card-current")
+    for answer in ("A reads", "B reads", NO_ONE_RATE):
+        visitor.click(answer, ".card-current")
     visitor.click("Back to the queue")
     visitor.say(f"location.hash = '#/paper/{SECOND}'")
     visitor.settle()
-    for reading in ("B reads", "B reads"):
-        visitor.click(reading, ".card-current")
+    for answer in ("B reads", NO_ONE_RATE):
+        visitor.click(answer, ".card-current")
     visitor.click("Back to the queue")
     visitor.click(A_NAME_AS_READ, ".ledger")
     visitor.click("Or type it", ".card-current")

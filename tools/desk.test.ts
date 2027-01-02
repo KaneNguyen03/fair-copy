@@ -46,9 +46,12 @@ import {
 } from "../site/src/desk/fields.ts";
 import type { DeskPaper, Drawn, Placed } from "../site/src/desk/papers.ts";
 import {
+  fieldLabel,
+  meaningOf,
   phraseOf,
   readerShown,
   reasonPhrases,
+  shownOn,
 } from "../site/src/desk/labels.ts";
 import { shownFor } from "../site/src/desk/places.ts";
 import { countsOf, deskOf, rowsOn } from "../site/src/desk/queue.ts";
@@ -62,6 +65,7 @@ import {
   isOurs,
   kinds,
   members,
+  misplacedByB,
   placedPath,
   report,
   rightInQuestion,
@@ -138,9 +142,12 @@ describe("the papers of the queue", () => {
     expect(text(drawnPath)).toBe(drawnText(drawn()));
   });
 
-  it("carry FATURA's line with its authors, its licence and what was changed", () => {
-    expect(kept.attribution).toMatch(
+  it("carry the line of each source with its authors, its licence and what was changed", () => {
+    expect(kept.attribution.fatura).toMatch(
       /^FATURA by Mahmoud Limam.+CC BY 4\.0, https:.+converted.+scaled down or cut out\.$/u,
+    );
+    expect(kept.attribution.cord).toMatch(
+      /^CORD v2 by Seunghyun Park et al\..+CC BY 4\.0, https:.+converted/u,
     );
   });
 
@@ -200,7 +207,7 @@ describe("nothing of a CORD receipt is in what the site is built from", () => {
     expect(findingsIn(JSON.stringify(receipt?.a.document))).not.toEqual([]);
   });
 
-  it("only three counts of them stand in the data", () => {
+  it("only three counts of them and their authors' line stand in the data", () => {
     expect(Object.keys(kept)).toEqual([
       "version",
       "closed",
@@ -747,6 +754,228 @@ describe("the clerk", () => {
     expect(open({ ...typed, "lineItems.1": { from: "nobody" } })).toEqual(
       open({ "lineItems.1": { from: "nobody" } }),
     );
+  });
+
+  const ratesInLines = (one: Opened): Set<string> =>
+    new Set(
+      rowsOf(one.merged.document).flatMap((row, at) =>
+        one.accepted.has(`lineItems.${String(at)}.taxRate`)
+          ? [row.taxRate.text ?? ""]
+          : [],
+      ),
+    );
+
+  it("releases a paper of several rates when no single one is given, and core marks nothing when one is", () => {
+    const asked = papers.flatMap((paper, at) => {
+      const desk = desks[at];
+      const one = desk === undefined ? null : open(desk);
+      return one !== null &&
+        isOurs(paper) &&
+        fieldAt(paper.entry.truth, "taxRate")?.status === "absent" &&
+        one.questions.some(({ path, b }) => path === "taxRate" && hasValue(b))
+        ? [one]
+        : [];
+    });
+    expect(asked).toHaveLength(31);
+    expect(asked.filter((one) => ratesInLines(one).size > 1).length).toBe(30);
+    for (const one of asked) {
+      const marked = (from: "b" | "nobody") =>
+        settledWith(one, { taxRate: { from } }).marks.map(
+          ({ flag: { rule, detail } }) => `${rule}: ${detail}`,
+        );
+      expect(marked("b")).toEqual(marked("nobody"));
+    }
+    for (const id of ["generated-000372", "generated-000338"]) {
+      const found = withRecords.get(id);
+      if (found === undefined) {
+        throw new Error(id);
+      }
+      const { answers, settled } = answeredRightly(
+        found.one,
+        found.paper,
+        records,
+        ({ open: left }) => left,
+      );
+      expect(answers["taxRate"]).toEqual({ from: "nobody" });
+      expect(settled.standing).toBe("matches");
+      const taken = settledWith(found.one, {
+        ...answers,
+        taxRate: { from: "b" },
+      });
+      expect([taken.standing, taken.marks]).toEqual(["matches", []]);
+    }
+  });
+
+  it("gives one wrong answer to each field of a paper that may be released, and docs/screens.md says what becomes of it", () => {
+    type Value = { text: string; value: unknown };
+    const ours = papers.filter(isOurs);
+    const standIn: Record<string, string> = {
+      amountDue: "total",
+      buyerTaxId: "supplierTaxId",
+      discount: "tax",
+      dueDate: "issueDate",
+      periodEnd: "issueDate",
+      periodStart: "issueDate",
+      poNumber: "number",
+      rounding: "tax",
+      series: "number",
+      serviceCharge: "tax",
+    };
+    const inLines: Record<string, string> = { discount: "amount" };
+    const valuesIn = (language: string, name: string, row: boolean): Value[] =>
+      ours
+        .filter(({ entry }) => entry.language === language)
+        .flatMap(({ entry }) =>
+          row
+            ? rowsOf(entry.truth).map(
+                (cells) => cells[name as keyof typeof cells],
+              )
+            : [fieldAt(entry.truth, name)],
+        )
+        .flatMap((field) =>
+          field !== null && hasValue(field)
+            ? [{ text: field.text ?? "", value: field.value }]
+            : [],
+        );
+    const known = new Map<string, Value[]>();
+    const anotherValue = (
+      language: string,
+      path: string,
+      truth: ReturnType<typeof fieldAt>,
+      turn: number,
+    ): string => {
+      const [name, isRow] = [nameIn(path), rowIn(path) !== null];
+      if (name === "currency") {
+        return language === "en" ? "USD" : "GBP";
+      }
+      const key = `${language} ${String(isRow || name === "taxRate")} ${name}`;
+      const values =
+        known.get(key) ??
+        [language, language === "en" ? "vi" : "en"]
+          .map((each) =>
+            valuesIn(
+              each,
+              (isRow ? inLines : standIn)[name] ?? name,
+              isRow || name === "taxRate",
+            ),
+          )
+          .find((some) => some.length > 0) ??
+        [];
+      known.set(key, values);
+      const from = (turn * 7) % values.length;
+      const other = [...values.slice(from), ...values.slice(0, from)].find(
+        ({ value }) => !hasValue(truth) || !sameValue(value, truth.value),
+      );
+      if (other === undefined) {
+        throw new Error(`there is no other value for ${path}`);
+      }
+      return other.text;
+    };
+    const wronglyReleased = new Map<string, number>();
+    let released = 0;
+    for (const [turn, { one, paper, records: from }] of cases.entries()) {
+      const { answers, settled } = answeredRightly(
+        one,
+        paper,
+        from,
+        ({ open: left }) => left,
+      );
+      if (settled.standing !== "matches") {
+        continue;
+      }
+      released += 1;
+      const row = rowsOf(one.merged.document).findIndex(
+        (_, at) => answers[`lineItems.${String(at)}`] === undefined,
+      );
+      for (const path of pathsOf(one.merged.document).filter((each) =>
+        [null, row].includes(rowIn(each)),
+      )) {
+        const typed = anotherValue(
+          paper.entry.language,
+          path,
+          fieldAt(settled.document, path),
+          turn,
+        );
+        const after = settle(one, { ...answers, [path]: { typed } }, from);
+        expect(after.problems.size).toBe(0);
+        const label = `${rowIn(path) === null ? "" : "a line's "}${fieldLabel(path, "invoice").toLowerCase()}`;
+        wronglyReleased.set(
+          label,
+          (wronglyReleased.get(label) ?? 0) +
+            (after.standing === "matches" ? 1 : 0),
+        );
+      }
+    }
+    expect(released).toBe(120);
+    const those = (is: (count: number) => boolean) =>
+      [...wronglyReleased].filter(([, count]) => is(count));
+    const page = text("docs/screens.md").split("\n").map(squeezed);
+    for (const [when, named] of [
+      ["in all 120 cases", those((count) => count === released)],
+      ["in none", those((count) => count === 0)],
+    ] as const) {
+      expect(page).toContain(
+        `| ${when} | ${named.map(([label]) => label).join(", ")} |`,
+      );
+    }
+    const some = those((count) => count > 0 && count < released)
+      .sort(([, one], [, other]) => other - one)
+      .map(([label, count]) => `${label} ${String(count)}`);
+    expect(page).toContain(`| in some of them | ${some.join(", ")} |`);
+  });
+
+  it("is told what a field means wherever its name leads B to something else", () => {
+    const namesThatTell = [
+      "Buyer",
+      "Buyer's address",
+      "Buyer's tax number",
+      "Supplier's tax number",
+    ];
+    const misled = misplacedByB(papers.filter(isOurs)).filter(
+      ({ times, printed }) => printed > times / 2,
+    );
+    expect(
+      misled.flatMap(({ label, hasMeaning }) => (hasMeaning ? [] : [label])),
+    ).toEqual(expect.arrayContaining(namesThatTell));
+    expect(misled.filter(({ hasMeaning }) => !hasMeaning)).toHaveLength(
+      namesThatTell.length,
+    );
+  });
+
+  it("is told that the rate of a line stands in the line, where a table of one line has none", () => {
+    const ofOneLine = papers.filter((paper, at) => {
+      const desk = desks[at];
+      const one = desk === undefined ? null : open(desk);
+      return (
+        one !== null &&
+        isOurs(paper) &&
+        rowsOf(one.merged.document).length === 1 &&
+        one.questions.some(
+          ({ path, b }) => path === "lineItems.0.taxRate" && hasValue(b),
+        )
+      );
+    });
+    expect(ofOneLine).toHaveLength(17);
+    expect(
+      ofOneLine.filter(
+        ({ entry }) =>
+          fieldAt(entry.truth, "lineItems.0.taxRate")?.status !== "absent",
+      ),
+    ).toEqual([]);
+    expect(meaningOf("lineItems.0.taxRate", "invoice")).not.toBeNull();
+  });
+
+  it("sees an order by its own number", () => {
+    const one = opened(onDesk("generated-order-000021"));
+    const { b } = one.questions.find(({ path }) => path === "poNumber") ?? {};
+    const answered = settledWith(one, {
+      number: { from: "nobody" },
+      poNumber: { from: "b" },
+    });
+    expect(shownOn(answered, "number")).toEqual({
+      text: b?.text,
+      isAsked: false,
+    });
   });
 
   it("does not release what does not add up", () => {
