@@ -419,6 +419,20 @@ Each small picture has the width and height of its first page now, from `placed.
 
 From 1,024 pixels on the review shows neither small page, since the whole one stands beside the questions. After the change nothing differs at either width. The 25 pictures in `docs/screens/` were taken again and are the same byte for byte.
 
+### An error inside the page is no answer
+
+`Browser.evaluate` in `tools/design_screenshots.py` gave back nothing when the page threw an error, and a step that asked for a list of faults took that for none. It raises now, and the run names the step and the error and goes on with the next. Both who use it were looked at: the run asks through `Visitor.say` alone, and the screenshots of the mock-ups ask four plain questions that cannot throw. The whole run was walked once with it, 168 states in 341 seconds: no step that was green turned red. The twelve screenshots of the mock-ups come out the same byte for byte.
+
+| Planted                                      | Red | The first of them                                                                           |
+| -------------------------------------------- | --- | ------------------------------------------------------------------------------------------- |
+| the small pictures lose their size           | 4   | #/: pictures move it                                                                        |
+| the page beside the questions loses its size | 2   | #/paper/generated-vn1-000095: pictures move it, from 0 to 917                               |
+| a cut takes its height from its picture      | 2   | #/paper/generated-vn1-000095: pictures move it, and the page grows from 2,322 to 3,370      |
+| a step of the run throws inside the page     | 1   | the_papers ends: the page threw TypeError: Cannot read properties of null (reading 'click') |
+| `evaluate` takes an error for an answer      | 1   | test_an_error_in_the_page_is_raised_and_not_taken_for_an_answer                             |
+
+A cut without its ratio was planted first and stayed green in this step: it has no height before or after, so nothing moves. The step on the boxes names it, "shows other print".
+
 ## Not verified
 
 - Nobody has used the page with a screen reader.

@@ -2,7 +2,15 @@ import hashlib
 import json
 from pathlib import Path
 
-from design_screenshots import ALLOWED, SCREENSHOTS, allow, allowed_entries, shots
+import pytest
+from design_screenshots import (
+    ALLOWED,
+    SCREENSHOTS,
+    Browser,
+    allow,
+    allowed_entries,
+    shots,
+)
 from privacy_gate import findings
 
 repository = Path(__file__).resolve().parents[1]
@@ -57,3 +65,25 @@ def test_the_committed_list_matches_the_committed_screenshots() -> None:
     assert json.loads(
         (repository / ALLOWED).read_text(encoding="utf-8")
     ) == allowed_entries(repository)
+
+
+class Answering(Browser):
+    def __init__(self, answer: dict[str, object]) -> None:
+        self.answer = answer
+
+    def call(self, method: str, **params: object) -> dict[str, object]:
+        return self.answer
+
+
+def test_an_error_in_the_page_is_raised_and_not_taken_for_an_answer() -> None:
+    told = "TypeError: Cannot read properties of null (reading 'click')"
+    thrown: dict[str, object] = {"type": "object", "subtype": "error"}
+    details = {"text": "Uncaught (in promise)", "exception": {"description": told}}
+    with pytest.raises(RuntimeError, match="reading 'click'"):
+        Answering({"result": thrown, "exceptionDetails": details}).evaluate("x")
+    with pytest.raises(RuntimeError, match="Uncaught"):
+        Answering(
+            {"result": {}, "exceptionDetails": {"text": "Uncaught", "exception": {}}}
+        ).evaluate("x")
+    assert Answering({"result": {"type": "number", "value": 3}}).evaluate("x") == 3
+    assert Answering({"result": {"type": "undefined"}}).evaluate("x") is None

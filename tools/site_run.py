@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import cv2
-from design_screenshots import ALLOWED, Browser
+from design_screenshots import ALLOWED, Browser, ThrownInThePage
 from design_screenshots import SCREENSHOTS as MOCKED
 from site_truth import (
     CHOSEN,
@@ -480,7 +480,10 @@ class Visitor:
         browser.call("Page.addScriptToEvaluateOnNewDocument", source=WATCH)
 
     def say(self, expression: str) -> object:
-        return self.browser.evaluate(expression)
+        try:
+            return self.browser.evaluate(expression)
+        except ThrownInThePage as thrown:
+            raise FailedRun(f"the page threw {thrown}") from thrown
 
     def look(self, width: int, scheme: str, forced: str = "none") -> None:
         phone = width < 600
